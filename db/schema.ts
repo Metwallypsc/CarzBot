@@ -400,6 +400,29 @@ export const knowledgeRequests = pgTable("knowledge_requests", {
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });
 
+// ---------- Chatbot usage log ----------
+
+// One row per question sent to /api/chat, for the admin dashboard counters
+// (total questions, questions-over-time table) and for deriving "active
+// users now" (distinct session_id seen in the last few minutes) without a
+// separate heartbeat mechanism — asking a question is real usage signal,
+// unlike a page-view ping. session_id is an anonymous cookie value (see
+// app/api/chat/route.ts), not tied to any admin/auth user.
+export const chatQueries = pgTable(
+  "chat_queries",
+  {
+    id: serial("id").primaryKey(),
+    sessionId: varchar("session_id", { length: 64 }).notNull(),
+    questionText: text("question_text").notNull(),
+    answerType: varchar("answer_type", { length: 20 }),
+    askedAt: timestamp("asked_at").notNull().defaultNow(),
+  },
+  (t) => [
+    index("chat_queries_asked_at_idx").on(t.askedAt),
+    index("chat_queries_session_idx").on(t.sessionId, t.askedAt),
+  ]
+);
+
 // ---------- Audit ----------
 
 export const auditLog = pgTable("audit_log", {

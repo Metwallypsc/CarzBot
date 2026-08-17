@@ -42,3 +42,6 @@ next-env.d.ts
 
 # Claude Code local tooling config
 .claude/
+
+.vercel
+.env*
