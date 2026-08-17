@@ -1,0 +1,72 @@
+import { neon } from "@neondatabase/serverless";
+import { readdirSync, readFileSync } from "node:fs";
+import path from "node:path";
+
+// Splits a SQL file into individual statements on top-level semicolons,
+// while treating anything between a pair of `$$` markers (dollar-quoted
+// function bodies) as opaque so semicolons inside them aren't split on.
+// Neon's HTTP driver only executes one statement per call, so files with
+// multiple statements (e.g. CREATE FUNCTION + CREATE TRIGGER) need this.
+function splitStatements(sqlText: string): string[] {
+  // Strip full-line comments first. Filtering them out *after* splitting is
+  // wrong: a leading comment line followed by real SQL (no blank line/semicolon
+  // between them) is still one statement, and checking only the start of that
+  // combined block would (and did) drop the real SQL along with the comment.
+  const withoutComments = sqlText
+    .split("\n")
+    .filter((line) => !line.trim().startsWith("--"))
+    .join("\n");
+
+  const statements: string[] = [];
+  let current = "";
+  let inDollarQuote = false;
+
+  for (let i = 0; i < withoutComments.length; i++) {
+    const twoChars = withoutComments.slice(i, i + 2);
+    if (twoChars === "$$") {
+      inDollarQuote = !inDollarQuote;
+      current += twoChars;
+      i++;
+      continue;
+    }
+    const char = withoutComments[i];
+    if (char === ";" && !inDollarQuote) {
+      statements.push(current.trim());
+      current = "";
+      continue;
+    }
+    current += char;
+  }
+  if (current.trim()) statements.push(current.trim());
+
+  return statements.filter((s) => s.length > 0);
+}
+
+async function main() {
+  if (!process.env.DATABASE_URL) {
+    throw new Error("DATABASE_URL is not set");
+  }
+  const stage = process.argv[2];
+  if (stage !== "pre" && stage !== "post") {
+    throw new Error('Usage: tsx apply-sql.ts <pre|post>. "pre" runs before drizzle-kit migrate (extensions), "post" runs after (triggers that depend on migrated tables).');
+  }
+
+  const sql = neon(process.env.DATABASE_URL);
+  const dir = path.join(__dirname, "..", "sql", stage);
+  const files = readdirSync(dir).filter((f) => f.endsWith(".sql")).sort();
+
+  for (const file of files) {
+    const contents = readFileSync(path.join(dir, file), "utf8");
+    const statements = splitStatements(contents);
+    console.log(`Applying ${file} (${statements.length} statement(s))...`);
+    for (const statement of statements) {
+      await sql.query(statement);
+    }
+  }
+  console.log("Done.");
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
