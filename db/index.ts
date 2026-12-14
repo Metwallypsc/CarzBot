@@ -10,4 +10,7 @@ export const sqlClient = process.env.DATABASE_URL
   ? connect(process.env.DATABASE_URL)
   : new Proxy(unavailable, { get: unavailable }) as unknown as ReturnType<typeof connect>;
 
-export const db = drizzle(sqlClient, { schema });
+const initialize = () => drizzle(sqlClient, { schema });
+export const db = process.env.DATABASE_URL
+  ? initialize()
+  : new Proxy({} as ReturnType<typeof initialize>, { get: unavailable });
