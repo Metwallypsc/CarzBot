@@ -1,3 +1,4 @@
+import { redirect } from "next/navigation";
 import Link from "next/link";
 import { auth } from "@/auth";
 import { Button } from "@/components/ui/button";
@@ -10,12 +11,14 @@ const NAV_ITEMS = [
   { href: "/admin/categories", label: "الفئات" },
   { href: "/admin/car-makes", label: "ماركات السيارات" },
   { href: "/admin/car-models", label: "موديلات السيارات" },
+  { href: "/admin/offers", label: "عروض الموزّعين" },
   { href: "/admin/suppliers", label: "الموردين" },
   { href: "/admin/providers", label: "مراكز الصيانة" },
   { href: "/admin/synonyms", label: "المرادفات" },
   { href: "/admin/knowledge-requests", label: "طلبات إضافة المعرفة" },
-  { href: "/admin/import/excel", label: "استيراد Excel" },
-  { href: "/admin/import/chat-extraction", label: "مراجعة استخراج الشات" },
+  { href: "/admin/search-analytics", label: "تحليل البحث" },
+  { href: "/admin/catalogs", label: "إصدارات الكتالوجات" },
+  { href: "/admin/feedback", label: "تقييمات النتائج" },
 ];
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
@@ -25,11 +28,13 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     return <>{children}</>;
   }
 
+  if (!["admin", "staff"].includes(session.user.role)) redirect("/");
+
   return (
-    <div className="flex min-h-full flex-1">
-      <aside className="flex w-64 flex-col gap-4 border-e bg-muted/30 p-4">
+    <div lang="ar" dir="rtl" className="flex min-h-full flex-1 flex-col md:flex-row">
+      <aside className="flex w-full md:w-64 flex-col gap-4 border-e bg-muted/30 p-4">
         <div className="flex flex-col">
-          <span className="text-lg font-bold">VGV</span>
+          <span className="text-lg font-bold">CarzBot</span>
           <span className="text-xs text-muted-foreground">لوحة التحكم</span>
         </div>
         <nav className="flex flex-col gap-1">
@@ -44,7 +49,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           ))}
         </nav>
         <div className="mt-auto flex flex-col gap-2 border-t pt-4">
-          <span className="text-xs text-muted-foreground">{session.user?.email}</span>
+          <span className="text-xs text-muted-foreground">{session.user.role === 'admin' ? 'مدير' : 'فريق المراجعة'}</span>
           <form action={signOutAction}>
             <Button type="submit" variant="outline" size="sm" className="w-full">
               تسجيل الخروج
@@ -52,7 +57,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           </form>
         </div>
       </aside>
-      <main className="flex-1 p-6">{children}</main>
+      <main className="min-w-0 flex-1 overflow-x-auto p-4 md:p-6">{children}</main>
     </div>
   );
 }

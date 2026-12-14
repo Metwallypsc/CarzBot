@@ -1,14 +1,39 @@
-import NextAuth from "next-auth";
+import NextAuth, { customFetch } from "next-auth";
+import Google from "next-auth/providers/google";
+import { randomBytes } from "node:crypto";
 import Credentials from "next-auth/providers/credentials";
 import { eq } from "drizzle-orm";
 import bcrypt from "bcryptjs";
-import { db } from "@/db";
+import { db, sqlClient } from "@/db";
 import { users } from "@/db/schema";
+import { privateScope,reserveRate } from "@/lib/rate-limit";
+
+const GOOGLE_DISCOVERY_URL = "https://accounts.google.com/.well-known/openid-configuration";
+
+const googleFetch: typeof fetch = async (input, init) => {
+  const response = await fetch(input, init);
+  const requestUrl = input instanceof Request ? input.url : String(input);
+  if (!response.ok || requestUrl !== GOOGLE_DISCOVERY_URL) return response;
+
+  const metadata = (await response.clone().json()) as Record<string, unknown>;
+  if (metadata.authorization_response_iss_parameter_supported !== true) return response;
+
+  // Google advertises RFC 9207 support but omits `iss` in its callback; ID-token issuer validation remains enabled.
+  return new Response(
+    JSON.stringify({ ...metadata, authorization_response_iss_parameter_supported: false }),
+    {
+      status: response.status,
+      statusText: response.statusText,
+      headers: { "content-type": response.headers.get("content-type") ?? "application/json" },
+    },
+  );
+};
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
   session: { strategy: "jwt" },
-  pages: { signIn: "/admin/login" },
+  pages: { signIn: "/login" },
   providers: [
+    ...(process.env.AUTH_GOOGLE_ID && process.env.AUTH_GOOGLE_SECRET ? [Google({ [customFetch]: googleFetch })] : []),
     Credentials({
       credentials: {
         email: { label: "Email", type: "email" },
@@ -17,14 +42,15 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       authorize: async (credentials) => {
         const email = credentials?.email;
         const password = credentials?.password;
-        if (typeof email !== "string" || typeof password !== "string") {
+        if (typeof email !== "string" || typeof password !== "string" || email.length > 255 || Buffer.byteLength(password, "utf8") > 72) {
           return null;
         }
 
+        if (!(await reserveRate("credential:global", 200)) || !(await reserveRate(privateScope("credential:email",email.trim().toLowerCase()), 12))) return null;
         const [user] = await db
           .select()
           .from(users)
-          .where(eq(users.email, email.toLowerCase()))
+          .where(eq(users.email, email.trim().toLowerCase()))
           .limit(1);
 
         if (!user) return null;
@@ -42,15 +68,47 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
     }),
   ],
   callbacks: {
-    jwt({ token, user }) {
-      if (user) {
-        token.role = (user as { role: string }).role;
-      }
+    async signIn({ account, profile }) {
+      if (account?.provider !== "google") return account?.provider === "credentials";
+      if (profile?.email_verified !== true || typeof profile.email !== "string" || !account.providerAccountId) return false;
+      const email = profile.email.trim().toLowerCase();
+      if (email.length > 255) return false;
+      const existing = await sqlClient`SELECT user_id FROM google_identities WHERE subject = ${account.providerAccountId}`;
+      if (existing.length) return true;
+      // Never link an existing account (particularly an admin) by email alone.
+      const hash = await bcrypt.hash(randomBytes(32).toString("hex"), 12);
+      const rows = await sqlClient`WITH new_user AS (
+        INSERT INTO users (email, name, password_hash, role)
+        VALUES (${email}, ${String(profile.name || email).slice(0, 255)}, ${hash}, 'viewer')
+        ON CONFLICT (email) DO NOTHING RETURNING id
+      ) INSERT INTO google_identities (subject, user_id)
+        SELECT ${account.providerAccountId}, id FROM new_user RETURNING user_id`;
+      return rows.length === 1;
+    },
+    async jwt({ token, user, account }) {
+      if (account?.provider === "google") {
+        const identityRows = await sqlClient`SELECT user_id FROM google_identities WHERE subject = ${account.providerAccountId}`;
+        const [identity] = identityRows as unknown as Array<{ user_id: number }>;
+        if (!identity) return null;
+        token.localId = String(identity.user_id);
+      } else if (user?.id) token.localId = String(user.id);
+      // Recheck account existence and current privileges, including revocation.
+      const localId = typeof token.localId === "string" ? token.localId : "";
+      if (!localId || !/^\d+$/.test(localId)) return null;
+      const currentRows = await sqlClient`SELECT u.role,coalesce(s.session_epoch,0) AS epoch FROM users u LEFT JOIN account_security s ON s.user_id=u.id WHERE u.id=${Number(localId)}`;
+      const [current] = currentRows as unknown as Array<{ role: string; epoch: number }>;
+      if (!current) return null;
+      const epoch=Number(current.epoch);
+      if (account || user) token.sessionEpoch=epoch;
+      if (token.sessionEpoch !== epoch) return null;
+      if (!["admin","staff","viewer"].includes(String(current.role))) return null;
+      token.role = current.role as "admin"|"staff"|"viewer";
       return token;
     },
     session({ session, token }) {
       if (session.user) {
-        session.user.role = token.role as "admin" | "staff" | "viewer";
+        session.user.id = typeof token.localId === "string" ? token.localId : "";
+        session.user.role = token.role === "admin" || token.role === "staff" ? token.role : "viewer";
       }
       return session;
     },
