@@ -13,8 +13,8 @@ async function main() {
       "Set ADMIN_EMAIL and ADMIN_PASSWORD env vars before running this script."
     );
   }
-  if (password.length < 8) {
-    throw new Error("ADMIN_PASSWORD must be at least 8 characters.");
+  if (password.length < 12 || Buffer.byteLength(password,"utf8") > 72) {
+    throw new Error("ADMIN_PASSWORD must be 12 characters or more and at most 72 UTF-8 bytes.");
   }
 
   const passwordHash = await bcrypt.hash(password, 12);
@@ -27,6 +27,7 @@ async function main() {
     .limit(1);
 
   if (existing) {
+    if (process.env.ALLOW_ADMIN_UPDATE !== "true") throw new Error("Existing account; explicit ALLOW_ADMIN_UPDATE=true required after verifying identity and role.");
     await db
       .update(users)
       .set({ passwordHash, name, role: "admin" })

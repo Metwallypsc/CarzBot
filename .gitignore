@@ -2,6 +2,7 @@
 
 # dependencies
 /node_modules
+/.venv
 /.pnp
 .pnp.*
 .yarn/*
@@ -45,3 +46,22 @@ next-env.d.ts
 
 .vercel
 .env*
+
+# local research artifacts
+/data_engine/__pycache__/
+/data_engine/*.sqlite3
+/data_engine/raw/
+/data_engine/research_claims.csv
+
+!.env.example
+/data_engine/**/__pycache__/
+/data_engine/releases/
+/playwright-report/
+/test-results/
+.neon
+*.zip
+*.sqlite
+*.sqlite3
+/data_engine/community/
+/qa-local/
+/scripts/__pycache__/
