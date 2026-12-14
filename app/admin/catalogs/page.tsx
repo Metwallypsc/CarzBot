@@ -1,0 +1,5 @@
+import {requireStaff} from "@/lib/auth-guard";
+import {sqlClient} from "@/db";
+export default async function CatalogAdmin(){await requireStaff();const rows=await sqlClient`SELECT r.sha,r.created_at,count(c.id)::int AS claims,coalesce(a.sha=r.sha,false) AS active FROM carzbot_catalog.releases r LEFT JOIN carzbot_catalog.claims c ON c.sha=r.sha LEFT JOIN carzbot_catalog.active_release a ON a.slot=1 GROUP BY r.sha,r.created_at,a.sha ORDER BY r.created_at DESC LIMIT 100`;
+ return <section className="space-y-5"><h1 className="text-2xl font-bold">إصدارات الكتالوجات</h1><p>عرض فقط. الاستيراد والتفعيل يتمان من أدوات النشر بعد مراجعة المصدر والتوافق، وليس من لوحة الإدارة العامة.</p>{!rows.length&&<p>لا توجد إصدارات مستوردة.</p>}{rows.map(r=><article key={String(r.sha)} className="rounded-xl border p-4"><p className="font-medium">{r.active?"نشط":"غير نشط"} · {String(r.claims)} سجل</p><p className="mt-2 break-all font-mono text-xs" dir="ltr">{String(r.sha)}</p><p className="text-sm text-muted-foreground">{String(r.created_at)}</p></article>)}</section>;
+}

@@ -17,7 +17,7 @@ export default function LoginPage() {
     <div className="flex min-h-full flex-1 items-center justify-center p-6">
       <Card className="w-full max-w-sm">
         <CardHeader>
-          <CardTitle>VGV — تسجيل الدخول للوحة التحكم</CardTitle>
+          <CardTitle>CarzBot — تسجيل الدخول للوحة التحكم</CardTitle>
         </CardHeader>
         <CardContent>
           <form action={formAction} className="flex flex-col gap-4">
