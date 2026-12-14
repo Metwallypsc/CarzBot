@@ -53,7 +53,9 @@ async function main() {
 
   const sql = neon(process.env.DATABASE_URL);
   const dir = path.join(__dirname, "..", "sql", stage);
-  const files = readdirSync(dir).filter((f) => f.endsWith(".sql")).sort();
+  // Optional 3rd argument restricts the run to files whose name contains it (e.g. `post 0010`), so a single additive migration can be applied alone.
+  const only = process.argv[3];
+  const files = readdirSync(dir).filter((f) => f.endsWith(".sql") && (!only || f.includes(only))).sort();
 
   for (const file of files) {
     const contents = readFileSync(path.join(dir, file), "utf8");
