@@ -65,3 +65,9 @@ next-env.d.ts
 /data_engine/community/
 /qa-local/
 /scripts/__pycache__/
+# Private workspace and generated diagnostics
+/data_engine/
+*.log
+*.har
+*.trace
+*.bak

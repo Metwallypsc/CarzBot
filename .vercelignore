@@ -1,0 +1,11 @@
+.env*
+data_engine/
+qa-local/
+*.log
+*.zip
+*.sqlite*
+test-results/
+playwright-report/
+coverage/
+*.tsbuildinfo
+.venv/
