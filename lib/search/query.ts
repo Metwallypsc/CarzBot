@@ -1,7 +1,7 @@
 import "server-only";
 import { eq, inArray, sql } from "drizzle-orm";
 import { db } from "@/db";
-import { parts, partCategories, partAlternatives, supplierParts, suppliers, partSynonyms } from "@/db/schema";
+import { parts, partCategories, partAlternatives, supplierParts, suppliers, partSynonyms, partCompatibility } from "@/db/schema";
 import { normalizeArabic } from "./normalize";
 import { stripStopwords } from "./stopwords";
 
@@ -33,6 +33,9 @@ export type SearchedPart = {
     slug: string;
     nameAr: string;
     relationshipType: "oem_aftermarket" | "equivalent" | "cross_reference";
+    confidence: string | null;
+    evidenceRefs: string | null;
+    notes: string | null;
   }[];
   suppliers: {
     id: number;
@@ -63,13 +66,15 @@ async function findMatchingSynonyms(normalizedQuery: string) {
 async function findCandidatePartIds(
   rawQuery: string,
   synonymTerms: string[],
-  synonymPartIds: number[]
+  synonymPartIds: number[],
+  modelId?: number
 ): Promise<number[]> {
   const orConditions = [
     sql`${parts.searchVector} @@ websearch_to_tsquery('simple', normalize_arabic(${rawQuery}))`,
     sql`similarity(${parts.nameAr}, ${rawQuery}) > ${TRIGRAM_THRESHOLD}`,
     sql`word_similarity(${parts.nameAr}, ${rawQuery}) > ${WORD_SIMILARITY_THRESHOLD}`,
-    sql`${parts.oemNumber} ILIKE ${"%" + rawQuery + "%"}`,
+    sql`nullif(upper(regexp_replace(coalesce(${parts.oemNumber}, ''), '[[:space:]-]+', '', 'g')), '') = ${rawQuery.replace(/[\s-]+/g, "").toUpperCase()}`,
+    sql`strpos(lower(coalesce(${parts.oemNumber}, '')), lower(${rawQuery})) > 0`,
   ];
 
   // websearch_to_tsquery above is AND-based, so a natural-language question
@@ -80,13 +85,12 @@ async function findCandidatePartIds(
   // drag in an unrelated part.
   const significantWords = stripStopwords(rawQuery)
     .split(/\s+/)
-    .map((w) => w.replace(/[&|!():*'?؟]/g, ""))
+    .map((w) => w.replace(/[^\p{L}\p{N}]/gu, ""))
     .filter((w) => w.length > 1);
   if (significantWords.length > 0) {
-    const orTsQuery = significantWords.join(" | ");
     orConditions.push(
       sql`ts_rank(ARRAY[0,0,0,1]::float4[], ${parts.searchVector},
-            to_tsquery('simple', normalize_arabic(${orTsQuery})), 1) > 0`
+            websearch_to_tsquery('simple', normalize_arabic(${significantWords.join(' OR ')})), 1) > 0`
     );
   }
   for (const term of synonymTerms) {
@@ -102,9 +106,9 @@ async function findCandidatePartIds(
   const rows = await db
     .select({ id: parts.id })
     .from(parts)
-    .where(sql`${parts.status} = 'active' AND (${sql.join(orConditions, sql` OR `)})`)
+    .where(sql`${parts.status} = 'active' AND (${sql.join(orConditions, sql` OR `)}) ${modelId ? sql`AND EXISTS (SELECT 1 FROM ${partCompatibility} WHERE ${partCompatibility.partId} = ${parts.id} AND ${partCompatibility.modelId} = ${modelId})` : sql``}`)
     .orderBy(
-      sql`${rankExpr} DESC, similarity(${parts.nameAr}, ${rawQuery}) DESC,
+      sql`(nullif(upper(regexp_replace(coalesce(${parts.oemNumber}, ''), '[[:space:]-]+', '', 'g')), '') = ${rawQuery.replace(/[\s-]+/g, "").toUpperCase()}) DESC, ${rankExpr} DESC, similarity(${parts.nameAr}, ${rawQuery}) DESC,
           word_similarity(${parts.nameAr}, ${rawQuery}) DESC`
     )
     .limit(MAX_RESULTS);
@@ -112,7 +116,7 @@ async function findCandidatePartIds(
   return rows.map((r) => r.id);
 }
 
-export async function searchParts(rawQueryInput: string): Promise<SearchedPart[]> {
+export async function searchParts(rawQueryInput: string, modelId?: number): Promise<SearchedPart[]> {
   const rawQuery = rawQueryInput.trim();
   if (!rawQuery) return [];
 
@@ -123,7 +127,7 @@ export async function searchParts(rawQueryInput: string): Promise<SearchedPart[]
     .map((s) => s.canonicalPartId)
     .filter((id): id is number => id !== null);
 
-  const partIds = await findCandidatePartIds(rawQuery, synonymTerms, synonymPartIds);
+  const partIds = await findCandidatePartIds(rawQuery, synonymTerms, synonymPartIds, modelId);
   if (partIds.length === 0) return [];
 
   const [rows, altForward, altReverse, supplierRows] = await Promise.all([
@@ -147,10 +151,13 @@ export async function searchParts(rawQueryInput: string): Promise<SearchedPart[]
         altSlug: parts.slug,
         altNameAr: parts.nameAr,
         relationshipType: partAlternatives.relationshipType,
+        confidence: partAlternatives.confidence,
+        evidenceRefs: partAlternatives.evidenceRefs,
+        notes: partAlternatives.notes,
       })
       .from(partAlternatives)
       .innerJoin(parts, eq(partAlternatives.alternativePartId, parts.id))
-      .where(inArray(partAlternatives.partId, partIds)),
+      .where(sql`${inArray(partAlternatives.partId, partIds)} AND ${parts.status} = 'active'`),
     // part_alternatives stores one directional row per pair, so alternatives
     // must be looked up from both sides to appear symmetric to the user.
     db
@@ -160,10 +167,13 @@ export async function searchParts(rawQueryInput: string): Promise<SearchedPart[]
         altSlug: parts.slug,
         altNameAr: parts.nameAr,
         relationshipType: partAlternatives.relationshipType,
+        confidence: partAlternatives.confidence,
+        evidenceRefs: partAlternatives.evidenceRefs,
+        notes: partAlternatives.notes,
       })
       .from(partAlternatives)
       .innerJoin(parts, eq(partAlternatives.partId, parts.id))
-      .where(inArray(partAlternatives.alternativePartId, partIds)),
+      .where(sql`${inArray(partAlternatives.alternativePartId, partIds)} AND ${parts.status} = 'active' AND ${partAlternatives.relationshipType} = 'equivalent'`),
     db
       .select({
         partId: supplierParts.partId,
@@ -195,6 +205,9 @@ export async function searchParts(rawQueryInput: string): Promise<SearchedPart[]
           slug: a.altSlug,
           nameAr: a.altNameAr,
           relationshipType: a.relationshipType,
+          confidence: a.confidence,
+          evidenceRefs: a.evidenceRefs,
+          notes: a.notes,
         })),
       suppliers: supplierRows
         .filter((s) => s.partId === part.id)

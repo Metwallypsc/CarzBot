@@ -1,0 +1,218 @@
+// Deterministic intent extraction: identifiers are internal, ordinary queries need no OEM.
+import { normalizeArabic } from './normalize';
+export const CATEGORY: Record<string, {label:string; aliases:string[]}> = {
+  drive_belt_tensioner:{label:'شداد سير',aliases:['شداد سير','شداد السير','شداد سير المجموعة','drive belt tensioner','belt tensioner']},
+  drain_plug_seal:{label:'وردة طبة الزيت',aliases:['وردة طبة الزيت','وردة طبة زيت','جوان طبة الزيت','واشر طبة الزيت','drain plug washer','drain plug seal','drain bolt washer']},
+  drain_plug:{label:'طبة زيت',aliases:['طبة زيت','طبة الزيت','مسمار تصريف الزيت','oil drain plug','drain plug','drain bolt']},
+  clutch_disc:{label:'ديسك دبرياج',aliases:['ديسك دبرياج','اسطوانة دبرياج','clutch disc','clutch plate']},
+  air_filter:{label:'فلتر هواء',aliases:['فلتر هوا','فلتر هواء','فلتر الهواء','air filter','air cleaner','engine air filter','airfilter','فلتر هواء المحرك','فلتر هواء موتور','filter هوا','filter هواء','فلتر الهوا','فلتر الهواء للموتور','فلتر هوا موتور']},
+  oil_filter:{label:'فلتر زيت',aliases:['فلتر زيت','فلتر الزيت','oil filter','oilfilter','فلتر زيت موتور','فلتر زيت المحرك','filter زيت']},
+  cabin_filter:{label:'فلتر تكييف',aliases:['فلتر تكييف','فلتر التكييف','فلتر مكيف','فلتر صالون','cabin filter','cabin air filter','ac filter','فلتر الكابينة','فلتر كابينه','filter تكييف','فلتر تكييف الصالون','فلتر التكيف','فلتر تكيف','pollen filter']},
+  fuel_filter:{label:'فلتر بنزين',aliases:['فلتر بنزين','فلتر البنزين','فلتر وقود','fuel filter']},
+  fuel_pump:{label:'طرمبة بنزين',aliases:['طرمبة بنزين','طرمبة البنزين','طلمبة بنزين','طلمبة البنزين','طلمبة وقود','مضخة بنزين','مضخة الوقود','fuel pump']},
+  spark_plug:{label:'بوجيهات',aliases:['بوجيه','بوجيهات','بوجي','بواجي','شمعة احتراق','spark plug','spark plugs']},
+  wiper:{label:'مساحات',aliases:['مساحة','مساحات','مساحات زجاج','wiper','wiper blade']},
+  airbag_cover:{label:'غطاء إيرباج',aliases:['غطاء ايربا','غطاء ايرباج','غطاء ايرباق','غطا ايرباج','غطا ايربا','غطاء وسادة هوائية','airbag cover','air bag cover','غطاء اير باغ']},
+  airbag_module:{label:'وحدة إيرباج',aliases:['وحدة ايرباج','وحدة الايرباج','كمبيوتر ايرباج','وحدة وسادة هوائية','airbag module','air bag module']},
+  brake_pad:{label:'تيل فرامل',aliases:['تيل فرامل','تيل الفرامل','تيل','brake pads','brake pad']},
+  brake_disc:{label:'طنابير',aliases:['طنابير','طنبورة','طنبوره','brake disc','brake rotor']},
+  shock_absorber:{label:'مساعدين',aliases:['مساعدين','مساعد','shock absorber','strut']},
+  control_arm:{label:'مقصات',aliases:['مقص امامي','مقصات امامية','مقصات','مقص','front control arm','control arm']},
+  tie_rod:{label:'طرف دركسيون',aliases:['طرف دركسيون','تي رود','تي رود امامي','tie rod','track rod']},
+  belt:{label:'سير',aliases:['سير كاتينة','سير مجموعة','سير','timing belt','drive belt']},
+  radiator:{label:'ردياتير',aliases:['ردياتير','ردياتر','رادياتير','رديتر','radiator']},
+  intercooler:{label:'مبرد هواء الشحن',aliases:['انتركولر','انتر كولر','مبرد هواء الشحن','مبرد هواء التيربو','intercooler']},
+  cooling_fan:{label:'مروحة تبريد',aliases:['مروحة تبريد','مروحة الردياتير','مروحة ردياتير','cooling fan','radiator fan']},
+  headlamp:{label:'فانوس أمامي',aliases:['فانوس','فانوس امامي','فانوس قدامي','فانوس قدام','كشاف امامي','headlight','headlamp']},
+  tail_lamp:{label:'فانوس خلفي',aliases:['فانوس خلفي','فانوس ورا','كشاف خلفي','tail lamp','tail light']},
+  bumper:{label:'إكصدام',aliases:['اكصدام','اكصدام امامي','اكصدام خلفي','bumper']},
+  door_assembly:{label:'باب سيارة',aliases:['باب امامي','باب خلفي','باب عربيه','تجميعة باب','door assembly','car door']},
+  oil_pump:{label:'طرمبة زيت',aliases:['طرمبة زيت','طرمبة الزيت','طلمبة زيت','طلمبة الزيت','مضخة الزيت','مضخة زيت','oil pump']},
+  auxiliary_water_pump:{label:'طرمبة مياه إضافية',aliases:['طرمبة مياه اضافية','طرمبة مياه كهرباء','طلمبة مياه اضافية','auxiliary water pump','electric water pump']},
+  daytime_running_light:{label:'إضاءة نهارية',aliases:['نور نهاري','ليد نهاري','اضاءة نهارية','daytime running light','drl']},
+  fender:{label:'رفرف',aliases:['رفرف','رفرف امامي','رفرف خلفي','fender']},
+  water_pump:{label:'طرمبة مياه',aliases:['طرمبة مياه','طرمبة ميه','طلمبة مياه','طلمبة مية','طرمبة مية','طلمبة الميه','طرمبة الميه','مضخة مياه','water pump']},
+  oxygen_sensor:{label:'حساس أكسجين',aliases:['حساس اكسجين','حساس شكمان','oxygen sensor','o2 sensor']},
+  alternator:{label:'دينامو',aliases:['دينامو','مولد شحن','alternator']},
+  starter:{label:'مارش',aliases:['مارش','بادئ حركة','starter motor','starter']},
+  ignition_coil:{label:'بوبينة',aliases:['بوبينة','كويل','ignition coil']},
+  condenser:{label:'مكثف تكييف',aliases:['مكثف تكييف','كوندنسر','كندينسر','ac condenser','condenser']},
+  ac_compressor:{label:'كمبروسر تكييف',aliases:['كمبروسر تكييف','ضاغط تكييف','ac compressor','air conditioning compressor']},
+  clutch_kit:{label:'طقم دبرياج',aliases:['طقم دبرياج','دبرياج','clutch kit','clutch assembly']},
+  battery:{label:'بطارية',aliases:['بطارية','battery','starter battery']},
+  thermostat:{label:'ثرموستات',aliases:['ثرموستات','ترموستات','thermostat']},
+  head_gasket:{label:'جوان وش',aliases:['جوان وش','جوان راس','جوان الوش','head gasket','cylinder head gasket']},
+  piston_ring:{label:'شنابر',aliases:['شنابر','شنبر','سيجمان','piston ring','piston rings']},
+};
+const brands:Record<string,string[]>={
+ Changan:['شانجان'],BAIC:['بايك'],JAC:['جاك'],GAC:['جي ايه سي'],DFSK:['دي اف اس كي'],
+ 'Great Wall':['جريت وول','جريت وال'],Hongqi:['هونشي'],Maxus:['ماكسوس'],Wuling:['وولينج'],
+ ORA:['اورا'],Buick:['بويك'],BMW:['بي ام دبليو'],Lexus:['لكزس'],Opel:['اوبل'],'Mercedes-Benz':['مرسيدس','mercedes'],Mazda:['مازدا'],Mitsubishi:['ميتسوبيشي','متسوبيشي'],Suzuki:['سوزوكي'],Fiat:['فيات'],Jeep:['جيب'],Jetour:['جيتور','جيتور مصر','جي تور','jetour'],Chery:['شيري','شيري مصر','chery','sherry'],VGV:['فيجي في','في جي في','ڤي جي ڤي','vgv'],Volkswagen:['فولكس فاجن','فولكس واجن','فولكس','volkswagen','vw'],Skoda:['سكودا','skoda','škoda'],Audi:['اودي','audi'],SEAT:['سيات','seat'],Ford:['فورد','ford'],MG:['ام جي','mg','امجي'],OMODA:['اومودا','omoda'],JAECOO:['جايكو','جيكو','jaecoo'],EXEED:['اكسيد','exeed'],CUPRA:['كوبرا','cupra'],Toyota:['تويوتا','toyota'],Hyundai:['هيونداي','hyundai'],Kia:['كيا','kia'],Nissan:['نيسان','nissan'],Renault:['رينو','renault'],Chevrolet:['شيفروليه','chevrolet'],BYD:['بي واي دي','byd'],Geely:['جيلي','geely'],Haval:['هافال','haval'],Peugeot:['بيجو','peugeot'],Honda:['هوندا','honda']};
+const modelAliases:Record<string,string[]>={
+ r1:['ار 1','black cat'],r2:['ار 2','white cat'],
+ 'mg 5':['mg5','ام جي 5','امجي 5'],'mg 6':['mg6','ام جي 6','امجي 6'],rx5:['rx 5','ار اكس 5','ار اكس٥'],'rx5 plus':['ار اكس 5 بلس','rx5 بلس'],
+ kodiaq:['كودياك'],karoq:['كاروك'],scala:['سكالا'],superb:['سوبيرب'],verso:['فيرسو'],'tiguan allspace':['تيجوان اول سبيس'],j2:['جي 2'],
+ 'arrizo 6 pro':['اريزو 6 برو','اريزو6 برو','arrizo6 pro'],coolray:['كول راي','كولراي'],okavango:['اوكافانجو'],
+ 'arrizo 7':['اريزو 7','اريزو7','arrizo7'],'arrizo 8':['اريزو 8','اريزو8','arrizo8'],'arrizo 6':['اريزو 6','اريزو6','arrizo6'],
+ 'tiggo 4 pro':['تيجو 4 برو'],'tiggo 7 pro max':['تيجو 7 برو ماكس'],'tiggo 8 pro max':['تيجو 8 برو ماكس'],'tiggo 8 pro':['تيجو 8 برو'],
+ 'x90 plus':['اكس 90 بلس','x90 بلس','x90plus'],x90:['اكس 90'],zs:['زد اس','زي اس','زد إس'],routan:['روتان'],one:['وان'],
+ 'c max ii grand c max':['c max ii','c max 2','سي ماكس 2'], 'fiesta mx':['fiesta mx'],
+ corolla:['كورولا','كورلا','كرولا'],'corolla cross':['كورولا كروس'],camry:['كامري'],rav4:['راف 4','راف فور'],yaris:['يارس'],prius:['بريوس'],
+ tucson:['توسان'],elantra:['النترا','الينترا'],accent:['اكسنت'],sonata:['سوناتا'],sportage:['سبورتاج'],rio:['ريو'],cerato:['سيراتو'],optima:['اوبتيما'],
+ civic:['سيفيك'],accord:['اكورد'],'cr v':['سي ار في','crv'],sentra:['سنترا'],sunny:['صني'],altima:['التيما'],focus:['فوكس'],fusion:['فيوجن'],mustang:['موستانج'],
+ jetta:['جيتا'],passat:['باسات'],tiguan:['تيجوان'],polo:['بولو'],cruze:['كروز'],malibu:['ماليبو'],lancer:['لانسر'],swift:['سويفت'],
+ dashing:['داشينج','داشينغ','داشينچ','dasheng','dashing'], 'arrizo 5':['اريزو 5','اريزو5','ارزو 5','arrizo 5','arrizo5'], 'arrizo 6 gt':['اريزو 6 gt','اريزو 6 جي تي','arrizo 6 gt'], 'x70 plus':['اكس 70 بلس','x70 بلس','اكس70 بلس','x 70 plus','x70 plus','x70plus'], 'x70 pro':['اكس 70 برو','x70 برو','اكس70 برو','x70 pro','x70pro'],x70:['اكس 70','اكس70','x 70','x70'], 'u70 pro plus':['u70pro plus','u70 pro plus','يو 70 برو بلس'], 'u70 pro':['u70pro','u70 pro','u70 برو','يو 70 برو'],u70:['u70','يو 70'], 'u75 plus':['u75 plus','u75plus','u75 بلس','يو 75 بلس'],u75:['u75','يو 75'],vx7:['vx7','في اكس 7'], 'octavia iii':['اوكتافيا a7','اوكتافيا ايه 7','octavia a7','octavia iii'], 'golf vii':['جولف 7','جولف vii','جولف','golf 7','golf vii','golf'], 'tiggo 7 plus':['تيجو 7 بلس','tiggo 7 plus'],'tiggo 7 pro':['تيجو 7 برو','tiggo 7 pro'],'tiggo 7':['تيجو 7','تيجو7','tiggo 7'], 'tiggo 8 plus':['تيجو 8 بلس','tiggo 8 plus'],'tiggo 8':['تيجو 8','تيجو8','tiggo 8'],c5:['c5','سي 5'], 'fiesta vi':['fiesta vi','fiesta mk vii','فيستا 6','فيستا vi']};
+export const norm=(s:string)=>normalizeArabic(s.normalize('NFKC')).replace(/[^\p{L}\p{N}]+/gu,' ').trim().replace(/\s+/g,' ');
+const has=(s:string,p:string)=>` ${s} `.includes(` ${p} `);
+const best=(s:string,items:{key:string;phrase:string}[])=>items.filter(x=>has(s,x.phrase)).sort((a,b)=>b.phrase.length-a.phrase.length)[0];
+export type VehicleName={brand:string;model:string};
+export type Intent={chooseFilter?:boolean;catalogEmpty?:boolean;undatedCount?:number;requestedYears?:number[];side?:'left'|'right'|null;generation?:string|null;vehicleInfo?:import('./vehicle-types').VehicleInfo;compareWith?: {side?:'left'|'right'|null;generation?:string|null;brand:string;model:string;year:number|null;engineCode:string|null;engineHint:string|null};brand:string|null;model:string|null;year:number|null;engineCode:string|null;engineHint:string|null;category:string|null;exactNumber:string|null;mode:'part'|'vehicle'|'identifier'|'unknown';unresolvedVehicle:boolean;alternatives:boolean;hasUnknownTerms?:boolean;clarification:'model'|'variant'|'engine'|null;vehicleOptions:string[]};
+export const knownModels=new Map(Object.entries(modelAliases).flatMap(([key,v])=>[key,...v].map(a=>[norm(a),key] as const)));
+export const knownBrands=new Map(Object.entries(brands).flatMap(([key,v])=>[key,...v].map(a=>[norm(a),key] as const)));
+export function canonicalModel(value:string){if(/^fiesta \(mx\)$/i.test(value))return 'fiesta mx';const t=norm(value.replace(/\s*\([^)]*\)\s*$/u,''));const key=knownModels.get(t);if(t==='dasheng dashing')return 'dashing';if(t==='fiesta vi fiesta mk vii')return 'fiesta vi';return key??t;}
+export function canonicalBrand(value:string){const t=norm(value);return knownBrands.get(t)??value;}
+// Filter the larger vehicle index before expanding aliases and scoring matches.
+export function nameSelector(vehicles:VehicleName[]){
+ const index=vehicles.map(v=>{
+   const brand=canonicalBrand(v.brand), model=canonicalModel(v.model);
+   return {v,brand,brandText:norm(brand),terms:[v.model,model,...(modelAliases[model]??[])].map(norm)};
+ });
+ return (raw:string)=>{
+   const text=queryText(raw);
+   const active=new Set(Array.from(knownBrands).filter(([term])=>has(text,term)).map(([,brand])=>brand));
+   return index.filter(({brand,brandText,terms})=>active.has(brand)||has(text,brandText)||
+     terms.some(t=>t.length>=2&&!/^\d+$/.test(t)&&has(text,t))).map(x=>x.v);
+ };
+}
+export function queryText(raw:string){
+ return norm(raw.replace(/((?:x|اكس)\s*(?:70|90|٧٠|٩٠))\s*\+(?=\s|$)/giu,'$1 plus').replace(/((?:u|يو)\s*(?:75|٧٥))\s*\+(?=\s|$)/giu,'$1 plus'))
+ // Avoid interpreting AC as the vehicle make inside a part name.
+ .replace(/(^| )a ?c compressor(?= |$)/gu,'$1air conditioning compressor')
+ .replace(/(^| )(?:فلتر|فيلتر|الفلتر|فلاتر|الفلاتر|filter|filters|fliter|filtre)\s+(?:air|هوا|هواء|الهوا|الهواء)(?:\s+(?:الموتور|المحرك|موتور))?(?= |$)/gu,'$1air filter')
+ .replace(/(^| )(?:فلتر|فيلتر|الفلتر|فلاتر|الفلاتر|filter|filters|fliter|filtre)\s+(?:oil|زيت|الزيت)(?:\s+(?:موتور|المحرك))?(?= |$)/gu,'$1oil filter')
+ .replace(/(^| )(?:فلتر|فيلتر|الفلتر|فلاتر|الفلاتر|filter|filters|fliter|filtre)\s+(?:cabin|ac|تكييف|التكييف|تكيف|مكيف|صالون)(?:\s+الصالون)?(?= |$)/gu,'$1cabin filter')
+ .replace(/(^| )(?:فلتر|فيلتر|الفلتر|فلاتر|الفلاتر|filter|filters|fliter|filtre)\s+(?:fuel|بنزين|البنزين|وقود|الوقود)(?= |$)/gu,'$1fuel filter')
+ .replace(/(^| )(oil|air|cabin|fuel) (?:fliter|filters|filtre|filer|فلتر)(?= |$)/gu,'$1$2 filter')
+ .replace(/(^| )(?:فيلتر|الفلتر|فلاتر|الفلاتر|filters|fliter|filtre)(?= |$)/gu,'$1filter')
+ .replace(/(^| )a ?c filter(?= |$)/gu,'$1cabin filter')
+ .replace(/(^| )(?:mgone|امجي وان|ام جي وان)(?= |$)/gu,'$1mg one')
+ .replace(/(^| )(?:vgv|في جي في|ڤي جي ڤي)\s*(?:يو|u)?\s*75\s*(?:بلس|plus)(?= |$)/gu,'$1vgv u75 plus')
+ .replace(/(^| )(?:jetour|جيتور|جتور)\s*(?:اكس|x)\s*(70|90)(?= |$|plus|pro|بلس)/gu,'$1jetour x$2 ')
+ .replace(/(^| )(?:x|اكس)\s*(70|90)\s*(?:plus|بلس)(?= |$)/gu,'$1x$2 plus')
+ .replace(/(^| )(?:x|اكس)\s*(70|90)\s*(?:pro|برو)(?= |$)/gu,'$1x$2 pro')
+ .replace(/(^| )(?:v g v|في جي في|ڤي جي ڤي)(?= |$)/gu,'$1vgv')
+ .replace(/(^| )mg350(?= |$)/gu,'$1mg 350')
+ .replace(/(^| )(?:mg|ام جي|امجي)\s*1(?! \d(?:l|t)?(?: |$))(?= |$)/gu,'$1mg one')
+ .replace(/(^| )(?:يو|u)\s*75(?:\s*(?:plus|بلس))(?= |$)/gu,'$1u75 plus')
+ .replace(/(^| )vgv\s*u75(plus)?(?= |$)/gu,(_,prefix,plus)=>prefix+'vgv u75'+(plus?' plus':''))
+ .replace(/(^| )(?:جيتورر|جتور|چيتور|jetor|jetuor)(?= |$)/gu,'$1jetour')
+ .replace(/(^| )(?:داشنج|داشينق|داشينجج|داشينح|dashign)(?= |$)/gu,'$1dashing')
+ .replace(/(^| )(?:كرولا|كورلا|corola|corrolla)(?= |$)/gu,'$1corolla')
+ .replace(/(^| )فلتر(?:الهوا|هوا)(?= |$)/gu,'$1فلتر هوا')
+ .replace(/(^| )ل(?:ل)?(?=جيتور|شيري|سكودا|فولكس|داشينج|عربيه|vgv|jetour|chery|تويوتا|كورولا|هيونداي|كيا|فورد|هوندا|ام جي|نيسان|توسان|النترا|جولف|في جي في|ڤي جي ڤي|امجي|mg|chery)/gu,'$1').trim().replace(/\s+/g,' ');
+}
+export function parseIntent(raw:string,vehicles:VehicleName[]):Intent {
+ const original=queryText(raw);
+ const generation=original.match(/\b(?:e18|e14|e15|md|ad|5n|ad1|ax1|bd)\b/i)?.[0]??null;
+ const text=generation?original.split(' ').filter(word=>word!==generation).join(' '):original;
+ const brandHints=Object.entries(brands).flatMap(([key,v])=>[key,...v].map(a=>({key,phrase:norm(a)})));
+ for(const brand of new Set(vehicles.map(v=>v.brand))) {
+   const phrase=norm(brand);
+   if(!knownBrands.has(phrase)&&phrase.length>1&&has(text,phrase))brandHints.push({key:brand,phrase});
+ }
+ const multipleBrands=new Set(brandHints.filter(b=>has(text,b.phrase)).map(b=>b.key)).size>1;
+ const cat=best(text,Object.entries(CATEGORY).flatMap(([key,v])=>v.aliases.map(a=>({key,phrase:norm(a)}))));
+ const sides=[['left','شمال','يسار','الشمال','اليسار','ايسر','الايسر','ناحيه الشمال'],['right','يمين','اليمين','ايمن','الايمن','ناحيه اليمين']].map(group=>best(text,group.map(phrase=>({key:group[0],phrase})))) .filter(Boolean);
+ const side=sides[0]?.key as 'left'|'right'|undefined;
+ const brandMatch=best(text,brandHints);
+ const options=vehicles.filter(v=>!brandMatch||canonicalBrand(v.brand)===brandMatch.key);
+ const matches=options.flatMap(v=>{const key=canonicalBrand(v.brand)==='MG'&&/^[56]$/.test(v.model)?'mg '+v.model:canonicalModel(v.model);return [v.model,key,...(modelAliases[key]??[])].map(a=>({key,phrase:norm(a),brand:canonicalBrand(v.brand)}));}).filter(x=>x.phrase.length>=2&&(brandMatch||!/^\d+$/.test(x.phrase))&&has(text,x.phrase)).sort((a,b)=>b.phrase.length-a.phrase.length);
+ const winner=matches[0];
+ const ambiguous=multipleBrands||!!winner&&matches.some(x=>x.brand!==winner.brand || (x.key!==winner.key&&!has(winner.phrase,x.phrase)));
+ const unclearG2=winner?.brand==='Jetour'&&has(text,'g2');
+ const genericGolf=winner?.key==='golf vii'&&['golf','جولف'].includes(winner.phrase)&&!has(text,'golf 7')&&!has(text,'golf vii')&&!has(text,'جولف 7')&&!has(text,'جولف vii');
+ const years=winner||brandMatch||(cat&&text.split(' ').filter(w=>!cat.phrase.split(' ').includes(w)).length===1)?[...new Set(text.split(' ').filter(t=>/^(?:19|20)\d{2}$/.test(t)))]:[];
+ const engineCode=(winner?text.match(/\b(?:1[zn]r fae|1[zn]r fe|g4nb b)\b/i)?.[0]?.replace(' ','-').toUpperCase():null)??text.match(/\b(?:sqr[a-z0-9]{4,}|tz180xs(?:62bz|002|007)|hy4c20b|tle4g15d|4j15t|15c4e|10e4e|15s4c|g4fg|g4na|g4nh|g4kd|d4fb|gw4g15|czda|czea|chpb|djva|cgva|f4j16|m8db|m8df|m9db|l3g|lfv)\b/i)?.[0].toUpperCase()
+   ?? (winner ? text.match(/\b(?:czca|cmba|cjza|cyvb|czpc|dkzc|dnnd|clha|cjsa|cjsb|chha|chhb|dgtd|dgta|crvc|crga|ddya|hxja|hxjb|cntc|cjxe|cpva|cxsa|cpvb)\b/i)?.[0].toUpperCase() : null) ?? null;
+ const engineHint=normalizeArabic(raw).match(/(?:^|\s)(\d[.,٫]\d(?:\s*(?:turbo|t|l|لتر|تيربو))?)(?=\s|$)/i)?.[1]??null;
+ const brand=brandMatch?.key??(!ambiguous&&!unclearG2?winner?.brand:null)??null;
+ const model=!ambiguous&&!unclearG2?winner?.key??null:null;
+ // Reject unrecognized residual terms rather than returning unrelated parts or a full vehicle list.
+ let residual=` ${text} `;
+ for(const p of [sides[0]?.phrase,cat?.phrase,brandMatch?.phrase,...matches.map(x=>x.phrase),...years,engineCode?norm(engineCode):null,engineHint?norm(engineHint):null].filter((p):p is string=>!!p).sort((a,b)=>b.length-a.length)){residual=residual.replace(` ${p} `,' ');}
+ const filler=new Set('قطع غيار قطعه قطع الغيار عربيه العربيه سياره السياره موديل الموديل سنه انتاج صنع رقم ممكن ينفع بتوع يركب للسياره للسيارة بتاعها ليه اللي عندكم عندك اشتري عايزه عاوزه محتاجه مشترك مشتركه مشتركين بديل بدايل بدائل البديل البدائل لها ليها بتاع بتاعه بتاعت بتاعتها ممكن اعرف عايز عاوز محتاج فين الاقي ابحث عن اريد ايه هل من فضلك لو سمحت معايا عندي ل لل في و او اوه مع ال parts spare for model year car vehicle related common shared alternative alternatives replacement please find i need want looking for engine code oem oe mpn original what which fits fit cars vehicles the as else go goes too same compatible with other interchangeable matches match cross reference is does can i use also share shares do between and to on بديله نفس بيركب تركب بتركب علي تاني تانيه كمان اي عربيات بتناسب يركبوا كده انهو ممكنه العربيات يناسب تنفع بين مشابهه متوافق متوافقه'.split(' ').map(norm));
+ const remaining=residual.trim().split(/\s+/).filter(w=>w&&!filler.has(w));
+ const hasUnknownTerms=remaining.length>0;
+ const chooseFilter=sides.length===0&&!cat&&remaining.length===1&&['filter','فلتر'].includes(remaining[0])&&!ambiguous&&!unclearG2&&!genericGolf&&years.length<=1;
+ const isCode=remaining.length>0&&remaining.every(w=>/^[a-z0-9./-]+$/i.test(w))&&remaining.some(w=>/\d/.test(w));
+ const exactNumber=isCode&&!unclearG2?remaining.join('').replace(/[^a-z0-9]/gi,'').toUpperCase():null;
+ const extra=isCode?[]:remaining;
+ const mode=exactNumber?'identifier':cat?'part':model&&!extra.length?'vehicle':'unknown';
+ const clarification=unclearG2?'model':genericGolf?'variant':brand&&!model?'model':null;
+ const vehicleOptions=unclearG2?['Jetour '+winner.key.toUpperCase()]:genericGolf?[...new Set(vehicles.filter(v=>canonicalBrand(v.brand)==='Volkswagen'&&canonicalModel(v.model)==='golf vii').map(v=>v.model)).values()].filter(v=>norm(v)!=="golf"):brand&&!model?[...new Set(vehicles.filter(v=>canonicalBrand(v.brand)===brand).map(v=>v.model))].slice(0,8):[];
+ return {chooseFilter,requestedYears:years.map(Number),brand,model,side:side??null,generation:generation?.toUpperCase()??null,hasUnknownTerms,year:years.length===1?Number(years[0]):null,engineCode,engineHint,category:cat?.key??null,exactNumber,mode,unresolvedVehicle:sides.length>1||!!(generation&&!model)||ambiguous||unclearG2||genericGolf||years.length>1||!!(brand&&!model)||(!model&&years.length>0)||!!(engineHint&&!model)||(!exactNumber&&!!cat&&extra.length>0),alternatives:/بديل|بدائل|بدايل|alternativ/i.test(text),clarification,vehicleOptions};
+}
+// The year picker must split the same two vehicles as the parser.
+export function comparisonParts(raw:string){
+ const text=raw.trim();
+ // Open-ended relationship questions request the other vehicles for one part.
+ if(/(?:بيركب|يركب|ينفع|بتركب|تركب)\s+عل[ىي]\s+(?:ايه|إيه|اي |إي |عربيات)/iu.test(text) ||
+    /^(?:what|which)\s+(?:other\s+)?(?:cars?|vehicles?)\s+(?:does|do|use|fit|share)/i.test(text)&&!/\s(?:and|vs\.?|versus|&)\s/i.test(text))return [text];
+ return text.replace(/^(?:قارن|مقارنه|مقارنة|compare)\s+/iu,'')
+   .replace(/\s+و(?=جيتور|شيري|ام جي|امجي|في جي في|تويوتا|mg\b|mg1\b|jetour|vgv|chery)/giu,' و ')
+   .split(/\s+(?:vs\.?|versus|مقابل|مع|and|&|و|ينفع على|يركب على|يركب علي|بيركب على|بيركب علي|fits|compatible with)\s+/iu);
+}
+// Explicit comparison only. Parse both sides independently to prevent crossing model/engine/year evidence.
+export function parseSearch(raw:string, vehicles:VehicleName[]): Intent {
+ const sides=comparisonParts(raw);
+ if(sides.length===1) return parseIntent(raw,vehicles);
+ // Questions such as "what fits ..." have no vehicle on the left.
+ const left=parseIntent(sides[0],vehicles);
+ if(sides.length===2 && !left.model && !/\s(?:vs\.?|versus|مقابل|مع|and|&|و)\s/iu.test(raw))return parseIntent(raw,vehicles);
+ const right=parseIntent(sides[1],vehicles);
+ const invalid={...left,unresolvedVehicle:true,clarification:null,vehicleOptions:[]};
+ // A bare second model after "and" could be a list. Require its make for implicit comparisons.
+ if(/\s(?:and|&|و)\s/iu.test(raw) && right.brand &&
+    ![right.brand,...(brands[right.brand]??[])].some(b=>has(queryText(sides[1]),norm(b))))return invalid;
+ if(sides.length!==2 || !left.model || !right.model || !right.brand || !left.brand ||
+   left.unresolvedVehicle || right.unresolvedVehicle || left.mode==='unknown' || right.mode==='unknown' ||
+   left.exactNumber || right.exactNumber ||
+   (left.category && right.category && left.category!==right.category)) return invalid;
+ return {...left,mode:left.category||right.category?'part':'vehicle',category:left.category??right.category,
+   compareWith:{side:right.side??left.side,generation:right.generation,brand:right.brand,model:right.model,year:right.year,engineCode:right.engineCode,engineHint:right.engineHint}};
+}
+
+export type Scope={position?:string|null;model_year?:number|null;generation?:string|null;brand?:unknown;model?:unknown;production_from?:unknown;production_to?:unknown;engine_code?:unknown;qualifier?:unknown};
+export function matchesDisplacement(description:string,hint:string|null){
+ if(!hint)return true;
+ const size=hint.replace(/[,٫]/g,'.').slice(0,3);
+ const listed=description.match(/(?:^|\s)(\d\.\d)(?=\s|$|l\b|t\b|tgdi\b)/i)?.[1];
+ return listed===size&&(!/(?:t|تيربو)/i.test(hint)||/\b(?:turbo|tgdi|t-gdi|tsi)\b|\d\s*t(?:gdi)?\b/i.test(description));
+}
+// Match only names explicitly listed in these source headings. Retain the full
+// heading on the application. Never generalize by prefix to a Pro or Max trim.
+const groupedModels:Record<string,string[]>={
+ 'Chery:tiggo 7 tiggo 7 plus pro':['tiggo 7','tiggo 7 plus'],
+ 'Chery:tiggo 8 tiggo 8 plus':['tiggo 8','tiggo 8 plus'],
+ 'Chery:arrizo 5 ex':['arrizo 5'],
+ 'Chery:arrizo 7 7e':['arrizo 7'],
+ 'OMODA:5 c5 5 pro':['c5','5 pro'],
+};
+export function groupIncludes(scope:Scope,model:string){
+ const group=canonicalBrand(String(scope.brand))+':'+canonicalModel(String(scope.model));
+ return groupedModels[group]?.includes(model)??false;
+}
+export function scopeMatches(scope:Scope,intent:Intent){
+ if(intent.unresolvedVehicle)return false;
+ if(intent.side&&!new RegExp('\\b'+intent.side+'\\b','i').test(String(scope.position??scope.qualifier??'')))return false;
+ if(intent.brand&&canonicalBrand(String(scope.brand??''))!==intent.brand)return false;
+ const model=scope.brand==='MG'&&/^[56]$/.test(String(scope.model))?'mg '+scope.model:canonicalModel(String(scope.model??''));
+ if(intent.model&&model!==intent.model&&!groupIncludes(scope,intent.model))return false;
+ if(intent.generation&&!scope.generation?.split('/').includes(intent.generation))return false;
+ if(!matchesDisplacement(String(scope.qualifier??''),intent.engineHint))return false;
+ if(intent.engineCode&&!String(scope.engine_code??'').toUpperCase().split(/[;,/\s]+/).includes(intent.engineCode))return false;
+ if(intent.year&&scope.model_year!=null)return scope.model_year===intent.year;
+ if(intent.year){const start=String(scope.production_from??'');const end=String(scope.production_to??'');if(!/^\d{4}/.test(start)||Number(start.slice(0,4))>intent.year||(/^\d{4}/.test(end)&&Number(end.slice(0,4))<intent.year))return false;}
+ return true;
+}
+export const numberKey=(n:unknown)=>String(n??'').replace(/[^a-z0-9]/gi,'').toUpperCase();
