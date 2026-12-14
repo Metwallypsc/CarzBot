@@ -12,7 +12,7 @@ The images are unchanged. Attribution and license links are also shown alongside
 
 ## December expansion
 
-The [photo manifest](../lib/search/vehicle-photos.json) links each Commons page and license. The originals were verified against Wikimedia SHA-1 values. Search shows the creator and license directly under each illustration.
+The [photo manifest](../src/lib/search/vehicle-photos.json) links each Commons page and license. The originals were verified against Wikimedia SHA-1 values. Search shows the creator and license directly under each illustration.
 
 | Model | Creator | License |
 | --- | --- | --- |

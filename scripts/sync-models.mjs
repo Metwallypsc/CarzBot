@@ -3,7 +3,7 @@ import {readFileSync,existsSync,mkdirSync,writeFileSync,renameSync} from 'node:f
 import {createHash} from 'node:crypto';
 import {parseEnv} from 'node:util';
 import {neon} from '@neondatabase/serverless';
-import {canonicalBrand,modelForMake,norm} from '../lib/search/intent.ts';
+import {canonicalBrand,modelForMake,norm} from '../src/lib/search/intent.ts';
 
 const args=new Set(process.argv.slice(2)), apply=args.has('--apply');
 const env=process.env;
@@ -143,7 +143,18 @@ async function persist(provider,input){
  }
  await sql.transaction(ops);
 }
-for(const [provider,read] of Object.entries({mg_egypt:egypt,vehiclesdb,vpic})){
+// A model may appear in a manufacturer's active catalog before a vehicle
+// directory lists it. Keep identity only, without inferring years or variants.
+async function catalogNames(){
+ const rows=await sql`SELECT DISTINCT c.claim->>'brand' AS brand,c.claim->>'model' AS model,c.source
+   FROM carzbot_catalog.claims c JOIN carzbot_catalog.active_release a USING(sha)
+   WHERE a.slot=1 AND c.kind='fitment' AND c.manufacturer='MANN-FILTER'
+   AND c.source LIKE 'https://www.mann-filter.com/%'`;
+ return rows.filter(r=>!r.model.includes('/')).map(r=>identity(r.brand,r.model,r.source));
+}
+const providers=args.has('--catalog-names')?{mann_filter:catalogNames}:{mg_egypt:egypt,vehiclesdb,vpic};
+if(args.has('--catalog-names')&&!apply)throw Error('Catalog identities require --apply on staging');
+for(const [provider,read] of Object.entries(providers)){
  if(args.has('--vehiclesdb-only')&&provider!=='vehiclesdb')continue;
  try{await persist(provider,await read())}
  catch(error){console.error(provider,'sync failed, last committed data preserved',error.code??error.name);process.exitCode=1}

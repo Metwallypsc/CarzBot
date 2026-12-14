@@ -1,6 +1,6 @@
 // Read-only environment check. Never print an origin, credential, or account.
 import {neon} from '@neondatabase/serverless';
-import {authOrigin,googleConfigured,emailTransportConfigured} from '../lib/auth-config.ts';
+import {authOrigin,googleConfigured,emailTransportConfigured} from '../src/lib/auth-config.ts';
 
 function check(name,value){
   console.log(value?'PASS':'FAIL',name);

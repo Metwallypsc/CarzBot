@@ -29,12 +29,20 @@ export function numberLinks(part:Product, products:Product[]):NumberLink[]{
   return links;
 }
 
+// Only use the same manufacturer, category and part number to locate
+// independent references. Applications stay with their original record.
+type Identity = Pick<Product,'category'|'manufacturer'|'mpn'>;
+export function sameProduct(a:Identity,b:Identity){
+  return !!a.manufacturer && a.manufacturer===b.manufacturer && a.category===b.category &&
+    !!numberKey(a.mpn) && numberKey(a.mpn)===numberKey(b.mpn);
+}
+
 export function connectResults(hits:SearchHit[],products:Product[],intent:Intent){
   if(intent.unresolvedVehicle||intent.mode==='unknown'||(!intent.brand&&!intent.exactNumber)||intent.side||intent.compareWith?.side)return;
   const byId=new Map(products.map(p=>['research:'+p.id,p]));
   if(!intent.compareWith){
     for(const hit of hits){
-      const p=byId.get(hit.id);
+      const p=hit.status==='published' ? products.find(candidate=>!candidate.supplier&&sameProduct(hit,candidate)) : byId.get(hit.id);
       if(!p)continue;
       const links=numberLinks(p,products);
       if(links.length)hit.numberLinks=links;

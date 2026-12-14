@@ -2,8 +2,8 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import postgres from 'postgres';
-import {activeCatalog,publishedHits} from '../lib/search/release-search.ts';
-import {parseSearch} from '../lib/search/intent.ts';
+import {activeCatalog,publishedHits} from '../src/lib/search/release-search.ts';
+import {parseSearch} from '../src/lib/search/intent.ts';
 
 const url=process.env.DATABASE_URL_UNPOOLED||process.env.DATABASE_URL;
 if(!/stag(ing|e)/i.test(process.env.NEON_BRANCH??'')||!url||!new URL(url).hostname.endsWith('.neon.tech'))

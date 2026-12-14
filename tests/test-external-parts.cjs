@@ -9,7 +9,7 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'carz-external-parts-'));
 
 async function main() {
   const local = path.join(root, 'node_modules', 'typescript', 'bin', 'tsc');
-  const args = ['--target','ES2022','--module','commonjs','--strict','--skipLibCheck','--outDir',tmp,'lib/search/intent.ts','lib/search/normalize.ts','lib/search/external-parts.ts'];
+  const args = ['--target','ES2022','--module','commonjs','--strict','--skipLibCheck','--outDir',tmp,'src/lib/search/intent.ts','src/lib/search/normalize.ts','src/lib/search/external-parts.ts'];
   if (fs.existsSync(local)) execFileSync(process.execPath,[local,...args],{cwd:root,stdio:'inherit'});
   else execFileSync('tsc',args,{cwd:root,stdio:'inherit',shell:process.platform==='win32'});
 

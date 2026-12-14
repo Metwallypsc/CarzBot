@@ -1,6 +1,6 @@
 import 'server-only';
 import { sqlClient } from '@/db';
-import {connectResults} from './connections';
+import {connectResults,sameProduct} from './connections';
 import {addTrustarHits, trustarIdentifier, trustarListings} from './trustar';
 import { discoverNames, oilLeads, vehicleInfo } from './discovery';
 import {attachOffers} from './offers';
@@ -40,7 +40,18 @@ export async function smartSearch(q:string, modelId:number|null, context?:Search
  const community=intent.mode==='unknown'||!/^VGV$/i.test(intent.brand??'')?[]:communityGroups(intent);  // separate private layer, VGV searches only
   if(intent.unresolvedVehicle||intent.mode==='unknown')return {intent,hits:[],externalEvidence:[],community};
  const hits=await publishedHits(sqlClient,catalog,intent);
- const combined=[...hits,...researchHits(products,intent).filter(r=>!hits.some(h=>h.id===r.id.slice(9))),...oilLeads(intent)];
+ const combined=[...hits];
+ for(const candidate of researchHits(products,intent)){
+   const published=hits.find(hit=>sameProduct(hit,candidate));
+   if(!published){combined.push(candidate);continue;}
+   // Preserve independent OE references in local preview only. Never merge
+   // preview fitments, years or engine evidence into the published product.
+   for(const link of candidate.shared??[]){
+     const links=published.shared??=[];
+     if(!links.some(r=>r.maker===link.maker&&numberKey(r.mpn)===numberKey(link.mpn)))links.push(link);
+   }
+ }
+ combined.push(...oilLeads(intent));
  addTrustarHits(combined,listings,intent,exact);
  connectResults(combined,[...products,...listings,...(exact&&!exact.fitments.length?[exact]:[])],intent);
  // Offer an explicit broader query when the only evidence lacks a year.

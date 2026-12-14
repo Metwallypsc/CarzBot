@@ -50,7 +50,7 @@ next-env.d.ts
 /data_engine/
 /playwright-report/
 /test-results/
-/qa-local/
+/.local/
 /.github/modernize/.runtime/
 __pycache__/
 .neon

@@ -1,6 +1,6 @@
 .env*
 data_engine/
-qa-local/
+.local/
 *.log
 *.zip
 *.sqlite*

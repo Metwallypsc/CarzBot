@@ -29,7 +29,7 @@ export function VehicleContext({vehicle,year,oil,onYear,requested=[]}:Props){
         </div>
         {!!vehicle.providers?.length&&<p className="text-xs leading-5 text-slate-600">
           {en?'Model name only. Check part fitment separately.':'المصادر دي بتأكد اسم الموديل بس. راجع توافق القطعة بشكل منفصل.'}{' '}
-          <bdi>{vehicle.providers.map(p=>p==='mg_egypt'?'MG Egypt':p==='vpic'?'NHTSA vPIC':'VehiclesDB').join(' · ')}</bdi>
+          <bdi>{vehicle.providers.map(p=>p==='mg_egypt'?'MG Egypt':p==='vpic'?'NHTSA vPIC':p==='mann_filter'?'MANN-FILTER':p==='vehiclesdb'?'VehiclesDB':p).join(' · ')}</bdi>
         </p>}
         {!!vehicle.providers?.length&&!!year&&<form action={changeSavedModel}>
           <input type="hidden" name="brand" value={brand}/><input type="hidden" name="model" value={model}/><input type="hidden" name="year" value={year}/>

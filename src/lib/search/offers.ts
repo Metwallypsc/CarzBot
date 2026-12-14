@@ -1,13 +1,15 @@
 import 'server-only';
 import {sqlClient} from '@/db';
 import {previewProducts} from './local-preview';
+import {sameProduct} from './connections';
 import {CATEGORY} from './intent';
 import {hiddenResearchCategory,type SearchHit} from './research-preview';
 
 export async function listOfferProducts(){
  const active=await sqlClient`SELECT DISTINCT product_id,manufacturer,mpn,category FROM carzbot_catalog.claims JOIN carzbot_catalog.active_release USING(sha) WHERE slot=1 AND kind='fitment' ORDER BY product_id LIMIT 500`;
- const published=active.map(p=>({id:String(p.product_id),name:[p.manufacturer,p.mpn,CATEGORY[String(p.category)]?.label].join(' · ')}));
- return [...published,...previewProducts().filter(p=>p.fitments.length&&!hiddenResearchCategory(p.category)&&CATEGORY[p.category])
+ const records=active.map(p=>({product_id:p.product_id,category:String(p.category),mpn:String(p.mpn),manufacturer:p.manufacturer?String(p.manufacturer):null}));
+ const published=records.map(p=>({id:String(p.product_id),name:[p.manufacturer,p.mpn,CATEGORY[String(p.category)]?.label].join(' · ')}));
+ return [...published,...previewProducts().filter(p=>p.fitments.length&&!records.some(r=>sameProduct(r,p))&&!hiddenResearchCategory(p.category)&&CATEGORY[p.category])
   .map(p=>({id:'research:'+p.id,name:[p.manufacturer??p.supplier,p.mpn,CATEGORY[p.category].label,'بحثي'].join(' · ')}))];
 }
 

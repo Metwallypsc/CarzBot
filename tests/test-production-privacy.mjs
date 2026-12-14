@@ -29,7 +29,7 @@ const base="http://localhost:"+port;
 process.env.AUTH_URL=base;
 const {default:next}=await import("next");
 const app=next({dev:false,hostname:"127.0.0.1",port});
-let guest;
+const guests=[];
 try {
   await app.prepare();
   server.on("request",app.getRequestHandler());
@@ -67,14 +67,23 @@ try {
   const search=(q,cookie="")=>fetch(base+"/api/search",{
     method:"POST",headers:{origin:base,cookie,"content-type":"application/json"},body:JSON.stringify({q})
   });
-  const boot=await search("boot");
-  assert.equal(boot.status,428);
-  const cookie=boot.headers.getSetCookie()[0].split(";")[0];
-  guest=cookie.split("=")[1].split(".")[0];
-  for (const q of ["MG","MG5 2022 air filter","فلتر هوا ام جي ٥ ٢٠٢٢","فلتر هوا VGV","C 32 061","oil filter Toyota Corolla 2020","WIX 51394XP","MG10604737","BKR6E","10344849","10073599","10209499"]) {
+  let cookie='',remaining=0;
+  async function query(q){
+    // Each simulated guest has the normal three-result budget.
+    if(!remaining){
+      const boot=await search('boot');
+      assert.equal(boot.status,428);
+      cookie=boot.headers.getSetCookie()[0].split(';')[0];
+      guests.push(cookie.split('=')[1].split('.')[0]);
+    }
     const res=await search(q,cookie);
-    assert.equal(res.status,200);
+    assert.equal(res.status,200,q);
     const body=await res.json();
+    remaining=body.remaining;
+    return body;
+  }
+  for (const q of ["MG","MG5 2022 air filter","فلتر هوا ام جي ٥ ٢٠٢٢","فلتر هوا VGV","C 32 061","oil filter Toyota Corolla 2020","WIX 51394XP","MG10604737","BKR6E","10344849","10073599","10209499"]) {
+    const body=await query(q);
     assert.deepEqual(body.community,[]);
     if(q==='MG')assert.ok(body.intent.vehicleOptions.includes('MG5'));
     if(q.includes('MG5')||q.includes('ام جي')){
@@ -89,6 +98,31 @@ try {
     }
     assert.ok(!body.intent.vehicleInfo?.generations?.length);
     assert.ok(body.hits.every(h=>h.status==="published"&&!h.id.startsWith("research:")));
+  }
+  if(process.env.CARZBOT_CATALOG_TEST==='1'){
+    assert.equal(publishedCatalog,'ready');
+    const check=async(q,expected)=>{
+      const body=await query(q);
+      assert.deepEqual(body.hits.map(h=>h.mpn).sort(),expected.sort(),q);
+      return body;
+    };
+    const vgv=await check('VGV U75 Plus 2022',['C 26 064','CUK 20 057']);
+    assert.ok(vgv.hits.find(h=>h.mpn==='C 26 064').related.some(v=>v.brand==='MG'&&v.from==='2021-12'));
+    await check('VGV U75 2022',['CUK 20 057']);
+    await check('VGV U75 Plus 2020',[]);
+    await check('فلتر هوا في جي في يو ٧٥ بلس ٢٠٢٢',['C 26 064']);
+    await check('فلتر هواء ام جي ٥ موتور ١٥٠٠ تيربو ٢٠٢٢',['C 27 083']);
+    await check('MG5 1.5L air filter 2022',['C 28 093','C 27 083']);
+    await check('MG5 15S4C air filter 2022',['C 28 093']);
+    await check('10487777',['C 28 093']);
+    await check('فلتر هوا جيتور اكس ٧٠ بلس ٢٠٢١',['C 32 061']);
+    const pair=await check('VGV U75 Plus 2022 vs MG1 2025',['C 26 064']);
+    assert.deepEqual(pair.hits[0].applications.map(a=>a.requestedYear),[2022,2025]);
+    assert.equal((await check('VGV U75 Plus 2022 vs MG1 2020',[])).hits.length,0);
+    const detail=await fetch(base+'/parts/mann%3Ac26064');
+    assert.equal(detail.status,200);
+    assert.ok((await detail.text()).includes('HY4C20B'));
+    console.log('PASS staging catalog, Arabic, years, engine variants, OE lookup and VGV to MG comparison');
   }
   const supplier=await fetch(base+"/parts/research%3Atrustar%3A10073599");
   const supplierHtml=await supplier.text();
@@ -105,7 +139,7 @@ try {
 } finally {
   server.close();
   await app.close();
-  if(guest) {
+  for(const guest of guests) {
     await sql`DELETE FROM search_events WHERE guest_id=${guest}::uuid`;
     await sql`DELETE FROM guest_search_sessions WHERE id=${guest}::uuid`;
   }

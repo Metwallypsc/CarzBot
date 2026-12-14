@@ -97,7 +97,7 @@ export default async function CarModelsPage() {
         <p className="text-sm">الموديل ممكن يظهر في أكتر من مصدر. الأعداد بتوضح تغطية الأسماء بس، والتوافق له مراجعة منفصلة. تقدر تضيف أو تعدّل الموديلات المحلية في الجدول أدناه.</p>
         {!sources.length&&<p>لم يتم استيراد موديلات بعد.</p>}
         <ul className="flex flex-wrap gap-3">{sources.map(s=><li key={String(s.provider)} className="rounded-lg bg-slate-50 p-3 text-sm">
-          <bdi>{s.provider==='mg_egypt'?'MG Egypt':s.provider==='vehiclesdb'?'VehiclesDB':s.provider==='vpic'?'NHTSA vPIC':String(s.provider)}</bdi>
+          <bdi>{s.provider==='mg_egypt'?'MG Egypt':s.provider==='vehiclesdb'?'VehiclesDB':s.provider==='vpic'?'NHTSA vPIC':s.provider==='mann_filter'?'MANN-FILTER':String(s.provider)}</bdi>
           <p>{String(s.models)} موديل</p>
           <p>آخر تغيير <bdi>{new Date(String(s.synced_at)).toISOString().slice(0,10)}</bdi></p>
         </li>)}</ul>

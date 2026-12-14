@@ -106,14 +106,14 @@ function CatalogCard({ hit, eventId, initialVote,compare,year,comparison }: {com
         </span>)}
       </div>}
       {hit.applications.some(a=>a.engine_code||a.production_from) && (
-        <div className="mt-3 space-y-1 text-xs text-slate-700">
+        <div data-applications className="mt-3 space-y-1 text-xs text-slate-700">
           {hit.applications.filter(a=>a.engine_code||a.production_from).slice(0,comparison?50:6).map((a,index)=>(
             <p key={index} className="flex flex-wrap gap-x-3 gap-y-1 rounded-lg bg-slate-50 px-3 py-2">
               {(year||vehicles.length>1||comparison) && <bdi className="font-bold text-slate-950">{vehicleLabel(String(a.brand),String(a.model))} {a.requestedYear??(!comparison?year:null)}</bdi>}
               {a.generation&&<span>{t("الجيل")} <bdi dir="ltr">{a.generation}</bdi></span>}
               {!!a.qualifier && <bdi dir="ltr">{String(a.qualifier)}</bdi>}
               {!!a.engine_code && <span>{t("المحرك")} <bdi dir="ltr" className="font-semibold">{String(a.engine_code)}</bdi></span>}
-              {!!a.production_from && <span>{t("إنتاج من")} <bdi>{String(a.production_from)}</bdi>{a.production_to ? <> {t("إلى")} <bdi>{String(a.production_to)}</bdi></> : t(" · النهاية غير محددة")}</span>}
+              {!!a.production_from && <span>{t("إنتاج من")} <bdi dir="ltr" className="whitespace-nowrap">{String(a.production_from)}</bdi>{a.production_to ? <> {t("إلى")} <bdi dir="ltr" className="whitespace-nowrap">{String(a.production_to)}</bdi></> : t(" · النهاية غير محددة")}</span>}
             </p>
           ))}
         </div>
@@ -129,7 +129,7 @@ function CatalogCard({ hit, eventId, initialVote,compare,year,comparison }: {com
       {!!hit.shared?.length && (
         <div className="mt-3 rounded-xl bg-teal-50 p-3 text-sm text-teal-950">
           <p className="font-bold">{t("منتجات بمرجع مشترك · البديل غير مؤكد")}</p>
-          {hit.shared.map(r=><p key={r.id} className="mt-1"><Link href={`/parts/${encodeURIComponent(r.id)}`} className="underline"><bdi>{r.maker} {r.mpn}</bdi></Link> · <bdi>{r.issuer} {r.oe}</bdi></p>)}
+          {hit.shared.map(r=><p key={r.id} className="mt-1"><Link href={`/parts/${encodeURIComponent(r.id)}`} className="underline"><bdi>{r.maker} {r.mpn}</bdi></Link> · <bdi>{r.issuer} {r.oe}</bdi>{r.id.startsWith('research:')&&<span className="text-amber-900">{en?' · Research only':' · مرجع بحثي'}</span>}</p>)}
         </div>
       )}
       {hit.scopeWarning && <p className="mt-3 rounded-lg bg-amber-50 p-3 text-xs leading-6 text-amber-900" role="note">{t(hit.scopeWarning??'')}</p>}
@@ -254,13 +254,18 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
   const noResults = !displayIntent?.chooseFilter && (displayIntent?.requestedYears?.length??0)<2 && !displayHits.length && !displayCommunity.length && !displayEvidence.length && !isLocked && !displayIntent?.clarification;
   const chips = displayIntent ? [!displayIntent.vehicleInfo&&!displayIntent.compareWith&&displayIntent.brand, !displayIntent.vehicleInfo&&!displayIntent.compareWith&&displayIntent.model ? displayIntent.model.replace(/\b[a-z]/g, c => c.toUpperCase()) : null, !displayIntent.vehicleInfo&&!displayIntent.compareWith&&displayIntent.year, displayIntent.generation, displayIntent.engineHint,displayIntent.side==='left'?t("شمال"):displayIntent.side==='right'?t("يمين"):null, displayIntent.category ? t(CATEGORY[displayIntent.category]?.label??displayIntent.category) : null].filter(Boolean) : [];
 
-  // Only summarize a single scoped catalog result. Never elevate a community report or a number-only link.
-  const single=displayHits.length===1&&displayIntent?.vehicleInfo&&displayIntent.year?displayHits[0]:null;
-  const quick=single?.category.endsWith('_filter')&&single.mpn&&single.applications.length&&
-    !single.numberComparison&&single.scopeEvidence!=='community_oil'?single:null;
+  const shortcuts=displayIntent?.vehicleInfo&&displayIntent.year
+    ?displayHits.filter(h=>h.status==='published'&&h.category.endsWith('_filter')&&h.mpn&&h.applications.length)
+    :[];
+  const quick=shortcuts.length?shortcuts.slice(0,4):
+    displayHits.length===1&&displayIntent?.vehicleInfo&&displayIntent.year
+    ?displayHits.filter(h=>h.category.endsWith('_filter')&&h.mpn&&h.applications.length&&!h.numberComparison&&h.scopeEvidence!=='community_oil'):[];
+  const vehicleSearch=displayIntent?.vehicleInfo&&displayIntent.category&&!displayIntent.unresolvedVehicle&&
+    !displayIntent.engineHint&&!displayIntent.engineCode&&!displayIntent.generation&&!displayIntent.exactNumber&&!displayIntent.side
+    ?[vehicleLabel(displayIntent.vehicleInfo.brand,displayIntent.vehicleInfo.model),displayIntent.year].filter(Boolean).join(' '):null;
 
   return (
-    <section className={`mx-auto w-full min-w-0 max-w-[850px] px-5 ${home && !displayTerm && !busy ? 'cb-hero pt-[clamp(55px,13vh,145px)] pb-20' : 'py-8'}`}>
+    <section className={`mx-auto w-full min-w-0 max-w-[850px] px-5 ${home && !displayTerm && !busy ? 'cb-hero pt-[clamp(55px,13vh,145px)] pb-20' : 'py-4 sm:py-8'}`}>
       {home && !displayTerm && !busy && (
         <div className="mb-9 text-center motion-safe:animate-in motion-safe:fade-in motion-safe:duration-500">
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-teal-100 bg-white px-3.5 py-1.5 text-xs font-bold text-teal-800"><span className="h-2 w-2 rounded-full bg-teal-600 ring-4 ring-teal-50"/>{t("بحث ومقارنة قطع الغيار")}</div>
@@ -289,19 +294,33 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
         <section className="mt-6 space-y-4" aria-live="polite">
           <h2 className="flex items-center gap-3 text-xl font-extrabold">{t("نتائج البحث")}{!!displayHits.length&&<span className="rounded-full bg-teal-50 px-3 py-1 text-sm font-semibold text-teal-900">{displayHits.length}</span>}</h2>
           {displayTerm!==q.trim() && <p className="break-words text-sm text-slate-600">{displayTerm}</p>}
-          {chips.length > 0 && !(quick&&chips.length===1&&displayIntent?.category) && <div className="flex flex-wrap gap-2" aria-label={t("ما فهمناه من البحث")}>{chips.map((x, i) => <Chip key={i}>{x}</Chip>)}</div>}
-          {quick&&<button type="button" onClick={()=>{
-            const card=document.getElementById('result-'+quick.id);
-            card?.focus({preventScroll:true});
-            card?.scrollIntoView({block:'start'});
-          }} className="flex w-full items-center gap-3 rounded-2xl border border-teal-200 bg-teal-50/60 p-3 text-start hover:border-teal-700">
-            <span className="h-12 w-16 shrink-0"><FilterIllustration category={quick.category}/></span>
-            <span className="min-w-0 flex-1 space-y-1">
-              <span className="block text-sm font-bold text-slate-900">{t(quick.name)} · <bdi dir="ltr" className="break-words text-base text-teal-900">{quick.mpn}</bdi></span>
-              <span className="block text-xs leading-5 text-amber-900">{en?'Fit unconfirmed. Check engine and dates.':'التركيب مش مؤكد. راجع المحرك وتاريخ الإنتاج.'}</span>
-            </span>
-            <span className="flex shrink-0 flex-col items-center gap-1 text-xs font-bold text-teal-900"><ArrowDown size={17}/>{en?'Details':'التفاصيل'}</span>
-          </button>}
+          {chips.length > 0 && !(quick.length&&chips.length===1&&displayIntent?.category) && <div className="flex flex-wrap gap-2" aria-label={t("ما فهمناه من البحث")}>{chips.map((x, i) => <Chip key={i}>{x}</Chip>)}</div>}
+          {quick.length>0&&<div className="overflow-hidden rounded-2xl border border-teal-200 bg-white">
+            <div className="divide-y divide-teal-100">
+              {quick.map(hit=>{
+                const variants=Array.from(new Set(hit.applications.map(a=>[a.qualifier,a.engine_code].filter(Boolean).join(' · ')).filter(Boolean)));
+                const linked=hit.related?.find(r=>r.brand!==displayIntent?.brand&&r.engine&&r.from);
+                return <button type="button" key={hit.id} className="flex w-full items-center gap-3 p-3 text-start transition hover:bg-teal-50 focus-visible:bg-teal-50"
+                  onClick={()=>{
+                    const card=document.getElementById('result-'+hit.id);
+                    card?.focus({preventScroll:true});
+                    card?.scrollIntoView({block:'start'});
+                  }}>
+                  <span className="h-11 w-14 shrink-0 sm:h-14 sm:w-20"><FilterIllustration category={hit.category}/></span>
+                  <span className="min-w-0 flex-1 space-y-1">
+                    <span className="block text-xs font-semibold text-slate-600">{t(hit.name)} · <bdi>{hit.manufacturer||hit.supplier}</bdi></span>
+                    <bdi dir="ltr" className="block break-words text-lg font-extrabold leading-6 text-teal-950">{hit.mpn}</bdi>
+                    {variants.length>0&&<span className="block break-words text-xs leading-5 text-slate-700">{variants.length===1?<bdi dir="ltr">{variants[0]}</bdi>:en?variants.length+' engine variants':variants.length+' اختيارات للمحرك'}</span>}
+                    {linked&&<span className="block text-xs leading-5 text-teal-800">{en?'Also listed for ':'مذكور كمان مع '}<bdi>{vehicleLabel(linked.brand,linked.model)}</bdi> {en?'from':'من'} <bdi dir="ltr" className="whitespace-nowrap">{linked.from}</bdi>{linked.to&&<> {en?'to':'إلى'} <bdi dir="ltr" className="whitespace-nowrap">{linked.to}</bdi></>}</span>}
+                  </span>
+                  <span className="flex shrink-0 flex-col items-center gap-1 text-xs font-bold text-teal-900"><ArrowDown size={17}/>{en?'Details':'التفاصيل'}</span>
+                </button>;
+              })}
+            </div>
+            <p className="border-t border-teal-100 bg-teal-50 px-3 py-2 text-xs leading-5 text-teal-950">
+              {en?'Fit unconfirmed. Check engine and dates.':'التركيب مش مؤكد. راجع المحرك وتاريخ الإنتاج.'}
+            </p>
+          </div>}
 
           {displayIntent?.vehicleInfo && <VehicleContext vehicle={displayIntent.vehicleInfo} year={displayIntent.year} oil={displayIntent.category==='oil_filter'} requested={displayIntent.requestedYears} onYear={isLocked?undefined:year=>void run(changeQueryYear(displayTerm,year))}/>}
           {displayIntent?.compareWith && (
@@ -376,6 +395,9 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
           {noResults && !displayIntent?.catalogEmpty && !(displayIntent?.category==='oil_filter'&&!displayIntent.year&&displayIntent.vehicleInfo?.filterYears.length) && (
             <div className="rounded-2xl border p-7">
               <h3 className="font-bold">{displayIntent?.compareWith ? t("مفيش مرجع مشترك بالشروط دي في البيانات الحالية") : displayIntent?.unresolvedVehicle ? t("محتاجين تحدد موديل العربية بشكل أدق") : t("لم نجد قطعة موثقة للبحث ده")}</h3>
+              {vehicleSearch&&<button type="button" className="mt-3 rounded-lg bg-teal-900 px-4 py-2 text-sm font-bold text-white" onClick={()=>void run(vehicleSearch)}>
+                {en?'Search all parts for':'ابحث عن كل قطع'} <bdi>{vehicleSearch}</bdi>
+              </button>}
               {displayIntent?.undatedCount ? <div className="mt-3 space-y-3 text-sm leading-6">
                 <p>{en?'Some listings name this model without a year. They cannot confirm your selected year.':'في مصادر بتذكر الموديل من غير سنة، فمش ممكن نأكد السنة اللي اخترتها.'}</p>
                 <button className="rounded-lg bg-teal-900 px-4 py-2 font-bold text-white" onClick={()=>void run(removeQueryYear(displayTerm))}>

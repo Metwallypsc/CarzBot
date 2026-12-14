@@ -127,8 +127,22 @@ export function queryText(raw:string){
  .replace(/(^| )فلتر(?:الهوا|هوا)(?= |$)/gu,'$1فلتر هوا')
  .replace(/(^| )ل(?:ل)?(?=جيتور|شيري|سكودا|فولكس|داشينج|عربيه|vgv|jetour|chery|تويوتا|كورولا|هيونداي|كيا|فورد|هوندا|ام جي|نيسان|توسان|النترا|جولف|في جي في|ڤي جي ڤي|امجي|mg|chery)/gu,'$1').trim().replace(/\s+/g,' ');
 }
+// Consume explicit displacements before identifying numeric model names.
+// A bare four-digit token remains a possible year or part number.
+function engineInput(raw:string){
+ const normalized=normalizeArabic(raw);
+ const cc=normalized.match(/(?:^|\s)(?:(?:موتور|محرك|engine)\s+([1-6]\d00)(?:\s*(?:cc|سي\s*سي))?|([1-6]\d00)\s*(?:cc|سي\s*سي))(\s*(?:turbo|t|تيربو))?(?=\s|$)/iu);
+ if(cc){
+   const size=(Number(cc[1]??cc[2])/1000).toFixed(1);
+   return {query:normalized.replace(cc[0],' '),hint:size+(cc[3]?'t':'')};
+ }
+ const litres=normalized.match(/(?:^|\s)(?:(?:موتور|محرك|engine)\s+)?(\d[.,٫]\d(?:\s*(?:turbo|t|l|لتر|تيربو))?)(?=\s|$)/i);
+ return litres?{query:normalized.replace(litres[0],' '),hint:litres[1]}:{query:raw,hint:null};
+}
+
 export function parseIntent(raw:string,vehicles:VehicleName[]):Intent {
- const original=queryText(raw);
+ const {query,hint:engineHint}=engineInput(raw);
+ const original=queryText(query);
  const generation=original.match(/\b(?:e18|e14|e15|md|ad|5n|ad1|ax1|bd)\b/i)?.[0]??null;
  const text=generation?original.split(' ').filter(word=>word!==generation).join(' '):original;
  const brandHints=Object.entries(brands).flatMap(([key,v])=>[key,...v].map(a=>({key,phrase:norm(a)})));
@@ -148,14 +162,14 @@ export function parseIntent(raw:string,vehicles:VehicleName[]):Intent {
  const unclearG2=winner?.brand==='Jetour'&&has(text,'g2');
  const genericGolf=winner?.key==='golf vii'&&['golf','جولف'].includes(winner.phrase)&&!has(text,'golf 7')&&!has(text,'golf vii')&&!has(text,'جولف 7')&&!has(text,'جولف vii');
  const years=winner||brandMatch||(cat&&text.split(' ').filter(w=>!cat.phrase.split(' ').includes(w)).length===1)?[...new Set(text.split(' ').filter(t=>/^(?:19|20)\d{2}$/.test(t)))]:[];
- const engineCode=(winner?text.match(/\b(?:1[zn]r fae|1[zn]r fe|g4nb b)\b/i)?.[0]?.replace(' ','-').toUpperCase():null)??text.match(/\b(?:sqr[a-z0-9]{4,}|tz180xs(?:62bz|002|007)|hy4c20b|tle4g15d|4j15t|15c4e|10e4e|15s4c|g4fg|g4na|g4nh|g4kd|d4fb|gw4g15|czda|czea|chpb|djva|cgva|f4j16|m8db|m8df|m9db|l3g|lfv)\b/i)?.[0].toUpperCase()
+ const engineCode=(winner?text.match(/\b(?:1[zn]r fae|1[zn]r fe|g4nb b)\b/i)?.[0]?.replace(' ','-').toUpperCase():null)??text.match(/\b(?:sqr[a-z0-9]{4,}|tz180xs(?:62bz|002|007)|hy4c20b|tle4g15d|4j15t|15c4e|10e4e|15s4c|15fcd|15e4e|16s4c|15fde|20a4e|g4fg|g4na|g4nh|g4kd|d4fb|gw4g15|czda|czea|chpb|djva|cgva|f4j16|m8db|m8df|m9db|l3g|lfv)\b/i)?.[0].toUpperCase()
    ?? (winner ? text.match(/\b(?:czca|cmba|cjza|cyvb|czpc|dkzc|dnnd|clha|cjsa|cjsb|chha|chhb|dgtd|dgta|crvc|crga|ddya|hxja|hxjb|cntc|cjxe|cpva|cxsa|cpvb)\b/i)?.[0].toUpperCase() : null) ?? null;
- const engineHint=normalizeArabic(raw).match(/(?:^|\s)(\d[.,٫]\d(?:\s*(?:turbo|t|l|لتر|تيربو))?)(?=\s|$)/i)?.[1]??null;
+
  const brand=brandMatch?.key??(!ambiguous&&!unclearG2?winner?.brand:null)??null;
  const model=!ambiguous&&!unclearG2?winner?.key??null:null;
  // Reject unrecognized residual terms rather than returning unrelated parts or a full vehicle list.
  let residual=` ${text} `;
- for(const p of [sides[0]?.phrase,cat?.phrase,brandMatch?.phrase,...matches.map(x=>x.phrase),...years,engineCode?norm(engineCode):null,engineHint?norm(engineHint):null].filter((p):p is string=>!!p).sort((a,b)=>b.length-a.length)){residual=residual.replace(` ${p} `,' ');}
+ for(const p of [sides[0]?.phrase,cat?.phrase,brandMatch?.phrase,...matches.map(x=>x.phrase),...years,engineCode?norm(engineCode):null].filter((p):p is string=>!!p).sort((a,b)=>b.length-a.length)){residual=residual.replace(` ${p} `,' ');}
  const filler=new Set('قطع غيار قطعه قطع الغيار عربيه العربيه سياره السياره موديل الموديل سنه انتاج صنع رقم ممكن ينفع بتوع يركب للسياره للسيارة بتاعها ليه اللي عندكم عندك اشتري عايزه عاوزه محتاجه مشترك مشتركه مشتركين بديل بدايل بدائل البديل البدائل لها ليها بتاع بتاعه بتاعت بتاعتها ممكن اعرف عايز عاوز محتاج فين الاقي ابحث عن اريد ايه هل من فضلك لو سمحت معايا عندي ل لل في و او اوه مع ال parts spare for model year car vehicle related common shared alternative alternatives replacement please find i need want looking for engine code oem oe mpn original what which fits fit cars vehicles the as else go goes too same compatible with other interchangeable matches match cross reference is does can i use also share shares do between and to on بديله نفس بيركب تركب بتركب علي تاني تانيه كمان اي عربيات بتناسب يركبوا كده انهو ممكنه العربيات يناسب تنفع بين مشابهه متوافق متوافقه'.split(' ').map(norm));
  const remaining=residual.trim().split(/\s+/).filter(w=>w&&!filler.has(w));
  const hasUnknownTerms=remaining.length>0;
@@ -210,7 +224,10 @@ export function matchesDisplacement(description:string,hint:string|null){
  if(!hint)return true;
  const size=hint.replace(/[,٫]/g,'.').slice(0,3);
  const listed=description.match(/(?:^|\s)(\d\.\d)(?=\s|$|l\b|t\b|tgdi\b)/i)?.[1];
- return listed===size&&(!/(?:t|تيربو)/i.test(hint)||/\b(?:turbo|tgdi|t-gdi|tsi)\b|\d\s*t(?:gdi)?\b/i.test(description));
+ const forced=/\b(?:turbo|t-gdi|tgdi|tsi)\b|\d\s*t(?:gdi)?\b/i.test(description);
+ if(/(?:t|تيربو)/i.test(hint)&&!forced)return false;
+ // Litres alone describe displacement and do not rule out a turbo engine.
+ return listed===size;
 }
 // Match only names explicitly listed in these source headings. Retain the full
 // heading on the application. Never generalize by prefix to a Pro or Max trim.

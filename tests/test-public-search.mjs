@@ -1,6 +1,6 @@
-import {trustedOrigin,authOrigin,localMail} from '../lib/auth-config.ts';
+import {trustedOrigin,authOrigin,localMail} from '../src/lib/auth-config.ts';
 import assert from "node:assert/strict";
-import {parseSearch,scopeMatches} from "../lib/search/intent.ts";
+import {parseSearch,scopeMatches} from "../src/lib/search/intent.ts";
 
 const names = [{brand:"Jetour",model:"Dashing"},{brand:"VGV",model:"U75 PLUS"},{brand:"MG",model:"ONE"}];
 const query = q => parseSearch(q,names);
@@ -53,3 +53,15 @@ assert.equal(localMail(hosted),null);
 assert.equal(authOrigin({...hosted,AUTH_URL:'http://localhost:3000'}),null);
 assert.equal(authOrigin({...hosted,VERCEL_ENV:'preview',VERCEL_URL:'preview.invalid'}),null);
 console.log('PASS canonical HTTPS proxy origin, foreign host rejection and hosted mail isolation');
+const mg5={brand:'MG',model:'MG5',production_from:'2020-11'};
+for(const q of ['MG5 1.5L air filter 2022','فلتر هوا ام جي ٥ ٢٠٢٢ موتور ١٥٠٠','MG 5 air filter 1500cc 2022']){
+ const intent=parseSearch(q,family);
+ assert.equal(intent.model,'mg 5',q);
+ assert.equal(intent.year,2022,q);
+ assert.equal(intent.engineHint?.slice(0,3),'1.5',q);
+ assert.ok(scopeMatches({...mg5,qualifier:'1.5L 88 kW'},intent),q);
+}
+assert.ok(scopeMatches({...mg5,qualifier:'1.5T 127 kW'},parseSearch('MG5 1.5L air filter',family)));
+assert.ok(!scopeMatches({...mg5,qualifier:'1.5L 88 kW'},parseSearch('ام جي ٥ موتور ١٥٠٠ تيربو',family)));
+assert.equal(parseSearch('MG5 2022',family).engineHint,null);
+console.log('PASS displacement, aspiration and model year isolation');

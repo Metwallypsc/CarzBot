@@ -2,6 +2,7 @@ import 'server-only';
 import {sqlClient} from '@/db';
 import {activeCatalog,type ActiveCatalog} from './release-search';
 import {registry,identityKey} from './registry';
+import {vehicleLabel} from './vehicle-types';
 import {translator} from '../translate';
 import {modelDirectory} from './discovery';
 import {CATEGORY,canonicalBrand,modelForMake,knownBrands,knownModels,norm} from './intent';
@@ -27,7 +28,7 @@ function entries(catalog:ActiveCatalog,directory:Registry){
   const key=identityKey({brand,model});
   if(seen.has(key))return;
   seen.add(key);
-  const name=model.startsWith(brand+' ')||brand==='MG'&&/^MG\d/i.test(model)?model:brand+' '+model;
+  const name=vehicleLabel(brand,model);
   const short=modelForMake(brand,model);
   const aliases=models.get(short)??[];
   const make=branded.get(canonicalBrand(brand))??[];

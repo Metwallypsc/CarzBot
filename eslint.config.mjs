@@ -14,7 +14,7 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
   ]),
   {
-    files: ["scripts/**/*.cjs"],
+    files: ["tests/**/*.cjs"],
     rules: {
       "@typescript-eslint/no-require-imports": "off",
     },
