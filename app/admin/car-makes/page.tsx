@@ -1,3 +1,4 @@
+import {requireStaff} from "@/lib/auth-guard";
 import { db } from "@/db";
 import { carMakes } from "@/db/schema";
 import { EntityCrud, type ColumnConfig, type FieldConfig } from "@/components/admin/entity-crud";
@@ -27,6 +28,7 @@ const columns: ColumnConfig<CarMakeRow>[] = [
 ];
 
 export default async function CarMakesPage() {
+  await requireStaff();
   const makes = await db.select().from(carMakes);
 
   return (

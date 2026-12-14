@@ -1,6 +1,7 @@
+import {vehicleLabel} from '@/lib/search/vehicle-types';
 import {CarFront, History, Bookmark, LogOut, Search, ArrowUpRight, ShieldCheck, LockKeyhole} from 'lucide-react';
 import {getEnglish} from '@/lib/locale';
-import {removePart,removeVehicle} from "@/lib/actions/bookmarks";
+import {changeSavedModel,removePart,removeVehicle} from "@/lib/actions/bookmarks";
 import {auth,signOut} from "@/auth";
 import {redirect} from "next/navigation";
 import Link from "next/link";
@@ -8,7 +9,11 @@ import {sqlClient} from "@/db";
 import {revalidatePath} from "next/cache";
 export default async function Account(){const session=await auth();if(!session?.user.id)redirect("/login");
  const en=await getEnglish();
- const [vehicles,parts,recent]=await Promise.all([sqlClient`SELECT m.id,m.name_ar AS model,b.name_ar AS brand,m.name_en AS model_en,b.name_en AS brand_en FROM saved_vehicles v JOIN car_models m ON m.id=v.model_id JOIN car_makes b ON b.id=m.make_id WHERE v.user_id=${Number(session.user.id)} ORDER BY v.created_at DESC LIMIT 100`,sqlClient`SELECT p.product_id,(SELECT min(c.manufacturer||' '||c.mpn) FROM carzbot_catalog.claims c JOIN carzbot_catalog.active_release a USING(sha) WHERE a.slot=1 AND c.product_id=p.product_id) AS label FROM saved_catalog_parts p WHERE user_id=${Number(session.user.id)} ORDER BY p.created_at DESC LIMIT 100`,
+ const [savedModels,vehicles,parts,recent]=await Promise.all([
+ sqlClient`SELECT brand,model,model_year FROM saved_model_years s
+ JOIN carzbot_catalog.vehicle_models USING(make_key,model_key)
+ WHERE user_id=${Number(session.user.id)} ORDER BY s.created_at DESC LIMIT 100`,
+ sqlClient`SELECT m.id,m.name_ar AS model,b.name_ar AS brand,m.name_en AS model_en,b.name_en AS brand_en FROM saved_vehicles v JOIN car_models m ON m.id=v.model_id JOIN car_makes b ON b.id=m.make_id WHERE v.user_id=${Number(session.user.id)} ORDER BY v.created_at DESC LIMIT 100`,sqlClient`SELECT p.product_id,(SELECT min(c.manufacturer||' '||c.mpn) FROM carzbot_catalog.claims c JOIN carzbot_catalog.active_release a USING(sha) WHERE a.slot=1 AND c.product_id=p.product_id) AS label FROM saved_catalog_parts p WHERE user_id=${Number(session.user.id)} ORDER BY p.created_at DESC LIMIT 100`,
  sqlClient`SELECT id,query FROM search_events WHERE user_id=${Number(session.user.id)} ORDER BY created_at DESC LIMIT 3`]);
 
  const name=session.user.name?.trim()||(en?'CarzBot member':'عضو CarzBot');
@@ -30,8 +35,20 @@ export default async function Account(){const session=await auth();if(!session?.
    </div>
    <div className="grid gap-5 sm:grid-cols-2">
     <section className={card}>
-     <h2 className="mb-4 flex items-center gap-2 text-lg font-bold"><CarFront className="text-teal-700" size={21}/>{en?'Saved vehicles':'عربياتي المحفوظة'}<span className="ms-auto rounded-full bg-slate-100 px-3 py-1 text-sm">{vehicles.length}</span></h2>
-     {!vehicles.length&&<><p className="mb-4 text-sm leading-6 text-slate-600">{en?'Your saved vehicles will appear here.':'العربيات اللي حفظتها هتظهر هنا.'}</p><Link className={link} href="/">{en?'Find a vehicle':'ابحث عن عربيتك'}<ArrowUpRight size={15}/></Link></>}
+     <h2 className="mb-4 flex items-center gap-2 text-lg font-bold"><CarFront className="text-teal-700" size={21}/>{en?'Saved vehicles':'عربياتي المحفوظة'}<span className="ms-auto rounded-full bg-slate-100 px-3 py-1 text-sm">{vehicles.length+savedModels.length}</span></h2>
+     {!savedModels.length&&!vehicles.length&&<><p className="mb-4 text-sm leading-6 text-slate-600">{en?'Your saved vehicles will appear here.':'العربيات اللي حفظتها هتظهر هنا.'}</p><Link className={link} href="/">{en?'Find a vehicle':'ابحث عن عربيتك'}<ArrowUpRight size={15}/></Link></>}
+     {savedModels.map(v=>{
+       const brand=String(v.brand),model=String(v.model),year=String(v.model_year);
+       const label=vehicleLabel(brand,model)+' '+year;
+       return <div key={label} className={row}>
+         <Link href={'/search?q='+encodeURIComponent(label)} className="break-words font-bold hover:underline"><bdi>{label}</bdi></Link>
+         <form action={changeSavedModel}>
+           <input type="hidden" name="brand" value={brand}/><input type="hidden" name="model" value={model}/>
+           <input type="hidden" name="year" value={year}/><input type="hidden" name="remove" value="1"/>
+           <button className="p-1 text-slate-600 underline">{en?'Remove':'إزالة'}</button>
+         </form>
+       </div>;
+     })}
      {vehicles.map(v=><div key={String(v.id)} className={row}>
       <Link href={`/cars/${v.id}`} className="break-words font-bold hover:underline">{String(en&&v.brand_en||v.brand)} {String(en&&v.model_en||v.model)}</Link>
       <form action={removeVehicle}><input type="hidden" name="modelId" value={String(v.id)}/><button className="p-1 text-slate-600 underline">{en?'Remove':'إزالة'}</button></form>

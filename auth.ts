@@ -2,10 +2,9 @@ import NextAuth, { customFetch } from "next-auth";
 import Google from "next-auth/providers/google";
 import { randomBytes } from "node:crypto";
 import Credentials from "next-auth/providers/credentials";
-import { eq } from "drizzle-orm";
+import { googleConfigured } from "@/lib/auth-config";
 import bcrypt from "bcryptjs";
-import { db, sqlClient } from "@/db";
-import { users } from "@/db/schema";
+import { sqlClient } from "@/db";
 import { privateScope,reserveRate } from "@/lib/rate-limit";
 
 const GOOGLE_DISCOVERY_URL = "https://accounts.google.com/.well-known/openid-configuration";
@@ -33,7 +32,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
   session: { strategy: "jwt" },
   pages: { signIn: "/login" },
   providers: [
-    ...(process.env.AUTH_GOOGLE_ID && process.env.AUTH_GOOGLE_SECRET ? [Google({ [customFetch]: googleFetch })] : []),
+    ...(googleConfigured() ? [Google({ [customFetch]: googleFetch })] : []),
     Credentials({
       credentials: {
         email: { label: "Email", type: "email" },
@@ -47,15 +46,14 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         }
 
         if (!(await reserveRate("credential:global", 200)) || !(await reserveRate(privateScope("credential:email",email.trim().toLowerCase()), 12))) return null;
-        const [user] = await db
-          .select()
-          .from(users)
-          .where(eq(users.email, email.trim().toLowerCase()))
-          .limit(1);
+        const [user] = await sqlClient`SELECT u.id,u.email,u.name,u.role,u.password_hash,
+          coalesce(s.session_epoch,0) AS epoch FROM users u
+          LEFT JOIN account_security s ON s.user_id=u.id
+          WHERE u.email=${email.trim().toLowerCase()} LIMIT 1`;
 
         if (!user) return null;
 
-        const passwordMatches = await bcrypt.compare(password, user.passwordHash);
+        const passwordMatches = await bcrypt.compare(password, String(user.password_hash));
         if (!passwordMatches) return null;
 
         return {
@@ -63,6 +61,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
           email: user.email,
           name: user.name,
           role: user.role,
+          credentialEpoch: Number(user.epoch),
         };
       },
     }),
@@ -72,7 +71,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       if (account?.provider !== "google") return account?.provider === "credentials";
       if (profile?.email_verified !== true || typeof profile.email !== "string" || !account.providerAccountId) return false;
       const email = profile.email.trim().toLowerCase();
-      if (email.length > 255) return false;
+      if (!email || email.length > 255) return false;
       const existing = await sqlClient`SELECT user_id FROM google_identities WHERE subject = ${account.providerAccountId}`;
       if (existing.length) return true;
       // Never link an existing account (particularly an admin) by email alone.
@@ -83,7 +82,9 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         ON CONFLICT (email) DO NOTHING RETURNING id
       ) INSERT INTO google_identities (subject, user_id)
         SELECT ${account.providerAccountId}, id FROM new_user RETURNING user_id`;
-      return rows.length === 1;
+      if(rows.length)return true;
+      // A simultaneous callback can have completed registration while we waited.
+      return (await sqlClient`SELECT 1 FROM google_identities WHERE subject=${account.providerAccountId}`).length===1;
     },
     async jwt({ token, user, account }) {
       if (account?.provider === "google") {
@@ -99,6 +100,8 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       const [current] = currentRows as unknown as Array<{ role: string; epoch: number }>;
       if (!current) return null;
       const epoch=Number(current.epoch);
+      // A reset during bcrypt verification must invalidate this login too.
+      if(account?.provider==='credentials'&&(!user||!('credentialEpoch' in user)||user.credentialEpoch!==epoch))return null;
       if (account || user) token.sessionEpoch=epoch;
       if (token.sessionEpoch !== epoch) return null;
       if (!["admin","staff","viewer"].includes(String(current.role))) return null;

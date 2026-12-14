@@ -1,3 +1,4 @@
+import {trustedOrigin,authOrigin,localMail} from '../lib/auth-config.ts';
 import assert from "node:assert/strict";
 import {parseSearch,scopeMatches} from "../lib/search/intent.ts";
 
@@ -29,3 +30,26 @@ for (const full of ['VGV U75 PLUS','في جي في يو 75 بلس']) {
   }
 }
 console.log('PASS bilingual make-prefixed registry names without matching adjacent models');
+
+const family=['One','MG5','ZS','RX9','GT','Cyberster','RX5 Plus','G50 Plus','MG6','MG 5'].map(model=>({brand:'MG',model}));
+assert.equal(parseSearch('MG',family).vehicleOptions.length,9);
+for(const q of ['MG5 2022 air filter','فلتر هوا ام جي ٥ ٢٠٢٢']){
+  const result=parseSearch(q,family);
+  assert.equal(result.model,'mg 5');
+  assert.equal(result.year,2022);
+  assert.equal(result.category,'air_filter');
+  assert.ok(!scopeMatches({brand:'MG',model:'MG6',model_year:2022},result));
+}
+assert.ok(parseSearch('MG RX5',family).unresolvedVehicle);
+console.log('PASS model list deduplication, MG variants and bilingual year handling');
+
+const hosted={VERCEL:'1',VERCEL_ENV:'production',AUTH_URL:'https://carzbot.vercel.app',SMTP_HOST:'localhost'};
+const proxied=(origin,host='carzbot.vercel.app')=>new Request('http://127.0.0.1:3000/api/suggest',{headers:{origin,host}});
+assert.ok(trustedOrigin(proxied(hosted.AUTH_URL),hosted));
+assert.ok(!trustedOrigin(proxied('https://foreign.invalid'),hosted));
+assert.ok(!trustedOrigin(proxied('https://foreign.invalid','foreign.invalid'),hosted));
+assert.ok(!trustedOrigin(proxied('http://carzbot.vercel.app'),hosted));
+assert.equal(localMail(hosted),null);
+assert.equal(authOrigin({...hosted,AUTH_URL:'http://localhost:3000'}),null);
+assert.equal(authOrigin({...hosted,VERCEL_ENV:'preview',VERCEL_URL:'preview.invalid'}),null);
+console.log('PASS canonical HTTPS proxy origin, foreign host rejection and hosted mail isolation');

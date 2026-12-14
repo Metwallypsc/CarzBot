@@ -1,6 +1,7 @@
 export type VehicleInfo = {
   brand:string;
   model:string;
+  providers?:string[];
   parent:string|null;
   years:{year:number;origin:'Egypt'|'vPIC';source:string}[];
   filterYears:number[];
@@ -8,3 +9,9 @@ export type VehicleInfo = {
   history?:{generation:string;start:number;end:number|null;kind:string;market:string;source:string}[];
   photo?:{src:string;author:string;license:string;licenseUrl:string;source:string};
 };
+
+export function vehicleLabel(brand:string,model:string){
+ const name=model.replace(/\bONE\b/gi,'One').replace(/\bPLUS\b/gi,'Plus');
+ if(brand==='MG'&&/^MG\d/i.test(name))return name;
+ return name.toLowerCase().startsWith(brand.toLowerCase()+' ')?name:brand+' '+name;
+}

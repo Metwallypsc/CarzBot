@@ -18,19 +18,8 @@ export function guestIdFromCookie(value?: string): string | null {
 }
 
 export function requestProtocol(request: Request) {
+  if(process.env.VERCEL==="1")return "https";
   return request.headers.get("x-forwarded-proto")?.split(",")[0].trim() ?? new URL(request.url).protocol.slice(0, -1);
 }
 
-export function isSameOrigin(request: Request) {
-  const origin = request.headers.get("origin");
-  const host = request.headers.get("host");
-  if (!origin || !host) return false;
-  try {
-    const actual = new URL(origin);
-    const expected = new URL(process.env.VERCEL === "1" ? request.url : process.env.AUTH_URL || request.url);
-    if (expected.host !== host) return false;
-    return actual.origin === origin && actual.origin === expected.origin;
-  } catch {
-    return false;
-  }
-}
+export {trustedOrigin as isSameOrigin} from './auth-config';

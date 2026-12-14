@@ -1,3 +1,4 @@
+import {requireStaff} from "@/lib/auth-guard";
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { parts, partCategories } from "@/db/schema";
@@ -22,6 +23,7 @@ const STATUS_LABELS: Record<PartRow["status"], string> = {
 };
 
 export default async function PartsPage() {
+  await requireStaff();
   const categories = await db.select().from(partCategories);
   const rows = await db
     .select({

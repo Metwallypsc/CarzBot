@@ -6,20 +6,11 @@ export type EmailMessage = {
   text: string;
 };
 
-function localMail(){
- const host=process.env.SMTP_HOST;
- return host&&['127.0.0.1','localhost','::1'].includes(host)?host:null;
-}
+import {localMail,emailTransportConfigured} from './auth-config';
+export {emailTransportConfigured};
 
-export function emailTransportConfigured(): boolean {
-  return Boolean(
-    process.env.AUTH_URL &&
-      (localMail() ||
-        (!process.env.SMTP_HOST && process.env.RESEND_API_KEY && process.env.SIGNUP_FROM)),
-  );
-}
-
-export async function sendLocalEmail(message: EmailMessage): Promise<boolean> {
+export async function sendAccountEmail(message: EmailMessage): Promise<boolean> {
+  if(!emailTransportConfigured())return false;
   if([message.subject,message.to,process.env.SMTP_FROM??''].some(v=>/[\r\n]/.test(v)))return false;
   const smtpHost=localMail();
   if(process.env.SMTP_HOST&&!smtpHost)return false;

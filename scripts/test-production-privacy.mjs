@@ -24,7 +24,8 @@ const server=createServer();
 server.listen(0,"127.0.0.1");
 await once(server,"listening");
 const port=server.address().port;
-const base="http://127.0.0.1:"+port;
+// Use the same canonical host as Next's loopback URL and the Google callback.
+const base="http://localhost:"+port;
 process.env.AUTH_URL=base;
 const {default:next}=await import("next");
 const app=next({dev:false,hostname:"127.0.0.1",port});
@@ -36,10 +37,33 @@ try {
   assert.equal(health.status,200);
   const {publishedCatalog}=await health.json();
   assert.ok(['empty','ready'].includes(publishedCatalog));
-  assert.equal((await fetch(base+"/api/vehicles?brand=Toyota")).status,404);
-  const suggestions=await fetch(base+'/api/suggest',{method:'POST',headers:{origin:base,'content-type':'application/json'},body:JSON.stringify({q:'Dashing'})});
+  const authProviders=await (await fetch(base+'/api/auth/providers')).json();
+  assert.ok(authProviders.credentials);
+  if(process.env.GOOGLE_OAUTH_READY==='true'&&process.env.AUTH_GOOGLE_ID&&process.env.AUTH_GOOGLE_SECRET){
+    assert.equal(authProviders.google.callbackUrl,base+'/api/auth/callback/google');
+  }
+  const vehicles=await fetch(base+'/api/vehicles?brand=MG');
+  assert.equal(vehicles.status,200);
+  const mg=await vehicles.json();
+  for(const name of ['One','MG5','GT','RX9','ZS','Cyberster']){
+    assert.ok(mg.some(v=>v.model.toLowerCase()===name.toLowerCase()&&v.providers.includes('mg_egypt')),name);
+  }
+  if(publishedCatalog==='empty')assert.ok(mg.every(m=>!m.hasCatalogListings));
+  assert.equal((await fetch(base+'/api/vehicles?brand=MG&year=2025')).status,400);
+  assert.equal((await fetch(base+'/api/vehicles?brand=MG&model=impossible-model')).status,404);
+  const toyota=await (await fetch(base+'/api/vehicles?brand=Toyota&model=Corolla')).json();
+  assert.ok(toyota.years.some(y=>y.year===2025&&y.origin==='vPIC'));
+  for(const path of ['register','verify','reset/request','reset/confirm']){
+    const res=await fetch(base+'/api/account/'+path,{method:'POST',headers:{'content-type':'application/json',origin:'https://unrelated.invalid'},body:'{}'});
+    assert.equal(res.status,403);
+    const large=await fetch(base+'/api/account/'+path,{method:'POST',headers:{'content-type':'application/json',origin:base},body:JSON.stringify({email:'a'.repeat(5000)})});
+    assert.ok([400,503].includes(large.status));
+  }
+  const suggestions=await fetch(base+'/api/suggest',{method:'POST',headers:{origin:base,'content-type':'application/json'},body:JSON.stringify({q:'MG'})});
   assert.equal(suggestions.status,200);
-  if(publishedCatalog==='empty')assert.deepEqual((await suggestions.json()).items,[]);
+  const items=(await suggestions.json()).items;
+  assert.ok(items.includes('MG5')&&items.includes('MG ZS'),items.join(','));
+  console.log('PASS model directory, source years, cross-origin protection and MG completions');
   const search=(q,cookie="")=>fetch(base+"/api/search",{
     method:"POST",headers:{origin:base,cookie,"content-type":"application/json"},body:JSON.stringify({q})
   });
@@ -47,11 +71,17 @@ try {
   assert.equal(boot.status,428);
   const cookie=boot.headers.getSetCookie()[0].split(";")[0];
   guest=cookie.split("=")[1].split(".")[0];
-  for (const q of ["فلتر هوا VGV","C 32 061","oil filter Toyota Corolla 2020","WIX 51394XP","MG10604737","BKR6E","10344849","10073599","10209499"]) {
+  for (const q of ["MG","MG5 2022 air filter","فلتر هوا ام جي ٥ ٢٠٢٢","فلتر هوا VGV","C 32 061","oil filter Toyota Corolla 2020","WIX 51394XP","MG10604737","BKR6E","10344849","10073599","10209499"]) {
     const res=await search(q,cookie);
     assert.equal(res.status,200);
     const body=await res.json();
     assert.deepEqual(body.community,[]);
+    if(q==='MG')assert.ok(body.intent.vehicleOptions.includes('MG5'));
+    if(q.includes('MG5')||q.includes('ام جي')){
+      assert.equal(body.intent.model,'mg 5');
+      assert.equal(body.intent.year,2022);
+      assert.ok(body.intent.vehicleInfo.providers.includes('mg_egypt'));
+    }
     if(publishedCatalog==='empty'){
       assert.equal(body.intent.catalogEmpty,true);
       assert.equal(body.remaining,3);
@@ -69,6 +99,9 @@ try {
   assert.ok(!html.includes("HY4C20B"));
   assert.ok(detail.status===404||html.includes("NEXT_HTTP_ERROR_FALLBACK;404"));
   console.log("PASS production health, private community, research search and detail gates");
+} catch(error){
+  process.exitCode=1;
+  console.error(error.message);
 } finally {
   server.close();
   await app.close();

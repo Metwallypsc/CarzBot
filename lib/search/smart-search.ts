@@ -4,11 +4,11 @@ import {connectResults} from './connections';
 import {addTrustarHits, trustarIdentifier, trustarListings} from './trustar';
 import { discoverNames, oilLeads, vehicleInfo } from './discovery';
 import {attachOffers} from './offers';
-
+import {registry,enrichVehicle} from './registry';
 import { numberKey, parseIntent, parseSearch, type Intent } from './intent';
 import {activeCatalog,publishedHits,type ActiveCatalog} from './release-search';
 import { researchHits, type SearchHit } from './research-preview';
-import { previewEnabled, previewProducts } from './local-preview';
+import { previewEnabled, previewVehicleNames, previewProducts } from './local-preview';
 import { externalPartsProviders, searchExternalParts, type ExternalEvidence } from './external-parts';
 import { communityGroups, type CommunityGroup } from './community';
 export type SmartSearchResult={intent:Intent;hits:SearchHit[];externalEvidence:ExternalEvidence[];community:CommunityGroup[]};
@@ -23,17 +23,17 @@ async function catalogFor(context?:SearchContext):Promise<ActiveCatalog>{
  return {...directory,registered:context.registered};
 }
 export async function smartSearch(q:string, modelId:number|null, context?:SearchContext):Promise<SmartSearchResult>{
- const catalog=await catalogFor(context);
+ const [catalog,models]=await Promise.all([catalogFor(context),registry()]);
  const registered=catalog.registered;
  const products=previewProducts();
  const listings=trustarListings();
- const names=[...catalog.vehicles,...discoverNames(q),...[...products,...listings].flatMap(p=>p.fitments.map(f=>({brand:String(f.brand),model:String(f.model)}))),...registered.map(v=>({brand:String(v.brand),model:String(v.model)}))];
+ const names=[...catalog.vehicles,...models.candidates(q),...discoverNames(q),...[...products,...listings].flatMap(p=>p.fitments.map(f=>({brand:String(f.brand),model:String(f.model)}))),...previewVehicleNames(),...registered.map(v=>({brand:String(v.brand),model:String(v.model)}))];
  const exact=trustarIdentifier(q);
  let intent=exact ? {...parseSearch('',[]),mode:'identifier' as const,exactNumber:numberKey(exact.mpn)} : parseSearch(q,names);
  if(modelId){const v=registered.find(v=>Number(v.id)===modelId);if(!v)throw new Error('Invalid vehicle');const selected=parseIntent(`${v.brand} ${v.model}`,names);if((intent.brand&&intent.brand!==selected.brand)||(intent.model&&intent.model!==selected.model))return {intent:{...intent,unresolvedVehicle:true},hits:[],externalEvidence:[],community:[]};intent={...intent,brand:selected.brand,model:selected.model,unresolvedVehicle:!selected.model||intent.unresolvedVehicle};}
  if(intent.model&&intent.brand&&!intent.compareWith&&(!intent.unresolvedVehicle||(intent.requestedYears?.length??0)>1)){
-   const details=catalog.vehicles.length ? vehicleInfo(intent.brand,intent.model,intent.year) : null;
-   intent.vehicleInfo=details??{brand:intent.brand,model:intent.model.toUpperCase(),parent:null,years:[],filterYears:[],generations:[]};
+   const details=vehicleInfo(intent.brand,intent.model,intent.year);
+   intent.vehicleInfo=enrichVehicle(details??{brand:intent.brand,model:intent.model.toUpperCase(),parent:null,years:[],filterYears:[],generations:[]},models.find({brand:intent.brand,model:intent.model}));
  }
  if(!catalog.vehicles.length&&!previewEnabled())intent.catalogEmpty=true;
  if(intent.chooseFilter)return {intent,hits:[],community:[],externalEvidence:[]};

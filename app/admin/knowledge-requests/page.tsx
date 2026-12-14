@@ -1,9 +1,11 @@
+import {requireStaff} from "@/lib/auth-guard";
 import { desc } from "drizzle-orm";
 import { db } from "@/db";
 import { knowledgeRequests } from "@/db/schema";
 import { KnowledgeRequestsTable } from "@/components/admin/knowledge-requests-table";
 
 export default async function KnowledgeRequestsPage() {
+  await requireStaff();
   const rows = await db.select().from(knowledgeRequests).orderBy(desc(knowledgeRequests.createdAt));
 
   return (

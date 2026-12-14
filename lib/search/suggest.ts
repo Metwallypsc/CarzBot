@@ -1,15 +1,17 @@
 import 'server-only';
 import {sqlClient} from '@/db';
 import {activeCatalog,type ActiveCatalog} from './release-search';
+import {registry,identityKey} from './registry';
 import {translator} from '../translate';
 import {modelDirectory} from './discovery';
-import {CATEGORY,canonicalBrand,canonicalModel,knownBrands,knownModels,norm} from './intent';
+import {CATEGORY,canonicalBrand,modelForMake,knownBrands,knownModels,norm} from './intent';
 import {trustarListings} from './trustar';
 import {previewProducts} from './local-preview';
 type Entry={label:string;terms:string[];priority:number};
-let index:{sha:string|null;items:Entry[]}|undefined;
-function entries(catalog:ActiveCatalog){
- if(index?.sha===catalog.sha)return index.items;
+type Registry=Awaited<ReturnType<typeof registry>>;
+let index:{catalog:ActiveCatalog;directory:Registry;items:Entry[]}|undefined;
+function entries(catalog:ActiveCatalog,directory:Registry){
+ const seen=new Set<string>();
  const items=new Map<string,Entry>();
  function add(label:string,aliases:string[],priority:number){
   const k=norm(label);
@@ -22,16 +24,21 @@ function entries(catalog:ActiveCatalog){
  for(const [term,m] of knownModels)models.set(m,[...(models.get(m)??[]),term]);
  function vehicle(brand:string,model:string,priority:number){
   if(!brand||!model)return;
-  const name=model.startsWith(brand+' ')?model:brand+' '+model;
-  const short=brand==='MG'&&/^[56]$/.test(model)?'mg '+model:canonicalModel(model);
+  const key=identityKey({brand,model});
+  if(seen.has(key))return;
+  seen.add(key);
+  const name=model.startsWith(brand+' ')||brand==='MG'&&/^MG\d/i.test(model)?model:brand+' '+model;
+  const short=modelForMake(brand,model);
   const aliases=models.get(short)??[];
   const make=branded.get(canonicalBrand(brand))??[];
-  add(name,[model,...aliases,...make.flatMap(b=>[b+' '+model,...aliases.map(a=>b+' '+a)])],priority);
+  add(name,[model,short,...aliases,...make.flatMap(b=>[b+' '+model,...aliases.map(a=>b+' '+a)])],priority);
  }
  for(const v of catalog.vehicles)vehicle(v.brand,v.model==='Dasheng / Dashing'?'Dashing':v.model,1);
  for(const p of [...previewProducts(),...trustarListings()])for(const f of p.fitments)vehicle(String(f.brand??''),String(f.model??''),1);
+ for(const v of catalog.registered)vehicle(v.brand,v.model,1);
+ for(const v of directory.models)vehicle(v.brand,v.model,v.providers.includes('mg_egypt')?2:3);
  for(const v of modelDirectory())vehicle(v.brand,v.model,2);
- index={sha:catalog.sha,items:[...items.values()]};
+ index={catalog,directory,items:[...items.values()]};
  return index.items;
 }
 // One edit, including a transposition. Never fuzzy-match numbers or silently rewrite input.
@@ -43,16 +50,15 @@ function near(a:string,b:string){
    (a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2));
  return a.length>b.length?a.slice(i+1)===b.slice(i):b.slice(i+1)===a.slice(i);
 }
-// Only cache non-personal completion terms. Searches always recheck the active
-// release. Empty catalogs avoid a network round trip on each keystroke.
-let emptyUntil=0;
+// Recheck publication and administrator edits before reusing the index.
 let refreshing:Promise<Entry[]>|undefined;
 async function suggestionDirectory(){
- if(index?.sha===null&&Date.now()<emptyUntil)return index.items;
- // A matching SHA returns only the release pointer. Reuse the entries built for it.
- return refreshing??=activeCatalog(sqlClient,false,index?.sha).then(catalog=>{
-   if(!catalog.sha)emptyUntil=Date.now()+15000;
-   return entries(catalog);
+ return refreshing??=Promise.all([activeCatalog(sqlClient,true,index?.catalog.sha),registry()]).then(([catalog,directory])=>{
+   if(index?.catalog.sha===catalog.sha){
+     if(index.directory===directory&&JSON.stringify(index.catalog.registered)===JSON.stringify(catalog.registered))return index.items;
+     catalog.vehicles=index.catalog.vehicles;
+   }
+   return entries(catalog,directory);
  }).finally(()=>{refreshing=undefined;});
 }
 export async function suggestions(raw:string,en=false){
@@ -68,7 +74,7 @@ export async function suggestions(raw:string,en=false){
   const prefix=tokens.slice(0,-size);
   for(const entry of directory){
    const exact=entry.terms.some(t=>t.startsWith(tail));
-   if(!exact&&(size!==1||entry.priority===2||!entry.terms.some(t=>near(tail,t))))continue;
+   if(!exact&&(size!==1||entry.priority>=2||!entry.terms.some(t=>near(tail,t))))continue;
    const label=[...prefix,entry.priority===0?t(entry.label):entry.label].join(' ');
    if(norm(label)===original||label.length>500)continue;
    const score=(4-size)*1000+(exact?0:250)+entry.priority*60+entry.label.length;

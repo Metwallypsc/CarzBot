@@ -50,6 +50,8 @@ const brands:Record<string,string[]>={
  ORA:['اورا'],Buick:['بويك'],BMW:['بي ام دبليو'],Lexus:['لكزس'],Opel:['اوبل'],'Mercedes-Benz':['مرسيدس','mercedes'],Mazda:['مازدا'],Mitsubishi:['ميتسوبيشي','متسوبيشي'],Suzuki:['سوزوكي'],Fiat:['فيات'],Jeep:['جيب'],Jetour:['جيتور','جيتور مصر','جي تور','jetour'],Chery:['شيري','شيري مصر','chery','sherry'],VGV:['فيجي في','في جي في','ڤي جي ڤي','vgv'],Volkswagen:['فولكس فاجن','فولكس واجن','فولكس','volkswagen','vw'],Skoda:['سكودا','skoda','škoda'],Audi:['اودي','audi'],SEAT:['سيات','seat'],Ford:['فورد','ford'],MG:['ام جي','mg','امجي'],OMODA:['اومودا','omoda'],JAECOO:['جايكو','جيكو','jaecoo'],EXEED:['اكسيد','exeed'],CUPRA:['كوبرا','cupra'],Toyota:['تويوتا','toyota'],Hyundai:['هيونداي','hyundai'],Kia:['كيا','kia'],Nissan:['نيسان','nissan'],Renault:['رينو','renault'],Chevrolet:['شيفروليه','chevrolet'],BYD:['بي واي دي','byd'],Geely:['جيلي','geely'],Haval:['هافال','haval'],Peugeot:['بيجو','peugeot'],Honda:['هوندا','honda']};
 const modelAliases:Record<string,string[]>={
  r1:['ار 1','black cat'],r2:['ار 2','white cat'],
+ 'mg 3':['mg3','ام جي 3','امجي 3'],'mg 4':['mg4','ام جي 4','امجي 4'],
+ hs:['اتش اس','إتش إس'],gt:['جي تي'],rx9:['rx 9','ار اكس 9'],'g50 plus':['g50 بلس','جي 50 بلس'],cyberster:['سايبرستر'],'zs ev':['زد اس اي في'],
  'mg 5':['mg5','ام جي 5','امجي 5'],'mg 6':['mg6','ام جي 6','امجي 6'],rx5:['rx 5','ار اكس 5','ار اكس٥'],'rx5 plus':['ار اكس 5 بلس','rx5 بلس'],
  kodiaq:['كودياك'],karoq:['كاروك'],scala:['سكالا'],superb:['سوبيرب'],verso:['فيرسو'],'tiguan allspace':['تيجوان اول سبيس'],j2:['جي 2'],
  'arrizo 6 pro':['اريزو 6 برو','اريزو6 برو','arrizo6 pro'],coolray:['كول راي','كولراي'],okavango:['اوكافانجو'],
@@ -81,7 +83,7 @@ export function modelForMake(brand:string, raw:string){
    .filter(label=>label && model.startsWith(label+' '))
    .sort((a,b)=>b.length-a.length)[0];
  const value=prefix?model.slice(prefix.length+1):raw;
- if(make==='MG'&&/^[56]$/.test(value))return 'mg '+value;
+ if(make==='MG'&&/^[3456]$/.test(value))return 'mg '+value;
  return canonicalModel(value);
 }
 
@@ -114,6 +116,7 @@ export function queryText(raw:string){
  .replace(/(^| )(?:x|اكس)\s*(70|90)\s*(?:plus|بلس)(?= |$)/gu,'$1x$2 plus')
  .replace(/(^| )(?:x|اكس)\s*(70|90)\s*(?:pro|برو)(?= |$)/gu,'$1x$2 pro')
  .replace(/(^| )(?:v g v|في جي في|ڤي جي ڤي)(?= |$)/gu,'$1vgv')
+ .replace(/(^| )(?:mg|ام جي|امجي)\s*([3456])(?! \d(?:l|t)?(?: |$))(?= |$)/gu,'$1mg $2')
  .replace(/(^| )mg350(?= |$)/gu,'$1mg 350')
  .replace(/(^| )(?:mg|ام جي|امجي)\s*1(?! \d(?:l|t)?(?: |$))(?= |$)/gu,'$1mg one')
  .replace(/(^| )(?:يو|u)\s*75(?:\s*(?:plus|بلس))(?= |$)/gu,'$1u75 plus')
@@ -139,7 +142,7 @@ export function parseIntent(raw:string,vehicles:VehicleName[]):Intent {
  const side=sides[0]?.key as 'left'|'right'|undefined;
  const brandMatch=best(text,brandHints);
  const options=vehicles.filter(v=>!brandMatch||canonicalBrand(v.brand)===brandMatch.key);
- const matches=options.flatMap(v=>{const key=modelForMake(v.brand,v.model);return [v.model,key,...(modelAliases[key]??[])].map(a=>({key,phrase:norm(a),brand:canonicalBrand(v.brand)}));}).filter(x=>x.phrase.length>=2&&(brandMatch||!/^\d+$/.test(x.phrase))&&has(text,x.phrase)).sort((a,b)=>b.phrase.length-a.phrase.length);
+ const matches=options.flatMap(v=>{const key=modelForMake(v.brand,v.model);return [v.model,key,...(modelAliases[key]??[])].map(a=>({key,phrase:norm(a),brand:canonicalBrand(v.brand)}));}).filter(x=>(x.phrase.length>=2||brandMatch&&/^[a-z0-9]$/.test(x.phrase)&&has(text,brandMatch.phrase+' '+x.phrase))&&(brandMatch||!/^\d+$/.test(x.phrase))&&has(text,x.phrase)).sort((a,b)=>b.phrase.length-a.phrase.length);
  const winner=matches[0];
  const ambiguous=multipleBrands||!!winner&&matches.some(x=>x.brand!==winner.brand || (x.key!==winner.key&&!has(winner.phrase,x.phrase)));
  const unclearG2=winner?.brand==='Jetour'&&has(text,'g2');
@@ -162,7 +165,14 @@ export function parseIntent(raw:string,vehicles:VehicleName[]):Intent {
  const extra=isCode?[]:remaining;
  const mode=exactNumber?'identifier':cat?'part':model&&!extra.length?'vehicle':'unknown';
  const clarification=unclearG2?'model':genericGolf?'variant':brand&&!model?'model':null;
- const vehicleOptions=unclearG2?['Jetour '+winner.key.toUpperCase()]:genericGolf?[...new Set(vehicles.filter(v=>canonicalBrand(v.brand)==='Volkswagen'&&canonicalModel(v.model)==='golf vii').map(v=>v.model)).values()].filter(v=>norm(v)!=="golf"):brand&&!model?[...new Set(vehicles.filter(v=>canonicalBrand(v.brand)===brand).map(v=>v.model))].slice(0,8):[];
+ const choices=new Map<string,string>();
+ if(brand&&!model){
+   for(const v of options){
+     const key=modelForMake(brand,v.model);
+     if(!choices.has(key))choices.set(key,v.model);
+   }
+ }
+ const vehicleOptions=unclearG2?['Jetour '+winner.key.toUpperCase()]:genericGolf?[...new Set(vehicles.filter(v=>canonicalBrand(v.brand)==='Volkswagen'&&canonicalModel(v.model)==='golf vii').map(v=>v.model)).values()].filter(v=>norm(v)!=="golf"):[...choices.values()].slice(0,500);
  return {chooseFilter,requestedYears:years.map(Number),brand,model,side:side??null,generation:generation?.toUpperCase()??null,hasUnknownTerms,year:years.length===1?Number(years[0]):null,engineCode,engineHint,category:cat?.key??null,exactNumber,mode,unresolvedVehicle:sides.length>1||!!(generation&&!model)||ambiguous||unclearG2||genericGolf||years.length>1||!!(brand&&!model)||(!model&&years.length>0)||!!(engineHint&&!model)||(!exactNumber&&!!cat&&extra.length>0),alternatives:/بديل|بدائل|بدايل|alternativ/i.test(text),clarification,vehicleOptions};
 }
 // The year picker must split the same two vehicles as the parser.

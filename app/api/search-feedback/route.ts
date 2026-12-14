@@ -1,3 +1,4 @@
+import {boundedJson} from '@/lib/bounded-json';
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { z } from "zod";
@@ -19,11 +20,7 @@ export async function POST(request: Request) {
   if (!isSameOrigin(request) || !request.headers.get("content-type")?.startsWith("application/json")) return json({ error: "طلب غير صالح" }, 403);
   const length = request.headers.get("content-length");
   if (length && Number(length) > 4096) return json({ error: "طلب كبير" }, 413);
-  const raw = await request.text();
-  if (raw.length > 4096) return json({ error: "طلب كبير" }, 413);
-  let input: unknown;
-  try { input = JSON.parse(raw); } catch { return json({ error: "طلب غير صالح" }, 400); }
-  const parsed = schema.safeParse(input);
+  const parsed = schema.safeParse(await boundedJson(request));
   if (!parsed.success) return json({ error: "طلب غير صالح" }, 400);
   try {
     const session = await auth();

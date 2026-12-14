@@ -1,3 +1,5 @@
+import {boundedJson} from "@/lib/bounded-json";
+import {isSameOrigin} from "@/lib/guest-session";
 import {NextResponse} from "next/server";
 import {createHash} from "node:crypto";
 import bcrypt from "bcryptjs";
@@ -5,8 +7,8 @@ import {z} from "zod";
 import {sqlClient} from "@/db";
 import {reserveRate} from "@/lib/rate-limit";
 export async function POST(req:Request){
- if(req.headers.get("origin")!==new URL(req.url).origin||!req.headers.get("content-type")?.startsWith("application/json"))return NextResponse.json({error:"طلب غير صالح"},{status:403});
- const v=z.object({token:z.string().regex(/^[0-9a-f]{64}$/),password:z.string().min(12).max(72)}).safeParse(await req.json().catch(()=>null));if(!v.success||Buffer.byteLength(v.data.password,"utf8")>72)return NextResponse.json({error:"رابط أو كلمة مرور غير صالحة"},{status:400});
+ if(!isSameOrigin(req)||!req.headers.get("content-type")?.startsWith("application/json"))return NextResponse.json({error:"طلب غير صالح"},{status:403});
+ const v=z.object({token:z.string().regex(/^[0-9a-f]{64}$/),password:z.string().min(12).max(72)}).safeParse(await boundedJson(req));if(!v.success||Buffer.byteLength(v.data.password,"utf8")>72)return NextResponse.json({error:"رابط أو كلمة مرور غير صالحة"},{status:400});
  try{if(!(await reserveRate("reset:confirm:global",60)))return NextResponse.json({error:"حاول مرة أخرى لاحقًا"},{status:429});const hash=createHash("sha256").update(v.data.token).digest("hex");
  if(!(await sqlClient`SELECT token_hash FROM password_reset_tokens WHERE token_hash=${hash} AND expires_at>now()`).length)return NextResponse.json({error:"الرابط غير صالح أو منتهي"},{status:400});
  const passwordHash=await bcrypt.hash(v.data.password,12);

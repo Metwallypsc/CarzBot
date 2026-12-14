@@ -55,20 +55,20 @@ async function main() {
   const dir = path.join(__dirname, "..", "sql", stage);
   // Optional 3rd argument restricts the run to files whose name contains it (e.g. `post 0010`), so a single additive migration can be applied alone.
   const only = process.argv[3];
-  const files = readdirSync(dir).filter((f) => f.endsWith(".sql") && (!only || f.includes(only))).sort();
+  if (only && !/^\d{4}$/.test(only)) throw new Error("Expected four-digit patch number");
+  const files = readdirSync(dir).filter(f => f.endsWith(".sql") && (!only || f.startsWith(only+"_"))).sort();
+  if (!files.length || (only && files.length !== 1)) throw new Error("Patch not found or ambiguous");
 
   for (const file of files) {
     const contents = readFileSync(path.join(dir, file), "utf8");
     const statements = splitStatements(contents);
     console.log(`Applying ${file} (${statements.length} statement(s))...`);
-    for (const statement of statements) {
-      await sql.query(statement);
-    }
+    await sql.transaction(statements.map(statement => sql.query(statement)));
   }
   console.log("Done.");
 }
 
 main().catch((err) => {
-  console.error(err);
+  console.error("Database migration failed", err?.code || err?.name);
   process.exit(1);
 });

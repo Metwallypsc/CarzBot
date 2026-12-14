@@ -6,7 +6,7 @@ import {useEnglish,useText} from "@/components/language";
 import { LocalOffers } from './local-offers';
 import {FilterGuide,FilterIllustration} from './filter-guide';
 import { PartPhoto } from './part-photo';
-import { VehicleContext } from './vehicle-context';
+import { VehicleContext, VehicleChoices } from './vehicle-context';
 import Link from 'next/link';
 import { useRef, useState } from 'react';
 import {ArrowDown} from 'lucide-react';
@@ -331,7 +331,7 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
             <div className="rounded-xl border border-amber-200 bg-amber-50 p-4" role="group" aria-label={t("تحديد العربية")}>
               <p className="font-bold">{displayIntent.clarification === 'engine' ? t("حدد المحرك أو كود المحرك") : displayIntent.clarification === 'variant' ? t("حدد جيل العربية") : t("حدد موديل العربية")}</p>
               {displayIntent.vehicleOptions.length > 0 ? (
-                <div className="mt-3 flex flex-wrap gap-2">{displayIntent.vehicleOptions.map(option => <button key={option} type="button" className="rounded-full border bg-white px-3 py-2 text-sm" disabled={isLocked} onClick={() => void run(/\bg2\b/i.test(displayTerm) ? displayTerm.replace(/\bg2\b/i,'Jetour') : `${displayTerm} ${option}`)}>{option}</button>)}</div>
+                <VehicleChoices term={displayTerm} options={displayIntent.vehicleOptions} brand={displayIntent.brand} locked={isLocked} search={query=>void run(query)} />
               ) : (
                 <form className="mt-3 flex flex-wrap gap-2" onSubmit={e => { e.preventDefault(); if (clarification.trim()) {
                     const base=displayIntent.clarification==='engine'?q.replace(/(?:^|\s)[0-9٠-٩][.,٫][0-9٠-٩](?:\s*(?:turbo|t|l|لتر|تيربو))?(?=\s|$)/i,''):q;

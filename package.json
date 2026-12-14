@@ -18,11 +18,11 @@
     "check": "npm run typecheck && npm run lint && npm run build",
     "test:search": "node --import tsx scripts/test-public-search.mjs && node scripts/test-external-parts.cjs",
     "test:catalog": "node --env-file=.env.local --import tsx scripts/test-release-search.mjs",
-    "test:privacy": "node --env-file=.env.local scripts/test-production-privacy.mjs"
+    "test:privacy": "dotenv -e .env.local -- node scripts/test-production-privacy.mjs",
+    "check:runtime": "dotenv -e .env.local -- node --import tsx scripts/check-runtime.mjs",
+    "models:sync": "dotenv -e .env.local -- node --import tsx scripts/sync-models.mjs"
   },
   "dependencies": {
-    "@neon/config": "^1.14.18",
-    "@neon/env": "^2.1.21",
     "@neondatabase/serverless": "^1.1.0",
     "bcryptjs": "^3.0.3",
     "class-variance-authority": "^0.7.1",

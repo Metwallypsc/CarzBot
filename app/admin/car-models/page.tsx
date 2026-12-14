@@ -1,5 +1,6 @@
+import {requireStaff} from "@/lib/auth-guard";
 import { eq } from "drizzle-orm";
-import { db } from "@/db";
+import { db, sqlClient } from "@/db";
 import { carModels, carMakes } from "@/db/schema";
 import { EntityCrud, type ColumnConfig, type FieldConfig } from "@/components/admin/entity-crud";
 import {
@@ -29,7 +30,14 @@ const AVAILABILITY_LABELS: Record<string, string> = {
 };
 
 export default async function CarModelsPage() {
-  const makes = await db.select().from(carMakes);
+  await requireStaff();
+  const [makes,sources] = await Promise.all([
+    db.select().from(carMakes),
+    sqlClient`SELECT s.provider, s.synced_at,
+        count(DISTINCT (o.make_key,o.model_key)) FILTER (WHERE o.model_key IS NOT NULL) AS models
+      FROM carzbot_catalog.vehicle_sources s LEFT JOIN carzbot_catalog.vehicle_observations o USING(provider)
+      GROUP BY s.provider ORDER BY s.provider`
+  ]);
   const models = await db
     .select({
       id: carModels.id,
@@ -83,6 +91,17 @@ export default async function CarModelsPage() {
   ];
 
   return (
+    <div className="space-y-5">
+      <section className="space-y-2 rounded-xl border p-4">
+        <h2 className="font-bold">مصادر الموديلات في البحث</h2>
+        <p className="text-sm">الموديل ممكن يظهر في أكتر من مصدر. الأعداد بتوضح تغطية الأسماء بس، والتوافق له مراجعة منفصلة. تقدر تضيف أو تعدّل الموديلات المحلية في الجدول أدناه.</p>
+        {!sources.length&&<p>لم يتم استيراد موديلات بعد.</p>}
+        <ul className="flex flex-wrap gap-3">{sources.map(s=><li key={String(s.provider)} className="rounded-lg bg-slate-50 p-3 text-sm">
+          <bdi>{s.provider==='mg_egypt'?'MG Egypt':s.provider==='vehiclesdb'?'VehiclesDB':s.provider==='vpic'?'NHTSA vPIC':String(s.provider)}</bdi>
+          <p>{String(s.models)} موديل</p>
+          <p>آخر تغيير <bdi>{new Date(String(s.synced_at)).toISOString().slice(0,10)}</bdi></p>
+        </li>)}</ul>
+      </section>
     <EntityCrud<CarModelRow>
       title="موديلات السيارات"
       rows={models}
@@ -92,5 +111,6 @@ export default async function CarModelsPage() {
       updateAction={updateCarModelAction}
       deleteAction={deleteCarModelAction}
     />
+    </div>
   );
 }

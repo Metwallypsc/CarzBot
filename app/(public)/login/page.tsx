@@ -1,3 +1,4 @@
+import {googleConfigured} from '@/lib/auth-config';
 import {getEnglish,getText} from "@/lib/locale";
 import {emailTransportConfigured} from "@/lib/email";
 import Link from "next/link";
@@ -5,16 +6,15 @@ import { signIn } from "@/auth";
 import { AuthError } from "next-auth";
 import { redirect } from "next/navigation";
 
-export default async function Login({searchParams}: {searchParams: Promise<{error?: string; q?: string}>}) {
+export default async function Login({searchParams}: {searchParams: Promise<{error?: string; q?: string; callbackUrl?: string}>}) {
   const t=await getText();
   const en=await getEnglish();
 
-  const {error,q} = await searchParams;
+  const {error,q,callbackUrl} = await searchParams;
   const encoded = typeof q==='string' && q.trim() ? encodeURIComponent(q.slice(0,500)) : '';
-  const redirectTo = encoded ? '/search?q='+encoded : '/search';
-  const googleEnabled =
-    process.env.GOOGLE_OAUTH_READY === "true" &&
-    Boolean(process.env.AUTH_GOOGLE_ID && process.env.AUTH_GOOGLE_SECRET);
+  const destination=callbackUrl==='/account'||callbackUrl==='/history'?callbackUrl:'/search';
+  const redirectTo = encoded ? '/search?q='+encoded : destination;
+  const googleEnabled = googleConfigured();
   return (
     <section className="mx-auto w-full max-w-md px-5 py-12">
       <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-[0_20px_60px_rgba(15,23,42,.08)] sm:p-8">
@@ -40,7 +40,7 @@ export default async function Login({searchParams}: {searchParams: Promise<{erro
         {googleEnabled && <div className="my-5 flex items-center gap-3 text-xs text-slate-400"><span className="h-px flex-1 bg-slate-200" /><span>{t("أو")}</span><span className="h-px flex-1 bg-slate-200" /></div>}
         <form className="space-y-4" action={async (data: FormData) => { "use server";
           try { await signIn("credentials", { email: data.get("email"), password: data.get("password"), redirectTo }); }
-          catch (e) { if (e instanceof AuthError) redirect("/login?error=credentials"+(encoded?'&q='+encoded:'')); throw e; }
+          catch (e) { if (e instanceof AuthError) redirect("/login?error=credentials"+(encoded?'&q='+encoded:'&callbackUrl='+encodeURIComponent(destination))); throw e; }
         }}>
           <label className="block text-sm font-bold text-slate-700">
             {t("البريد الإلكتروني")}

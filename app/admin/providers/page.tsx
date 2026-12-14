@@ -1,3 +1,4 @@
+import {requireStaff} from "@/lib/auth-guard";
 import { db } from "@/db";
 import { serviceProviders } from "@/db/schema";
 import { EntityCrud, type ColumnConfig, type FieldConfig } from "@/components/admin/entity-crud";
@@ -50,6 +51,7 @@ const columns: ColumnConfig<ProviderRow>[] = [
 ];
 
 export default async function ProvidersPage() {
+  await requireStaff();
   const rows = await db.select().from(serviceProviders);
 
   return (

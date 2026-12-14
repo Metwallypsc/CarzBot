@@ -1,3 +1,4 @@
+import {requireStaff} from "@/lib/auth-guard";
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { partSynonyms, parts } from "@/db/schema";
@@ -17,6 +18,7 @@ type SynonymRow = {
 };
 
 export default async function SynonymsPage() {
+  await requireStaff();
   const allParts = await db.select({ id: parts.id, nameAr: parts.nameAr }).from(parts);
   const rows = await db
     .select({

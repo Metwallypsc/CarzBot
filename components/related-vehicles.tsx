@@ -5,10 +5,8 @@ import type {Relationship} from '@/lib/search/research-preview';
 import {useEnglish} from './language';
 import {YearPicker} from './vehicle-year';
 
-export function vehicleLabel(brand:string,model:string){
- const name=model.replace(/\bONE\b/gi,'One').replace(/\bPLUS\b/gi,'Plus');
- return name.toLowerCase().startsWith(brand.toLowerCase()+' ')?name:brand+' '+name;
-}
+import {vehicleLabel} from '@/lib/search/vehicle-types';
+export {vehicleLabel};
 
 export function RelatedVehicles({rows,mpn,compare,supplierListing}:{supplierListing?:boolean;rows:Relationship[];mpn:string;compare?:(name:string,year:number)=>void}){
  const en=useEnglish();

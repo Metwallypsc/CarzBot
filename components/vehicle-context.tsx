@@ -1,4 +1,5 @@
 "use client";
+import {changeSavedModel} from '@/lib/actions/bookmarks';
 import {YearPicker} from './vehicle-year';
 import {vehicleLabel} from './related-vehicles';
 import {useEnglish,useText} from "@/components/language";
@@ -26,6 +27,14 @@ export function VehicleContext({vehicle,year,oil,onYear,requested=[]}:Props){
         <div className="flex flex-wrap items-center justify-between gap-3"><p><bdi className="block text-lg font-extrabold text-slate-950">{label}</bdi>{parent&&<span className="text-xs text-slate-600"> <bdi>{parent}</bdi></span>}</p>
         <YearPicker id="filter-year" vehicle={label} value={year} onChange={onYear} choices={suggested}/>
         </div>
+        {!!vehicle.providers?.length&&<p className="text-xs leading-5 text-slate-600">
+          {en?'Model name only. Check part fitment separately.':'المصادر دي بتأكد اسم الموديل بس. راجع توافق القطعة بشكل منفصل.'}{' '}
+          <bdi>{vehicle.providers.map(p=>p==='mg_egypt'?'MG Egypt':p==='vpic'?'NHTSA vPIC':'VehiclesDB').join(' · ')}</bdi>
+        </p>}
+        {!!vehicle.providers?.length&&!!year&&<form action={changeSavedModel}>
+          <input type="hidden" name="brand" value={brand}/><input type="hidden" name="model" value={model}/><input type="hidden" name="year" value={year}/>
+          <button className="rounded-lg border bg-white px-3 py-2 text-xs font-bold text-teal-900">{en?'Save vehicle':'حفظ العربية في حسابي'}</button>
+        </form>}
         {requested.length>1?<div className="mt-3"><p className="text-sm font-bold text-teal-950">{en?'Choose one year to check the parts':'اختار سنة واحدة علشان نراجع القطع'}</p>
           <div className="mt-2 flex flex-wrap gap-2">{requested.map(y=><button type="button" key={y} disabled={!onYear} onClick={()=>onYear?.(y)} className="rounded-lg border bg-white px-4 py-2 font-bold text-teal-900">{y}</button>)}</div>
         </div>:chooseYear?<p className="text-xs text-teal-900">{t("اختر سنة الموديل لعرض أرقام الفلاتر المسجلة في بيانات المجتمع")}</p>:!year&&<p className="text-xs text-teal-900">{en?'Choose your year to narrow the results. Parts may change between model years.':'حدّد سنة الموديل علشان نضيّق النتائج. القطع ممكن تختلف من سنة للتانية.'}</p>}
@@ -50,4 +59,34 @@ export function VehicleContext({vehicle,year,oil,onYear,requested=[]}:Props){
       </div>
     </aside>
   );
+}
+
+export function VehicleChoices({options,brand,term,locked,search}:{
+  options:string[];brand:string|null;term:string;locked:boolean;search:(q:string)=>void
+}){
+  const en=useEnglish();
+  function choose(option:string){
+    if(/\bg2\b/i.test(term))return search(term.replace(/\bg2\b/i,'Jetour'));
+    if(brand==='MG'&&/^MG\d/i.test(option)){
+      return search(term.replace(/(^|\s)(?:mg|[أإا]م\s*جي)(?=\s|$)/i,(_,prefix)=>prefix+option));
+    }
+    const name=brand&&option.toLowerCase().startsWith(brand.toLowerCase()+' ')?option.slice(brand.length+1):option;
+    search(term+' '+name);
+  }
+  return <>
+    <div className="mt-3 flex flex-wrap gap-2">
+      {options.slice(0,8).map(option=><button key={option} type="button"
+        className="rounded-full border bg-white px-3 py-2 text-sm hover:border-teal-700 focus-visible:ring-2 focus-visible:ring-teal-700"
+        disabled={locked} onClick={()=>choose(option)}><bdi>{option}</bdi></button>)}
+    </div>
+    {options.length>8&&<label className="mt-4 block text-sm">
+      {en?'All models':'كل الموديلات'} · {options.length}
+      <select value="" disabled={locked} onChange={e=>choose(e.target.value)}
+        className="mt-1 block w-full min-w-0 max-w-full rounded-xl border bg-white p-3">
+        <option value="" disabled>{en?'Choose a model':'اختار الموديل'}</option>
+        {[...options].sort((a,b)=>a.localeCompare(b,'en',{numeric:true})).map(option=>
+          <option value={option} key={option}>{option}</option>)}
+      </select>
+    </label>}
+  </>;
 }

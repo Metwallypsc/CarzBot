@@ -1,3 +1,4 @@
+import {requireStaff} from "@/lib/auth-guard";
 import { db } from "@/db";
 import { partCategories } from "@/db/schema";
 import { EntityCrud, type ColumnConfig, type FieldConfig } from "@/components/admin/entity-crud";
@@ -16,6 +17,7 @@ type CategoryRow = {
 };
 
 export default async function CategoriesPage() {
+  await requireStaff();
   const categories = await db.select().from(partCategories);
 
   const fields: FieldConfig[] = [

@@ -1,0 +1,150 @@
+// No customer queries leave the application. Import validated identity data only.
+import {readFileSync,existsSync,mkdirSync,writeFileSync,renameSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {parseEnv} from 'node:util';
+import {neon} from '@neondatabase/serverless';
+import {canonicalBrand,modelForMake,norm} from '../lib/search/intent.ts';
+
+const args=new Set(process.argv.slice(2)), apply=args.has('--apply');
+const env=process.env;
+if(apply&&(!/stag(ing|e)/i.test(env.NEON_BRANCH??'')||!new URL(env.DATABASE_URL).hostname.endsWith('.neon.tech')))throw Error('Apply requires isolated staging');
+const sql=apply?neon(env.DATABASE_URL):null;
+const cache='data_engine/raw';
+const hash=s=>createHash('sha256').update(s).digest('hex');
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+function identity(brand,model,source,model_year=null){
+ for(const field of [brand,model]){
+  if(typeof field!=='string'||!field.trim()||field.length>150||/[\x00-\x1f<>]/.test(field))throw Error('Invalid name');
+ }
+ const make=canonicalBrand(brand.trim());
+ const model_key=modelForMake(make,model);
+ if(!norm(make)||!model_key)return null;
+ return {make_key:norm(make),model_key,brand:make,model:model.trim(),source_model:model.trim(),source,model_year};
+}
+async function boundedFetch(url,limit,headers={}){
+ for(let attempt=0;attempt<3;attempt++){
+  const res=await fetch(url,{headers,redirect:'error',signal:AbortSignal.timeout(25000)});
+  if(!res.ok){
+   await res.body?.cancel();
+   if(res.status===429||res.status>=500){
+    const hint=res.headers.get('retry-after');
+    const seconds=hint===null?2**attempt:Number(hint);
+    if(attempt<2&&Number.isFinite(seconds)&&seconds>=0&&seconds<=8){await wait(Math.max(1,seconds)*1000);continue}
+   }
+   throw Error('HTTP '+res.status);
+  }
+  if(Number(res.headers.get('content-length'))>limit)throw Error('Oversize');
+  let size=0;const chunks=[];
+  for await(const chunk of res.body){
+    size+=chunk.length;if(size>limit)throw Error('Oversize');chunks.push(chunk);
+  }
+  return JSON.parse(Buffer.concat(chunks));
+ }
+}
+async function cached(file,load,parse){
+ if(args.has('--refresh')){
+  try{
+   const value=await load(),rows=parse(value);
+   mkdirSync(file.slice(0,file.lastIndexOf('/')),{recursive:true});
+   writeFileSync(file+'.tmp',JSON.stringify(value));renameSync(file+'.tmp',file);
+   return rows;
+  }catch(error){
+   console.warn('Provider unavailable. Checking validated disk cache.',/^HTTP \d+$/.test(error.message)?error.message:error.name);
+   if(!existsSync(file))throw Error('No cache');
+  }
+ }
+ return parse(JSON.parse(readFileSync(file,'utf8')));
+}
+async function vehiclesdb(){
+ const url='https://vehiclesdb.com/api/v1/catalog';
+ const file=cache+'/vehiclesdb-api.json';
+ const records=await cached(file,async()=>{
+  const key=env.VEHICLESDB_API_KEY||(existsSync('.env.vehiclesdb.local')&&parseEnv(readFileSync('.env.vehiclesdb.local','utf8')).VEHICLESDB_API_KEY);
+  if(!key||!key.startsWith('vdb_sk_'))throw Error('Missing key');
+  return boundedFetch(url,40000000,{Authorization:'Bearer '+key});
+ },d=>{
+  if(d.attribution?.source!=='VehiclesDB'||!d.dataset_version||d.count!==d.makes.length||
+     d.model_count!==d.makes.reduce((n,m)=>n+m.models.length,0))throw Error('Unexpected catalog');
+  const rows=d.makes.flatMap(m=>m.models.filter(x=>x.kind==='car').map(x=>identity(m.name,x.name,url)));
+  if(rows.length<1000)throw Error('Incomplete catalog');
+  return rows;
+ });
+ const bytes=readFileSync(file), d=JSON.parse(bytes);
+ const meta={url,version:d.dataset_version,attribution:d.attribution,count:records.length,sha256:hash(bytes)};
+ writeFileSync(cache+'/vehiclesdb-meta.json.tmp',JSON.stringify(meta,null,2));
+ renameSync(cache+'/vehiclesdb-meta.json.tmp',cache+'/vehiclesdb-meta.json');
+ return records;
+}
+async function vpic(){
+ const dir=cache+'/vpic';
+ const makes=['Audi','Ford','Honda','Hyundai','Kia','Nissan','Toyota','Volkswagen'];
+ const requests=makes.flatMap(make=>Array.from({length:9},(_,i)=>make+'-'+(2018+i)+'.json'));
+ const rows=[];
+ let fetched=0;
+ for(const file of [...requests].sort()){
+  const [,make,year]=file.match(/^(.+)-(20\d\d)\.json$/);
+  const source='https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMakeYear/make/'+encodeURIComponent(make)+'/modelyear/'+year+'?format=json';
+  const path=dir+'/'+file;
+  const parse=d=>{
+    if(d.source!==source||d.make!==make||d.year!==Number(year)||!d.rows.length)throw Error('Invalid coverage');
+    return d.rows.map(r=>{
+      if(r.Make_Name.trim().toLowerCase()!==make.toLowerCase())throw Error('Wrong make');
+      return identity(make,r.Model_Name,source,d.year);
+    });
+  };
+  if(existsSync(path)&&(!args.has('--refresh')||!args.has('--all-years')&&file!=='Toyota-2025.json'))rows.push(...parse(JSON.parse(readFileSync(path,'utf8'))));
+  else rows.push(...await cached(path,async()=>{
+    if(fetched++)await wait(2000);
+    const d=await boundedFetch(source,2000000);
+    if(!d.Results?.length||d.Count!==d.Results.length)throw Error('Incomplete response');
+    return {make,year:Number(year),source,rows:d.Results.filter(r=>r.Make_Name.trim().toLowerCase()===make.toLowerCase())};
+  },parse));
+ }
+ return rows;
+}
+// Editorial identities from the manufacturer's Egyptian brochure directory.
+// The page provides no application or model-year guarantee.
+const egypt=()=>['One','MG5','ZS','RX9','RX5 Plus','GT','Cyberster','G50 Plus'].map(
+ m=>identity('MG',m,'https://www.mgmotor.com.eg/mg-brochures/'));
+
+async function persist(provider,input){
+ const records=new Map();
+ for(const r of input){
+  if(!r)continue;
+  records.set(JSON.stringify([r.make_key,r.model_key,r.source,r.source_model]),r);
+ }
+ const rows=[...records.values()].sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b),'en'));
+ if(!rows.length)throw Error('No valid records');
+ const revision=hash(JSON.stringify(rows));
+ console.log(provider,rows.length,'observations',rows.filter(r=>r.make_key==='mg').length,'MG');
+ if(!sql)return;
+ const [prior]=await sql`SELECT revision,(SELECT count(*) FROM carzbot_catalog.vehicle_observations WHERE provider=${provider}) AS count
+   FROM carzbot_catalog.vehicle_sources WHERE provider=${provider}`;
+ if(prior&&rows.length<Number(prior.count)*0.9)throw Error('Review unexpected coverage loss before importing');
+ if(prior?.revision===revision&&Number(prior.count)===rows.length){console.log('Unchanged');return}
+ const ops=[
+   sql`SELECT pg_advisory_xact_lock(20261215,13)`,
+   sql`INSERT INTO carzbot_catalog.vehicle_sources(provider,revision) VALUES (${provider},${revision})
+        ON CONFLICT(provider) DO UPDATE SET revision=excluded.revision,synced_at=now()`,
+   sql`DELETE FROM carzbot_catalog.vehicle_observations WHERE provider=${provider}`
+ ];
+ for(let i=0;i<rows.length;i+=1000){
+  const page=JSON.stringify(rows.slice(i,i+1000));
+  ops.push(sql`WITH incoming AS (
+    SELECT * FROM jsonb_to_recordset(${page}::text::jsonb)
+    AS t(make_key text,model_key text,brand text,model text,source_model text,source text,model_year smallint)
+  ), models AS (
+    INSERT INTO carzbot_catalog.vehicle_models(make_key,model_key,brand,model)
+    SELECT DISTINCT ON(make_key,model_key) make_key,model_key,brand,model FROM incoming
+    ORDER BY make_key,model_key,model ON CONFLICT DO NOTHING
+  ) INSERT INTO carzbot_catalog.vehicle_observations(make_key,model_key,provider,source,source_model,model_year)
+    SELECT make_key,model_key,${provider},source,source_model,model_year FROM incoming`);
+ }
+ await sql.transaction(ops);
+}
+for(const [provider,read] of Object.entries({mg_egypt:egypt,vehiclesdb,vpic})){
+ if(args.has('--vehiclesdb-only')&&provider!=='vehiclesdb')continue;
+ try{await persist(provider,await read())}
+ catch(error){console.error(provider,'sync failed, last committed data preserved',error.code??error.name);process.exitCode=1}
+}
