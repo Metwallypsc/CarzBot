@@ -1,7 +1,6 @@
-"use client";
-import {useText} from "@/components/language";
-import {useState} from "react";
-import Link from "next/link";
-export default function Register(){
-  const t=useText();
-  const [message,setMessage]=useState("");const [busy,setBusy]=useState(false);return <section className="mx-auto w-full max-w-md space-y-5 p-8"><h1 className="text-2xl font-bold">{t("إنشاء حساب")}</h1><p>{t("هنبعتلك رابط تأكيد البريد. بعد التأكيد اختار كلمة المرور.")}</p><form className="space-y-3" onSubmit={async e=>{e.preventDefault();if(busy)return;const d=new FormData(e.currentTarget);setBusy(true);try{const r=await fetch("/api/account/register",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:d.get("name"),email:d.get("email")})});const j=await r.json();setMessage(j.message||j.error);}catch{setMessage(t("تعذر الاتصال."));}finally{setBusy(false);}}}><label className="block">{t("الاسم")}<input name="name" maxLength={100} required className="block w-full border rounded p-3"/></label><label className="block">{t("البريد الإلكتروني")}<input name="email" type="email" required maxLength={255} className="block w-full border rounded p-3"/></label><button disabled={busy} className="w-full rounded bg-foreground text-background p-3">{t("إرسال رابط التأكيد")}</button></form><p role="status">{t(message||'')}</p><Link href="/login" className="underline">{t("عندي حساب")}</Link></section>}
+import { EmailAvailability } from "@/components/email-availability";
+import Form from "./form";
+
+export default function Page() {
+  return <EmailAvailability><Form /></EmailAvailability>;
+}

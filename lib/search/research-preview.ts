@@ -1,4 +1,4 @@
-import { CATEGORY, canonicalBrand, canonicalModel, groupIncludes, numberKey, scopeMatches, type Intent, type Scope } from './intent';
+import { CATEGORY, canonicalBrand, canonicalModel, modelForMake, groupIncludes, numberKey, scopeMatches, type Intent, type Scope } from './intent';
 export type ResearchProduct={aliases?:string[];identifier_type?:string;id:string;manufacturer?:string|null;supplier?:string|null;mpn:string;category:string;name_en?:string|null;identifier_label?:string|null;scope_evidence?:string|null;source:string;fitments:(Scope&{source:string;market?:string;position?:string|null;evidence_level?:string;source_page?:number})[];references:{issuer:string;oe_number:string;source:string}[]};
 export type Offer={name:string;district:string;price:number;sponsored:boolean;available:boolean;phone:string|null;expiresAt:string};
 export type Relationship = {brand:string;model:string;generation:string|null;engine:string|null;from:string|null;to:string|null;year:number|null;qualifier:string|null};
@@ -29,7 +29,7 @@ export function relatedApplications(rows:Scope[],intent:Intent):Relationship[]{
  for(const a of rows){
    if(!a.brand||!a.model)continue;
    const brand=canonicalBrand(String(a.brand)),model=String(a.model);
-   const key=brand==='MG'&&/^[56]$/.test(model)?'mg '+model:canonicalModel(model);
+   const key=modelForMake(brand,model);
    if(brand===intent.brand&&(key===intent.model||groupIncludes(a,intent.model)))continue;
    const row={brand,model,generation:a.generation??null,engine:a.engine_code?String(a.engine_code):null,
       from:a.production_from?String(a.production_from):null,to:a.production_to?String(a.production_to):null,

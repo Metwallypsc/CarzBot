@@ -72,9 +72,22 @@ export const knownBrands=new Map(Object.entries(brands).flatMap(([key,v])=>[key,
 export function canonicalModel(value:string){if(/^fiesta \(mx\)$/i.test(value))return 'fiesta mx';const t=norm(value.replace(/\s*\([^)]*\)\s*$/u,''));const key=knownModels.get(t);if(t==='dasheng dashing')return 'dashing';if(t==='fiesta vi fiesta mk vii')return 'fiesta vi';return key??t;}
 export function canonicalBrand(value:string){const t=norm(value);return knownBrands.get(t)??value;}
 // Filter the larger vehicle index before expanding aliases and scoring matches.
+// The registry may store a full label ("VGV U75 PLUS") where the catalog
+// stores only the model. Strip the matching make only at a word boundary.
+export function modelForMake(brand:string, raw:string){
+ const make=canonicalBrand(brand);
+ const model=norm(raw);
+ const prefix=[make,...(brands[make]??[])].map(norm)
+   .filter(label=>label && model.startsWith(label+' '))
+   .sort((a,b)=>b.length-a.length)[0];
+ const value=prefix?model.slice(prefix.length+1):raw;
+ if(make==='MG'&&/^[56]$/.test(value))return 'mg '+value;
+ return canonicalModel(value);
+}
+
 export function nameSelector(vehicles:VehicleName[]){
  const index=vehicles.map(v=>{
-   const brand=canonicalBrand(v.brand), model=canonicalModel(v.model);
+   const brand=canonicalBrand(v.brand), model=modelForMake(v.brand,v.model);
    return {v,brand,brandText:norm(brand),terms:[v.model,model,...(modelAliases[model]??[])].map(norm)};
  });
  return (raw:string)=>{
@@ -126,7 +139,7 @@ export function parseIntent(raw:string,vehicles:VehicleName[]):Intent {
  const side=sides[0]?.key as 'left'|'right'|undefined;
  const brandMatch=best(text,brandHints);
  const options=vehicles.filter(v=>!brandMatch||canonicalBrand(v.brand)===brandMatch.key);
- const matches=options.flatMap(v=>{const key=canonicalBrand(v.brand)==='MG'&&/^[56]$/.test(v.model)?'mg '+v.model:canonicalModel(v.model);return [v.model,key,...(modelAliases[key]??[])].map(a=>({key,phrase:norm(a),brand:canonicalBrand(v.brand)}));}).filter(x=>x.phrase.length>=2&&(brandMatch||!/^\d+$/.test(x.phrase))&&has(text,x.phrase)).sort((a,b)=>b.phrase.length-a.phrase.length);
+ const matches=options.flatMap(v=>{const key=modelForMake(v.brand,v.model);return [v.model,key,...(modelAliases[key]??[])].map(a=>({key,phrase:norm(a),brand:canonicalBrand(v.brand)}));}).filter(x=>x.phrase.length>=2&&(brandMatch||!/^\d+$/.test(x.phrase))&&has(text,x.phrase)).sort((a,b)=>b.phrase.length-a.phrase.length);
  const winner=matches[0];
  const ambiguous=multipleBrands||!!winner&&matches.some(x=>x.brand!==winner.brand || (x.key!==winner.key&&!has(winner.phrase,x.phrase)));
  const unclearG2=winner?.brand==='Jetour'&&has(text,'g2');
@@ -199,14 +212,14 @@ const groupedModels:Record<string,string[]>={
  'OMODA:5 c5 5 pro':['c5','5 pro'],
 };
 export function groupIncludes(scope:Scope,model:string){
- const group=canonicalBrand(String(scope.brand))+':'+canonicalModel(String(scope.model));
+ const group=canonicalBrand(String(scope.brand))+':'+modelForMake(String(scope.brand),String(scope.model));
  return groupedModels[group]?.includes(model)??false;
 }
 export function scopeMatches(scope:Scope,intent:Intent){
  if(intent.unresolvedVehicle)return false;
  if(intent.side&&!new RegExp('\\b'+intent.side+'\\b','i').test(String(scope.position??scope.qualifier??'')))return false;
  if(intent.brand&&canonicalBrand(String(scope.brand??''))!==intent.brand)return false;
- const model=scope.brand==='MG'&&/^[56]$/.test(String(scope.model))?'mg '+scope.model:canonicalModel(String(scope.model??''));
+ const model=modelForMake(String(scope.brand??''),String(scope.model??''));
  if(intent.model&&model!==intent.model&&!groupIncludes(scope,intent.model))return false;
  if(intent.generation&&!scope.generation?.split('/').includes(intent.generation))return false;
  if(!matchesDisplacement(String(scope.qualifier??''),intent.engineHint))return false;

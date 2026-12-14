@@ -1,4 +1,5 @@
-import {getText} from "@/lib/locale";
+import {getEnglish,getText} from "@/lib/locale";
+import {emailTransportConfigured} from "@/lib/email";
 import Link from "next/link";
 import { signIn } from "@/auth";
 import { AuthError } from "next-auth";
@@ -6,6 +7,7 @@ import { redirect } from "next/navigation";
 
 export default async function Login({searchParams}: {searchParams: Promise<{error?: string; q?: string}>}) {
   const t=await getText();
+  const en=await getEnglish();
 
   const {error,q} = await searchParams;
   const encoded = typeof q==='string' && q.trim() ? encodeURIComponent(q.slice(0,500)) : '';
@@ -50,10 +52,12 @@ export default async function Login({searchParams}: {searchParams: Promise<{erro
           </label>
           <button className="h-12 w-full rounded-xl bg-slate-950 font-bold text-white transition hover:bg-slate-800">{t("تسجيل الدخول")}</button>
         </form>
-        <div className="mt-5 flex items-center justify-between text-sm">
+        {emailTransportConfigured() ? <div className="mt-5 flex items-center justify-between text-sm">
           <Link href="/reset" className="text-slate-500 hover:text-slate-950">{t("نسيت كلمة المرور؟")}</Link>
           <Link href="/register" className="font-bold text-slate-950 underline underline-offset-4">{t("إنشاء حساب")}</Link>
-        </div>
+        </div> : <p role="status" className="mt-5 text-sm leading-6 text-slate-600">
+          {en ? "Email registration and password reset are currently unavailable." : "إنشاء حساب بالبريد واسترجاع كلمة المرور غير متاحين حاليًا."}
+        </p>}
       </div>
     </section>
   );

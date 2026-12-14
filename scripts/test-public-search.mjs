@@ -18,3 +18,14 @@ assert.equal(scopeMatches({...names[1],model_year:2023},comparison),false);
 assert.equal(scopeMatches(names[1],comparison),false);
 assert.ok(scopeMatches({...names[1],model_year:2022},comparison));
 console.log("PASS bilingual filter clarification, category, comparison and year isolation");
+for (const full of ['VGV U75 PLUS','في جي في يو 75 بلس']) {
+  const registry = [{brand:'VGV',model:full}, ...names];
+  for (const q of ['VGV U75 Plus 2022','VGV U75+ 2022','في جي في يو 75 بلس ٢٠٢٢','VGV U75 Plus 2022 vs MG1 2025']) {
+    const intent = parseSearch(q,registry);
+    assert.equal(intent.model,'u75 plus',q);
+    assert.ok(scopeMatches({...names[1],production_from:'2021-06'},intent),q);
+    assert.ok(scopeMatches({...registry[0],production_from:'2021-06'},intent),q);
+    assert.ok(!scopeMatches({brand:'VGV',model:'U75',production_from:'2021-06'},intent),q);
+  }
+}
+console.log('PASS bilingual make-prefixed registry names without matching adjacent models');
