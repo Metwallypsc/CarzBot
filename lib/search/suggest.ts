@@ -28,7 +28,7 @@ function entries(catalog:ActiveCatalog){
   const make=branded.get(canonicalBrand(brand))??[];
   add(name,[model,...aliases,...make.flatMap(b=>[b+' '+model,...aliases.map(a=>b+' '+a)])],priority);
  }
- for(const v of catalog.vehicles)vehicle(v.brand,v.model,1);
+ for(const v of catalog.vehicles)vehicle(v.brand,v.model==='Dasheng / Dashing'?'Dashing':v.model,1);
  for(const p of [...previewProducts(),...trustarListings()])for(const f of p.fitments)vehicle(String(f.brand??''),String(f.model??''),1);
  for(const v of modelDirectory())vehicle(v.brand,v.model,2);
  index={sha:catalog.sha,items:[...items.values()]};

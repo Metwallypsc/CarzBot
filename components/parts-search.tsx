@@ -63,7 +63,7 @@ function CatalogCard({ hit, eventId, initialVote,compare,year,comparison }: {com
     );
   }
   const vehicles = Array.from(new Set(hit.applications.map(a => vehicleLabel(String(a.brand??''),String(a.model??'')).trim()).filter(Boolean)));
-  const badge = hit.supplierSource ? (hit.applications.length ? (en?'Supplier listing · unconfirmed':'قائمة مورد · غير مؤكدة') : (en?'Number only · no vehicle listed':'رقم فقط · بدون موديل')) : hit.scopeEvidence==='supplier_listed_number'||hit.scopeEvidence==='supplier_title_reference'?t("رقم مورد · بدون سنة أو محرك"):hit.scopeEvidence==='manufacturer_product_number'?t("نشرة الشركة · موديل فقط"):hit.scopeEvidence==='dealer_part_number'?t("كتالوج إم جي مصر · المحرك غير محدد"):hit.scopeEvidence==='regional_catalog_number'?t("كتالوج إقليمي · غير مؤكد"):hit.scopeEvidence==='supplier_catalog_reference'?t("قائمة مورد · غير مؤكدة"):hit.scopeEvidence === 'supplier_catalogue_listing' ? t("قائمة مورد بحثية — غير مؤكدة") : hit.status === 'research' ? t("مرجع بحثي — التوافق غير مؤكد") : t("مرجع فني مراجع");
+  const badge = hit.supplierSource ? (hit.applications.length ? (en?'Supplier listing · unconfirmed':'قائمة مورد · غير مؤكدة') : (en?'Number only · no vehicle listed':'رقم فقط · بدون موديل')) : hit.scopeEvidence==='supplier_listed_number'||hit.scopeEvidence==='supplier_title_reference'?t("رقم مورد · بدون سنة أو محرك"):hit.scopeEvidence==='manufacturer_product_number'?t("نشرة الشركة · موديل فقط"):hit.scopeEvidence==='dealer_part_number'?t("كتالوج إم جي مصر · المحرك غير محدد"):hit.scopeEvidence==='regional_catalog_number'?t("كتالوج إقليمي · غير مؤكد"):hit.scopeEvidence==='supplier_catalog_reference'?t("قائمة مورد · غير مؤكدة"):hit.scopeEvidence === 'supplier_catalogue_listing' ? t("قائمة مورد بحثية — غير مؤكدة") : hit.status === 'research' ? t("مرجع بحثي — التوافق غير مؤكد") : (en?'Catalog listing · Fit unconfirmed':'مرجع كتالوج · التركيب غير مؤكد');
   return (
     <article id={'result-'+hit.id} tabIndex={-1} className="min-w-0 cb-result scroll-mt-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-300 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-2">
@@ -84,6 +84,7 @@ function CatalogCard({ hit, eventId, initialVote,compare,year,comparison }: {com
         </p>
       )}
       {comparison&&<p className="mt-2 flex flex-wrap items-center gap-2 text-sm font-bold text-teal-950">{en?'Shared part number':'رقم القطعة المشترك'} <bdi dir="ltr" className="rounded-lg bg-teal-900 px-3 py-1 text-white">{hit.mpn}</bdi></p>}
+      {hit.status==='published'&&!comparison&&<p className="mt-2"><bdi dir="ltr" className="inline-block rounded-lg bg-teal-900 px-3 py-1 text-sm font-bold text-white">{hit.mpn}</bdi></p>}
       <PartPhoto maker={hit.manufacturer} mpn={hit.mpn}/>
       {hit.description && <p className="mt-1 text-sm text-slate-500" dir="ltr">{hit.description}</p>}
       {vehicles.length > 0 && !year && !comparison && (
@@ -132,7 +133,7 @@ function CatalogCard({ hit, eventId, initialVote,compare,year,comparison }: {com
         </div>
       )}
       {hit.scopeWarning && <p className="mt-3 rounded-lg bg-amber-50 p-3 text-xs leading-6 text-amber-900" role="note">{t(hit.scopeWarning??'')}</p>}
-      {!hit.supplierSource&&<details className="mt-3 text-xs text-slate-500">
+      {!hit.supplierSource&&hit.status!=='published'&&<details className="mt-3 text-xs text-slate-500">
         <summary className="cursor-pointer">{t(hit.identifierLabel)}</summary>
         {comparison?<p className="mt-1">{en?'Both applications list the same manufacturer and part number. Open the details for the source records.':'المصدر بيذكر نفس الشركة ونفس رقم القطعة للعربيتين. افتح التفاصيل لمراجعة السجلات.'}</p>:<p className="mt-1 text-start" dir="ltr">{hit.mpn}</p>}
       </details>}
@@ -297,7 +298,7 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
             <span className="h-12 w-16 shrink-0"><FilterIllustration category={quick.category}/></span>
             <span className="min-w-0 flex-1 space-y-1">
               <span className="block text-sm font-bold text-slate-900">{t(quick.name)} · <bdi dir="ltr" className="break-words text-base text-teal-900">{quick.mpn}</bdi></span>
-              <span className="block text-xs leading-5 text-amber-900">{quick.status==='research'?(en?'Fit unconfirmed. Check engine and dates.':'التركيب مش مؤكد. راجع المحرك وتاريخ الإنتاج.'):en?'Check the engine and dates before buying':'راجع المحرك وتاريخ الإنتاج قبل الشراء'}</span>
+              <span className="block text-xs leading-5 text-amber-900">{en?'Fit unconfirmed. Check engine and dates.':'التركيب مش مؤكد. راجع المحرك وتاريخ الإنتاج.'}</span>
             </span>
             <span className="flex shrink-0 flex-col items-center gap-1 text-xs font-bold text-teal-900"><ArrowDown size={17}/>{en?'Details':'التفاصيل'}</span>
           </button>}
