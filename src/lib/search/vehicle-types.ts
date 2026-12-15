@@ -2,6 +2,7 @@ export type VehicleInfo = {
   brand:string;
   model:string;
   providers?:string[];
+  catalogYears?:{year:number;products:number}[];
   parent:string|null;
   groupBrands?:string[];
   years:{year:number;origin:'Egypt'|'vPIC'|'NRCan';source:string;powertrains?:string[]}[];

@@ -6,7 +6,28 @@ import type {VehicleInfo} from './vehicle-types';
 type Model = VehicleName & {photo?:VehicleInfo['photo'];providers:string[];years:VehicleInfo['years']};
 export const identityKey=(v:VehicleName)=>norm(canonicalBrand(v.brand))+'|'+modelForMake(v.brand,v.model);
 
+// Keep model discovery available during directory migrations. These are
+// labels only. They cannot create fitments, photos or saved-vehicle IDs.
+// China: https://www.autohome.com.cn/price/bc/brandid_393
+// Egypt: https://eg.hatla2ee.com/en/car/info/vgv
+// Russia: https://vgvmotor.ru/models/u70-plus/
+// Pickup names and variants can overlap between markets. No interchange
+// or series production is inferred from an early name such as F16.
+// https://www.bitauto.hk/en/wiki/Sinotruk%20VGV%20Bolden/
+// https://transport.kg/en/catalog/cars/vgv/bolden/specifications
+// https://carsinmyanmar.com/en/car/sinotruk-bolden-s7/specs
+// https://chinadrivev.com/models/vgv-bolden-s9
+// https://chejiahao.m.autohome.com.cn/info/12931175
+const vgvLabels=[
+  'U70','U70 Pro','U70 Plus','U70P Plus','U70 Pro Plus','U75','U75 Plus','TX7','VX7',
+  'Bolden S6','Bolden S7','Bolden S9','Bolden Commercial','Bolden Passenger','Bolden Off-Road','F16'
+];
 function directory(models:Model[]){
+  const seen=new Set(models.map(identityKey));
+  for(const model of vgvLabels){
+    const label={brand:'VGV',model};
+    if(!seen.has(identityKey(label)))models.push({...label,providers:[],years:[]});
+  }
   const lookup=new Map(models.map(m=>[identityKey(m),m]));
   const select=nameSelector(models);
   return {
