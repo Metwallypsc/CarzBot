@@ -102,7 +102,7 @@ export type RegionalManual={model:string;codes:string[];source:string};
 export type RegionalReference={manuals?:RegionalManual[];id:string;mpn:string;category:string;qualifier:string;models:string[]};
 export type VehicleName={brand:string;model:string;windows?:[string,string,string|null][];firstListing?:number;datedParts?:number;regionalParts?:number;engines?:string[]};
 export type ServiceSpec={model:string;category:string;value:string;source:string;note:string;noteAr:string};
-export type Intent={serviceSpecs?:ServiceSpec[];family?:{model:string;dated:number;regional:number}[];powerKw?:number|null;positions?:string[];regional?:RegionalReference[];comparisonPhotos?:(import('./vehicle-types').VehicleInfo['photo']|null)[];chooseFilter?:boolean;catalogEmpty?:boolean;undatedCount?:number;requestedYears?:number[];side?:'left'|'right'|null;generation?:string|null;vehicleInfo?:import('./vehicle-types').VehicleInfo;compareWith?: {powerKw?:number|null;positions?:string[];side?:'left'|'right'|null;generation?:string|null;brand:string;model:string;year:number|null;engineCode:string|null;engineHint:string|null};brand:string|null;model:string|null;year:number|null;engineCode:string|null;engineHint:string|null;category:string|null;exactNumber:string|null;mode:'part'|'vehicle'|'identifier'|'unknown';unresolvedVehicle:boolean;alternatives:boolean;hasUnknownTerms?:boolean;clarification:'model'|'variant'|'engine'|null;vehicleOptions:string[]};
+export type Intent={oeIssuer?:string;serviceSpecs?:ServiceSpec[];family?:{model:string;dated:number;regional:number}[];powerKw?:number|null;positions?:string[];regional?:RegionalReference[];comparisonPhotos?:(import('./vehicle-types').VehicleInfo['photo']|null)[];chooseFilter?:boolean;catalogEmpty?:boolean;undatedCount?:number;requestedYears?:number[];side?:'left'|'right'|null;generation?:string|null;vehicleInfo?:import('./vehicle-types').VehicleInfo;compareWith?: {powerKw?:number|null;positions?:string[];side?:'left'|'right'|null;generation?:string|null;brand:string;model:string;year:number|null;engineCode:string|null;engineHint:string|null};brand:string|null;model:string|null;year:number|null;engineCode:string|null;engineHint:string|null;category:string|null;exactNumber:string|null;mode:'part'|'vehicle'|'identifier'|'unknown';unresolvedVehicle:boolean;alternatives:boolean;hasUnknownTerms?:boolean;clarification:'model'|'variant'|'engine'|null;vehicleOptions:string[]};
 export const knownModels=new Map(Object.entries(modelAliases).flatMap(([key,v])=>[key,...v].map(a=>[norm(a),key] as const)));
 export const knownBrands=new Map(Object.entries(brands).flatMap(([key,v])=>[key,...v].map(a=>[norm(a),key] as const)));
 export function canonicalModel(value:string){if(/^fiesta \(mx\)$/i.test(value))return 'fiesta mx';const t=norm(value.replace(/\s*\([^)]*\)\s*$/u,''));const key=knownModels.get(t);if(t==='dasheng dashing')return 'dashing';if(t==='fiesta vi fiesta mk vii')return 'fiesta vi';return key??t;}
@@ -239,7 +239,7 @@ export function parseIntent(raw:string,vehicles:VehicleName[]):Intent {
  const exactNumber=isCode&&!unclearG2?remaining.join('').replace(/[^a-z0-9]/gi,'').toUpperCase():null;
  const extra=isCode?[]:remaining;
  const mode=exactNumber?'identifier':cat?'part':model&&!extra.length?'vehicle':'unknown';
- const brandedNumber=brand==='VGV'&&!model&&!ambiguous&&!!exactNumber&&/^(?:\d{8}(?:KIT)?|\d{3}W\d{2}[A-Z]\d[A-Z]{2})$/.test(exactNumber);
+ const brandedNumber=brand==='VGV'&&!model&&!ambiguous&&!!exactNumber&&exactNumber.length>=5;
  const clarification=brandedNumber?null:unclearG2?'model':genericGolf?'variant':brand&&!model?'model':null;
  const choices=new Map<string,string>();
  if(brand&&!model){
@@ -266,6 +266,18 @@ export function comparisonParts(raw:string){
 }
 // Explicit comparison only. Parse both sides independently to prevent crossing model/engine/year evidence.
 export function parseSearch(raw:string, vehicles:VehicleName[]): Intent {
+ // Explicit OE lookup is separate from a vehicle query. A maker prefix
+ // must constrain the issuer, never imply a fitment to any of its cars.
+ const oe=raw.trim().match(/^(?:oem?|رقم المصنع|رقم الوكيل)\s*[:#]?\s+([\p{L}][\p{L} ().,\/-]*?)\s+([a-z0-9][a-z0-9.\/-]*\d[a-z0-9 .\/-]*|\d[a-z0-9 .\/-]+)$/iu);
+ if(oe&&numberKey(oe[2]).length>=5){
+   const label=oe[1].trim().replace(/\s+/g,' ');
+   const issuer=/^[\p{L} ]+$/u.test(label)?knownBrands.get(norm(label))??label:label;
+   const known:Record<string,string>={'Kia':'KIA MOTORS'};
+   const value=Object.hasOwn(known,issuer)?known[issuer]:issuer.toUpperCase();
+   if(/^[A-Z ().,\/-]+$/.test(value)&&!['UNKNOWN','UNRESOLVED'].includes(value)){
+     return {...parseIntent('',[]),mode:'identifier',oeIssuer:value,exactNumber:numberKey(oe[2]),unresolvedVehicle:false};
+   }
+ }
  const sides=comparisonParts(raw);
  if(sides.length===1) return parseIntent(raw,vehicles);
  // Questions such as "what fits ..." have no vehicle on the left.
