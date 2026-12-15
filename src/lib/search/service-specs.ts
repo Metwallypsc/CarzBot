@@ -14,6 +14,18 @@ function manual(model:string,page:number){
 }
 for(const model of ['u70 pro','u75 plus']){
  const pro=model==='u70 pro';
+ const lighting=manual(model,pro?228:231);
+ for(const [category,wattage] of [
+   ['rear_indicator_bulb','3 W'],
+   ['reverse_bulb','3 W'],
+   ['rear_fog_bulb','3 W'],
+   ['plate_bulb','0.6 W'],
+   ['upper_stop_bulb','2.4 W'],
+ ]){
+   add(model,category,'LED · '+wattage,lighting,
+     'Russian manual. The rating describes the lamp assembly. No replaceable bulb code is given.',
+     'دليل روسيا. القدرة دي لوحدة الإضاءة، والدليل مش محدد رقم لمبة منفصلة.');
+ }
  add(model,'key_battery','CR2032 · 3 V',manual(model,pro?26:28),
    'Key fob only. Check the marking on the existing cell.',
    'للريموت فقط. طابق الكود على البطارية القديمة.');
@@ -30,6 +42,9 @@ for(const model of ['u70 pro','u75 plus']){
 add('u70 pro','headlamp_bulb','H7 · 55 W',manual('u70 pro',228),
  'Russian halogen headlights only. Check the original lamp type.',
  'للفانوس الهالوجين في نسخة روسيا بس. طابق نوع اللمبة الأصلية.');
+add('u75 plus','indicator_bulb','LED · 7 W',manual('u75 plus',231),
+ 'Amber front indicator in the Russian manual. No separate bulb code is listed.',
+ 'إشارة أمامية كهرماني في دليل روسيا، من غير كود لمبة منفصلة.');
 add('u70 pro','indicator_bulb','PY21W · 21 W',manual('u70 pro',228),
  'Amber front indicator in the Russian manual. Check the socket.',
  'إشارة أمامية كهرماني في دليل روسيا. طابق القاعدة.');
