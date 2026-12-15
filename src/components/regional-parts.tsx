@@ -83,7 +83,7 @@ export function ServiceSpecs({entries,expanded}:{entries:ServiceSpec[];expanded:
      <bdi dir="ltr" className="my-1 block break-words text-base font-bold">{e.value}</bdi>
      <p className="text-xs leading-5 text-slate-600">{en?e.note:e.noteAr}</p>
      <a className="mt-1 inline-block font-semibold underline" href={e.source} target="_blank" rel="noreferrer">
-       {e.category==='tpms_sensor'?'Autel TS608':en?'VGV Russia':'دليل VGV روسيا'} ↗
+       {e.category==='tpms_sensor'?'Autel TS608':e.source.startsWith('https://www.mysinotruk.ae/')?'Sinotruk UAE':e.source.startsWith('https://legion-images.hatla2ee.com/')?'VGV Egypt':en?'VGV Russia':'دليل VGV روسيا'} ↗
      </a>
     </div>)}
    </div>

@@ -11,10 +11,10 @@ export async function activeCatalog(sql:CatalogSql, includeRegistered=true, cach
  const rows=await sql`WITH active AS (SELECT sha FROM carzbot_catalog.active_release WHERE slot=1)
  SELECT a.sha, NULL::integer AS id, f.brand, f.model, f.engines, f.first_month, f.dated, f.regional, f.windows FROM active a LEFT JOIN LATERAL (
    SELECT claim->>'brand' AS brand,claim->>'model' AS model,string_agg(DISTINCT claim->>'engine_code',';') AS engines,
-     min(claim->>'production_from') AS first_month,
-     jsonb_agg(DISTINCT jsonb_build_array(product_id,claim->>'production_from',claim->>'production_to'))
-       FILTER (WHERE claim->>'production_from' IS NOT NULL AND (claim->>'evidence_level') IS DISTINCT FROM 'regional_model') AS windows,
-     count(DISTINCT product_id) FILTER (WHERE claim->>'production_from' IS NOT NULL) AS dated,
+     min(coalesce(claim->>'model_year',claim->>'production_from')) AS first_month,
+     jsonb_agg(DISTINCT jsonb_build_array(product_id,coalesce(claim->>'model_year',claim->>'production_from'),coalesce(claim->>'model_year',claim->>'production_to')))
+       FILTER (WHERE coalesce(claim->>'model_year',claim->>'production_from') IS NOT NULL AND (claim->>'evidence_level') IS DISTINCT FROM 'regional_model') AS windows,
+     count(DISTINCT product_id) FILTER (WHERE coalesce(claim->>'model_year',claim->>'production_from') IS NOT NULL) AS dated,
      count(DISTINCT product_id) FILTER (WHERE claim->>'evidence_level'='regional_model') AS regional
    FROM carzbot_catalog.claims WHERE sha=a.sha AND kind='fitment' AND a.sha IS DISTINCT FROM ${cachedSha}::text GROUP BY 1,2
  ) f ON true

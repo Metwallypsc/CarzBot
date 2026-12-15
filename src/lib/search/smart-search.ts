@@ -1,5 +1,6 @@
 import {serviceSpecs} from './service-specs';
 import 'server-only';
+import {attachDimensions,engineRecords,supplierReferences,technicalNames} from './technical';
 import { sqlClient } from '@/db';
 import {connectResults,sameProduct} from './connections';
 import {addTrustarHits, trustarIdentifier, trustarListings} from './trustar';
@@ -28,7 +29,7 @@ export async function smartSearch(q:string, modelId:number|null, context?:Search
  const registered=catalog.registered;
  const products=previewProducts();
  const listings=trustarListings();
- const names=[...catalogNames(catalog.vehicles),...models.candidates(q),...discoverNames(q),...[...products,...listings].flatMap(p=>p.fitments.map(f=>({brand:String(f.brand),model:String(f.model)}))),...previewVehicleNames(),...registered.map(v=>({brand:String(v.brand),model:String(v.model)}))];
+ const names=[...technicalNames,...catalogNames(catalog.vehicles),...models.candidates(q),...discoverNames(q),...[...products,...listings].flatMap(p=>p.fitments.map(f=>({brand:String(f.brand),model:String(f.model)}))),...previewVehicleNames(),...registered.map(v=>({brand:String(v.brand),model:String(v.model)}))];
  const exact=trustarIdentifier(q);
  let intent=exact ? {...parseSearch('',[]),mode:'identifier' as const,exactNumber:numberKey(exact.mpn)} : parseSearch(q,names);
  if(modelId){const v=registered.find(v=>Number(v.id)===modelId);if(!v)throw new Error('Invalid vehicle');const selected=parseIntent(`${v.brand} ${v.model}`,names);if((intent.brand&&intent.brand!==selected.brand)||(intent.model&&intent.model!==selected.model))return {intent:{...intent,unresolvedVehicle:true},hits:[],externalEvidence:[],community:[]};intent={...intent,brand:selected.brand,model:selected.model,unresolvedVehicle:!selected.model||intent.unresolvedVehicle};}
@@ -52,11 +53,16 @@ export async function smartSearch(q:string, modelId:number|null, context?:Search
  if(intent.chooseFilter)return {intent,hits:[],community:[],externalEvidence:[]};
  const community=intent.mode==='unknown'||!/^VGV$/i.test(intent.brand??'')?[]:communityGroups(intent);  // separate private layer, VGV searches only
   if(intent.unresolvedVehicle||intent.mode==='unknown')return {intent,hits:[],externalEvidence:[],community};
+ const suppliers=supplierReferences(intent);
+ if(suppliers.length)intent.supplierReferences=suppliers;
+ const engines=engineRecords(intent);
+ if(engines.length)intent.engineRecords=engines;
  const specs=serviceSpecs(intent);
  if(specs.length)intent.serviceSpecs=specs;
  const regional:RegionalReference[]=[];
  const hits=await publishedHits(sqlClient,catalog,intent,regional);
  // Additional providers only match the number. Keep an explicit issuer constraint intact.
+ attachDimensions(hits);
  if(intent.oeIssuer){
    if(context?.hasOffers!==false)await attachOffers(hits);
    return {intent,hits,externalEvidence:[],community:[]};
@@ -90,10 +96,10 @@ export async function smartSearch(q:string, modelId:number|null, context?:Search
    connectResults(undated,[...products,...listings],{...intent,year:null,compareWith:{...intent.compareWith,year:null}});
    intent.undatedCount=undated.length;
  }
- if(!combined.length&&intent.engineHint&&!intent.engineCode&&!intent.compareWith){
+ if(!engines.length&&!suppliers.length&&!combined.length&&intent.engineHint&&!intent.engineCode&&!intent.compareWith){
    return {intent:{...intent,unresolvedVehicle:true,clarification:'engine'},hits:[],externalEvidence:[],community};
  }
- const externalEvidence=combined.length||community.length||intent.compareWith?[]:await searchExternalParts(q,intent,externalPartsProviders);
+ const externalEvidence=engines.length||suppliers.length||combined.length||community.length||intent.compareWith?[]:await searchExternalParts(q,intent,externalPartsProviders);
  // Put dated applications ahead of model-only leads in a broad vehicle search.
  if(intent.mode==='vehicle'&&!intent.compareWith){
    const priority=(h:SearchHit)=>(h.applications.some(a=>a.model_year||a.production_from)?0:2)+(h.related?.length?0:1);
