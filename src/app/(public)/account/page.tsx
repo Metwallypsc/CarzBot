@@ -1,3 +1,4 @@
+import {missingDirectory} from '@/lib/search/directory-schema';
 import {vehicleLabel} from '@/lib/search/vehicle-types';
 import {CarFront, History, Bookmark, LogOut, Search, ArrowUpRight, ShieldCheck, LockKeyhole} from 'lucide-react';
 import {getEnglish} from '@/lib/locale';
@@ -12,7 +13,7 @@ export default async function Account(){const session=await auth();if(!session?.
  const [savedModels,vehicles,parts,recent]=await Promise.all([
  sqlClient`SELECT brand,model,model_year FROM saved_model_years s
  JOIN carzbot_catalog.vehicle_models USING(make_key,model_key)
- WHERE user_id=${Number(session.user.id)} ORDER BY s.created_at DESC LIMIT 100`,
+ WHERE user_id=${Number(session.user.id)} ORDER BY s.created_at DESC LIMIT 100`.catch(missingDirectory),
  sqlClient`SELECT m.id,m.name_ar AS model,b.name_ar AS brand,m.name_en AS model_en,b.name_en AS brand_en FROM saved_vehicles v JOIN car_models m ON m.id=v.model_id JOIN car_makes b ON b.id=m.make_id WHERE v.user_id=${Number(session.user.id)} ORDER BY v.created_at DESC LIMIT 100`,sqlClient`SELECT p.product_id,(SELECT min(c.manufacturer||' '||c.mpn) FROM carzbot_catalog.claims c JOIN carzbot_catalog.active_release a USING(sha) WHERE a.slot=1 AND c.product_id=p.product_id) AS label FROM saved_catalog_parts p WHERE user_id=${Number(session.user.id)} ORDER BY p.created_at DESC LIMIT 100`,
  sqlClient`SELECT id,query FROM search_events WHERE user_id=${Number(session.user.id)} ORDER BY created_at DESC LIMIT 3`]);
 

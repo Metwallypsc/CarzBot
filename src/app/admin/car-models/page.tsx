@@ -1,3 +1,4 @@
+import {missingDirectory} from '@/lib/search/directory-schema';
 import {requireStaff} from "@/lib/auth-guard";
 import { eq } from "drizzle-orm";
 import { db, sqlClient } from "@/db";
@@ -36,7 +37,7 @@ export default async function CarModelsPage() {
     sqlClient`SELECT s.provider, s.synced_at,
         count(DISTINCT (o.make_key,o.model_key)) FILTER (WHERE o.model_key IS NOT NULL) AS models
       FROM carzbot_catalog.vehicle_sources s LEFT JOIN carzbot_catalog.vehicle_observations o USING(provider)
-      GROUP BY s.provider ORDER BY s.provider`
+      GROUP BY s.provider ORDER BY s.provider`.catch(missingDirectory)
   ]);
   const models = await db
     .select({
