@@ -86,7 +86,15 @@
     "Mercedes-Benz",
     "Mercedes-AMG"
   ],
+  "BYD": [
+    "BYD",
+    "Denza",
+    "Yangwang",
+    "Fangchengbao"
+  ],
   "Great Wall Motor": [
-    "ORA"
+    "ORA",
+    "Haval",
+    "Great Wall"
   ]
 }

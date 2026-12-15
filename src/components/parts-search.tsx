@@ -6,7 +6,7 @@ import {useEnglish,useText} from "@/components/language";
 import { LocalOffers } from './local-offers';
 import {FilterGuide,FilterIllustration} from './filter-guide';
 import { PartPhoto } from './part-photo';
-import { VehicleContext, VehicleChoices } from './vehicle-context';
+import { ModelPhoto, VehicleContext, VehicleChoices } from './vehicle-context';
 import Link from 'next/link';
 import { useRef, useState } from 'react';
 import {ArrowDown} from 'lucide-react';
@@ -129,7 +129,7 @@ function CatalogCard({ hit, eventId, initialVote,compare,year,comparison }: {com
       {!!hit.shared?.length && (
         <div className="mt-3 rounded-xl bg-teal-50 p-3 text-sm text-teal-950">
           <p className="font-bold">{t("منتجات بمرجع مشترك · البديل غير مؤكد")}</p>
-          {hit.shared.map(r=><p key={r.id} className="mt-1"><Link href={`/parts/${encodeURIComponent(r.id)}`} className="underline"><bdi>{r.maker} {r.mpn}</bdi></Link> · <bdi>{r.issuer} {r.oe}</bdi>{r.id.startsWith('research:')&&<span className="text-amber-900">{en?' · Research only':' · مرجع بحثي'}</span>}</p>)}
+          {hit.shared.map(r=><p key={r.id+r.issuer} className="mt-1 break-words"><Link href={`/parts/${encodeURIComponent(r.id)}`} className="underline"><bdi>{r.maker} {r.mpn}</bdi></Link> · <bdi>{r.issuer} {r.oe}</bdi>{r.id.startsWith('research:')&&<span className="text-amber-900">{en?' · Research only':' · مرجع بحثي'}</span>}</p>)}
         </div>
       )}
       {hit.scopeWarning && <p className="mt-3 rounded-lg bg-amber-50 p-3 text-xs leading-6 text-amber-900" role="note">{t(hit.scopeWarning??'')}</p>}
@@ -299,7 +299,9 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
             <div className="divide-y divide-teal-100">
               {quick.map(hit=>{
                 const variants=Array.from(new Set(hit.applications.map(a=>[a.qualifier,a.engine_code].filter(Boolean).join(' · ')).filter(Boolean)));
-                const linked=hit.related?.find(r=>r.brand!==displayIntent?.brand&&r.engine&&r.from);
+                const options=hit.related?.filter(r=>r.brand!==displayIntent?.brand&&r.engine&&r.from)??[];
+                const sameYear=options.filter(r=>Number(r.from?.slice(0,4))<=Number(displayIntent?.year)&&(!r.to||Number(r.to.slice(0,4))>=Number(displayIntent?.year)));
+                const linked=sameYear.find(r=>hit.applications.some(a=>a.engine_code===r.engine))??sameYear[0]??options[0];
                 return <button type="button" key={hit.id} className="flex w-full items-center gap-3 p-3 text-start transition hover:bg-teal-50 focus-visible:bg-teal-50"
                   onClick={()=>{
                     const card=document.getElementById('result-'+hit.id);
@@ -326,12 +328,17 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
           {displayIntent?.compareWith && (
             <div className="rounded-xl bg-teal-50 p-4 text-sm text-teal-950">
               <h3 className="font-bold">{en?'Compare vehicles':'مقارنة العربيات'}</h3>
-              <div className="my-3 grid gap-3 sm:grid-cols-2">
+              <div className="my-3 grid gap-3 md:grid-cols-2">
                {[displayIntent,displayIntent.compareWith].map((v,i)=>{
-                const name=vehicleLabel(v.brand??'',(v.model??'').toUpperCase());
-                return <div key={i} className="space-y-2 rounded-xl bg-white p-3">
-                  <p className="font-bold"><bdi>{name}</bdi></p>
-                  <YearPicker value={v.year} vehicle={name} onChange={isLocked?undefined:y=>void run(changeQueryYear(displayTerm,y,i))}/>
+                const name=vehicleLabel(v.brand??'',(v.model??'').replace(/[a-z0-9]+/gi,word=>
+                  word.length<3||/\d|^(?:viii|vii|iii|iv)$/.test(word)?word.toUpperCase():word[0].toUpperCase()+word.slice(1)));
+                const photo=displayIntent.comparisonPhotos?.[i];
+                return <div key={i} className="flex min-w-0 items-center gap-3 rounded-xl bg-white p-3">
+                  {photo&&<div className="w-[41%] max-w-36 shrink-0 break-words"><ModelPhoto photo={photo} label={name}/></div>}
+                  <div className="min-w-0 flex-1 space-y-2">
+                    <p className="text-base font-extrabold"><bdi>{name}</bdi></p>
+                    <YearPicker value={v.year} vehicle={name} onChange={isLocked?undefined:y=>void run(changeQueryYear(displayTerm,y,i))}/>
+                  </div>
                 </div>;
                })}
               </div>

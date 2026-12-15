@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
  devIndicators: false,
+ images: {remotePatterns:[{protocol:'https',hostname:'thumb.wikimedia.org',pathname:'/wikipedia/commons/thumb/**',search:''}]},
  // No runtime route needs private local research inputs in a production package.
  outputFileTracingExcludes: {
   '/*': ['./data_engine/**/*'],

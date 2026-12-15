@@ -119,6 +119,42 @@ try {
     const pair=await check('VGV U75 Plus 2022 vs MG1 2025',['C 26 064']);
     assert.deepEqual(pair.hits[0].applications.map(a=>a.requestedYear),[2022,2025]);
     assert.equal((await check('VGV U75 Plus 2022 vs MG1 2020',[])).hits.length,0);
+    if(process.env.CARZBOT_EXPANDED_TEST==='1'){
+      assert.equal(pair.intent.comparisonPhotos.length,2);
+      assert.ok(pair.intent.comparisonPhotos.every(photo=>photo.author&&photo.source.startsWith('https://commons.wikimedia.org/')));
+      const groups=await (await fetch(base+'/api/vehicles?groups=1')).json();
+      for(const parent of ['SAIC','Hyundai Motor Group','Volkswagen Group','Toyota Group','Chery']){
+        const group=groups.find(g=>g.parent===parent);
+        assert.ok(group?.brands.filter(v=>v.listed>0).length>=2,parent);
+      }
+      assert.ok(groups.find(g=>g.parent==='BYD')?.brands.some(b=>b.brand==='BYD'&&b.listed>=3));
+      await check('air filter Omoda 5 2024',['C 27 089']);
+      await check('فلتر هوا اومودا ٥ ٢٠٢٤',['C 27 089']);
+      await check('air filter Omoda E5 2024',[]);
+      await check('air filter Omoda 5 2022',[]);
+      await check('فلتر هوا شيري تيجو ٧ برو ٢٠٢٤',['C 27 089']);
+      await check('air filter Chery Tiggo 7 Pro Max 2024',[]);
+      assert.ok(toyota.years.some(y=>y.origin==='NRCan'&&y.year===2021&&y.powertrains.length));
+      assert.ok(toyota.photo?.source.startsWith('https://commons.wikimedia.org/wiki/File:'));
+      const elantra=await check('فلتر زيت هيونداي النترا MD 2015 G4FG',['W 811/80']);
+      const links=elantra.hits[0].shared.map(r=>r.id+'|'+r.issuer);
+      assert.equal(links.length,new Set(links).size);
+      await check('فلتر زيت النترا 2015 ينفع يركب على كيا سيراتو 2016',['W 811/80']);
+      await check('Honda Civic 2018 oil filter',['W 610/6']);
+      await check('فلتر زيت بيجو 301 2015',['HU 716/2 x']);
+      await check('what cars use the same oil filter as Toyota Corolla 2021?',['W 68/3']);
+      await check('Toyota Corolla 2022 2ZR-FXE oil filter',['W 68/3']);
+      await check('oil filter Toyota Corolla 2022 vs Lexus CT 2019',['W 68/3']);
+      await check('5Q0 819 669',['CU 26 009','CUK 26 009']);
+      await check('MANN FILTER W 811/80',['W 811/80']);
+      await check('Can I use the oil filter from a Nissan Juke 2016 on a Renault Fluence 2015?',['W 79']);
+      await check('VW Golf 7 air filter 2015 1.4 TSI',['C 27 009']);
+      await check('cabin filter Golf 7 2017 vs Skoda Octavia A7 2016',['CU 26 009','CUK 26 009']);
+      await check('هو فلتر الهوا بتاع جيتور داشينج موديل ٢٠٢٤ بيركب على ايه تاني؟',['C 32 061']);
+      await check('Toyota Corolla 2025 vs MG5 2022',[]);
+      await check('oil filter Toyota Corolla E18 2026',[]);
+      console.log('PASS connected catalog, group directory, Canada, image credits and scoped bilingual questions');
+    }
     const detail=await fetch(base+'/parts/mann%3Ac26064');
     assert.equal(detail.status,200);
     assert.ok((await detail.text()).includes('HY4C20B'));

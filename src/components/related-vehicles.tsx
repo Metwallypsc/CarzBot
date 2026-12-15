@@ -10,6 +10,7 @@ export {vehicleLabel};
 
 export function RelatedVehicles({rows,mpn,compare,supplierListing}:{supplierListing?:boolean;rows:Relationship[];mpn:string;compare?:(name:string,year:number)=>void}){
  const en=useEnglish();
+ const [allVariants,setAllVariants]=useState<string[]>([]);
  const [expanded,setExpanded]=useState(false);
  const [selected,setSelected]=useState<string|null>(null);
  const [year,setYear]=useState<number|null>(null);
@@ -38,12 +39,15 @@ export function RelatedVehicles({rows,mpn,compare,supplierListing}:{supplierList
          setYear(listed.length===1?listed[0]:null);setSelected(open?null:name);
        }}><GitCompareArrows size={15} aria-hidden/>{en?'Compare':'قارن'}</button>}
      </div>
-     {variants.map((r,i)=><p key={i} className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-xs leading-5 text-slate-700">
+     {(allVariants.includes(name)?variants:variants.slice(0,3)).map((r,i)=><p key={i} className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-xs leading-5 text-slate-700">
         {r.generation&&<bdi>{r.generation}</bdi>}
         <span>{r.year?<>{en?'Model year':'موديل'} {r.year}</>:r.from?<>{en?'Production from':'إنتاج من'} <bdi dir="ltr">{r.from}</bdi>{r.to?<> {en?'to':'إلى'} <bdi dir="ltr">{r.to}</bdi></>:en?' · End date unknown':' · النهاية غير محددة'}</>:en?'Year unknown':'السنة غير محددة'}</span>
         <span>{en?'Engine':'المحرك'} <bdi className="break-all font-bold">{r.engine||(en?'unknown':'غير محدد')}</bdi></span>
         {r.qualifier&&<bdi>{r.qualifier}</bdi>}
      </p>)}
+     {variants.length>3&&<button type="button" className="mt-2 text-xs font-bold underline" aria-expanded={allVariants.includes(name)} onClick={()=>setAllVariants(prev=>prev.includes(name)?prev.filter(n=>n!==name):[...prev,name])}>
+       {allVariants.includes(name)?(en?'Show fewer':'عرض أقل'):(en?'Show all engine options':'كل اختيارات المحرك')+' ('+variants.length+')'}
+     </button>}
      {compare&&open&&<div className="mt-3 flex flex-wrap items-center gap-2">
       <YearPicker vehicle={name} value={year} onChange={setYear} choices={listed}/>
       <button disabled={!year} onClick={()=>{if(year)compare(name,year)}} className="rounded-xl bg-teal-900 px-4 py-2.5 text-sm font-bold text-white disabled:opacity-50">{en?'Compare years':'قارن السنتين'}</button>

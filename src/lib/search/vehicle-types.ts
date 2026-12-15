@@ -3,7 +3,8 @@ export type VehicleInfo = {
   model:string;
   providers?:string[];
   parent:string|null;
-  years:{year:number;origin:'Egypt'|'vPIC';source:string}[];
+  groupBrands?:string[];
+  years:{year:number;origin:'Egypt'|'vPIC'|'NRCan';source:string;powertrains?:string[]}[];
   filterYears:number[];
   generations:{generation:string;start:number;end:number|null;label:string}[];
   history?:{generation:string;start:number;end:number|null;kind:string;market:string;source:string}[];

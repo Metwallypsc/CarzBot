@@ -38,5 +38,29 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
     "source": "https://commons.wikimedia.org/wiki/File:VW_Golf_1.4_TSI_BlueMotion_Technology_Highline_(VII)_%E2%80%93_Frontansicht,_11._Februar_2013,_D%C3%BCsseldorf.jpg",
     "sha1": "09c84e50fd00266598478f14ce054f960fb1e9a0"
+  },
+  "audi-a1": {
+    "src": "/cars/audi-a1-8x.jpg",
+    "author": "M 93",
+    "license": "CC BY-SA 3.0 DE",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Audi_A1_1.2_TFSI_Ambition_S-line_%E2%80%93_Frontansicht,_14._April_2011,_Velbert.jpg",
+    "sha1": "58228089b88c4222f7b2443b0a7f89317c685175"
+  },
+  "ford-fiesta-vi": {
+    "src": "/cars/ford-fiesta-mk7.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:2017_Ford_Fiesta_Zetec_Turbo_1.0_Front.jpg",
+    "sha1": "d0e6d116a769a14b8802b798ed140b9dd040579f"
+  },
+  "chery-arrizo-5": {
+    "src": "/cars/chery-arrizo-5.jpg",
+    "author": "Rutger van der Maar",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Chery_Arrizo_5.jpg",
+    "sha1": "c8f6e1a21f50b415223ad549d67e81fd046469ad"
   }
 }

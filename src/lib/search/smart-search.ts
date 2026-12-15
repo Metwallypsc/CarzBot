@@ -2,7 +2,7 @@ import 'server-only';
 import { sqlClient } from '@/db';
 import {connectResults,sameProduct} from './connections';
 import {addTrustarHits, trustarIdentifier, trustarListings} from './trustar';
-import { discoverNames, oilLeads, vehicleInfo } from './discovery';
+import { discoverNames, oilLeads, vehicleInfo, localPhoto } from './discovery';
 import {attachOffers} from './offers';
 import {registry,enrichVehicle} from './registry';
 import { numberKey, parseIntent, parseSearch, type Intent } from './intent';
@@ -34,6 +34,10 @@ export async function smartSearch(q:string, modelId:number|null, context?:Search
  if(intent.model&&intent.brand&&!intent.compareWith&&(!intent.unresolvedVehicle||(intent.requestedYears?.length??0)>1)){
    const details=vehicleInfo(intent.brand,intent.model,intent.year);
    intent.vehicleInfo=enrichVehicle(details??{brand:intent.brand,model:intent.model.toUpperCase(),parent:null,years:[],filterYears:[],generations:[]},models.find({brand:intent.brand,model:intent.model}));
+ }
+ if(intent.compareWith&&intent.brand&&intent.model&&!intent.unresolvedVehicle){
+   intent.comparisonPhotos=[{brand:intent.brand,model:intent.model},intent.compareWith].map(v=>
+     localPhoto(v.brand,v.model)??models.find(v)?.photo??null);
  }
  if(!catalog.vehicles.length&&!previewEnabled())intent.catalogEmpty=true;
  if(intent.chooseFilter)return {intent,hits:[],community:[],externalEvidence:[]};

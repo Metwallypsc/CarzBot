@@ -3,7 +3,7 @@ import {sqlClient} from '@/db';
 import {canonicalBrand,knownBrands,modelForMake,nameSelector,norm,queryText,type VehicleName} from './intent';
 import type {VehicleInfo} from './vehicle-types';
 
-type Model = VehicleName & {providers:string[];years:VehicleInfo['years']};
+type Model = VehicleName & {photo?:VehicleInfo['photo'];providers:string[];years:VehicleInfo['years']};
 export const identityKey=(v:VehicleName)=>norm(canonicalBrand(v.brand))+'|'+modelForMake(v.brand,v.model);
 
 function directory(models:Model[]){
@@ -30,14 +30,19 @@ let pending:Promise<Directory>|undefined;
 async function load(){
   const rows=await sqlClient`
     SELECT m.brand,m.model,string_agg(DISTINCT o.provider,',' ORDER BY o.provider) providers,
-      jsonb_agg(DISTINCT jsonb_build_object('year',o.model_year,'origin','vPIC','source',o.source))
-        FILTER (WHERE o.model_year IS NOT NULL AND o.provider='vpic') years
+      jsonb_agg(DISTINCT jsonb_strip_nulls(jsonb_build_object('year',o.model_year,
+        'origin',CASE o.provider WHEN 'nrcan' THEN 'NRCan' ELSE 'vPIC' END,
+        'source',o.source,'powertrains',o.powertrains)))
+        FILTER (WHERE o.model_year IS NOT NULL AND o.provider IN ('vpic','nrcan')) years,
+      CASE WHEN p.src IS NOT NULL THEN json_build_object('src',p.src,'source',p.source,
+        'author',p.author,'license',p.license,'licenseUrl',p.license_url) END photo
     FROM carzbot_catalog.vehicle_models m
     JOIN carzbot_catalog.vehicle_observations o USING(make_key,model_key)
-    GROUP BY m.make_key,m.model_key
+    LEFT JOIN carzbot_catalog.model_photos p USING(make_key,model_key)
+    GROUP BY m.make_key,m.model_key,p.make_key,p.model_key
     ORDER BY bool_or(o.provider='mg_egypt') DESC, m.brand, length(m.model), m.model`;
   return directory(rows.map(r=>({brand:String(r.brand),model:String(r.model),
-    providers:String(r.providers).split(','),years:(r.years??[]) as VehicleInfo['years']})));
+    photo:(r.photo??undefined) as VehicleInfo['photo'],providers:String(r.providers).split(','),years:(r.years??[]) as VehicleInfo['years']})));
 }
 
 // Coalesce cold reads. A directory outage must not disable released parts.
@@ -56,5 +61,5 @@ export async function registry(){
 export function enrichVehicle(info:VehicleInfo,model?:Model){
   if(!model)return info;
   const years=new Map([...info.years,...model.years].map(y=>[y.origin+y.year,y]));
-  return {...info,model:model.model,providers:model.providers,years:[...years.values()].sort((a,b)=>b.year-a.year)};
+  return {...info,photo:info.photo??model.photo,model:identityKey(model)==='volkswagen|golf vii'?'Golf VII':model.model,providers:model.providers,years:[...years.values()].sort((a,b)=>b.year-a.year)};
 }

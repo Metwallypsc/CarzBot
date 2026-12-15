@@ -38,10 +38,20 @@ export function discoverNames(q:string){
   return selectNames(q);
 }
 
+const families=Object.entries(groups);
+export function vehicleFamily(brand:string){
+ const family=families.find(([,makes])=>makes.some(make=>norm(make)===norm(canonicalBrand(brand))));
+ return {parent:family?.[0]??null,groupBrands:family?.[1]??[]};
+}
+
+export function localPhoto(make:string,model:string){
+ return photos[norm(canonicalBrand(make)+' '+canonicalModel(model)).replaceAll(' ','-') as keyof typeof photos];
+}
+
 export function vehicleInfo(brand:string,model:string,year:number|null):VehicleInfo|null {
 
   const make=canonicalBrand(brand),key=make==='MG'&&/^[56]$/.test(model)?'mg '+model:canonicalModel(model);
-  const parent=Object.entries(groups).find(([,makes])=>(makes as string[]).includes(make))?.[0]??null;
+  const {parent,groupBrands}=vehicleFamily(make);
   const info=readPreviewIndex<VehicleInfo|null>('discovery.sqlite',null,db=>{
     const entry=rows<VehicleName>(db,'SELECT model,brand FROM models WHERE brand=? AND model_key=?',make,key)[0];
     if(!entry)return null;
@@ -54,9 +64,9 @@ export function vehicleInfo(brand:string,model:string,year:number|null):VehicleI
     `SELECT DISTINCT generation,start,end,label FROM engines WHERE brand=? AND model_key=?
       AND (? IS NULL OR (start<=? AND (end IS NULL OR end>=?))) ORDER BY start DESC,generation,label LIMIT 12`,
     make,key,year,year,year));
-  const photo=photos[norm(make+' '+key).replaceAll(' ','-') as keyof typeof photos];
-  if(!info&&!generations.length&&!photo)return null;
-  return {...(info??{brand:make,model:key.toUpperCase(),parent,years:[],filterYears:[]}),generations,photo};
+  const photo=localPhoto(make,key);
+  if(!info&&!generations.length&&!photo&&!parent)return null;
+  return {...(info??{brand:make,model:key.toUpperCase(),parent,years:[],filterYears:[]}),generations,photo,parent,groupBrands};
 }
 
 export function vehicleDirectory(brand:string){

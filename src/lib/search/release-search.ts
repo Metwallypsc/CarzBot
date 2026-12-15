@@ -9,18 +9,18 @@ export type ActiveCatalog={sha:string|null;vehicles:VehicleName[];registered:(Ve
 // check the pointer again so a withdrawn release can never be queried by ID.
 export async function activeCatalog(sql:CatalogSql, includeRegistered=true, cachedSha:string|null=null):Promise<ActiveCatalog>{
  const rows=await sql`WITH active AS (SELECT sha FROM carzbot_catalog.active_release WHERE slot=1)
- SELECT a.sha, NULL::integer AS id, f.brand, f.model FROM active a LEFT JOIN LATERAL (
-   SELECT DISTINCT claim->>'brand' AS brand,claim->>'model' AS model
-   FROM carzbot_catalog.claims WHERE sha=a.sha AND kind='fitment' AND a.sha IS DISTINCT FROM ${cachedSha}::text
+ SELECT a.sha, NULL::integer AS id, f.brand, f.model, f.engines FROM active a LEFT JOIN LATERAL (
+   SELECT claim->>'brand' AS brand,claim->>'model' AS model,string_agg(DISTINCT claim->>'engine_code',';') AS engines
+   FROM carzbot_catalog.claims WHERE sha=a.sha AND kind='fitment' AND a.sha IS DISTINCT FROM ${cachedSha}::text GROUP BY 1,2
  ) f ON true
- UNION ALL SELECT NULL,m.id,c.name_ar,m.name_ar FROM car_models m JOIN car_makes c ON c.id=m.make_id WHERE ${includeRegistered}`;
+ UNION ALL SELECT NULL,m.id,c.name_ar,m.name_ar,NULL FROM car_models m JOIN car_makes c ON c.id=m.make_id WHERE ${includeRegistered}`;
  const catalog:ActiveCatalog={sha:null,vehicles:[],registered:[]};
  for(const row of rows){
    if(row.sha)catalog.sha=String(row.sha);
    if(!row.brand||!row.model)continue;
    const name={brand:String(row.brand),model:String(row.model)};
    if(row.id!=null)catalog.registered.push({...name,id:Number(row.id)});
-   else catalog.vehicles.push(name);
+   else catalog.vehicles.push({...name,engines:String(row.engines??'').split(/[;,/]+/).map(v=>v.trim()).filter(Boolean)});
  }
  return catalog;
 }
@@ -28,7 +28,7 @@ export async function activeCatalog(sql:CatalogSql, includeRegistered=true, cach
 function applicationNames(vehicles:VehicleName[],intent:Intent){
  if(!intent.brand&&!intent.model)return null;
  const vehicleOnly={...intent,side:null,engineCode:null,engineHint:null,generation:null,year:null};
- return vehicles.filter(name=>scopeMatches(name,vehicleOnly));
+ return vehicles.filter(name=>scopeMatches(name,vehicleOnly)).map(({brand,model})=>({brand,model}));
 }
 
 // Page by product, never by claim. A product can have many applications and
@@ -94,7 +94,17 @@ export async function publishedHits(sql:CatalogSql,catalog:ActiveCatalog,intent:
  const hits=output.slice(0,50);
  if(!compareWith&&hits.some(h=>h.referenceCount)){
    const shared=await referenceLinks(sql,hits.filter(h=>h.referenceCount).map(h=>h.id),catalog.sha);
-   for(const hit of hits)hit.shared=shared.filter(r=>r.owner===hit.id).map(r=>r.link);
+   for(const hit of hits){
+     const linked=new Map<string,typeof shared[number]['link']>();
+     for(const {owner,link} of shared){
+       if(owner!==hit.id)continue;
+       const key=link.id+'|'+link.issuer;
+       const first=linked.get(key);
+       if(!first)linked.set(key,{...link});
+       else first.oe+=' · '+link.oe;
+     }
+     hit.shared=[...linked.values()];
+   }
  }
  return hits;
 }

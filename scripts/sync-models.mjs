@@ -133,13 +133,13 @@ async function persist(provider,input){
   const page=JSON.stringify(rows.slice(i,i+1000));
   ops.push(sql`WITH incoming AS (
     SELECT * FROM jsonb_to_recordset(${page}::text::jsonb)
-    AS t(make_key text,model_key text,brand text,model text,source_model text,source text,model_year smallint)
+    AS t(make_key text,model_key text,brand text,model text,source_model text,source text,model_year smallint,powertrains text[])
   ), models AS (
     INSERT INTO carzbot_catalog.vehicle_models(make_key,model_key,brand,model)
     SELECT DISTINCT ON(make_key,model_key) make_key,model_key,brand,model FROM incoming
     ORDER BY make_key,model_key,model ON CONFLICT DO NOTHING
-  ) INSERT INTO carzbot_catalog.vehicle_observations(make_key,model_key,provider,source,source_model,model_year)
-    SELECT make_key,model_key,${provider},source,source_model,model_year FROM incoming`);
+  ) INSERT INTO carzbot_catalog.vehicle_observations(make_key,model_key,provider,source,source_model,model_year,powertrains)
+    SELECT make_key,model_key,${provider},source,source_model,model_year,powertrains FROM incoming`);
  }
  await sql.transaction(ops);
 }
@@ -152,7 +152,56 @@ async function catalogNames(){
    AND c.source LIKE 'https://www.mann-filter.com/%'`;
  return rows.filter(r=>!r.model.includes('/')).map(r=>identity(r.brand,r.model,r.source));
 }
-const providers=args.has('--catalog-names')?{mann_filter:catalogNames}:{mg_egypt:egypt,vehiclesdb,vpic};
+// The source labels include trims. Only attach the exact name to an existing
+// directory entry. A Canadian powertrain is never evidence of parts compatibility.
+async function canada(){
+ if(!sql)throw Error('Requires a staging directory');
+ const names=await sql`SELECT make_key,model_key,brand,model FROM carzbot_catalog.vehicle_models`;
+ const key=(b,m)=>norm(b)+'|'+norm(m);
+ const models=new Map(names.map(v=>[key(v.brand,v.model),v]));
+ const input=JSON.parse(readFileSync(cache+'/nrcan/observations.json','utf8'));
+ return input.flatMap(([brand,model,year,url,powertrains])=>{
+   const existing=models.get(key(brand,model));
+   if(!existing)return [];
+   if(!url.startsWith('https://open.canada.ca/data/dataset/98f1a129-f628-4ce4-b24d-6f16bf24dd64/resource/')||
+       !Number.isInteger(year)||year<1995||year>2100||!powertrains.length||
+       !powertrains.every(s=>/^\d+(?:\.\d+)? (?:L|kW)(?: \+ \d+ kW)?$/.test(s)))throw Error('Invalid NRCan record');
+   return [{...existing,source_model:model,model_year:year,source:url+'#year='+year,powertrains}];
+ });
+}
+
+async function importPhotos(){
+ const data=JSON.parse(readFileSync('.local/data/photos-ready.json','utf8'));
+ const rows=Object.entries(data).map(([key,v])=>{
+   const [make_key,model_key]=key.split('|');
+   if(!/^https:\/\/thumb\.wikimedia\.org\/wikipedia\/commons\/thumb\/[^?#]+\.jpe?g$/i.test(v.src)||
+      !/^https:\/\/creativecommons\.org\/(licenses\/by(-sa)?|publicdomain\/zero)\//.test(v.licenseUrl)||
+      !v.author||!v.license)throw Error('Invalid photo metadata');
+   return {make_key,model_key,...v,license_url:v.licenseUrl};
+ });
+ console.log(rows.length,'licensed model photos in manifest');
+ if(!sql)return;
+ const ops=[sql`SELECT pg_advisory_xact_lock(20261215,13)`];
+ for(let i=0;i<rows.length;i+=350){
+   const page=JSON.stringify(rows.slice(i,i+350));
+   ops.push(sql`INSERT INTO carzbot_catalog.model_photos
+     (make_key,model_key,src,source,author,license,license_url,sha1)
+     SELECT p.make_key,p.model_key,p.src,p.source,p.author,p.license,p.license_url,p.sha1
+     FROM jsonb_to_recordset(${page}::text::jsonb) AS p(make_key text,model_key text,src text,source text,author text,license text,license_url text,sha1 text)
+     JOIN carzbot_catalog.vehicle_models USING(make_key,model_key)
+     ON CONFLICT (make_key,model_key) DO NOTHING RETURNING model_key`);
+ }
+ const results=await sql.transaction(ops);
+ console.log(results.slice(1).reduce((n,a)=>n+a.length,0),'new images, existing credits preserved');
+}
+if(args.has('--photo-list')){
+ if(!sql)throw Error('Directory export requires a staging connection');
+ const names=await sql`SELECT make_key,model_key,brand,model FROM carzbot_catalog.vehicle_models ORDER BY make_key,model_key`;
+ mkdirSync('.local/data',{recursive:true});
+ writeFileSync('.local/data/models.json',JSON.stringify(names));
+ console.log(names.length,'model names exported');
+}else if(args.has('--photos'))await importPhotos();
+const providers=args.has('--photo-list')||args.has('--photos')?{}:args.has('--canada')?{nrcan:canada}:args.has('--catalog-names')?{mann_filter:catalogNames}:{mg_egypt:egypt,vehiclesdb,vpic};
 if(args.has('--catalog-names')&&!apply)throw Error('Catalog identities require --apply on staging');
 for(const [provider,read] of Object.entries(providers)){
  if(args.has('--vehiclesdb-only')&&provider!=='vehiclesdb')continue;
