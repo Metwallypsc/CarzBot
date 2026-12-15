@@ -1,4 +1,4 @@
-import {CATEGORY, scopeMatches, type Intent, type RegionalReference, type Scope, type VehicleName} from './intent';
+import {CATEGORY, canonicalBrand, groupIncludes, modelForMake, scopeMatches, type Intent, type RegionalReference, type Scope, type VehicleName} from './intent';
 import {compareApplications,relatedApplications,type SearchHit} from './research-preview';
 
 type Row=Record<string,unknown>;
@@ -9,23 +9,47 @@ export type ActiveCatalog={sha:string|null;vehicles:VehicleName[];registered:(Ve
 // check the pointer again so a withdrawn release can never be queried by ID.
 export async function activeCatalog(sql:CatalogSql, includeRegistered=true, cachedSha:string|null=null):Promise<ActiveCatalog>{
  const rows=await sql`WITH active AS (SELECT sha FROM carzbot_catalog.active_release WHERE slot=1)
- SELECT a.sha, NULL::integer AS id, f.brand, f.model, f.engines, f.first_month, f.dated, f.regional FROM active a LEFT JOIN LATERAL (
+ SELECT a.sha, NULL::integer AS id, f.brand, f.model, f.engines, f.first_month, f.dated, f.regional, f.windows FROM active a LEFT JOIN LATERAL (
    SELECT claim->>'brand' AS brand,claim->>'model' AS model,string_agg(DISTINCT claim->>'engine_code',';') AS engines,
      min(claim->>'production_from') AS first_month,
+     jsonb_agg(DISTINCT jsonb_build_array(product_id,claim->>'production_from',claim->>'production_to'))
+       FILTER (WHERE claim->>'production_from' IS NOT NULL AND (claim->>'evidence_level') IS DISTINCT FROM 'regional_model') AS windows,
      count(DISTINCT product_id) FILTER (WHERE claim->>'production_from' IS NOT NULL) AS dated,
      count(DISTINCT product_id) FILTER (WHERE claim->>'evidence_level'='regional_model') AS regional
    FROM carzbot_catalog.claims WHERE sha=a.sha AND kind='fitment' AND a.sha IS DISTINCT FROM ${cachedSha}::text GROUP BY 1,2
  ) f ON true
- UNION ALL SELECT NULL,m.id,c.name_ar,m.name_ar,NULL,NULL,NULL,NULL FROM car_models m JOIN car_makes c ON c.id=m.make_id WHERE ${includeRegistered}`;
+ UNION ALL SELECT NULL,m.id,c.name_ar,m.name_ar,NULL,NULL,NULL,NULL,NULL FROM car_models m JOIN car_makes c ON c.id=m.make_id WHERE ${includeRegistered}`;
  const catalog:ActiveCatalog={sha:null,vehicles:[],registered:[]};
  for(const row of rows){
    if(row.sha)catalog.sha=String(row.sha);
    if(!row.brand||!row.model)continue;
    const name={brand:String(row.brand),model:String(row.model)};
    if(row.id!=null)catalog.registered.push({...name,id:Number(row.id)});
-   else catalog.vehicles.push({...name,datedParts:Number(row.dated),regionalParts:Number(row.regional),firstListing:row.first_month?Number(String(row.first_month).slice(0,4)):undefined,engines:String(row.engines??'').split(/[;,/]+/).map(v=>v.trim()).filter(Boolean)});
+   else catalog.vehicles.push({...name,windows:Array.isArray(row.windows)?row.windows:[],datedParts:Number(row.dated),regionalParts:Number(row.regional),firstListing:row.first_month?Number(String(row.first_month).slice(0,4)):undefined,engines:String(row.engines??'').split(/[;,/]+/).map(v=>v.trim()).filter(Boolean)});
  }
  return catalog;
+}
+
+// Count distinct products per calendar year across all engine variants.
+// Neither a model-directory year nor an undated manual can create coverage.
+export function catalogYears(vehicles:VehicleName[],target:VehicleName,through=new Date().getUTCFullYear()){
+ const byYear=new Map<number,Set<string>>();
+ const brand=canonicalBrand(target.brand),model=modelForMake(brand,target.model);
+ for(const row of vehicles){
+   if(canonicalBrand(row.brand)!==brand||
+     (modelForMake(brand,row.model)!==model&&!groupIncludes(row,model)))continue;
+   for(const [product,from,to] of row.windows??[]){
+     if(!/^\d{4}/.test(from)||to&&!/^\d{4}/.test(to))continue;
+     const first=Math.max(1900,Number(from.slice(0,4)));
+     const last=to?Math.min(through,Number(to.slice(0,4))):through;
+     for(let year=first;year<=last;year++){
+       const products=byYear.get(year)??new Set<string>();
+       products.add(product);
+       byYear.set(year,products);
+     }
+   }
+ }
+ return [...byYear].map(([year,products])=>({year,products:products.size})).sort((a,b)=>b.year-a.year);
 }
 
 function applicationNames(vehicles:VehicleName[],intent:Intent){

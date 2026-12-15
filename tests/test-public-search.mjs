@@ -110,3 +110,15 @@ assert.equal(parseSearch('فلتر زيت في جي في ٧٠ برو ٢٠٢٥ ز
 assert.equal(parseSearch('فلتر التكييف بتاع الفي جي في يو ٧٥ بلس بيركب على ايه',moreVehicles).model,'u75 plus');
 console.log('PASS service specifications, trim limits, diagnostic dates and informal questions');
 }
+
+const {catalogYears}=await import('../src/lib/search/release-search.ts');
+const badge={brand:'VGV',model:'U70 Pro'};
+const periods=[{...badge,windows:[
+ ['same','2022-05','2023-01'],['same','2022-09','2023-08'],['other','2025',null],
+ ['bad','2022','2021'],['invalid','unknown',null]
+]}, {brand:'VGV',model:'U70 Pro Plus',windows:[['wrong','2024',null]]}];
+assert.deepEqual(catalogYears(periods,badge,2026),[
+ {year:2026,products:1},{year:2025,products:1},{year:2023,products:1},{year:2022,products:1}
+]);
+assert.deepEqual(catalogYears(periods,{brand:'VGV',model:'U70'},2026),[]);
+console.log('PASS product counts exclude overlapping engines, year gaps and other trims');

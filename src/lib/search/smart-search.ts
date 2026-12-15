@@ -7,7 +7,7 @@ import { discoverNames, oilLeads, vehicleInfo, localPhoto } from './discovery';
 import {attachOffers} from './offers';
 import {registry,enrichVehicle,identityKey} from './registry';
 import { catalogNames, numberKey, parseIntent, parseSearch, type Intent, type RegionalReference } from './intent';
-import {activeCatalog,publishedHits,type ActiveCatalog} from './release-search';
+import {activeCatalog,catalogYears,publishedHits,type ActiveCatalog} from './release-search';
 import { researchHits, type SearchHit } from './research-preview';
 import { previewEnabled, previewVehicleNames, previewProducts } from './local-preview';
 import { externalPartsProviders, searchExternalParts, type ExternalEvidence } from './external-parts';
@@ -35,6 +35,7 @@ export async function smartSearch(q:string, modelId:number|null, context?:Search
  if(intent.model&&intent.brand&&!intent.compareWith&&(!intent.unresolvedVehicle||(intent.requestedYears?.length??0)>1)){
    const details=vehicleInfo(intent.brand,intent.model,intent.year);
    intent.vehicleInfo=enrichVehicle(details??{brand:intent.brand,model:intent.model.toUpperCase(),parent:null,years:[],filterYears:[],generations:[]},models.find({brand:intent.brand,model:intent.model}));
+   intent.vehicleInfo.catalogYears=catalogYears(catalog.vehicles,{brand:intent.brand,model:intent.model});
  }
  if(intent.compareWith&&intent.brand&&intent.model&&!intent.unresolvedVehicle){
    intent.comparisonPhotos=[{brand:intent.brand,model:intent.model},intent.compareWith].map(v=>

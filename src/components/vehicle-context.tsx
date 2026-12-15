@@ -24,7 +24,9 @@ export function VehicleContext({vehicle,year,oil,onYear,requested=[]}:Props){
   const {brand,model,parent,years,generations,history=[],photo,filterYears}=vehicle;
   const chooseYear=oil&&!year&&filterYears.length>0&&onYear;
   const label=vehicleLabel(brand,model);
-  const suggested=requested.length>1?requested:chooseYear?filterYears:[];
+  const coverage=vehicle.catalogYears??[];
+  const suggested=requested.length>1?requested:chooseYear?filterYears:coverage.map(x=>x.year);
+  const sameYear=coverage.find(x=>x.year===year);
   return (
     <aside aria-label={t("بيانات العربية")} className="flex flex-wrap items-center gap-4 rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5">
       {photo&&<ModelPhoto photo={photo} label={label}/>}
@@ -32,6 +34,22 @@ export function VehicleContext({vehicle,year,oil,onYear,requested=[]}:Props){
         <div className="flex flex-wrap items-center justify-between gap-3"><p><bdi className="block text-lg font-extrabold text-slate-950">{label}</bdi>{parent&&<span className="text-xs text-slate-600"> <bdi>{parent}</bdi></span>}</p>
         <YearPicker id="filter-year" vehicle={label} value={year} onChange={onYear} choices={suggested}/>
         </div>
+        {coverage.length>0&&requested.length<2&&<div className="space-y-2 border-t border-slate-200 pt-3">
+          <p className="text-xs font-semibold text-teal-950">
+            {en?'Parts listed by year · all engines':'قطع مسجلة حسب السنة · كل المحركات'}
+          </p>
+          <div className="flex flex-wrap gap-1.5">
+            {coverage.slice(0,10).map(item=><button key={item.year} type="button"
+              aria-pressed={item.year===year} disabled={!onYear||item.year===year}
+              onClick={()=>onYear?.(item.year)}
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-teal-900/15 bg-white px-2.5 text-sm font-bold text-teal-950 enabled:hover:border-teal-700 focus-visible:ring-2 focus-visible:ring-teal-600 aria-pressed:bg-teal-900 aria-pressed:text-white">
+              {item.year}<span className="rounded-md bg-teal-50 px-1.5 text-xs text-teal-900">{item.products}</span>
+            </button>)}
+          </div>
+          {!!year&&!sameYear&&<p className="text-xs text-amber-900">
+            {en?'No dated catalog listing for this year.':'مفيش قطع مسجلة بتاريخ للسنة دي.'}
+          </p>}
+        </div>}
         {!!vehicle.providers?.length&&<p className="text-xs leading-5 text-slate-600">
           {en?'Check the year and engine before choosing a part.':'راجع سنة الصنع ونوع المحرك قبل اختيار القطعة.'}
         </p>}

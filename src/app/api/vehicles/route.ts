@@ -1,7 +1,7 @@
 import {sqlClient} from '@/db';
 import groups from '@/lib/search/vehicle-groups.json';
 import {vehicleDirectory,vehicleInfo,vehicleFamily,localPhoto} from '@/lib/search/discovery';
-import {activeCatalog} from '@/lib/search/release-search';
+import {activeCatalog,catalogYears} from '@/lib/search/release-search';
 import {canonicalBrand,catalogNames,groupIncludes,modelForMake,norm,type VehicleName} from '@/lib/search/intent';
 import {registry,identityKey,enrichVehicle} from '@/lib/search/registry';
 
@@ -53,7 +53,7 @@ export async function GET(request:Request){
     const v=matches.get(key);
     if(!v)return Response.json(null,{status:404,headers});
     const info=vehicleInfo(v.brand,v.model,year?Number(year):null)??{...v,parent:null,years:[],filterYears:[],generations:[]};
-    return Response.json({...enrichVehicle(info,directory.find(v)),hasCatalogListings:listed(v)},{headers});
+    return Response.json({...enrichVehicle(info,directory.find(v)),catalogYears:catalogYears(catalog.vehicles,v),hasCatalogListings:listed(v)},{headers});
   }catch{
     return Response.json({error:'Vehicle directory unavailable'},{status:503,headers});
   }

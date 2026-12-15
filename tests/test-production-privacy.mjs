@@ -117,6 +117,14 @@ try {
     const family=process.env.CARZBOT_VGV_TEST==='1';
     const vgv=await check('VGV U75 Plus 2022',['C 26 064','CUK 20 057',...(family?['W 719/45','DO57561']:[])]);
     if(family){
+      const badges=await (await fetch(base+'/api/vehicles?brand=VGV')).json();
+      const labels=badges.map(v=>v.model.toLowerCase());
+      for(const name of ['u70','u70 pro','u70 plus','u70p plus','u70 pro plus','u75','u75 plus','vx7','tx7','bolden s6','bolden s7','bolden s9','bolden commercial','bolden passenger','bolden off-road','f16']){
+        assert.equal(labels.filter(v=>v===name).length,1,name);
+      }
+      const coverage=vgv.intent.vehicleInfo.catalogYears;
+      assert.ok(coverage.some(v=>v.year===2022&&v.products===4));
+      assert.ok(!coverage.some(v=>v.year<2021||v.year>new Date().getUTCFullYear()));
       const menu=await query('VGV');
       assert.ok(menu.intent.vehicleOptions.length>=9);
       assert.ok(menu.intent.family.some(v=>v.model==='U75 PLUS'&&v.dated===7&&v.regional===28));
@@ -132,6 +140,10 @@ try {
         const result=await check('VGV '+label+' 2025',[]);
         assert.ok(!result.intent.regional);
         assert.ok(result.intent.vehicleInfo);
+      }
+      for(const q of ['VGV Bolden S7 2025','في جي في بولدن اس ٩ ٢٠٢٥','VGV F16 2024']){
+        const pickup=await check(q,[]);
+        assert.equal(pickup.intent.vehicleInfo.catalogYears.length,0);
       }
       const specs=await check('VGV U70 Pro 2024 fog light bulb vs VGV U75 Plus 2025',[]);
       assert.deepEqual(specs.intent.serviceSpecs.map(s=>s.value),['H7 · 55 W','H11 · 55 W']);

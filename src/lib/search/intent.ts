@@ -67,6 +67,11 @@ const modelAliases:Record<string,string[]>={
  'u70 plus':['يو 70 بلس','u70 بلس','u70plus'],'u70p plus':['يو 70 بي بلس','u70p بلس','u70pplus'],
  'bj40':['bj 40','بي جي 40'],'bj40l':['bj 40 l'],'bj40l plus':['bj 40 l plus'],
  'cs55 plus':['cs 55 plus','سي اس 55 بلس','cs55 بلس'],'cs75 plus':['cs 75 plus','سي اس 75 بلس','cs75 بلس'],'uni t':['يوني تي'],'uni v':['يوني في'],
+ 'bolden s6':['بولدن اس 6','بولدن s6','بولدين s6','bolden s 6'],
+ 'bolden s7':['بولدن اس 7','بولدن s7','بولدين s7','bolden s 7'],
+ 'bolden s9':['بولدن اس 9','بولدن s9','بولدين s9','bolden s 9'],
+ 'bolden passenger':['بولدن ركاب'],'bolden commercial':['بولدن تجاري'],
+ 'bolden off road':['بولدن اوف رود','bolden offroad'],f16:['اف 16','pioneer f16'],
  'cerato iii':['سيراتو 3','سيراتو iii','cerato 3'],'cerato iv':['سيراتو 4','cerato 4','سيراتو iv'],
  'octavia iv':['اوكتافيا a8','اوكتافيا 4','octavia a8'],octavia:['اوكتافيا'],'golf viii':['جولف 8','golf 8'],
  'i5':['اي 5'],leon:['ليون'],ibiza:['ابيزا'],ateca:['اتيكا'],creta:['كريتا'],picanto:['بيكانتو'],juke:['جوك'],qashqai:['قشقاي','كاشكاي'],micra:['ميكرا'],fluence:['فلوانس'],logan:['لوجان'],duster:['داستر'],megane:['ميجان'],fabia:['فابيا'],
@@ -90,7 +95,7 @@ const has=(s:string,p:string)=>` ${s} `.includes(` ${p} `);
 const best=(s:string,items:{key:string;phrase:string}[])=>items.filter(x=>has(s,x.phrase)).sort((a,b)=>b.phrase.length-a.phrase.length)[0];
 export type RegionalManual={model:string;codes:string[];source:string};
 export type RegionalReference={manuals?:RegionalManual[];id:string;mpn:string;category:string;qualifier:string;models:string[]};
-export type VehicleName={brand:string;model:string;firstListing?:number;datedParts?:number;regionalParts?:number;engines?:string[]};
+export type VehicleName={brand:string;model:string;windows?:[string,string,string|null][];firstListing?:number;datedParts?:number;regionalParts?:number;engines?:string[]};
 export type ServiceSpec={model:string;category:string;value:string;source:string;note:string;noteAr:string};
 export type Intent={serviceSpecs?:ServiceSpec[];family?:{model:string;dated:number;regional:number}[];powerKw?:number|null;positions?:string[];regional?:RegionalReference[];comparisonPhotos?:(import('./vehicle-types').VehicleInfo['photo']|null)[];chooseFilter?:boolean;catalogEmpty?:boolean;undatedCount?:number;requestedYears?:number[];side?:'left'|'right'|null;generation?:string|null;vehicleInfo?:import('./vehicle-types').VehicleInfo;compareWith?: {powerKw?:number|null;positions?:string[];side?:'left'|'right'|null;generation?:string|null;brand:string;model:string;year:number|null;engineCode:string|null;engineHint:string|null};brand:string|null;model:string|null;year:number|null;engineCode:string|null;engineHint:string|null;category:string|null;exactNumber:string|null;mode:'part'|'vehicle'|'identifier'|'unknown';unresolvedVehicle:boolean;alternatives:boolean;hasUnknownTerms?:boolean;clarification:'model'|'variant'|'engine'|null;vehicleOptions:string[]};
 export const knownModels=new Map(Object.entries(modelAliases).flatMap(([key,v])=>[key,...v].map(a=>[norm(a),key] as const)));
