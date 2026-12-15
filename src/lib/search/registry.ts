@@ -31,9 +31,9 @@ async function load(){
   const rows=await sqlClient`
     SELECT m.brand,m.model,string_agg(DISTINCT o.provider,',' ORDER BY o.provider) providers,
       jsonb_agg(DISTINCT jsonb_strip_nulls(jsonb_build_object('year',o.model_year,
-        'origin',CASE o.provider WHEN 'nrcan' THEN 'NRCan' ELSE 'vPIC' END,
+        'origin',CASE o.provider WHEN 'vgv_egypt' THEN 'Egypt' WHEN 'nrcan' THEN 'NRCan' ELSE 'vPIC' END,
         'source',o.source,'powertrains',o.powertrains)))
-        FILTER (WHERE o.model_year IS NOT NULL AND o.provider IN ('vpic','nrcan')) years,
+        FILTER (WHERE o.model_year IS NOT NULL AND o.provider IN ('vpic','nrcan','vgv_egypt')) years,
       CASE WHEN p.src IS NOT NULL THEN json_build_object('src',p.src,'source',p.source,
         'author',p.author,'license',p.license,'licenseUrl',p.license_url) END photo
     FROM carzbot_catalog.vehicle_models m

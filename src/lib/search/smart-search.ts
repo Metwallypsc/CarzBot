@@ -4,8 +4,8 @@ import {connectResults,sameProduct} from './connections';
 import {addTrustarHits, trustarIdentifier, trustarListings} from './trustar';
 import { discoverNames, oilLeads, vehicleInfo, localPhoto } from './discovery';
 import {attachOffers} from './offers';
-import {registry,enrichVehicle} from './registry';
-import { numberKey, parseIntent, parseSearch, type Intent } from './intent';
+import {registry,enrichVehicle,identityKey} from './registry';
+import { numberKey, parseIntent, parseSearch, type Intent, type RegionalReference } from './intent';
 import {activeCatalog,publishedHits,type ActiveCatalog} from './release-search';
 import { researchHits, type SearchHit } from './research-preview';
 import { previewEnabled, previewVehicleNames, previewProducts } from './local-preview';
@@ -39,11 +39,20 @@ export async function smartSearch(q:string, modelId:number|null, context?:Search
    intent.comparisonPhotos=[{brand:intent.brand,model:intent.model},intent.compareWith].map(v=>
      localPhoto(v.brand,v.model)??models.find(v)?.photo??null);
  }
+ if(intent.brand==='VGV'&&intent.clarification==='model'&&!intent.model){
+   const labels=new Map(catalog.vehicles.filter(v=>v.brand==='VGV').map(v=>[identityKey(v),v]));
+   intent.family=intent.vehicleOptions.map(model=>{
+     const row=labels.get(identityKey({brand:'VGV',model}));
+     return {model,dated:row?.datedParts??0,regional:row?.regionalParts??0};
+   });
+ }
  if(!catalog.vehicles.length&&!previewEnabled())intent.catalogEmpty=true;
  if(intent.chooseFilter)return {intent,hits:[],community:[],externalEvidence:[]};
  const community=intent.mode==='unknown'||!/^VGV$/i.test(intent.brand??'')?[]:communityGroups(intent);  // separate private layer, VGV searches only
   if(intent.unresolvedVehicle||intent.mode==='unknown')return {intent,hits:[],externalEvidence:[],community};
- const hits=await publishedHits(sqlClient,catalog,intent);
+ const regional:RegionalReference[]=[];
+ const hits=await publishedHits(sqlClient,catalog,intent,regional);
+ if(regional.length)intent.regional=regional;
  const combined=[...hits];
  for(const candidate of researchHits(products,intent)){
    const published=hits.find(hit=>sameProduct(hit,candidate));

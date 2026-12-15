@@ -37,6 +37,15 @@ Password registration verifies mailbox ownership before account creation. Reset 
 - `GET /api/vehicles?groups=1` counts directory entries, model photos and models with catalog listings per make. `GET /api/vehicles?brand=Toyota&model=Corolla&year=2021` returns model details with source years. A listing flag covers the model overall. Check the actual part result for engine and production dates. Group membership never supplies a parts link.
 - Photo credits link to the individual Wikimedia Commons file and license. Photos illustrate the model and may show a different year or trim. Keep the image absent when identity or rights are unclear.
 
+### VGV model and replacement searches
+
+Search for `VGV` to see model choices and overall coverage. The options distinguish U70, U70 Pro, U70 Plus, U70 Pro Plus and U70P Plus. [Egyptian listings](https://eg.hatla2ee.com/en/car/info/vgv) and the [Russian U70 Plus page](https://vgvmotor.ru/models/u70-plus/) provide directory labels only. On isolated staging, `npm run models:sync -- --vgv --apply` reads the current catalog and updates MANN-FILTER, BIG Filter and VGV directory sources after the VGV release.
+
+- Try `VGV U75 Plus 2025 oil filter` and select the code and kW rating. A shared engine code can cover more than one output. The year filter uses production months as a range and cannot settle a mid-year change.
+- Compare `VGV U75 Plus 2022 vs BAIC BJ40 2022 oil filter` or `VGV U70 Pro oil filter vs Kia Cerato 2016`. A shared product still needs engine, market and original number checks.
+- [VGV Russia](https://vgvmotor.ru/parts/) omits engine and year for its model references. A year-specific search keeps these outside dated matches and does not spend guest quota for an undated lead alone. Unscoped part-number results have a detail link. Brake references require position and workshop verification.
+- Add `CARZBOT_VGV_TEST=1` alongside the expanded catalog flags for VGV application checks in `test:privacy` and full reverse lookups in `test:catalog`.
+
 ## Validation and release
 
 Run `npm run test:search`, `npm run check`, then `npm run test:catalog`. After a production build, set `CARZBOT_SMOKE_TEST=1` only against isolated staging and run `npm run test:privacy`. This exercises an ephemeral loopback server. Set both `CARZBOT_CATALOG_TEST=1` and `CARZBOT_EXPANDED_TEST=1` for the expanded staging dataset, including Canadian observations, linked filter applications and photo credits. `npm run check:runtime` is a read-only configuration and database check. It intentionally fails if the release has no part applications or if either login provider lacks configuration. It does not send mail or authenticate a person.

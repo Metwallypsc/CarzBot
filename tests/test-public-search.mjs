@@ -65,3 +65,22 @@ assert.ok(scopeMatches({...mg5,qualifier:'1.5T 127 kW'},parseSearch('MG5 1.5L ai
 assert.ok(!scopeMatches({...mg5,qualifier:'1.5L 88 kW'},parseSearch('ام جي ٥ موتور ١٥٠٠ تيربو',family)));
 assert.equal(parseSearch('MG5 2022',family).engineHint,null);
 console.log('PASS displacement, aspiration and model year isolation');
+
+{
+const family=['U70','U70 Pro','U70 Pro Plus','U70P Plus','U70 Plus','U75','U75 Plus','VX7'].map(model=>({brand:'VGV',model}));
+for(const [name,expected] of [['U70 Pro+','u70 pro plus'],['U70P+','u70p plus'],['يو ٧٠ برو +','u70 pro plus'],['٧٠ برو','u70 pro'],['U75+','u75 plus'],['في اكس ٧','vx7']]){
+  const intent=parseSearch('فلتر زيت في جي في '+name+' ٢٠٢٥',family);
+  assert.equal(intent.model,expected,name);
+  assert.equal(intent.unresolvedVehicle,false,name);
+}
+const power=parseSearch('VGV U75 Plus 2025 165 kW vs VGV VX7 2023',family);
+assert.equal(power.powerKw,165);
+assert.equal(power.compareWith?.powerKw,null);
+assert.equal(scopeMatches({...family[6],production_from:'2021-06',qualifier:'2.0 GDI 146 kW'},power),false);
+assert.equal(scopeMatches({...family[6],production_from:'2021-06',qualifier:'2.0T GDI 165 kW'},power),true);
+const pad=parseSearch('تيل امامى داخلى يمين VGV U75 Plus',family);
+assert.equal(scopeMatches({...family[6],position:'front inner right'},pad),true);
+assert.equal(scopeMatches({...family[6],position:'rear inner right'},pad),false);
+assert.equal(scopeMatches({...family[6],position:'front outer right'},pad),false);
+console.log('PASS VGV suffixes, independent power ratings and axle positions');
+}

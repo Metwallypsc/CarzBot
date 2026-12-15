@@ -1,5 +1,8 @@
 // Arabic is the source language. Catalog identifiers and user input are never translated.
 const english:Record<string,string>={
+  "زيت فتيس":"Transmission fluid",
+  "جوان نحاس":"Copper gasket",
+  "عنصر فلترة غير محدد":"Unspecified filter element",
   "رقم من كتالوج المورد فقط. الموديل والسنة والمحرك غير مذكورين، والتوافق غير مؤكد.":"Supplier number only. The catalog gives no model, year or engine. Fitment is unconfirmed.",
   "المورد ذكر الموديل بدون سنة أو محرك. اشتراك العربيات في الرقم لا يؤكد إن القطعة تركب عليها.":"The supplier lists the model without a year or engine. A shared number does not confirm fitment.",
   "المورد ذكر الموديل والسنة فقط. راجع كود المحرك ورقم القطعة الأصلي قبل الاختيار.":"The supplier lists the model and year only. Check the engine code and original part number before choosing.",

@@ -34,7 +34,7 @@ export function VehicleContext({vehicle,year,oil,onYear,requested=[]}:Props){
         </div>
         {!!vehicle.providers?.length&&<p className="text-xs leading-5 text-slate-600">
           {en?'Model name only. Check part fitment separately.':'المصادر دي بتأكد اسم الموديل بس. راجع توافق القطعة بشكل منفصل.'}{' '}
-          <bdi>{vehicle.providers.map(p=>p==='nrcan'?'NRCan':p==='mg_egypt'?'MG Egypt':p==='vpic'?'NHTSA vPIC':p==='mann_filter'?'MANN-FILTER':p==='vehiclesdb'?'VehiclesDB':p).join(' · ')}</bdi>
+          <bdi>{vehicle.providers.map(p=>p==='vgv_egypt'?'Hatla2ee Egypt':p==='vgv_ru'?'VGV Russia':p==='big_filter'?'BIG Filter':p==='nrcan'?'NRCan':p==='mg_egypt'?'MG Egypt':p==='vpic'?'NHTSA vPIC':p==='mann_filter'?'MANN-FILTER':p==='vehiclesdb'?'VehiclesDB':p).join(' · ')}</bdi>
         </p>}
         {!!vehicle.providers?.length&&!!year&&<form action={changeSavedModel}>
           <input type="hidden" name="brand" value={brand}/><input type="hidden" name="model" value={model}/><input type="hidden" name="year" value={year}/>
@@ -79,7 +79,8 @@ export function VehicleContext({vehicle,year,oil,onYear,requested=[]}:Props){
   );
 }
 
-export function VehicleChoices({options,brand,term,locked,search}:{
+export function VehicleChoices({options,brand,term,locked,search,family}:{
+  family?:import('@/lib/search/intent').Intent['family'];
   options:string[];brand:string|null;term:string;locked:boolean;search:(q:string)=>void
 }){
   const en=useEnglish();
@@ -91,6 +92,18 @@ export function VehicleChoices({options,brand,term,locked,search}:{
     const name=brand&&option.toLowerCase().startsWith(brand.toLowerCase()+' ')?option.slice(brand.length+1):option;
     search(term+' '+name);
   }
+  if(brand==='VGV'&&family?.length)return <div className="mt-3">
+    <p className="text-sm leading-6">{en?'Counts cover all parts and years. Choose the exact badge on your vehicle.':'الأعداد لكل القطع والسنين. اختار الاسم المكتوب على عربيتك بالضبط.'}</p>
+    <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+     {family.map(({model,dated,regional})=><button type="button" key={model} disabled={locked} onClick={()=>choose(model)}
+       className="min-h-20 rounded-xl border bg-white p-3 text-start hover:border-teal-600 focus-visible:ring-2 focus-visible:ring-teal-700">
+       <bdi className="block font-bold text-teal-950">{vehicleLabel('VGV',model).replace(/PRO/g,'Pro')}</bdi>
+       <span className="text-xs text-slate-600">{dated||regional?
+         (en?dated+' dated · '+regional+' undated':dated+' بتاريخ · '+regional+' بدون تاريخ'):
+         (en?'Model only':'اسم الموديل فقط')}</span>
+     </button>)}
+    </div>
+  </div>;
   return <>
     <div className="mt-3 flex flex-wrap gap-2">
       {options.slice(0,8).map(option=><button key={option} type="button"

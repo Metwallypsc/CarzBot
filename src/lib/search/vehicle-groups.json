@@ -2,6 +2,12 @@
   "SINOTRUK / VGV": [
     "VGV"
   ],
+  "Changan": [
+    "Changan"
+  ],
+  "BAIC": [
+    "BAIC"
+  ],
   "Chery": [
     "Chery",
     "Jetour",
@@ -95,6 +101,7 @@
   "Great Wall Motor": [
     "ORA",
     "Haval",
+    "Tank",
     "Great Wall"
   ]
 }

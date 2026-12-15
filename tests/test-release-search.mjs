@@ -66,4 +66,24 @@ try{
   assert.deepEqual(await run('ZZ-8899'),[]);
   console.log('PASS temporary PostgreSQL catalog, 5,279 claims, paging, aliases, years, engines, issuer and release isolation');
  });
+ if(process.env.CARZBOT_VGV_TEST==='1'){
+   const catalog=await activeCatalog(client,false);
+   const rows=await client`SELECT product_id,mpn,claim->>'model' AS model FROM carzbot_catalog.claims
+     WHERE sha=${catalog.sha} AND kind='fitment' AND claim->>'brand'='VGV'`;
+   const ids=[...new Set(rows.map(r=>r.product_id))];
+   const models=[...new Set(rows.map(r=>r.model))];
+   assert.ok(ids.length>=42&&models.length>=5);
+   const search=q=>publishedHits(client,catalog,parseSearch(q,catalog.vehicles));
+   for(const model of models){
+     const expected=new Set(rows.filter(r=>r.model===model).map(r=>r.product_id));
+     assert.deepEqual(new Set((await search('VGV '+model)).map(h=>h.id)),expected,model);
+   }
+   for(const id of ids){
+     const entries=rows.filter(r=>r.product_id===id);
+     const hit=(await search(entries[0].mpn)).find(h=>h.id===id);
+     assert.ok(hit,id);
+     assert.deepEqual(new Set(hit.applications.filter(a=>a.brand==='VGV').map(a=>a.model)),new Set(entries.map(r=>r.model)),id);
+   }
+   console.log('PASS VGV reverse lookups for',ids.length,'numbers and',models.length,'models');
+ }
 }finally{await client.end();}

@@ -1,4 +1,5 @@
 "use client";
+import {RegionalParts} from './regional-parts';
 import {CommunityConnections,ConnectedCars,NumberConnections,otherCarNames} from './part-connections';
 import {YearPicker,changeQueryYear,removeQueryYear} from './vehicle-year';
 import {RelatedVehicles,vehicleLabel} from './related-vehicles';
@@ -10,7 +11,7 @@ import { ModelPhoto, VehicleContext, VehicleChoices } from './vehicle-context';
 import Link from 'next/link';
 import { useRef, useState } from 'react';
 import {ArrowDown} from 'lucide-react';
-import { CATEGORY, type Intent } from '@/lib/search/intent';
+import { CATEGORY, applicationPower, type Intent } from '@/lib/search/intent';
 import type { SearchHit } from '@/lib/search/research-preview';
 import type { ExternalEvidence } from '@/lib/search/external-parts';
 import type { CommunityGroup } from '@/lib/search/community';
@@ -84,6 +85,9 @@ function CatalogCard({ hit, eventId, initialVote,compare,year,comparison }: {com
         </p>
       )}
       {comparison&&<p className="mt-2 flex flex-wrap items-center gap-2 text-sm font-bold text-teal-950">{en?'Shared part number':'رقم القطعة المشترك'} <bdi dir="ltr" className="rounded-lg bg-teal-900 px-3 py-1 text-white">{hit.mpn}</bdi></p>}
+      {hit.applications.some(a=>a.market==='RU'||a.market==='CN')&&<p className="mt-2 text-xs font-semibold text-slate-700">
+       {hit.applications.some(a=>a.market==='RU')?(en?'Russian catalog · Check the power rating':'كتالوج روسيا · راجع قدرة المحرك'):(en?'Chinese catalog · Check the engine variant':'كتالوج الصين · راجع نسخة المحرك')}
+      </p>}
       {hit.status==='published'&&!comparison&&<p className="mt-2"><bdi dir="ltr" className="inline-block rounded-lg bg-teal-900 px-3 py-1 text-sm font-bold text-white">{hit.mpn}</bdi></p>}
       <PartPhoto maker={hit.manufacturer} mpn={hit.mpn}/>
       {hit.description && <p className="mt-1 text-sm text-slate-500" dir="ltr">{hit.description}</p>}
@@ -197,18 +201,20 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
 
   const showCached = !!cached && !cacheDismissed && !term && cached.query === initialQuery && q === initialQuery;
   const allHits = showCached ? cached.hits : hits;
+  const [chosenCode,chosenPower]=engineChoice.split(' ');
   const engineHits = engineChoice ? allHits.flatMap(hit => {
-    const applications = hit.applications.filter(a => String(a.engine_code ?? '').split(/[;,/\s]+/).includes(engineChoice));
+    const applications = hit.applications.filter(a => String(a.engine_code ?? '').split(/[;,/\s]+/).includes(chosenCode)&&(!chosenPower||applicationPower(a.qualifier)===Number(chosenPower)));
     return applications.length ? [{...hit, applications}] : [];
   }) : allHits;
-  const parts=[...new Set(engineHits.map(hit=>hit.category))];
+  const displayIntent = showCached ? cached.intent : intent;
+  const modelRefs=engineChoice?[]:displayIntent?.regional??[];
+  const parts=[...new Set([...engineHits.map(hit=>hit.category),...modelRefs.map(r=>r.category)])];
   const scopedHits=selectedPart?engineHits.filter(hit=>hit.category===selectedPart):engineHits;
   const displayHits=connectedCar?scopedHits.filter(h=>otherCarNames(h).includes(connectedCar)).map(h=>({
     ...h,related:h.related?.filter(r=>vehicleLabel(r.brand,r.model)===connectedCar)
   })):scopedHits;
   const displayEvidence = showCached ? cached.externalEvidence : externalEvidence;
   const displayCommunity = showCached ? cached.community : community;
-  const displayIntent = showCached ? cached.intent : intent;
   const displayTerm = showCached ? cached.query : term;
   const displayEventId = showCached ? cached.eventId : eventId;
   const effectiveRemaining = remaining ?? (showCached ? cached.remaining : null);
@@ -251,9 +257,26 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
   }
 
   const engineOptions = [...new Set(allHits.flatMap(hit => hit.applications.flatMap(a => String(a.engine_code ?? '').split(/[;,/\s]+/)).filter(Boolean)))];
-  const noResults = !displayIntent?.chooseFilter && (displayIntent?.requestedYears?.length??0)<2 && !displayHits.length && !displayCommunity.length && !displayEvidence.length && !isLocked && !displayIntent?.clarification;
+  const references=displayHits.filter(h=>h.scopeEvidence==='regional_model').map(h=>({
+    id:h.id,mpn:h.mpn,category:h.category,qualifier:String(h.applications[0]?.qualifier??''),
+    models:[...new Set([...h.applications,...(h.related??[])].map(a=>String(a.model)))],
+    eventId:displayEventId,vote:showCached?cached.votes?.[h.id]:undefined
+  }));
+  const regional=engineChoice?[]:connectedCar?references:[...references,...modelRefs.filter(r=>!selectedPart||selectedPart===r.category)];
+  const undatedOnly=regional.length>0&&displayHits.length===references.length;
+  const noResults = !regional.length && !displayIntent?.chooseFilter && (displayIntent?.requestedYears?.length??0)<2 && !displayHits.length && !displayCommunity.length && !displayEvidence.length && !isLocked && !displayIntent?.clarification;
   const chips = displayIntent ? [!displayIntent.vehicleInfo&&!displayIntent.compareWith&&displayIntent.brand, !displayIntent.vehicleInfo&&!displayIntent.compareWith&&displayIntent.model ? displayIntent.model.replace(/\b[a-z]/g, c => c.toUpperCase()) : null, !displayIntent.vehicleInfo&&!displayIntent.compareWith&&displayIntent.year, displayIntent.generation, displayIntent.engineHint,displayIntent.side==='left'?t("شمال"):displayIntent.side==='right'?t("يمين"):null, displayIntent.category ? t(CATEGORY[displayIntent.category]?.label??displayIntent.category) : null].filter(Boolean) : [];
 
+  const variants=new Map<string,string>();
+  if(displayIntent?.brand==='VGV'&&displayIntent.model&&!displayIntent.compareWith){
+    for(const a of allHits.flatMap(hit=>hit.applications)){
+      const code=String(a.engine_code??'');
+      const kw=applicationPower(a.qualifier);
+      const litres=String(a.qualifier).match(/\d+\.\d/)?.[0];
+      if(!code||!kw)continue;
+      variants.set(code+' '+kw+' kW',[code,litres&&litres+' L',kw+' kW'].filter(Boolean).join(' · '));
+    }
+  }
   const shortcuts=displayIntent?.vehicleInfo&&displayIntent.year
     ?displayHits.filter(h=>h.status==='published'&&h.category.endsWith('_filter')&&h.mpn&&h.applications.length)
     :[];
@@ -261,7 +284,7 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
     displayHits.length===1&&displayIntent?.vehicleInfo&&displayIntent.year
     ?displayHits.filter(h=>h.category.endsWith('_filter')&&h.mpn&&h.applications.length&&!h.numberComparison&&h.scopeEvidence!=='community_oil'):[];
   const vehicleSearch=displayIntent?.vehicleInfo&&displayIntent.category&&!displayIntent.unresolvedVehicle&&
-    !displayIntent.engineHint&&!displayIntent.engineCode&&!displayIntent.generation&&!displayIntent.exactNumber&&!displayIntent.side
+    !displayIntent.engineHint&&!displayIntent.powerKw&&!displayIntent.engineCode&&!displayIntent.generation&&!displayIntent.exactNumber&&!displayIntent.side
     ?[vehicleLabel(displayIntent.vehicleInfo.brand,displayIntent.vehicleInfo.model),displayIntent.year].filter(Boolean).join(' '):null;
 
   return (
@@ -295,6 +318,18 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
           <h2 className="flex items-center gap-3 text-xl font-extrabold">{t("نتائج البحث")}{!!displayHits.length&&<span className="rounded-full bg-teal-50 px-3 py-1 text-sm font-semibold text-teal-900">{displayHits.length}</span>}</h2>
           {displayTerm!==q.trim() && <p className="break-words text-sm text-slate-600">{displayTerm}</p>}
           {chips.length > 0 && !(quick.length&&chips.length===1&&displayIntent?.category) && <div className="flex flex-wrap gap-2" aria-label={t("ما فهمناه من البحث")}>{chips.map((x, i) => <Chip key={i}>{x}</Chip>)}</div>}
+          {variants.size>1&&(
+            <div className="rounded-xl border bg-white p-4 text-sm">
+             <p className="font-bold">{en?'Which engine do you have?':'موتور عربيتك إيه؟'}</p>
+             <p className="my-2 text-xs leading-6 text-slate-600">{en?'Match the code and power rating. A single engine code can have multiple versions.':'اختار الكود والقدرة مع بعض. نفس الكود ممكن يكون ليه أكتر من نسخة.'}</p>
+             <div className="flex flex-wrap gap-2">
+              {['',...variants.keys()].map(code=><button key={code} type="button" aria-pressed={engineChoice===code} className="min-h-11 rounded-xl border px-3 font-bold text-teal-950 aria-pressed:bg-teal-900 aria-pressed:text-white"
+                onClick={()=>{setEngineChoice(code);setSelectedPart('');setConnectedCar('');}}>
+                {code?<bdi dir="ltr">{variants.get(code)}</bdi>:en?'All':'الكل'}
+              </button>)}
+             </div>
+            </div>
+          )}
           {quick.length>0&&<div className="overflow-hidden rounded-2xl border border-teal-200 bg-white">
             <div className="divide-y divide-teal-100">
               {quick.map(hit=>{
@@ -357,7 +392,7 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
             <div className="rounded-xl border border-amber-200 bg-amber-50 p-4" role="group" aria-label={t("تحديد العربية")}>
               <p className="font-bold">{displayIntent.clarification === 'engine' ? t("حدد المحرك أو كود المحرك") : displayIntent.clarification === 'variant' ? t("حدد جيل العربية") : t("حدد موديل العربية")}</p>
               {displayIntent.vehicleOptions.length > 0 ? (
-                <VehicleChoices term={displayTerm} options={displayIntent.vehicleOptions} brand={displayIntent.brand} locked={isLocked} search={query=>void run(query)} />
+                <VehicleChoices family={displayIntent.family} term={displayTerm} options={displayIntent.vehicleOptions} brand={displayIntent.brand} locked={isLocked} search={query=>void run(query)} />
               ) : (
                 <form className="mt-3 flex flex-wrap gap-2" onSubmit={e => { e.preventDefault(); if (clarification.trim()) {
                     const base=displayIntent.clarification==='engine'?q.replace(/(?:^|\s)[0-9٠-٩][.,٫][0-9٠-٩](?:\s*(?:turbo|t|l|لتر|تيربو))?(?=\s|$)/i,''):q;
@@ -371,7 +406,7 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
             </div>
           )}
 
-          {allHits.length > 0 && engineOptions.length > 1 && !displayIntent?.compareWith && !displayIntent?.engineCode && (
+          {allHits.length > 0 && !(displayIntent?.brand==='VGV'&&displayIntent.model) && engineOptions.length > 1 && !displayIntent?.compareWith && !displayIntent?.engineCode && (
             <div className="flex flex-wrap items-end gap-3 rounded-xl border bg-slate-50 p-4">
               <div className="min-w-48 flex-1">
                 <label htmlFor="engine-choice" className="mb-1 block text-sm font-bold">{t("تصفية حسب كود المحرك")}</label>
@@ -415,10 +450,20 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
           )}
 
           {displayHits.length > 0 && !displayIntent?.model && <p className="text-sm text-slate-600">{t("حدّد عربيتك وسنة الصنع للتحقق من التطبيق المناسب. النتائج العامة ليست توصية بالتوافق.")}</p>}
-          {displayHits.filter(h=>h.scopeEvidence!=='community_oil').map(hit => <CatalogCard key={hit.id} hit={hit} year={displayIntent?.year} comparison={displayIntent?.compareWith}
+          {undatedOnly&&<p className="text-sm text-slate-700">{displayIntent?.year||displayIntent?.compareWith?.year?(en?'No application confirms the selected year.':'مفيش تطبيق موثّق للسنة المختارة.'):(en?'Only model-level references are available.':'المتاح أرقام للموديل بس.')}</p>}
+          {regional.length>0&&(undatedOnly||regional.length<4?
+            <RegionalParts key={displayTerm+selectedPart} entries={regional} yearSelected={!!(displayIntent?.year||displayIntent?.compareWith?.year)}/>:
+            <details key={displayTerm+selectedPart} className="rounded-xl border border-amber-200 bg-amber-50/50">
+              <summary className="cursor-pointer p-4 text-sm font-bold text-amber-950">
+                {en?'VGV Russia · View references without a year':'كتالوج VGV روسيا · أرقام من غير سنة موديل'} ({regional.length})
+              </summary>
+              <RegionalParts entries={regional} yearSelected={!!displayIntent?.year}/>
+            </details>)}
+          {displayHits.filter(h=>h.scopeEvidence!=='community_oil'&&h.scopeEvidence!=='regional_model').map(hit => <CatalogCard key={hit.id} hit={hit} year={displayIntent?.year} comparison={displayIntent?.compareWith}
             compare={!isLocked&&displayIntent?.model&&!displayIntent.compareWith&&!displayIntent.exactNumber&&!!displayIntent.year?(name,year)=>{
               const part=displayIntent.category?'':CATEGORY[hit.category]?.aliases.find(a=>/^[a-z ]+$/i.test(a))??'';
-              const primary=[part,displayTerm,engineChoice].filter(Boolean).join(' ');
+              const variant=[!displayIntent.engineCode&&chosenCode,!displayIntent.powerKw&&chosenPower&&chosenPower+' kW'].filter(Boolean).join(' ');
+              const primary=[part,displayTerm,variant].filter(Boolean).join(' ');
               void run(primary+' vs '+name+' '+year);
             }:undefined}
             initialVote={showCached ? cached.votes?.[hit.id] : undefined} eventId={displayEventId} />)}
