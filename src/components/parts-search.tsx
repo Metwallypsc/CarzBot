@@ -1,5 +1,6 @@
 "use client";
 import {ReferenceList} from './oe-reference-list';
+import {TechnicalComparison} from './technical-comparison';
 import {RegionalParts,ServiceSpecs} from './regional-parts';
 import {CommunityConnections,ConnectedCars,NumberConnections,otherCarNames} from './part-connections';
 import {YearPicker,changeQueryYear,removeQueryYear} from './vehicle-year';
@@ -109,7 +110,7 @@ function CatalogCard({ hit, eventId, initialVote,compare,year,comparison }: {com
       </p>}
       {hit.applications.some(a=>a.model_year)&&<div className="mt-3 flex flex-wrap gap-2 text-sm">
         {hit.applications.filter(a=>a.model_year).map((a,i)=><span key={i} className="rounded-lg bg-teal-50 px-3 py-2 text-teal-950">
-          <bdi>{String(a.brand)} {String(a.model)}</bdi> {t("· موديل")} {a.model_year}
+          <bdi>{String(a.brand)} {String(a.model)}</bdi> {t("· موديل")} {a.model_year} {!!a.qualifier&&<bdi>{String(a.qualifier)}</bdi>}
         </span>)}
       </div>}
       {hit.applications.some(a=>a.engine_code||a.production_from) && (
@@ -268,7 +269,9 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
   const regional=engineChoice?[]:connectedCar?references:[...references,...modelRefs.filter(r=>!selectedPart||selectedPart===r.category)];
   const undatedOnly=regional.length>0&&displayHits.length===references.length;
   const specs=engineChoice||connectedCar||selectedPart?[]:displayIntent?.serviceSpecs??[];
-  const noResults = !specs.length && !regional.length && !displayIntent?.chooseFilter && (displayIntent?.requestedYears?.length??0)<2 && !displayHits.length && !displayCommunity.length && !displayEvidence.length && !isLocked && !displayIntent?.clarification;
+  const leads=engineChoice||connectedCar?[]:(displayIntent?.supplierReferences??[]).filter(r=>!selectedPart||r.category===selectedPart);
+  const engines=connectedCar||selectedPart?[]:(displayIntent?.engineRecords??[]).filter(r=>!chosenCode||r.code===chosenCode&&(!chosenPower||r.kw===Number(chosenPower)));
+  const noResults = !engines.length && !leads.length && !specs.length && !regional.length && !displayIntent?.chooseFilter && (displayIntent?.requestedYears?.length??0)<2 && !displayHits.length && !displayCommunity.length && !displayEvidence.length && !isLocked && !displayIntent?.clarification;
   const chips = displayIntent ? [!displayIntent.vehicleInfo&&!displayIntent.compareWith&&displayIntent.brand, !displayIntent.vehicleInfo&&!displayIntent.compareWith&&displayIntent.model ? displayIntent.model.replace(/\b[a-z]/g, c => c.toUpperCase()) : null, !displayIntent.vehicleInfo&&!displayIntent.compareWith&&displayIntent.year, displayIntent.generation, displayIntent.engineHint,displayIntent.side==='left'?t("شمال"):displayIntent.side==='right'?t("يمين"):null, displayIntent.category ? t(CATEGORY[displayIntent.category]?.label??displayIntent.category) : null].filter(Boolean) : [];
 
   const refinement=[!displayIntent?.engineCode&&chosenCode,!displayIntent?.powerKw&&chosenPower&&chosenPower+' kW'].filter(Boolean).join(' ');
@@ -365,6 +368,7 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
             </p>
           </div>}
 
+          <TechnicalComparison key={[displayTerm,engineChoice,selectedPart,connectedCar].join('|')} hits={displayHits} leads={leads} engines={engines} expanded={!!(displayIntent?.category||displayIntent?.exactNumber||selectedPart||!displayHits.length)}/>
           {displayIntent?.vehicleInfo && <VehicleContext vehicle={displayIntent.vehicleInfo} year={displayIntent.year} oil={displayIntent.category==='oil_filter'} requested={displayIntent.requestedYears} onYear={isLocked?undefined:year=>void run(changeQueryYear(yearTerm,year))}/>}
           {displayIntent?.compareWith && (
             <div className="rounded-xl bg-teal-50 p-4 text-sm text-teal-950">

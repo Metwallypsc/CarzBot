@@ -14,6 +14,13 @@ function manual(model:string,page:number){
 }
 for(const model of ['u70 pro','u75 plus']){
  const pro=model==='u70 pro';
+ const fluids=manual(model,pro?227:230);
+ add(model,'brake_fluid','DOT 4 · GB 12981-2012',fluids,
+   'Russian manual only. Check the reservoir cap and local service specification.',
+   'نسخة روسيا. راجع غطاء الخزان ومواصفات الصيانة المحلية.');
+ add(model,'coolant_fluid','6.5 ± 0.5 L',fluids,
+   'Russian manual, system capacity. Confirm the coolant specification for your market.',
+   'سعة دورة التبريد في دليل روسيا. راجع نوع السائل المناسب لنسخة عربيتك.');
  const lighting=manual(model,pro?228:231);
  for(const [category,wattage] of [
    ['rear_indicator_bulb','3 W'],
@@ -58,11 +65,29 @@ add('u70 plus','tyre','MT · 225/55 R18 / DCT · 235/50 R19','https://vgvmotor.r
  'Russian specifications vary by gearbox. Verify the vehicle placard, wheel and ratings.',
  'مواصفات روسيا بتختلف حسب الفتيس. راجع مقاس الجنط ومؤشرات الحمولة والسرعة على ملصق العربية.');
 
+const egypt='https://legion-images.hatla2ee.com/document/e52afccf-e08c-4cb6-ac01-f7e329162914/document.pdf#page=2';
+for(const [category,value] of [['tyre','225/55 R18'],['gearbox','6AT · Steptronic']]){
+ add('u70 pro plus',category,value,egypt,'Egypt, Topline and Flagship. Verify the vehicle label and exact trim.',
+  'نسخة مصر، توب لاين وفلاج شيب. طابق الفئة والبيانات على العربية.');
+}
+for(const [version,trim,slug,size,gear] of [
+ ['s6','commercial','commercial','245/70 R17 · 265/60 R18 AT','6MT / 8AT'],
+ ['s7','passenger','passenger','265/60 R18','8AT'],
+ ['s9','off road','off-road','265/65 R18 AT','8AT'],
+]){
+ for(const model of ['bolden '+version,'bolden '+trim]){
+  for(const [category,value] of [['tyre',size],['gearbox',gear]]){
+   add(model,category,value,'https://www.mysinotruk.ae/assets/brochure/bolden-'+slug+'-brochure.pdf#page=2',
+    'UAE '+version.toUpperCase()+'. Options vary by trim. Verify the vehicle label.',
+    'نسخة الإمارات '+version.toUpperCase()+'. الاختيارات بتختلف حسب الفئة. طابق بيانات العربية.');
+  }
+ }
+}
 const diagnostics:Record<string,[string,string]>={
  u70:['2019-11','2025-06'],'u70 plus':['2025-02','2026-06'],'u70 pro':['2022-05','2025-06'],
  u75:['2021-12','2025-06'],'u75 plus':['2023-03','2025-06'],vx7:['2022-02','2025-06']
 };
-const earliest:Record<string,number>={'u70 pro':2021,'u75 plus':2021,'u70 plus':2025};
+const earliest:Record<string,number>={'u70 pro':2021,'u75 plus':2021,'u70 plus':2025,'u70 pro plus':2025};
 export function serviceSpecs(intent:Intent):ServiceSpec[]{
  if(intent.unresolvedVehicle||intent.hasUnknownTerms||intent.exactNumber||intent.chooseFilter||
    (intent.mode!=='part'&&intent.mode!=='vehicle'))return [];
@@ -72,6 +97,7 @@ export function serviceSpecs(intent:Intent):ServiceSpec[]{
   if(t.brand!=='VGV'||!t.model||t.engineHint||t.engineCode||t.powerKw!=null||t.generation||
      t.side||t.positions?.length||t.year&&t.year<earliest[t.model])return [];
   const key=t.model;
+  if(key.startsWith('bolden ')&&t.year&&t.year<2024)return [];
   const model=key.toUpperCase().replace('PRO','Pro').replace('PLUS','Plus');
   const specs=(manuals[key]??[]).filter(s=>!intent.category||s.category===intent.category);
   const range=diagnostics[key];

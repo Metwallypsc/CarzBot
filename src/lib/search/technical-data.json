@@ -1,0 +1,821 @@
+{
+  "dimensions": {
+    "mann:c26064": {
+      "category": "air_filter",
+      "maker": "MANN-FILTER",
+      "mpn": "C 26 064",
+      "mm": [
+        256,
+        242,
+        44
+      ],
+      "thread": "",
+      "extra": "",
+      "source": "https://www.mann-filter.com/cn-zh/catalog/search-results/product.html/c26064_mann-filter.html"
+    },
+    "mann:cuk18012": {
+      "category": "cabin_filter",
+      "maker": "MANN-FILTER",
+      "mpn": "CUK 18 012",
+      "mm": [
+        187,
+        203,
+        20
+      ],
+      "thread": "",
+      "extra": "",
+      "source": "https://www.mann-filter.com/cn-zh/catalog/search-results/product.html/cuk18012_mann-filter.html"
+    },
+    "mann:cuk20057": {
+      "category": "cabin_filter",
+      "maker": "MANN-FILTER",
+      "mpn": "CUK 20 057",
+      "mm": [
+        200,
+        179,
+        20
+      ],
+      "thread": "",
+      "extra": "",
+      "source": "https://www.mann-filter.com/cn-zh/catalog/search-results/product.html/cuk20057_mann-filter.html"
+    },
+    "wix:wp10452": {
+      "category": "cabin_filter",
+      "maker": "WIX",
+      "mpn": "WP10452",
+      "mm": [
+        185,
+        199,
+        20
+      ],
+      "thread": "",
+      "extra": "",
+      "source": "https://www.wixfilters.com/zh-cn/catalog/results/product.html/wp10452_wix.html"
+    },
+    "masuma:mfac0030": {
+      "category": "air_filter",
+      "maker": "MASUMA",
+      "mpn": "MFA-C0030",
+      "mm": [
+        252,
+        182,
+        53.3
+      ],
+      "thread": "",
+      "extra": "",
+      "source": "https://masuma.ru/product/filtr-vozdushnyi-masuma-mfa-c0030-74413/"
+    },
+    "mann:w6101": {
+      "category": "oil_filter",
+      "maker": "MANN-FILTER",
+      "mpn": "W 610/1",
+      "mm": [
+        66,
+        90
+      ],
+      "thread": "3/4-16 UNF",
+      "extra": "B 54 · C 62 mm",
+      "source": "https://www.mann-filter.com/cn-zh/catalog/search-results/product.html/w610/1_mann-filter.html"
+    },
+    "mann:w71945": {
+      "category": "oil_filter",
+      "maker": "MANN-FILTER",
+      "mpn": "W 719/45",
+      "mm": [
+        76,
+        143
+      ],
+      "thread": "M27x1.5",
+      "extra": "B 62 · C 71 mm",
+      "source": "https://www.mann-filter.com/cn-zh/catalog/search-results/product.html/w719/45_mann-filter.html"
+    },
+    "mann:w71945m": {
+      "category": "oil_filter",
+      "maker": "MANN-FILTER",
+      "mpn": "W 719/45 M",
+      "mm": [
+        76,
+        143
+      ],
+      "thread": "M27x1.5",
+      "extra": "B 62 · C 71 mm",
+      "source": "https://www.mann-filter.com/cn-zh/catalog/search-results/product.html/w719/45m_mann-filter.html"
+    },
+    "mann:w81180": {
+      "category": "oil_filter",
+      "maker": "MANN-FILTER",
+      "mpn": "W 811/80",
+      "mm": [
+        80,
+        75
+      ],
+      "thread": "M20x1.5",
+      "extra": "B 57 · C 65 mm",
+      "source": "https://www.mann-filter.com/en/catalog/search-results/product.html/w811/80_mann-filter.html"
+    },
+    "wix:51334": {
+      "category": "oil_filter",
+      "maker": "WIX",
+      "mpn": "51334",
+      "mm": [
+        80,
+        82.2
+      ],
+      "thread": "M20x1.5",
+      "extra": "Ø top",
+      "source": "https://www.wixfilters.com/zh-cn/catalog/results/product.html/51334_wix.html"
+    },
+    "wix:51334mp": {
+      "category": "oil_filter",
+      "maker": "WIX",
+      "mpn": "51334MP",
+      "mm": [
+        80,
+        82.2
+      ],
+      "thread": "M20x1.5",
+      "extra": "Ø top",
+      "source": "https://www.wixfilters.com/en-ap/catalog/results/product.html/51334mp_wix.html"
+    },
+    "wix:51334xp": {
+      "category": "oil_filter",
+      "maker": "WIX",
+      "mpn": "51334XP",
+      "mm": [
+        82.6,
+        82.2
+      ],
+      "thread": "M20x1.5",
+      "extra": "Ø top",
+      "source": "https://www.wixfilters.com/en-ap/catalog/results/product.html/51334xp_wix.html"
+    },
+    "wix:wl10322": {
+      "category": "oil_filter",
+      "maker": "WIX",
+      "mpn": "WL10322",
+      "mm": [
+        70,
+        66
+      ],
+      "thread": "3/4-16 UNF-2B",
+      "extra": "B 64 · C 56 mm",
+      "source": "https://www.wixfilters.com/zh-cn/catalog/results/product.html/wl10322_wix.html"
+    },
+    "wix:wl11022": {
+      "category": "oil_filter",
+      "maker": "WIX",
+      "mpn": "WL11022",
+      "mm": [
+        82,
+        78
+      ],
+      "thread": "M20x1.5-6H",
+      "extra": "B 64 · C 57 mm",
+      "source": "https://www.wixfilters.com/en-ap/catalog/results/product.html/wl11022_wix.html"
+    },
+    "wix:wl7171": {
+      "category": "oil_filter",
+      "maker": "WIX",
+      "mpn": "WL7171",
+      "mm": [
+        82,
+        75
+      ],
+      "thread": "M20x1.5-6H",
+      "extra": "B 65 · C 55 mm",
+      "source": "https://www.wixfilters.com/en-ap/catalog/results/product.html/wl7171_wix.html"
+    },
+    "big:gb1072": {
+      "category": "oil_filter",
+      "maker": "BIG Filter",
+      "mpn": "GB-1072",
+      "mm": [
+        66,
+        87
+      ],
+      "thread": "M20x1.5",
+      "extra": "Ø 62 mm · 1 bar",
+      "source": "https://bigfilter.com/filters/gb-1072/"
+    },
+    "big:gb1107": {
+      "category": "oil_filter",
+      "maker": "BIG Filter",
+      "mpn": "GB-1107",
+      "mm": [
+        76,
+        139
+      ],
+      "thread": "M27x1.5",
+      "extra": "Ø 72 mm · 2.5 bar",
+      "source": "https://bigfilter.com/filters/gb-1107/"
+    },
+    "filtron:op617": {
+      "category": "oil_filter",
+      "maker": "FILTRON",
+      "mpn": "OP 617",
+      "mm": [
+        83,
+        75
+      ],
+      "thread": "M20x1.5",
+      "extra": "B 63 · C 55 mm",
+      "source": "https://filtron.eu/en/catalog/search-results/product.html/op617_filtron.html"
+    },
+    "filtron:op5267": {
+      "category": "oil_filter",
+      "maker": "FILTRON",
+      "mpn": "OP 526/7",
+      "mm": [
+        77,
+        141
+      ],
+      "thread": "M27x1.5-6H",
+      "extra": "B 71 · C 62.5 mm",
+      "source": "https://filtron.eu/en/catalog/search-results/product.html/op526/7_filtron.html"
+    },
+    "highfil:20008334": {
+      "category": "air_filter",
+      "maker": "HIGHFIL",
+      "mpn": "20008334",
+      "mm": [
+        235,
+        210,
+        54
+      ],
+      "thread": "",
+      "extra": "",
+      "source": "https://www.highfil.com/ProductDetail.aspx?ppid=319777"
+    }
+  },
+  "suppliers": [
+    {
+      "maker": "HIGHFIL",
+      "mpn": "20008334",
+      "category": "air_filter",
+      "models": [
+        "U70",
+        "U70 Pro",
+        "U75"
+      ],
+      "engine": "1.5T",
+      "others": [
+        {
+          "brand": "BAIC",
+          "model": "Yinxiang X5",
+          "variant": "1.5T",
+          "source": "https://www.highfil.com/UpLoadFile/IntroductionFolder/highfil/8a40c08d67b24f388df7efdde90a41e6.pdf#page=143"
+        }
+      ],
+      "source": "https://www.highfil.com/UpLoadFile/IntroductionFolder/highfil/8a40c08d67b24f388df7efdde90a41e6.pdf#page=517",
+      "mm": [
+        235,
+        210,
+        54
+      ],
+      "dimensionsSource": "https://www.highfil.com/ProductDetail.aspx?ppid=319777"
+    },
+    {
+      "maker": "HIGHFIL",
+      "mpn": "TA9424",
+      "category": "air_filter",
+      "models": [
+        "U70"
+      ],
+      "engine": "1.5T",
+      "others": [
+        {
+          "brand": "Junma",
+          "model": "SEEK5",
+          "variant": "1.5T",
+          "source": "https://www.highfil.com/UpLoadFile/IntroductionFolder/highfil/8a40c08d67b24f388df7efdde90a41e6.pdf#page=331"
+        }
+      ],
+      "source": "https://www.highfil.com/UpLoadFile/IntroductionFolder/highfil/8a40c08d67b24f388df7efdde90a41e6.pdf#page=517",
+      "mm": [],
+      "dimensionsSource": ""
+    },
+    {
+      "maker": "HIGHFIL",
+      "mpn": "TA9795",
+      "category": "air_filter",
+      "models": [
+        "U75 Plus",
+        "VX7"
+      ],
+      "engine": "2.0T",
+      "others": [
+        {
+          "brand": "Geely",
+          "model": "Binyue COOL",
+          "variant": "1.5T",
+          "source": "https://www.highfil.com/UpLoadFile/IntroductionFolder/highfil/8a40c08d67b24f388df7efdde90a41e6.pdf#page=313"
+        },
+        {
+          "brand": "Geely",
+          "model": "ICON",
+          "variant": "1.5T",
+          "source": "https://www.highfil.com/UpLoadFile/IntroductionFolder/highfil/8a40c08d67b24f388df7efdde90a41e6.pdf#page=312"
+        }
+      ],
+      "source": "https://www.highfil.com/UpLoadFile/IntroductionFolder/highfil/8a40c08d67b24f388df7efdde90a41e6.pdf#page=517",
+      "mm": [],
+      "dimensionsSource": ""
+    },
+    {
+      "maker": "HIGHFIL",
+      "mpn": "TH8177",
+      "category": "oil_filter",
+      "models": [
+        "U70",
+        "U70 Pro",
+        "U75"
+      ],
+      "engine": "1.5T",
+      "others": [
+        {
+          "brand": "Honda",
+          "model": "Civic",
+          "variant": "EK/MA/MB 1.5L, 1.6L",
+          "source": "https://www.highfil.com/UpLoadFile/IntroductionFolder/highfil/8a40c08d67b24f388df7efdde90a41e6.pdf#page=38"
+        },
+        {
+          "brand": "Haval",
+          "model": "H5",
+          "variant": "2.0T",
+          "source": "https://www.highfil.com/UpLoadFile/IntroductionFolder/highfil/8a40c08d67b24f388df7efdde90a41e6.pdf#page=281"
+        }
+      ],
+      "source": "https://www.highfil.com/UpLoadFile/IntroductionFolder/highfil/8a40c08d67b24f388df7efdde90a41e6.pdf#page=517",
+      "mm": [],
+      "dimensionsSource": ""
+    },
+    {
+      "maker": "HIGHFIL",
+      "mpn": "TH76165",
+      "category": "oil_filter",
+      "models": [
+        "U75 Plus",
+        "VX7"
+      ],
+      "engine": "2.0T",
+      "others": [
+        {
+          "brand": "Audi",
+          "model": "A4L",
+          "variant": "B8 2.0T",
+          "source": "https://www.highfil.com/UpLoadFile/IntroductionFolder/highfil/8a40c08d67b24f388df7efdde90a41e6.pdf#page=3"
+        },
+        {
+          "brand": "Haval",
+          "model": "F7",
+          "variant": "2.0T",
+          "source": "https://www.highfil.com/UpLoadFile/IntroductionFolder/highfil/8a40c08d67b24f388df7efdde90a41e6.pdf#page=279"
+        },
+        {
+          "brand": "Volkswagen",
+          "model": "Tiguan",
+          "variant": "5N 4MOTION 2.0T",
+          "source": "https://www.highfil.com/UpLoadFile/IntroductionFolder/highfil/8a40c08d67b24f388df7efdde90a41e6.pdf#page=195"
+        }
+      ],
+      "source": "https://www.highfil.com/UpLoadFile/IntroductionFolder/highfil/8a40c08d67b24f388df7efdde90a41e6.pdf#page=517",
+      "mm": [],
+      "dimensionsSource": ""
+    },
+    {
+      "maker": "HIGHFIL",
+      "mpn": "TS8542",
+      "category": "cabin_filter",
+      "models": [
+        "U70",
+        "U70 Pro"
+      ],
+      "engine": "1.5T",
+      "others": [
+        {
+          "brand": "Baojun",
+          "model": "510",
+          "variant": "1.5L",
+          "source": "https://www.highfil.com/UpLoadFile/IntroductionFolder/highfil/8a40c08d67b24f388df7efdde90a41e6.pdf#page=89"
+        },
+        {
+          "brand": "Baojun",
+          "model": "530",
+          "variant": "1.5T",
+          "source": "https://www.highfil.com/UpLoadFile/IntroductionFolder/highfil/8a40c08d67b24f388df7efdde90a41e6.pdf#page=89"
+        },
+        {
+          "brand": "Baojun",
+          "model": "360",
+          "variant": "1.5L",
+          "source": "https://www.highfil.com/UpLoadFile/IntroductionFolder/highfil/8a40c08d67b24f388df7efdde90a41e6.pdf#page=89"
+        }
+      ],
+      "source": "https://www.highfil.com/UpLoadFile/IntroductionFolder/highfil/8a40c08d67b24f388df7efdde90a41e6.pdf#page=517",
+      "mm": [
+        200,
+        185,
+        20
+      ],
+      "dimensionsSource": "https://www.highfil.com/ProductDetail.aspx?ppid=408851"
+    },
+    {
+      "maker": "HIGHFIL",
+      "mpn": "TS6592",
+      "category": "cabin_filter",
+      "models": [
+        "U75 Plus"
+      ],
+      "engine": "2.0T",
+      "others": [
+        {
+          "brand": "ORA",
+          "model": "R2",
+          "variant": "EV",
+          "source": "https://www.highfil.com/UpLoadFile/IntroductionFolder/highfil/8a40c08d67b24f388df7efdde90a41e6.pdf#page=388"
+        },
+        {
+          "brand": "ORA",
+          "model": "R1",
+          "variant": "EV",
+          "source": "https://www.highfil.com/UpLoadFile/IntroductionFolder/highfil/8a40c08d67b24f388df7efdde90a41e6.pdf#page=389"
+        }
+      ],
+      "source": "https://www.highfil.com/UpLoadFile/IntroductionFolder/highfil/8a40c08d67b24f388df7efdde90a41e6.pdf#page=517",
+      "mm": [],
+      "dimensionsSource": ""
+    },
+    {
+      "maker": "HIGHFIL",
+      "mpn": "TE90070",
+      "category": "fuel_filter",
+      "models": [
+        "U70"
+      ],
+      "engine": "1.5T",
+      "others": [
+        {
+          "brand": "BYD",
+          "model": "Qin",
+          "variant": "1.5L",
+          "source": "https://www.highfil.com/UpLoadFile/IntroductionFolder/highfil/8a40c08d67b24f388df7efdde90a41e6.pdf#page=42"
+        },
+        {
+          "brand": "Changan",
+          "model": "CS35",
+          "variant": "1.6L",
+          "source": "https://www.highfil.com/UpLoadFile/IntroductionFolder/highfil/8a40c08d67b24f388df7efdde90a41e6.pdf#page=143"
+        }
+      ],
+      "source": "https://www.highfil.com/UpLoadFile/IntroductionFolder/highfil/8a40c08d67b24f388df7efdde90a41e6.pdf#page=517",
+      "mm": [],
+      "dimensionsSource": ""
+    },
+    {
+      "maker": "ZD",
+      "mpn": "ZA-7900U",
+      "category": "air_filter",
+      "models": [
+        "U70",
+        "U75"
+      ],
+      "engine": "",
+      "others": [
+        {
+          "brand": "BAIC",
+          "model": "Ruixiang X5",
+          "variant": "",
+          "source": "https://www.mancando.cn/EN/images/Product%20Catalogue_Air%20Filter.pdf#page=324"
+        }
+      ],
+      "source": "https://www.mancando.cn/EN/images/Product%20Catalogue_Air%20Filter.pdf#page=324",
+      "mm": [],
+      "dimensionsSource": ""
+    },
+    {
+      "maker": "ZD",
+      "mpn": "ZA-4906U",
+      "category": "air_filter",
+      "models": [
+        "U75",
+        "VX7"
+      ],
+      "engine": "",
+      "others": [
+        {
+          "brand": "MG",
+          "model": "One",
+          "variant": "",
+          "source": "https://www.mancando.cn/EN/images/Product%20Catalogue_Air%20Filter.pdf#page=334"
+        }
+      ],
+      "source": "https://www.mancando.cn/EN/images/Product%20Catalogue_Air%20Filter.pdf#page=334",
+      "mm": [],
+      "dimensionsSource": ""
+    },
+    {
+      "maker": "ZD",
+      "mpn": "ZC-23015",
+      "category": "cabin_filter",
+      "models": [
+        "U75"
+      ],
+      "engine": "",
+      "others": [
+        {
+          "brand": "Nissan",
+          "model": "Sylphy",
+          "variant": "",
+          "source": "https://www.mancando.cn/EN/images/Product%20Catalogue_Cabin%20Filter.pdf#page=87"
+        },
+        {
+          "brand": "ORA",
+          "model": "R1",
+          "variant": "",
+          "source": "https://www.mancando.cn/EN/images/Product%20Catalogue_Cabin%20Filter.pdf#page=87"
+        }
+      ],
+      "source": "https://www.mancando.cn/EN/images/Product%20Catalogue_Cabin%20Filter.pdf#page=87",
+      "mm": [],
+      "dimensionsSource": ""
+    },
+    {
+      "maker": "ZD",
+      "mpn": "ZC-23015C",
+      "category": "cabin_filter",
+      "models": [
+        "U75"
+      ],
+      "engine": "",
+      "others": [
+        {
+          "brand": "Nissan",
+          "model": "Sylphy",
+          "variant": "",
+          "source": "https://www.mancando.cn/EN/images/Product%20Catalogue_Cabin%20Filter.pdf#page=182"
+        },
+        {
+          "brand": "ORA",
+          "model": "R1",
+          "variant": "",
+          "source": "https://www.mancando.cn/EN/images/Product%20Catalogue_Cabin%20Filter.pdf#page=182"
+        }
+      ],
+      "source": "https://www.mancando.cn/EN/images/Product%20Catalogue_Cabin%20Filter.pdf#page=182",
+      "mm": [],
+      "dimensionsSource": ""
+    },
+    {
+      "maker": "LZG",
+      "mpn": "LC-23015",
+      "category": "cabin_filter",
+      "models": [
+        "U75"
+      ],
+      "engine": "",
+      "others": [
+        {
+          "brand": "Nissan",
+          "model": "Sylphy",
+          "variant": "",
+          "source": "https://www.mancando.cn/EN/images/Product%20Catalogue_Cabin%20Filter.pdf#page=396"
+        },
+        {
+          "brand": "ORA",
+          "model": "R1",
+          "variant": "",
+          "source": "https://www.mancando.cn/EN/images/Product%20Catalogue_Cabin%20Filter.pdf#page=396"
+        }
+      ],
+      "source": "https://www.mancando.cn/EN/images/Product%20Catalogue_Cabin%20Filter.pdf#page=396",
+      "mm": [],
+      "dimensionsSource": ""
+    },
+    {
+      "maker": "LZG",
+      "mpn": "LC-23015C",
+      "category": "cabin_filter",
+      "models": [
+        "U75"
+      ],
+      "engine": "",
+      "others": [
+        {
+          "brand": "Nissan",
+          "model": "Sylphy",
+          "variant": "",
+          "source": "https://www.mancando.cn/EN/images/Product%20Catalogue_Cabin%20Filter.pdf#page=435"
+        },
+        {
+          "brand": "ORA",
+          "model": "R1",
+          "variant": "",
+          "source": "https://www.mancando.cn/EN/images/Product%20Catalogue_Cabin%20Filter.pdf#page=435"
+        }
+      ],
+      "source": "https://www.mancando.cn/EN/images/Product%20Catalogue_Cabin%20Filter.pdf#page=435",
+      "mm": [],
+      "dimensionsSource": ""
+    }
+  ],
+  "engines": [
+    {
+      "model": "U70",
+      "code": "4J15T",
+      "cc": 1468,
+      "kw": 110,
+      "market": "CN",
+      "start": "2019-11",
+      "extra": "",
+      "peer": "",
+      "source": "https://www.mann-filter.com/cn-zh/catalog/search-results/product.html/w811/80_mann-filter.html"
+    },
+    {
+      "model": "U70",
+      "code": "TLE4G15D",
+      "cc": 1499,
+      "kw": 115,
+      "market": "CN",
+      "start": "2021-01",
+      "extra": "",
+      "peer": "BAW / BAIC Ruixiang X5 · 2021-08",
+      "source": "https://www.mann-filter.com/cn-zh/catalog/search-results/product.html/w811/80_mann-filter.html"
+    },
+    {
+      "model": "U70 Pro",
+      "code": "TLE4G15D",
+      "cc": 1499,
+      "kw": 115,
+      "market": "CN",
+      "start": "2021-01",
+      "extra": "",
+      "peer": "BAW / BAIC Ruixiang X5 · 2021-08",
+      "source": "https://www.mann-filter.com/cn-zh/catalog/search-results/product.html/w811/80_mann-filter.html"
+    },
+    {
+      "model": "U75",
+      "code": "TLE4G15D",
+      "cc": 1499,
+      "kw": 115,
+      "market": "CN",
+      "start": "2021-12",
+      "extra": "",
+      "peer": "",
+      "source": "https://www.mann-filter.com/cn-zh/catalog/search-results/product.html/cuk20057_mann-filter.html"
+    },
+    {
+      "model": "U75 Plus",
+      "code": "HY4C20B",
+      "cc": 1967,
+      "kw": 165,
+      "market": "CN",
+      "start": "2021-06",
+      "extra": "",
+      "peer": "BAIC BJ40 · 2020-08 / Forthing Future M7 · 2021-12",
+      "source": "https://www.mann-filter.com/cn-zh/catalog/search-results/product.html/w719/45_mann-filter.html"
+    },
+    {
+      "model": "VX7",
+      "code": "HY4C20B",
+      "cc": 1967,
+      "kw": 165,
+      "market": "CN",
+      "start": "2022-02",
+      "extra": "",
+      "peer": "BAIC BJ40 · 2020-08 / Forthing Future M7 · 2021-12",
+      "source": "https://www.mann-filter.com/cn-zh/catalog/search-results/product.html/w719/45_mann-filter.html"
+    },
+    {
+      "model": "U75 Plus",
+      "code": "JL473ZQ7",
+      "cc": 1494,
+      "kw": 138,
+      "market": "CN",
+      "start": "2025-02",
+      "extra": "",
+      "peer": "Changan CS55 Plus · 2021-09",
+      "source": "https://www.mann-filter.com/cn-zh/catalog/search-results/product.html/w610/1_mann-filter.html"
+    },
+    {
+      "model": "U70 Pro",
+      "code": "TLE4G15D",
+      "cc": 1499,
+      "kw": 105,
+      "market": "RU",
+      "start": "",
+      "extra": "207 Nm · 75 × 84.8 mm · 9.3:1",
+      "peer": "",
+      "source": "https://vgvmotor.ru/upload/docs/u70pro-user-manual.pdf#page=224"
+    },
+    {
+      "model": "U75 Plus",
+      "code": "TLE4G15D",
+      "cc": 1499,
+      "kw": 105,
+      "market": "RU",
+      "start": "",
+      "extra": "207 Nm · 75 × 84.8 mm · 9.3:1",
+      "peer": "",
+      "source": "https://vgvmotor.ru/upload/docs/u75plus-user-manual.pdf#page=227"
+    },
+    {
+      "model": "U75 Plus",
+      "code": "HY4C20B",
+      "cc": 1967,
+      "kw": 146,
+      "market": "RU",
+      "start": "",
+      "extra": "385 Nm · 82.5 × 92 mm · 9.6:1",
+      "peer": "",
+      "source": "https://vgvmotor.ru/upload/docs/u75plus-user-manual.pdf#page=227"
+    },
+    {
+      "model": "U70 Pro Plus",
+      "code": "",
+      "cc": 1499,
+      "kw": null,
+      "market": "EG",
+      "start": "",
+      "extra": "1.5T · 156 hp · 215 Nm · 6AT · Euro VI",
+      "peer": "",
+      "source": "https://legion-images.hatla2ee.com/document/e52afccf-e08c-4cb6-ac01-f7e329162914/document.pdf#page=2"
+    },
+    {
+      "model": "U70 Plus",
+      "code": "",
+      "cc": null,
+      "kw": null,
+      "market": "RU",
+      "start": "",
+      "extra": "1.5T GDI · 146 hp · 6MT / 7DCT",
+      "peer": "",
+      "source": "https://vgvmotor.ru/news/vgv-raskryvaet-tekhnicheskie-kharakteristiki-novogo-krossovera-u70plus/"
+    },
+    {
+      "model": "Bolden S6",
+      "code": "WP2HQ190E61",
+      "cc": 1994,
+      "kw": null,
+      "market": "AE",
+      "start": "",
+      "extra": "S6 · Commercial · 2.0T Diesel · 420 Nm · 6MT / 8AT",
+      "peer": "",
+      "source": "https://www.mysinotruk.ae/assets/brochure/bolden-commercial-brochure.pdf#page=2"
+    },
+    {
+      "model": "Bolden Commercial",
+      "code": "WP2HQ190E61",
+      "cc": 1994,
+      "kw": null,
+      "market": "AE",
+      "start": "",
+      "extra": "S6 · Commercial · 2.0T Diesel · 420 Nm · 6MT / 8AT",
+      "peer": "",
+      "source": "https://www.mysinotruk.ae/assets/brochure/bolden-commercial-brochure.pdf#page=2"
+    },
+    {
+      "model": "Bolden S7",
+      "code": "WP2H.Q190E61",
+      "cc": 1994,
+      "kw": null,
+      "market": "AE",
+      "start": "",
+      "extra": "S7 · Passenger · 2.0T Diesel · 420 Nm · 8AT",
+      "peer": "",
+      "source": "https://www.mysinotruk.ae/assets/brochure/bolden-passenger-brochure.pdf#page=2"
+    },
+    {
+      "model": "Bolden Passenger",
+      "code": "WP2H.Q190E61",
+      "cc": 1994,
+      "kw": null,
+      "market": "AE",
+      "start": "",
+      "extra": "S7 · Passenger · 2.0T Diesel · 420 Nm · 8AT",
+      "peer": "",
+      "source": "https://www.mysinotruk.ae/assets/brochure/bolden-passenger-brochure.pdf#page=2"
+    },
+    {
+      "model": "Bolden S9",
+      "code": "WP2HQ190E61",
+      "cc": 1994,
+      "kw": null,
+      "market": "AE",
+      "start": "",
+      "extra": "S9 · Off-Road · 2.0T Diesel · 420 Nm · 8AT",
+      "peer": "",
+      "source": "https://www.mysinotruk.ae/assets/brochure/bolden-off-road-brochure.pdf#page=2"
+    },
+    {
+      "model": "Bolden Off-Road",
+      "code": "WP2HQ190E61",
+      "cc": 1994,
+      "kw": null,
+      "market": "AE",
+      "start": "",
+      "extra": "S9 · Off-Road · 2.0T Diesel · 420 Nm · 8AT",
+      "peer": "",
+      "source": "https://www.mysinotruk.ae/assets/brochure/bolden-off-road-brochure.pdf#page=2"
+    }
+  ]
+}

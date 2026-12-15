@@ -1,6 +1,9 @@
 // Deterministic intent extraction: identifiers are internal, ordinary queries need no OEM.
 import { normalizeArabic } from './normalize';
 export const CATEGORY: Record<string, {label:string; aliases:string[]}> = {
+  engine_assembly:{label:'محرك كامل',aliases:['complete engine','engine assembly','engine swap','replacement engine','engine specs','engine specifications','محرك كامل','موتور كامل','الموتور','المحرك','موتور','محرك','مواصفات الموتور','مواصفات المحرك','كود الموتور','كود المحرك']},
+  brake_fluid:{label:'سائل الفرامل',aliases:['brake fluid','زيت فرامل','زيت الفرامل','سائل الفرامل']},
+  coolant_fluid:{label:'سائل التبريد',aliases:['coolant','engine coolant','سائل التبريد','مياه الردياتير','مياه ردياتير']},
   transmission_fluid:{label:'زيت فتيس',aliases:['زيت فتيس','زيت الفتيس','زيت ناقل الحركة','transmission fluid','transmission oil','atf']},
   catalytic_converter:{label:'علبة البيئة',aliases:['علبة بيئة','علبة البيئة','علبه البيئه','محول حفاز','كتاليست','catalyst','catalytic converter','catalytic converters']},
   catalyst_bracket:{label:'حامل علبة البيئة',aliases:['حامل علبة بيئة','حامل علبة البيئة','catalyst bracket','catalytic converter bracket']},
@@ -102,7 +105,7 @@ export type RegionalManual={model:string;codes:string[];source:string};
 export type RegionalReference={manuals?:RegionalManual[];id:string;mpn:string;category:string;qualifier:string;models:string[]};
 export type VehicleName={brand:string;model:string;windows?:[string,string,string|null][];firstListing?:number;datedParts?:number;regionalParts?:number;engines?:string[]};
 export type ServiceSpec={model:string;category:string;value:string;source:string;note:string;noteAr:string};
-export type Intent={oeIssuer?:string;serviceSpecs?:ServiceSpec[];family?:{model:string;dated:number;regional:number}[];powerKw?:number|null;positions?:string[];regional?:RegionalReference[];comparisonPhotos?:(import('./vehicle-types').VehicleInfo['photo']|null)[];chooseFilter?:boolean;catalogEmpty?:boolean;undatedCount?:number;requestedYears?:number[];side?:'left'|'right'|null;generation?:string|null;vehicleInfo?:import('./vehicle-types').VehicleInfo;compareWith?: {powerKw?:number|null;positions?:string[];side?:'left'|'right'|null;generation?:string|null;brand:string;model:string;year:number|null;engineCode:string|null;engineHint:string|null};brand:string|null;model:string|null;year:number|null;engineCode:string|null;engineHint:string|null;category:string|null;exactNumber:string|null;mode:'part'|'vehicle'|'identifier'|'unknown';unresolvedVehicle:boolean;alternatives:boolean;hasUnknownTerms?:boolean;clarification:'model'|'variant'|'engine'|null;vehicleOptions:string[]};
+export type Intent={supplierReferences?:import("./technical-types").SupplierRow[];engineRecords?:import("./technical-types").EngineRecord[];oeIssuer?:string;serviceSpecs?:ServiceSpec[];family?:{model:string;dated:number;regional:number}[];powerKw?:number|null;positions?:string[];regional?:RegionalReference[];comparisonPhotos?:(import('./vehicle-types').VehicleInfo['photo']|null)[];chooseFilter?:boolean;catalogEmpty?:boolean;undatedCount?:number;requestedYears?:number[];side?:'left'|'right'|null;generation?:string|null;vehicleInfo?:import('./vehicle-types').VehicleInfo;compareWith?: {powerKw?:number|null;positions?:string[];side?:'left'|'right'|null;generation?:string|null;brand:string;model:string;year:number|null;engineCode:string|null;engineHint:string|null};brand:string|null;model:string|null;year:number|null;engineCode:string|null;engineHint:string|null;category:string|null;exactNumber:string|null;mode:'part'|'vehicle'|'identifier'|'unknown';unresolvedVehicle:boolean;alternatives:boolean;hasUnknownTerms?:boolean;clarification:'model'|'variant'|'engine'|null;vehicleOptions:string[]};
 export const knownModels=new Map(Object.entries(modelAliases).flatMap(([key,v])=>[key,...v].map(a=>[norm(a),key] as const)));
 export const knownBrands=new Map(Object.entries(brands).flatMap(([key,v])=>[key,...v].map(a=>[norm(a),key] as const)));
 export function canonicalModel(value:string){if(/^fiesta \(mx\)$/i.test(value))return 'fiesta mx';const t=norm(value.replace(/\s*\([^)]*\)\s*$/u,''));const key=knownModels.get(t);if(t==='dasheng dashing')return 'dashing';if(t==='fiesta vi fiesta mk vii')return 'fiesta vi';return key??t;}
@@ -139,6 +142,7 @@ export function queryText(raw:string){
  .replace(/(^| )(?:(?:ال|لل|ل)?(?:[فڤ]ي\s*جي\s*[فڤ]ي|vgv|v g v))(?= |u|7|يو|vx|tx|$)/gu,'$1vgv ')
  .replace(/(^| )vgv\s*(?:يو|u)?\s*(70|75)(?= |pro|plus|p|بلس|برو|$)/gu,'$1vgv u$2')
  .replace(/(^| )(?:يو|u)\s*(70|75)\s*(pro|برو|p|بي)?\s*(plus|بلس)(?= |$)/gu,(_,start,n,suffix)=>start+'u'+n+(!suffix?'':suffix==='p'||suffix==='بي'?'p':' pro')+' plus')
+ .replace(/(^| )(?:يو|u)\s*(70|75)(?= |$)/gu,'$1u$2')
  .replace(/(^| )(?:يو|u)\s*70\s*(?:pro|برو)(?= |$)/gu,'$1u70 pro')
  .replace(/(^| )(front|rear|back) (?:brakes? )?pads?(?= |$)/gu,'$1$2 brake pads')
  .replace(/(^| )(?:t\s*x|تي\s*اكس)\s*7(?= |$)/gu,'$1tx7')
@@ -203,7 +207,9 @@ export function parseIntent(raw:string,vehicles:VehicleName[]):Intent {
    if(!knownBrands.has(phrase)&&phrase.length>1&&has(text,phrase))brandHints.push({key:brand,phrase});
  }
  const multipleBrands=new Set(brandHints.filter(b=>has(text,b.phrase)).map(b=>b.key)).size>1;
- const cat=best(text,Object.entries(CATEGORY).flatMap(([key,v])=>v.aliases.map(a=>({key,phrase:norm(a)}))));
+ const detected=best(text,Object.entries(CATEGORY).flatMap(([key,v])=>v.aliases.map(a=>({key,phrase:norm(a)}))));
+ const asksEngine=/(?:^| )(?:engine|محرك|موتور)(?: |$)/u.test(queryText(raw));
+ const cat=detected??(asksEngine&&/(?:^| )(?:vgv|u70|u75|vx7)(?: |$)/.test(text)?{key:'engine_assembly',phrase:'engine'}:undefined);
  const sides=[['left','شمال','يسار','الشمال','اليسار','ايسر','الايسر','ناحيه الشمال'],['right','يمين','اليمين','ايمن','الايمن','ناحيه اليمين']].map(group=>best(text,group.map(phrase=>({key:group[0],phrase})))) .filter(Boolean);
  const positions=['brake_pad','brake_disc','wiper','catalytic_converter','catalyst_bracket'].includes(cat?.key??'')?
    [['front','امامي','الامامي','اماميه','قدام','قدامي','القدامي'],['rear','خلفي','الخلفي','خلفيه','ورا','وراء','back'],
@@ -220,7 +226,7 @@ export function parseIntent(raw:string,vehicles:VehicleName[]):Intent {
  const genericGolf=winner?.key==='golf vii'&&['golf','جولف'].includes(winner.phrase)&&!has(text,'golf 7')&&!has(text,'golf vii')&&!has(text,'جولف 7')&&!has(text,'جولف vii');
  const years=winner||brandMatch||(cat&&text.split(' ').filter(w=>!cat.phrase.split(' ').includes(w)).length===1)?[...new Set(text.split(' ').filter(t=>/^(?:19|20)\d{2}$/.test(t)))]:[];
  const listedCode=winner?options.flatMap(v=>v.engines??[]).filter(c=>c.length>=3&&/[a-z]/i.test(c)&&has(text,norm(c))).sort((a,b)=>b.length-a.length)[0]:undefined;
- const engineCode=listedCode??(winner?text.match(/\b(?:1[zn]r fae|1[zn]r fe|g4nb b)\b/i)?.[0]?.replace(' ','-').toUpperCase():null)??text.match(/\b(?:sqr[a-z0-9]{4,}|tz180xs(?:62bz|002|007)|hy4c20b|tle4g15d|4j15t|15c4e|10e4e|15s4c|15fcd|15e4e|16s4c|15fde|20a4e|g4fg|g4na|g4nh|g4kd|d4fb|gw4g15|czda|czea|chpb|djva|cgva|f4j16|m8db|m8df|m9db|l3g|lfv)\b/i)?.[0].toUpperCase()
+ const engineCode=listedCode??(winner?text.match(/\b(?:1[zn]r fae|1[zn]r fe|g4nb b)\b/i)?.[0]?.replace(' ','-').toUpperCase():null)??text.match(/\b(?:sqr[a-z0-9]{4,}|tz180xs(?:62bz|002|007)|wp2h ?q190e61|jl473zq7|hy4c20b|tle4g15d|4j15t|15c4e|10e4e|15s4c|15fcd|15e4e|16s4c|15fde|20a4e|g4fg|g4na|g4nh|g4kd|d4fb|gw4g15|czda|czea|chpb|djva|cgva|f4j16|m8db|m8df|m9db|l3g|lfv)\b/i)?.[0].toUpperCase()
    ?? (winner ? text.match(/\b(?:czca|cmba|cjza|cyvb|czpc|dkzc|dnnd|clha|cjsa|cjsb|chha|chhb|dgtd|dgta|crvc|crga|ddya|hxja|hxjb|cntc|cjxe|cpva|cxsa|cpvb)\b/i)?.[0].toUpperCase() : null) ?? null;
 
  const brand=brandMatch?.key??(!ambiguous&&!unclearG2?winner?.brand:null)??null;
@@ -229,6 +235,9 @@ export function parseIntent(raw:string,vehicles:VehicleName[]):Intent {
  let residual=` ${text} `;
  for(const p of [...positions.map(x=>x.phrase),sides[0]?.phrase,cat?.phrase,brandMatch?.phrase,...matches.map(x=>x.phrase),...years,engineCode?norm(engineCode):null].filter((p):p is string=>!!p).sort((a,b)=>b.length-a.length)){residual=residual.replace(` ${p} `,' ');}
  const filler=new Set('طقم all replacements replace numbers compatible list كل جميع الغيار القطع البدائل غيارات هو هي فيه ده دي اية تانيه كده برضو from a an مناسب المناسب ينفعوا بيشتغل بتشتغل تشتغل بيمشي يمشي بيستخدم بتستخدم يستخدم موديلات تانيين برضه زيه زي نفسها عربيتي عاوزين اوي للسياره للموديل اجيب نوع انواع بتاعتي best my uses using used by another will work works are there any is listed number numbers part crossref قطع غيار قطعه قطع الغيار عربيه العربيه سياره السياره موديل الموديل سنه انتاج صنع رقم ممكن ينفع بتوع يركب للسياره للسيارة بتاعها ليه اللي عندكم عندك اشتري عايزه عاوزه محتاجه مشترك مشتركه مشتركين بديل بدايل بدائل البديل البدائل لها ليها بتاع بتاعه بتاعت بتاعتها ممكن اعرف عايز عاوز محتاج فين الاقي ابحث عن اريد ايه هل من فضلك لو سمحت معايا عندي ل لل في و او اوه مع ال parts spare for model year car vehicle related common shared alternative alternatives replacement please find i need want looking for engine code oem oe mpn original what which fits fit cars vehicles the as else go goes too same compatible with other interchangeable matches match cross reference is does can i use also share shares do between and to on بديله نفس بيركب تركب بتركب علي تاني تانيه كمان اي عربيات بتناسب يركبوا كده انهو ممكنه العربيات يناسب تنفع بين مشابهه متوافق متوافقه'.split(' ').map(norm));
+ if(cat?.key.endsWith('_filter')||cat?.key==='engine_assembly'){
+   for(const word of ['size','dimensions','dimension','measurements','specs','length','height','width','exact','مقاس','مقاسات','ابعاد','طول','عرض','ارتفاع','كام','كود','ما','احسن','افضل','البديل','بديله','بديلها','فلترها','اسم','اسماء','اديني'])filler.add(norm(word));
+ }
  if(cat?.key==='tyre'||cat?.key==='key_battery'||cat?.key==='gearbox'){
    for(const word of ['size','type','ما','هو','هي','مقاس','مقاسات','مقاسه','كام','نوع','نوعها','نوعه','كود'])filler.add(norm(word));
  }
