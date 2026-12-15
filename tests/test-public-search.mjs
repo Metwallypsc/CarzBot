@@ -98,6 +98,15 @@ assert.equal(parseSearch('Elantra HD oil filter',moreVehicles).generation,'HD');
 assert.equal(parseSearch('حامل علبة البيئة في جي في ٧٥ بلس',moreVehicles).category,'catalyst_bracket');
 console.log('PASS generation-specific comparisons, TX7 and catalyst categories');
 const service=q=>serviceSpecs(parseSearch(q,moreVehicles));
+assert.deepEqual(service('VGV U70 Pro headlight bulb vs VGV U75 Plus').map(x=>x.value),['H7 · 55 W','LED']);
+assert.deepEqual(service('VGV U70 Pro front indicator bulb vs VGV U75 Plus').map(x=>x.value),['PY21W · 21 W','LED · 7 W']);
+for(const [term,value] of [
+ ['rear fog light bulb','LED · 3 W'],['لمبة المارشدير','LED · 3 W'],
+ ['لمبة النمر','LED · 0.6 W'],['rear indicator','LED · 3 W'],['third brake light','LED · 2.4 W']
+]){
+ assert.deepEqual(service('VGV U70 Pro 2024 '+term).map(x=>x.value),[value],term);
+ assert.deepEqual(service('VGV U70 Pro Plus 2024 '+term),[]);
+}
 assert.equal(service('بطارية الريموت في جي في يو ٧٠ برو')[0]?.value,'CR2032 · 3 V');
 assert.deepEqual(service('VGV U70 Pro 2024 fog light bulb vs VGV U75 Plus 2025').map(e=>e.value),['H7 · 55 W','H11 · 55 W']);
 assert.match(service('مقاس كاوتش في جي في ٧٠ بلس ٢٠٢٥')[0].value,/DCT · 235\/50 R19/);
