@@ -11,6 +11,7 @@ export {vehicleLabel};
 export function RelatedVehicles({rows,mpn,compare,supplierListing}:{supplierListing?:boolean;rows:Relationship[];mpn:string;compare?:(name:string,year:number)=>void}){
  const en=useEnglish();
  const [allVariants,setAllVariants]=useState<string[]>([]);
+ const [filter,setFilter]=useState('');
  const [expanded,setExpanded]=useState(false);
  const [selected,setSelected]=useState<string|null>(null);
  const [year,setYear]=useState<number|null>(null);
@@ -21,14 +22,19 @@ export function RelatedVehicles({rows,mpn,compare,supplierListing}:{supplierList
    variants.push(row);groups.set(name,variants);
  }
  const items=[...groups.entries()];
+ const visible=items.filter(([name])=>name.toLowerCase().includes(filter.toLowerCase().trim()));
  const label=supplierListing?(en?'Other models listed under this number':'موديلات تانية مذكورة بنفس الرقم'):en?'Other vehicles with this part':'عربيات تانية بنفس القطعة';
  return <section aria-label={label} className="mt-4 overflow-hidden rounded-2xl border border-teal-900/15 bg-[#f1f9f7] text-teal-950">
   <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm font-extrabold">
    <h4 className="flex items-center gap-2"><Link2 size={18} aria-hidden/>{label}</h4>
    <bdi dir="ltr" className="rounded-md bg-[#124a43] px-2.5 py-1 text-xs font-bold text-white">{mpn}</bdi>
   </div>
+  {items.length>8&&<div className="mx-2 mb-2">
+   <input type="search" dir="auto" placeholder={en?'Find another vehicle':'دوّر على عربية تانية'} aria-label={en?'Filter related vehicles':'فلترة العربيات المرتبطة'} value={filter} onChange={e=>{setFilter(e.target.value);setExpanded(false)}} className="min-h-10 w-full rounded-lg border bg-white px-3 py-2 text-base"/>
+   {!visible.length&&<p className="p-2 text-sm">{en?'No matching vehicle':'مفيش عربية مطابقة'}</p>}
+  </div>}
   <ul className="mx-2 divide-y divide-slate-100 rounded-xl bg-white px-3">
-   {(expanded?items:items.slice(0,3)).map(([name,variants])=>{
+   {(expanded?visible:visible.slice(0,3)).map(([name,variants])=>{
     const dated=variants.filter(r=>r.year||r.engine&&r.from);
     const listed=[...new Set(dated.flatMap(r=>r.year?[r.year]:[]))].sort((a,b)=>b-a);
     const open=selected===name;
@@ -55,7 +61,7 @@ export function RelatedVehicles({rows,mpn,compare,supplierListing}:{supplierList
     </li>;
    })}
   </ul>
-  {items.length>3&&<button className="mx-4 mt-2 text-xs font-bold underline" onClick={()=>setExpanded(!expanded)}>{expanded?(en?'Show less':'عرض أقل'):(en?'All vehicles':'كل العربيات')+' ('+items.length+')'}</button>}
+  {visible.length>3&&<button className="mx-4 mt-2 text-xs font-bold underline" onClick={()=>setExpanded(!expanded)}>{expanded?(en?'Show less':'عرض أقل'):(en?'All vehicles':'كل العربيات')+' ('+visible.length+')'}</button>}
   <p className="px-4 py-3 text-xs leading-5 text-teal-950">{en?'The same number appears in both listings. Check each engine, production date and market before assuming fit.':'نفس الرقم مذكور في المصدر. راجع كود المحرك وتاريخ الإنتاج والسوق لكل عربية قبل اعتبارها بديل.'}</p>
  </section>;
 }

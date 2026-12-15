@@ -1,4 +1,5 @@
 "use client";
+import {ReferenceList} from './oe-reference-list';
 import {RegionalParts,ServiceSpecs} from './regional-parts';
 import {CommunityConnections,ConnectedCars,NumberConnections,otherCarNames} from './part-connections';
 import {YearPicker,changeQueryYear,removeQueryYear} from './vehicle-year';
@@ -90,11 +91,13 @@ function CatalogCard({ hit, eventId, initialVote,compare,year,comparison }: {com
       </p>}
       {hit.status==='published'&&!comparison&&<p className="mt-2"><bdi dir="ltr" className="inline-block rounded-lg bg-teal-900 px-3 py-1 text-sm font-bold text-white">{hit.mpn}</bdi></p>}
       <PartPhoto maker={hit.manufacturer} mpn={hit.mpn}/>
+      {hit.status==='published'&&<ReferenceList hit={hit}/>}
+      {hit.status==='published'&&!hit.applications.length&&<p className="mt-2 text-sm text-amber-900">{en?'Number reference only. No vehicle application on file.':'مرجع رقم فقط. مفيش موديل مؤكد للمنتج ده.'}</p>}
       {hit.description && <p className="mt-1 text-sm text-slate-500" dir="ltr">{hit.description}</p>}
       {vehicles.length > 0 && !year && !comparison && (
         <div className="mt-3">
           <p className="mb-1 text-xs text-slate-500">{t("مذكورة في المصدر مع:")}</p>
-          <div className="flex flex-wrap gap-1.5">{vehicles.map(v => <span key={v} className="rounded-md bg-slate-50 px-2 py-1 text-xs text-slate-700" dir="auto">{v}</span>)}</div>
+          <div className="flex flex-wrap gap-1.5">{vehicles.slice(0,8).map(v => <span key={v} className="rounded-md bg-slate-50 px-2 py-1 text-xs text-slate-700" dir="auto">{v}</span>)}{vehicles.length>8&&<span>+{vehicles.length-8}</span>}</div>
         </div>
       )}
       {hit.applications.length>0&&!hit.applications.every(a=>a.engine_code&&a.production_from)&&<div className="mt-3 flex flex-wrap gap-2 text-xs" aria-label={t("حدود الدليل")}>
@@ -131,10 +134,10 @@ function CatalogCard({ hit, eventId, initialVote,compare,year,comparison }: {com
 
       {hit.numberLinks&&<NumberConnections links={hit.numberLinks}/>}
       {!!hit.shared?.length && (
-        <div className="mt-3 rounded-xl bg-teal-50 p-3 text-sm text-teal-950">
-          <p className="font-bold">{t("منتجات بمرجع مشترك · البديل غير مؤكد")}</p>
+        <details className="mt-3 rounded-xl bg-teal-50 p-3 text-sm text-teal-950">
+          <summary className="cursor-pointer font-bold">{t("منتجات بمرجع مشترك · البديل غير مؤكد")} ({new Set(hit.shared.map(r=>r.id)).size})</summary>
           {hit.shared.map(r=><p key={r.id+r.issuer} className="mt-1 break-words"><Link href={`/parts/${encodeURIComponent(r.id)}`} className="underline"><bdi>{r.maker} {r.mpn}</bdi></Link> · <bdi>{r.issuer} {r.oe}</bdi>{r.id.startsWith('research:')&&<span className="text-amber-900">{en?' · Research only':' · مرجع بحثي'}</span>}</p>)}
-        </div>
+        </details>
       )}
       {hit.scopeWarning && <p className="mt-3 rounded-lg bg-amber-50 p-3 text-xs leading-6 text-amber-900" role="note">{t(hit.scopeWarning??'')}</p>}
       {!hit.supplierSource&&hit.status!=='published'&&<details className="mt-3 text-xs text-slate-500">

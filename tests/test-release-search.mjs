@@ -54,6 +54,13 @@ try{
   assert.deepEqual(found.map(h=>h.id),['linked']);
   assert.deepEqual(found[0].related.map(x=>x.brand),['MG']);
   assert.deepEqual(found[0].shared.map(x=>x.id),['other']);
+  assert.deepEqual(found[0].oeReferences.map(r=>r.number),['OE-100/01']);
+  assert.equal(found[0].oeReferences[0].matched,false);
+  const explicit=await run('OEM Example OE-100/01');
+  assert.deepEqual(explicit.map(h=>h.id).sort(),['linked','other','otherCategory']);
+  assert.ok(explicit.every(h=>h.oeReferences[0].matched));
+  assert.deepEqual((await run('OEM Other OE-100/01')).map(h=>h.id),['foreign']);
+  assert.deepEqual(await run('OEM Other ZZ-8898'),[]);
   assert.equal((await run('VGV U75+ 2022 and MG1 2025'))[0].applications.length,2);
   assert.deepEqual(await run('VGV U75 Plus 2022 vs MG One 2021'),[]);
   assert.deepEqual(await run('VGV U75 Plus 2022 15C4E'),[]);

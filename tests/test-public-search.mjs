@@ -131,3 +131,16 @@ assert.deepEqual(catalogYears(periods,badge,2026),[
 ]);
 assert.deepEqual(catalogYears(periods,{brand:'VGV',model:'U70'},2026),[]);
 console.log('PASS product counts exclude overlapping engines, year gaps and other trims');
+for(const input of ['OEM Hyundai 26300-35504','رقم المصنع هيونداي 26300-35504']){
+ const requested=parseSearch(input,names);
+ assert.equal(requested.oeIssuer,'HYUNDAI');
+ assert.equal(requested.exactNumber,'2630035504');
+ assert.equal(requested.brand,null);
+}
+assert.equal(parseSearch('OEM VAG 06J 115 403 C',names).exactNumber,'06J115403C');
+assert.equal(parseSearch('OEM HYUNDAI (CN) 26300-35504',names).oeIssuer,'HYUNDAI (CN)');
+assert.equal(parseSearch('OEM HYUNDAI/KIA 26300-35504',names).oeIssuer,'HYUNDAI/KIA');
+assert.equal(query('VGV 26300-35504').exactNumber,'2630035504');
+assert.equal(query('VGV 26300-35504').unresolvedVehicle,false);
+assert.equal(query('VGV U75 Plus 2025').oeIssuer,undefined);
+console.log('PASS issuer-qualified numbers and scoped VGV lookups');

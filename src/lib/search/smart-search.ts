@@ -56,6 +56,11 @@ export async function smartSearch(q:string, modelId:number|null, context?:Search
  if(specs.length)intent.serviceSpecs=specs;
  const regional:RegionalReference[]=[];
  const hits=await publishedHits(sqlClient,catalog,intent,regional);
+ // Additional providers only match the number. Keep an explicit issuer constraint intact.
+ if(intent.oeIssuer){
+   if(context?.hasOffers!==false)await attachOffers(hits);
+   return {intent,hits,externalEvidence:[],community:[]};
+ }
  if(regional.length)intent.regional=regional;
  const combined=[...hits];
  for(const candidate of researchHits(products,intent)){

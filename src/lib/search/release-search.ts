@@ -1,4 +1,4 @@
-import {CATEGORY, canonicalBrand, groupIncludes, modelForMake, scopeMatches, type Intent, type RegionalReference, type Scope, type VehicleName} from './intent';
+import {CATEGORY, numberKey, canonicalBrand, groupIncludes, modelForMake, scopeMatches, type Intent, type RegionalReference, type Scope, type VehicleName} from './intent';
 import {compareApplications,relatedApplications,type SearchHit} from './research-preview';
 
 type Row=Record<string,unknown>;
@@ -67,6 +67,9 @@ async function productPage(sql:CatalogSql,sha:string,intent:Intent,names:Vehicle
  ), candidates AS (
   SELECT DISTINCT c.product_id FROM carzbot_catalog.claims c JOIN active USING(sha)
   WHERE c.product_id>${after} AND (${intent.category}::text IS NULL OR c.category=${intent.category})
+   AND (${intent.oeIssuer??null}::text IS NULL OR
+        (c.kind='oe_reference' AND upper(trim(c.claim->>'issuer'))=${intent.oeIssuer??null}
+         AND upper(regexp_replace(c.number_key,'[^a-zA-Z0-9]','','g'))=${number}))
    AND (${number}::text IS NULL
         OR upper(regexp_replace(c.manufacturer||c.mpn,'[^a-zA-Z0-9]','','g'))=${number}
         OR upper(regexp_replace(c.mpn,'[^a-zA-Z0-9]','','g'))=${number}
@@ -109,7 +112,17 @@ function matches(rows:Row[],intent:Intent){
      if(record)(hit.manuals??=[]).push(record);
      all.get(id)!.push(scope);
      if(scopeMatches(scope,intent))hit.applications.push({...scope,source:String(row.source)});
-   }else if(row.kind==='oe_reference')hit.referenceCount++;
+   }else if(row.kind==='oe_reference'){
+     hit.referenceCount++;
+     const raw=row.claim as {issuer?:string;oe_number?:string;issuer_source?:string};
+     const issuer=raw.issuer?.trim(),number=raw.oe_number?.trim();
+     if(!issuer||!number||/^(unknown|unresolved|n\/a)$/i.test(issuer))continue;
+     const matched=numberKey(number)===intent.exactNumber&&(!intent.oeIssuer||issuer.toUpperCase()===intent.oeIssuer);
+     const source=String(row.source);
+     if(!/^https:\/\//i.test(source))continue;
+     (hit.oeReferences??=[]).push({issuer,number,matched,source,
+       issuerSource:raw.issuer_source?.startsWith('https://')?raw.issuer_source:undefined});
+   }
  }
  const scoped=intent.brand||intent.model||intent.year||intent.engineCode||intent.engineHint||intent.generation||intent.powerKw!=null||intent.side||intent.positions?.length;
  return [...hits.values()].filter(h=>!scoped||h.applications.length)
