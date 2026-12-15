@@ -5,7 +5,7 @@ import {registry,identityKey} from './registry';
 import {vehicleLabel} from './vehicle-types';
 import {translator} from '../translate';
 import {modelDirectory} from './discovery';
-import {CATEGORY,canonicalBrand,modelForMake,knownBrands,knownModels,norm} from './intent';
+import {CATEGORY,catalogNames,canonicalBrand,modelForMake,knownBrands,knownModels,norm} from './intent';
 import {trustarListings} from './trustar';
 import {previewProducts} from './local-preview';
 type Entry={label:string;terms:string[];priority:number};
@@ -34,7 +34,7 @@ function entries(catalog:ActiveCatalog,directory:Registry){
   const make=branded.get(canonicalBrand(brand))??[];
   add(name,[model,short,...aliases,...make.flatMap(b=>[b+' '+model,...aliases.map(a=>b+' '+a)])],priority);
  }
- for(const v of catalog.vehicles)vehicle(v.brand,v.model==='Dasheng / Dashing'?'Dashing':v.model,1);
+ for(const v of catalogNames(catalog.vehicles))vehicle(v.brand,v.model==='Dasheng / Dashing'?'Dashing':v.model,1);
  for(const p of [...previewProducts(),...trustarListings()])for(const f of p.fitments)vehicle(String(f.brand??''),String(f.model??''),1);
  for(const v of catalog.registered)vehicle(v.brand,v.model,1);
  for(const v of directory.models)vehicle(v.brand,v.model,v.providers.includes('mg_egypt')?2:3);

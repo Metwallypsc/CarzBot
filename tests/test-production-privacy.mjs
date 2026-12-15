@@ -42,9 +42,17 @@ try {
   if(process.env.GOOGLE_OAUTH_READY==='true'&&process.env.AUTH_GOOGLE_ID&&process.env.AUTH_GOOGLE_SECRET){
     assert.equal(authProviders.google.callbackUrl,base+'/api/auth/callback/google');
   }
+  for (const path of ['/','/search','/search?q=%20']) {
+    const html=await (await fetch(base+path)).text();
+    assert.match(html,/<h1\b/,'Empty searches should show the home heading');
+    assert.match(html,/cb-hero/);
+    assert.doesNotMatch(html,/vehiclesdb/i);
+  }
   const vehicles=await fetch(base+'/api/vehicles?brand=MG');
   assert.equal(vehicles.status,200);
+  assert.equal(vehicles.headers.get('x-attribution'),null);
   const mg=await vehicles.json();
+  assert.ok(mg.every(m=>!m.providers.includes('vehiclesdb')));
   for(const name of ['One','MG5','GT','RX9','ZS','Cyberster']){
     assert.ok(mg.some(v=>v.model.toLowerCase()===name.toLowerCase()&&v.providers.includes('mg_egypt')),name);
   }

@@ -2,7 +2,7 @@ import {sqlClient} from '@/db';
 import groups from '@/lib/search/vehicle-groups.json';
 import {vehicleDirectory,vehicleInfo,vehicleFamily,localPhoto} from '@/lib/search/discovery';
 import {activeCatalog} from '@/lib/search/release-search';
-import {canonicalBrand,groupIncludes,modelForMake,norm,type VehicleName} from '@/lib/search/intent';
+import {canonicalBrand,catalogNames,groupIncludes,modelForMake,norm,type VehicleName} from '@/lib/search/intent';
 import {registry,identityKey,enrichVehicle} from '@/lib/search/registry';
 
 export async function GET(request:Request){
@@ -14,7 +14,7 @@ export async function GET(request:Request){
     !Number.isSafeInteger(offset)||offset<0||(year!==null&&(!model||!/^(19|20)\d{2}$/.test(year))))){
     return Response.json({error:'Invalid vehicle query'},{status:400});
   }
-  const headers={'Cache-Control':'private, no-store',Link:'<https://vehiclesdb.com>; rel="author", <https://creativecommons.org/licenses/by/4.0/>; rel="license"','X-Attribution':'Vehicle data by VehiclesDB, normalized by CarzBot'};
+  const headers={'Cache-Control':'private, no-store'};
   try{
     const [directory,catalog]=await Promise.all([registry(),activeCatalog(sqlClient)]);
     const published=new Set(catalog.vehicles.map(identityKey));
@@ -38,7 +38,7 @@ export async function GET(request:Request){
     if(!brand)return Response.json({error:'Missing brand'},{status:400});
     const make=norm(canonicalBrand(brand));
     const matches=new Map<string,VehicleName>();
-    for(const v of [...catalog.vehicles,...directory.models,...catalog.registered,...vehicleDirectory(brand)]){
+    for(const v of [...catalogNames(catalog.vehicles),...directory.models,...catalog.registered,...vehicleDirectory(brand)]){
       if(norm(canonicalBrand(v.brand))!==make)continue;
       const key=identityKey(v);
       if(!matches.has(key))matches.set(key,{brand:v.brand,model:v.model});

@@ -6,7 +6,7 @@ import {addTrustarHits, trustarIdentifier, trustarListings} from './trustar';
 import { discoverNames, oilLeads, vehicleInfo, localPhoto } from './discovery';
 import {attachOffers} from './offers';
 import {registry,enrichVehicle,identityKey} from './registry';
-import { numberKey, parseIntent, parseSearch, type Intent, type RegionalReference } from './intent';
+import { catalogNames, numberKey, parseIntent, parseSearch, type Intent, type RegionalReference } from './intent';
 import {activeCatalog,publishedHits,type ActiveCatalog} from './release-search';
 import { researchHits, type SearchHit } from './research-preview';
 import { previewEnabled, previewVehicleNames, previewProducts } from './local-preview';
@@ -28,7 +28,7 @@ export async function smartSearch(q:string, modelId:number|null, context?:Search
  const registered=catalog.registered;
  const products=previewProducts();
  const listings=trustarListings();
- const names=[...catalog.vehicles,...models.candidates(q),...discoverNames(q),...[...products,...listings].flatMap(p=>p.fitments.map(f=>({brand:String(f.brand),model:String(f.model)}))),...previewVehicleNames(),...registered.map(v=>({brand:String(v.brand),model:String(v.model)}))];
+ const names=[...catalogNames(catalog.vehicles),...models.candidates(q),...discoverNames(q),...[...products,...listings].flatMap(p=>p.fitments.map(f=>({brand:String(f.brand),model:String(f.model)}))),...previewVehicleNames(),...registered.map(v=>({brand:String(v.brand),model:String(v.model)}))];
  const exact=trustarIdentifier(q);
  let intent=exact ? {...parseSearch('',[]),mode:'identifier' as const,exactNumber:numberKey(exact.mpn)} : parseSearch(q,names);
  if(modelId){const v=registered.find(v=>Number(v.id)===modelId);if(!v)throw new Error('Invalid vehicle');const selected=parseIntent(`${v.brand} ${v.model}`,names);if((intent.brand&&intent.brand!==selected.brand)||(intent.model&&intent.model!==selected.model))return {intent:{...intent,unresolvedVehicle:true},hits:[],externalEvidence:[],community:[]};intent={...intent,brand:selected.brand,model:selected.model,unresolvedVehicle:!selected.model||intent.unresolvedVehicle};}

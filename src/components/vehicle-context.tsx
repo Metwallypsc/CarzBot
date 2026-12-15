@@ -33,8 +33,7 @@ export function VehicleContext({vehicle,year,oil,onYear,requested=[]}:Props){
         <YearPicker id="filter-year" vehicle={label} value={year} onChange={onYear} choices={suggested}/>
         </div>
         {!!vehicle.providers?.length&&<p className="text-xs leading-5 text-slate-600">
-          {en?'Model name only. Check part fitment separately.':'المصادر دي بتأكد اسم الموديل بس. راجع توافق القطعة بشكل منفصل.'}{' '}
-          <bdi>{vehicle.providers.map(p=>p==='vgv_egypt'?'Hatla2ee Egypt':p==='vgv_cn'?'Autohome China':p==='vgv_ru'?'VGV Russia':p==='wix'?'WIX':p==='masuma'?'MASUMA':p==='big_filter'?'BIG Filter':p==='nrcan'?'NRCan':p==='mg_egypt'?'MG Egypt':p==='vpic'?'NHTSA vPIC':p==='mann_filter'?'MANN-FILTER':p==='vehiclesdb'?'VehiclesDB':p).join(' · ')}</bdi>
+          {en?'Check the year and engine before choosing a part.':'راجع سنة الصنع ونوع المحرك قبل اختيار القطعة.'}
         </p>}
         {!!vehicle.providers?.length&&!!year&&<form action={changeSavedModel}>
           <input type="hidden" name="brand" value={brand}/><input type="hidden" name="model" value={model}/><input type="hidden" name="year" value={year}/>

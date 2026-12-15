@@ -300,9 +300,18 @@ const groupedModels:Record<string,string[]>={
  'Chery:arrizo 7 7e':['arrizo 7'],
  'OMODA:5 c5 5 pro':['5','c5','5 pro'],
 };
-export function groupIncludes(scope:Scope,model:string){
+export function groupMembers(scope:Scope){
  const group=canonicalBrand(String(scope.brand))+':'+modelForMake(String(scope.brand),String(scope.model));
- return groupedModels[group]?.includes(model)??false;
+ return groupedModels[group]??[];
+}
+// Parse individual names even when no separate directory row exists.
+export function catalogNames(names:VehicleName[]):VehicleName[]{
+ return names.flatMap(v=>[v,...groupMembers(v).map(model=>({
+   brand:v.brand,model:model.replace(/\b[a-z]/g,c=>c.toUpperCase())
+ }))]);
+}
+export function groupIncludes(scope:Scope,model:string){
+ return groupMembers(scope).includes(model);
 }
 export function applicationPower(qualifier:unknown){
  const match=String(qualifier??'').match(/\b(\d{2,3})\s*kW\b/i);

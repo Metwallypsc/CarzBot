@@ -53,7 +53,6 @@ export function SearchEntry({value,change,run,disabled,busy,home}:{value:string;
         <Search aria-hidden size={16} className="shrink-0 text-teal-700"/><bdi className="flex-1 break-words">{item}</bdi><ArrowUpLeft size={16} className="shrink-0 text-slate-400"/>
        </li>)}
       </ul>
-      <p dir="ltr" className="border-t px-3 py-2 text-xs text-slate-500">Vehicle data by <a className="underline" href="https://vehiclesdb.com" target="_blank" rel="noreferrer">VehiclesDB</a></p>
     </div>}
   </form>
   {home&&!open&&!value&&<div className="mt-4 text-center">

@@ -39,6 +39,9 @@ async function load(){
     FROM carzbot_catalog.vehicle_models m
     JOIN carzbot_catalog.vehicle_observations o USING(make_key,model_key)
     LEFT JOIN carzbot_catalog.model_photos p USING(make_key,model_key)
+    -- Only serve independently sourced observations. Imported third-party
+    -- directories stay outside the public search and suggestion index.
+    WHERE o.provider <> 'vehiclesdb'
     GROUP BY m.make_key,m.model_key,p.make_key,p.model_key
     ORDER BY bool_or(o.provider='mg_egypt') DESC, m.brand, length(m.model), m.model`;
   return directory(rows.map(r=>({brand:String(r.brand),model:String(r.model),
