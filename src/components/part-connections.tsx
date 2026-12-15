@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import {useState} from 'react';
 import {ArrowUpRight, Link2} from 'lucide-react';
-import {CATEGORY} from '@/lib/search/intent';
+import {CATEGORY,knownBrands,norm,queryText} from '@/lib/search/intent';
 import type {NumberLink, SearchHit} from '@/lib/search/research-preview';
 import {useEnglish,useText} from './language';
 import {vehicleLabel} from './related-vehicles';
@@ -35,23 +35,54 @@ export function otherCarNames(hit:SearchHit){
 export function ConnectedCars({hits,selected,select}:{hits:SearchHit[];selected:string;select:(name:string)=>void}){
  const en=useEnglish(),t=useText();
  const [expanded,setExpanded]=useState(false);
+ const [filter,setFilter]=useState('');
  const byVehicle=new Map<string,SearchHit[]>();
+ const make=new Map<string,string>();
  for(const hit of hits){
+   for(const r of hit.related??[])make.set(vehicleLabel(r.brand,r.model),r.brand);
    for(const name of otherCarNames(hit)){
      const matches=byVehicle.get(name)??[];
      matches.push(hit);byVehicle.set(name,matches);
    }
  }
- const vehicles=[...byVehicle.entries()].sort((a,b)=>b[1].length-a[1].length);
- if(!vehicles.length)return null;
+ if(!byVehicle.size)return null;
+ // Lead with the broadest match, then include a cross-make example per
+ // category. Several oil filters on one trim should not hide other parts.
+ const byCount=[...byVehicle.entries()].sort((a,b)=>b[1].length-a[1].length);
+ const priority=new Set([byCount[0][0]]);
+ const source=hits[0]?.applications[0]?.brand;
+ const represented=new Set<string>();
+ for(const [name,parts] of byVehicle){
+   if(make.get(name)===source)continue;
+   for(const part of parts){
+     if(!represented.has(part.category))priority.add(name);
+     represented.add(part.category);
+   }
+ }
+ const makes=new Set([...priority].map(name=>make.get(name)));
+ for(const [name] of byCount){
+   const brand=make.get(name);
+   if(!makes.has(brand))priority.add(name);
+   makes.add(brand);
+ }
+ const vehicles=[...priority,...byCount.map(([name])=>name).filter(name=>!priority.has(name))];
+ const text=queryText(filter);
+ const term=norm(knownBrands.get(text)??text).replaceAll(' ','');
+ const visible=vehicles.filter((name,i)=>term?queryText(name).replaceAll(' ','').includes(term):expanded||i<4||name===selected);
  return <section aria-label={en?'Filter by linked vehicle':'تصفية بالعربية المرتبطة'} className="rounded-2xl bg-[#103d39] p-4 text-white sm:p-5">
   <div className="flex flex-wrap items-center justify-between gap-2">
    <h3 className="flex items-center gap-2 font-bold"><Link2 size={18} aria-hidden/>{en?'Which cars share these numbers?':'نفس الأرقام موجودة في عربيات إيه؟'}</h3>
-   {selected&&<button className="text-xs font-bold underline underline-offset-4" onClick={()=>select('')}>{en?'Clear filter':'إلغاء التصفية'}</button>}
+   {selected&&<button className="text-xs font-bold underline underline-offset-4" onClick={()=>{select('');setFilter('');}}>{en?'Clear filter':'إلغاء التصفية'}</button>}
   </div>
   <p className="mt-1 text-xs leading-5 text-teal-100">{en?'Select a car to isolate shared numbers. Check its own dates and engine below.':'اختار عربية عشان تشوف الأرقام المشتركة بس. راجع سنة ومحرك كل عربية تحت.'}</p>
+  {vehicles.length>4&&<input type="search" value={filter} onChange={e=>setFilter(e.target.value)}
+    className="mt-3 min-h-11 w-full rounded-lg bg-white px-3 text-base text-slate-900 placeholder:text-slate-500"
+    aria-label={en?'Find a linked car':'ابحث في العربيات المرتبطة'}
+    placeholder={en?'Filter by make or model':'اكتب الماركة أو الموديل'}/>}
+  {!visible.length&&<p className="mt-2 text-sm">{en?'No linked car matches this filter.':'مفيش عربية مرتبطة بالاسم ده.'}</p>}
   <div className="mt-3 grid gap-2 sm:grid-cols-2">
-   {vehicles.filter(([name],i)=>expanded||i<4||name===selected).map(([name,parts])=>{
+   {visible.map(name=>{
+     const parts=byVehicle.get(name)!;
      const active=name===selected;
      const categories=[...new Set(parts.map(h=>t(CATEGORY[h.category]?.label??h.name)))];
      return <button key={name} aria-pressed={active} onClick={()=>select(active?'':name)}
@@ -61,7 +92,7 @@ export function ConnectedCars({hits,selected,select}:{hits:SearchHit[];selected:
      </button>;
    })}
   </div>
-  {vehicles.length>4&&<button onClick={()=>setExpanded(!expanded)} className="mt-3 text-xs font-bold underline underline-offset-4">{expanded?(en?'Show fewer':'عرض أقل'):(en?'Show all linked cars':'كل العربيات المرتبطة')+' ('+vehicles.length+')'}</button>}
+  {!term&&vehicles.length>4&&<button onClick={()=>setExpanded(!expanded)} className="mt-3 text-xs font-bold underline underline-offset-4">{expanded?(en?'Show fewer':'عرض أقل'):(en?'Show all linked cars':'كل العربيات المرتبطة')+' ('+vehicles.length+')'}</button>}
  </section>;
 }
 

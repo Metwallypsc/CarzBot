@@ -72,7 +72,7 @@ try{
      WHERE sha=${catalog.sha} AND kind='fitment' AND claim->>'brand'='VGV'`;
    const ids=[...new Set(rows.map(r=>r.product_id))];
    const models=[...new Set(rows.map(r=>r.model))];
-   assert.ok(ids.length>=42&&models.length>=5);
+   assert.ok(ids.length>=57&&models.length>=5);
    const search=q=>publishedHits(client,catalog,parseSearch(q,catalog.vehicles));
    for(const model of models){
      const expected=new Set(rows.filter(r=>r.model===model).map(r=>r.product_id));
@@ -84,6 +84,27 @@ try{
      assert.ok(hit,id);
      assert.deepEqual(new Set(hit.applications.filter(a=>a.brand==='VGV').map(a=>a.model)),new Set(entries.map(r=>r.model)),id);
    }
+   for(const [query,expected] of [
+     ['VGV U70 Pro 2025 oil filter vs Mitsubishi Lancer Shark 2014 4A92',['GB-1072']],
+     ['فلتر زيت في جي في ٧٠ برو ٢٠٢٥ مع لانسر شارك ٢٠١٤',['GB-1072']],
+     ['Lancer X 2009 4A92 vs VGV U70 Pro 2025 oil filter',[]],
+     ['VGV U70 Pro 2025 vs Lancer X 2012 4B11 oil filter',[]],
+     ['VGV U70 Pro 2023 vs Lancer Shark 2014 oil filter',[]],
+     ['VGV U70 Pro 2025 oil filter vs Elantra HD 2010',[]],
+     ['VGV U75 Plus front catalytic converter',['20009101','20123001']],
+     ['علبة البيئة خلفي في جي في يو ٧٥ بلس',['20009105']],
+     ['VGV U70 Pro GPR',[]],
+     ['VGV U70 4J15T 2019 air filter',['MFA-C0030']],
+     ['VGV U70 4J15T 2018 air filter',[]],
+     ['VGV U70 TLE4G15D 2024 air filter',[]],
+     ['VGV U70 Pro 2022 cabin filter',['CUK 18 012','WP10452']],
+     ['VGV U70 Pro 2025 vs Jetour X70 Coupe 2021 air filter',[]],
+     ['VGV U70 2020 vs Jetour X70 Coupe 2021 air filter',['MFA-C0030']],
+     ['WIX 51334XP',['51334XP']],
+     ['MASUMA MFA-C0030',['MFA-C0030']],
+   ])assert.deepEqual((await search(query)).map(h=>h.mpn).sort(),expected,query);
+   const [catalyst]=await search('20009101');
+   assert.deepEqual(catalyst.manuals.map(m=>m.codes).flat().sort(),['YZ6480YFJB0Z','YZ6480YFJB1Z','YZ6480YFJB3Z','YZ6480YFJB4Z']);
    console.log('PASS VGV reverse lookups for',ids.length,'numbers and',models.length,'models');
  }
 }finally{await client.end();}

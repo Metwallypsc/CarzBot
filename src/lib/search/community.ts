@@ -60,11 +60,13 @@ export function communityGroups(intent: Intent): CommunityGroup[] {
   // The source group is a VGV owners community: claims are only offered for VGV searches and never as another brand's fitment.
   const { category: intentCategory, brand } = intent;
   // This handoff has no model, date, engine or part-number evidence.
+  if (intent.compareWith || intent.powerKw != null || intent.generation || intent.side || intent.positions?.some(p=>p!=="front"&&p!=="rear")) return [];
   if (intent.hasUnknownTerms || intent.model || intent.year || intent.engineCode || intent.engineHint || intent.exactNumber || intent.mode !== 'part') return [];
   if (!communityEnabled() || !intentCategory || brand !== "VGV") return [];
   const byCategory = new Map<string, Claim[]>();
   for (const c of privateClaims()) {
     if (INTENT_CATEGORY[c.category] !== intentCategory || c.publication_status !== "internal_only") continue;
+    if (intent.positions?.some(p=>c.category!==p+"_brake_pad")) continue;
     byCategory.set(c.category, [...(byCategory.get(c.category) ?? []), c]);
   }
   return [...byCategory.entries()].map(([category, list]) => {

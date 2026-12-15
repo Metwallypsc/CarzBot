@@ -107,35 +107,53 @@ try {
       return body;
     };
     const family=process.env.CARZBOT_VGV_TEST==='1';
-    const vgv=await check('VGV U75 Plus 2022',['C 26 064','CUK 20 057',...(family?['W 719/45']:[])]);
+    const vgv=await check('VGV U75 Plus 2022',['C 26 064','CUK 20 057',...(family?['W 719/45','DO57561']:[])]);
     if(family){
       const menu=await query('VGV');
-      assert.ok(menu.intent.vehicleOptions.length>=8);
-      assert.ok(menu.intent.family.some(v=>v.model==='U75 PLUS'&&v.dated===5&&v.regional===22));
-      await check('VGV U75 Plus 2025 HY4C20B 165 kW oil filter',['W 719/45']);
+      assert.ok(menu.intent.vehicleOptions.length>=9);
+      assert.ok(menu.intent.family.some(v=>v.model==='U75 PLUS'&&v.dated===7&&v.regional===28));
+      assert.ok(menu.intent.family.some(v=>v.model==='TX7'&&!v.dated&&!v.regional));
+      await check('VGV U70 Pro 2025 vs Lancer Shark 2014 4A92 oil filter',['GB-1072']);
+      await check('فلتر زيت في جي في ٧٠ برو ٢٠٢٥ مع لانسر شارك ٢٠١٤',['GB-1072']);
+      await check('VGV U70 Pro 2025 vs Lancer Shark 2014 4B11 oil filter',[]);
+      await check('VGV U75 Plus 2025 HY4C20B 165 kW oil filter',['W 719/45','DO57561']);
       await check('فلتر زيت في جي في ٧٥ بلس ٢٠٢٥ ١٤٦ كيلو وات',['GB-1107']);
       await check('VGV U75 Plus 2022 HY4C20B 146kW oil filter',[]);
-      await check('VGV U75 Plus 2025 138kW oil filter vs Changan CS55 Plus 2023',['W 610/1']);
+      await check('VGV U75 Plus 2025 138kW oil filter vs Changan CS55 Plus 2023',['W 610/1','WL10322']);
       for(const label of ['U70 Plus','U70Pro Plus','U70P Plus','U70 Pro+','يو ٧٠ برو +']){
         const result=await check('VGV '+label+' 2025',[]);
         assert.ok(!result.intent.regional);
         assert.ok(result.intent.vehicleInfo);
       }
+      const specs=await check('VGV U70 Pro 2024 fog light bulb vs VGV U75 Plus 2025',[]);
+      assert.deepEqual(specs.intent.serviceSpecs.map(s=>s.value),['H7 · 55 W','H11 · 55 W']);
+      assert.equal((await check('VGV U70 Pro Plus 2025 fog light bulb',[])).intent.serviceSpecs,undefined);
+      await check('فلتر زيت في جي في ٧٠ برو ٢٠٢٥ زي لانسر شارك ٢٠١٤',['GB-1072']);
+      await check('oil filter for VGV U75 Plus 2025 same as Changan CS55 Plus 2024',['W 610/1','WL10322']);
       assert.equal((await check('VGV U75 Plus 2020',[])).intent.regional,undefined);
-      await check('VGV U70 2020 oil filter 4J15T',['W 811/80']);
+      const oil=['W 811/80','51334XP','51334','51334MP','WL7171','WL11022'];
+      await check('VGV U70 2020 oil filter 4J15T',oil);
+      await check('VGV U70 Pro 2025 oil filter 115 kW',oil);
+      await check('VGV U70 Pro 2025 oil filter 105 kW',['GB-1072']);
+      await check('VGV U70 Pro 2025 cabin filter',['CUK 18 012','WP10452']);
+      await check('VGV U70 2020 air filter vs Changan CS35 Plus 2020',['MFA-C0030']);
+      await check('VGV U70 Pro 2025 air filter',[]);
+      await check('WIX 51334XP',['51334XP']);
+      await check('MASUMA MFA-C0030',['MFA-C0030']);
       await check('VGV U70 2020 oil filter TLE4G15D',[]);
-      await check('فلتر زيت في جي في ٧٠ برو ٢٠٢٤',['GB-1072','W 811/80']);
-      await check('VGV U75 Plus 2025 1.5T oil filter',['W 610/1']);
+      await check('فلتر زيت في جي في ٧٠ برو ٢٠٢٤',['GB-1072',...oil]);
+      await check('VGV U75 Plus 2025 1.5T oil filter',['W 610/1','WL10322']);
       await check('VGV U75 Plus 2024 JL473ZQ7 oil filter',[]);
-      await check('VGV U75 Plus 2025 HY4C20B oil filter',['W 719/45','GB-1107']);
-      await check('VGV U75 Plus 2025 1.5T vs Changan CS55 Plus 2024',['W 610/1']);
-      await check('VGV U75 Plus 2022 vs BAIC BJ40 2022 oil filter',['W 719/45']);
+      await check('VGV U75 Plus 2025 HY4C20B oil filter',['W 719/45','GB-1107','DO57561']);
+      await check('VGV U75 Plus 2025 1.5T vs Changan CS55 Plus 2024',['W 610/1','WL10322']);
+      await check('VGV U75 Plus 2022 vs BAIC BJ40 2022 oil filter',['W 719/45','DO57561']);
       await check('VGV U70 Pro oil filter vs Kia Cerato 2016',['W 811/80']);
-      await check('VGV U75 Plus 2022 vs VGV VX7 2023',['C 26 064','CUK 20 057','W 719/45']);
+      await check('VGV U75 Plus 2022 vs VGV VX7 2023',['C 26 064','CUK 20 057','W 719/45','DO57561']);
       await check('VGV U75 Plus 2025 vs Haval H9 2025 oil filter',['GB-1107']);
       await check('VGV 80400349',['80400349']);
       await check('VGV U75 Plus front inner left brake pad',['10016071']);
       await check('VGV U70 Pro front brake pads',['20011970KIT']);
+      await check('VGV U70 Pro 2024 105kw oil filter vs Lancer 2013 4A92',['GB-1072']);
       await check('VGV U75 Plus rear wiper',['20020024']);
       await check('VGV U70Pro fuel filter',['20009413']);
       const undated=async(q,numbers)=>{
@@ -143,8 +161,10 @@ try {
         assert.deepEqual(result.intent.regional?.map(r=>r.mpn).sort(),numbers.sort(),q);
       };
       await undated('تيل فرامل امامى شمال في جي في يو ٧٥ بلس ٢٠٢٥',['10016071']);
-      await undated('VGV U70 Pro 2025 vs VGV U75 Plus 2024',['20020143','20020142','20020024','20009413','80300375','80300527','80300526']);
+      await undated('VGV U70 Pro 2025 vs VGV U75 Plus 2024',['20020143','20020142','20020024','20009413','80300375','80300527','80300526','20009101','20009104','20009105']);
+      await undated('VGV U75 Plus 2025 front catalytic converter',['20009101','20123001']);
       await undated('بوجيهات في جي في يو ٧٠ برو ٢٠٢٤',['80300466']);
+      await undated('VGV U70 Pro 2024 rear pads',['20011982KIT']);
       await undated('VGV 75 Plus 2022 fuel filter',['20009413']);
       console.log('PASS VGV family, engine revisions, cross-brand comparisons, positions and undated regional references');
     }

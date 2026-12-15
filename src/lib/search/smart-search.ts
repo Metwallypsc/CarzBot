@@ -1,3 +1,4 @@
+import {serviceSpecs} from './service-specs';
 import 'server-only';
 import { sqlClient } from '@/db';
 import {connectResults,sameProduct} from './connections';
@@ -50,6 +51,8 @@ export async function smartSearch(q:string, modelId:number|null, context?:Search
  if(intent.chooseFilter)return {intent,hits:[],community:[],externalEvidence:[]};
  const community=intent.mode==='unknown'||!/^VGV$/i.test(intent.brand??'')?[]:communityGroups(intent);  // separate private layer, VGV searches only
   if(intent.unresolvedVehicle||intent.mode==='unknown')return {intent,hits:[],externalEvidence:[],community};
+ const specs=serviceSpecs(intent);
+ if(specs.length)intent.serviceSpecs=specs;
  const regional:RegionalReference[]=[];
  const hits=await publishedHits(sqlClient,catalog,intent,regional);
  if(regional.length)intent.regional=regional;
@@ -64,7 +67,10 @@ export async function smartSearch(q:string, modelId:number|null, context?:Search
      if(!links.some(r=>r.maker===link.maker&&numberKey(r.mpn)===numberKey(link.mpn)))links.push(link);
    }
  }
- combined.push(...oilLeads(intent));
+ // An exact published number supersedes duplicate preview leads, never their evidence.
+ for(const lead of oilLeads(intent)){
+   if(!combined.some(hit=>sameProduct(hit,lead)))combined.push(lead);
+ }
  addTrustarHits(combined,listings,intent,exact);
  connectResults(combined,[...products,...listings,...(exact&&!exact.fitments.length?[exact]:[])],intent);
  // Offer an explicit broader query when the only evidence lacks a year.

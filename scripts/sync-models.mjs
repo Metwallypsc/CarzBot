@@ -108,6 +108,8 @@ async function vpic(){
 // Directory labels cannot confer part coverage on a different trim.
 const vgvEgypt=()=>['U70 Pro','U70 Pro Plus','U70P Plus'].map(
  m=>identity('VGV',m,'https://eg.hatla2ee.com/en/car/info/vgv',2025));
+// One indexed configuration, no inference about production, engines or fitment.
+const vgvChina=()=>[identity('VGV','TX7','https://www.autohome.com.cn/price/bc/brandid_393')];
 const vgvRussia=()=>[identity('VGV','U70 Plus','https://vgvmotor.ru/models/u70-plus/')];
 const egypt=()=>['One','MG5','ZS','RX9','RX5 Plus','GT','Cyberster','G50 Plus'].map(
  m=>identity('MG',m,'https://www.mgmotor.com.eg/mg-brochures/'));
@@ -149,11 +151,11 @@ async function persist(provider,input){
 }
 // A model may appear in a manufacturer's active catalog before a vehicle
 // directory lists it. Keep identity only, without inferring years or variants.
-async function bigFilterNames(){
+async function filterNames(maker,prefix){
  const rows=await sql`SELECT DISTINCT c.claim->>'brand' AS brand,c.claim->>'model' AS model,c.source
    FROM carzbot_catalog.claims c JOIN carzbot_catalog.active_release a USING(sha)
-   WHERE a.slot=1 AND c.kind='fitment' AND c.manufacturer='BIG Filter'
-   AND c.source LIKE 'https://bigfilter.com/filters/%'`;
+   WHERE a.slot=1 AND c.kind='fitment' AND c.manufacturer=${maker}
+   AND c.source LIKE ${prefix+'%'}`;
  return rows.map(r=>identity(r.brand,r.model,r.source));
 }
 async function catalogNames(){
@@ -212,7 +214,7 @@ if(args.has('--photo-list')){
  writeFileSync('.local/data/models.json',JSON.stringify(names));
  console.log(names.length,'model names exported');
 }else if(args.has('--photos'))await importPhotos();
-const providers=args.has('--photo-list')||args.has('--photos')?{}:args.has('--vgv')?{vgv_egypt:vgvEgypt,vgv_ru:vgvRussia,mann_filter:catalogNames,big_filter:bigFilterNames}:args.has('--canada')?{nrcan:canada}:args.has('--catalog-names')?{mann_filter:catalogNames}:{mg_egypt:egypt,vehiclesdb,vpic};
+const providers=args.has('--photo-list')||args.has('--photos')?{}:args.has('--vgv')?{vgv_egypt:vgvEgypt,vgv_ru:vgvRussia,vgv_cn:vgvChina,mann_filter:catalogNames,big_filter:()=>filterNames("BIG Filter","https://bigfilter.com/filters/"),wix:()=>filterNames("WIX","https://www.wixfilters.com/"),masuma:()=>filterNames("MASUMA","https://masuma.com/product_detail/")}:args.has('--canada')?{nrcan:canada}:args.has('--catalog-names')?{mann_filter:catalogNames}:{mg_egypt:egypt,vehiclesdb,vpic};
 if((args.has('--catalog-names')||args.has('--vgv'))&&!apply)throw Error('Catalog identities require --apply on staging');
 for(const [provider,read] of Object.entries(providers)){
  if(args.has('--vehiclesdb-only')&&provider!=='vehiclesdb')continue;

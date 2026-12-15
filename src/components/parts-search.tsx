@@ -1,5 +1,5 @@
 "use client";
-import {RegionalParts} from './regional-parts';
+import {RegionalParts,ServiceSpecs} from './regional-parts';
 import {CommunityConnections,ConnectedCars,NumberConnections,otherCarNames} from './part-connections';
 import {YearPicker,changeQueryYear,removeQueryYear} from './vehicle-year';
 import {RelatedVehicles,vehicleLabel} from './related-vehicles';
@@ -258,15 +258,18 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
 
   const engineOptions = [...new Set(allHits.flatMap(hit => hit.applications.flatMap(a => String(a.engine_code ?? '').split(/[;,/\s]+/)).filter(Boolean)))];
   const references=displayHits.filter(h=>h.scopeEvidence==='regional_model').map(h=>({
-    id:h.id,mpn:h.mpn,category:h.category,qualifier:String(h.applications[0]?.qualifier??''),
+    id:h.id,mpn:h.mpn,category:h.category,manuals:h.manuals,qualifier:String(h.applications[0]?.qualifier??''),
     models:[...new Set([...h.applications,...(h.related??[])].map(a=>String(a.model)))],
     eventId:displayEventId,vote:showCached?cached.votes?.[h.id]:undefined
   }));
   const regional=engineChoice?[]:connectedCar?references:[...references,...modelRefs.filter(r=>!selectedPart||selectedPart===r.category)];
   const undatedOnly=regional.length>0&&displayHits.length===references.length;
-  const noResults = !regional.length && !displayIntent?.chooseFilter && (displayIntent?.requestedYears?.length??0)<2 && !displayHits.length && !displayCommunity.length && !displayEvidence.length && !isLocked && !displayIntent?.clarification;
+  const specs=engineChoice||connectedCar||selectedPart?[]:displayIntent?.serviceSpecs??[];
+  const noResults = !specs.length && !regional.length && !displayIntent?.chooseFilter && (displayIntent?.requestedYears?.length??0)<2 && !displayHits.length && !displayCommunity.length && !displayEvidence.length && !isLocked && !displayIntent?.clarification;
   const chips = displayIntent ? [!displayIntent.vehicleInfo&&!displayIntent.compareWith&&displayIntent.brand, !displayIntent.vehicleInfo&&!displayIntent.compareWith&&displayIntent.model ? displayIntent.model.replace(/\b[a-z]/g, c => c.toUpperCase()) : null, !displayIntent.vehicleInfo&&!displayIntent.compareWith&&displayIntent.year, displayIntent.generation, displayIntent.engineHint,displayIntent.side==='left'?t("شمال"):displayIntent.side==='right'?t("يمين"):null, displayIntent.category ? t(CATEGORY[displayIntent.category]?.label??displayIntent.category) : null].filter(Boolean) : [];
 
+  const refinement=[!displayIntent?.engineCode&&chosenCode,!displayIntent?.powerKw&&chosenPower&&chosenPower+' kW'].filter(Boolean).join(' ');
+  const yearTerm=[displayTerm,refinement,selectedPart&&CATEGORY[selectedPart]?.label].filter(Boolean).join(' ');
   const variants=new Map<string,string>();
   if(displayIntent?.brand==='VGV'&&displayIntent.model&&!displayIntent.compareWith){
     for(const a of allHits.flatMap(hit=>hit.applications)){
@@ -359,7 +362,7 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
             </p>
           </div>}
 
-          {displayIntent?.vehicleInfo && <VehicleContext vehicle={displayIntent.vehicleInfo} year={displayIntent.year} oil={displayIntent.category==='oil_filter'} requested={displayIntent.requestedYears} onYear={isLocked?undefined:year=>void run(changeQueryYear(displayTerm,year))}/>}
+          {displayIntent?.vehicleInfo && <VehicleContext vehicle={displayIntent.vehicleInfo} year={displayIntent.year} oil={displayIntent.category==='oil_filter'} requested={displayIntent.requestedYears} onYear={isLocked?undefined:year=>void run(changeQueryYear(yearTerm,year))}/>}
           {displayIntent?.compareWith && (
             <div className="rounded-xl bg-teal-50 p-4 text-sm text-teal-950">
               <h3 className="font-bold">{en?'Compare vehicles':'مقارنة العربيات'}</h3>
@@ -377,7 +380,7 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
                 </div>;
                })}
               </div>
-              <p className="mt-1">{t("بنعرض الرقم المشترك بشروط كل مصدر. قوائم الوكيل مرتبطة بسنة الموديل، وبيانات المجتمع منفصلة. ده مش ضمان إن القطعة تركب على النسخة المصرية.")}</p>
+              {!specs.length&&<p className="mt-1">{t("بنعرض الرقم المشترك بشروط كل مصدر. قوائم الوكيل مرتبطة بسنة الموديل، وبيانات المجتمع منفصلة. ده مش ضمان إن القطعة تركب على النسخة المصرية.")}</p>}
             </div>
           )}
           {displayIntent?.chooseFilter && !isLocked && <FilterGuide choose={part=>{
@@ -450,6 +453,7 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
           )}
 
           {displayHits.length > 0 && !displayIntent?.model && <p className="text-sm text-slate-600">{t("حدّد عربيتك وسنة الصنع للتحقق من التطبيق المناسب. النتائج العامة ليست توصية بالتوافق.")}</p>}
+          {specs.length>0&&<ServiceSpecs key={displayTerm} entries={specs} expanded={!!displayIntent?.category||!displayHits.length}/>}
           {undatedOnly&&<p className="text-sm text-slate-700">{displayIntent?.year||displayIntent?.compareWith?.year?(en?'No application confirms the selected year.':'مفيش تطبيق موثّق للسنة المختارة.'):(en?'Only model-level references are available.':'المتاح أرقام للموديل بس.')}</p>}
           {regional.length>0&&(undatedOnly||regional.length<4?
             <RegionalParts key={displayTerm+selectedPart} entries={regional} yearSelected={!!(displayIntent?.year||displayIntent?.compareWith?.year)}/>:
@@ -462,8 +466,7 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
           {displayHits.filter(h=>h.scopeEvidence!=='community_oil'&&h.scopeEvidence!=='regional_model').map(hit => <CatalogCard key={hit.id} hit={hit} year={displayIntent?.year} comparison={displayIntent?.compareWith}
             compare={!isLocked&&displayIntent?.model&&!displayIntent.compareWith&&!displayIntent.exactNumber&&!!displayIntent.year?(name,year)=>{
               const part=displayIntent.category?'':CATEGORY[hit.category]?.aliases.find(a=>/^[a-z ]+$/i.test(a))??'';
-              const variant=[!displayIntent.engineCode&&chosenCode,!displayIntent.powerKw&&chosenPower&&chosenPower+' kW'].filter(Boolean).join(' ');
-              const primary=[part,displayTerm,variant].filter(Boolean).join(' ');
+              const primary=[part,displayTerm,refinement].filter(Boolean).join(' ');
               void run(primary+' vs '+name+' '+year);
             }:undefined}
             initialVote={showCached ? cached.votes?.[hit.id] : undefined} eventId={displayEventId} />)}

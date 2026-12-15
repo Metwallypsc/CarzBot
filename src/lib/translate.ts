@@ -1,6 +1,17 @@
 // Arabic is the source language. Catalog identifiers and user input are never translated.
 const english:Record<string,string>={
   "زيت فتيس":"Transmission fluid",
+  "علبة البيئة":"Catalytic converter",
+  "حامل علبة البيئة":"Catalyst bracket",
+  "مجموعة GPR":"GPR assembly",
+  "بطارية الريموت":"Key fob battery",
+  "مقاس الكاوتش":"Tire size",
+  "حساس ضغط الكاوتش":"Tire pressure sensor",
+  "لمبة الفانوس الأمامي":"Headlight bulb",
+  "لمبة الشبورة الأمامية":"Front fog lamp bulb",
+  "لمبة الإشارة الأمامية":"Front indicator bulb",
+  "لمبة الشنطة":"Trunk light bulb",
+  "ناقل الحركة":"Gearbox",
   "جوان نحاس":"Copper gasket",
   "عنصر فلترة غير محدد":"Unspecified filter element",
   "رقم من كتالوج المورد فقط. الموديل والسنة والمحرك غير مذكورين، والتوافق غير مؤكد.":"Supplier number only. The catalog gives no model, year or engine. Fitment is unconfirmed.",

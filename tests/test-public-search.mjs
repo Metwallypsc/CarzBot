@@ -1,3 +1,4 @@
+import {serviceSpecs} from '../src/lib/search/service-specs.ts';
 import {trustedOrigin,authOrigin,localMail} from '../src/lib/auth-config.ts';
 import assert from "node:assert/strict";
 import {parseSearch,scopeMatches} from "../src/lib/search/intent.ts";
@@ -83,4 +84,29 @@ assert.equal(scopeMatches({...family[6],position:'front inner right'},pad),true)
 assert.equal(scopeMatches({...family[6],position:'rear inner right'},pad),false);
 assert.equal(scopeMatches({...family[6],position:'front outer right'},pad),false);
 console.log('PASS VGV suffixes, independent power ratings and axle positions');
+const moreVehicles=[...family,...names,{brand:'VGV',model:'TX7'},{brand:'Dodge',model:'Lancer'},{brand:'Mitsubishi',model:'Lancer'},{brand:'Hyundai',model:'Elantra'}];
+for(const name of ['Lancer Shark','لانسر شارك','Lancer X','لانسر اكس']){
+ const intent=parseSearch(name+' 2009 oil filter',moreVehicles);
+ assert.equal(intent.generation,'CY');
+ assert.ok(scopeMatches({brand:'Mitsubishi',model:'Lancer',generation:'CY',production_from:'2007-08'},intent));
+ assert.ok(!scopeMatches({brand:'Mitsubishi',model:'Lancer',generation:'IX (CS)',production_from:'2003-09'},intent));
+}
+assert.equal(parseSearch('في جي في تي اكس ٧',moreVehicles).model,'tx7');
+assert.ok(parseSearch('Lancer oil filter',moreVehicles).unresolvedVehicle);
+assert.ok(parseSearch('Dodge Lancer Shark oil filter',moreVehicles).unresolvedVehicle);
+assert.equal(parseSearch('Elantra HD oil filter',moreVehicles).generation,'HD');
+assert.equal(parseSearch('حامل علبة البيئة في جي في ٧٥ بلس',moreVehicles).category,'catalyst_bracket');
+console.log('PASS generation-specific comparisons, TX7 and catalyst categories');
+const service=q=>serviceSpecs(parseSearch(q,moreVehicles));
+assert.equal(service('بطارية الريموت في جي في يو ٧٠ برو')[0]?.value,'CR2032 · 3 V');
+assert.deepEqual(service('VGV U70 Pro 2024 fog light bulb vs VGV U75 Plus 2025').map(e=>e.value),['H7 · 55 W','H11 · 55 W']);
+assert.match(service('مقاس كاوتش في جي في ٧٠ بلس ٢٠٢٥')[0].value,/DCT · 235\/50 R19/);
+assert.match(service('VGV U75 Plus 2024 gearbox')[0].value,/8AT/);
+assert.match(service('VGV VX7 2022 tire pressure sensor')[0].value,/433 MHz/);
+for(const q of ['VGV VX7 2026 tpms','VGV U70 Pro Plus 2024 tire size','VGV U70P Plus battery','VGV U75 Plus 2020','VGV U70 Pro 115 kW tire size','VGV U75 Plus 2025 battery','VGV U75 Plus 2025 transmission fluid','VGV U70 Pro 2025 vs MG One 2022 key fob battery']){
+ assert.deepEqual(service(q),[],q);
+}
+assert.equal(parseSearch('فلتر زيت في جي في ٧٠ برو ٢٠٢٥ زي لانسر شارك ٢٠١٤',moreVehicles).compareWith?.generation,'CY');
+assert.equal(parseSearch('فلتر التكييف بتاع الفي جي في يو ٧٥ بلس بيركب على ايه',moreVehicles).model,'u75 plus');
+console.log('PASS service specifications, trim limits, diagnostic dates and informal questions');
 }

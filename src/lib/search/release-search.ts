@@ -43,7 +43,9 @@ async function productPage(sql:CatalogSql,sha:string,intent:Intent,names:Vehicle
  ), candidates AS (
   SELECT DISTINCT c.product_id FROM carzbot_catalog.claims c JOIN active USING(sha)
   WHERE c.product_id>${after} AND (${intent.category}::text IS NULL OR c.category=${intent.category})
-   AND (${number}::text IS NULL OR upper(regexp_replace(c.mpn,'[^a-zA-Z0-9]','','g'))=${number}
+   AND (${number}::text IS NULL
+        OR upper(regexp_replace(c.manufacturer||c.mpn,'[^a-zA-Z0-9]','','g'))=${number}
+        OR upper(regexp_replace(c.mpn,'[^a-zA-Z0-9]','','g'))=${number}
         OR upper(regexp_replace(c.number_key,'[^a-zA-Z0-9]','','g'))=${number})
    AND (${names===null} OR c.product_id IN (
      SELECT f.product_id FROM jsonb_to_recordset(${JSON.stringify(names??[])}::text::jsonb) AS n(brand text,model text)
@@ -55,6 +57,13 @@ async function productPage(sql:CatalogSql,sha:string,intent:Intent,names:Vehicle
  SELECT c.product_id,c.manufacturer,c.mpn,c.category,c.kind,c.claim,c.source
  FROM candidates JOIN carzbot_catalog.claims c USING(product_id) JOIN active USING(sha)
  ORDER BY c.product_id,c.id`;
+}
+
+function manual(scope:Scope,row:Row){
+ if(scope.brand==='VGV'&&scope.evidence_level==='regional_model'&&scope.model_codes?.length&&
+   /^https:\/\/vgvmotor\.ru\/upload\/docs\/[a-z0-9-]+\.pdf#page=\d+$/.test(String(row.source))){
+   return {model:String(scope.model),codes:scope.model_codes,source:String(row.source)};
+ }
 }
 
 function matches(rows:Row[],intent:Intent){
@@ -72,6 +81,8 @@ function matches(rows:Row[],intent:Intent){
    if(row.kind==='fitment'){
      const scope=row.claim as Scope;
      if(scope.evidence_level==='regional_model')hit.scopeEvidence='regional_model';
+     const record=manual(scope,row);
+     if(record)(hit.manuals??=[]).push(record);
      all.get(id)!.push(scope);
      if(scopeMatches(scope,intent))hit.applications.push({...scope,source:String(row.source)});
    }else if(row.kind==='oe_reference')hit.referenceCount++;
@@ -91,7 +102,9 @@ function regionalReferences(rows:Row[],intent:Intent){
    const scope=row.claim as Scope;
    if(row.kind!=='fitment'||scope.evidence_level!=='regional_model'||scope.brand!=='VGV')continue;
    const id=String(row.product_id);
-   const ref=refs.get(id)??{id,mpn:String(row.mpn),category:String(row.category),qualifier:String(scope.qualifier),models:[] as string[]};
+   const ref:RegionalReference=refs.get(id)??{id,mpn:String(row.mpn),category:String(row.category),qualifier:String(scope.qualifier),models:[] as string[]};
+   const record=manual(scope,row);
+   if(record)(ref.manuals??=[]).push(record);
    ref.models.push(String(scope.model));
    refs.set(id,ref);
  }
