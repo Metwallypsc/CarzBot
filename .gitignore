@@ -44,29 +44,19 @@ next-env.d.ts
 # Claude Code local tooling config
 .claude/
 
-.vercel
-.env*
 
-# local research artifacts
-/data_engine/__pycache__/
-/data_engine/*.sqlite3
-/data_engine/raw/
-/data_engine/research_claims.csv
-
+# Local tools, research inputs and diagnostics
 !.env.example
-/data_engine/**/__pycache__/
-/data_engine/releases/
+/data_engine/
 /playwright-report/
 /test-results/
+/.local/
+/.github/modernize/.runtime/
+__pycache__/
 .neon
 *.zip
 *.sqlite
 *.sqlite3
-/data_engine/community/
-/qa-local/
-/scripts/__pycache__/
-# Private workspace and generated diagnostics
-/data_engine/
 *.log
 *.har
 *.trace

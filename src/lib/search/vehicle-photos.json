@@ -1,0 +1,66 @@
+{
+  "jetour-x70-plus": {
+    "src": "/cars/jetour-x70-plus.jpg",
+    "author": "Throwawayacc222",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:2025_Jetour_X70_Plus_1.6T_DCT_Comfort_white_front.jpg",
+    "sha1": "d6cb7bbb8c2fa62ce4132d1c0548c368cb9174aa"
+  },
+  "jetour-dashing": {
+    "src": "/cars/jetour-dashing.jpg",
+    "author": "Zoerides",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Jetour_Dasheng_001.jpg",
+    "sha1": "0afd0147c19c57c38a6e117c6a967a0512903e20"
+  },
+  "jetour-x70": {
+    "src": "/cars/jetour-x70.jpg",
+    "author": "Navigator84",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Jetour_X70_01_China_2019-03-14.jpg",
+    "sha1": "67d8683aeaf7e6c745b108ca772adead05418104"
+  },
+  "vgv-u75-plus": {
+    "src": "/cars/vgv-u75-plus.jpg",
+    "author": "Testdriver23",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:VGV_U75_Plus_image_01.jpg",
+    "sha1": "0cd7f8d91e1000c593609f5af5fbf7bee65939a0"
+  },
+  "volkswagen-golf-vii": {
+    "src": "/cars/volkswagen-golf-vii.jpg",
+    "author": "M 93",
+    "license": "CC BY-SA 3.0 de",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:VW_Golf_1.4_TSI_BlueMotion_Technology_Highline_(VII)_%E2%80%93_Frontansicht,_11._Februar_2013,_D%C3%BCsseldorf.jpg",
+    "sha1": "09c84e50fd00266598478f14ce054f960fb1e9a0"
+  },
+  "audi-a1": {
+    "src": "/cars/audi-a1-8x.jpg",
+    "author": "M 93",
+    "license": "CC BY-SA 3.0 DE",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Audi_A1_1.2_TFSI_Ambition_S-line_%E2%80%93_Frontansicht,_14._April_2011,_Velbert.jpg",
+    "sha1": "58228089b88c4222f7b2443b0a7f89317c685175"
+  },
+  "ford-fiesta-vi": {
+    "src": "/cars/ford-fiesta-mk7.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:2017_Ford_Fiesta_Zetec_Turbo_1.0_Front.jpg",
+    "sha1": "d0e6d116a769a14b8802b798ed140b9dd040579f"
+  },
+  "chery-arrizo-5": {
+    "src": "/cars/chery-arrizo-5.jpg",
+    "author": "Rutger van der Maar",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Chery_Arrizo_5.jpg",
+    "sha1": "c8f6e1a21f50b415223ad549d67e81fd046469ad"
+  }
+}

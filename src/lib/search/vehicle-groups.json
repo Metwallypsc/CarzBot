@@ -1,0 +1,107 @@
+{
+  "SINOTRUK / VGV": [
+    "VGV"
+  ],
+  "Changan": [
+    "Changan"
+  ],
+  "BAIC": [
+    "BAIC"
+  ],
+  "Chery": [
+    "Chery",
+    "Jetour",
+    "OMODA",
+    "JAECOO",
+    "EXEED",
+    "iCAR",
+    "Karry"
+  ],
+  "Volkswagen Group": [
+    "Volkswagen",
+    "Audi",
+    "Skoda",
+    "SEAT",
+    "CUPRA",
+    "Porsche",
+    "Bentley",
+    "Lamborghini"
+  ],
+  "Toyota Group": [
+    "Toyota",
+    "Lexus",
+    "Scion",
+    "Daihatsu"
+  ],
+  "Hyundai Motor Group": [
+    "Hyundai",
+    "Kia",
+    "Genesis"
+  ],
+  "Ford Motor Company": [
+    "Ford",
+    "Lincoln",
+    "Mercury"
+  ],
+  "SAIC": [
+    "MG",
+    "Roewe",
+    "Maxus"
+  ],
+  "Honda": [
+    "Honda",
+    "Acura"
+  ],
+  "Nissan": [
+    "Nissan",
+    "Infiniti"
+  ],
+  "BMW Group": [
+    "BMW",
+    "MINI",
+    "Rolls-Royce"
+  ],
+  "General Motors": [
+    "Chevrolet",
+    "Buick",
+    "GMC",
+    "Cadillac"
+  ],
+  "Stellantis": [
+    "Peugeot",
+    "Citroën",
+    "Opel",
+    "Fiat",
+    "Jeep",
+    "Ram",
+    "Dodge",
+    "Chrysler",
+    "Alfa Romeo",
+    "Maserati"
+  ],
+  "Renault Group": [
+    "Renault",
+    "Dacia"
+  ],
+  "Geely": [
+    "Geely",
+    "Volvo",
+    "Zeekr"
+  ],
+  "Mercedes-Benz": [
+    "Mercedes-Benz",
+    "Mercedes-AMG"
+  ],
+  "BYD": [
+    "BYD",
+    "Denza",
+    "Yangwang",
+    "Fangchengbao"
+  ],
+  "Great Wall Motor": [
+    "ORA",
+    "Haval",
+    "Tank",
+    "Great Wall"
+  ]
+}
