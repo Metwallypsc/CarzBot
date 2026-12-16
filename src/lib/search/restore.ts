@@ -15,7 +15,7 @@ export async function restoreSearch(query:string, userId:number|null, guestId:st
     ORDER BY e.created_at DESC LIMIT 1`;
   if (!event) return null;
   const result=await smartSearch(query,modelId);
-  const ids=[...result.hits,...result.community].map(row=>row.id);
+  const ids=[...result.hits,...result.familyParts,...result.community].map(row=>row.id);
   if (JSON.stringify(ids)!==JSON.stringify(event.result_ids)) return null;
   return {query,...result,remaining:guestId?3-Number(event.searches):null,
     eventId:ids.length?String(event.id):null,votes:(event.votes??{}) as Record<string,'helpful'|'not_helpful'|'suspected_mismatch'>};

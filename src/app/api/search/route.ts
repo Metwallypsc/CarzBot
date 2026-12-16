@@ -8,7 +8,7 @@ import { sqlClient } from "@/db";
 import { restoreSearch } from "@/lib/search/restore";
 import { smartSearch } from "@/lib/search/smart-search";
 import { GUEST_COOKIE, guestIdFromCookie, isSameOrigin, requestProtocol, signGuest } from "@/lib/guest-session";
-import { reserveRate, searchGate } from "@/lib/rate-limit";
+import { recordLocalGuestSearch, reserveRate, searchGate } from "@/lib/rate-limit";
 
 const body = z.object({ requestId: z.string().uuid().optional(), q: z.string().trim().min(1).max(500), modelId: z.number().int().positive().max(2147483647).optional() });
 const busy = () => NextResponse.json({ error: "حاول البحث مرة أخرى بعد قليل" }, { status: 429 });
@@ -61,14 +61,21 @@ export async function POST(request: Request) {
     let remaining=guestId?3-Number(gate.used):null;
     if(remaining!==null&&remaining<=0)return (await replay?.())??needLogin();
     const ready=performance.now();
-    const { intent, hits, externalEvidence, community } = await smartSearch(q,modelId,{
-      sha:gate.release_sha,registered:gate.registered,hasOffers:gate.has_offers
+    const { intent, hits, externalEvidence, community, familyParts } = await smartSearch(q,modelId,{
+      sha:gate.release_sha,registered:gate.registered,hasOffers:gate.has_offers,localFallback:gate.localFallback
     });
     const matched=performance.now();
-    // Feedback can attach to any shown result: catalog/research hits and community report groups.
-    const resultIds = [...hits.map(h => h.id), ...community.map(c => c.id)];
+    // Feedback can attach to any shown result: catalog/research hits, family DB parts and community report groups.
+    const resultIds = [...hits.map(h => h.id), ...familyParts.map(p => p.id), ...community.map(c => c.id)];
     const useful = resultIds.length > 0;
     // Only a successful, useful result consumes quota. The conditional update is atomic.
+    if (gate.localFallback) {
+      if (guestId && useful) {
+        const used = recordLocalGuestSearch(guestId);
+        remaining = 3 - used;
+      }
+      return NextResponse.json({ hits, intent, externalEvidence, community, familyParts, remaining }, { headers: { "Cache-Control": "no-store" } });
+    }
     if (guestId && useful) {
       const rows = await sqlClient`WITH reserved AS (
         INSERT INTO guest_search_sessions(id,searches) VALUES (${guestId},1)
@@ -91,7 +98,7 @@ export async function POST(request: Request) {
       await sqlClient`INSERT INTO search_events(id,user_id,query,model_id,status,result_ids) VALUES (${id},${userId},${q},${modelId},${useful ? "answered" : "no_results"},${JSON.stringify(resultIds)}::jsonb)`;
     }
     // eventId is returned only for a recorded, answered search so feedback can reference it.
-    return NextResponse.json({ hits, intent, externalEvidence, community, remaining, ...(useful ? { eventId: id } : {}) }, { headers: {
+    return NextResponse.json({ hits, intent, externalEvidence, community, familyParts, remaining, ...(useful ? { eventId: id } : {}) }, { headers: {
       "Cache-Control":"no-store",
       "Server-Timing":`gate;dur=${Math.round(ready-start)}, match;dur=${Math.round(matched-ready)}, record;dur=${Math.round(performance.now()-matched)}`
     } });

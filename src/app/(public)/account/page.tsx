@@ -1,4 +1,5 @@
 import {missingDirectory} from '@/lib/search/directory-schema';
+import {getFamilyPartById} from '@/lib/search/families';
 import {vehicleLabel} from '@/lib/search/vehicle-types';
 import {CarFront, History, Bookmark, LogOut, Search, ArrowUpRight, ShieldCheck, LockKeyhole} from 'lucide-react';
 import {getEnglish} from '@/lib/locale';
@@ -58,10 +59,15 @@ export default async function Account(){const session=await auth();if(!session?.
     <section className={card}>
      <h2 className="mb-4 flex items-center gap-2 text-lg font-bold"><Bookmark size={20} className="text-teal-700"/>{en?'Saved parts':'القطع المحفوظة'}<span className="ms-auto rounded-full bg-slate-100 px-3 py-1 text-sm">{parts.length}</span></h2>
      {!parts.length&&<><p className="mb-4 text-sm leading-6 text-slate-600">{en?'Save catalog parts to find them again.':'احفظ القطع من الكتالوج علشان ترجع لها بسهولة.'}</p><Link className={link} href="/">{en?'Find a part':'ابحث عن قطعة'}<ArrowUpRight size={15}/></Link></>}
-     {parts.map(p=><div key={String(p.product_id)} className={row}>
-      {p.label?<Link className="break-all font-semibold hover:underline" href={`/parts/${encodeURIComponent(String(p.product_id))}`}><bdi>{String(p.label)}</bdi></Link>:<span>{en?'Unavailable in this release':'قطعة غير متاحة في الإصدار الحالي'}</span>}
-      <form action={removePart}><input type="hidden" name="productId" value={String(p.product_id)}/><button className="p-1 text-slate-600 underline">{en?'Remove':'إزالة'}</button></form>
-     </div>)}
+     {parts.map(p=>{
+      const pid=String(p.product_id);
+      const fam=p.label?null:getFamilyPartById(pid);
+      const label=p.label?String(p.label):fam?(en?fam.part.nameEn:fam.part.nameAr):null;
+      return <div key={pid} className={row}>
+       {label?<Link className="break-words font-semibold hover:underline" href={`/parts/${encodeURIComponent(pid)}`}><bdi>{label}</bdi></Link>:<span>{en?'Unavailable in this release':'قطعة غير متاحة في الإصدار الحالي'}</span>}
+       <form action={removePart}><input type="hidden" name="productId" value={pid}/><button className="p-1 text-slate-600 underline">{en?'Remove':'إزالة'}</button></form>
+      </div>;
+     })}
     </section>
    </div>
    <section className={card}>

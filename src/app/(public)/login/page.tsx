@@ -23,7 +23,11 @@ export default async function Login({searchParams}: {searchParams: Promise<{erro
           <h1 className="mt-2 text-3xl font-black text-slate-950">{t("تسجيل الدخول")}</h1>
           <p className="mt-2 text-sm leading-6 text-slate-500">{t("سجّل دخولك للمواصلة والحفاظ على سجل البحث والقطع المحفوظة.")}</p>
         </div>
-        {error && <p role="alert" className="mb-4 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">{t("تعذر تسجيل الدخول. تحقق من البريد وكلمة المرور وحاول مرة أخرى.")}</p>}
+        {error && <p role="alert" className="mb-4 rounded-xl border border-red-200 bg-red-50 p-3 text-sm leading-6 text-red-700">{error === "AccessDenied"
+          ? (en ? "Could not sign in with Google. If this email already uses a password account, sign in with your email and password or reset your password." : "تعذر تسجيل الدخول عبر Google. إذا كان هذا البريد مسجّلًا بكلمة مرور بالفعل، سجّل الدخول بالبريد وكلمة المرور أو استخدم استرجاع كلمة المرور.")
+          : error === "Configuration" || error.startsWith("OAuth")
+            ? (en ? "Google sign-in could not be completed right now. Please try again or use your email and password." : "تعذر إكمال تسجيل الدخول عبر Google حاليًا. حاول مرة أخرى أو استخدم البريد وكلمة المرور.")
+            : t("تعذر تسجيل الدخول. تحقق من البريد وكلمة المرور وحاول مرة أخرى.")}</p>}
         {googleEnabled ? (
           <form action={async () => { "use server"; await signIn("google", {redirectTo}); }}>
             <button className="flex h-12 w-full items-center justify-center gap-3 rounded-xl border border-slate-200 bg-white font-bold text-slate-800 transition hover:bg-slate-50">

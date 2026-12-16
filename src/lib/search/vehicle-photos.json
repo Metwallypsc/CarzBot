@@ -25,11 +25,11 @@
   },
   "vgv-u75-plus": {
     "src": "/cars/vgv-u75-plus.jpg",
-    "author": "Testdriver23",
+    "author": "قندون",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:VGV_U75_Plus_image_01.jpg",
-    "sha1": "0cd7f8d91e1000c593609f5af5fbf7bee65939a0"
+    "source": "https://commons.wikimedia.org/wiki/File:VGV_U75_Plus_01_2023-09-01.jpg",
+    "sha1": "9db35de2bb59d473ab54107fca21420e5bed1530"
   },
   "volkswagen-golf-vii": {
     "src": "/cars/volkswagen-golf-vii.jpg",
@@ -57,10 +57,122 @@
   },
   "chery-arrizo-5": {
     "src": "/cars/chery-arrizo-5.jpg",
-    "author": "Rutger van der Maar",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:Chery_Arrizo_5.jpg",
-    "sha1": "c8f6e1a21f50b415223ad549d67e81fd046469ad"
+    "author": "Kevauto",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2018_Chery_Arrizo_5,_front_8.3.18.jpg",
+    "sha1": "900adb93501c61faba7a93624dc158ff036ced16"
+  },
+  "vgv-u70": {
+    "src": "/cars/vgv-u70.jpg",
+    "author": "Nico Huet",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:VGV_U70_photo1.jpg",
+    "sha1": "f2433f9a3835978fd18eda83aa1b7205bbc8f506"
+  },
+  "vgv-u70-pro": {
+    "src": "/cars/vgv-u70-pro.jpg",
+    "author": "Retired electrician",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Moscow_car_show_2026-07-31_Sinotruk_VGV_U70PRO_01.jpg",
+    "sha1": "197c9fa3bba12b59cafcda678ac26e80e6f646f7"
+  },
+  "vgv-vx7": {
+    "src": "/cars/vgv-vx7.jpg",
+    "author": "Drjohnkwame001",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:VGV_VX7_IMG01.jpg",
+    "sha1": "5b97e1382af856b705451750cdf65c1944ee5e58"
+  },
+  "baic-ruixiang-x5": {
+    "src": "/cars/baic-ruixiang-x5.jpg",
+    "author": "GZrex",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ruixiang_X5_on_display%EF%BC%88front%EF%BC%89.jpg",
+    "sha1": "2df97aec1b941da3fd0417b5ffc56f5add339674"
+  },
+  "haval-h9": {
+    "src": "/cars/haval-h9.jpg",
+    "author": "User3204",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2019_Haval_H9_(facelift).jpg",
+    "sha1": "9f6aa78d77847965f662dba81c081b2b29d49352"
+  },
+  "changan-cs55-plus": {
+    "src": "/cars/changan-cs55-plus.jpg",
+    "author": "Jengtingchen",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Changan_CS55_Plus_001.jpg",
+    "sha1": "9263b127bbe3bd09700654796233765bb75c999d"
+  },
+  "mg-one": {
+    "src": "/cars/mg-one.jpg",
+    "author": "Jengtingchen",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:MG_One_%CE%B1_001.jpg",
+    "sha1": "55e146fe52edf3b4a4dec7adae6e2847f5387fae"
+  },
+  "volkswagen-tiguan": {
+    "src": "/cars/volkswagen-tiguan.jpg",
+    "author": "Overlaet",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_Tiguan_(front_side_quarter).jpg",
+    "sha1": "45d017fb91a45070922f4b8789705a56cc4ba25f"
+  },
+  "hyundai-elantra": {
+    "src": "/cars/hyundai-elantra.jpg",
+    "author": "IFCAR",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:2007_Hyundai_Elantra.jpg",
+    "sha1": "4eedcb6098ba633863b172b93aaa7be5840d7d5f"
+  },
+  "mitsubishi-lancer": {
+    "src": "/cars/mitsubishi-lancer.jpg",
+    "author": "M 93",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mitsubishi_Lancer_front.jpg",
+    "sha1": "a4bb06ab9e34c5143616bee24535c1a0f30471f4"
+  },
+  "chevrolet-captiva": {
+    "src": "/cars/chevrolet-captiva.jpg",
+    "author": "M 93",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chevrolet_Captiva_front.JPG",
+    "sha1": "37c61be7d8b25640cb9a73f7074c56f345cffabb"
+  },
+  "audi-q5": {
+    "src": "/cars/audi-q5.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2021_Audi_Q5_S_Line_45_TFSi_MHEV_Quattro_facelift_2.0_Front.jpg",
+    "sha1": "0d1b6f642e7e04a8835e68c8cfc8fb352c0caa05"
+  },
+  "chery-tiggo-7": {
+    "src": "/cars/chery-tiggo-7.jpg",
+    "author": "Throwawayacc222",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:2024_Chery_Tiggo7_Pro_Max_white_front.jpg",
+    "sha1": "99fc4c2eda6cc2b310bd55462ab270c8a357d4ae"
+  },
+  "hyundai-tucson": {
+    "src": "/cars/hyundai-tucson.jpg",
+    "author": "Kevauto",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2022_Hyundai_Tucson_SEL,_front_5.2.22.jpg",
+    "sha1": "550a1ba42371152908feeb0a55f73127087a64bd"
   }
 }

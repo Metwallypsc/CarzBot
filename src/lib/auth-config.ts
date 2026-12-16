@@ -26,6 +26,13 @@ export function emailTransportConfigured(env=process.env){
     (!env.SMTP_HOST&&env.RESEND_API_KEY?.trim()&&env.SIGNUP_FROM?.trim()&&!/[\r\n]/.test(env.SIGNUP_FROM))));
 }
 
+function isLocalNetworkHost(hostname:string){
+  return hostname==='localhost'||hostname==='127.0.0.1'||hostname==='[::1]'||
+    /^192\.168\.\d{1,3}\.\d{1,3}$/.test(hostname)||
+    /^10\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(hostname)||
+    /^172\.(?:1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3}$/.test(hostname);
+}
+
 // Hosted requests can arrive through an internal listener. Never trust an
 // arbitrary forwarded hostname or let a preview inherit production origins.
 export function trustedOrigin(request:Request,env=process.env){
@@ -36,7 +43,10 @@ export function trustedOrigin(request:Request,env=process.env){
     const actual=new URL(origin);
     if(actual.origin!==origin||actual.host!==host)return false;
     const configured=authOrigin(env);
-    if(env.VERCEL!=='1')return origin===(configured??new URL(request.url).origin);
+    if(env.VERCEL!=='1'){
+      if(origin===(configured??new URL(request.url).origin))return true;
+      return ['http:','https:'].includes(actual.protocol)&&isLocalNetworkHost(actual.hostname);
+    }
     if(actual.protocol!=='https:')return false;
     if(origin===configured)return true;
     const aliases=[env.VERCEL_URL,env.VERCEL_BRANCH_URL];

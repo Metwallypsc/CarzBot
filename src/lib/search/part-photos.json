@@ -1,0 +1,282 @@
+{
+  "air_filter": {
+    "src": "/parts/cat-air-filter.jpg",
+    "author": "Ilya Plekhanov",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Air_filter_for_Toyota_1KR-FE.jpg",
+    "sha1": "2ea333e2cd5f7cd6177d391beed356f440058326",
+    "label": "Automotive Panel Engine Air Filter",
+    "kind": "category_illustration"
+  },
+  "alternator": {
+    "src": "/parts/studio-alternator.jpg",
+    "author": "CarzBot Studio",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "/parts/studio-alternator.jpg",
+    "sha1": "b2fd3c4dcf184132dc153ddfa7e18c9eaed084b4",
+    "label": "Automotive Alternator",
+    "kind": "studio_illustration"
+  },
+  "battery": {
+    "src": "/parts/studio-battery.jpg",
+    "author": "CarzBot Studio",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "/parts/studio-battery.jpg",
+    "sha1": "f6fbba3400b9de0aca4ca37b3cf01f19a09ae7e8",
+    "label": "12V Automotive Battery",
+    "kind": "studio_illustration"
+  },
+  "brake_disc": {
+    "src": "/parts/cat-brake-disc.jpg",
+    "author": "Atharv Chandel",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ventilated_Straight_Drilled_Brake_Rotor.jpg",
+    "sha1": "2628b9501f4c4592d8dc0ae5eba264b76ac38ba9",
+    "label": "Ventilated Car Brake Disc / Rotor",
+    "kind": "category_illustration"
+  },
+  "brake_pad": {
+    "src": "/parts/studio-brake-pad.jpg",
+    "author": "CarzBot Studio",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "/parts/studio-brake-pad.jpg",
+    "sha1": "b2695a2bc4f3af094648492d2d0f22d69a7536a0",
+    "label": "Disc Brake Pad Set",
+    "kind": "studio_illustration"
+  },
+  "cabin_filter": {
+    "src": "/parts/studio-cabin-filter.jpg",
+    "author": "CarzBot Studio",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "/parts/studio-cabin-filter.jpg",
+    "sha1": "a775c51356a9d6bfbb23b6c55e30a70c20895d91",
+    "label": "Activated Carbon Cabin Air Filter",
+    "kind": "studio_illustration"
+  },
+  "catalytic_converter": {
+    "src": "/parts/cat-catalytic-converter.jpg",
+    "author": "Oak Ridge National Laboratory",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Catalytic_converter_(4293629922).jpg",
+    "sha1": "9e59ee4a5a98e18958a26df5de6cf102079ab8db",
+    "label": "Automotive Catalytic Converter",
+    "kind": "category_illustration"
+  },
+  "clutch_kit": {
+    "src": "/parts/studio-clutch-kit.jpg",
+    "author": "CarzBot Studio",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "/parts/studio-clutch-kit.jpg",
+    "sha1": "a26e94539222d403e66e8347b8b5e4422b5e3719",
+    "label": "Clutch Kit (Pressure Plate, Disc & Bearing)",
+    "kind": "studio_illustration"
+  },
+  "control_arm": {
+    "src": "/parts/studio-control-arm.jpg",
+    "author": "CarzBot Studio",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "/parts/studio-control-arm.jpg",
+    "sha1": "8cd49d89cea6e9d057e45386eb9f2cdefd0ad0b2",
+    "label": "Suspension Control Arm & Ball Joint",
+    "kind": "studio_illustration"
+  },
+  "drain_plug": {
+    "src": "/parts/studio-drain-plug.jpg",
+    "author": "CarzBot Studio",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "/parts/studio-drain-plug.jpg",
+    "sha1": "1ecac939ccd482607a02317334e581eba3ee6dd0",
+    "label": "Oil & Transmission Drain Plug with Crush Washers",
+    "kind": "studio_illustration"
+  },
+  "drive_belt": {
+    "src": "/parts/cat-drive-belt.svg",
+    "author": "CarzBot Studio",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "/parts/cat-drive-belt.svg",
+    "sha1": "57fa42529535a26e4e48c7db51084a940ab433b4",
+    "label": "Serpentine / Poly-V Accessory Drive Belt",
+    "kind": "studio_illustration"
+  },
+  "fuel_filter": {
+    "src": "/parts/studio-fuel-filter.jpg",
+    "author": "CarzBot Studio",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "/parts/studio-fuel-filter.jpg",
+    "sha1": "a4cdd158ab01f4dd0f5f104e8b7f7f13a729e0b1",
+    "label": "Automotive Fuel Filter",
+    "kind": "studio_illustration"
+  },
+  "headlamp_bulb": {
+    "src": "/parts/cat-headlamp-bulb.jpg",
+    "author": "btr",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Philips_H7_12V_55W.jpg",
+    "sha1": "2138b1d5481d8711edb30cceaefb51fb00786e63",
+    "label": "Automotive H7 Halogen Headlight Bulb",
+    "kind": "category_illustration"
+  },
+  "ignition_coil": {
+    "src": "/parts/studio-ignition-coil.jpg",
+    "author": "CarzBot Studio",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "/parts/studio-ignition-coil.jpg",
+    "sha1": "fff1ed61e52a572aa3618986b608042b72ba79c8",
+    "label": "Coil-on-Plug Ignition Coil",
+    "kind": "studio_illustration"
+  },
+  "oil_filter": {
+    "src": "/parts/studio-oil-filter.jpg",
+    "author": "CarzBot Studio",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "/parts/studio-oil-filter.jpg",
+    "sha1": "fbaca07dd1098f4ea93d6cadb1496a1ef6dd519e",
+    "label": "Automotive Spin-On Oil Filter",
+    "kind": "studio_illustration"
+  },
+  "oxygen_sensor": {
+    "src": "/parts/studio-oxygen-sensor.jpg",
+    "author": "CarzBot Studio",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "/parts/studio-oxygen-sensor.jpg",
+    "sha1": "a5204f288b99aca734b7524ba7c1b8afad184fc1",
+    "label": "Oxygen / Lambda Sensor",
+    "kind": "studio_illustration"
+  },
+  "shock_absorber": {
+    "src": "/parts/studio-shock-absorber.jpg",
+    "author": "CarzBot Studio",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "/parts/studio-shock-absorber.jpg",
+    "sha1": "5f429dbb443aa738e99c3a1703e5adb193a98296",
+    "label": "MacPherson Struts & Shock Absorbers",
+    "kind": "studio_illustration"
+  },
+  "spark_plug": {
+    "src": "/parts/studio-spark-plug.jpg",
+    "author": "CarzBot Studio",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "/parts/studio-spark-plug.jpg",
+    "sha1": "666061147d7356d4181db0036cb6c271a14130fa",
+    "label": "Iridium Spark Plugs",
+    "kind": "studio_illustration"
+  },
+  "stabilizer_link": {
+    "src": "/parts/studio-stabilizer-link.jpg",
+    "author": "CarzBot Studio",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "/parts/studio-stabilizer-link.jpg",
+    "sha1": "c8a53312616438c9915708b083c886e8bc51774b",
+    "label": "Steering Tie Rod End & Stabilizer Link",
+    "kind": "studio_illustration"
+  },
+  "starter_motor": {
+    "src": "/parts/cat-starter-motor.jpg",
+    "author": "Willdre 00:20, 8 February 2007 (UTC)",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Automobile_starter.JPG",
+    "sha1": "472e6f64d05c16d5f27b7f3d246dce7e6b47c791",
+    "label": "Automotive Starter Motor",
+    "kind": "category_illustration"
+  },
+  "thermostat": {
+    "src": "/parts/cat-thermostat.jpg",
+    "author": "Hoikka1",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Replacement_Thermostat.jpg",
+    "sha1": "27aa1011513b28379b62772b0a7e47af27a6e6d4",
+    "label": "Automotive Coolant Thermostat",
+    "kind": "category_illustration"
+  },
+  "timing_chain": {
+    "src": "/parts/cat-timing-chain.svg",
+    "author": "CarzBot Studio",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "/parts/cat-timing-chain.svg",
+    "sha1": "d2ea9100f188793b949e435227250c4beb7b0860",
+    "label": "Engine Timing Chain, Sprockets & Tensioner Kit",
+    "kind": "studio_illustration"
+  },
+  "tpms_sensor": {
+    "src": "/parts/cat-tpms-sensor.svg",
+    "author": "CarzBot Studio",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "/parts/cat-tpms-sensor.svg",
+    "sha1": "b98006d5e8b656f976723431d5f75f71d0e94cb5",
+    "label": "433 MHz TPMS Tire Pressure Sensor & Valve Stem",
+    "kind": "studio_illustration"
+  },
+  "transmission_fluid": {
+    "src": "/parts/cat-transmission-fluid.jpg",
+    "author": "Frankieleon",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Motor_oil_bottles_variousbrands.jpg",
+    "sha1": "87fb32677db7f8fa25256bad6d2eb1adcdcd3b50",
+    "label": "Engine / Transmission Fluid",
+    "kind": "category_illustration"
+  },
+  "tyre": {
+    "src": "/parts/cat-tyre.jpg",
+    "author": "Angie from Sawara, Chiba-ken, Japan",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Car_tires.jpg",
+    "sha1": "a180e1b6b8bd0f77a15c83e366d8c89e29d11c98",
+    "label": "Passenger Car Tire / Wheel",
+    "kind": "category_illustration"
+  },
+  "water_pump": {
+    "src": "/parts/cat-water-pump.jpg",
+    "author": "Maly LOLek",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Pompa_wody2.jpg",
+    "sha1": "cb7297978e5e2e939f0f30892275348234cd7b51",
+    "label": "Automotive Engine Water Pump",
+    "kind": "category_illustration"
+  },
+  "wheel_bearing": {
+    "src": "/parts/cat-wheel-bearing.jpg",
+    "author": "Cschirp",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Wheel_hub_assembly.jpg",
+    "sha1": "427a7dd1d7ab3e20d72b35793026fbba4d9b4475",
+    "label": "Automotive Wheel Hub Bearing Assembly",
+    "kind": "category_illustration"
+  },
+  "wiper": {
+    "src": "/parts/cat-wiper.jpg",
+    "author": "Shixart1985",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Car_windshield_wiper_displayed.jpg",
+    "sha1": "860494d18d87371303d1b45afd182a6c93afe700",
+    "label": "Windshield Wiper Blade",
+    "kind": "category_illustration"
+  }
+}

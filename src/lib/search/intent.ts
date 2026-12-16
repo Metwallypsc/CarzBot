@@ -105,7 +105,7 @@ export type RegionalManual={model:string;codes:string[];source:string};
 export type RegionalReference={manuals?:RegionalManual[];id:string;mpn:string;category:string;qualifier:string;models:string[]};
 export type VehicleName={brand:string;model:string;windows?:[string,string,string|null][];firstListing?:number;datedParts?:number;regionalParts?:number;engines?:string[]};
 export type ServiceSpec={model:string;category:string;value:string;source:string;note:string;noteAr:string};
-export type Intent={supplierReferences?:import("./technical-types").SupplierRow[];engineRecords?:import("./technical-types").EngineRecord[];oeIssuer?:string;serviceSpecs?:ServiceSpec[];family?:{model:string;dated:number;regional:number}[];powerKw?:number|null;positions?:string[];regional?:RegionalReference[];comparisonPhotos?:(import('./vehicle-types').VehicleInfo['photo']|null)[];chooseFilter?:boolean;catalogEmpty?:boolean;undatedCount?:number;requestedYears?:number[];side?:'left'|'right'|null;generation?:string|null;vehicleInfo?:import('./vehicle-types').VehicleInfo;compareWith?: {powerKw?:number|null;positions?:string[];side?:'left'|'right'|null;generation?:string|null;brand:string;model:string;year:number|null;engineCode:string|null;engineHint:string|null};brand:string|null;model:string|null;year:number|null;engineCode:string|null;engineHint:string|null;category:string|null;exactNumber:string|null;mode:'part'|'vehicle'|'identifier'|'unknown';unresolvedVehicle:boolean;alternatives:boolean;hasUnknownTerms?:boolean;clarification:'model'|'variant'|'engine'|null;vehicleOptions:string[]};
+export type Intent={supplierReferences?:import("./technical-types").SupplierRow[];engineRecords?:import("./technical-types").EngineRecord[];oeIssuer?:string;serviceSpecs?:ServiceSpec[];family?:{model:string;dated:number;regional:number}[];powerKw?:number|null;positions?:string[];regional?:RegionalReference[];comparisonPhotos?:(import('./vehicle-types').VehicleInfo['photo']|null)[];chooseFilter?:boolean;needsVehicle?:boolean;catalogEmpty?:boolean;undatedCount?:number;requestedYears?:number[];side?:'left'|'right'|null;generation?:string|null;vehicleInfo?:import('./vehicle-types').VehicleInfo;compareWith?: {powerKw?:number|null;positions?:string[];side?:'left'|'right'|null;generation?:string|null;brand:string;model:string;year:number|null;engineCode:string|null;engineHint:string|null};brand:string|null;model:string|null;year:number|null;engineCode:string|null;engineHint:string|null;category:string|null;exactNumber:string|null;mode:'part'|'vehicle'|'identifier'|'unknown';unresolvedVehicle:boolean;alternatives:boolean;hasUnknownTerms?:boolean;clarification:'model'|'variant'|'engine'|null;vehicleOptions:string[]};
 export const knownModels=new Map(Object.entries(modelAliases).flatMap(([key,v])=>[key,...v].map(a=>[norm(a),key] as const)));
 export const knownBrands=new Map(Object.entries(brands).flatMap(([key,v])=>[key,...v].map(a=>[norm(a),key] as const)));
 export function canonicalModel(value:string){if(/^fiesta \(mx\)$/i.test(value))return 'fiesta mx';const t=norm(value.replace(/\s*\([^)]*\)\s*$/u,''));const key=knownModels.get(t);if(t==='dasheng dashing')return 'dashing';if(t==='fiesta vi fiesta mk vii')return 'fiesta vi';return key??t;}
@@ -172,13 +172,13 @@ export function queryText(raw:string){
  .replace(/(^| )(?:داشنج|داشينق|داشينجج|داشينح|dashign)(?= |$)/gu,'$1dashing')
  .replace(/(^| )(?:كرولا|كورلا|corola|corrolla)(?= |$)/gu,'$1corolla')
  .replace(/(^| )فلتر(?:الهوا|هوا)(?= |$)/gu,'$1فلتر هوا')
- .replace(/(^| )ل(?:ل)?(?=جيتور|شيري|سكودا|فولكس|داشينج|عربيه|vgv|jetour|chery|تويوتا|كورولا|هيونداي|كيا|فورد|هوندا|ام جي|نيسان|توسان|النترا|جولف|في جي في|ڤي جي ڤي|امجي|mg|chery)/gu,'$1').trim().replace(/\s+/g,' ');
+ .replace(/(^| )ل(?:ل)?(?=جيتور|شيري|سكودا|فولكس|داشينج|عربيه|vgv|jetour|chery|تويوتا|كورولا|هيونداي|كيا|فورد|هوندا|ام جي|نيسان|توسان|النترا|جولف|في جي في|ڤي جي ڤي|امجي|mg)/gu,'$1').trim().replace(/\s+/g,' ');
 }
 // Consume explicit displacements before identifying numeric model names.
 // A bare four-digit token remains a possible year or part number.
 function engineInput(raw:string){
  const normalized=normalizeArabic(raw).replace(/[?؟]+$/u,'');
- const cc=normalized.match(/(?:^|\s)(?:(?:موتور|محرك|engine)\s+([1-6]\d00)(?:\s*(?:cc|سي\s*سي))?|([1-6]\d00)\s*(?:cc|سي\s*سي))(\s*(?:turbo|t|تيربو))?(?=\s|$)/iu);
+ const cc=normalized.match(/(?:^|\s)(?:(?:(?:موتور|محرك|engine)\s+)?([1-6]\d{3})\s*(?:cc|سي\s*سي)|(?:موتور|محرك|engine)\s+([1-6]\d00))(\s*(?:turbo|t|تيربو))?(?=\s|$)/iu);
  if(cc){
    const size=(Number(cc[1]??cc[2])/1000).toFixed(1);
    return {query:normalized.replace(cc[0],' '),hint:size+(cc[3]?'t':'')};

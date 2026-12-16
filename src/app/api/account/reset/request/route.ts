@@ -7,12 +7,13 @@ import {z} from "zod";
 import {sqlClient} from "@/db";
 import {privateScope,reserveRate} from "@/lib/rate-limit";
 import {emailTransportConfigured,sendAccountEmail} from "@/lib/email";
-const accepted=()=>NextResponse.json({message:"لو الحساب مؤهل للاسترجاع، هتوصلك رسالة بالبريد."},{status:202});
+const noStore={headers:{"Cache-Control":"no-store"}};
+const accepted=()=>NextResponse.json({message:"لو الحساب مؤهل للاسترجاع، هتوصلك رسالة بالبريد."},{status:202,...noStore});
 export async function POST(req:Request){
- if(!isSameOrigin(req)||!req.headers.get("content-type")?.startsWith("application/json"))return NextResponse.json({error:"طلب غير صالح"},{status:403});
+ if(!isSameOrigin(req)||!req.headers.get("content-type")?.startsWith("application/json"))return NextResponse.json({error:"طلب غير صالح"},{status:403,...noStore});
  const base=authOrigin();
- if(!emailTransportConfigured()||!base)return NextResponse.json({error:"استرجاع كلمة المرور غير مفعّل في البيئة الحالية."},{status:503});
- const v=z.object({email:z.string().trim().email().max(255)}).safeParse(await boundedJson(req));if(!v.success)return NextResponse.json({error:"راجع البريد."},{status:400});const email=v.data.email.toLowerCase();
+ if(!emailTransportConfigured()||!base)return NextResponse.json({error:"استرجاع كلمة المرور غير مفعّل في البيئة الحالية."},{status:503,...noStore});
+ const v=z.object({email:z.string().trim().email().max(255)}).safeParse(await boundedJson(req));if(!v.success)return NextResponse.json({error:"راجع البريد."},{status:400,...noStore});const email=v.data.email.toLowerCase();
  try{
  if(!(await reserveRate("reset:global",30))||!(await reserveRate(privateScope("reset:email",email),3)))return accepted();
  // Only accounts created by our email-proof flow. Never grant an unverified legacy/admin account password reset.

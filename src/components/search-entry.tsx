@@ -4,7 +4,7 @@ import {useEnglish,useText} from "@/components/language";
 import {useEffect,useRef,useState} from 'react';
 import {ArrowUpLeft,Search,SlidersHorizontal,X} from 'lucide-react';
 
-export function SearchEntry({value,change,run,disabled,busy,home}:{value:string;change:(text:string)=>void;run:()=>void;disabled:boolean;busy:boolean;home:boolean}){
+export function SearchEntry({value,change,run,disabled,busy,home,onPickPart}:{value:string;change:(text:string)=>void;run:()=>void;disabled:boolean;busy:boolean;home:boolean;onPickPart?:(part:string,category:string)=>void}){
   const t=useText(),en=useEnglish();
 
  const [guide,setGuide]=useState(false);
@@ -59,7 +59,11 @@ export function SearchEntry({value,change,run,disabled,busy,home}:{value:string;
     <button type="button" aria-expanded={guide} onClick={()=>setGuide(!guide)} className="rounded-lg px-3 py-2 text-sm font-bold text-teal-800 hover:bg-teal-50">
       {guide?(en?'Close guide':'اقفل الدليل'):(en?'Choose a filter by picture':'اختار الفلتر بالصورة')}
     </button>
-    {guide&&<FilterGuide choose={part=>fill(part+' ')}/>}
+    {guide&&<FilterGuide choose={(part,cat)=>{
+      setGuide(false);
+      if(onPickPart){onPickPart(part,cat);}
+      else{fill(part+' ');}
+    }}/>}
   </div>}
   {home&&!guide&&!open&&<div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-sm">
    <span className="inline-flex items-center gap-1.5 text-slate-500"><SlidersHorizontal size={15}/> {t("جرّب")}</span>

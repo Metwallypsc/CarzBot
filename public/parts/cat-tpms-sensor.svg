@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e9eef2"/>
+    </radialGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="stem" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="50%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <g filter="url(#shadow)">
+    <!-- Signal waves -->
+    <path d="M276 92 A38 38 0 0 1 298 124" stroke="#0d9488" stroke-width="4" stroke-linecap="round"/>
+    <path d="M292 76 A56 56 0 0 1 320 122" stroke="#0d9488" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+    <path d="M308 60 A74 74 0 0 1 342 120" stroke="#0d9488" stroke-width="4" stroke-linecap="round" opacity="0.35"/>
+    <!-- Sensor housing -->
+    <rect x="136" y="138" width="154" height="84" rx="16" fill="url(#body)" stroke="#475569" stroke-width="2"/>
+    <rect x="152" y="154" width="122" height="52" rx="9" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+    <text x="213" y="186" text-anchor="middle" fill="#5eead4" font-family="system-ui,sans-serif" font-size="18" font-weight="800" letter-spacing="1">433 MHz</text>
+    <!-- Alloy valve stem angled -->
+    <g transform="rotate(-35 142 150)">
+      <rect x="74" y="139" width="76" height="22" rx="4" fill="url(#stem)" stroke="#475569" stroke-width="1.5"/>
+      <rect x="108" y="133" width="16" height="34" rx="3" fill="#64748b" stroke="#334155" stroke-width="1.5"/>
+      <rect x="60" y="141" width="16" height="18" rx="3" fill="#1e293b"/>
+    </g>
+  </g>
+</svg>

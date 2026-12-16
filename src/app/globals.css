@@ -137,12 +137,22 @@ main:has(.cb-hero) {
               linear-gradient(to bottom, white 5%, #f8fbfb 70%, white);
 }
 .cb-hero { isolation: isolate; }
-.cb-search { box-shadow: 0 16px 52px -16px #10483e26, 0 2px 8px #0d43360a; transition: border-color .18s,box-shadow .18s; }
-.cb-search:focus-within { border-color:#0f766e; box-shadow:0 0 0 4px #0f766e13, 0 14px 46px -15px #10483e35; }
+.cb-search { box-shadow: 0 16px 52px -16px #10483e26, 0 2px 8px #0d43360a; transition: border-color .18s, box-shadow .18s, transform .18s; }
+.cb-search:focus-within { border-color:#0f766e; box-shadow:0 0 0 4px #0f766e16, 0 18px 48px -15px #10483e38; }
 .cb-result { box-shadow: 0 6px 25px -12px #122e3d25; }
+.cb-card { transition: transform .2s cubic-bezier(.22,1,.36,1), box-shadow .2s ease, border-color .2s ease; }
+.cb-card:hover { transform: translateY(-2px); box-shadow: 0 14px 32px -14px #0f3d3728; }
+.cb-pill { transition: transform .15s cubic-bezier(.22,1,.36,1), background-color .15s ease, border-color .15s ease, color .15s ease; }
+.cb-pill:active { transform: scale(.96); }
 @media (prefers-reduced-motion:no-preference) {
- .cb-hero { animation: cb-enter .4s ease-out both; }
- @keyframes cb-enter { from {opacity:.25;translate:0 7px} to {opacity:1;translate:none} }
+ .cb-hero { animation: cb-enter .45s cubic-bezier(.22,1,.36,1) both; }
+ .cb-fade-up { animation: cb-fade-up .35s cubic-bezier(.22,1,.36,1) both; }
+ .cb-pop { animation: cb-pop .24s cubic-bezier(.34,1.56,.64,1) both; }
+ .cb-float { animation: cb-float 7s ease-in-out infinite; }
+ @keyframes cb-enter { from {opacity:.2;translate:0 10px} to {opacity:1;translate:none} }
+ @keyframes cb-fade-up { from {opacity:0;translate:0 12px} to {opacity:1;translate:none} }
+ @keyframes cb-pop { from {opacity:.6;scale:.92} to {opacity:1;scale:1} }
+ @keyframes cb-float { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
 }
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { animation-duration:.01ms!important; transition-duration:.01ms!important; }

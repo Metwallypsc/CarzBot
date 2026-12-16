@@ -10,10 +10,12 @@ type Props={vehicle:VehicleInfo; year:number|null; oil:boolean; requested?:numbe
 
 export function ModelPhoto({photo,label}:{photo:NonNullable<VehicleInfo['photo']>;label:string}){
   const t=useText();
-  return (<figure className="w-full max-w-full sm:w-36 text-center text-[11px] leading-5 text-slate-600">
-        <ZoomPhoto credit={photo.author+' · '+photo.license} src={photo.src} alt={t("صورة توضيحية لموديل ")+label} width={144} height={96} className="mx-auto h-20 sm:h-24 w-full rounded-lg object-contain" />
-        <figcaption>{t("صورة للموديل فقط")} {' '}
-          <span dir="ltr" className="ms-1 inline-block"><a href={photo.source} target="_blank" rel="noreferrer" className="underline">{photo.author}</a> · <a href={photo.licenseUrl} target="_blank" rel="noreferrer" className="underline whitespace-nowrap">{photo.license}</a></span>
+  return (<figure className="w-full max-w-full sm:w-52 shrink-0 text-center text-[11px] leading-4 text-slate-500">
+        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+          <ZoomPhoto credit={photo.author+' · '+photo.license} src={photo.src} alt={t("صورة توضيحية لموديل ")+label} width={208} height={132} className="mx-auto h-32 w-full object-cover" />
+        </div>
+        <figcaption className="mt-1 truncate" dir="ltr">
+          <a href={photo.source} target="_blank" rel="noreferrer" className="underline">{photo.author}</a> · <a href={photo.licenseUrl} target="_blank" rel="noreferrer" className="underline whitespace-nowrap">{photo.license}</a>
         </figcaption>
       </figure>);
 }
@@ -26,47 +28,33 @@ export function VehicleContext({vehicle,year,oil,onYear,requested=[]}:Props){
   const label=vehicleLabel(brand,model);
   const coverage=vehicle.catalogYears??[];
   const suggested=requested.length>1?requested:chooseYear?filterYears:coverage.map(x=>x.year);
-  const sameYear=coverage.find(x=>x.year===year);
   return (
-    <aside aria-label={t("بيانات العربية")} className="flex flex-wrap items-center gap-4 rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5">
+    <aside aria-label={t("بيانات العربية")} className="flex flex-col items-center gap-4 rounded-3xl border border-slate-200 bg-white p-4 shadow-xs sm:flex-row sm:p-5">
       {photo&&<ModelPhoto photo={photo} label={label}/>}
-      <div className="min-w-0 flex-[1_1_195px] space-y-2 text-sm">
-        <div className="flex flex-wrap items-center justify-between gap-3"><p><bdi className="block text-lg font-extrabold text-slate-950">{label}</bdi>{parent&&<span className="text-xs text-slate-600"> <bdi>{parent}</bdi></span>}</p>
-        <YearPicker id="filter-year" vehicle={label} value={year} onChange={onYear} choices={suggested}/>
-        </div>
-        {coverage.length>0&&requested.length<2&&<div className="space-y-2 border-t border-slate-200 pt-3">
-          <p className="text-xs font-semibold text-teal-950">
-            {en?'Parts listed by year · all engines':'قطع مسجلة حسب السنة · كل المحركات'}
-          </p>
-          <div className="flex flex-wrap gap-1.5">
-            {coverage.slice(0,10).map(item=><button key={item.year} type="button"
-              aria-pressed={item.year===year} disabled={!onYear||item.year===year}
-              onClick={()=>onYear?.(item.year)}
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-teal-900/15 bg-white px-2.5 text-sm font-bold text-teal-950 enabled:hover:border-teal-700 focus-visible:ring-2 focus-visible:ring-teal-600 aria-pressed:bg-teal-900 aria-pressed:text-white">
-              {item.year}<span className="rounded-md bg-teal-50 px-1.5 text-xs text-teal-900">{item.products}</span>
-            </button>)}
+      <div className="min-w-0 flex-1 space-y-2 text-center text-sm sm:text-start">
+        <div className="flex flex-wrap items-center justify-center gap-3 sm:justify-between">
+          <div>
+            <p className="text-xs font-bold text-teal-800">{en?'Your Vehicle':'العربية المختارة'}</p>
+            <p className="mt-0.5 text-xl font-black text-slate-950"><bdi dir="ltr">{label}{year ? ` ${year}` : ''}</bdi></p>
+            {parent&&<span className="text-xs text-slate-500"><bdi>{parent}</bdi></span>}
           </div>
-          {!!year&&!sameYear&&<p className="text-xs text-amber-900">
-            {en?'No dated catalog listing for this year.':'مفيش قطع مسجلة بتاريخ للسنة دي.'}
-          </p>}
-        </div>}
-        {!!vehicle.providers?.length&&<p className="text-xs leading-5 text-slate-600">
-          {en?'Check the year and engine before choosing a part.':'راجع سنة الصنع ونوع المحرك قبل اختيار القطعة.'}
-        </p>}
-        {!!vehicle.providers?.length&&!!year&&<form action={changeSavedModel}>
+          <YearPicker id="filter-year" vehicle={label} value={year} onChange={onYear} choices={suggested}/>
+        </div>
+        {requested.length>1&&(
+          <div className="pt-1">
+            <p className="text-xs font-bold text-teal-950">{en?'Choose one year to check the parts':'اختار سنة واحدة علشان نراجع القطع'}</p>
+            <div className="mt-2 flex flex-wrap justify-center gap-2 sm:justify-start">
+              {requested.map(y=><button type="button" key={y} disabled={!onYear} onClick={()=>onYear?.(y)} className="rounded-xl border bg-slate-50 px-3.5 py-1.5 text-xs font-bold text-teal-900 hover:bg-teal-50">{y}</button>)}
+            </div>
+          </div>
+        )}
+        {!!vehicle.providers?.length&&!!year&&<form action={changeSavedModel} className="pt-1">
           <input type="hidden" name="brand" value={brand}/><input type="hidden" name="model" value={model}/><input type="hidden" name="year" value={year}/>
-          <button className="rounded-lg border bg-white px-3 py-2 text-xs font-bold text-teal-900">{en?'Save vehicle':'حفظ العربية في حسابي'}</button>
+          <button className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-teal-900 hover:bg-teal-50">{en?'Save vehicle':'حفظ العربية في حسابي'}</button>
         </form>}
-        {requested.length>1?<div className="mt-3"><p className="text-sm font-bold text-teal-950">{en?'Choose one year to check the parts':'اختار سنة واحدة علشان نراجع القطع'}</p>
-          <div className="mt-2 flex flex-wrap gap-2">{requested.map(y=><button type="button" key={y} disabled={!onYear} onClick={()=>onYear?.(y)} className="rounded-lg border bg-white px-4 py-2 font-bold text-teal-900">{y}</button>)}</div>
-        </div>:chooseYear?<p className="text-xs text-teal-900">{t("اختر سنة الموديل لعرض أرقام الفلاتر المسجلة في بيانات المجتمع")}</p>:!year&&<p className="text-xs text-teal-900">{en?'Choose your year to narrow the results. Parts may change between model years.':'حدّد سنة الموديل علشان نضيّق النتائج. القطع ممكن تختلف من سنة للتانية.'}</p>}
-        {vehicle.groupBrands&&vehicle.groupBrands.length>1&&<details className="text-xs leading-6 text-slate-600">
-          <summary className="cursor-pointer font-semibold text-teal-800">{en?'Brands in this group':'ماركات في نفس المجموعة'}</summary>
-          <p dir="ltr">{vehicle.groupBrands.join(' · ')}</p>
-          <p>{en?'Brands in one group can use different parts. Check the part number below.':'ماركات نفس المجموعة ممكن تستخدم قطع مختلفة. راجع رقم القطعة.'}</p>
-        </details>}
-        {(years.length>0||generations.length>0||history.length>0)&&<details className="text-xs leading-6 text-slate-600">
-          <summary className="cursor-pointer font-semibold text-teal-800">{t("سنوات الموديل والمحركات في المصادر")}</summary>
+        {(years.length>0||generations.length>0||history.length>0||(vehicle.groupBrands&&vehicle.groupBrands.length>1))&&<details className="pt-1 text-start text-xs leading-6 text-slate-500">
+          <summary className="cursor-pointer font-semibold text-teal-800">{en?'Model years & technical details':'تفاصيل إضافية عن الموديل'}</summary>
+          {vehicle.groupBrands&&vehicle.groupBrands.length>1&&<p className="mt-2" dir="ltr">{vehicle.groupBrands.join(' · ')}</p>}
           {(['Egypt','vPIC','NRCan'] as const).map(origin=>{
             const links=years.filter(y=>y.origin===origin);
             if(!links.length)return null;
@@ -89,7 +77,6 @@ export function VehicleContext({vehicle,year,oil,onYear,requested=[]}:Props){
             <ul dir="ltr" className="max-h-44 overflow-y-auto text-left">{generations.map((g,i)=><li key={i}>{g.generation} · {g.start}–{g.end??'?'} · {g.label}</li>)}</ul>
             <p dir="ltr"><a href="https://github.com/gor3a/vehicle-makes-models" target="_blank" rel="noreferrer" className="underline">vehicle-makes-models · autoevolution.com</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noreferrer" className="underline">ODbL 1.0</a></p>
           </>}
-          <p className="mt-2">{t("السنوات دي تخص المصدر أو الجيل. توافر المحرك في مصر وتوافق القطعة محتاجين مراجعة منفصلة.")}</p>
         </details>}
       </div>
     </aside>

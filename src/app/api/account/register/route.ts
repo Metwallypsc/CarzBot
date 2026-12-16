@@ -9,13 +9,14 @@ import bcrypt from "bcryptjs";
 import { sqlClient } from "@/db";
 import { emailTransportConfigured, sendAccountEmail } from "@/lib/email";
 const schema=z.object({email:z.string().trim().email().max(255),name:z.string().trim().min(1).max(100)});
-const accepted=()=>NextResponse.json({message:"لو البريد صالح ومتاح، هتوصلك رسالة لتأكيد الحساب."},{status:202});
+const noStore={headers:{"Cache-Control":"no-store"}};
+const accepted=()=>NextResponse.json({message:"لو البريد صالح ومتاح، هتوصلك رسالة لتأكيد الحساب."},{status:202,...noStore});
 export async function POST(req:Request){
- if(!isSameOrigin(req) || !req.headers.get("content-type")?.startsWith("application/json"))return NextResponse.json({error:"طلب غير صالح"},{status:403});
+ if(!isSameOrigin(req) || !req.headers.get("content-type")?.startsWith("application/json"))return NextResponse.json({error:"طلب غير صالح"},{status:403,...noStore});
  const base=authOrigin();
- if(!emailTransportConfigured()||!base)return NextResponse.json({error:"التسجيل بالبريد غير مفعّل حاليًا."},{status:503});
+ if(!emailTransportConfigured()||!base)return NextResponse.json({error:"التسجيل بالبريد غير مفعّل حاليًا."},{status:503,...noStore});
  const parsed=schema.safeParse(await boundedJson(req));
- if(!parsed.success)return NextResponse.json({error:"راجع البيانات."},{status:400});
+ if(!parsed.success)return NextResponse.json({error:"راجع البيانات."},{status:400,...noStore});
  const {name}=parsed.data;const email=parsed.data.email.toLowerCase();
  try{
   // Global and per-address budgets cap outgoing email and hashing; no spoofable IP headers.
@@ -34,5 +35,5 @@ export async function POST(req:Request){
   const sent=await sendAccountEmail({to:email,subject:"Confirm your CarzBot account",text:`Only confirm if you requested this account. ${url.toString()}`});
   if(!sent){await sqlClient`DELETE FROM signup_tokens WHERE token_hash=${hash}`;console.warn("Registration delivery failed");}
   return accepted();
- }catch{return NextResponse.json({error:"تعذر التسجيل مؤقتًا."},{status:503});}
+ }catch{return NextResponse.json({error:"تعذر التسجيل مؤقتًا."},{status:503,...noStore});}
 }

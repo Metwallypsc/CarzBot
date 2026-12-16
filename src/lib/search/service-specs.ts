@@ -98,7 +98,9 @@ export function serviceSpecs(intent:Intent):ServiceSpec[]{
      t.side||t.positions?.length||t.year&&t.year<earliest[t.model])return [];
   const key=t.model;
   if(key.startsWith('bolden ')&&t.year&&t.year<2024)return [];
-  const model=key.toUpperCase().replace('PRO','Pro').replace('PLUS','Plus');
+  const model=key.startsWith('bolden ')
+    ?'Bolden '+key.slice(7).replace(/\boff road\b/,'Off-Road').replace(/\b([a-z])([a-z0-9]*)/g,(_,a,b)=>a.toUpperCase()+b)
+    :key.toUpperCase().replace('PRO','Pro').replace('PLUS','Plus');
   const specs=(manuals[key]??[]).filter(s=>!intent.category||s.category===intent.category);
   const range=diagnostics[key];
   if(range&&(!intent.category||intent.category==='tpms_sensor')&&

@@ -1,5 +1,5 @@
 import {serviceSpecs} from '../src/lib/search/service-specs.ts';
-import {trustedOrigin,authOrigin,localMail} from '../src/lib/auth-config.ts';
+import {trustedOrigin,authOrigin,localMail,googleConfigured,emailTransportConfigured} from '../src/lib/auth-config.ts';
 import assert from "node:assert/strict";
 import {parseSearch,scopeMatches} from "../src/lib/search/intent.ts";
 
@@ -53,7 +53,13 @@ assert.ok(!trustedOrigin(proxied('http://carzbot.vercel.app'),hosted));
 assert.equal(localMail(hosted),null);
 assert.equal(authOrigin({...hosted,AUTH_URL:'http://localhost:3000'}),null);
 assert.equal(authOrigin({...hosted,VERCEL_ENV:'preview',VERCEL_URL:'preview.invalid'}),null);
-console.log('PASS canonical HTTPS proxy origin, foreign host rejection and hosted mail isolation');
+const prodBase={VERCEL:'1',VERCEL_ENV:'production',AUTH_URL:'https://carzbot.vercel.app',AUTH_SECRET:'x'.repeat(32)};
+assert.equal(googleConfigured(prodBase),false);
+assert.equal(googleConfigured({...prodBase,GOOGLE_OAUTH_READY:'true',AUTH_GOOGLE_ID:'cid',AUTH_GOOGLE_SECRET:'csec'}),true);
+assert.equal(emailTransportConfigured(prodBase),false);
+assert.equal(emailTransportConfigured({...prodBase,RESEND_API_KEY:'re_123',SIGNUP_FROM:'CarzBot <no-reply@carzbot.example>'}),true);
+assert.equal(emailTransportConfigured({...prodBase,SMTP_HOST:'127.0.0.1',RESEND_API_KEY:'re_123',SIGNUP_FROM:'CarzBot <no-reply@carzbot.example>'}),false);
+console.log('PASS canonical HTTPS proxy origin, foreign host rejection, Google OAuth and hosted mail config gates');
 const mg5={brand:'MG',model:'MG5',production_from:'2020-11'};
 for(const q of ['MG5 1.5L air filter 2022','فلتر هوا ام جي ٥ ٢٠٢٢ موتور ١٥٠٠','MG 5 air filter 1500cc 2022']){
  const intent=parseSearch(q,family);
@@ -178,3 +184,14 @@ assert.deepEqual(regionalEngine('VGV U70 Pro Plus 2025 engine').map(r=>[r.market
 assert.deepEqual(regionalEngine('VGV Bolden S9 engine 140 kW'),[]);
 assert.deepEqual(regionalEngine('VGV Bolden S6 engine').map(r=>r.code),['WP2HQ190E61']);
 assert.deepEqual(regionalEngine('VGV U70 Plus 2026 engine').map(r=>r.market),['RU']);
+
+assert.equal(vgvQuery('VGV U70 Pro 1499 cc oil filter').engineHint,'1.5');
+assert.equal(vgvQuery('VGV U70 Pro موتور 1499 cc oil filter').engineHint,'1.5');
+assert.equal(vgvQuery('VGV U75 Plus 1967 cc turbo oil filter').engineHint,'2.0t');
+assert.equal(vgvQuery('VGV U70 Pro 2024 oil filter').year,2024);
+assert.equal(vgvQuery('VGV U70 Pro 2024 oil filter').engineHint,null);
+const boldenSpec=serviceSpecs(parseSearch('VGV Bolden Off-Road 2025 tyre',[{brand:'VGV',model:'Bolden Off-Road'}]));
+assert.equal(boldenSpec[0]?.model,'Bolden Off-Road');
+const boldenS6Spec=serviceSpecs(parseSearch('VGV Bolden S6 2025 gearbox',[{brand:'VGV',model:'Bolden S6'}]));
+assert.equal(boldenS6Spec[0]?.model,'Bolden S6');
+console.log('PASS exact-cc displacement parsing and Bolden service spec labels');

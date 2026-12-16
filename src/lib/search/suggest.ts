@@ -8,6 +8,7 @@ import {modelDirectory} from './discovery';
 import {CATEGORY,catalogNames,canonicalBrand,modelForMake,knownBrands,knownModels,norm} from './intent';
 import {trustarListings} from './trustar';
 import {previewProducts} from './local-preview';
+import {familyVehicleNames} from './families';
 type Entry={label:string;terms:string[];priority:number};
 type Registry=Awaited<ReturnType<typeof registry>>;
 let index:{catalog:ActiveCatalog;directory:Registry;items:Entry[]}|undefined;
@@ -34,8 +35,9 @@ function entries(catalog:ActiveCatalog,directory:Registry){
   const make=branded.get(canonicalBrand(brand))??[];
   add(name,[model,short,...aliases,...make.flatMap(b=>[b+' '+model,...aliases.map(a=>b+' '+a)])],priority);
  }
+ for(const v of familyVehicleNames())vehicle(v.brand,v.model,1);
  for(const v of catalogNames(catalog.vehicles))vehicle(v.brand,v.model==='Dasheng / Dashing'?'Dashing':v.model,1);
- for(const p of [...previewProducts(),...trustarListings()])for(const f of p.fitments)vehicle(String(f.brand??''),String(f.model??''),1);
+ for(const p of [...previewProducts(catalog.sha===null&&process.env.VERCEL!=='1'),...trustarListings()])for(const f of p.fitments)vehicle(String(f.brand??''),String(f.model??''),1);
  for(const v of catalog.registered)vehicle(v.brand,v.model,1);
  for(const v of directory.models)vehicle(v.brand,v.model,v.providers.includes('mg_egypt')?2:3);
  for(const v of modelDirectory())vehicle(v.brand,v.model,2);
@@ -54,8 +56,14 @@ function near(a:string,b:string){
 // Recheck publication and administrator edits before reusing the index.
 let refreshing:Promise<Entry[]>|undefined;
 async function suggestionDirectory(){
- return refreshing??=Promise.all([activeCatalog(sqlClient,true,index?.catalog.sha),registry()]).then(([catalog,directory])=>{
-   if(index?.catalog.sha===catalog.sha){
+ return refreshing??=Promise.all([
+   activeCatalog(sqlClient,true,index?.catalog.sha).catch(e=>{
+     if(process.env.VERCEL==='1')throw e;
+     return {sha:null,vehicles:[],registered:[]} as ActiveCatalog;
+   }),
+   registry()
+ ]).then(([catalog,directory])=>{
+   if(index?.catalog.sha===catalog.sha&&catalog.sha!==null){
      if(index.directory===directory&&JSON.stringify(index.catalog.registered)===JSON.stringify(catalog.registered))return index.items;
      catalog.vehicles=index.catalog.vehicles;
    }

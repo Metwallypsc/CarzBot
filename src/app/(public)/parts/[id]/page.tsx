@@ -5,6 +5,9 @@ import {numberLinks} from "@/lib/search/connections";
 import {trustarListings,trustarProduct} from "@/lib/search/trustar";
 import {previewProducts} from "@/lib/search/local-preview";
 import {PartPhoto} from "@/components/part-photo";
+import {PartVisual} from "@/components/part-visual";
+import {FamilyPartCard} from "@/components/family-part-card";
+import {getFamilyPartById} from "@/lib/search/families";
 import {relatedReferences,hiddenResearchCategory,researchWarning} from "@/lib/search/research-preview";
 import {CATEGORY} from "@/lib/search/intent";
 import {savePart} from "@/lib/actions/bookmarks";
@@ -15,6 +18,23 @@ export default async function PartPage({params}:{params:Promise<{id:string}>}){
   const t=await getText();
 
  let id:string;try{id=decodeURIComponent((await params).id);}catch{notFound();}
+ if(id.startsWith("vgv:")){
+   const found=getFamilyPartById(id);
+   if(!found)notFound();
+   const en=await getEnglish();
+   const {family,part}=found;
+   const primaryModel=family.models.find(m=>part.vgvModels.includes(m.slug)&&m.photo)??family.models.find(m=>part.vgvModels.includes(m.slug))??null;
+   return <section className="mx-auto w-full max-w-4xl space-y-5 px-5 py-8">
+     <div className="flex flex-wrap items-center justify-between gap-3">
+       <Link href="/families/vgv" className="text-sm font-bold text-teal-900 underline">{en?"← Back to Sinotruk VGV":"العودة لعائلة VGV →"}</Link>
+       <div className="flex flex-wrap items-center gap-3">
+         <form action={savePart}><input type="hidden" name="productId" value={part.id}/><button className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50">{t("حفظ القطعة في حسابي")}</button></form>
+         <Link href="/search" className="text-sm font-bold text-slate-600 underline">{t("بحث جديد")}</Link>
+       </div>
+     </div>
+     <FamilyPartCard part={part} detail carPhoto={primaryModel?.photo??null} carLabel={primaryModel?.name}/>
+   </section>;
+ }
  if(id.startsWith("research:")){
    const products=previewProducts();
    const part=id.startsWith("research:trustar:")?trustarProduct(id.slice("research:trustar:".length)):products.find(p=>`research:${p.id}`===id||p.aliases?.includes(id.slice(9)));
@@ -73,7 +93,7 @@ export default async function PartPage({params}:{params:Promise<{id:string}>}){
  }
  const en=await getEnglish();
  const rows=await catalogDetail(id);if(!rows.length)notFound();const p=rows[0];const related=await sharedReferences(p.id);
- return <section className="mx-auto w-full max-w-4xl space-y-6 px-5 py-10"><Link href="/" className="text-sm underline">{t("العودة للبحث")}</Link><header className="rounded-xl border p-6"><p className="text-sm text-amber-900">{en?"Manufacturer listing · Fit unconfirmed":"مرجع من كتالوج الشركة · التركيب غير مؤكد"}</p><h1 className="mt-2 break-words text-3xl font-bold">{t(CATEGORY[p.category]?.label??p.category)}</h1><p className="mt-2" dir="auto">{p.manufacturer}</p><p className="mt-2"><bdi className="rounded-lg bg-teal-900 px-3 py-1 font-bold text-white">{p.mpn}</bdi></p><p className="mt-3 text-muted-foreground">{t("رقم المنتج لدى الشركة المصنعة. راجع كل تطبيق وشروطه قبل اختيار القطعة.")}</p><form className="mt-4" action={savePart}><input type="hidden" name="productId" value={p.id}/><button className="rounded-lg border px-4 py-2">{t("حفظ القطعة في حسابي")}</button></form></header>
+ return <section className="mx-auto w-full max-w-4xl space-y-6 px-5 py-10"><Link href="/" className="text-sm underline">{t("العودة للبحث")}</Link><header className="flex flex-col gap-4 rounded-xl border p-6 sm:flex-row sm:items-start"><PartVisual category={p.category} label={t(CATEGORY[p.category]?.label??p.category)} size="md"/><div className="min-w-0 flex-1"><p className="text-sm text-amber-900">{en?"Manufacturer listing · Fit unconfirmed":"مرجع من كتالوج الشركة · التركيب غير مؤكد"}</p><h1 className="mt-2 break-words text-3xl font-bold">{t(CATEGORY[p.category]?.label??p.category)}</h1><p className="mt-2" dir="auto">{p.manufacturer}</p><p className="mt-2"><bdi className="rounded-lg bg-teal-900 px-3 py-1 font-bold text-white">{p.mpn}</bdi></p><p className="mt-3 text-muted-foreground">{t("رقم المنتج لدى الشركة المصنعة. راجع كل تطبيق وشروطه قبل اختيار القطعة.")}</p><form className="mt-4" action={savePart}><input type="hidden" name="productId" value={p.id}/><button className="rounded-lg border px-4 py-2">{t("حفظ القطعة في حسابي")}</button></form></div></header>
  {String(p.claim.model_codes).includes('YZ6480YRJB2Z')&&<p className="text-sm font-semibold text-amber-950">{en?'Page 235 prints YZ6480YRJB2Z. Another table prints YZ6480YFJB2Z. Check with the dealer.':'صفحة ٢٣٥ تذكر YZ6480YRJB2Z وجدول آخر يذكر YZ6480YFJB2Z. راجع اختلاف الكود مع الوكيل.'}</p>}
  {p.claim.evidence_level==='regional_model'&&<p className="rounded-xl bg-amber-50 p-4 text-sm leading-6 text-amber-950">{en?'VGV Russia lists this number by model only. No year or engine is given. Verify the original number, VIN and exact position with a qualified workshop before purchase.':'كتالوج VGV روسيا بيذكر الرقم للموديل من غير سنة أو محرك. طابق رقم القطعة الأصلي والشاسيه ومكان القطعة مع مركز متخصص قبل الشراء.'}</p>}
  {(["fitment","oe_reference"] as const).map(kind=><section key={kind} className="space-y-3"><h2 className="text-xl font-bold">{kind==="fitment"?t("تطبيقات الكتالوج المراجعة"):t("الأرقام المرجعية المراجعة")}</h2>{!rows.slice(0,500).some(r=>r.kind===kind)&&<p>{t("لا تتوفر سجلات من هذا النوع.")}</p>}{rows.slice(0,500).filter(r=>r.kind===kind).map((r,i)=><article key={i} className="rounded-xl border p-4"><p className="break-words" dir="ltr">{[r.claim.brand,r.claim.model,r.claim.generation,r.claim.model_codes,r.claim.engine_code,r.claim.model_year,r.claim.production_from ? String(r.claim.production_from)+" – "+(r.claim.production_to||"?") : null,r.claim.issuer,r.claim.oe_number,r.claim.qualifier,r.claim.position].filter(Boolean).map(String).join(" · ")}</p><p className="mt-2 text-sm">{r.egyptVariant==="unknown"?(en?"Egyptian specification unconfirmed. Check the engine and build date.":"المواصفات المصرية غير مؤكدة. راجع كود المحرك وتاريخ الإنتاج."):r.egyptVariant}</p><p className="mt-1 text-sm text-muted-foreground">{kind==="oe_reference"?t("المرجع المشترك لا يثبت قابلية الاستبدال المباشر."):t("التوافق مقيد بالتكوين والفترة المذكورين.")}</p>{r.source&&<a className="mt-2 inline-block text-sm underline" href={r.source} target="_blank" rel="noopener noreferrer">{t("المصدر الفني")}</a>}</article>)}</section>)}{rows.length>500&&<p>{t("تم عرض أول 500 سجل. يلزم تضييق البحث للقطعة ذات التطبيقات الكثيرة.")}</p>}

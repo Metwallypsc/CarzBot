@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e9eef2"/>
+    </radialGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f1f5f9"/>
+      <stop offset="45%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="belt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="50%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <g filter="url(#shadow)">
+    <!-- Belt continuous serpentine loop -->
+    <path d="M98 118 C64 118 64 196 108 206 L256 226 C318 232 338 172 308 124 L244 74 C216 54 180 62 162 88 L128 112 Z"
+          stroke="url(#belt)" stroke-width="22" stroke-linejoin="round" fill="none"/>
+    <!-- Poly-V inner ribs -->
+    <path d="M100 118 C72 118 72 192 110 202 L254 222 C310 228 328 174 302 128 L240 80 C216 62 184 68 168 92 L130 114 Z"
+          stroke="#475569" stroke-width="2.5" stroke-dasharray="5 3" fill="none"/>
+    <!-- Large crank pulley -->
+    <circle cx="272" cy="172" r="46" fill="url(#metal)" stroke="#334155" stroke-width="3"/>
+    <circle cx="272" cy="172" r="32" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+    <circle cx="272" cy="172" r="14" fill="#334155"/>
+    <circle cx="272" cy="172" r="6" fill="#e2e8f0"/>
+    <!-- Tensioner pulley -->
+    <circle cx="212" cy="96" r="26" fill="url(#metal)" stroke="#334155" stroke-width="2.5"/>
+    <circle cx="212" cy="96" r="11" fill="#1e293b"/>
+    <circle cx="212" cy="96" r="4.5" fill="#cbd5e1"/>
+    <!-- Alternator pulley -->
+    <circle cx="106" cy="162" r="32" fill="url(#metal)" stroke="#334155" stroke-width="2.5"/>
+    <circle cx="106" cy="162" r="18" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5"/>
+    <circle cx="106" cy="162" r="8" fill="#1e293b"/>
+  </g>
+</svg>
