@@ -18,20 +18,87 @@ import { AlternativesTable, type AlternativeCarRow } from './alternatives-table'
 import { ModelPhoto, VehicleContext, VehicleChoices } from './vehicle-context';
 import Link from 'next/link';
 import { useMemo, useRef, useState } from 'react';
-import {ChevronDown, ChevronUp, Wrench} from 'lucide-react';
+import {AlertTriangle, ChevronDown, ChevronUp, PlugZap, Sparkles, Wrench, Zap} from 'lucide-react';
 import { CATEGORY, applicationPower, parseSearch, type Intent } from '@/lib/search/intent';
 import { familyVehicleNames } from '@/lib/search/families';
 import type { SearchHit } from '@/lib/search/research-preview';
 import type { ExternalEvidence } from '@/lib/search/external-parts';
 import type { CommunityGroup } from '@/lib/search/community';
 import type { FamilyPart, OwnerReport } from '@/lib/search/families/types';
+import type { EvSearchMatch } from '@/lib/search/ev';
 import { ResultFeedback, type Vote } from '@/components/result-feedback';
 
 export type ModelOption = { id: number; label: string };
 
 import { SearchEntry } from './search-entry';
 
-type CachedSearch = { votes?: Record<string, Vote>; query: string; hits: SearchHit[]; familyParts?: FamilyPart[]; ownerReports?: OwnerReport[]; intent: Intent | null; remaining: number | null; externalEvidence: ExternalEvidence[]; community: CommunityGroup[]; eventId: string | null };
+type CachedSearch = { votes?: Record<string, Vote>; query: string; hits: SearchHit[]; familyParts?: FamilyPart[]; ownerReports?: OwnerReport[]; evMatches?: EvSearchMatch[]; intent: Intent | null; remaining: number | null; externalEvidence: ExternalEvidence[]; community: CommunityGroup[]; eventId: string | null };
+
+const EV_GUIDE_CATEGORIES = new Set(['ev_dc_adapter', 'ev_ac_cable', 'ev_home_charger', 'hv_battery_filter']);
+
+function EvMatchCard({ item }: { item: EvSearchMatch }) {
+  const en = useEnglish();
+  return (
+    <article className="cb-card cb-fade-up min-w-0 rounded-3xl border border-emerald-200 bg-white p-5 shadow-xs sm:p-6">
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <div>
+          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-extrabold text-emerald-900 ring-1 ring-emerald-200">
+            <Zap size={12} aria-hidden />
+            {item.kind === 'vehicle_ev_guide'
+              ? en ? 'Egypt EV & Hybrid Profile' : 'ملف كهرباء وهايبرد مصر'
+              : en ? 'EV Charging / Verified EV Filter' : 'شحن وقطع السيارات الكهربائية'}
+          </span>
+          <h3 className="mt-2 text-xl font-black text-slate-950">{en ? item.titleEn : item.titleAr}</h3>
+        </div>
+        {item.portBadgeAr && (
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-3 py-1 text-xs font-extrabold text-teal-950 ring-1 ring-teal-200">
+            <PlugZap size={13} aria-hidden />
+            {en ? item.portBadgeEn : item.portBadgeAr}
+          </span>
+        )}
+      </div>
+
+      <p className="mt-2.5 text-sm leading-6 text-slate-700">{en ? item.subtitleEn : item.subtitleAr}</p>
+
+      {item.specs.length > 0 && (
+        <dl className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+          {item.specs.map(s => (
+            <div key={s.labelEn} className="rounded-2xl border border-slate-100 bg-slate-50/80 p-3">
+              <dt className="text-[11px] font-bold text-slate-500">{en ? s.labelEn : s.labelAr}</dt>
+              <dd className="mt-0.5 text-xs font-black text-slate-900" dir="ltr">{s.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+
+      {item.brands.length > 0 && (
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          {item.brands.map(b => (
+            <span key={b} dir="ltr" className="rounded-xl bg-teal-50 px-2.5 py-1 font-mono text-xs font-extrabold text-teal-950">
+              {b}
+            </span>
+          ))}
+        </div>
+      )}
+
+      {item.compatibleCars.length > 0 && (
+        <div className="mt-3">
+          <AlternativesTable rows={item.compatibleCars} initialLimit={6} />
+        </div>
+      )}
+
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-amber-50/80 px-3.5 py-2.5 text-xs leading-5 text-amber-950">
+        <p className="flex items-start gap-2">
+          <AlertTriangle size={14} className="mt-0.5 shrink-0 text-amber-700" aria-hidden />
+          <span>{en ? item.safetyNoteEn : item.safetyNoteAr}</span>
+        </p>
+        <Link href="/ev" className="shrink-0 font-extrabold text-teal-900 underline">
+          {en ? 'Open full EV Hub ↗' : 'دليل الكهرباء الكامل ↗'}
+        </Link>
+      </div>
+    </article>
+  );
+}
 
 const CLIENT_VEHICLES = familyVehicleNames();
 
@@ -262,6 +329,7 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
   const [hits, setHits] = useState<SearchHit[]>([]);
   const [familyParts, setFamilyParts] = useState<FamilyPart[]>([]);
   const [ownerReports, setOwnerReports] = useState<OwnerReport[]>([]);
+  const [evMatches, setEvMatches] = useState<EvSearchMatch[]>([]);
   const [familySystem, setFamilySystem] = useState('');
   const [community, setCommunity] = useState<CommunityGroup[]>([]);
   const [eventId, setEventId] = useState<string | null>(null);
@@ -296,6 +364,7 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
   const displayEvidence = showCached ? cached.externalEvidence : externalEvidence;
   const displayFamilyParts = showCached ? (cached.familyParts ?? []) : familyParts;
   const displayOwnerReports = showCached ? (cached.ownerReports ?? []) : ownerReports;
+  const displayEvMatches = showCached ? (cached.evMatches ?? []) : evMatches;
   const scopedFamilyParts = familySystem ? displayFamilyParts.filter(p => p.system === familySystem) : displayFamilyParts;
   const familySystems = [...new Set(displayFamilyParts.map(p => p.system))];
   const displayCommunity = showCached ? cached.community : community;
@@ -321,6 +390,7 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
     setHits([]);
     setFamilyParts([]);
     setOwnerReports([]);
+    setEvMatches([]);
     setError('');
   }
 
@@ -341,17 +411,18 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
         setHits([]);
         setFamilyParts([]);
         setOwnerReports([]);
+        setEvMatches([]);
         setError('');
         return;
       }
-      if (local.mode === 'part' && local.category && !local.brand && !local.model && !local.exactNumber && !local.compareWith && !local.hasUnknownTerms) {
+      if (local.mode === 'part' && local.category && !EV_GUIDE_CATEGORIES.has(local.category) && !local.brand && !local.model && !local.exactNumber && !local.compareWith && !local.hasUnknownTerms) {
         openLayer2(t(CATEGORY[local.category]?.label ?? text), local.category);
         return;
       }
     }
 
     setCacheDismissed(true); setGuidedFilter(false); setPendingPart(null);
-    setBusy(true); setError(''); setTerm(''); setHits([]); setFamilyParts([]); setOwnerReports([]); setFamilySystem(''); setCommunity([]); setEventId(null);
+    setBusy(true); setError(''); setTerm(''); setHits([]); setFamilyParts([]); setOwnerReports([]); setEvMatches([]); setFamilySystem(''); setCommunity([]); setEventId(null);
     setExternalEvidence([]); setIntent(null); setClarification(''); setEngineChoice(''); setSelectedPart('');
     try {
       if (pending.current?.text !== text) pending.current = { text, requestId: crypto.randomUUID() };
@@ -368,13 +439,14 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
         hits: data.hits ?? [],
         familyParts: data.familyParts ?? [],
         ownerReports: data.ownerReports ?? [],
+        evMatches: data.evMatches ?? [],
         externalEvidence: data.externalEvidence ?? [],
         community: data.community ?? [],
         intent: data.intent ?? null,
         remaining: typeof data.remaining === 'number' ? data.remaining : null,
         eventId: typeof data.eventId === 'string' ? data.eventId : null,
       };
-      setHits(next.hits); setFamilyParts(next.familyParts ?? []); setOwnerReports(next.ownerReports ?? []); setExternalEvidence(next.externalEvidence); setCommunity(next.community); setIntent(next.intent); setEventId(next.eventId); setTerm(text);
+      setHits(next.hits); setFamilyParts(next.familyParts ?? []); setOwnerReports(next.ownerReports ?? []); setEvMatches(next.evMatches ?? []); setExternalEvidence(next.externalEvidence); setCommunity(next.community); setIntent(next.intent); setEventId(next.eventId); setTerm(text);
       pending.current = null;
       if (!initialModelId) window.history.replaceState(null, '', `/search?q=${encodeURIComponent(text)}`);
     } catch (e) {
@@ -396,7 +468,7 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
   const specs=engineChoice||selectedPart?[]:displayIntent?.serviceSpecs??[];
   const leads=engineChoice?[]:(displayIntent?.supplierReferences??[]).filter(r=>!selectedPart||r.category===selectedPart);
   const engines=selectedPart?[]:(displayIntent?.engineRecords??[]).filter(r=>!chosenCode||r.code===chosenCode&&(!chosenPower||r.kw===Number(chosenPower)));
-  const noResults = !engines.length && !leads.length && !specs.length && !regional.length && !displayFamilyParts.length && !displayOwnerReports.length && !displayIntent?.chooseFilter && !activePendingPart && (displayIntent?.requestedYears?.length??0)<2 && !displayHits.length && !displayCommunity.length && !displayEvidence.length && !isLocked && !displayIntent?.clarification;
+  const noResults = !engines.length && !leads.length && !specs.length && !regional.length && !displayFamilyParts.length && !displayOwnerReports.length && !displayEvMatches.length && !displayIntent?.chooseFilter && !activePendingPart && (displayIntent?.requestedYears?.length??0)<2 && !displayHits.length && !displayCommunity.length && !displayEvidence.length && !isLocked && !displayIntent?.clarification;
 
   const refinement=[!displayIntent?.engineCode&&chosenCode,!displayIntent?.powerKw&&chosenPower&&chosenPower+' kW'].filter(Boolean).join(' ');
   const yearTerm=[displayTerm,refinement,selectedPart&&CATEGORY[selectedPart]?.label].filter(Boolean).join(' ');
@@ -462,7 +534,12 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
         />
       )}
 
-      {showHomeHero && <QuickCarFinder onSearch={text => void run(text)} />}
+      {showHomeHero && (
+        <QuickCarFinder
+          onSearch={text => void run(text)}
+          onPickPart={(part, cat) => openLayer2(part, cat)}
+        />
+      )}
 
       {effectiveRemaining !== null && !isLocked && <p className="mt-3 text-center text-xs text-slate-500">{t("المتبقي:")} {effectiveRemaining} {t("من 3 عمليات بحث مجانية")}</p>}
       {isLocked && (
@@ -481,6 +558,27 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
 
       {displayTerm && !activePendingPart && (
         <section className="mt-6 space-y-5" aria-live="polite">
+          {/* Smart Typo Recovery / Plain-Language Symptom Understanding Pill */}
+          {(displayIntent?.correctedTo || displayIntent?.symptomHint) && (
+            <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-teal-200 bg-teal-50/70 px-4 py-2.5 text-xs font-bold text-teal-950">
+              <Sparkles size={14} className="shrink-0 text-teal-700" aria-hidden />
+              {displayIntent.correctedTo && (
+                <span>
+                  {en
+                    ? `Understood your search as: "${displayIntent.correctedTo}"`
+                    : `فهمنا قصدك تلقائياً: «${displayIntent.correctedTo}»`}
+                </span>
+              )}
+              {displayIntent.symptomHint && (
+                <span>
+                  {en
+                    ? `Matched symptom to: ${displayIntent.symptomHint.labelEn}`
+                    : `القطعة المناسبة للوصف ده: ${displayIntent.symptomHint.labelAr}`}
+                </span>
+              )}
+            </div>
+          )}
+
           {/* 1. CAR PHOTO HERO CARD (Top of results — clean, visual, zero clutter!) */}
           {displayIntent?.vehicleInfo && (
             <VehicleContext
@@ -628,7 +726,27 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
               ) : (
                 <p className="mt-2 text-sm leading-7 text-slate-600">{displayIntent?.unresolvedVehicle ? t("اكتب اسم الماركة والموديل وسنة واحدة.") : t("جرّب كتابة اسم القطعة والموديل بشكل مختلف. ممكن تكون بيانات العربية لسه ناقصة عندنا.")}</p>
               )}
+              <div className="mt-4 flex flex-wrap gap-2 border-t border-slate-100 pt-4 text-xs">
+                <Link href="/families" className="rounded-xl bg-teal-50 px-3.5 py-2 font-extrabold text-teal-950 hover:bg-teal-100">
+                  {en ? 'Browse 10 Car Families →' : 'تصفح ١٠ عائلات سيارات ←'}
+                </Link>
+                <Link href="/ev" className="rounded-xl bg-emerald-50 px-3.5 py-2 font-extrabold text-emerald-950 hover:bg-emerald-100">
+                  {en ? 'Egypt EV & Hybrid Hub →' : 'دليل الكهرباء والهايبرد في مصر ←'}
+                </Link>
+                <Link href="/vin" className="rounded-xl bg-slate-100 px-3.5 py-2 font-extrabold text-slate-800 hover:bg-slate-200">
+                  {en ? 'VIN / OEM Lookup →' : 'فحص الشاسيه أو رقم القطعة ←'}
+                </Link>
+              </div>
             </div>
+          )}
+
+          {/* 1b. EGYPT EV & HYBRID GUIDE / ADAPTERS / FILTERS */}
+          {displayEvMatches.length > 0 && (
+            <section className="space-y-4" aria-label={en ? 'EV & Hybrid Matches' : 'نتائج الكهرباء والهايبرد'}>
+              {displayEvMatches.map(item => (
+                <EvMatchCard key={item.id} item={item} />
+              ))}
+            </section>
           )}
 
           {/* 2. SIMPLE FAMILY PART CARDS (Part Photo + Part Name + Simple 3-Column Alternatives Table) */}

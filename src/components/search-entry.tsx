@@ -22,7 +22,7 @@ export function SearchEntry({value,change,run,disabled,busy,home,onPickPart}:{va
       const data=await r.json();
       if(!ac.signal.aborted)setItems(data.items);
     }catch{/* Suggestions are optional. The form remains usable. */}
-  },175);
+  },100);
   return ()=>{clearTimeout(timer);ac.abort();};
  },[editing,value,disabled,en]);
  function close(){setEditing(false);setItems([]);setActive(-1);}

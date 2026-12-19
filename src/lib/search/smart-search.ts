@@ -7,7 +7,9 @@ import {addTrustarHits, trustarIdentifier, trustarListings} from './trustar';
 import { discoverNames, oilLeads, vehicleInfo, localPhoto } from './discovery';
 import {attachOffers} from './offers';
 import {registry,enrichVehicle,identityKey} from './registry';
-import { catalogNames, numberKey, parseIntent, parseSearch, type Intent, type RegionalReference } from './intent';
+import { catalogNames, CATEGORY, knownBrands, knownModels, norm, numberKey, parseIntent, parseSearch, type Intent, type RegionalReference, type VehicleName } from './intent';
+import { detectPlainSymptom, fuzzyCorrectQuery } from './fuzzy';
+import { evVehicleNames, searchEvGuide, type EvSearchMatch } from './ev';
 import {activeCatalog,catalogYears,publishedHits,type ActiveCatalog} from './release-search';
 import { researchHits, type SearchHit } from './research-preview';
 import { previewEnabled, previewVehicleNames, previewProducts } from './local-preview';
@@ -15,7 +17,37 @@ import { externalPartsProviders, searchExternalParts, type ExternalEvidence } fr
 import { communityGroups, type CommunityGroup } from './community';
 import { familyVehicleNames, searchFamilies, searchOwnerReports } from './families';
 import type { FamilyPart, OwnerReport } from './families/types';
-export type SmartSearchResult={intent:Intent;hits:SearchHit[];externalEvidence:ExternalEvidence[];community:CommunityGroup[];familyParts:FamilyPart[];ownerReports:OwnerReport[]};
+export type SmartSearchResult={intent:Intent;hits:SearchHit[];externalEvidence:ExternalEvidence[];community:CommunityGroup[];familyParts:FamilyPart[];ownerReports:OwnerReport[];evMatches:EvSearchMatch[]};
+
+const EV_GUIDE_CATEGORIES = new Set(['ev_dc_adapter', 'ev_ac_cable', 'ev_home_charger', 'hv_battery_filter']);
+
+let baseLexicon: Set<string> | undefined;
+function buildLexicon(names: VehicleName[]): Set<string> {
+  if (!baseLexicon) {
+    baseLexicon = new Set<string>();
+    for (const [alias] of knownBrands) {
+      for (const w of alias.split(' ')) if (w.length >= 3) baseLexicon.add(w);
+    }
+    for (const [alias] of knownModels) {
+      for (const w of alias.split(' ')) if (w.length >= 3) baseLexicon.add(w);
+    }
+    for (const cat of Object.values(CATEGORY)) {
+      for (const a of [cat.label, ...cat.aliases]) {
+        for (const w of norm(a).split(' ')) if (w.length >= 3) baseLexicon.add(w);
+      }
+    }
+    for (const w of ['فلتر', 'فلاتر', 'filter', 'filters', 'تيل', 'فرامل', 'بوجيهات', 'مساعدين', 'طنابير', 'موبينة', 'تربو', 'كابل', 'شحن', 'ادابتور', 'شاحن', 'كهرباء', 'هايبرد']) {
+      baseLexicon.add(norm(w));
+    }
+  }
+  const lex = new Set(baseLexicon);
+  for (const v of names.slice(0, 800)) {
+    for (const w of norm(`${v.brand} ${v.model}`).split(' ')) {
+      if (w.length >= 4 && !/\d/.test(w)) lex.add(w);
+    }
+  }
+  return lex;
+}
 // Only immutable vehicle labels are reused, keyed by the release observed
 // in this request. Never cache search results, quotas, offers or actor data.
 type SearchContext={sha:string|null;registered:ActiveCatalog['registered'];hasOffers:boolean;localFallback?:boolean};
@@ -32,10 +64,44 @@ export async function smartSearch(q:string, modelId:number|null, context?:Search
  const registered=catalog.registered;
  const products=previewProducts(useLocal);
  const listings=trustarListings();
- const names=[...familyVehicleNames(),...technicalNames,...catalogNames(catalog.vehicles),...models.candidates(q),...discoverNames(q),...[...products,...listings].flatMap(p=>p.fitments.map(f=>({brand:String(f.brand),model:String(f.model)}))),...previewVehicleNames(useLocal),...registered.map(v=>({brand:String(v.brand),model:String(v.model)}))];
+ const names=[...evVehicleNames(),...familyVehicleNames(),...technicalNames,...catalogNames(catalog.vehicles),...models.candidates(q),...discoverNames(q),...[...products,...listings].flatMap(p=>p.fitments.map(f=>({brand:String(f.brand),model:String(f.model)}))),...previewVehicleNames(useLocal),...registered.map(v=>({brand:String(v.brand),model:String(v.model)}))];
  const exact=trustarIdentifier(q);
+ let effectiveQuery = q;
  let intent=exact ? {...parseSearch('',[]),mode:'identifier' as const,exactNumber:numberKey(exact.mpn)} : parseSearch(q,names);
- if(modelId){const v=registered.find(v=>Number(v.id)===modelId);if(!v)throw new Error('Invalid vehicle');const selected=parseIntent(`${v.brand} ${v.model}`,names);if((intent.brand&&intent.brand!==selected.brand)||(intent.model&&intent.model!==selected.model))return {intent:{...intent,unresolvedVehicle:true},hits:[],externalEvidence:[],community:[],familyParts:[],ownerReports:[]};intent={...intent,brand:selected.brand,model:selected.model,unresolvedVehicle:!selected.model||intent.unresolvedVehicle};}
+
+ // Fast, safe typo recovery (handles accidental extra/missing/swapped letters without touching digits or trim boundaries).
+ if (!exact && !intent.compareWith && !intent.clarification && (intent.mode === 'unknown' || intent.unresolvedVehicle)) {
+   const { corrected, changed } = fuzzyCorrectQuery(q, buildLexicon(names));
+   if (changed) {
+     const retryNames = [...names, ...models.candidates(corrected)];
+     const retried = parseSearch(corrected, retryNames);
+     if (
+       retried.chooseFilter ||
+       (retried.mode !== 'unknown' && !retried.unresolvedVehicle) ||
+       (retried.brand && retried.clarification === 'model' && !intent.brand)
+     ) {
+       effectiveQuery = corrected;
+       intent = { ...retried, correctedFrom: q, correctedTo: corrected };
+     }
+   }
+ }
+
+ // Non-technical plain-language symptom detection (e.g. "الفرامل بتصفر" -> brake_pad, "التكييف مش بيسقع" -> cabin_filter).
+ if (!exact && !intent.category && !intent.exactNumber && !intent.compareWith) {
+   const symptom = detectPlainSymptom(effectiveQuery);
+   if (symptom) {
+     const symptomHint = { labelAr: symptom.labelAr, labelEn: symptom.labelEn, category: symptom.category };
+     if (intent.brand && intent.model && !intent.unresolvedVehicle) {
+       intent = { ...intent, mode: 'part', category: symptom.category, symptomHint };
+     } else if (symptom.isEvGuide) {
+       intent = { ...intent, mode: 'part', category: symptom.category, unresolvedVehicle: false, symptomHint };
+     } else {
+       intent = { ...intent, mode: 'part', category: symptom.category, unresolvedVehicle: false, needsVehicle: true, symptomHint };
+     }
+   }
+ }
+
+ if(modelId){const v=registered.find(v=>Number(v.id)===modelId);if(!v)throw new Error('Invalid vehicle');const selected=parseIntent(`${v.brand} ${v.model}`,names);if((intent.brand&&intent.brand!==selected.brand)||(intent.model&&intent.model!==selected.model))return {intent:{...intent,unresolvedVehicle:true},hits:[],externalEvidence:[],community:[],familyParts:[],ownerReports:[],evMatches:[]};intent={...intent,brand:selected.brand,model:selected.model,unresolvedVehicle:!selected.model||intent.unresolvedVehicle};}
  if(intent.model&&intent.brand&&!intent.compareWith&&(!intent.unresolvedVehicle||(intent.requestedYears?.length??0)>1)){
    const details=vehicleInfo(intent.brand,intent.model,intent.year);
    intent.vehicleInfo=enrichVehicle(details??{brand:intent.brand,model:intent.model.toUpperCase(),parent:null,years:[],filterYears:[],generations:[]},models.find({brand:intent.brand,model:intent.model}));
@@ -53,16 +119,19 @@ export async function smartSearch(q:string, modelId:number|null, context?:Search
    });
  }
  if(!catalog.vehicles.length&&!previewEnabled()&&!useLocal)intent.catalogEmpty=true;
- if(intent.chooseFilter)return {intent,hits:[],community:[],externalEvidence:[],familyParts:[],ownerReports:[]};
- // Layer 2 guard: when a customer searches a part type (e.g. "fuel filter" / "فلتر بنزين" / "تربو") without naming any car or exact part number,
- // ask for their car brand & model instead of dumping every part in the entire system.
- if(intent.mode==='part'&&intent.category&&!intent.brand&&!intent.model&&!intent.exactNumber&&!intent.compareWith){
-   return {intent:{...intent,needsVehicle:true},hits:[],community:[],externalEvidence:[],familyParts:[],ownerReports:[]};
+ if(intent.chooseFilter)return {intent,hits:[],community:[],externalEvidence:[],familyParts:[],ownerReports:[],evMatches:[]};
+ // Egypt EV & Hybrid Guide lookup (handles EV cars, AC/DC charging adapters, home chargers, EV cabin & HV battery filters)
+ const evMatches = searchEvGuide(effectiveQuery, intent);
+ if (evMatches.length) intent.catalogEmpty = false;
+ // Layer 2 guard: when a customer searches a regular part type (e.g. "fuel filter" / "فلتر بنزين" / "تربو") without naming any car or exact part number,
+ // ask for their car brand & model instead of dumping every part in the entire system (unless it's a direct EV adapter/charger guide with evMatches).
+ if(intent.mode==='part'&&intent.category&&!intent.brand&&!intent.model&&!intent.exactNumber&&!intent.compareWith&&!(EV_GUIDE_CATEGORIES.has(intent.category)&&evMatches.length)){
+   return {intent:{...intent,needsVehicle:true},hits:[],community:[],externalEvidence:[],familyParts:[],ownerReports:[],evMatches:[]};
  }
  const community=intent.mode==='unknown'||!/^VGV$/i.test(intent.brand??'')?[]:communityGroups(intent);  // separate private layer, VGV searches only
- if(intent.unresolvedVehicle||intent.mode==='unknown')return {intent,hits:[],externalEvidence:[],community,familyParts:[],ownerReports:[]};
- const familyParts=searchFamilies(intent,q);
- const ownerReports=searchOwnerReports(intent,q);
+ if((intent.unresolvedVehicle||intent.mode==='unknown')&&!evMatches.length)return {intent,hits:[],externalEvidence:[],community,familyParts:[],ownerReports:[],evMatches:[]};
+ const familyParts=searchFamilies(intent,effectiveQuery);
+ const ownerReports=searchOwnerReports(intent,effectiveQuery);
  if(familyParts.length||ownerReports.length)intent.catalogEmpty=false;
  const suppliers=supplierReferences(intent);
  if(suppliers.length)intent.supplierReferences=suppliers;
@@ -76,7 +145,7 @@ export async function smartSearch(q:string, modelId:number|null, context?:Search
  attachDimensions(hits);
  if(intent.oeIssuer){
    if(context?.hasOffers!==false)await attachOffers(hits);
-   return {intent,hits,externalEvidence:[],community:[],familyParts,ownerReports:[]};
+   return {intent,hits,externalEvidence:[],community:[],familyParts,ownerReports:[],evMatches:[]};
  }
  if(regional.length)intent.regional=regional;
  const combined=[...hits];
@@ -107,15 +176,15 @@ export async function smartSearch(q:string, modelId:number|null, context?:Search
    connectResults(undated,[...products,...listings],{...intent,year:null,compareWith:{...intent.compareWith,year:null}});
    intent.undatedCount=undated.length;
  }
- if(!engines.length&&!suppliers.length&&!combined.length&&!familyParts.length&&!ownerReports.length&&intent.engineHint&&!intent.engineCode&&!intent.compareWith){
-   return {intent:{...intent,unresolvedVehicle:true,clarification:'engine'},hits:[],externalEvidence:[],community,familyParts:[],ownerReports:[]};
+ if(!engines.length&&!suppliers.length&&!combined.length&&!familyParts.length&&!ownerReports.length&&!evMatches.length&&intent.engineHint&&!intent.engineCode&&!intent.compareWith){
+   return {intent:{...intent,unresolvedVehicle:true,clarification:'engine'},hits:[],externalEvidence:[],community,familyParts:[],ownerReports:[],evMatches:[]};
  }
- const externalEvidence=engines.length||suppliers.length||combined.length||familyParts.length||ownerReports.length||community.length||intent.compareWith?[]:await searchExternalParts(q,intent,externalPartsProviders);
+ const externalEvidence=engines.length||suppliers.length||combined.length||familyParts.length||ownerReports.length||evMatches.length||community.length||intent.compareWith?[]:await searchExternalParts(effectiveQuery,intent,externalPartsProviders);
  // Put dated applications ahead of model-only leads in a broad vehicle search.
  if(intent.mode==='vehicle'&&!intent.compareWith){
    const priority=(h:SearchHit)=>(h.applications.some(a=>a.model_year||a.production_from)?0:2)+(h.related?.length?0:1);
    combined.sort((a,b)=>priority(a)-priority(b));
  }
  if(context?.hasOffers!==false)await attachOffers(combined.filter(hit=>!hit.numberComparison));
- return {intent,hits:combined,externalEvidence,community,familyParts,ownerReports};
+ return {intent,hits:combined,externalEvidence,community,familyParts,ownerReports,evMatches};
 }

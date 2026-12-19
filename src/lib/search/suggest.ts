@@ -9,6 +9,8 @@ import {CATEGORY,catalogNames,canonicalBrand,modelForMake,knownBrands,knownModel
 import {trustarListings} from './trustar';
 import {previewProducts} from './local-preview';
 import {familyVehicleNames} from './families';
+import {evVehicleNames} from './ev';
+import {damerauDistance} from './fuzzy';
 type Entry={label:string;terms:string[];priority:number};
 type Registry=Awaited<ReturnType<typeof registry>>;
 let index:{catalog:ActiveCatalog;directory:Registry;items:Entry[]}|undefined;
@@ -36,6 +38,11 @@ function entries(catalog:ActiveCatalog,directory:Registry){
   add(name,[model,short,...aliases,...make.flatMap(b=>[b+' '+model,...aliases.map(a=>b+' '+a)])],priority);
  }
  for(const v of familyVehicleNames())vehicle(v.brand,v.model,1);
+ for(const v of evVehicleNames())vehicle(v.brand,v.model,1);
+ add('أدابتور شحن سريع DC (CCS2 إلى GB/T)',['ادابتور شحن سريع','شحن سريع','ccs2 to gbt','dc adapter','تحويلة شحن سريع'],0);
+ add('كابل شحن AC (Type 2 إلى GB/T)',['كابل شحن','وصلة شحن','type 2 to gbt','ev cable','تحويلة شحن'],0);
+ add('شاحن منزلي للسيارات الكهربائية',['شاحن منزلي','شاحن بيت','home charger','wallbox'],0);
+ add('فلتر تبريد بطارية الهايبرد',['فلتر بطارية الهايبرد','hv battery filter','hybrid battery filter'],0);
  for(const v of catalogNames(catalog.vehicles))vehicle(v.brand,v.model==='Dasheng / Dashing'?'Dashing':v.model,1);
  for(const p of [...previewProducts(catalog.sha===null&&process.env.VERCEL!=='1'),...trustarListings()])for(const f of p.fitments)vehicle(String(f.brand??''),String(f.model??''),1);
  for(const v of catalog.registered)vehicle(v.brand,v.model,1);
@@ -44,14 +51,15 @@ function entries(catalog:ActiveCatalog,directory:Registry){
  index={catalog,directory,items:[...items.values()]};
  return index.items;
 }
-// One edit, including a transposition. Never fuzzy-match numbers or silently rewrite input.
+// Fast typo tolerance: handles extra/missing/wrong/transposed/repeated letters cleanly without touching digits.
 function near(a:string,b:string){
- if(a.length<4||Math.abs(a.length-b.length)>1||/\d| /.test(a+b))return false;
- let i=0;
- while(i<a.length&&a[i]===b[i])i++;
- if(a.length===b.length)return a.slice(i+1)===b.slice(i+1)||
-   (a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2));
- return a.length>b.length?a.slice(i+1)===b.slice(i):b.slice(i+1)===a.slice(i);
+ if(a.length<3||/\d| /.test(a+b))return false;
+ const sqA=a.replace(/(.)\1+/gu,'$1');
+ const sqB=b.replace(/(.)\1+/gu,'$1');
+ if(sqA.length>=3&&sqB.startsWith(sqA))return true;
+ if(a.length<4||Math.abs(a.length-b.length)>2)return false;
+ const maxDist=a.length>=7?2:1;
+ return damerauDistance(a,b,maxDist)<=maxDist;
 }
 // Recheck publication and administrator edits before reusing the index.
 let refreshing:Promise<Entry[]>|undefined;

@@ -14,6 +14,7 @@ import {
   Sparkles,
   Wind,
   Wrench,
+  Zap,
 } from 'lucide-react';
 import { useEnglish } from './language';
 
@@ -26,6 +27,19 @@ type BrandGroup = {
 };
 
 const BRAND_GROUPS: BrandGroup[] = [
+  {
+    id: 'ev',
+    en: 'EV & Hybrid ⚡',
+    ar: 'كهرباء وهايبرد ⚡',
+    familyHref: '/ev',
+    models: [
+      { label: 'VW ID.4', query: 'Volkswagen ID.4' },
+      { label: 'BYD Atto 3', query: 'BYD Atto 3' },
+      { label: 'BYD Dolphin', query: 'BYD Dolphin' },
+      { label: 'MG4 EV', query: 'MG4' },
+      { label: 'Corolla Hybrid', query: 'Toyota Corolla Hybrid' },
+    ],
+  },
   {
     id: 'jetour',
     en: 'Jetour',
@@ -115,10 +129,24 @@ const PART_PILLS = [
   { id: 'all', en: 'All Parts', ar: 'كل القطع', qEn: '', qAr: '', icon: Wrench, tone: 'text-slate-700 bg-slate-100' },
 ];
 
+const EVERYDAY_PROBLEMS = [
+  { id: 'squeak', ar: 'صفارة مع الفرامل', en: 'Brakes squeaking', partAr: 'تيل فرامل', partEn: 'Brake Pads', category: 'brake_pad' },
+  { id: 'ac', ar: 'التكييف ضعيف أو ريحة', en: 'Weak A/C or odor', partAr: 'فلتر تكييف', partEn: 'Cabin Filter', category: 'cabin_filter' },
+  { id: 'bumps', ar: 'خبط في المطبات', en: 'Noise over bumps', partAr: 'مساعدين', partEn: 'Shock Absorbers', category: 'shock_absorber' },
+  { id: 'misfire', ar: 'تنتيش أو تقطيع', en: 'Engine hesitation', partAr: 'بوجيهات', partEn: 'Spark Plugs', category: 'spark_plug' },
+  { id: 'battery', ar: 'البطارية نامت', en: 'Dead battery', partAr: 'بطارية', partEn: 'Battery', category: 'battery' },
+] as const;
+
 // Friendly, brand-neutral 2-step Car Finder on homepage (SVG icons only — zero <img> tags on /).
-export function QuickCarFinder({ onSearch }: { onSearch: (q: string) => void }) {
+export function QuickCarFinder({
+  onSearch,
+  onPickPart,
+}: {
+  onSearch: (q: string) => void;
+  onPickPart?: (label: string, category: string) => void;
+}) {
   const en = useEnglish();
-  const [brandIdx, setBrandIdx] = useState(0);
+  const [brandIdx, setBrandIdx] = useState(1);
   const [modelIdx, setModelIdx] = useState(0);
   const [partIdx, setPartIdx] = useState(0);
 
@@ -258,10 +286,48 @@ export function QuickCarFinder({ onSearch }: { onSearch: (q: string) => void }) 
             href={activeBrand.familyHref}
             className="cb-pill inline-flex min-h-11 items-center gap-1.5 rounded-2xl border border-teal-200 bg-teal-50/70 px-4 py-2 text-xs font-extrabold text-teal-950 hover:bg-teal-100"
           >
-            {en ? `Explore ${activeBrand.en} Family Photos` : `استكشف عائلة ${activeBrand.ar} بالصور`}
+            {activeBrand.id === 'ev'
+              ? en
+                ? 'Open Egypt EV Cables & Adapters Hub'
+                : 'افتح دليل كابلات وأدابتورات الكهرباء'
+              : en
+                ? `Explore ${activeBrand.en} Family Photos`
+                : `استكشف عائلة ${activeBrand.ar} بالصور`}
             <ArrowUpRight size={14} aria-hidden />
           </Link>
         )}
+      </div>
+
+      {/* Non-technical Plain-Language Problem Helper ("Don't know the part name?") */}
+      <div className="mt-5 border-t border-slate-100 pt-4">
+        <p className="text-xs font-extrabold text-slate-700">
+          {en
+            ? "Don't know the technical part name? Pick what your car needs:"
+            : 'مش عارف اسم القطعة الفني؟ اختار اللي حاسس بيه في عربيتك:'}
+        </p>
+        <div className="mt-2.5 flex flex-wrap gap-2">
+          {EVERYDAY_PROBLEMS.map(item => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => {
+                if (onPickPart) onPickPart(en ? item.partEn : item.partAr, item.category);
+                else onSearch(en ? item.partEn : item.partAr);
+              }}
+              className="cb-pill inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50/80 px-3 py-1.5 text-xs font-bold text-slate-800 transition hover:border-teal-600 hover:bg-teal-50 hover:text-teal-950"
+            >
+              <span>{en ? item.en : item.ar}</span>
+              <span className="text-[10px] font-semibold text-teal-800">→ {en ? item.partEn : item.partAr}</span>
+            </button>
+          ))}
+          <Link
+            href="/ev"
+            className="cb-pill inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50/80 px-3 py-1.5 text-xs font-extrabold text-emerald-950 transition hover:bg-emerald-100"
+          >
+            <Zap size={13} aria-hidden />
+            {en ? 'EV charging cable / DC adapter' : 'كابل أو أدابتور عربية كهرباء'}
+          </Link>
+        </div>
       </div>
     </section>
   );
