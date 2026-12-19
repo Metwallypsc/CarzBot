@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server';
-import { getFamily, listFamilies } from '@/lib/search/families';
+import { listAllFamiliesLive, loadFamilyBySlug } from '@/lib/search/families/live-catalog';
+
+export const dynamic = 'force-dynamic';
 
 export async function GET(
   _req: Request,
@@ -7,16 +9,18 @@ export async function GET(
 ) {
   const { slug } = await params;
   if (slug === 'list') {
+    const families = await listAllFamiliesLive();
     return NextResponse.json(
-      { families: listFamilies() },
+      { families },
       { headers: { 'Cache-Control': 'public, max-age=300' } }
     );
   }
-  const family = getFamily(slug);
-  if (!family) {
+  const loaded = await loadFamilyBySlug(slug);
+  if (!loaded) {
     return NextResponse.json({ error: 'Family not found' }, { status: 404 });
   }
-  return NextResponse.json(family, {
-    headers: { 'Cache-Control': 'public, max-age=300' },
-  });
+  return NextResponse.json(
+    { ...loaded.family, ownerReports: loaded.ownerReports },
+    { headers: { 'Cache-Control': 'public, max-age=300' } }
+  );
 }
