@@ -1,7 +1,8 @@
 import vgvData from './vgv.json';
+import vgvOwnerReportsData from './vgv-owner-reports.json';
 import partPhotosData from '../part-photos.json';
 import { norm, numberKey, type Intent } from '../intent';
-import type { FamilyDatabase, FamilyPart, PhotoCredit } from './types';
+import type { FamilyDatabase, FamilyPart, OwnerReport, PhotoCredit } from './types';
 
 // Reusable Car Family Registry.
 // To add a new car family (e.g. Chery, Jetour, MG, Hyundai-Kia, VAG, Toyota),
@@ -9,6 +10,14 @@ import type { FamilyDatabase, FamilyPart, PhotoCredit } from './types';
 const FAMILIES: Record<string, FamilyDatabase> = {
   vgv: vgvData as unknown as FamilyDatabase,
 };
+
+const OWNER_REPORTS: Record<string, OwnerReport[]> = {
+  vgv: vgvOwnerReportsData as unknown as OwnerReport[],
+};
+
+export function getFamilyOwnerReports(slug: string): OwnerReport[] {
+  return OWNER_REPORTS[slug.toLowerCase()] ?? [];
+}
 
 const PART_PHOTOS = partPhotosData as Record<string, PhotoCredit>;
 
@@ -65,7 +74,12 @@ export function getPartCategoryPhoto(category: string): PhotoCredit | null {
     condenser: 'water_pump',
     turbocharger: 'timing_chain',
     head_gasket: 'timing_chain',
-    engine_mount: 'timing_chain',
+    piston_ring: 'timing_chain',
+    engine_valves: 'timing_chain',
+    engine_mount: 'control_arm',
+    cv_joint: 'wheel_bearing',
+    steering_rack: 'stabilizer_link',
+    crank_cam_sensor: 'oxygen_sensor',
     driveshaft: 'wheel_bearing',
     body_panel: 'wiper',
     bumper: 'wiper',
@@ -313,4 +327,77 @@ export function searchFamilies(intent: Intent, rawQuery: string): FamilyPart[] {
       return true;
     })
     .map(r => r.part);
+}
+
+/**
+ * Search separate, clearly badged Egypt community owner reports (PII-free).
+ * Strictly isolated from official verified catalog hits & FamilyPart records.
+ */
+export function searchOwnerReports(intent: Intent, rawQuery: string): OwnerReport[] {
+  if (
+    intent.mode === 'unknown' ||
+    intent.unresolvedVehicle ||
+    intent.chooseFilter ||
+    intent.needsVehicle ||
+    intent.compareWith ||
+    intent.oeIssuer
+  ) {
+    return [];
+  }
+
+  const exact = intent.exactNumber;
+  const qNorm = norm(rawQuery);
+  const out: OwnerReport[] = [];
+
+  for (const [slug, reports] of Object.entries(OWNER_REPORTS)) {
+    const fam = FAMILIES[slug];
+    const famBrand = (fam?.family.brand ?? slug).toLowerCase();
+    const isTargetFamily = intent.brand?.toLowerCase() === famBrand;
+
+    if (exact) {
+      for (const report of reports) {
+        const hitRef =
+          report.partRefs.some(ref => numberKey(ref).includes(exact)) ||
+          report.alternatives.some(a => numberKey(`${a.brand} ${a.model}`).includes(exact));
+        if (hitRef) out.push(report);
+      }
+      continue;
+    }
+
+    if (!isTargetFamily || !intent.model) continue;
+    const modelSlug = modelToSlug(intent.model);
+    if (!modelSlug) continue;
+    if (intent.year && EARLIEST_YEAR[modelSlug] && intent.year < EARLIEST_YEAR[modelSlug]) continue;
+
+    for (const report of reports) {
+      if (!report.models.includes(modelSlug)) continue;
+      if (intent.category) {
+        const directMatch =
+          report.category === intent.category ||
+          report.relatedCategories.includes(intent.category);
+        if (!directMatch) continue;
+        // Respect axle position when searching specifically for front vs rear brake pads
+        if (report.category === 'brake_pad' && intent.positions?.length) {
+          const wantFront = intent.positions.includes('front');
+          const wantRear = intent.positions.includes('rear');
+          const filteredAlts = report.alternatives.filter(a => {
+            const hay = `${a.model} ${a.statusAr} ${a.statusEn}`.toLowerCase();
+            if (wantFront && !wantRear) return hay.includes('أمامي') || hay.includes('front');
+            if (wantRear && !wantFront) return hay.includes('خلفي') || hay.includes('rear');
+            return true;
+          });
+          out.push(filteredAlts.length ? { ...report, alternatives: filteredAlts } : report);
+          continue;
+        }
+        out.push(report);
+      } else if (intent.mode === 'vehicle') {
+        out.push(report);
+      } else if (qNorm.length >= 3) {
+        const hay = norm(`${report.nameAr} ${report.nameEn} ${report.summaryAr}`);
+        if (hay.includes(qNorm)) out.push(report);
+      }
+    }
+  }
+
+  return out;
 }

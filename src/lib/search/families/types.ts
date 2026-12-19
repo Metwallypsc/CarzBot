@@ -117,6 +117,44 @@ export type FamilyDiscrepancy = {
   secondSource: string;
 };
 
+export type OwnerReportStatus =
+  | 'reported_install'
+  | 'mixed_feedback'
+  | 'conditional'
+  | 'community_table'
+  | 'suggested'
+  | 'reported_mismatch';
+
+export type OwnerReportAlternative = {
+  brand: string;
+  model: string;
+  years: string;
+  status: OwnerReportStatus;
+  statusAr: string;
+  statusEn: string;
+  noteAr: string;
+  noteEn: string;
+};
+
+export type OwnerReport = {
+  id: string;
+  family: string;
+  category: string;
+  relatedCategories: string[];
+  photoCategory: string;
+  nameAr: string;
+  nameEn: string;
+  models: string[];
+  safetySensitive: boolean;
+  hasConflict: boolean;
+  summaryAr: string;
+  summaryEn: string;
+  cautionAr: string;
+  cautionEn: string;
+  partRefs: string[];
+  alternatives: OwnerReportAlternative[];
+};
+
 export type FamilyDatabase = {
   family: {
     id: string;

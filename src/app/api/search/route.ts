@@ -61,12 +61,12 @@ export async function POST(request: Request) {
     let remaining=guestId?3-Number(gate.used):null;
     if(remaining!==null&&remaining<=0)return (await replay?.())??needLogin();
     const ready=performance.now();
-    const { intent, hits, externalEvidence, community, familyParts } = await smartSearch(q,modelId,{
+    const { intent, hits, externalEvidence, community, familyParts, ownerReports } = await smartSearch(q,modelId,{
       sha:gate.release_sha,registered:gate.registered,hasOffers:gate.has_offers,localFallback:gate.localFallback
     });
     const matched=performance.now();
-    // Feedback can attach to any shown result: catalog/research hits, family DB parts and community report groups.
-    const resultIds = [...hits.map(h => h.id), ...familyParts.map(p => p.id), ...community.map(c => c.id)];
+    // Feedback can attach to any shown result: catalog/research hits, family DB parts, owner reports and community report groups.
+    const resultIds = [...hits.map(h => h.id), ...familyParts.map(p => p.id), ...ownerReports.map(r => r.id), ...community.map(c => c.id)];
     const useful = resultIds.length > 0;
     // Only a successful, useful result consumes quota. The conditional update is atomic.
     if (gate.localFallback) {
@@ -74,7 +74,7 @@ export async function POST(request: Request) {
         const used = recordLocalGuestSearch(guestId);
         remaining = 3 - used;
       }
-      return NextResponse.json({ hits, intent, externalEvidence, community, familyParts, remaining }, { headers: { "Cache-Control": "no-store" } });
+      return NextResponse.json({ hits, intent, externalEvidence, community, familyParts, ownerReports, remaining }, { headers: { "Cache-Control": "no-store" } });
     }
     if (guestId && useful) {
       const rows = await sqlClient`WITH reserved AS (
@@ -98,7 +98,7 @@ export async function POST(request: Request) {
       await sqlClient`INSERT INTO search_events(id,user_id,query,model_id,status,result_ids) VALUES (${id},${userId},${q},${modelId},${useful ? "answered" : "no_results"},${JSON.stringify(resultIds)}::jsonb)`;
     }
     // eventId is returned only for a recorded, answered search so feedback can reference it.
-    return NextResponse.json({ hits, intent, externalEvidence, community, familyParts, remaining, ...(useful ? { eventId: id } : {}) }, { headers: {
+    return NextResponse.json({ hits, intent, externalEvidence, community, familyParts, ownerReports, remaining, ...(useful ? { eventId: id } : {}) }, { headers: {
       "Cache-Control":"no-store",
       "Server-Timing":`gate;dur=${Math.round(ready-start)}, match;dur=${Math.round(matched-ready)}, record;dur=${Math.round(performance.now()-matched)}`
     } });

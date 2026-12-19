@@ -12,15 +12,18 @@ import {
   Gauge,
   Layers,
   Search,
+  ShieldCheck,
   Sparkles,
   Thermometer,
+  Users,
   Wind,
   Wrench,
   X,
 } from 'lucide-react';
 import { useEnglish } from './language';
 import { FamilyPartCard, REGION_META } from './family-part-card';
-import type { DonorRegion, FamilyDatabase } from '@/lib/search/families/types';
+import { OwnerReportCard } from './owner-report-card';
+import type { DonorRegion, FamilyDatabase, OwnerReport } from '@/lib/search/families/types';
 
 const SYSTEM_ICONS: Record<string, typeof Wrench> = {
   filters: Droplets,
@@ -40,16 +43,21 @@ const PAGE_SIZE = 12;
 
 export function FamilyExplorer({
   data,
+  ownerReports = [],
+  initialTab = 'verified',
   initialModel = 'all',
   initialSystem = 'all',
   initialQuery = '',
 }: {
   data: FamilyDatabase;
+  ownerReports?: OwnerReport[];
+  initialTab?: 'verified' | 'owners';
   initialModel?: string;
   initialSystem?: string;
   initialQuery?: string;
 }) {
   const en = useEnglish();
+  const [activeTab, setActiveTab] = useState<'verified' | 'owners'>(initialTab);
   const [selectedModel, setSelectedModel] = useState<string>(initialModel);
   const [selectedSystem, setSelectedSystem] = useState<string>(initialSystem);
   const [regionFilter, setRegionFilter] = useState<DonorRegion | 'ALL'>('ALL');
@@ -99,6 +107,28 @@ export function FamilyExplorer({
   }, [modelScopedParts, selectedSystem, regionFilter, query]);
 
   const displayedParts = filteredParts.slice(0, visibleCount);
+
+  const filteredOwnerReports = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return ownerReports.filter(r => {
+      if (selectedModel !== 'all' && !r.models.includes(selectedModel)) return false;
+      if (q) {
+        const hay = [
+          r.nameAr,
+          r.nameEn,
+          r.category,
+          r.summaryAr,
+          r.summaryEn,
+          ...r.partRefs,
+          ...r.alternatives.map(a => `${a.brand} ${a.model} ${a.statusAr} ${a.noteAr}`),
+        ]
+          .join(' ')
+          .toLowerCase();
+        if (!q.split(/\s+/).every(tok => hay.includes(tok))) return false;
+      }
+      return true;
+    });
+  }, [ownerReports, selectedModel, query]);
 
   return (
     <div className="mx-auto w-full min-w-0 max-w-6xl px-4 py-6 sm:px-8 sm:py-8">
@@ -226,8 +256,41 @@ export function FamilyExplorer({
         </div>
       )}
 
-      {/* Step 2: Clean Search + Friendly Category Chips */}
+      {/* Step 2: Source Switcher (Verified Catalog vs Egypt Owners Group Reports) */}
       <section className="mt-7 space-y-4">
+        {ownerReports.length > 0 && (
+          <div className="flex flex-wrap gap-2" role="tablist" aria-label={en ? 'Data source layer' : 'مصدر البيانات'}>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'verified'}
+              onClick={() => { setActiveTab('verified'); setVisibleCount(PAGE_SIZE); }}
+              className={`cb-pill inline-flex items-center gap-2 rounded-2xl border px-4 py-2.5 text-xs font-extrabold sm:text-sm ${
+                activeTab === 'verified'
+                  ? 'border-[#103f39] bg-[#103f39] text-white shadow-xs'
+                  : 'border-slate-200 bg-white text-slate-700 hover:border-teal-400'
+              }`}
+            >
+              <ShieldCheck size={16} aria-hidden />
+              {en ? `Verified Catalog (${filteredParts.length})` : `القطع الموثّقة من الكتالوج (${filteredParts.length})`}
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'owners'}
+              onClick={() => setActiveTab('owners')}
+              className={`cb-pill inline-flex items-center gap-2 rounded-2xl border px-4 py-2.5 text-xs font-extrabold sm:text-sm ${
+                activeTab === 'owners'
+                  ? 'border-amber-600 bg-amber-600 text-white shadow-xs'
+                  : 'border-amber-200 bg-amber-50/70 text-amber-950 hover:border-amber-400'
+              }`}
+            >
+              <Users size={16} aria-hidden />
+              {en ? `Egypt Owners Reports (${filteredOwnerReports.length})` : `تجارب ملاك جروب مصر (${filteredOwnerReports.length})`}
+            </button>
+          </div>
+        )}
+
         <div className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-xs sm:flex-row sm:items-center">
           <div className="relative flex flex-1 items-center">
             <Search size={18} className="pointer-events-none absolute start-3.5 text-teal-700" aria-hidden />
@@ -284,78 +347,107 @@ export function FamilyExplorer({
           </div>
         </div>
 
-        {/* Friendly Icon Category Chips */}
-        <div className="flex flex-wrap gap-2" role="group" aria-label={en ? 'Choose part system' : 'اختار النظام'}>
-          <button
-            type="button"
-            aria-pressed={selectedSystem === 'all'}
-            onClick={() => { setSelectedSystem('all'); setVisibleCount(PAGE_SIZE); }}
-            className={`cb-pill inline-flex items-center gap-1.5 rounded-2xl border px-3.5 py-2 text-xs font-extrabold ${
-              selectedSystem === 'all'
-                ? 'border-[#103f39] bg-[#103f39] text-white'
-                : 'border-slate-200 bg-white text-slate-700 hover:border-teal-400'
-            }`}
-          >
-            <Wrench size={14} aria-hidden />
-            {en ? 'All Parts' : 'كل القطع'} ({modelScopedParts.length})
-          </button>
-          {data.systems.map(sys => {
-            const count = systemCounts.get(sys.id) ?? 0;
-            if (!count) return null;
-            const active = selectedSystem === sys.id;
-            const Icon = SYSTEM_ICONS[sys.id] ?? Wrench;
-            return (
+        {activeTab === 'owners' ? (
+          <div className="space-y-4">
+            <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-4 text-xs leading-6 text-amber-950">
+              <strong>{en ? 'Transparent Community Layer:' : 'طبقة تجارب الملاك (منفصلة عن الكتالوج الرسمي):'}</strong>{' '}
+              {en
+                ? 'These 20 entries summarize real-world replacements, workshop notes, and mismatch warnings shared by VGV owners in Egypt (such as shocks, turbo, brake discs, bushings, CV joints, coils, battery, and wipers). They are NOT factory approvals — always compare dimensions physically before installing.'
+                : 'تجمع هذه الطبقة 20 قطعة شائعة من تجارب ملاك جروب VGV مصر (مثل المساعدين والتربو والطنابير وجلب المقصات والكبالن والموبينة والبطارية والمساحات وتحذيرات عدم التطابق). هذه تجارب ملاك وليست اعتماداً رسمياً من الوكيل — طابق المقاس دائماً قبل التركيب.'}
+            </div>
+            {filteredOwnerReports.length === 0 ? (
+              <div className="rounded-3xl border border-slate-200 bg-white p-10 text-center">
+                <p className="text-base font-bold text-slate-900">
+                  {en ? 'No owner reports match this model or filter.' : 'مفيش تقارير ملاك مطابقة للموديل أو الفلتر ده.'}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => { setSelectedModel('all'); setQuery(''); }}
+                  className="cb-pill mt-3 rounded-2xl bg-amber-600 px-5 py-2.5 text-sm font-bold text-white"
+                >
+                  {en ? 'Show all owner reports' : 'عرض كل تجارب الملاك'}
+                </button>
+              </div>
+            ) : (
+              filteredOwnerReports.map(report => <OwnerReportCard key={report.id} report={report} />)
+            )}
+          </div>
+        ) : (
+          <>
+            {/* Friendly Icon Category Chips */}
+            <div className="flex flex-wrap gap-2" role="group" aria-label={en ? 'Choose part system' : 'اختار النظام'}>
               <button
-                key={sys.id}
                 type="button"
-                aria-pressed={active}
-                onClick={() => { setSelectedSystem(active ? 'all' : sys.id); setVisibleCount(PAGE_SIZE); }}
-                className={`cb-pill inline-flex items-center gap-1.5 rounded-2xl border px-3.5 py-2 text-xs font-bold ${
-                  active
+                aria-pressed={selectedSystem === 'all'}
+                onClick={() => { setSelectedSystem('all'); setVisibleCount(PAGE_SIZE); }}
+                className={`cb-pill inline-flex items-center gap-1.5 rounded-2xl border px-3.5 py-2 text-xs font-extrabold ${
+                  selectedSystem === 'all'
                     ? 'border-[#103f39] bg-[#103f39] text-white'
                     : 'border-slate-200 bg-white text-slate-700 hover:border-teal-400'
                 }`}
               >
-                <Icon size={14} aria-hidden className={active ? 'text-teal-200' : 'text-teal-700'} />
-                {en ? sys.nameEn : sys.nameAr}
+                <Wrench size={14} aria-hidden />
+                {en ? 'All Parts' : 'كل القطع'} ({modelScopedParts.length})
               </button>
-            );
-          })}
-        </div>
+              {data.systems.map(sys => {
+                const count = systemCounts.get(sys.id) ?? 0;
+                if (!count) return null;
+                const active = selectedSystem === sys.id;
+                const Icon = SYSTEM_ICONS[sys.id] ?? Wrench;
+                return (
+                  <button
+                    key={sys.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => { setSelectedSystem(active ? 'all' : sys.id); setVisibleCount(PAGE_SIZE); }}
+                    className={`cb-pill inline-flex items-center gap-1.5 rounded-2xl border px-3.5 py-2 text-xs font-bold ${
+                      active
+                        ? 'border-[#103f39] bg-[#103f39] text-white'
+                        : 'border-slate-200 bg-white text-slate-700 hover:border-teal-400'
+                    }`}
+                  >
+                    <Icon size={14} aria-hidden className={active ? 'text-teal-200' : 'text-teal-700'} />
+                    {en ? sys.nameEn : sys.nameAr}
+                  </button>
+                );
+              })}
+            </div>
 
-        {/* Clean Parts List */}
-        {displayedParts.length === 0 ? (
-          <div className="rounded-3xl border border-slate-200 bg-white p-10 text-center">
-            <p className="text-base font-bold text-slate-900">
-              {en ? 'No parts match your filter.' : 'مفيش قطع مطابقة للفلتر ده.'}
-            </p>
-            <button
-              type="button"
-              onClick={() => { setSelectedSystem('all'); setRegionFilter('ALL'); setQuery(''); }}
-              className="cb-pill mt-3 rounded-2xl bg-[#103f39] px-5 py-2.5 text-sm font-bold text-white"
-            >
-              {en ? 'Reset filters' : 'إعادة ضبط الفلاتر'}
-            </button>
-          </div>
-        ) : (
-          <div className="space-y-4">
-            {displayedParts.map(part => (
-              <FamilyPartCard key={part.id} part={part} defaultRegion={regionFilter} />
-            ))}
-            {filteredParts.length > visibleCount && (
-              <div className="pt-2 text-center">
+            {/* Clean Parts List */}
+            {displayedParts.length === 0 ? (
+              <div className="rounded-3xl border border-slate-200 bg-white p-10 text-center">
+                <p className="text-base font-bold text-slate-900">
+                  {en ? 'No parts match your filter.' : 'مفيش قطع مطابقة للفلتر ده.'}
+                </p>
                 <button
                   type="button"
-                  onClick={() => setVisibleCount(c => c + PAGE_SIZE)}
-                  className="cb-pill rounded-2xl border border-teal-800/20 bg-white px-6 py-3 text-sm font-extrabold text-teal-950 shadow-xs hover:bg-teal-50"
+                  onClick={() => { setSelectedSystem('all'); setRegionFilter('ALL'); setQuery(''); }}
+                  className="cb-pill mt-3 rounded-2xl bg-[#103f39] px-5 py-2.5 text-sm font-bold text-white"
                 >
-                  {en
-                    ? `Show more parts (${filteredParts.length - visibleCount} remaining)`
-                    : `عرض المزيد من القطع (متبقي ${filteredParts.length - visibleCount})`}
+                  {en ? 'Reset filters' : 'إعادة ضبط الفلاتر'}
                 </button>
               </div>
+            ) : (
+              <div className="space-y-4">
+                {displayedParts.map(part => (
+                  <FamilyPartCard key={part.id} part={part} defaultRegion={regionFilter} />
+                ))}
+                {filteredParts.length > visibleCount && (
+                  <div className="pt-2 text-center">
+                    <button
+                      type="button"
+                      onClick={() => setVisibleCount(c => c + PAGE_SIZE)}
+                      className="cb-pill rounded-2xl border border-teal-800/20 bg-white px-6 py-3 text-sm font-extrabold text-teal-950 shadow-xs hover:bg-teal-50"
+                    >
+                      {en
+                        ? `Show more parts (${filteredParts.length - visibleCount} remaining)`
+                        : `عرض المزيد من القطع (متبقي ${filteredParts.length - visibleCount})`}
+                    </button>
+                  </div>
+                )}
+              </div>
             )}
-          </div>
+          </>
         )}
       </section>
     </div>

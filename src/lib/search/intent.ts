@@ -25,8 +25,16 @@ export const CATEGORY: Record<string, {label:string; aliases:string[]}> = {
   airbag_module:{label:'وحدة إيرباج',aliases:['وحدة ايرباج','وحدة الايرباج','كمبيوتر ايرباج','وحدة وسادة هوائية','airbag module','air bag module']},
   brake_pad:{label:'تيل فرامل',aliases:['تيل فرامل','تيل الفرامل','تيل','brake pads','brake pad']},
   brake_disc:{label:'طنابير',aliases:['طنابير','طنبورة','طنبوره','brake disc','brake rotor','brake rotors','brake discs','طنابير فرامل','طنابير الفرامل']},
-  shock_absorber:{label:'مساعدين',aliases:['مساعدين','مساعد','shock absorber','strut']},
-  control_arm:{label:'مقصات',aliases:['مقص امامي','مقصات امامية','مقصات','مقص','front control arm','control arm']},
+  shock_absorber:{label:'مساعدين',aliases:['مساعدين','مساعد','مساعد امامي','مساعد خلفي','مساعدين امامي','مساعدين خلفي','بطاحات','بطاحة','بطاحه','shock absorber','shock absorbers','strut','struts']},
+  control_arm:{label:'مقصات',aliases:['مقص امامي','مقصات امامية','مقصات','مقص','جلب مقصات','جلد مقصات','جلبة مقص','بيضة مقص','بيض مقص','front control arm','control arm','control arm bushing']},
+  stabilizer_link:{label:'تيش ميزان',aliases:['تيش ميزان','تياش ميزان','تيش','تياش','مسمار ميزان','stabilizer link','sway bar link']},
+  cv_joint:{label:'كبالن',aliases:['كبالن','كوبلن','كوبلين','كوبلن خارجي','كوبلن داخلي','cv joint','drive axle','driveshaft']},
+  steering_rack:{label:'علبة دركسيون (إسكاترا)',aliases:['اسكاترا','اسكترا','علبة دركسيون','علبه دركسيون','steering rack']},
+  engine_mount:{label:'قواعد الموتور والفتيس',aliases:['قاعدة موتور','قواعد موتور','قواعد الموتور','قاعدة فتيس','قواعد فتيس','شداد فتيس','engine mount','gearbox mount','transmission mount']},
+  wheel_bearing:{label:'رمان بلي عجل',aliases:['رمان بلي','رومان بلي','بلية عجل','صرة عجل','wheel bearing','wheel hub']},
+  turbocharger:{label:'تربو',aliases:['تربو','تيربو','شاحن تربو','شاحن تيربو','طقم اصلاح تربو','طقم اصلاح تيربو','turbo','turbocharger','turbo kit']},
+  crank_cam_sensor:{label:'حساس الكرنك والكامة',aliases:['حساس كرنك','حساس الكرنك','حساس كامة','حساس الكامة','حساسات الموتور','حساسات','crankshaft sensor','camshaft sensor','crank sensor','cam sensor']},
+  engine_valves:{label:'صبابات',aliases:['صبابات','صباب','engine valves','intake valve','exhaust valve']},
   tie_rod:{label:'طرف دركسيون',aliases:['طرف دركسيون','تي رود','تي رود امامي','tie rod','track rod']},
   belt:{label:'سير',aliases:['سير كاتينة','سير مجموعة','سير','timing belt','drive belt']},
   radiator:{label:'ردياتير',aliases:['ردياتير','ردياتر','رادياتير','رديتر','radiator']},
@@ -34,7 +42,7 @@ export const CATEGORY: Record<string, {label:string; aliases:string[]}> = {
   cooling_fan:{label:'مروحة تبريد',aliases:['مروحة تبريد','مروحة الردياتير','مروحة ردياتير','cooling fan','radiator fan']},
   headlamp:{label:'فانوس أمامي',aliases:['فانوس','فانوس امامي','فانوس قدامي','فانوس قدام','كشاف امامي','headlight','headlamp']},
   tail_lamp:{label:'فانوس خلفي',aliases:['فانوس خلفي','فانوس ورا','كشاف خلفي','tail lamp','tail light']},
-  bumper:{label:'إكصدام',aliases:['اكصدام','اكصدام امامي','اكصدام خلفي','bumper']},
+  bumper:{label:'إكصدام',aliases:['اكصدام','اكصدام امامي','اكصدام خلفي','حامل اكصدام','دعامة اكصدام','حمالة اكصدام','bumper','bumper bracket']},
   door_assembly:{label:'باب سيارة',aliases:['باب امامي','باب خلفي','باب عربيه','تجميعة باب','door assembly','car door']},
   oil_pump:{label:'طرمبة زيت',aliases:['طرمبة زيت','طرمبة الزيت','طلمبة زيت','طلمبة الزيت','مضخة الزيت','مضخة زيت','oil pump']},
   auxiliary_water_pump:{label:'طرمبة مياه إضافية',aliases:['طرمبة مياه اضافية','طرمبة مياه كهرباء','طلمبة مياه اضافية','auxiliary water pump','electric water pump']},
@@ -44,7 +52,7 @@ export const CATEGORY: Record<string, {label:string; aliases:string[]}> = {
   oxygen_sensor:{label:'حساس أكسجين',aliases:['حساس اكسجين','حساس شكمان','oxygen sensor','o2 sensor']},
   alternator:{label:'دينامو',aliases:['دينامو','مولد شحن','alternator']},
   starter:{label:'مارش',aliases:['مارش','بادئ حركة','starter motor','starter']},
-  ignition_coil:{label:'بوبينة',aliases:['بوبينة','كويل','ignition coil']},
+  ignition_coil:{label:'موبينة / بوبينة',aliases:['موبينة','موبينه','موبينات','مباين','بوبينة','بوبينه','كويل','كويلات','ignition coil']},
   condenser:{label:'مكثف تكييف',aliases:['مكثف تكييف','كوندنسر','كندينسر','ac condenser','condenser']},
   ac_compressor:{label:'كمبروسر تكييف',aliases:['كمبروسر تكييف','ضاغط تكييف','ac compressor','air conditioning compressor']},
   clutch_kit:{label:'طقم دبرياج',aliases:['طقم دبرياج','دبرياج','clutch kit','clutch assembly']},
@@ -62,9 +70,9 @@ export const CATEGORY: Record<string, {label:string; aliases:string[]}> = {
   boot_bulb:{label:'لمبة الشنطة',aliases:['boot lamp bulb','boot light bulb','trunk light bulb','لمبة الشنطة','لمبة شنطة']},
   gearbox:{label:'ناقل الحركة',aliases:['gearbox','transmission','gearbox code','transmission code','فتيس','الفتيس','كود الفتيس','ناقل الحركة']},
   battery:{label:'بطارية',aliases:['بطارية','battery','starter battery']},
-  thermostat:{label:'ثرموستات',aliases:['ثرموستات','ترموستات','thermostat']},
-  head_gasket:{label:'جوان وش',aliases:['جوان وش','جوان راس','جوان الوش','head gasket','cylinder head gasket']},
-  piston_ring:{label:'شنابر',aliases:['شنابر','شنبر','سيجمان','piston ring','piston rings']},
+  thermostat:{label:'ثرموستات',aliases:['ثرموستات','ترموستات','كوعة','كوعه','كوعة المياه','ثرموستات الكوعة','ترموستات الكوعة','thermostat']},
+  head_gasket:{label:'جوان وش',aliases:['جوان وش','جوان وش سلندر','جوان وش السلندر','طقم جوان وش سلندر','جوان راس','جوان الوش','head gasket','cylinder head gasket']},
+  piston_ring:{label:'شنابر',aliases:['شنابر','شنبر','طقم شنبر','طقم شنابر','سيجمان','piston ring','piston rings']},
 };
 const brands:Record<string,string[]>={
  Roewe:['رووي','روى','روي'],Dacia:['داسيا'],'Citroën':['citroen','ستروين','سيتروين'],Acura:['اكورا'],Genesis:['جينيسيس'],
@@ -147,7 +155,7 @@ export function queryText(raw:string){
  .replace(/(^| )(front|rear|back) (?:brakes? )?pads?(?= |$)/gu,'$1$2 brake pads')
  .replace(/(^| )(?:t\s*x|تي\s*اكس)\s*7(?= |$)/gu,'$1tx7')
  .replace(/(^| )(?:v\s*x|[فڤ]ي\s*اكس)\s*7(?= |$)/gu,'$1vx7')
- .replace(/(^| )ال(?=بوجيهات|مساحات|طنابير|تيل|بواجي)/gu,'$1')
+ .replace(/(^| )ال(?=بوجيهات|مساحات|طنابير|تيل|بواجي|تربو|تيربو|مساعدين|بطاحات|مقصات|موبينة|موبينه|بوبينة|بوبينه|كبالن|اسكاترا|اسكترا|بطارية|ثرموستات|ترموستات|كوعة|قواعد|تياش|حساسات|جوان|شنابر|صبابات)/gu,'$1')
  // Avoid interpreting AC as the vehicle make inside a part name.
  .replace(/(^| )a ?c compressor(?= |$)/gu,'$1air conditioning compressor')
  .replace(/(^| )(?:فلتر|فيلتر|الفلتر|فلاتر|الفلاتر|filter|filters|fliter|filtre)\s+(?:air|هوا|هواء|الهوا|الهواء)(?:\s+(?:الموتور|المحرك|موتور))?(?= |$)/gu,'$1air filter')

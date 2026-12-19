@@ -3,10 +3,12 @@ import { parseSearch } from '../src/lib/search/intent.ts';
 import {
   familyVehicleNames,
   getFamily,
+  getFamilyOwnerReports,
   getFamilyPartById,
   getPartCategoryPhoto,
   listFamilies,
   searchFamilies,
+  searchOwnerReports,
 } from '../src/lib/search/families/index.ts';
 
 const ALLOWED_TIERS = new Set([
@@ -144,4 +146,27 @@ assert.ok(audiOil.some(p => p.replacements.some(r => r.mpn === 'W 719/45')), 'Au
 const direct = getFamilyPartById(u75Oil[0].id);
 assert.ok(direct && direct.part.id === u75Oil[0].id, 'Direct getFamilyPartById lookup works');
 
-console.log('PASS 100%-Verified VGV Family Database, zero-marketplace audit, model isolation, and photo integrity');
+// 8) Egypt VGV Owner Reports layer (PII-free, separate from official catalog, covers shocks/turbo/brakes/coils/etc.)
+const ownerList = getFamilyOwnerReports('vgv');
+assert.ok(ownerList.length >= 20, 'At least 20 Egypt VGV owner report groups loaded');
+for (const rep of ownerList) {
+  assert.ok(getPartCategoryPhoto(rep.photoCategory), `Missing photo for owner report ${rep.id}`);
+  assert.ok(rep.alternatives.length > 0, `Empty alternatives in ${rep.id}`);
+  const blob = JSON.stringify(rep);
+  assert.ok(!/\+20\d|01[0125]\d{8}|@/.test(blob), `Potential PII leak in ${rep.id}`);
+}
+const runOwner = q => searchOwnerReports(parseSearch(q, names), q);
+assert.ok(runOwner('مساعدين VGV U70 Pro').some(r => r.category === 'shock_absorber'), 'مساعدين VGV U70 Pro returns Egypt owner shock report');
+assert.ok(runOwner('تربو VGV U70 Pro').some(r => r.category === 'turbocharger'), 'تربو VGV U70 Pro returns Egypt owner turbo report');
+assert.ok(runOwner('طنابير VGV U70 Pro').some(r => r.category === 'brake_disc'), 'طنابير VGV U70 Pro returns Tucson 2017 disc report');
+assert.ok(runOwner('موبينة VGV U70 Pro').some(r => r.category === 'ignition_coil'), 'موبينة VGV U70 Pro returns Zotye/Lancer coil report');
+assert.ok(runOwner('كبالن VGV U70 Pro').some(r => r.category === 'cv_joint'), 'كبالن VGV U70 Pro returns CV joint spline report');
+assert.ok(runOwner('بطارية VGV U70 Pro').some(r => r.category === 'battery'), 'بطارية VGV U70 Pro returns 70Ah Egypt battery report');
+for (const carlessPart of ['تربو', 'تيربو', 'مساعدين', 'موبينة', 'كبالن', 'اسكاترا', 'جلب مقصات']) {
+  const parsed = parseSearch(carlessPart, names);
+  assert.equal(parsed.mode, 'part', `Carless Arabic part "${carlessPart}" parses as part mode`);
+  assert.ok(parsed.category && !parsed.brand && !parsed.model && !parsed.hasUnknownTerms, `"${carlessPart}" triggers Layer 2 car picker`);
+  assert.equal(searchOwnerReports(parsed, carlessPart).length, 0, `"${carlessPart}" waits for car selection`);
+}
+
+console.log('PASS 100%-Verified VGV Family Database, Egypt Owner Reports layer, zero-PII & zero-marketplace audit');

@@ -11,6 +11,7 @@ import {FilterGuide,FilterIllustration} from './filter-guide';
 import { PartPhoto } from './part-photo';
 import { PartVisual } from './part-visual';
 import { FamilyPartCard } from './family-part-card';
+import { OwnerReportCard } from './owner-report-card';
 import { QuickCarFinder } from './quick-car-finder';
 import { PartVehiclePicker } from './part-vehicle-picker';
 import { AlternativesTable, type AlternativeCarRow } from './alternatives-table';
@@ -23,14 +24,14 @@ import { familyVehicleNames } from '@/lib/search/families';
 import type { SearchHit } from '@/lib/search/research-preview';
 import type { ExternalEvidence } from '@/lib/search/external-parts';
 import type { CommunityGroup } from '@/lib/search/community';
-import type { FamilyPart } from '@/lib/search/families/types';
+import type { FamilyPart, OwnerReport } from '@/lib/search/families/types';
 import { ResultFeedback, type Vote } from '@/components/result-feedback';
 
 export type ModelOption = { id: number; label: string };
 
 import { SearchEntry } from './search-entry';
 
-type CachedSearch = { votes?: Record<string, Vote>; query: string; hits: SearchHit[]; familyParts?: FamilyPart[]; intent: Intent | null; remaining: number | null; externalEvidence: ExternalEvidence[]; community: CommunityGroup[]; eventId: string | null };
+type CachedSearch = { votes?: Record<string, Vote>; query: string; hits: SearchHit[]; familyParts?: FamilyPart[]; ownerReports?: OwnerReport[]; intent: Intent | null; remaining: number | null; externalEvidence: ExternalEvidence[]; community: CommunityGroup[]; eventId: string | null };
 
 const CLIENT_VEHICLES = familyVehicleNames();
 
@@ -260,6 +261,7 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
   const [term, setTerm] = useState('');
   const [hits, setHits] = useState<SearchHit[]>([]);
   const [familyParts, setFamilyParts] = useState<FamilyPart[]>([]);
+  const [ownerReports, setOwnerReports] = useState<OwnerReport[]>([]);
   const [familySystem, setFamilySystem] = useState('');
   const [community, setCommunity] = useState<CommunityGroup[]>([]);
   const [eventId, setEventId] = useState<string | null>(null);
@@ -293,6 +295,7 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
   const displayHits=selectedPart?engineHits.filter(hit=>hit.category===selectedPart):engineHits;
   const displayEvidence = showCached ? cached.externalEvidence : externalEvidence;
   const displayFamilyParts = showCached ? (cached.familyParts ?? []) : familyParts;
+  const displayOwnerReports = showCached ? (cached.ownerReports ?? []) : ownerReports;
   const scopedFamilyParts = familySystem ? displayFamilyParts.filter(p => p.system === familySystem) : displayFamilyParts;
   const familySystems = [...new Set(displayFamilyParts.map(p => p.system))];
   const displayCommunity = showCached ? cached.community : community;
@@ -317,6 +320,7 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
     setTerm('');
     setHits([]);
     setFamilyParts([]);
+    setOwnerReports([]);
     setError('');
   }
 
@@ -336,6 +340,7 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
         setTerm('');
         setHits([]);
         setFamilyParts([]);
+        setOwnerReports([]);
         setError('');
         return;
       }
@@ -346,7 +351,7 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
     }
 
     setCacheDismissed(true); setGuidedFilter(false); setPendingPart(null);
-    setBusy(true); setError(''); setTerm(''); setHits([]); setFamilyParts([]); setFamilySystem(''); setCommunity([]); setEventId(null);
+    setBusy(true); setError(''); setTerm(''); setHits([]); setFamilyParts([]); setOwnerReports([]); setFamilySystem(''); setCommunity([]); setEventId(null);
     setExternalEvidence([]); setIntent(null); setClarification(''); setEngineChoice(''); setSelectedPart('');
     try {
       if (pending.current?.text !== text) pending.current = { text, requestId: crypto.randomUUID() };
@@ -362,13 +367,14 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
         query: text,
         hits: data.hits ?? [],
         familyParts: data.familyParts ?? [],
+        ownerReports: data.ownerReports ?? [],
         externalEvidence: data.externalEvidence ?? [],
         community: data.community ?? [],
         intent: data.intent ?? null,
         remaining: typeof data.remaining === 'number' ? data.remaining : null,
         eventId: typeof data.eventId === 'string' ? data.eventId : null,
       };
-      setHits(next.hits); setFamilyParts(next.familyParts ?? []); setExternalEvidence(next.externalEvidence); setCommunity(next.community); setIntent(next.intent); setEventId(next.eventId); setTerm(text);
+      setHits(next.hits); setFamilyParts(next.familyParts ?? []); setOwnerReports(next.ownerReports ?? []); setExternalEvidence(next.externalEvidence); setCommunity(next.community); setIntent(next.intent); setEventId(next.eventId); setTerm(text);
       pending.current = null;
       if (!initialModelId) window.history.replaceState(null, '', `/search?q=${encodeURIComponent(text)}`);
     } catch (e) {
@@ -390,7 +396,7 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
   const specs=engineChoice||selectedPart?[]:displayIntent?.serviceSpecs??[];
   const leads=engineChoice?[]:(displayIntent?.supplierReferences??[]).filter(r=>!selectedPart||r.category===selectedPart);
   const engines=selectedPart?[]:(displayIntent?.engineRecords??[]).filter(r=>!chosenCode||r.code===chosenCode&&(!chosenPower||r.kw===Number(chosenPower)));
-  const noResults = !engines.length && !leads.length && !specs.length && !regional.length && !displayFamilyParts.length && !displayIntent?.chooseFilter && !activePendingPart && (displayIntent?.requestedYears?.length??0)<2 && !displayHits.length && !displayCommunity.length && !displayEvidence.length && !isLocked && !displayIntent?.clarification;
+  const noResults = !engines.length && !leads.length && !specs.length && !regional.length && !displayFamilyParts.length && !displayOwnerReports.length && !displayIntent?.chooseFilter && !activePendingPart && (displayIntent?.requestedYears?.length??0)<2 && !displayHits.length && !displayCommunity.length && !displayEvidence.length && !isLocked && !displayIntent?.clarification;
 
   const refinement=[!displayIntent?.engineCode&&chosenCode,!displayIntent?.powerKw&&chosenPower&&chosenPower+' kW'].filter(Boolean).join(' ');
   const yearTerm=[displayTerm,refinement,selectedPart&&CATEGORY[selectedPart]?.label].filter(Boolean).join(' ');
@@ -678,6 +684,39 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
               eventId={displayEventId}
             />
           ))}
+
+          {/* 4. EGYPT VGV OWNERS GROUP REPORTS (Clearly separated & badged from official catalog!) */}
+          {displayOwnerReports.length > 0 && (
+            <section className="space-y-4" aria-label={en ? 'Egypt Owners Group Reports' : 'تجارب ملاك جروب VGV مصر'}>
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-amber-200 bg-amber-50/70 px-4 py-3">
+                <div>
+                  <h3 className="text-sm font-black text-amber-950">
+                    {en
+                      ? `Egypt VGV Owners Group Reports (${displayOwnerReports.length})`
+                      : `من تجارب ملاك جروب VGV مصر (${displayOwnerReports.length})`}
+                  </h3>
+                  <p className="mt-0.5 text-xs text-amber-900">
+                    {en
+                      ? 'Separate community layer distilled from real Egypt owner threads — always compare dimensions physically before installing.'
+                      : 'طبقة منفصلة من تجارب ملاك السوق المصري وليست اعتماداً رسمياً من الوكيل — طابق المقاس قبل التركيب دائماً.'}
+                  </p>
+                </div>
+              </div>
+              {displayOwnerReports.slice(0, displayIntent?.mode === 'vehicle' ? 6 : 20).map(report => (
+                <OwnerReportCard key={report.id} report={report} />
+              ))}
+              {displayIntent?.mode === 'vehicle' && displayOwnerReports.length > 6 && (
+                <Link
+                  href="/families/vgv?tab=owners"
+                  className="inline-flex items-center gap-2 rounded-xl border border-amber-300 bg-amber-50 px-4 py-2.5 text-xs font-extrabold text-amber-950 transition hover:bg-amber-100"
+                >
+                  {en
+                    ? `Browse all ${displayOwnerReports.length} Egypt owner reports on the VGV Family page →`
+                    : `تصفح كل تجارب ملاك مصر (${displayOwnerReports.length} قطعة) في صفحة عائلة VGV ←`}
+                </Link>
+              )}
+            </section>
+          )}
 
           {/* Service specifications & regional refs (tucked cleanly underneath main cards) */}
           {specs.length > 0 && <ServiceSpecs key={displayTerm} entries={specs} expanded={!!displayIntent?.category || !displayHits.length} />}

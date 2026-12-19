@@ -1,0 +1,871 @@
+[
+  {
+    "id": "owner:vgv-shock-absorber",
+    "family": "vgv",
+    "category": "shock_absorber",
+    "relatedCategories": ["control_arm"],
+    "photoCategory": "shock_absorber",
+    "nameAr": "المساعدين الأمامية والخلفية والبطاحات",
+    "nameEn": "Front & Rear Shock Absorbers & Strut Mounts",
+    "models": ["u70", "u70-pro", "u70-pro-plus"],
+    "safetySensitive": true,
+    "hasConflict": true,
+    "summaryAr": "مجمّعة من تجارب ملاك جروب VGV مصر: تيجو 7 يركب في السوق المصري مع ملاحظة خفض ارتفاع المقدمة قليلاً، والبطاحات مذكورة مع كيا سبورتاج وهيونداي توسان، ومساعدين جلوري 580 مذكورة في جدول الجروب.",
+    "summaryEn": "Compiled from Egypt VGV owner reports: Chery Tiggo 7 struts fit with a slight front height drop, Kia Sportage / Hyundai Tucson strut mounts are reported, and DFSK Glory 580 shocks appear in the community sheet.",
+    "cautionAr": "قطعة أمان وعفشة: لا تشترِ قبل فك المساعد القديم ومطابقة طول المشوار وفتحات المسامير والقاعدة مع العفشجي.",
+    "cautionEn": "Safety & suspension item: always remove the old strut and compare stroke length, bolt holes, and upper mount physically before purchase.",
+    "partRefs": ["DFSK Glory 580: 330018 (أمامي) / 330019 (خلفي — من جدول الجروب)"],
+    "alternatives": [
+      {
+        "brand": "Chery",
+        "model": "Tiggo 7",
+        "years": "—",
+        "status": "conditional",
+        "statusAr": "يركب بشرط (يوطّي الوش قليلاً)",
+        "statusEn": "Fits with slight height drop",
+        "noteAr": "أفاد مالك أنه متوفر في مصر ويركب لكن يخفض مقدمة السيارة قليلاً.",
+        "noteEn": "Owner reported availability in Egypt; fits but lowers front ride height slightly."
+      },
+      {
+        "brand": "DFSK",
+        "model": "Glory 580 (Eagle 580)",
+        "years": "—",
+        "status": "community_table",
+        "statusAr": "جدول بدائل الجروب (أمامي وخلفي)",
+        "statusEn": "Community sheet (front & rear)",
+        "noteAr": "مذكور في جدول الجروب بأرقام 330018 أمامي و330019 خلفي — قارن المسامير قبل التركيب.",
+        "noteEn": "Listed in group sheet as 330018 front / 330019 rear — compare mountings before installing."
+      },
+      {
+        "brand": "Kia",
+        "model": "Sportage (البطاحات)",
+        "years": "—",
+        "status": "reported_install",
+        "statusAr": "تجربة مالك (بطاحات المساعدين)",
+        "statusEn": "Owner report (strut mounts)",
+        "noteAr": "مذكورة من تجارب الملاك لبطاحات المساعدين.",
+        "noteEn": "Reported by owners for upper strut mounts."
+      },
+      {
+        "brand": "Hyundai",
+        "model": "Tucson (البطاحات)",
+        "years": "—",
+        "status": "reported_install",
+        "statusAr": "تجربة مالك (بطاحات المساعدين)",
+        "statusEn": "Owner report (strut mounts)",
+        "noteAr": "مذكورة من تجارب الملاك لبطاحات المساعدين.",
+        "noteEn": "Reported by owners for upper strut mounts."
+      },
+      {
+        "brand": "Skoda",
+        "model": "قارن المقاس مع العفشجي",
+        "years": "—",
+        "status": "suggested",
+        "statusAr": "اقتراح مالك (يحتاج مطابقة)",
+        "statusEn": "Owner suggestion (verify size)",
+        "noteAr": "اقتراح في الجروب؛ يلزم مطابقة المقاس والمسامير.",
+        "noteEn": "Mentioned as a possible option; physical comparison required."
+      }
+    ]
+  },
+  {
+    "id": "owner:vgv-turbocharger",
+    "family": "vgv",
+    "category": "turbocharger",
+    "relatedCategories": [],
+    "photoCategory": "timing_chain",
+    "nameAr": "شاحن التربو وطقم إصلاح التربو (1.5T)",
+    "nameEn": "Turbocharger & Turbo Repair Kit (1.5T TLE4G15D)",
+    "models": ["u70", "u70-pro", "u70-pro-plus"],
+    "safetySensitive": false,
+    "hasConflict": true,
+    "summaryAr": "مذكور في تجارب ورش وملاك الجروب لمحرك 1.5 تيربو أن قلب التربو وطقم الإصلاح متقارب مع ميني كوبر 2016 وBMW 2013 (ويُبرّد التربو بمياه دورة التبريد، لذا يُنصح دائماً بمياه تبريد 50% أصلية).",
+    "summaryEn": "Reported in Egypt owner/workshop threads for the 1.5T engine as sharing turbo cartridge/repair kit architecture with Mini Cooper 2016 / BMW 2013 (water-cooled core — always maintain proper 50% coolant).",
+    "cautionAr": "تحذير فني مهم: هذه المعلومة من تقارير ورش الجروب ولم توثّق برقم مصنع VGV رسمي — لا تشترِ تربو كامل أو طقم إصلاح بدون فك التربو القديم وقراءة البليتة المعدنية ومطابقة الريش والأويل سيل.",
+    "cautionEn": "Important technical caution: workshop report only, not factory-verified by VGV — always inspect the metal ID tag and measure compressor/turbine wheels before purchasing.",
+    "partRefs": ["مذكور في جدول الجروب: Mini Cooper 2016 / BMW 2013 (يتطلب مطابقة فعلية)"],
+    "alternatives": [
+      {
+        "brand": "Mini",
+        "model": "Cooper",
+        "years": "2016",
+        "status": "reported_install",
+        "statusAr": "تقرير ورشة في الجروب",
+        "statusEn": "Workshop report in group",
+        "noteAr": "أفاد مالك نقلاً عن مركز صيانة بتطابق التربو مع ميني كوبر 2016 — راجع رقم البليتة قبل الشراء.",
+        "noteEn": "Owner relayed from a workshop that the turbo matches Mini Cooper 2016 — verify nameplate first."
+      },
+      {
+        "brand": "BMW",
+        "model": "طقم إصلاح التربو",
+        "years": "2013",
+        "status": "community_table",
+        "statusAr": "جدول الجروب (يحتاج مطابقة دقيقة)",
+        "statusEn": "Group sheet (verify physically)",
+        "noteAr": "مذكور في جدول الجروب للتربو وطقم الإصلاح (ظرف + ريش + أويل سيل) — طابق المقاسات عند متخصص تربو.",
+        "noteEn": "Listed in group sheet for turbo & rebuild kit — verify dimensions with a turbo specialist."
+      }
+    ]
+  },
+  {
+    "id": "owner:vgv-brake-pads",
+    "family": "vgv",
+    "category": "brake_pad",
+    "relatedCategories": [],
+    "photoCategory": "brake_pad",
+    "nameAr": "تيل الفرامل الأمامي والخلفي (تجارب ملاك مصر)",
+    "nameEn": "Front & Rear Brake Pads (Egypt Owner Reports)",
+    "models": ["u70", "u70-pro", "u70-pro-plus"],
+    "safetySensitive": true,
+    "hasConflict": true,
+    "summaryAr": "أشهر البدائل المجرّبة في جروب مصر: للأمامي هيونداي إلنترا HD (ماركات سيراميك مثل Hi-Q أو Gold)، وللخلفي شيري تيجو 7 برو (2022+) أو إيجل 580 (ومذكور أيضاً أوبل إنسيجنيا / ماليبو).",
+    "summaryEn": "Most reported in Egypt group: Hyundai Elantra HD (ceramic / Hi-Q / Gold) for front pads, and Chery Tiggo 7 Pro (2022+) or DFSK Eagle 580 for rear pads (Opel Insignia / Chevrolet Malibu also mentioned).",
+    "cautionAr": "قطعة أمان حرجة: ظهرت تقارير متفاوتة وصفارة مع بعض التيلات إذا اختلفت الفئة أو لم تُمسح الطنبورة. طابق التيل المفكوك بالملي على التيل الجديد قبل التركيب، ولا ينطبق هذا على U75 Plus (كاليبر Bosch 2 بستم مختلف تماماً).",
+    "cautionEn": "Safety-critical item: mixed feedback and squeal were reported on some trims. Match the removed pad backing plate millimeter-for-millimeter before fitting. Does NOT apply to U75 Plus.",
+    "partRefs": ["أصلي VGV: 20011970KIT (أمامي) / 20011982KIT (خلفي)", "مذكور في الجروب: Hi-Q / Gold سيراميك"],
+    "alternatives": [
+      {
+        "brand": "Hyundai",
+        "model": "Elantra HD (تيل أمامي)",
+        "years": "2016–2021",
+        "status": "mixed_feedback",
+        "statusAr": "تجارب متعددة + تحذير مطابقة (أمامي)",
+        "statusEn": "Multiple installs · verify fit (front)",
+        "noteAr": "أكثر بديل أمامي مجرّب (يفضل سيراميك Hi-Q أو Gold) — مع تقارير بضرورة المطابقة ومسح الطنبورة لتجنب الصفارة.",
+        "noteEn": "Most reported front option (ceramic Hi-Q/Gold preferred) — compare physically and inspect rotor surface."
+      },
+      {
+        "brand": "Chery",
+        "model": "Tiggo 7 Pro (تيل خلفي)",
+        "years": "2022+",
+        "status": "mixed_feedback",
+        "statusAr": "تجارب متعددة (خلفي · تيجو 7 العادية تحتاج تعديل)",
+        "statusEn": "Multiple installs (rear · base Tiggo 7 needs mod)",
+        "noteAr": "أفاد ملاك أن تيجو 7 برو (2022+) يركب خلفي، بينما تيجو 7 العادية تحتاج تعديل بسيط. طابق الشكل قبل التركيب.",
+        "noteEn": "Owners report Tiggo 7 Pro (2022+) fits rear, while base Tiggo 7 needs minor modification."
+      },
+      {
+        "brand": "DFSK",
+        "model": "Eagle 580 / Glory 580 (تيل خلفي)",
+        "years": "—",
+        "status": "reported_install",
+        "statusAr": "تجربة مالك (خلفي)",
+        "statusEn": "Owner reported install (rear)",
+        "noteAr": "مذكور في أكثر من تجربة كبديل مباشر للتيل الخلفي.",
+        "noteEn": "Reported in multiple threads as a rear brake pad option."
+      },
+      {
+        "brand": "Opel / Chevrolet",
+        "model": "Insignia / Malibu (تيل خلفي)",
+        "years": "—",
+        "status": "suggested",
+        "statusAr": "اقتراح مالك (خلفي · طابق الشكل)",
+        "statusEn": "Owner suggestion (rear · verify)",
+        "noteAr": "ذُكر كبديل محتمل للتيل الخلفي عند عدم توفر تيجو 7.",
+        "noteEn": "Mentioned as a possible rear fallback when Tiggo 7 pads are out of stock."
+      }
+    ]
+  },
+  {
+    "id": "owner:vgv-brake-discs",
+    "family": "vgv",
+    "category": "brake_disc",
+    "relatedCategories": [],
+    "photoCategory": "brake_disc",
+    "nameAr": "طنابير الفرامل الأمامية (تجارب ملاك مصر)",
+    "nameEn": "Front Brake Discs / Rotors (Egypt Owner Reports)",
+    "models": ["u70", "u70-pro", "u70-pro-plus"],
+    "safetySensitive": true,
+    "hasConflict": false,
+    "summaryAr": "أفاد ملاك في جروب مصر بتركيب طنابير هيونداي توسان 2017 جديدة (ماركة Hi-Q) بنجاح كبديل للطنابير الأمامية، وكذلك طنابير زوتي T600 المشتركة معها.",
+    "summaryEn": "Egypt group owners reported successfully installing new Hyundai Tucson 2017 (Hi-Q) front brake discs, as well as shared Zotye T600 rotors.",
+    "cautionAr": "قطعة أمان حرجة: قارن القطر الخارجي والسمك وارتفاع الطنبورة وتخريم المسامير (5×114.3) على الطنبورة القديمة قبل التركيب. لا ينطبق على U75 Plus (رقم 10016080).",
+    "cautionEn": "Safety-critical item: verify diameter, thickness, hat height, and 5×114.3 PCD against your removed rotor. Does NOT apply to U75 Plus.",
+    "partRefs": ["أصلي VGV U70 Pro: 20011967 (أمامي) / 20011978 (خلفي)", "مذكور في الجروب: Hyundai Tucson 2017 (Hi-Q)"],
+    "alternatives": [
+      {
+        "brand": "Hyundai",
+        "model": "Tucson (طنابير أمامية)",
+        "years": "2017",
+        "status": "reported_install",
+        "statusAr": "تجربة تركيب فعلية من ملاك (Hi-Q)",
+        "statusEn": "Owner-confirmed install (Hi-Q)",
+        "noteAr": "أكد ملاك تركيب طنابير توسان 2017 جديدة (Hi-Q) بدون مشاكل؛ يُنصح بالجديد وليس الاستيراد.",
+        "noteEn": "Owners confirmed installing new 2017 Tucson (Hi-Q) front rotors; new discs recommended over used."
+      },
+      {
+        "brand": "Zotye",
+        "model": "T600 (طنابير أمامية)",
+        "years": "—",
+        "status": "suggested",
+        "statusAr": "مذكور لتشاركه مع توسان",
+        "statusEn": "Shared with Tucson in reports",
+        "noteAr": "تشترك طنابير زوتي T600 مع توسان بحسب تقارير الجروب.",
+        "noteEn": "Reported as sharing front disc geometry with Tucson."
+      }
+    ]
+  },
+  {
+    "id": "owner:vgv-control-arm-bushings",
+    "family": "vgv",
+    "category": "control_arm",
+    "relatedCategories": ["shock_absorber"],
+    "photoCategory": "control_arm",
+    "nameAr": "المقصات وجلب المقصات وبيض المقص",
+    "nameEn": "Control Arms, Bushings & Ball Joints",
+    "models": ["u70", "u70-pro", "u70-pro-plus"],
+    "safetySensitive": true,
+    "hasConflict": false,
+    "summaryAr": "أفاد ملاك في جروب مصر بتركيب جلب مقصات وبطاحات كيا سبورتاج وهيونداي توسان، كما وردت جلب مقصات جلوري 580 في جدول بدائل الجروب. وفي حالة تلف بيضة المقص فقط يمكن تغييرها منفصلة بالمطابقة عند العفشجي.",
+    "summaryEn": "Egypt owners reported Kia Sportage and Hyundai Tucson control arm bushings & strut mounts, plus DFSK Glory 580 bushings in the group sheet. Worn ball joints can often be pressed out and matched separately.",
+    "cautionAr": "قارن القطر الداخلي والخارجي وطول الجلبة بالبوكليز قبل الكبس على المقص.",
+    "cautionEn": "Measure inner/outer diameters and sleeve length with calipers before pressing into the arm.",
+    "partRefs": ["مذكور في جدول الجروب: DFSK Glory 580 (2904101)"],
+    "alternatives": [
+      {
+        "brand": "Kia",
+        "model": "Sportage (جلب مقصات وبطاحات)",
+        "years": "—",
+        "status": "reported_install",
+        "statusAr": "تجربة مالك في الجروب",
+        "statusEn": "Owner reported install",
+        "noteAr": "تمت إضافتها بناءً على تجارب تركيب فعلية من ملاك الجروب.",
+        "noteEn": "Added to the group notes after owner installation feedback."
+      },
+      {
+        "brand": "Hyundai",
+        "model": "Tucson (جلب مقصات وبطاحات)",
+        "years": "—",
+        "status": "reported_install",
+        "statusAr": "تجربة مالك في الجروب",
+        "statusEn": "Owner reported install",
+        "noteAr": "مذكورة مع سبورتاج لجلب المقصات والبطاحات.",
+        "noteEn": "Reported alongside Sportage for bushings and strut mounts."
+      },
+      {
+        "brand": "DFSK",
+        "model": "Glory 580 (جلب مقصات)",
+        "years": "—",
+        "status": "community_table",
+        "statusAr": "جدول بدائل الجروب",
+        "statusEn": "Community sheet entry",
+        "noteAr": "مذكورة برقم 2904101 في جدول الجروب — طابق المقاس قبل التركيب.",
+        "noteEn": "Listed under 2904101 in the group sheet — confirm dimensions first."
+      }
+    ]
+  },
+  {
+    "id": "owner:vgv-cv-joint",
+    "family": "vgv",
+    "category": "cv_joint",
+    "relatedCategories": [],
+    "photoCategory": "wheel_bearing",
+    "nameAr": "الكبالن (كوبلن خارجي / داخلي)",
+    "nameEn": "CV Joints & Drive Axles",
+    "models": ["u70", "u70-pro", "u70-pro-plus"],
+    "safetySensitive": true,
+    "hasConflict": true,
+    "summaryAr": "أفاد ملاك بتركيب كوبلن سكودا أو مازدا 3 / مازدا 6 بمواصفة 35 سنة على 26 سنة خشن، بينما أبلغ مالك آخر لاحقاً عن صعوبة إيجاد كوبلن مطابق — لذلك عدّ السنون بدقة ضروري قبل الشراء.",
+    "summaryEn": "Owners reported Skoda or Mazda 3 / Mazda 6 CV joints (35 × 26 coarse splines), while another owner later reported difficulty finding a direct match — always count splines before buying.",
+    "cautionAr": "تحذير مطابقة: فك الكوبلن وعدّ عدد السنون الداخلية والخارجية (المذكور في الجروب: 35 على 26 سن خشن) وقس قطر الـ ABS قبل الشراء.",
+    "cautionEn": "Verification required: remove the joint and count inner/outer splines (reported: 35 × 26 coarse) before purchasing.",
+    "partRefs": ["مواصفة مذكورة في الجروب: عدد السنون 35 على 26 سن خشن"],
+    "alternatives": [
+      {
+        "brand": "Skoda",
+        "model": "كوبلن (35 × 26 سن خشن)",
+        "years": "—",
+        "status": "mixed_feedback",
+        "statusAr": "تجربة مالك · يوجد خلاف (عدّ السنون)",
+        "statusEn": "Mixed feedback · count splines",
+        "noteAr": "أفاد مالك بتركيبها بمقاس 35×26 سن خشن بينما لم تتطابق مع مالك آخر — عدّ السنون أولاً.",
+        "noteEn": "One owner reported 35×26 coarse spline fit; another reported no match — count splines first."
+      },
+      {
+        "brand": "Mazda",
+        "model": "Mazda 3 / Mazda 6 (35 × 26 سن خشن)",
+        "years": "—",
+        "status": "mixed_feedback",
+        "statusAr": "تجربة مالك · عدّ السنون قبل الشراء",
+        "statusEn": "Mixed feedback · verify splines",
+        "noteAr": "مذكورة بنفس مواصفة السنون 35 على 26 سن خشن.",
+        "noteEn": "Reported with the same 35 × 26 coarse spline count."
+      }
+    ]
+  },
+  {
+    "id": "owner:vgv-steering-rack",
+    "family": "vgv",
+    "category": "steering_rack",
+    "relatedCategories": ["tie_rod"],
+    "photoCategory": "stabilizer_link",
+    "nameAr": "علبة الدركسيون (الإسكاترا) وقطع إصلاحها",
+    "nameEn": "Steering Rack & Repair Components",
+    "models": ["u70", "u70-pro", "u70-pro-plus"],
+    "safetySensitive": true,
+    "hasConflict": false,
+    "summaryAr": "أفاد أحد ملاك الجروب بتوافق قطع إصلاح إسكاترا كيا سول مع علبة الدركسيون في VGV U70 Pro.",
+    "summaryEn": "A group owner reported Kia Soul steering rack repair components fitting the VGV U70 Pro steering rack.",
+    "cautionAr": "قطعة توجيه وأمان: افحص قطع الإصلاح مقارنةً بعلبة الدركسيون المفكوكة عند متخصص إسكاترا معتمد.",
+    "cautionEn": "Safety-critical steering item: compare parts side-by-side with the disassembled rack at a specialist workshop.",
+    "partRefs": [],
+    "alternatives": [
+      {
+        "brand": "Kia",
+        "model": "Soul (قطع إصلاح إسكاترا)",
+        "years": "—",
+        "status": "reported_install",
+        "statusAr": "تجربة مالك في الجروب",
+        "statusEn": "Owner reported install",
+        "noteAr": "أفاد مالك بتركيب قطع إصلاح إسكاترا كيا سول.",
+        "noteEn": "Owner reported installing Kia Soul steering rack repair components."
+      }
+    ]
+  },
+  {
+    "id": "owner:vgv-gearbox-mounts",
+    "family": "vgv",
+    "category": "engine_mount",
+    "relatedCategories": [],
+    "photoCategory": "control_arm",
+    "nameAr": "قواعد الموتور وقاعدة وشداد الفتيس",
+    "nameEn": "Engine Mounts, Gearbox Mount & Lower Torque Rod",
+    "models": ["u70", "u70-pro", "u70-pro-plus"],
+    "safetySensitive": false,
+    "hasConflict": false,
+    "summaryAr": "ورد في جدول بدائل جروب VGV مصر أن قاعدة الفتيس الخلفية (قاعدة الزيت) والشداد السفلي يتقاربان مع DFSK جلوري 580.",
+    "summaryEn": "The Egypt VGV group replacement sheet lists DFSK Glory 580 for the rear gearbox mount and lower torque stay.",
+    "cautionAr": "معلومة من جدول الجروب وليست موثقة رسمياً من الوكيل — قارن أماكن المسامير والشكل قبل الشراء.",
+    "cautionEn": "From the community replacement sheet, not dealer-verified — match bolt spacing and bracket shape physically.",
+    "partRefs": ["مذكور في جدول الجروب: DFSK Glory 580"],
+    "alternatives": [
+      {
+        "brand": "DFSK",
+        "model": "Glory 580 (قاعدة فتيس خلفية وشداد سفلي)",
+        "years": "—",
+        "status": "community_table",
+        "statusAr": "جدول بدائل الجروب",
+        "statusEn": "Community sheet entry",
+        "noteAr": "مذكورة لقاعدة الفتيس الخلفية والشداد السفلي — قارن بالشكل الأصلي قبل الشراء.",
+        "noteEn": "Listed for rear gearbox mount and lower torque stay — compare physically."
+      }
+    ]
+  },
+  {
+    "id": "owner:vgv-ignition-coil",
+    "family": "vgv",
+    "category": "ignition_coil",
+    "relatedCategories": [],
+    "photoCategory": "ignition_coil",
+    "nameAr": "الموبينة / البوبينة (1.5T TLE4G15D)",
+    "nameEn": "Ignition Coil (1.5T TLE4G15D — Egypt Owner Reports)",
+    "models": ["u70", "u70-pro", "u70-pro-plus"],
+    "safetySensitive": false,
+    "hasConflict": true,
+    "summaryAr": "أفاد ملاك في مصر بتوفر موبينة زوتي T600 لدى محلات قطع غيار زوتي، كما وردت موبينة لانسر شارك في جدول الجروب — مع تنبيه واضح من الجروب أن موبينة جاك (JAC) لا تركب، ووجود خلاف حول بعض بدائل الجدول القديم.",
+    "summaryEn": "Egypt owners reported Zotye T600 coils from Zotye specialists and Mitsubishi Lancer Shark in the group sheet — with explicit group warnings that JAC coils do NOT fit and mixed feedback on older table entries.",
+    "cautionAr": "طابق شكل الفيشة الكهربائية وعدد الأطراف وطول الكاوتشة السفلية ومكان المسمار مع الموبينة الأصلية قبل الشراء.",
+    "cautionEn": "Compare electrical connector shape, pin count, boot length, and bolt ear against your original coil.",
+    "partRefs": ["تنبيه الجروب: موبينة JAC غير مطابقة"],
+    "alternatives": [
+      {
+        "brand": "Zotye",
+        "model": "T600",
+        "years": "—",
+        "status": "reported_install",
+        "statusAr": "تجارب ملاك في السوق المصري",
+        "statusEn": "Owner reports in Egypt",
+        "noteAr": "ذكر ملاك توفرها لدى محلات قطع غيار زوتي في مصر — طابق الفيشة قبل الشراء.",
+        "noteEn": "Owners reported sourcing this from Zotye spare parts shops in Egypt — verify plug first."
+      },
+      {
+        "brand": "Mitsubishi",
+        "model": "Lancer Shark",
+        "years": "—",
+        "status": "mixed_feedback",
+        "statusAr": "مذكور في الجدول · يوجد خلاف (طابق الفيشة)",
+        "statusEn": "In group sheet · disputed (verify plug)",
+        "noteAr": "وردت في جدول الجروب لكن طالب ملاك بمراجعتها — افحص الفيشة وطول الموبينة قبل التركيب.",
+        "noteEn": "Listed in group sheet but flagged by members for re-verification — compare physically."
+      },
+      {
+        "brand": "JAC",
+        "model": "غير مطابق (تحذير من الجروب)",
+        "years": "—",
+        "status": "reported_mismatch",
+        "statusAr": "⚠️ غير مطابق (تم التحذير في الجروب)",
+        "statusEn": "⚠️ Reported mismatch in group",
+        "noteAr": "أكد مالك في الجروب بعد الفحص أن موبينة جاك ليست ضمن السيارات المطابقة.",
+        "noteEn": "Owner explicitly warned that JAC coils are NOT compatible."
+      }
+    ]
+  },
+  {
+    "id": "owner:vgv-spark-plugs",
+    "family": "vgv",
+    "category": "spark_plug",
+    "relatedCategories": [],
+    "photoCategory": "spark_plug",
+    "nameAr": "البوجيهات (1.5T TLE4G15D — تجارب ملاك مصر)",
+    "nameEn": "Spark Plugs (1.5T TLE4G15D — Egypt Owner Reports)",
+    "models": ["u70", "u70-pro", "u70-pro-plus"],
+    "safetySensitive": false,
+    "hasConflict": true,
+    "summaryAr": "كشف ملاك في الجروب رقم البوجيه الأصلي لموتور 1.5 تيربو (Torch KL7RTPP بمقاس قلوظ 14 مم وطول قلوظ 28 مم)، وأفاد عدة ملاك بتركيب بوجيهات دبل إيريديوم لانسر شارك (NGK / Bosch) مع تحسن ملحوظ في السحب.",
+    "summaryEn": "Group owners identified Torch KL7RTPP (14 mm thread × 28 mm reach) and multiple owners reported installing Lancer Shark NGK / Bosch Double Iridium plugs with improved throttle response.",
+    "cautionAr": "تحذير مقاس مهم جداً: انتشر في رسائل قديمة طول 19 مم وهو غير مطابق لطول 28 مم! افك بوجيه قديم من عربيتك وقس طول القلوظ (28 مم) بدقة قبل التركيب، واستخدم إيريديوم أصلي من مصدر موثوق فقط لتحمّل حرارة التربو.",
+    "cautionEn": "Critical reach warning: older forwarded texts cited 19 mm reach, whereas KL7RTPP is 28 mm! Always remove one original plug and physically compare thread reach before installation.",
+    "partRefs": ["أصلي VGV: 80300466", "رقم مذكور في الجروب: Torch KL7RTPP (14 مم × 28 مم · مفتاح 16 مم)"],
+    "alternatives": [
+      {
+        "brand": "Torch",
+        "model": "KL7RTPP (14mm × 28mm Double Platinum)",
+        "years": "—",
+        "status": "reported_install",
+        "statusAr": "الرقم المصوّر من محرك U70 Pro في الجروب",
+        "statusEn": "Plug code reported from U70 Pro engine",
+        "noteAr": "قطر القلوظ 14 مم وطول القلوظ 28 مم ومفتاح 16 مم — طابق مع البوجيه المفكوك.",
+        "noteEn": "14 mm thread, 28 mm reach, 16 mm hex — confirm against removed plug."
+      },
+      {
+        "brand": "Mitsubishi",
+        "model": "Lancer Shark (NGK / Bosch Double Iridium)",
+        "years": "—",
+        "status": "mixed_feedback",
+        "statusAr": "تجارب متعددة · تأكد من طول القلوظ 28 مم",
+        "statusEn": "Multiple installs · verify 28 mm reach",
+        "noteAr": "أفاد ملاك بتحسن واضح مع دبل إيريديوم لانسر شارك — تأكد أن طول القلوظ مطابق لبوجيه عربيتك وليس 19 مم.",
+        "noteEn": "Owners reported smooth performance — strictly verify thread reach matches your original plug."
+      }
+    ]
+  },
+  {
+    "id": "owner:vgv-oil-filter",
+    "family": "vgv",
+    "category": "oil_filter",
+    "relatedCategories": [],
+    "photoCategory": "oil_filter",
+    "nameAr": "فلتر الزيت (1.5T — تجارب ملاك مصر)",
+    "nameEn": "Oil Filter (1.5T — Egypt Owner Reports)",
+    "models": ["u70", "u70-pro", "u70-pro-plus"],
+    "safetySensitive": false,
+    "hasConflict": false,
+    "summaryAr": "أشهر البدائل المجرّبة والمتوفرة في كل محلات مصر لمحرك 1.5T: فلتر زيت هيونداي إلنترا HD / MD (متطابق أيضاً مع كتالوج MANN W 811/80 الرسمي!) وكذلك لانسر شارك وزوتي.",
+    "summaryEn": "Most widely used in Egypt for the 1.5T engine: Hyundai Elantra HD/MD oil filter (which also aligns with the official MANN W 811/80 catalog!) plus Mitsubishi Lancer Shark and Zotye.",
+    "cautionAr": "مخصص لمحرك 1.5T فقط (U70 / U70 Pro / U70 Pro Plus). لا يركب على U75 Plus 2.0T (قلوظ M27×1.5 مختلف).",
+    "cautionEn": "For 1.5T TLE4G15D only. Does NOT fit U75 Plus 2.0T HY4C20B.",
+    "partRefs": ["أصلي VGV: 80300540", "كتالوج معتمد: MANN W 811/80 · Hyundai 26300-35505"],
+    "alternatives": [
+      {
+        "brand": "Hyundai",
+        "model": "Elantra HD / MD",
+        "years": "2007–2021",
+        "status": "reported_install",
+        "statusAr": "تجارب ملاك متعددة ومؤكدة في مصر",
+        "statusEn": "Widely installed by Egypt owners",
+        "noteAr": "الأكثر استخداماً في الصيانات خارج التوكيل في مصر ويتفق مع كتالوج MANN W 811/80.",
+        "noteEn": "Most commonly used in Egypt outside dealer; aligns with MANN W 811/80 M20×1.5."
+      },
+      {
+        "brand": "Mitsubishi",
+        "model": "Lancer Shark",
+        "years": "2008–2017",
+        "status": "reported_install",
+        "statusAr": "تجارب ملاك متعددة",
+        "statusEn": "Multiple owner reports",
+        "noteAr": "مذكور ومجرّب في جدول الجروب (قلوظ M20×1.5).",
+        "noteEn": "Reported in group installs (M20×1.5 thread)."
+      },
+      {
+        "brand": "Daewoo / Chevrolet",
+        "model": "Lanos / Aveo / Cruze",
+        "years": "—",
+        "status": "community_table",
+        "statusAr": "مذكور في جدول الجروب (قارن القلوظ)",
+        "statusEn": "Group sheet (verify M20×1.5 thread)",
+        "noteAr": "وردت في جدول الجروب — يُفضل هيونداي HD / لانسر شارك لتطابق قلوظ M20×1.5 رسمياً.",
+        "noteEn": "Mentioned in group sheet — Hyundai HD / Lancer Shark preferred as M20×1.5 matches catalog."
+      }
+    ]
+  },
+  {
+    "id": "owner:vgv-fuel-filter",
+    "family": "vgv",
+    "category": "fuel_filter",
+    "relatedCategories": [],
+    "photoCategory": "fuel_filter",
+    "nameAr": "فلتر البنزين الخارجي (تجارب ملاك مصر)",
+    "nameEn": "Inline Fuel Filter (Egypt Owner Reports)",
+    "models": ["u70", "u70-pro", "u70-pro-plus"],
+    "safetySensitive": true,
+    "hasConflict": false,
+    "summaryAr": "أكثر بديل مجمع عليه في جروب VGV مصر هو فلتر بنزين دايو لانوس الخارجي (يركب أسفل السيارة تحت كرسي الراكب الأمامي، ويُنصح بتغييره كل 10–20 ألف كم مع التأكد من اتجاه السهم).",
+    "summaryEn": "The #1 consensus replacement in the Egypt VGV group is the Daewoo/Chevrolet Lanos inline external fuel filter (mounted underneath the front passenger seat; verify flow arrow direction on installation).",
+    "cautionAr": "قطعة وقود وأمان: تأكد من إحكام الكلبسات وعدم وجود أي تسريب بنزين بعد التشغيل، وتأكد من اتجاه سهم تدفق الوقود (أبلغ مالك عن تركيب الفلتر مقلوباً بالخطأ!).",
+    "cautionEn": "Fuel safety item: check quick-connect clips for leaks after starting and verify the fuel-flow arrow direction.",
+    "partRefs": ["أصلي VGV كامل بالحامل: 20009413", "مذكور في الجروب: فلتر بنزين دايو لانوس خارجي"],
+    "alternatives": [
+      {
+        "brand": "Daewoo / Chevrolet",
+        "model": "Lanos (فلتر بنزين خارجي)",
+        "years": "—",
+        "status": "reported_install",
+        "statusAr": "إجماع وتجارب ملاك متعددة في مصر",
+        "statusEn": "Widely confirmed by Egypt owners",
+        "noteAr": "أكثر بديل مجرّب في صيانات الـ 20 والـ 40 ألف كم في مصر — راجع اتجاه السهم والوصلات.",
+        "noteEn": "Most widely installed fuel filter in Egypt — verify flow arrow and quick-connects."
+      },
+      {
+        "brand": "Hyundai",
+        "model": "Elantra HD",
+        "years": "—",
+        "status": "suggested",
+        "statusAr": "اقتراح مالك (قارن الوصلات)",
+        "statusEn": "Owner suggestion (compare fittings)",
+        "noteAr": "ذُكر كبديل محتمل؛ لانوس أكثر تأكيداً في الجروب.",
+        "noteEn": "Mentioned as a question/suggestion; Lanos has stronger group confirmation."
+      }
+    ]
+  },
+  {
+    "id": "owner:vgv-cabin-filter",
+    "family": "vgv",
+    "category": "cabin_filter",
+    "relatedCategories": [],
+    "photoCategory": "cabin_filter",
+    "nameAr": "فلتر التكييف / الكابينة (تجارب ملاك مصر)",
+    "nameEn": "Cabin / A/C Filter (Egypt Owner Reports)",
+    "models": ["u70", "u70-pro", "u70-pro-plus"],
+    "safetySensitive": false,
+    "hasConflict": true,
+    "summaryAr": "بعد عدة تجارب عملية في جروب مصر، أكد ملاك أن فلتر تكييف كيا بيكانتو يركب بنفس المقاس ولسان السحب بالضبط، يليه ميتسوبيشي إكليبس كروس (وتم تصحيح الجدول القديم الذي كان يذكر لانسر شارك).",
+    "summaryEn": "After hands-on testing in Egypt, owners confirmed Kia Picanto fits identically (including the pull tab), followed by Mitsubishi Eclipse Cross (correcting earlier group notes listing Lancer Shark).",
+    "cautionAr": "قارن أبعاد الفلتر القديم (حوالي 188×192 مم في U70 Pro) وتأكد من اتجاه سهم الهواء (Air Flow) خلف درج التابلوه.",
+    "cautionEn": "Compare against your removed cabin filter (~188×192 mm on U70 Pro) and match the Air Flow arrow behind the glovebox.",
+    "partRefs": ["أصلي VGV: 80300375", "كتالوج معتمد: MANN CUK 18 012 · WIX WP10452"],
+    "alternatives": [
+      {
+        "brand": "Kia",
+        "model": "Picanto",
+        "years": "—",
+        "status": "reported_install",
+        "statusAr": "تجربة مالك مؤكدة (الأقرب للأصلي)",
+        "statusEn": "Owner-confirmed exact fit",
+        "noteAr": "أكد أكثر من مالك أنه مطابق للأصلي بالمقاس وبنفس لسان السحب.",
+        "noteEn": "Multiple owners confirmed exact sizing including the pull tab."
+      },
+      {
+        "brand": "Mitsubishi",
+        "model": "Eclipse Cross",
+        "years": "—",
+        "status": "reported_install",
+        "statusAr": "تجارب ملاك متعددة وتحديث الجدول",
+        "statusEn": "Multiple installs & sheet update",
+        "noteAr": "تم تحديث جدول الجروب إليه كبديل أفضل من لانسر شارك.",
+        "noteEn": "Updated in the group sheet as a closer match than Lancer Shark."
+      },
+      {
+        "brand": "Mitsubishi / Chevrolet",
+        "model": "Lancer Shark / Cruze",
+        "years": "—",
+        "status": "mixed_feedback",
+        "statusAr": "الجدول القديم · بيكانتو وإكليبس أدق",
+        "statusEn": "Older sheet · Picanto/Eclipse closer",
+        "noteAr": "ذُكرت في النسخة القديمة وطلب ملاك استبدالها ببيكانتو أو إكليبس.",
+        "noteEn": "Older sheet entry; members later recommended Picanto or Eclipse Cross instead."
+      }
+    ]
+  },
+  {
+    "id": "owner:vgv-air-filter",
+    "family": "vgv",
+    "category": "air_filter",
+    "relatedCategories": [],
+    "photoCategory": "air_filter",
+    "nameAr": "فلتر هواء الموتور (تجارب ملاك مصر وتحذير كورولا)",
+    "nameEn": "Engine Air Filter (Egypt Owner Reports & Corolla Warning)",
+    "models": ["u70", "u70-pro", "u70-pro-plus"],
+    "safetySensitive": false,
+    "hasConflict": true,
+    "summaryAr": "أكد ملاك في مصر أن البديل المطابق (BAIC Ruixiang X5) نادر في مصر وأن BAIC X5 العادية فلترها مربع مختلف؛ كما أبلغ ملاك عن تجربة قياس لفلتر جيلي إميجراند، وحذّروا صراحةً من أن فلتر تويوتا كورولا 2014 لا يركب!",
+    "summaryEn": "Egypt owners confirmed BAIC Ruixiang X5 (matching 20008334) is rare locally while standard BAIC X5 uses a different square filter; one owner measured Geely Emgrand as a candidate, and members explicitly warned that Toyota Corolla 2014 does NOT fit.",
+    "cautionAr": "مقاس فلتر U70 Pro الأصلي 20008334 هو 235 × 210 × 54 مم — لا تشترِ فلتر تويوتا كورولا 2014 أو BAIC X5 العادية بدون قياس.",
+    "cautionEn": "Original U70 Pro 20008334 dimensions are 235 × 210 × 54 mm — do NOT buy Toyota Corolla 2014 or standard BAIC X5 without measuring.",
+    "partRefs": ["أصلي VGV: 20008334 (235 × 210 × 54 مم)"],
+    "alternatives": [
+      {
+        "brand": "BAIC",
+        "model": "Ruixiang X5 (وليس X5 العادية!)",
+        "years": "2021–2023",
+        "status": "reported_install",
+        "statusAr": "مطابق (متطابق مع الكتالوج · نادر في مصر)",
+        "statusEn": "Matches catalog (rare in Egypt)",
+        "noteAr": "متطابق مع HIGHFIL 20008334؛ تنبّه أن BAIC X5 العادية في مصر فلترها مربع ومختلف.",
+        "noteEn": "Matches HIGHFIL 20008334; note regular Egypt BAIC X5 uses a different square element."
+      },
+      {
+        "brand": "Geely",
+        "model": "Emgrand",
+        "years": "—",
+        "status": "mixed_feedback",
+        "statusAr": "تجربة قياس من مالك · قارن المقاس أولاً",
+        "statusEn": "Measured by owner · verify fit",
+        "noteAr": "أفاد مالك بتطابق القياس وطلب استبدال كورولا بها في جدول الجروب؛ بينما لا يزال أغلب الملاك يشترون الأصلي من التوكيل.",
+        "noteEn": "An owner measured it as compatible; many owners still buy OEM from the dealer."
+      },
+      {
+        "brand": "Toyota",
+        "model": "Corolla (2014 — غير مطابق!)",
+        "years": "2014",
+        "status": "reported_mismatch",
+        "statusAr": "⚠️ تحذير: لا يركب (مقاس مختلف)",
+        "statusEn": "⚠️ Warning: Does NOT fit",
+        "noteAr": "اشترى مالك فلتر كورولا 2014 بناءً على الجدول القديم وأكد أنه مختلف تماماً ولا يركب.",
+        "noteEn": "Owner purchased Corolla 2014 based on the old sheet and confirmed it does NOT fit."
+      }
+    ]
+  },
+  {
+    "id": "owner:vgv-thermostat",
+    "family": "vgv",
+    "category": "thermostat",
+    "relatedCategories": [],
+    "photoCategory": "thermostat",
+    "nameAr": "ثرموستات الكوعة (1.5T TLE4G15D)",
+    "nameEn": "Engine Coolant Thermostat (1.5T TLE4G15D)",
+    "models": ["u70", "u70-pro", "u70-pro-plus"],
+    "safetySensitive": false,
+    "hasConflict": true,
+    "summaryAr": "أفاد مالك في جروب مصر بفك الثرموستات التالف وتركيبه من ميتسوبيشي لانسر شارك بنجاح (مكانه عند التقاء خرطوم الردياتير العلوي بجسم الموتور)، بينما اقترح عضو آخر مراجعة DFSK جلوري 580.",
+    "summaryEn": "An Egypt owner reported removing a faulty thermostat and installing a Mitsubishi Lancer Shark unit (located where the upper radiator hose meets the engine block), while another member suggested checking DFSK Glory 580.",
+    "cautionAr": "توجد آراء متفاوتة في الجروب؛ فك الثرموستات القديم وطابق القطر وارتفاع الفتح ودرجة حرارة الفتح قبل التركيب، وغيّر مياه التبريد (تركيز 50%) مع التغيير.",
+    "cautionEn": "Mixed notes in the group: physically compare flange diameter, height, and opening temperature against the removed thermostat.",
+    "partRefs": [],
+    "alternatives": [
+      {
+        "brand": "Mitsubishi",
+        "model": "Lancer Shark",
+        "years": "2008–2017",
+        "status": "mixed_feedback",
+        "statusAr": "تجربة فك وتركيب · يوجد رأي مخالف (طابق المقاس)",
+        "statusEn": "Reported install · mixed feedback (verify)",
+        "noteAr": "تم تركيبه بالفعل من مالك في الجروب، بينما أشار عضو آخر لمراجعة المقاس ودرجة الفتح.",
+        "noteEn": "Installed by an owner in the group; another member advised verifying fitment."
+      },
+      {
+        "brand": "DFSK",
+        "model": "Glory 580",
+        "years": "—",
+        "status": "suggested",
+        "statusAr": "اقتراح تعديل من مالك",
+        "statusEn": "Owner suggestion",
+        "noteAr": "اقترح عضو إضافته في تحديث جدول الجروب — طابق المقاس قبل الشراء.",
+        "noteEn": "Suggested as an alternative update in the group — compare physically."
+      }
+    ]
+  },
+  {
+    "id": "owner:vgv-engine-internals",
+    "family": "vgv",
+    "category": "head_gasket",
+    "relatedCategories": ["piston_ring", "engine_valves"],
+    "photoCategory": "timing_chain",
+    "nameAr": "جوان وش السلندر وطقم الشنبر والصبابات (1.5T)",
+    "nameEn": "Cylinder Head Gasket, Piston Rings & Valves (1.5T)",
+    "models": ["u70", "u70-pro", "u70-pro-plus"],
+    "safetySensitive": false,
+    "hasConflict": false,
+    "summaryAr": "أفاد مالك ومركز صيانة في مصر بأن رسمة البلوك وأماكن فتحات المسامير وطقم الشنبر تتطابق مع ميتسوبيشي لانسر شارك بالملي (لأن المحرك مبني على عائلة ميتسوبيشي 4G15).",
+    "summaryEn": "An Egypt owner and workshop reported that block bolt pattern, gasket outline, and piston rings align closely with Mitsubishi Lancer Shark (4G15-derived architecture).",
+    "cautionAr": "تنبيه فني حرج: محرك VGV هو 1.5 تيربو (TLE4G15D) وليس تنفس طبيعي — بلّغ الخراط والميكانيكي بذلك وتأكد من سمك جوان الوش ونوعه المعدني (MLS) ومقاس الشنابر بالبوكليز قبل التقفيل.",
+    "cautionEn": "Critical workshop caution: TLE4G15D is turbocharged — verify MLS head gasket thickness and piston ring clearances with a machinist before reassembly.",
+    "partRefs": [],
+    "alternatives": [
+      {
+        "brand": "Mitsubishi",
+        "model": "Lancer Shark (جوان وش + طقم شنبر + صبابات)",
+        "years": "—",
+        "status": "reported_install",
+        "statusAr": "تقرير ورشة وتجربة مطابقة في الجروب",
+        "statusEn": "Workshop comparison report",
+        "noteAr": "أفاد مالك بمطابقة طقم الشنبر وفتحات المسامير على الموتور بالملي — راجع سمك الجوان للتربو مع الخراط.",
+        "noteEn": "Owner reported matching piston rings and bolt-hole pattern — confirm turbo MLS gasket thickness."
+      }
+    ]
+  },
+  {
+    "id": "owner:vgv-crank-cam-sensors",
+    "family": "vgv",
+    "category": "crank_cam_sensor",
+    "relatedCategories": ["oxygen_sensor"],
+    "photoCategory": "oxygen_sensor",
+    "nameAr": "حساسات الموتور (حساس الكرنك وحساس الكامة)",
+    "nameEn": "Engine Crankshaft & Camshaft Position Sensors",
+    "models": ["u70", "u70-pro", "u70-pro-plus"],
+    "safetySensitive": false,
+    "hasConflict": false,
+    "summaryAr": "ذُكر في تحديث جدول بدائل جروب VGV مصر أن حساسات محرك 1.5T (الكرنك والكامة) تتقارب مع ميتسوبيشي لانسر شارك.",
+    "summaryEn": "Egypt VGV group replacement updates list Mitsubishi Lancer Shark for 1.5T crankshaft and camshaft position sensors.",
+    "cautionAr": "طابق شكل الفيشة الكهربائية وعدد الأطراف وطول جسم الحساس والمقاومة قبل التركيب.",
+    "cautionEn": "Match connector housing, pin count, sensor depth, and Hall/inductive type before installing.",
+    "partRefs": [],
+    "alternatives": [
+      {
+        "brand": "Mitsubishi",
+        "model": "Lancer Shark (حساس كرنك وكامة)",
+        "years": "—",
+        "status": "community_table",
+        "statusAr": "جدول بدائل الجروب (طابق الفيشة)",
+        "statusEn": "Group sheet (verify connector)",
+        "noteAr": "مذكورة في تحديث جدول البدائل — قارن الفيشة والطول بالحساس القديم.",
+        "noteEn": "Listed in group replacement table — verify connector and length."
+      }
+    ]
+  },
+  {
+    "id": "owner:vgv-battery-12v",
+    "family": "vgv",
+    "category": "battery",
+    "relatedCategories": [],
+    "photoCategory": "battery",
+    "nameAr": "بطارية السيارة 12 فولت (70 أمبير — تجارب ملاك مصر)",
+    "nameEn": "12V Starter Battery (70Ah — Egypt Owner Reports)",
+    "models": ["u70", "u70-pro", "u70-pro-plus", "u75-plus"],
+    "safetySensitive": false,
+    "hasConflict": false,
+    "summaryAr": "إجماع ملاك جروب VGV مصر على تركيب بطارية 70 أمبير (12V 70Ah) بدلاً من بطارية الوكالة، وأشهر الماركات المجرّبة بنجاح في مصر: كلورايد جولد (Chloride Gold)، فارتا (Varta)، إيه سي ديلكو (ACDelco).",
+    "summaryEn": "Strong Egypt VGV group consensus on upgrading/replacing with a 12V 70Ah battery — most installed brands in Egypt are Chloride Gold 70Ah, Varta 70Ah, and ACDelco 70Ah.",
+    "cautionAr": "تأكد قبل التثبيت من اتجاه القطب الموجب (+) والسالب (-) ومن ارتفاع القاعدة (بعض بطاريات كلورايد تكون أعلى ببضعة ملليمترات لكنها تركب مع القفيز).",
+    "cautionEn": "Verify positive/negative terminal orientation and case height before clamping down.",
+    "partRefs": ["السعة المجمع عليها في مصر: 12V 70Ah"],
+    "alternatives": [
+      {
+        "brand": "Chloride",
+        "model": "Gold 70Ah (12V)",
+        "years": "—",
+        "status": "reported_install",
+        "statusAr": "إجماع وتجارب متعددة في مصر",
+        "statusEn": "Widely installed in Egypt",
+        "noteAr": "أكثر بطارية اقتصادية ومجرّبة في الجروب — راجع الارتفاع واتجاه الأقطاب.",
+        "noteEn": "Most popular value choice in the group — verify terminal layout & clamp height."
+      },
+      {
+        "brand": "Varta",
+        "model": "70Ah (ألماني)",
+        "years": "—",
+        "status": "reported_install",
+        "statusAr": "تجارب ملاك متعددة",
+        "statusEn": "Multiple owner reports",
+        "noteAr": "خيار ألماني موصى به في الجروب بقدرة 70 أمبير.",
+        "noteEn": "Recommended German 70Ah option in group."
+      },
+      {
+        "brand": "ACDelco",
+        "model": "70Ah (12V)",
+        "years": "—",
+        "status": "reported_install",
+        "statusAr": "تجربة تركيب فعلية من مالك",
+        "statusEn": "Owner-confirmed install",
+        "noteAr": "أكد مالك تركيبها وتشغيلها بدون أي مشاكل.",
+        "noteEn": "Owner confirmed trouble-free fitment and performance."
+      }
+    ]
+  },
+  {
+    "id": "owner:vgv-wipers-egypt",
+    "family": "vgv",
+    "category": "wiper",
+    "relatedCategories": [],
+    "photoCategory": "wiper",
+    "nameAr": "مقاس مساحات الزجاج الأمامي (تجارب ملاك مصر)",
+    "nameEn": "Front Windshield Wiper Blade Sizes (Egypt Owner Reports)",
+    "models": ["u70", "u70-pro", "u70-pro-plus", "u75-plus"],
+    "safetySensitive": false,
+    "hasConflict": false,
+    "summaryAr": "أفاد ملاك في مصر بأن مقاس ريش المساحات الأمامية هو 24 بوصة (أو 26 بوصة) لجهة السائق و18 بوصة لجهة الراكب.",
+    "summaryEn": "Egypt owners reported front wiper blade sizes of 24 in (or 26 in) driver side and 18 in passenger side.",
+    "cautionAr": "تأكد من شكل كلبس التثبيت (المشبك) على ذراع المساحة عند الشراء.",
+    "cautionEn": "Confirm the wiper arm clip/adapter style before buying standalone blades.",
+    "partRefs": ["أصلي VGV: 20020142 (سائق) / 20020143 (راكب) / 20020024 (خلفي)", "مقاس مصر المجرّب: 24/18 أو 26/18 بوصة"],
+    "alternatives": [
+      {
+        "brand": "Universal Blade",
+        "model": "24\" Driver + 18\" Passenger (أو 26\" + 18\")",
+        "years": "—",
+        "status": "reported_install",
+        "statusAr": "تجارب ملاك في مصر",
+        "statusEn": "Owner-reported sizes in Egypt",
+        "noteAr": "أفاد ملاك بتركيب طقم 24 و18 بوصة وأيضاً 26 و18 بوصة بنجاح.",
+        "noteEn": "Owners reported both 24\"/18\" and 26\"/18\" working cleanly."
+      }
+    ]
+  },
+  {
+    "id": "owner:vgv-lighting-egypt",
+    "family": "vgv",
+    "category": "headlamp_bulb",
+    "relatedCategories": ["fog_bulb", "headlamp"],
+    "photoCategory": "headlamp_bulb",
+    "nameAr": "لمبات الفانوس الأمامي والشبورة + ملاحظة CANBUS",
+    "nameEn": "Headlight & Fog Bulbs + CANBUS Decoder Notes",
+    "models": ["u70", "u70-pro", "u70-pro-plus"],
+    "safetySensitive": false,
+    "hasConflict": false,
+    "summaryAr": "في U70 Pro بمصر: الكشاف الكبير (الواطي والعالي) لمبة H7 55W، والشبورة H8 35W (فئة Flagship) أو H11. عند تركيب لمبات LED قوية قد يفصل كمبيوتر السيارة (BCM) الإضاءة، والحل المجرّب هو تركيب ديكودر CANBUS مناسب لكل خط.",
+    "summaryEn": "On Egypt U70 Pro: main beam is H7 55W and fog lamps are H8 35W (Flagship) or H11. Upgrading to high-wattage LEDs can trigger BCM shut-off — owners resolve this with a matching CANBUS decoder.",
+    "cautionAr": "افحص قاعدة لمبة الشبورة الفعلية في عربيتك (H8 مقابل H11 أو H7) قبل شراء لمبات LED، وتجنّب رش ملمّع الطابلوه داخل ذراع النور لأنه يسبب تعليق مفتاح الإضاءة.",
+    "cautionEn": "Verify your actual fog socket (H8 vs H11 vs H7) before purchasing LED upgrades.",
+    "partRefs": ["واطي وعالي: H7 55W + ديكودر CANBUS للـ LED", "شبورة: H8 35W (فئة Flagship) أو H11"],
+    "alternatives": [
+      {
+        "brand": "ECE Standard",
+        "model": "H7 55W (الكشاف الكبير واطي/عالي)",
+        "years": "—",
+        "status": "reported_install",
+        "statusAr": "مؤكد من الكتالوج وتجارب الملاك",
+        "statusEn": "Confirmed by manual & owners",
+        "noteAr": "يتطلب ديكودر CANBUS 55W عند الترقية إلى LED قوي لتفادي فصل الـ BCM.",
+        "noteEn": "Use a 55W CANBUS decoder if upgrading to aftermarket LEDs."
+      },
+      {
+        "brand": "ECE Standard",
+        "model": "H8 35W / H11 (فوانيس الشبورة)",
+        "years": "—",
+        "status": "reported_install",
+        "statusAr": "تجارب ملاك U70 Pro في مصر",
+        "statusEn": "Egypt U70 Pro owner reports",
+        "noteAr": "تأكد من قاعدة الشبورة الفعلية قبل الشراء، واستخدم ديكودر 35W مع الـ LED.",
+        "noteEn": "Check installed fog socket before ordering; use 35W decoder for LEDs."
+      }
+    ]
+  },
+  {
+    "id": "owner:vgv-bumper-bracket",
+    "family": "vgv",
+    "category": "bumper",
+    "relatedCategories": [],
+    "photoCategory": "wiper",
+    "nameAr": "حامل / دعامة الإكصدام الأمامي يمين (20122225)",
+    "nameEn": "Front Right Bumper Mounting Bracket (20122225)",
+    "models": ["u70", "u70-pro", "u70-pro-plus"],
+    "safetySensitive": false,
+    "hasConflict": false,
+    "summaryAr": "ورد في نقاشات الجروب حول استيكر حامل الإكصدام الأمامي يمين رقم 20122225 أنها تتبع شيري تيجو 7 / تيجو 7 برو (2020–2022) ومتوفرة في محلات قطع غيار شيري.",
+    "summaryEn": "Group sticker lookup for front-right bumper bracket part number 20122225 linked it to Anhui Chery (Tiggo 7 / Tiggo 7 Pro 2020–2022).",
+    "cautionAr": "قارن نقاط التثبيت والكلبسات بالشكل القديم قبل الشراء أو الصب.",
+    "cautionEn": "Compare clips and mounting holes against your original bracket before purchase.",
+    "partRefs": ["رقم الاستيكر المذكور في الجروب: 20122225 (Anhui Chery)"],
+    "alternatives": [
+      {
+        "brand": "Chery",
+        "model": "Tiggo 7 / Tiggo 7 Pro (حامل إكصدام أمامي يمين)",
+        "years": "2020–2022",
+        "status": "community_table",
+        "statusAr": "مطابقة استيكر 20122225 في الجروب",
+        "statusEn": "Group sticker lookup (20122225)",
+        "noteAr": "قارن شكل الحامل والكلبسات قبل الشراء.",
+        "noteEn": "Verify clip geometry before purchase."
+      }
+    ]
+  }
+]
