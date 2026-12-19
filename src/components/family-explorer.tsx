@@ -455,7 +455,7 @@ export function FamilyExplorer({
         <div className="relative flex items-center rounded-2xl border border-slate-200 bg-white p-2 shadow-xs">
           <Search size={18} className="pointer-events-none absolute start-5 text-teal-700" aria-hidden />
           <input
-            type="search"
+            type="text"
             value={query}
             onChange={e => {
               setQuery(e.target.value);

@@ -326,9 +326,15 @@ const liveFamilyCache = new Map<string, { expiresAt: number; data: FamilyDatabas
 let directoryCache: { expiresAt: number; items: FamilyDirectoryItem[] } | null = null;
 const CACHE_TTL_MS = 5 * 60_000;
 
-function pickSpecPhoto(spec: FamilySpec): PhotoCredit | null {
+function pickSpecPhoto(spec: FamilySpec, dir?: Awaited<ReturnType<typeof registry>>): PhotoCredit | null {
   const photos = vehiclePhotos as Record<string, PhotoCredit>;
-  return photos[spec.photoSlug] ?? null;
+  if (photos[spec.photoSlug]) return photos[spec.photoSlug];
+  if (dir) {
+    const brandSet = new Set(spec.brands.map(b => norm(canonicalBrand(b))));
+    const hit = dir.models.find(m => m.photo && brandSet.has(norm(canonicalBrand(m.brand))));
+    if (hit?.photo) return hit.photo as PhotoCredit;
+  }
+  return null;
 }
 
 async function buildLiveFamily(spec: FamilySpec): Promise<FamilyDatabase> {
@@ -647,9 +653,12 @@ export async function listAllFamiliesLive(): Promise<FamilyDirectoryItem[]> {
 
   const staticMap = new Map(listFamilies().map(f => [f.slug, f]));
   const liveBrandStats = new Map<string, { models: number; products: number }>();
+  let dir: Awaited<ReturnType<typeof registry>> | undefined;
 
   try {
-    const rows = (await sqlClient`
+    const [reg, rows] = await Promise.all([
+      registry(),
+      sqlClient`
       SELECT lower(trim(c.claim->>'brand')) AS brand,
              count(DISTINCT c.claim->>'model') AS models,
              count(DISTINCT c.product_id) AS products
@@ -657,7 +666,9 @@ export async function listAllFamiliesLive(): Promise<FamilyDirectoryItem[]> {
       JOIN carzbot_catalog.active_release a USING(sha)
       WHERE a.slot=1 AND c.kind='fitment'
       GROUP BY 1
-    `) as unknown as { brand: string; models: string | number; products: string | number }[];
+    ` as unknown as Promise<{ brand: string; models: string | number; products: string | number }[]>,
+    ]);
+    dir = reg;
     for (const r of rows) {
       liveBrandStats.set(norm(canonicalBrand(r.brand)), {
         models: Number(r.models),
@@ -701,7 +712,7 @@ export async function listAllFamiliesLive(): Promise<FamilyDirectoryItem[]> {
       platformAr: spec.platformAr,
       brands: spec.brands,
       photoSlug: spec.photoSlug,
-      photo: pickSpecPhoto(spec),
+      photo: pickSpecPhoto(spec, dir),
       accent: spec.accent,
       modelsPreview: spec.modelsPreview,
       stats: {

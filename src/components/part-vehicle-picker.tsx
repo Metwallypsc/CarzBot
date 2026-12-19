@@ -14,9 +14,9 @@ export type PickerBrand = {
 
 // Curated Egypt & global brands + models (also enriched live from /api/vehicles?brand=... when available)
 const PICKER_BRANDS: PickerBrand[] = [
-  { id: 'vgv', en: 'VGV', ar: 'في جي في (VGV)', queryBrand: 'VGV', models: ['U70', 'U70 Pro', 'U70 Pro Plus', 'U70 Plus', 'U75', 'U75 Plus', 'VX7', 'Bolden S6', 'Bolden S7', 'Bolden S9'] },
+  { id: 'vgv', en: 'VGV', ar: 'في جي في', queryBrand: 'VGV', models: ['U70', 'U70 Pro', 'U70 Pro Plus', 'U70 Plus', 'U75', 'U75 Plus', 'VX7', 'Bolden S6', 'Bolden S7', 'Bolden S9'] },
   { id: 'jetour', en: 'Jetour', ar: 'جيتور', queryBrand: 'Jetour', models: ['Dashing', 'X70', 'X70 Plus', 'X90', 'X90 Plus'] },
-  { id: 'mg', en: 'MG', ar: 'إم جي (MG)', queryBrand: 'MG', models: ['MG5', 'MG6', 'ZS', 'HS', 'RX5', 'RX5 Plus', 'MG One'] },
+  { id: 'mg', en: 'MG', ar: 'إم جي', queryBrand: 'MG', models: ['MG5', 'MG6', 'ZS', 'HS', 'RX5', 'RX5 Plus', 'MG One'] },
   { id: 'chery', en: 'Chery', ar: 'شيري', queryBrand: 'Chery', models: ['Arrizo 5', 'Arrizo 6 Pro', 'Tiggo 4 Pro', 'Tiggo 7', 'Tiggo 7 Pro', 'Tiggo 8', 'Tiggo 8 Pro'] },
   { id: 'hyundai', en: 'Hyundai', ar: 'هيونداي', queryBrand: 'Hyundai', models: ['Elantra', 'Tucson', 'Accent', 'Sonata', 'Creta', 'i10', 'i20', 'i30'] },
   { id: 'kia', en: 'Kia', ar: 'كيا', queryBrand: 'Kia', models: ['Cerato', 'Sportage', 'Rio', 'Sorento', 'Picanto', 'Optima'] },
