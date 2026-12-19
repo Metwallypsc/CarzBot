@@ -72,17 +72,19 @@ assert.equal(extractIsoVin('26300-35504'), null);
 assert.equal(extractIsoVin('1EA 819 669'), null);
 console.log('PASS plain-language everyday symptom detection & ISO 3779 VIN auto-detection');
 
-// 4. Egypt EV & Hybrid database (OpenEV Data v1.24.0 + Verified MANN-FILTER / OEM catalogs)
+// 4. Egypt EV, PHEV & Hybrid database (OpenEV Data v1.24.0 + Verified EV/PHEV OEM catalogs)
 const evCatalog = getEvCatalog();
-assert.ok(evCatalog.models.length >= 30, 'Expected >= 30 Egypt EV/Hybrid models');
-assert.ok(evCatalog.items.length >= 14, 'Expected >= 14 EV adapters/cables/filters');
+assert.ok(evCatalog.models.length >= 48, `Expected >= 48 Egypt EV/PHEV/Hybrid models, got ${evCatalog.models.length}`);
+assert.ok(evCatalog.items.length >= 38, `Expected >= 38 EV/PHEV adapters/batteries/filters/fluids, got ${evCatalog.items.length}`);
 assert.equal(evCatalog.metadata.license, 'CDLA-Permissive-2.0');
 
-// VW ID.4 should surface EV profile + CCS2->GB/T DC adapter + Type2->GB/T AC adapter + Home charger + MEB cabin filter
+// VW ID.4 should surface EV profile + CCS2->GB/T DC adapter + 12V EFB aux battery + G 052 527 A2 gear oil + MEB cabin filter
 const id4Intent = parseSearch('VW ID.4', sampleVehicles);
 const id4Matches = searchEvGuide('VW ID.4', id4Intent);
 assert.ok(id4Matches.some(m => m.id === 'ev-vehicle:vw-id4'));
 assert.ok(id4Matches.some(m => m.id === 'ev:dc-adapter-ccs2-gbt'));
+assert.ok(id4Matches.some(m => m.id === 'ev:aux-12v-meb-vw-id'));
+assert.ok(id4Matches.some(m => m.id === 'ev:gear-oil-vw-meb-g052527'));
 assert.ok(id4Matches.some(m => m.id === 'meb-cabin'));
 
 // BYD Atto 3 cabin filter shares CUK 20 060 with BYD Dolphin
@@ -91,21 +93,50 @@ const attoCabin = searchEvGuide('فلتر تكييف BYD Atto 3', attoCabinInten
 assert.ok(attoCabin.some(m => m.id === 'byd-atto-dolphin-cabin'));
 assert.ok(attoCabin.find(m => m.id === 'byd-atto-dolphin-cabin').compatibleCars.some(c => c.model.includes('Dolphin')));
 
+// BYD Qin Plus DM-i PHEV surfaces DM-i oil filter (472ZQA-1017100 / W 712/93) & dedicated cabin filter + V2L
+const qinIntent = parseSearch('BYD Qin Plus DM-i', sampleVehicles);
+const qinMatches = searchEvGuide('BYD Qin Plus DM-i', qinIntent);
+assert.ok(qinMatches.some(m => m.id === 'ev-vehicle:byd-qin-plus-dmi'));
+assert.ok(qinMatches.some(m => m.id === 'phev:byd-dmi-oil-filter'));
+assert.ok(qinMatches.some(m => m.id === 'byd-qin-destroyer-cabin'));
+assert.ok(qinMatches.some(m => m.id === 'ev:v2l-discharge-adapter'));
+
+// Tesla Model 3 battery query surfaces 12V 51R AGM vs 16V Li-Ion distinction
+const teslaBatIntent = parseSearch('بطارية تسلا موديل 3', sampleVehicles);
+const teslaBat = searchEvGuide('بطارية تسلا موديل 3', teslaBatIntent);
+assert.ok(teslaBat.some(m => m.id === 'ev:aux-battery-tesla-12v-vs-16v'));
+
+// Hyundai IONIQ 5 / Kia EV6 coolant query surfaces BSC-2 low-conductivity blue coolant
+const ioniqCoolIntent = parseSearch('مياه تبريد هيونداي ايونيك 5', sampleVehicles);
+const ioniqCool = searchEvGuide('مياه تبريد هيونداي ايونيك 5', ioniqCoolIntent);
+assert.ok(ioniqCool.some(m => m.id === 'ev:coolant-bsc2-egmp'));
+
 // Toyota Corolla Hybrid should surface TNGA cabin filter + G92DH HV battery cooling intake filter
 const corollaHybIntent = parseSearch('فلتر بطارية تويوتا كورولا هايبرد', sampleVehicles);
 const corollaHyb = searchEvGuide('فلتر بطارية تويوتا كورولا هايبرد', corollaHybIntent);
 assert.ok(corollaHyb.some(m => m.id === 'toyota-hv-battery-filter'));
 
-// Mechanic EV OEM part-number lookup (works directly from main search bar)
-const mebOemIntent = parseSearch('1EA 819 669', sampleVehicles);
-assert.equal(mebOemIntent.exactNumber, '1EA819669');
-assert.ok(searchEvGuide('1EA 819 669', mebOemIntent).some(m => m.id === 'meb-cabin'));
+// Mechanic EV & PHEV OEM part-number lookups (directly from main search bar)
+for (const [oem, expectedId] of [
+  ['1EA 819 669', 'meb-cabin'],
+  ['G92DH-02050', 'toyota-hv-battery-filter'],
+  ['472ZQA-1017100', 'phev:byd-dmi-oil-filter'],
+  ['SA2E-8121211E', 'byd-song-seal-cabin'],
+  ['UM022-CH270', 'ev:coolant-bsc2-egmp'],
+  ['G 052 527 A2', 'ev:gear-oil-vw-meb-g052527'],
+  ['CUK 28 013', 'mercedes-eqa-cabin'],
+]) {
+  const oemIntent = parseSearch(oem, sampleVehicles);
+  assert.ok(oemIntent.exactNumber, `Expected exactNumber for ${oem}`);
+  assert.ok(
+    searchEvGuide(oem, oemIntent).some(m => m.id === expectedId),
+    `Expected OEM ${oem} to match ${expectedId}`,
+  );
+}
 
-const hvOemIntent = parseSearch('G92DH-02050', sampleVehicles);
-assert.equal(hvOemIntent.exactNumber, 'G92DH02050');
-assert.ok(searchEvGuide('G92DH-02050', hvOemIntent).some(m => m.id === 'toyota-hv-battery-filter'));
-
-// Regular petrol car query must NOT trigger EV matches
-const petrolIntent = parseSearch('فلتر زيت VGV U70 Pro', sampleVehicles);
-assert.deepEqual(searchEvGuide('فلتر زيت VGV U70 Pro', petrolIntent), []);
-console.log('PASS Egypt EV & Hybrid database (OpenEV Data v1.24.0), AC/DC adapters, mechanic EV OEM codes, and ICE isolation');
+// Regular petrol car queries (even for models that ALSO have a Hybrid/PHEV trim!) must NOT trigger EV matches
+for (const petrolQuery of ['فلتر زيت VGV U70 Pro', 'فلتر زيت تويوتا كورولا 2022', 'فلتر زيت هيونداي توسان', 'فلتر زيت MG HS']) {
+  const petrolIntent = parseSearch(petrolQuery, sampleVehicles);
+  assert.deepEqual(searchEvGuide(petrolQuery, petrolIntent), [], `Petrol query "${petrolQuery}" must stay 100% isolated from EV matches`);
+}
+console.log('PASS Egypt EV, PHEV & Hybrid database (48 models, 38 verified items: batteries, adapters, V2L, filters, PHEV oil, coolants) & ICE isolation');

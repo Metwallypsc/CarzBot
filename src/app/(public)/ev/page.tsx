@@ -3,9 +3,9 @@ import { getEvCatalog } from '@/lib/search/ev';
 import { EvHub } from '@/components/ev-hub';
 
 export const metadata: Metadata = {
-  title: 'Egypt Electric & Hybrid Hub (EV Cables, AC/DC Adapters & Filters) | CarzBot',
+  title: 'Egypt EV, PHEV & Hybrid Hub (Batteries, Adapters, Filters & Service) | CarzBot',
   description:
-    'Find the exact AC/DC charging cables, CCS2 to GB/T adapters, home chargers, cabin filters, and HV battery cooling filters for electric and hybrid cars in Egypt.',
+    'Find verified AC/DC charging cables, CCS2 to GB/T & V2L adapters, HV & 12V/16V auxiliary batteries, cabin & HV cooling filters, dielectric coolants, and PHEV petrol engine service parts for 48 electric & hybrid cars in Egypt.',
 };
 
 export default function EvPage() {

@@ -90,6 +90,21 @@ const MODEL_BY_SLUG = new Map(CATALOG.models.map(m => [m.slug, m]));
 
 const EV_CATEGORIES = new Set(['ev_dc_adapter', 'ev_ac_cable', 'ev_home_charger', 'hv_battery_filter']);
 
+// Models whose base name also exists as a pure petrol ICE car — require explicit EV/Hybrid/PHEV/DM-i cue so petrol queries never leak here!
+const REQUIRES_ELECTRIFIED_CUE = new Set([
+  'toyota-corolla-hybrid',
+  'toyota-rav4-hybrid',
+  'toyota-camry-hybrid',
+  'toyota-corolla-cross-hybrid',
+  'hyundai-tucson-hybrid',
+  'mg-hs-phev',
+  'mg-zs-ev',
+  'mitsubishi-outlander-phev',
+  'chery-tiggo-7-phev',
+  'jetour-t2-idm',
+  'jaecoo-j7-shs',
+]);
+
 export function getEvCatalog(): EvCatalogData {
   return CATALOG;
 }
@@ -121,6 +136,12 @@ export function portBadge(mode: EvPortMode): { ar: string; en: string } {
 }
 
 function modelMatchesQuery(m: EvVehicleModel, qNorm: string, intent: Intent): boolean {
+  const hasElectrifiedCue =
+    /(?:كهربا|هايبرد|هجين|بشحن|hybrid|electric|phev|hev|reev|ev\b|dm ?i|i ?dm|shs|e\+|ehs|v2l|شحن|شاحن|كابل|ادابتور|تحويل[ةه]|ccs2|gb ?t|type ?2|chademo|nacs)/iu.test(
+      qNorm,
+    );
+  if (REQUIRES_ELECTRIFIED_CUE.has(m.slug) && !hasElectrifiedCue) return false;
+
   const brandNorm = norm(canonicalBrand(m.make));
   const cleanModel = norm(m.model.replace(/\s*\([^)]*\)\s*/g, '').split('/')[0]);
   const fullNorm = norm(`${m.make} ${m.model} ${m.nameAr}`);
@@ -132,32 +153,52 @@ function modelMatchesQuery(m: EvVehicleModel, qNorm: string, intent: Intent): bo
       return true;
     }
   }
-  // Direct EV model mentions like "id4", "id 4", "id6", "atto 3", "yuan plus", "dolphin", "seagull", "song plus", "mg4", "ioniq 5", "corolla hybrid"
+  // Direct EV & PHEV model mentions across all 48 Egypt models
   const compactQ = qNorm.replace(/\s+/g, '');
+  const EXTRA_TOKENS: Record<string, string[]> = {
+    'vw-id4': ['id4', 'id 4', 'اي دي 4'],
+    'vw-id6': ['id6', 'id 6', 'اي دي 6'],
+    'vw-id3': ['id3', 'id 3', 'اي دي 3'],
+    'vw-id5': ['id5', 'id 5', 'اي دي 5'],
+    'byd-atto-3': ['atto 3', 'yuan plus', 'اتو 3', 'يوان بلس'],
+    'byd-dolphin': ['دولفين', 'dolphin'],
+    'byd-seagull': ['سيجال', 'seagull', 'dolphin mini', 'دولفين ميني'],
+    'byd-song-plus': ['سونج بلس', 'song plus', 'song plus dmi'],
+    'byd-qin-plus-dmi': ['تشين بلس', 'كين بلس', 'qin plus', 'qin'],
+    'byd-destroyer-05-dmi': ['ديستروير 05', 'شازور', 'destroyer 05', 'chazor'],
+    'byd-seal-u-dmi': ['سيل u', 'سيليون 6', 'seal u', 'sealion 6'],
+    'byd-han-ev': ['هان', 'تانج', 'han ev', 'tang ev'],
+    'mg4-ev': ['mg4', 'mg 4', 'ام جي 4'],
+    'mg-zs-ev': ['zs ev', 'زد اس كهرباء'],
+    'mg-hs-phev': ['hs phev', 'ehs', 'mg hs هايبرد'],
+    'mitsubishi-outlander-phev': ['outlander phev', 'اوتلاندر هايبرد', 'اوتلاندر phev'],
+    'bmw-330e-phev': ['330e', 'x5 45e', '530e'],
+    'mercedes-c300e-glc300e': ['c300e', 'e300e', 'glc300e'],
+    'mercedes-eqa': ['eqa', 'eqb'],
+    'mercedes-eqe': ['eqe', 'eqs'],
+    'jetour-t2-idm': ['t2 idm', 'shanhai t2', 'جيتور t2 هايبرد'],
+    'jaecoo-j7-shs': ['j7 shs', 'جايكو هايبرد', 'tiggo 8 e+'],
+    'deepal-s07-reev': ['ديبال', 'deepal', 's07', 'l07'],
+    'kia-ev6': ['ev6', 'ev 6', 'كيا ev6'],
+    'hyundai-ioniq-5': ['ioniq 5', 'ايونيك 5'],
+    'xiaomi-su7': ['su7', 'شاومي su7', 'xiaomi su7'],
+    'dongfeng-box': ['دونج فينج بوكس', 'dongfeng box', 'nammi 01'],
+    'gac-aion-y-plus': ['aion y', 'aion s', 'ايون y'],
+    'toyota-corolla-hybrid': ['كورولا هايبرد', 'corolla hybrid'],
+    'toyota-rav4-hybrid': ['راف 4 هايبرد', 'rav4 hybrid'],
+    'toyota-camry-hybrid': ['كامري هايبرد', 'camry hybrid'],
+    'toyota-corolla-cross-hybrid': ['كورولا كروس هايبرد', 'corolla cross hybrid', 'chr hybrid'],
+    'hyundai-tucson-hybrid': ['توسان هايبرد', 'سبورتاج هايبرد', 'tucson hybrid', 'sportage hybrid'],
+    'tesla-model-3': ['model 3', 'موديل 3'],
+    'tesla-model-y': ['model y', 'موديل y'],
+    'nissan-leaf': ['leaf', 'ليف'],
+    'zeekr-001': ['zeekr', 'زيكر'],
+    'xpeng-g6': ['xpeng', 'اكس بنج'],
+  };
   const slugTokens = [
     m.slug.replace(/-/g, ' '),
     cleanModel,
-    m.slug === 'vw-id4' ? 'id4' : '',
-    m.slug === 'vw-id4' ? 'اي دي 4' : '',
-    m.slug === 'vw-id6' ? 'id6' : '',
-    m.slug === 'vw-id6' ? 'اي دي 6' : '',
-    m.slug === 'vw-id3' ? 'id3' : '',
-    m.slug === 'byd-atto-3' ? 'atto 3' : '',
-    m.slug === 'byd-atto-3' ? 'yuan plus' : '',
-    m.slug === 'byd-atto-3' ? 'اتو 3' : '',
-    m.slug === 'byd-dolphin' ? 'دولفين' : '',
-    m.slug === 'byd-seagull' ? 'سيجال' : '',
-    m.slug === 'byd-song-plus' ? 'سونج بلس' : '',
-    m.slug === 'mg4-ev' ? 'mg4' : '',
-    m.slug === 'mg4-ev' ? 'mg 4' : '',
-    m.slug === 'mg-zs-ev' ? 'zs ev' : '',
-    m.slug === 'toyota-corolla-hybrid' ? 'كورولا هايبرد' : '',
-    m.slug === 'toyota-rav4-hybrid' ? 'راف 4 هايبرد' : '',
-    m.slug === 'toyota-camry-hybrid' ? 'كامري هايبرد' : '',
-    m.slug === 'tesla-model-3' ? 'model 3' : '',
-    m.slug === 'tesla-model-y' ? 'model y' : '',
-    m.slug === 'hyundai-ioniq-5' ? 'ioniq 5' : '',
-    m.slug === 'nissan-leaf' ? 'leaf' : '',
+    ...(EXTRA_TOKENS[m.slug] ?? []),
   ].filter(Boolean);
 
   return slugTokens.some(tok => {
@@ -200,12 +241,17 @@ function itemToMatch(item: EvPartOrAdapter): EvSearchMatch {
 function brandReferenceCodes(brands: string[]): string[] {
   const codes: string[] = [];
   for (const b of brands) {
-    // Extract OEM / aftermarket codes like "1EA 819 669", "CUK 36 006", "G92DH-02050", "11263391"
+    // Extract OEM / aftermarket codes like "1EA 819 669", "CUK 36 006", "G92DH-02050", "472ZQA-1017100", "UM022-CH270", "G 052 527 A2"
     const stripped = b.replace(/\([^)]*\)/g, ' ');
-    const afterPrefix = stripped.replace(/^(?:MANN-FILTER|VAG OEM|SAIC \/ MG OEM|Toyota Genuine|BYD OEM|Tesla OEM)\s+/i, '').trim();
+    const afterPrefix = stripped
+      .replace(
+        /^(?:MANN-FILTER|VAG OEM|SAIC\s*\/\s*MG OE[M]?|MG Genuine|Toyota Genuine|BYD OEM|BYD Genuine|Tesla OEM|Tesla Genuine|MAHLE|BMW OE|Mercedes OE|Mitsubishi OE|Hyundai\/Kia Genuine|Hyundai\/Kia OE[M]?|VW\s*\/\s*Audi Genuine|VW Genuine|Castrol|Yuasa|PURFLUX|Hankook\s*\/\s*AtlasBX)\s+/i,
+        '',
+      )
+      .trim();
     const compact = afterPrefix.replace(/[^a-z0-9]/gi, '').toUpperCase();
     if (compact.length >= 6 && /\d/.test(compact)) codes.push(compact);
-    for (const m of stripped.matchAll(/\b[A-Z0-9]{2,}[-\s]?[A-Z0-9]{2,}(?:[-\s]?[A-Z0-9]{2,})?\b/gi)) {
+    for (const m of b.matchAll(/\b[A-Z0-9]{1,}[-\s/]?[A-Z0-9]{2,}(?:[-\s/]?[A-Z0-9]{1,})*\b/gi)) {
       const tok = m[0].replace(/[^a-z0-9]/gi, '').toUpperCase();
       if (tok.length >= 6 && /\d/.test(tok)) codes.push(tok);
     }
@@ -232,7 +278,7 @@ export function searchEvGuide(rawQuery: string, intent: Intent): EvSearchMatch[]
   const qNorm = norm(rawQuery);
   const asksEvTerm =
     EV_CATEGORIES.has(intent.category ?? '') ||
-    /(?:كهربا|هايبرد|هجين|شحن|شاحن|كابل|ادابتور|تحويل[ةه]|ccs2|ccs|gb ?t|type ?2|type ?1|chademo|nacs|wallbox|hybrid|electric|ev\b|phev|hev|id ?[3456]|atto|dolphin|seagull|song plus|ioniq|bz4x|enyaq|zeekr|xpeng|tesla)/iu.test(
+    /(?:كهربا|هايبرد|هجين|شحن|شاحن|كابل|ادابتور|تحويل[ةه]|تفريغ|v2l|ccs2|ccs|gb ?t|type ?2|type ?1|chademo|nacs|wallbox|hybrid|electric|ev\b|phev|hev|reev|dm ?i|bsc ?2|bot ?383|id ?[3456]|atto|dolphin|seagull|song plus|qin plus|destroyer 05|seal u|ioniq|ev6|bz4x|enyaq|zeekr|xpeng|tesla|deepal|su7|aion|330e|c300e|outlander phev)/iu.test(
       qNorm,
     );
 
@@ -302,10 +348,14 @@ export function searchEvGuide(rawQuery: string, intent: Intent): EvSearchMatch[]
       (qNorm.includes('ccs') && hay.includes('ccs')) ||
       (qNorm.includes('gbt') && hay.includes('gbt')) ||
       (qNorm.includes('type 2') && hay.includes('type 2')) ||
+      (qNorm.includes('type 1') && hay.includes('type 1')) ||
       (qNorm.includes('chademo') && hay.includes('chademo')) ||
       (qNorm.includes('nacs') && hay.includes('nacs')) ||
-      (qNorm.includes('منزلي') && item.category === 'ev_home_charger') ||
+      ((qNorm.includes('v2l') || qNorm.includes('تفريغ')) && item.system === 'charging_v2l') ||
+      ((qNorm.includes('wallbox') || qNorm.includes('منزلي') || qNorm.includes('حائط')) && item.category === 'ev_home_charger') ||
       (qNorm.includes('سريع') && item.category === 'ev_dc_adapter') ||
+      ((qNorm.includes('بطارية') || qNorm.includes('12v') || qNorm.includes('16v') || qNorm.includes('lfp')) && item.system === 'ev_batteries') ||
+      ((qNorm.includes('bsc') || qNorm.includes('تبريد') || qNorm.includes('bot 383') || qNorm.includes('ehs')) && item.system === 'ev_fluids_brakes') ||
       ((qNorm.includes('كابل') || qNorm.includes('ادابتور') || qNorm.includes('تحويل')) && item.system.startsWith('charging_'))
     ) {
       pushItem(item);
