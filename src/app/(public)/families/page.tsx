@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowUpRight, CheckCircle2, Layers, Search, ShieldCheck, Sparkles, Users } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, Layers, Link2, Search, ShieldCheck, Sparkles, Users } from 'lucide-react';
 import { getEnglish } from '@/lib/locale';
 import { listAllFamiliesLive } from '@/lib/search/families/live-catalog';
 
@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic';
 export const metadata = {
   title: 'Car Families & Platform Replacement Hub | CarzBot',
   description:
-    'Explore 10 real multi-brand car families — Hyundai & Kia, VW/Audi/Skoda, Chery & Jetour, Sinotruk VGV, Nissan & Renault, MG/SAIC, Toyota & Lexus, Peugeot & Citroën, and more.',
+    'Explore 8 complete Egypt Master Car Families and 11 live multi-brand platforms — Hyundai & Kia, Chery & Jetour, Geely, Toyota & Lexus, VW/Skoda/SEAT/Audi, Nissan & Renault, MG/SAIC, and Sinotruk VGV.',
 };
 
 export default async function FamiliesHubPage() {
@@ -22,7 +22,9 @@ export default async function FamiliesHubPage() {
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-bold text-teal-100">
               <Sparkles size={14} aria-hidden />
-              {en ? '10 Live Car Platform Families' : '١٠ عائلات سيارات متصلة بالبدائل'}
+              {en
+                ? `${families.filter(f => f.isMasterDb).length} Interconnected Egypt Master Families · ${families.length} Total`
+                : `${families.filter(f => f.isMasterDb).length} عائلات رئيسية شاملة ومتصلة في مصر`}
             </span>
             <h1 className="mt-3 text-2xl font-black tracking-tight sm:text-4xl">
               {en ? 'Car Families & Shared Parts' : 'عائلات السيارات والقطع المشتركة'}
@@ -109,6 +111,11 @@ export default async function FamiliesHubPage() {
                   <Users size={12} aria-hidden />
                   {en ? 'Master + Owners' : 'دليل شامل + تجارب'}
                 </span>
+              ) : item.isMasterDb ? (
+                <span className="absolute end-3 top-3 inline-flex items-center gap-1 rounded-full bg-emerald-700/95 px-2.5 py-1 text-[11px] font-extrabold text-white shadow-xs backdrop-blur-xs">
+                  <CheckCircle2 size={12} aria-hidden />
+                  {en ? 'Egypt Master DB' : 'دليل مصر الشامل'}
+                </span>
               ) : (
                 <span className="absolute end-3 top-3 inline-flex items-center gap-1 rounded-full bg-[#103f39]/90 px-2.5 py-1 text-[11px] font-extrabold text-white backdrop-blur-xs">
                   <CheckCircle2 size={12} aria-hidden />
@@ -141,6 +148,14 @@ export default async function FamiliesHubPage() {
                 <p className="line-clamp-1 text-xs font-medium text-slate-500" dir="ltr">
                   {item.modelsPreview}
                 </p>
+                {item.connectedFamilies.length > 0 && (
+                  <p className="inline-flex items-center gap-1 text-[11px] font-bold text-teal-800">
+                    <Link2 size={12} aria-hidden />
+                    {en
+                      ? `Connected to ${item.connectedFamilies.length} other families`
+                      : `متصلة بـ ${item.connectedFamilies.length} عائلات تانية`}
+                  </p>
+                )}
               </div>
 
               <div className="mt-4 flex items-center justify-between gap-2 border-t border-slate-100 pt-3">

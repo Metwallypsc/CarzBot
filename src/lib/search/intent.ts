@@ -82,7 +82,7 @@ const brands:Record<string,string[]>={
  Roewe:['رووي','روى','روي'],Dacia:['داسيا'],'Citroën':['citroen','ستروين','سيتروين'],Acura:['اكورا'],Genesis:['جينيسيس'],
  Changan:['شانجان'],BAIC:['بايك'],JAC:['جاك'],GAC:['جي ايه سي','جي ايه سي ايون','gac aion'],DFSK:['دي اف اس كي'],
  'Great Wall':['جريت وول','جريت وال'],Hongqi:['هونشي'],Maxus:['ماكسوس'],Wuling:['وولينج'],
- ORA:['اورا'],Buick:['بويك'],BMW:['بي ام دبليو'],Lexus:['لكزس'],Opel:['اوبل'],'Mercedes-Benz':['مرسيدس','mercedes'],Mazda:['مازدا'],Mitsubishi:['ميتسوبيشي','متسوبيشي'],Suzuki:['سوزوكي'],Fiat:['فيات'],Jeep:['جيب'],Jetour:['جيتور','جيتور مصر','جي تور','jetour'],Chery:['شيري','شيري مصر','chery','sherry'],VGV:['فيجي في','في جي في','ڤي جي ڤي','vgv'],Volkswagen:['فولكس فاجن','فولكس واجن','فولكس','volkswagen','vw'],Skoda:['سكودا','skoda','škoda'],Audi:['اودي','audi'],SEAT:['سيات','seat'],Ford:['فورد','ford'],MG:['ام جي','mg','امجي'],OMODA:['اومودا','omoda'],JAECOO:['جايكو','جيكو','jaecoo'],EXEED:['اكسيد','exeed'],CUPRA:['كوبرا','cupra'],Toyota:['تويوتا','toyota'],Hyundai:['هيونداي','hyundai'],Kia:['كيا','kia'],Nissan:['نيسان','nissan'],Renault:['رينو','renault'],Chevrolet:['شيفروليه','chevrolet'],BYD:['بي واي دي','byd'],Geely:['جيلي','geely'],Haval:['هافال','haval'],Peugeot:['بيجو','peugeot'],Honda:['هوندا','honda'],
+ ORA:['اورا'],Buick:['بويك'],BMW:['بي ام دبليو'],Lexus:['لكزس'],Opel:['اوبل'],'Mercedes-Benz':['مرسيدس','mercedes'],Mazda:['مازدا'],Mitsubishi:['ميتسوبيشي','متسوبيشي'],Suzuki:['سوزوكي'],Fiat:['فيات'],Jeep:['جيب'],Jetour:['جيتور','جيتور مصر','جي تور','jetour'],Chery:['شيري','شيري مصر','chery','sherry','اسبيرانزا','اسبرانزا','speranza'],VGV:['فيجي في','في جي في','ڤي جي ڤي','vgv'],Volkswagen:['فولكس فاجن','فولكس واجن','فولكس','volkswagen','vw'],Skoda:['سكودا','skoda','škoda'],Audi:['اودي','audi'],SEAT:['سيات','seat'],Ford:['فورد','ford'],MG:['ام جي','mg','امجي'],OMODA:['اومودا','omoda'],JAECOO:['جايكو','جيكو','jaecoo'],EXEED:['اكسيد','exeed'],CUPRA:['كوبرا','cupra'],Toyota:['تويوتا','toyota'],Hyundai:['هيونداي','hyundai'],Kia:['كيا','kia'],Nissan:['نيسان','nissan'],Renault:['رينو','renault'],Chevrolet:['شيفروليه','chevrolet'],BYD:['بي واي دي','byd'],Geely:['جيلي','geely'],Haval:['هافال','haval'],Peugeot:['بيجو','peugeot'],Honda:['هوندا','honda'],
  Tesla:['تسلا','تيسلا','tesla'],Zeekr:['زيكر','zeekr'],XPeng:['اكس بنج','xpeng'],Volvo:['فولفو','volvo'],Leapmotor:['ليب موتور','leapmotor'],NIO:['نيو','nio']};
 const modelAliases:Record<string,string[]>={
  'id 4':['id4','id 4','id.4','id 4 crozz','id 4 x','اي دي 4','اي دي ٤'],'id 6':['id6','id 6','id.6','id 6 crozz','id 6 x','اي دي 6','اي دي ٦'],'id 3':['id3','id 3','id.3','اي دي 3','اي دي ٣'],'id 5':['id5','id 5','id.5'],
@@ -106,6 +106,11 @@ const modelAliases:Record<string,string[]>={
  'mg 5':['mg5','ام جي 5','امجي 5'],'mg 6':['mg6','ام جي 6','امجي 6'],rx5:['rx 5','ار اكس 5','ار اكس٥'],'rx5 plus':['ار اكس 5 بلس','rx5 بلس'],
  kodiaq:['كودياك'],karoq:['كاروك'],scala:['سكالا'],superb:['سوبيرب'],verso:['فيرسو'],'tiguan allspace':['تيجوان اول سبيس'],j2:['جي 2'],
  'arrizo 6 pro':['اريزو 6 برو','اريزو6 برو','arrizo6 pro'],coolray:['كول راي','كولراي'],okavango:['اوكافانجو'],
+ 'emgrand 7':['امجراند 7','إمجراند 7','امجراند7','ec7'],'new emgrand':['امجراند الجديدة','إمجراند الجديدة'],'gx3 pro':['gx3 pro','جي اكس 3 برو','gx3'],starray:['ستار راي','ستارراي'],monjaro:['مونجارو'],azkarra:['ازكارا'],
+ verna:['فيرنا'],'accent rb':['اكسنت rb','اكسنت ار بي'],bayon:['بايون'],venue:['فينيو'],seltos:['سيلتوس'],sorento:['سورينتو'],carens:['كارينز'],xceed:['xceed','كيا اكسيد'],
+ fortuner:['فورتشنر'],hilux:['هايلكس'],prado:['برادو'],hiace:['هاي ايس'],belta:['بيلتا'],rush:['راش'],
+ sandero:['سانديرو'],stepway:['ستيب واي'],kadjar:['كادجار'],austral:['اوسترال'],arkana:['اركانا'],tiida:['تيدا'],'x trail':['اكس تريل','xtrail'],
+ arona:['ارونا'],tarraco:['تاراكو'],formentor:['فورمينتور'],'t roc':['تي روك','troc'],envy:['انفي','إنفي'],'a516':['اسبيرانزا a516','a516'],'a113':['اسبيرانزا a113','a113'],
  'arrizo 7':['اريزو 7','اريزو7','arrizo7'],'arrizo 8':['اريزو 8','اريزو8','arrizo8'],'arrizo 6':['اريزو 6','اريزو6','arrizo6'],
  'tiggo 4 pro':['تيجو 4 برو'],'tiggo 7 pro max':['تيجو 7 برو ماكس'],'tiggo 8 pro max':['تيجو 8 برو ماكس'],'tiggo 8 pro':['تيجو 8 برو'],
  'x90 plus':['اكس 90 بلس','x90 بلس','x90plus'],x90:['اكس 90'],zs:['زد اس','زي اس','زد إس'],routan:['روتان'],one:['وان'],
@@ -190,7 +195,7 @@ export function queryText(raw:string){
  .replace(/(^| )(?:داشنج|داشينق|داشينجج|داشينح|dashign)(?= |$)/gu,'$1dashing')
  .replace(/(^| )(?:كرولا|كورلا|corola|corrolla)(?= |$)/gu,'$1corolla')
  .replace(/(^| )فلتر(?:الهوا|هوا)(?= |$)/gu,'$1فلتر هوا')
- .replace(/(^| )ل(?:ل)?(?=جيتور|شيري|سكودا|فولكس|داشينج|عربيه|vgv|jetour|chery|تويوتا|كورولا|هيونداي|كيا|فورد|هوندا|ام جي|نيسان|توسان|النترا|جولف|في جي في|ڤي جي ڤي|امجي|mg)/gu,'$1').trim().replace(/\s+/g,' ');
+ .replace(/(^| )ل(?:ل)?(?=جيتور|شيري|سكودا|فولكس|داشينج|عربيه|vgv|jetour|chery|تويوتا|كورولا|هيونداي|كيا|فورد|هوندا|ام جي|نيسان|رينو|جيلي|سيات|اودي|توسان|النترا|جولف|صني|في جي في|ڤي جي ڤي|امجي|mg)/gu,'$1').trim().replace(/\s+/g,' ');
 }
 // Consume explicit displacements before identifying numeric model names.
 // A bare four-digit token remains a possible year or part number.

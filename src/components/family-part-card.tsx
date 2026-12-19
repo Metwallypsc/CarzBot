@@ -158,6 +158,31 @@ function cleanPartTitle(title: string): string {
   return cleaned || title;
 }
 
+// Infer the true owner family brand from part.id (e.g. "geely:..." -> "Geely", "hyundai-kia:..." -> "Hyundai / Kia")
+function inferFamilyBrand(partId: string, fallback?: string): string {
+  if (fallback) return fallback;
+  const prefix = partId.includes(':') ? partId.split(':')[0].toLowerCase() : '';
+  const map: Record<string, string> = {
+    vgv: 'VGV',
+    'hyundai-kia': 'Hyundai / Kia',
+    'chery-jetour': 'Chery / Jetour',
+    geely: 'Geely',
+    'toyota-lexus': 'Toyota / Lexus',
+    vag: 'VW / Skoda / SEAT / Audi',
+    'nissan-renault': 'Nissan / Renault',
+    'mg-saic': 'MG',
+  };
+  return map[prefix] ?? 'VGV';
+}
+
+function formatSlugLabel(slug: string): string {
+  if (MODEL_LABELS[slug]) return MODEL_LABELS[slug];
+  return slug
+    .split('-')
+    .map(w => (/^(?:vw|mg|ev|ad|md|hd|xd|cn7|yd|bd|rb|ql|nq5|nx4|tl|lm|a5|a7|a8|b6|b7|b8|e120|e140|e150|e170|e210|xp90|xp150|n16|n17|b17|c11|j10|j11|j12|mk1|mk2|mk4|mk5|mk6|vii|viii|q3|q5|a3|a4|es|nx|ux|ck|mk|x7|gx3|zs|hs|gt|rx5|rx9|id4|chr)$/i.test(w) ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1)))
+    .join(' ');
+}
+
 export function FamilyPartCard({
   part,
   eventId = null,
@@ -168,7 +193,7 @@ export function FamilyPartCard({
   carLabel,
   excludeBrand,
   excludeModel,
-  familyBrand = 'VGV',
+  familyBrand,
   modelLabels,
   defaultExpanded = false,
 }: {
@@ -189,10 +214,11 @@ export function FamilyPartCard({
   const en = useEnglish();
   const [showMechanic, setShowMechanic] = useState(defaultExpanded);
 
+  const resolvedFamilyBrand = inferFamilyBrand(part.id, familyBrand);
   const sortedReps = useMemo(() => sortFriendlyReplacements(part.replacements), [part.replacements]);
-  const isVgvFamily = familyBrand.toLowerCase() === 'vgv';
+  const isVgvFamily = resolvedFamilyBrand.toLowerCase() === 'vgv';
   const modelsSummary = useMemo(() => {
-    const names = part.vgvModels.map(s => modelLabels?.[s] ?? MODEL_LABELS[s] ?? s.replace(/-/g, ' '));
+    const names = part.vgvModels.map(s => modelLabels?.[s] ?? formatSlugLabel(s));
     const shown = names.slice(0, 4).join(' · ');
     return names.length > 4 ? `${shown} (+${names.length - 4})` : shown;
   }, [part.vgvModels, modelLabels]);
@@ -232,7 +258,10 @@ export function FamilyPartCard({
   }, [part.donors, part.vgvModels, defaultRegion, excludeBrand, excludeModel, isVgvFamily]);
 
   const friendlyTitle = cleanPartTitle(en ? part.nameEn : part.nameAr);
-  const searchedOtherBrand = Boolean(excludeBrand && excludeBrand.toLowerCase() !== familyBrand.toLowerCase());
+  const familyBrandTokens = resolvedFamilyBrand.toLowerCase().split(/\s*\/\s*/);
+  const searchedOtherBrand = Boolean(
+    excludeBrand && !familyBrandTokens.some(tok => excludeBrand.toLowerCase().includes(tok) || tok.includes(excludeBrand.toLowerCase())),
+  );
   const searchedLabel = [excludeBrand, excludeModel]
     .filter(Boolean)
     .join(' ')

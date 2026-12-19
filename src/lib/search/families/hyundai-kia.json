@@ -1,0 +1,4614 @@
+{
+  "family": {
+    "id": "hyundai-kia",
+    "slug": "hyundai-kia",
+    "brand": "Hyundai",
+    "brands": [
+      "Hyundai",
+      "Kia",
+      "Genesis"
+    ],
+    "nameEn": "Hyundai & Kia Group",
+    "nameAr": "عائلة هيونداي وكيا (غبور / EIT)",
+    "parentCompany": "Hyundai Motor Group (GB Auto & EIT Egypt)",
+    "descriptionEn": "Complete Egypt master parts database covering 30 Hyundai & Kia models from 2000 to 2026 (Verna, Accent RB, Elantra HD/MD/AD/CN7, Tucson TL/NX4, Cerato TD/YD/BD, Sportage SL/QL/NQ5) with verified OEM, MANN, NGK, Sangsin & cross-family links to VGV, Nissan & Mitsubishi.",
+    "descriptionAr": "قاعدة البيانات الشاملة لعائلة هيونداي وكيا في مصر (30 موديل من 2000 حتى 2026: فيرنا، أكسنت RB، النترا HD/MD/AD/CN7، توسان TL/NX4، سيراتو، سبورتاج، ريو، بيكانتو) مع بدائل أصلية ومعتمدة وروابط مباشرة مع عائلات VGV ونيسان وميتسوبيشي.",
+    "updatedAt": "2026-12-19",
+    "stats": {
+      "models": 30,
+      "partGroups": 35,
+      "replacements": 104,
+      "uniqueDonors": 71,
+      "donorsByRegion": {
+        "Chinese": 3,
+        "Japanese_Korean": 66,
+        "European": 2
+      },
+      "systems": 10,
+      "vehiclePhotos": 9,
+      "partCategoryPhotos": 20
+    }
+  },
+  "systems": [
+    {
+      "id": "filters",
+      "nameEn": "Filters",
+      "nameAr": "الفلاتر"
+    },
+    {
+      "id": "ignition",
+      "nameEn": "Ignition & Spark",
+      "nameAr": "البوجيهات والإشعال"
+    },
+    {
+      "id": "brakes",
+      "nameEn": "Brakes",
+      "nameAr": "الفرامل"
+    },
+    {
+      "id": "engine",
+      "nameEn": "Engine & Belts",
+      "nameAr": "المحرك والسيور"
+    },
+    {
+      "id": "cooling_ac",
+      "nameEn": "Cooling & A/C",
+      "nameAr": "التبريد والتكييف"
+    },
+    {
+      "id": "suspension_steering",
+      "nameEn": "Suspension & Steering",
+      "nameAr": "العفشة والدركسيون"
+    },
+    {
+      "id": "drivetrain",
+      "nameEn": "Drivetrain & Gearbox",
+      "nameAr": "الفتيس والدبرياج"
+    },
+    {
+      "id": "electrical",
+      "nameEn": "Electrical & Sensors",
+      "nameAr": "الكهرباء والحساسات"
+    },
+    {
+      "id": "wipers_lighting",
+      "nameEn": "Wipers & Lighting",
+      "nameAr": "المساحات والإضاءة"
+    },
+    {
+      "id": "body_wheels_fluids",
+      "nameEn": "Fluids & Service Specs",
+      "nameAr": "الزيوت ومواصفات الصيانة"
+    }
+  ],
+  "models": [
+    {
+      "slug": "hyundai-verna",
+      "brand": "Hyundai",
+      "name": "Hyundai Verna (LC)",
+      "nameAr": "هيونداي فيرنا",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2000–2019",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "175/70R13 · 185/60R14 · 4x100",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Locally assembled by GB Auto in Egypt from 2004–2019; one of Egypt's most widely traded cars on Hatla2ee.",
+      "notesAr": "أشهر سيارة تجميع محلي من غبور (GB Auto) في مصر من 2004 حتى 2019 ومتوفرة بكثافة في السوق المصري.",
+      "engines": [
+        {
+          "models": [
+            "hyundai-verna"
+          ],
+          "modelLabel": "Hyundai Verna (LC)",
+          "code": "G4ED 1.6 Alpha II",
+          "cc": 1599,
+          "kw": 78,
+          "market": "Egypt",
+          "firstListing": "2000",
+          "notes": "Egypt CKD bestseller by GB Auto (timing belt)",
+          "source": "https://hyundai-egypt.com/"
+        },
+        {
+          "models": [
+            "hyundai-verna"
+          ],
+          "modelLabel": "Hyundai Verna (LC)",
+          "code": "G4EC 1.5 Alpha",
+          "cc": 1495,
+          "kw": 75,
+          "market": "Egypt",
+          "firstListing": "2000",
+          "notes": "Early Egypt Verna / Accent LC",
+          "source": "https://hyundai-egypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "hyundai-verna"
+          ],
+          "modelLabel": "Hyundai Verna (LC)",
+          "code": "M5BF2 5MT / A4AF3 4AT",
+          "maxNm": 150,
+          "limits": "ATF SP-III (4AT) / 75W-85 GL-4 (5MT)",
+          "source": "https://hyundai-egypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 8,
+        "replacements": 23,
+        "donors": 18
+      }
+    },
+    {
+      "slug": "hyundai-accent-rb",
+      "brand": "Hyundai",
+      "name": "Hyundai Accent RB",
+      "nameAr": "هيونداي أكسنت RB",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2011–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "175/70R14 · 195/50R16 · 4x100",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Locally assembled by GB Auto through 2026; shares core Gamma 1.6L drivetrain with Elantra & Kia Rio/Cerato.",
+      "notesAr": "تجميع محلي من غبور مستمر حتى 2026 — بتشارك نفس محرك جاما 1.6 مع النترا وريو وسيراتو.",
+      "engines": [
+        {
+          "models": [
+            "hyundai-accent-rb"
+          ],
+          "modelLabel": "Hyundai Accent RB",
+          "code": "G4FC 1.6 Gamma MPI",
+          "cc": 1591,
+          "kw": 91,
+          "market": "Egypt",
+          "firstListing": "2011",
+          "notes": "Egypt CKD 1.6L Gamma timing-chain engine",
+          "source": "https://hyundai-egypt.com/"
+        },
+        {
+          "models": [
+            "hyundai-accent-rb"
+          ],
+          "modelLabel": "Hyundai Accent RB",
+          "code": "G4FA 1.4 Gamma MPI",
+          "cc": 1396,
+          "kw": 79,
+          "market": "Egypt",
+          "firstListing": "2011",
+          "notes": "1.4L Gamma export/early trims",
+          "source": "https://hyundai-egypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "hyundai-accent-rb"
+          ],
+          "modelLabel": "Hyundai Accent RB",
+          "code": "A4CF1 4-Speed Automatic",
+          "maxNm": 160,
+          "limits": "Hyundai/Kia ATF SP-III",
+          "source": "https://hyundai-egypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 19,
+        "replacements": 57,
+        "donors": 38
+      }
+    },
+    {
+      "slug": "hyundai-accent-hci",
+      "brand": "Hyundai",
+      "name": "Hyundai Accent HCI",
+      "nameAr": "هيونداي أكسنت HCI",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2018–2024",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "185/65R15 · 195/55R16 · 4x100",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Imported Accent generation sold in Egypt alongside locally assembled Accent RB.",
+      "notesAr": "الجيل المستورد من أكسنت في السوق المصري بفتيس 6 سرعات أوتوماتيك.",
+      "engines": [
+        {
+          "models": [
+            "hyundai-accent-hci"
+          ],
+          "modelLabel": "Hyundai Accent HCI",
+          "code": "G4LC 1.4 Kappa MPI",
+          "cc": 1368,
+          "kw": 73,
+          "market": "Egypt",
+          "firstListing": "2018",
+          "notes": "1.4L Kappa MPI",
+          "source": "https://hyundai-egypt.com/"
+        },
+        {
+          "models": [
+            "hyundai-accent-hci"
+          ],
+          "modelLabel": "Hyundai Accent HCI",
+          "code": "G4FG 1.6 Gamma D-CVVT",
+          "cc": 1591,
+          "kw": 90,
+          "market": "Egypt",
+          "firstListing": "2018",
+          "notes": "1.6L Gamma D-CVVT",
+          "source": "https://hyundai-egypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "hyundai-accent-hci"
+          ],
+          "modelLabel": "Hyundai Accent HCI",
+          "code": "A6GF1 6-Speed Automatic",
+          "maxNm": 170,
+          "limits": "Hyundai/Kia ATF SP-IV",
+          "source": "https://hyundai-egypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 13,
+        "replacements": 39,
+        "donors": 28
+      }
+    },
+    {
+      "slug": "hyundai-elantra-hd",
+      "brand": "Hyundai",
+      "name": "Hyundai Elantra HD",
+      "nameAr": "هيونداي النترا HD",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2006–2024",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "195/65R15 · 205/55R16 · 5x114.3",
+      "photo": {
+        "src": "/cars/hyundai-elantra.jpg",
+        "author": "IFCAR",
+        "license": "Public domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:2007_Hyundai_Elantra.jpg",
+        "sha1": "4eedcb6098ba633863b172b93aaa7be5840d7d5f"
+      },
+      "status": "active",
+      "notesEn": "Iconic Egypt sedan assembled locally by GB Auto from 2016–2024 after 2006–2011 Korean imports.",
+      "notesAr": "أشهر أجيال النترا في مصر (مستورد 2006–2011 وتجميع محلي غبور 2016–2024).",
+      "engines": [
+        {
+          "models": [
+            "hyundai-elantra-hd"
+          ],
+          "modelLabel": "Hyundai Elantra HD",
+          "code": "G4FC 1.6 Gamma MPI",
+          "cc": 1591,
+          "kw": 89,
+          "market": "Egypt",
+          "firstListing": "2006",
+          "notes": "GB Auto Egypt CKD iconic 1.6L Gamma",
+          "source": "https://hyundai-egypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "hyundai-elantra-hd"
+          ],
+          "modelLabel": "Hyundai Elantra HD",
+          "code": "A4CF1 4-Speed Automatic",
+          "maxNm": 160,
+          "limits": "Hyundai/Kia ATF SP-III",
+          "source": "https://hyundai-egypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 18,
+        "replacements": 53,
+        "donors": 37
+      }
+    },
+    {
+      "slug": "hyundai-elantra-md",
+      "brand": "Hyundai",
+      "name": "Hyundai Elantra MD",
+      "nameAr": "هيونداي النترا MD",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2011–2016",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "195/65R15 · 205/55R16 · 5x114.3",
+      "photo": {
+        "src": "/cars/hyundai-elantra.jpg",
+        "author": "IFCAR",
+        "license": "Public domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:2007_Hyundai_Elantra.jpg",
+        "sha1": "4eedcb6098ba633863b172b93aaa7be5840d7d5f"
+      },
+      "status": "active",
+      "notesEn": "Fifth-generation Elantra widely traded on Hatla2ee and ContactCars; mechanical twin of Kia Cerato YD.",
+      "notesAr": "الجيل الخامس من النترا في مصر — شقيق ميكانيكي مباشر لكيا سيراتو YD.",
+      "engines": [
+        {
+          "models": [
+            "hyundai-elantra-md"
+          ],
+          "modelLabel": "Hyundai Elantra MD",
+          "code": "G4FG 1.6 Gamma D-CVVT",
+          "cc": 1591,
+          "kw": 96,
+          "market": "Egypt",
+          "firstListing": "2011",
+          "notes": "1.6L Gamma Dual-CVVT",
+          "source": "https://hyundai-egypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "hyundai-elantra-md"
+          ],
+          "modelLabel": "Hyundai Elantra MD",
+          "code": "A6GF1 6-Speed Automatic",
+          "maxNm": 170,
+          "limits": "Hyundai/Kia ATF SP-IV",
+          "source": "https://hyundai-egypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 21,
+        "replacements": 62,
+        "donors": 43
+      }
+    },
+    {
+      "slug": "hyundai-elantra-ad",
+      "brand": "Hyundai",
+      "name": "Hyundai Elantra AD",
+      "nameAr": "هيونداي النترا AD",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2016–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "195/65R15 · 205/55R16 · 5x114.3",
+      "photo": {
+        "src": "/cars/hyundai-elantra.jpg",
+        "author": "IFCAR",
+        "license": "Public domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:2007_Hyundai_Elantra.jpg",
+        "sha1": "4eedcb6098ba633863b172b93aaa7be5840d7d5f"
+      },
+      "status": "active",
+      "notesEn": "Huge Egyptian bestseller; returned as GB Auto local assembly in 2024–2026.",
+      "notesAr": "من أكثر سيارات السيدان مبيعاً في مصر — عادت للتجميع المحلي من غبور 2024–2026.",
+      "engines": [
+        {
+          "models": [
+            "hyundai-elantra-ad"
+          ],
+          "modelLabel": "Hyundai Elantra AD",
+          "code": "G4FG 1.6 Gamma MPI",
+          "cc": 1591,
+          "kw": 94,
+          "market": "Egypt",
+          "firstListing": "2016",
+          "notes": "Egypt import (2016–2020) & GB Auto CKD revival (2024–2026)",
+          "source": "https://hyundai-egypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "hyundai-elantra-ad"
+          ],
+          "modelLabel": "Hyundai Elantra AD",
+          "code": "A6GF1 6-Speed Automatic",
+          "maxNm": 170,
+          "limits": "Hyundai/Kia ATF SP-IV",
+          "source": "https://hyundai-egypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 21,
+        "replacements": 62,
+        "donors": 43
+      }
+    },
+    {
+      "slug": "hyundai-elantra-cn7",
+      "brand": "Hyundai",
+      "name": "Hyundai Elantra CN7",
+      "nameAr": "هيونداي النترا CN7",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2020–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "205/55R16 · 225/45R17 · 5x114.3",
+      "photo": {
+        "src": "/cars/hyundai-elantra.jpg",
+        "author": "IFCAR",
+        "license": "Public domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:2007_Hyundai_Elantra.jpg",
+        "sha1": "4eedcb6098ba633863b172b93aaa7be5840d7d5f"
+      },
+      "status": "active",
+      "notesEn": "Seventh-generation Elantra sold by GB Auto in Egypt from 2020 through 2026.",
+      "notesAr": "الجيل السابع من النترا في مصر بمحرك 1.6 سمارت ستريم وفتيس 6 سرعات.",
+      "engines": [
+        {
+          "models": [
+            "hyundai-elantra-cn7"
+          ],
+          "modelLabel": "Hyundai Elantra CN7",
+          "code": "G4FG / G4FM 1.6 Smartstream MPI",
+          "cc": 1598,
+          "kw": 93,
+          "market": "Egypt",
+          "firstListing": "2020",
+          "notes": "Smartstream 1.6L Gamma II MPI (Egypt)",
+          "source": "https://hyundai-egypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "hyundai-elantra-cn7"
+          ],
+          "modelLabel": "Hyundai Elantra CN7",
+          "code": "A6GF1 6AT / IVT CVT",
+          "maxNm": 175,
+          "limits": "SP-IV ATF (6AT) / SP-CVT1 (IVT)",
+          "source": "https://hyundai-egypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 14,
+        "replacements": 39,
+        "donors": 30
+      }
+    },
+    {
+      "slug": "hyundai-tucson-tl",
+      "brand": "Hyundai",
+      "name": "Hyundai Tucson TL",
+      "nameAr": "هيونداي توسان TL",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV",
+      "years": "2015–2021",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "225/60R17 · 245/45R19 · 5x114.3",
+      "photo": {
+        "src": "/cars/hyundai-tucson.jpg",
+        "author": "Kevauto",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:2022_Hyundai_Tucson_SEL,_front_5.2.22.jpg",
+        "sha1": "550a1ba42371152908feeb0a55f73127087a64bd"
+      },
+      "status": "active",
+      "notesEn": "Egypt's #1 compact SUV from 2016–2021; exact mechanical sister of Kia Sportage QL.",
+      "notesAr": "أكثر SUV مبيعاً في مصر 2016–2021 — شقيقة ميكانيكية مباشرة لكيا سبورتاج QL.",
+      "engines": [
+        {
+          "models": [
+            "hyundai-tucson-tl"
+          ],
+          "modelLabel": "Hyundai Tucson TL",
+          "code": "G4FD 1.6 GDI",
+          "cc": 1591,
+          "kw": 97,
+          "market": "Egypt",
+          "firstListing": "2015",
+          "notes": "1.6L GDI naturally aspirated (Egypt base/mid)",
+          "source": "https://hyundai-egypt.com/"
+        },
+        {
+          "models": [
+            "hyundai-tucson-tl"
+          ],
+          "modelLabel": "Hyundai Tucson TL",
+          "code": "G4FJ 1.6 T-GDI",
+          "cc": 1591,
+          "kw": 130,
+          "market": "Egypt",
+          "firstListing": "2015",
+          "notes": "1.6L Turbo GDI (Egypt Turbo trims)",
+          "source": "https://hyundai-egypt.com/"
+        },
+        {
+          "models": [
+            "hyundai-tucson-tl"
+          ],
+          "modelLabel": "Hyundai Tucson TL",
+          "code": "G4NA 2.0 Nu MPI",
+          "cc": 1999,
+          "kw": 114,
+          "market": "Egypt",
+          "firstListing": "2015",
+          "notes": "2.0L Nu MPI (GCC/import)",
+          "source": "https://hyundai-egypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "hyundai-tucson-tl"
+          ],
+          "modelLabel": "Hyundai Tucson TL",
+          "code": "A6GF1 6AT / D7UF1 7DCT",
+          "maxNm": 265,
+          "limits": "ATF SP-IV (6AT) / 70W API GL-4 (7DCT dry)",
+          "source": "https://hyundai-egypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 14,
+        "replacements": 41,
+        "donors": 30
+      }
+    },
+    {
+      "slug": "hyundai-tucson-nx4",
+      "brand": "Hyundai",
+      "name": "Hyundai Tucson NX4",
+      "nameAr": "هيونداي توسان NX4",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV",
+      "years": "2021–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "215/65R17 · 235/55R18 · 235/50R19 · 5x114.3",
+      "photo": {
+        "src": "/cars/hyundai-tucson.jpg",
+        "author": "Kevauto",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:2022_Hyundai_Tucson_SEL,_front_5.2.22.jpg",
+        "sha1": "550a1ba42371152908feeb0a55f73127087a64bd"
+      },
+      "status": "active",
+      "notesEn": "Current-generation Tucson (NX4 / NX4e facelift) by GB Auto; platform twin of Kia Sportage NQ5.",
+      "notesAr": "الجيل الحالي من توسان NX4 (Shadow / Night / Facelift) — نفس منصة ومحرك كيا سبورتاج NQ5.",
+      "engines": [
+        {
+          "models": [
+            "hyundai-tucson-nx4"
+          ],
+          "modelLabel": "Hyundai Tucson NX4",
+          "code": "G4FP 1.6 T-GDI Smartstream",
+          "cc": 1598,
+          "kw": 132,
+          "market": "Egypt",
+          "firstListing": "2021",
+          "notes": "Smartstream 1.6T CVVD (uses cartridge oil filter 26350-2M000)",
+          "source": "https://hyundai-egypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "hyundai-tucson-nx4"
+          ],
+          "modelLabel": "Hyundai Tucson NX4",
+          "code": "D7UF1 7-Speed DCT",
+          "maxNm": 265,
+          "limits": "70W API GL-4 dry dual-clutch gear oil",
+          "source": "https://hyundai-egypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 10,
+        "replacements": 27,
+        "donors": 21
+      }
+    },
+    {
+      "slug": "hyundai-i10",
+      "brand": "Hyundai",
+      "name": "Hyundai i10 / Grand i10",
+      "nameAr": "هيونداي i10 / جراند i10",
+      "bodyType": "Hatchback",
+      "bodyTypeAr": "هاتشباك",
+      "years": "2008–2025",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "165/65R14 · 175/65R14 · 4x100",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Popular Egyptian city hatchback & sedan sharing Kappa powertrain with Kia Picanto.",
+      "notesAr": "هاتشباك اقتصادية منتشرة في مصر بتشارك نفس محرك كابا مع كيا بيكانتو.",
+      "engines": [
+        {
+          "models": [
+            "hyundai-i10"
+          ],
+          "modelLabel": "Hyundai i10 / Grand i10",
+          "code": "G4HG 1.1 / G4LA 1.25 Kappa",
+          "cc": 1248,
+          "kw": 64,
+          "market": "Egypt",
+          "firstListing": "2008",
+          "notes": "Kappa 1.2L 4-cyl shared with Kia Picanto",
+          "source": "https://hyundai-egypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "hyundai-i10"
+          ],
+          "modelLabel": "Hyundai i10 / Grand i10",
+          "code": "4AT / 5MT",
+          "maxNm": 125,
+          "limits": "ATF SP-III / SP-IV",
+          "source": "https://hyundai-egypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 6,
+        "replacements": 16,
+        "donors": 14
+      }
+    },
+    {
+      "slug": "hyundai-i20",
+      "brand": "Hyundai",
+      "name": "Hyundai i20",
+      "nameAr": "هيونداي i20",
+      "bodyType": "Hatchback",
+      "bodyTypeAr": "هاتشباك",
+      "years": "2009–2025",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "185/65R15 · 195/55R16 · 4x100",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Compact European-styled hatchback sold in Egypt through GB Auto.",
+      "notesAr": "هاتشباك عملية من هيونداي بتشارك محرك كابا مع أكسنت HCI وبايون.",
+      "engines": [
+        {
+          "models": [
+            "hyundai-i20"
+          ],
+          "modelLabel": "Hyundai i20",
+          "code": "G4LA 1.25 / G4LC 1.4 Kappa",
+          "cc": 1368,
+          "kw": 73,
+          "market": "Egypt",
+          "firstListing": "2009",
+          "notes": "1.4L Kappa MPI",
+          "source": "https://hyundai-egypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "hyundai-i20"
+          ],
+          "modelLabel": "Hyundai i20",
+          "code": "A6GF1 6AT / 4AT",
+          "maxNm": 150,
+          "limits": "ATF SP-IV (6AT) / SP-III (4AT)",
+          "source": "https://hyundai-egypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 7,
+        "replacements": 21,
+        "donors": 16
+      }
+    },
+    {
+      "slug": "hyundai-i30",
+      "brand": "Hyundai",
+      "name": "Hyundai i30",
+      "nameAr": "هيونداي i30",
+      "bodyType": "Hatchback",
+      "bodyTypeAr": "هاتشباك",
+      "years": "2008–2024",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "195/65R15 · 205/55R16 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Popular European hatchback in Egypt sharing mechanicals with Elantra HD/MD and Kia Ceed.",
+      "notesAr": "هاتشباك أوروبية شهيرة في مصر بتشارك ميكانيكا النترا HD/MD.",
+      "engines": [
+        {
+          "models": [
+            "hyundai-i30"
+          ],
+          "modelLabel": "Hyundai i30",
+          "code": "G4FC / G4FG 1.6 Gamma",
+          "cc": 1591,
+          "kw": 90,
+          "market": "Egypt",
+          "firstListing": "2008",
+          "notes": "1.6L Gamma MPI shared with Elantra HD/MD",
+          "source": "https://hyundai-egypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "hyundai-i30"
+          ],
+          "modelLabel": "Hyundai i30",
+          "code": "A4CF1 4AT / A6GF1 6AT",
+          "maxNm": 165,
+          "limits": "ATF SP-III / SP-IV",
+          "source": "https://hyundai-egypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 15,
+        "replacements": 44,
+        "donors": 32
+      }
+    },
+    {
+      "slug": "hyundai-bayon",
+      "brand": "Hyundai",
+      "name": "Hyundai Bayon",
+      "nameAr": "هيونداي بايون",
+      "bodyType": "Crossover",
+      "bodyTypeAr": "كروس أوفر",
+      "years": "2021–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "195/55R16 · 205/55R17 · 4x100",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Subcompact crossover built on the i20 platform; official GB Auto Egypt lineup.",
+      "notesAr": "كروس أوفر اقتصادية من غبور مبنية على نفس منصة ومحرك هيونداي i20.",
+      "engines": [
+        {
+          "models": [
+            "hyundai-bayon"
+          ],
+          "modelLabel": "Hyundai Bayon",
+          "code": "G4LC 1.4 Kappa MPI",
+          "cc": 1368,
+          "kw": 73,
+          "market": "Egypt",
+          "firstListing": "2021",
+          "notes": "1.4L Kappa MPI shared with i20 & Accent HCI",
+          "source": "https://hyundai-egypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "hyundai-bayon"
+          ],
+          "modelLabel": "Hyundai Bayon",
+          "code": "A6GF1 6-Speed Automatic",
+          "maxNm": 150,
+          "limits": "Hyundai/Kia ATF SP-IV",
+          "source": "https://hyundai-egypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 6,
+        "replacements": 17,
+        "donors": 14
+      }
+    },
+    {
+      "slug": "hyundai-venue",
+      "brand": "Hyundai",
+      "name": "Hyundai Venue",
+      "nameAr": "هيونداي فينيو",
+      "bodyType": "Crossover",
+      "bodyTypeAr": "كروس أوفر",
+      "years": "2020–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "195/65R15 · 205/55R17 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Compact urban SUV sold on Hatla2ee and ContactCars Egypt.",
+      "notesAr": "كروس أوفر مدمجة من هيونداي متوفرة في مصر.",
+      "engines": [
+        {
+          "models": [
+            "hyundai-venue"
+          ],
+          "modelLabel": "Hyundai Venue",
+          "code": "G4FG / G4FL 1.6 / G3LC 1.0T",
+          "cc": 1591,
+          "kw": 90,
+          "market": "Egypt",
+          "firstListing": "2020",
+          "notes": "1.6L Gamma or 1.0T Kappa",
+          "source": "https://hyundai-egypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "hyundai-venue"
+          ],
+          "modelLabel": "Hyundai Venue",
+          "code": "6AT / 7DCT",
+          "maxNm": 172,
+          "limits": "ATF SP-IV / 70W GL-4",
+          "source": "https://hyundai-egypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 12,
+        "replacements": 35,
+        "donors": 26
+      }
+    },
+    {
+      "slug": "hyundai-creta",
+      "brand": "Hyundai",
+      "name": "Hyundai Creta",
+      "nameAr": "هيونداي كريتا",
+      "bodyType": "Crossover",
+      "bodyTypeAr": "كروس أوفر",
+      "years": "2016–2024",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "205/65R16 · 215/60R17 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Subcompact SUV sharing Gamma 1.6L drivetrain with Kia Seltos and Elantra AD.",
+      "notesAr": "كروس أوفر عملية بتشارك نفس محرك جاما 1.6 مع كيا سيلتوس والنترا AD.",
+      "engines": [
+        {
+          "models": [
+            "hyundai-creta"
+          ],
+          "modelLabel": "Hyundai Creta",
+          "code": "G4FG 1.6 Gamma MPI",
+          "cc": 1591,
+          "kw": 90,
+          "market": "Egypt",
+          "firstListing": "2016",
+          "notes": "1.6L Gamma MPI shared with Elantra AD & Seltos",
+          "source": "https://hyundai-egypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "hyundai-creta"
+          ],
+          "modelLabel": "Hyundai Creta",
+          "code": "A6GF1 6-Speed Automatic",
+          "maxNm": 170,
+          "limits": "Hyundai/Kia ATF SP-IV",
+          "source": "https://hyundai-egypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 12,
+        "replacements": 35,
+        "donors": 26
+      }
+    },
+    {
+      "slug": "hyundai-matrix",
+      "brand": "Hyundai",
+      "name": "Hyundai Matrix",
+      "nameAr": "هيونداي ماتريكس",
+      "bodyType": "MPV",
+      "bodyTypeAr": "عائلية مدمجة",
+      "years": "2001–2010",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "185/65R14 · 195/55R15 · 4x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Massively popular family hatchback in Egypt sharing the exact Verna G4ED 1.6 engine.",
+      "notesAr": "من أشهر العربيات العائلية في السوق المصري وبتشارك نفس موتور فيرنا 1.6 بالضبط.",
+      "engines": [
+        {
+          "models": [
+            "hyundai-matrix"
+          ],
+          "modelLabel": "Hyundai Matrix",
+          "code": "G4ED 1.6 Alpha II",
+          "cc": 1599,
+          "kw": 76,
+          "market": "Egypt",
+          "firstListing": "2001",
+          "notes": "Same 1.6L Alpha II timing-belt engine as Hyundai Verna",
+          "source": "https://hyundai-egypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "hyundai-matrix"
+          ],
+          "modelLabel": "Hyundai Matrix",
+          "code": "A4AF3 4AT / 5MT",
+          "maxNm": 150,
+          "limits": "ATF SP-III",
+          "source": "https://hyundai-egypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 8,
+        "replacements": 23,
+        "donors": 18
+      }
+    },
+    {
+      "slug": "hyundai-sonata",
+      "brand": "Hyundai",
+      "name": "Hyundai Sonata",
+      "nameAr": "هيونداي سوناتا",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان متوسطة",
+      "years": "2005–2024",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "215/55R17 · 235/45R18 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Mid-size executive sedan sharing mechanicals with Kia Optima/K5.",
+      "notesAr": "سيدان متوسطة بتشارك المنصة والمحرك مع كيا أوبتيما.",
+      "engines": [
+        {
+          "models": [
+            "hyundai-sonata"
+          ],
+          "modelLabel": "Hyundai Sonata",
+          "code": "G4KD / G4NA 2.0 / G4KE 2.4 Theta II",
+          "cc": 1999,
+          "kw": 114,
+          "market": "Egypt",
+          "firstListing": "2005",
+          "notes": "2.0L Nu / Theta II (shares W811/80 filter with Mitsubishi 4B11)",
+          "source": "https://hyundai-egypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "hyundai-sonata"
+          ],
+          "modelLabel": "Hyundai Sonata",
+          "code": "A6MF1 6-Speed Automatic",
+          "maxNm": 230,
+          "limits": "Hyundai/Kia ATF SP-IV",
+          "source": "https://hyundai-egypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 6,
+        "replacements": 17,
+        "donors": 14
+      }
+    },
+    {
+      "slug": "hyundai-santa-fe",
+      "brand": "Hyundai",
+      "name": "Hyundai Santa Fe",
+      "nameAr": "هيونداي سانتا في",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV عائلية",
+      "years": "2006–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "235/65R17 · 235/60R18 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Flagship 7-seat Hyundai SUV in Egypt; platform twin of Kia Sorento.",
+      "notesAr": "SUV عائلية 7 راكب من هيونداي — شقيقة كيا سورينتو.",
+      "engines": [
+        {
+          "models": [
+            "hyundai-santa-fe"
+          ],
+          "modelLabel": "Hyundai Santa Fe",
+          "code": "G4KE 2.4 / G4FP 1.6T Hybrid",
+          "cc": 2359,
+          "kw": 138,
+          "market": "Egypt",
+          "firstListing": "2006",
+          "notes": "2.4L Theta II or 1.6T Hybrid Smartstream",
+          "source": "https://hyundai-egypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "hyundai-santa-fe"
+          ],
+          "modelLabel": "Hyundai Santa Fe",
+          "code": "A6MF1 6AT / 8AT",
+          "maxNm": 265,
+          "limits": "ATF SP-IV",
+          "source": "https://hyundai-egypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 6,
+        "replacements": 17,
+        "donors": 14
+      }
+    },
+    {
+      "slug": "kia-cerato-td",
+      "brand": "Kia",
+      "name": "Kia Cerato (TD)",
+      "nameAr": "كيا سيراتو TD",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2009–2013",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "195/65R15 · 205/55R16 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Huge Egyptian used-market favorite; shares engine, filters & ignition with Hyundai Elantra HD/MD.",
+      "notesAr": "من أكثر سيارات كيا طلباً في مصر وبتشارك المحرك والفلاتر مع النترا HD/MD.",
+      "engines": [
+        {
+          "models": [
+            "kia-cerato-td"
+          ],
+          "modelLabel": "Kia Cerato (TD)",
+          "code": "G4FC 1.6 Gamma MPI",
+          "cc": 1591,
+          "kw": 91,
+          "market": "Egypt",
+          "firstListing": "2009",
+          "notes": "Same 1.6L Gamma engine as Elantra HD & Accent RB",
+          "source": "https://kia.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "kia-cerato-td"
+          ],
+          "modelLabel": "Kia Cerato (TD)",
+          "code": "A4CF1 4AT / A6GF1 6AT",
+          "maxNm": 160,
+          "limits": "ATF SP-III (2009–2010) / SP-IV (2011–2013)",
+          "source": "https://kia.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 17,
+        "replacements": 50,
+        "donors": 35
+      }
+    },
+    {
+      "slug": "kia-cerato-yd",
+      "brand": "Kia",
+      "name": "Kia Cerato K3 (YD)",
+      "nameAr": "كيا سيراتو K3 (YD)",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2013–2018",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "195/65R15 · 205/55R16 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Third-generation Cerato (K3) sold by EIT Egypt; shares nearly every service part with Elantra MD/AD.",
+      "notesAr": "سيراتو K3 — شقيقة ميكانيكية كاملة لهيونداي النترا MD و AD.",
+      "engines": [
+        {
+          "models": [
+            "kia-cerato-yd"
+          ],
+          "modelLabel": "Kia Cerato K3 (YD)",
+          "code": "G4FG 1.6 Gamma D-CVVT",
+          "cc": 1591,
+          "kw": 96,
+          "market": "Egypt",
+          "firstListing": "2013",
+          "notes": "Exact mechanical twin of Hyundai Elantra MD/AD",
+          "source": "https://kia.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "kia-cerato-yd"
+          ],
+          "modelLabel": "Kia Cerato K3 (YD)",
+          "code": "A6GF1 6-Speed Automatic",
+          "maxNm": 170,
+          "limits": "Hyundai/Kia ATF SP-IV",
+          "source": "https://kia.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 21,
+        "replacements": 62,
+        "donors": 43
+      }
+    },
+    {
+      "slug": "kia-cerato-bd",
+      "brand": "Kia",
+      "name": "Kia Grand Cerato (BD)",
+      "nameAr": "كيا جراند سيراتو BD",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2018–2025",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "195/65R15 · 205/55R16 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Fourth-generation Grand Cerato by EIT Egypt; direct sister to Hyundai Elantra AD.",
+      "notesAr": "جراند سيراتو من EIT مصر — تشترك في المحرك والفتيس والفلاتر مع النترا AD.",
+      "engines": [
+        {
+          "models": [
+            "kia-cerato-bd"
+          ],
+          "modelLabel": "Kia Grand Cerato (BD)",
+          "code": "G4FG 1.6 Gamma MPI",
+          "cc": 1591,
+          "kw": 94,
+          "market": "Egypt",
+          "firstListing": "2018",
+          "notes": "1.6L Gamma MPI shared with Hyundai Elantra AD",
+          "source": "https://kia.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "kia-cerato-bd"
+          ],
+          "modelLabel": "Kia Grand Cerato (BD)",
+          "code": "A6GF1 6-Speed Automatic",
+          "maxNm": 170,
+          "limits": "Hyundai/Kia ATF SP-IV",
+          "source": "https://kia.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 21,
+        "replacements": 62,
+        "donors": 43
+      }
+    },
+    {
+      "slug": "kia-sportage-sl",
+      "brand": "Kia",
+      "name": "Kia Sportage (SL)",
+      "nameAr": "كيا سبورتاج SL",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV",
+      "years": "2010–2015",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "215/70R16 · 225/60R17 · 5x114.3",
+      "photo": {
+        "src": "/cars/kia-sportage.jpg",
+        "author": "MercurySable99",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:2002_Kia_Sportage_4-Door,_front_right,_09-24-2022.jpg",
+        "sha1": "6ffda52e4653a46492cbbb137879ee7b1671692a"
+      },
+      "status": "active",
+      "notesEn": "Third-generation Sportage; massive Egypt market presence, sister of Hyundai Tucson LM.",
+      "notesAr": "الجيل الثالث من سبورتاج — شقيقة هيونداي توسان الشكل القديم.",
+      "engines": [
+        {
+          "models": [
+            "kia-sportage-sl"
+          ],
+          "modelLabel": "Kia Sportage (SL)",
+          "code": "G4FD 1.6 GDI / G4KD 2.0",
+          "cc": 1591,
+          "kw": 99,
+          "market": "Egypt",
+          "firstListing": "2010",
+          "notes": "1.6L GDI (Egypt main) & 2.0L Theta II",
+          "source": "https://kia.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "kia-sportage-sl"
+          ],
+          "modelLabel": "Kia Sportage (SL)",
+          "code": "A6GF1 6-Speed Automatic",
+          "maxNm": 175,
+          "limits": "Hyundai/Kia ATF SP-IV",
+          "source": "https://kia.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 9,
+        "replacements": 27,
+        "donors": 20
+      }
+    },
+    {
+      "slug": "kia-sportage-ql",
+      "brand": "Kia",
+      "name": "Kia Sportage (QL)",
+      "nameAr": "كيا سبورتاج QL",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV",
+      "years": "2016–2021",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "215/70R16 · 225/60R17 · 245/45R19 · 5x114.3",
+      "photo": {
+        "src": "/cars/kia-sportage.jpg",
+        "author": "MercurySable99",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:2002_Kia_Sportage_4-Door,_front_right,_09-24-2022.jpg",
+        "sha1": "6ffda52e4653a46492cbbb137879ee7b1671692a"
+      },
+      "status": "active",
+      "notesEn": "Fourth-generation Sportage; shares engine, filters, brakes & suspension with Hyundai Tucson TL.",
+      "notesAr": "الجيل الرابع من سبورتاج — بتشارك الفلاتر والتيل والعفشة مع هيونداي توسان TL.",
+      "engines": [
+        {
+          "models": [
+            "kia-sportage-ql"
+          ],
+          "modelLabel": "Kia Sportage (QL)",
+          "code": "G4FD 1.6 GDI",
+          "cc": 1591,
+          "kw": 97,
+          "market": "Egypt",
+          "firstListing": "2016",
+          "notes": "1.6L GDI (Egypt Topline / Highline)",
+          "source": "https://kia.com.eg/"
+        },
+        {
+          "models": [
+            "kia-sportage-ql"
+          ],
+          "modelLabel": "Kia Sportage (QL)",
+          "code": "G4FJ 1.6 T-GDI",
+          "cc": 1591,
+          "kw": 130,
+          "market": "Egypt",
+          "firstListing": "2016",
+          "notes": "1.6L Turbo GDI (GT-Line)",
+          "source": "https://kia.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "kia-sportage-ql"
+          ],
+          "modelLabel": "Kia Sportage (QL)",
+          "code": "A6GF1 6AT / D7UF1 7DCT",
+          "maxNm": 265,
+          "limits": "ATF SP-IV (6AT) / 70W GL-4 (7DCT)",
+          "source": "https://kia.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 14,
+        "replacements": 41,
+        "donors": 30
+      }
+    },
+    {
+      "slug": "kia-sportage-nq5",
+      "brand": "Kia",
+      "name": "Kia Sportage (NQ5)",
+      "nameAr": "كيا سبورتاج NQ5",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV",
+      "years": "2022–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "215/65R17 · 235/55R18 · 235/50R19 · 5x114.3",
+      "photo": {
+        "src": "/cars/kia-sportage.jpg",
+        "author": "MercurySable99",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:2002_Kia_Sportage_4-Door,_front_right,_09-24-2022.jpg",
+        "sha1": "6ffda52e4653a46492cbbb137879ee7b1671692a"
+      },
+      "status": "active",
+      "notesEn": "Current fifth-generation Sportage by EIT Egypt; exact platform & powertrain twin of Hyundai Tucson NX4.",
+      "notesAr": "الجيل الخامس الحالي من سبورتاج في مصر — شقيقة توأم لهيونداي توسان NX4.",
+      "engines": [
+        {
+          "models": [
+            "kia-sportage-nq5"
+          ],
+          "modelLabel": "Kia Sportage (NQ5)",
+          "code": "G4FP 1.6 T-GDI Smartstream",
+          "cc": 1598,
+          "kw": 132,
+          "market": "Egypt",
+          "firstListing": "2022",
+          "notes": "Smartstream 1.6T CVVD (uses 26350-2M000 cartridge oil filter)",
+          "source": "https://kia.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "kia-sportage-nq5"
+          ],
+          "modelLabel": "Kia Sportage (NQ5)",
+          "code": "D7UF1 7-Speed DCT",
+          "maxNm": 265,
+          "limits": "70W API GL-4 dry DCT",
+          "source": "https://kia.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 10,
+        "replacements": 27,
+        "donors": 21
+      }
+    },
+    {
+      "slug": "kia-rio",
+      "brand": "Kia",
+      "name": "Kia Rio (UB / YB)",
+      "nameAr": "كيا ريو",
+      "bodyType": "Sedan / Hatchback",
+      "bodyTypeAr": "سيدان / هاتشباك",
+      "years": "2012–2024",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "185/65R15 · 205/45R17 · 4x100",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Direct mechanical twin of Hyundai Accent RB in Egypt.",
+      "notesAr": "شقيقة ميكانيكية مباشرة لهيونداي أكسنت RB في السوق المصري.",
+      "engines": [
+        {
+          "models": [
+            "kia-rio"
+          ],
+          "modelLabel": "Kia Rio (UB / YB)",
+          "code": "G4FA 1.4 / G4FC 1.6 Gamma",
+          "cc": 1396,
+          "kw": 79,
+          "market": "Egypt",
+          "firstListing": "2012",
+          "notes": "Shares drivetrain & filters directly with Hyundai Accent RB",
+          "source": "https://kia.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "kia-rio"
+          ],
+          "modelLabel": "Kia Rio (UB / YB)",
+          "code": "A4CF1 4AT / A6GF1 6AT",
+          "maxNm": 150,
+          "limits": "ATF SP-III / SP-IV",
+          "source": "https://kia.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 19,
+        "replacements": 57,
+        "donors": 38
+      }
+    },
+    {
+      "slug": "kia-picanto",
+      "brand": "Kia",
+      "name": "Kia Picanto",
+      "nameAr": "كيا بيكانتو",
+      "bodyType": "Hatchback",
+      "bodyTypeAr": "هاتشباك",
+      "years": "2004–2025",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "165/60R14 · 175/65R14 · 4x100",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Egypt's favorite city hatchback; shares mechanical platform with Hyundai i10.",
+      "notesAr": "أشهر هاتشباك صغيرة في مصر — شقيقة هيونداي i10.",
+      "engines": [
+        {
+          "models": [
+            "kia-picanto"
+          ],
+          "modelLabel": "Kia Picanto",
+          "code": "G4HG 1.1 / G4LA 1.25 Kappa",
+          "cc": 1248,
+          "kw": 64,
+          "market": "Egypt",
+          "firstListing": "2004",
+          "notes": "Shares Kappa 1.2 engine & W67/1 filter with Hyundai i10",
+          "source": "https://kia.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "kia-picanto"
+          ],
+          "modelLabel": "Kia Picanto",
+          "code": "4AT / 5MT",
+          "maxNm": 120,
+          "limits": "ATF SP-III",
+          "source": "https://kia.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 6,
+        "replacements": 16,
+        "donors": 14
+      }
+    },
+    {
+      "slug": "kia-carens",
+      "brand": "Kia",
+      "name": "Kia Carens",
+      "nameAr": "كيا كارينز",
+      "bodyType": "MPV",
+      "bodyTypeAr": "عائلية 7 راكب",
+      "years": "2007–2025",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "205/55R16 · 225/45R17 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Popular 7-seat family MPV in Egypt sharing Cerato/Elantra Gamma 1.6 powertrain.",
+      "notesAr": "عائلية 7 راكب منتشرة في مصر بتشارك محرك جاما 1.6 مع سيراتو والنترا.",
+      "engines": [
+        {
+          "models": [
+            "kia-carens"
+          ],
+          "modelLabel": "Kia Carens",
+          "code": "G4FC / G4FG 1.6 Gamma",
+          "cc": 1591,
+          "kw": 96,
+          "market": "Egypt",
+          "firstListing": "2007",
+          "notes": "1.6L Gamma shared with Cerato & Elantra",
+          "source": "https://kia.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "kia-carens"
+          ],
+          "modelLabel": "Kia Carens",
+          "code": "A4CF1 4AT / A6GF1 6AT",
+          "maxNm": 165,
+          "limits": "ATF SP-III / SP-IV",
+          "source": "https://kia.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 12,
+        "replacements": 35,
+        "donors": 26
+      }
+    },
+    {
+      "slug": "kia-seltos",
+      "brand": "Kia",
+      "name": "Kia Seltos",
+      "nameAr": "كيا سيلتوس",
+      "bodyType": "Crossover",
+      "bodyTypeAr": "كروس أوفر",
+      "years": "2020–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "205/65R16 · 215/55R17 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Subcompact Kia SUV in Egypt sharing mechanicals with Hyundai Creta.",
+      "notesAr": "كروس أوفر من كيا بتشارك المنصة والمحرك مع هيونداي كريتا.",
+      "engines": [
+        {
+          "models": [
+            "kia-seltos"
+          ],
+          "modelLabel": "Kia Seltos",
+          "code": "G4FG 1.6 Gamma / G4FJ 1.4T",
+          "cc": 1591,
+          "kw": 90,
+          "market": "Egypt",
+          "firstListing": "2020",
+          "notes": "1.6L Gamma MPI shared with Hyundai Creta & Elantra",
+          "source": "https://kia.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "kia-seltos"
+          ],
+          "modelLabel": "Kia Seltos",
+          "code": "A6GF1 6AT / 7DCT",
+          "maxNm": 170,
+          "limits": "ATF SP-IV",
+          "source": "https://kia.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 12,
+        "replacements": 35,
+        "donors": 26
+      }
+    },
+    {
+      "slug": "kia-sorento",
+      "brand": "Kia",
+      "name": "Kia Sorento",
+      "nameAr": "كيا سورينتو",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV عائلية",
+      "years": "2010–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "235/65R17 · 235/60R18 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "7-seat flagship SUV sharing platform and parts with Hyundai Santa Fe.",
+      "notesAr": "SUV عائلية 7 راكب — شقيقة هيونداي سانتا في.",
+      "engines": [
+        {
+          "models": [
+            "kia-sorento"
+          ],
+          "modelLabel": "Kia Sorento",
+          "code": "G4KE 2.4 / G4FP 1.6T Hybrid",
+          "cc": 2359,
+          "kw": 138,
+          "market": "Egypt",
+          "firstListing": "2010",
+          "notes": "2.4L Theta II / 1.6T Hybrid shared with Hyundai Santa Fe",
+          "source": "https://kia.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "kia-sorento"
+          ],
+          "modelLabel": "Kia Sorento",
+          "code": "A6MF1 6AT / 8AT",
+          "maxNm": 265,
+          "limits": "ATF SP-IV",
+          "source": "https://kia.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 6,
+        "replacements": 17,
+        "donors": 14
+      }
+    },
+    {
+      "slug": "kia-xceed",
+      "brand": "Kia",
+      "name": "Kia XCeed",
+      "nameAr": "كيا إكسيد",
+      "bodyType": "Crossover",
+      "bodyTypeAr": "كروس أوفر",
+      "years": "2020–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "205/60R16 · 235/45R18 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "European-built crossover sold by EIT Egypt; shares Smartstream turbo platform with Tucson NX4/Sportage NQ5.",
+      "notesAr": "كروس أوفر أوروبية من كيا في مصر بمحرك 1.5 تيربو سمارت ستريم.",
+      "engines": [
+        {
+          "models": [
+            "kia-xceed"
+          ],
+          "modelLabel": "Kia XCeed",
+          "code": "G4LD / G4LH 1.5 T-GDI Smartstream",
+          "cc": 1482,
+          "kw": 118,
+          "market": "Egypt",
+          "firstListing": "2020",
+          "notes": "1.5T Smartstream (uses 26350-2M000 cartridge oil filter)",
+          "source": "https://kia.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "kia-xceed"
+          ],
+          "modelLabel": "Kia XCeed",
+          "code": "D7UF1 7-Speed DCT",
+          "maxNm": 253,
+          "limits": "70W API GL-4 dry DCT",
+          "source": "https://kia.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 7,
+        "replacements": 19,
+        "donors": 15
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "hyundai-kia:oil-filter-spinon-26300-35504",
+      "system": "filters",
+      "category": "oil_filter",
+      "photoCategory": "oil_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Oil Filter (Spin-On M20x1.5)",
+      "nameAr": "فلتر زيت موتور (حديد)",
+      "position": "Engine Block",
+      "vgvModels": [
+        "hyundai-verna",
+        "hyundai-accent-rb",
+        "hyundai-accent-hci",
+        "hyundai-elantra-hd",
+        "hyundai-elantra-md",
+        "hyundai-elantra-ad",
+        "hyundai-elantra-cn7",
+        "hyundai-tucson-tl",
+        "hyundai-i20",
+        "hyundai-i30",
+        "hyundai-bayon",
+        "hyundai-venue",
+        "hyundai-creta",
+        "hyundai-matrix",
+        "hyundai-sonata",
+        "hyundai-santa-fe",
+        "kia-cerato-td",
+        "kia-cerato-yd",
+        "kia-cerato-bd",
+        "kia-sportage-sl",
+        "kia-sportage-ql",
+        "kia-rio",
+        "kia-carens",
+        "kia-seltos",
+        "kia-sorento"
+      ],
+      "engineCodes": [
+        "G4ED",
+        "G4EC",
+        "G4FA",
+        "G4FC",
+        "G4FG",
+        "G4FD",
+        "G4FJ",
+        "G4NA",
+        "G4KD",
+        "G4KE"
+      ],
+      "oemNumbers": [
+        "26300-35504",
+        "26300-35505",
+        "26300-35503",
+        "26300-35506"
+      ],
+      "specs": "Spin-on · Thread M20x1.5 · OD 80mm · Height 75mm · Anti-drain valve",
+      "warnings": "Smartstream 1.6T (Tucson NX4 / Sportage NQ5) & i10/Picanto Kappa use different filters — verify below.",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "W 811/80",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Exact OE-spec spin-on filter"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "0 986 452 041",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "Direct M20x1.5 equivalent"
+        },
+        {
+          "brand": "MAHLE",
+          "mpn": "OC 205",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://web.tecalliance.net/mahle-catalog/",
+          "notes": "Exact OE replacement"
+        },
+        {
+          "brand": "WIX",
+          "mpn": "51334",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.wixfilters.com/",
+          "notes": "Direct cross-reference"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "VGV",
+          "model": "U70 / U70 Pro / U70 Pro Plus",
+          "years": "2019–2026",
+          "engine": "TLE4G15D 1.5T",
+          "region": "Chinese",
+          "sharedNumber": "MANN W 811/80",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Cross-family link: exact oil filter shared with Sinotruk VGV 1.5T!"
+        },
+        {
+          "brand": "Mitsubishi",
+          "model": "Lancer / Outlander / ASX",
+          "years": "2003–2022",
+          "engine": "4G15 / 4B11 / 4B12",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MD360935 / W 811/80",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Shared Mitsubishi/Hyundai M20x1.5 oil filter block"
+        },
+        {
+          "brand": "Honda",
+          "model": "Civic / Accord / CR-V",
+          "years": "2001–2016",
+          "engine": "R18A / K24",
+          "region": "Japanese_Korean",
+          "sharedNumber": "W 811/80",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Cross-brand M20x1.5 spin-on equivalent"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:oil-filter-smartstream-26350-2m000",
+      "system": "filters",
+      "category": "oil_filter",
+      "photoCategory": "oil_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Oil Filter Cartridge (Smartstream 1.5T / 1.6T)",
+      "nameAr": "فلتر زيت كارتريدج (توسان NX4 / سبورتاج NQ5)",
+      "position": "Engine Oil Filter Housing",
+      "vgvModels": [
+        "hyundai-tucson-nx4",
+        "kia-sportage-nq5",
+        "kia-xceed"
+      ],
+      "engineCodes": [
+        "G4FP",
+        "G4LD",
+        "G4LH"
+      ],
+      "oemNumbers": [
+        "26350-2M000"
+      ],
+      "specs": "Cartridge element with O-rings · Fits Smartstream 1.5T & 1.6T CVVD",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "HU 7049 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "OE cartridge element with O-rings"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "F 026 407 328",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "Smartstream cartridge replacement"
+        },
+        {
+          "brand": "MAHLE",
+          "mpn": "OX 1291D",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://web.tecalliance.net/mahle-catalog/",
+          "notes": "Cartridge filter"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "Tucson NX4",
+          "years": "2021–2026",
+          "engine": "G4FP 1.6 T-GDI",
+          "region": "Japanese_Korean",
+          "sharedNumber": "26350-2M000",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Sister platform Smartstream 1.6T"
+        },
+        {
+          "brand": "Kia",
+          "model": "Sportage NQ5 / XCeed",
+          "years": "2022–2026",
+          "engine": "G4FP / G4LH",
+          "region": "Japanese_Korean",
+          "sharedNumber": "26350-2M000",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Sister platform Smartstream"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:oil-filter-kappa-i10-picanto",
+      "system": "filters",
+      "category": "oil_filter",
+      "photoCategory": "oil_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Oil Filter (Kappa 1.1 / 1.25 i10 & Picanto)",
+      "nameAr": "فلتر زيت (i10 / بيكانتو)",
+      "position": "Engine Block",
+      "vgvModels": [
+        "hyundai-i10",
+        "kia-picanto"
+      ],
+      "engineCodes": [
+        "G4HG",
+        "G4LA"
+      ],
+      "oemNumbers": [
+        "26300-02503",
+        "26300-02502"
+      ],
+      "specs": "Compact spin-on · M20x1.5 · OD 66mm · Height 65mm",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "W 67/1",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Exact compact M20x1.5 spin-on"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "0 986 452 061",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "Direct replacement"
+        },
+        {
+          "brand": "PURFLUX",
+          "mpn": "LS892",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.sogefifilterdivision.com/",
+          "notes": "Direct replacement"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Nissan",
+          "model": "Sunny N16 / N17 / Sentra B17 / Qashqai",
+          "years": "2000–2026",
+          "engine": "HR15DE / HR16DE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "15208-65F0A / W 67/1",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Cross-family link: exact MANN W 67/1 filter shared with Nissan-Renault Alliance!"
+        },
+        {
+          "brand": "Renault",
+          "model": "Fluence / Megane / Duster",
+          "years": "2010–2024",
+          "engine": "H4M 1.6",
+          "region": "European",
+          "sharedNumber": "MANN W 67/1",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Cross-family link with Renault H4M engines"
+        },
+        {
+          "brand": "Mitsubishi",
+          "model": "Lancer / Colt / Mirage",
+          "years": "2004–2022",
+          "engine": "4A91 / 3A92",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN W 67/1",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Cross-brand compact filter"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:air-filter-accent-rb-rio",
+      "system": "filters",
+      "category": "air_filter",
+      "photoCategory": "air_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Air Filter (Accent RB / Rio UB)",
+      "nameAr": "فلتر هواء موتور (أكسنت RB / ريو)",
+      "position": "Air Cleaner Box",
+      "vgvModels": [
+        "hyundai-accent-rb",
+        "kia-rio"
+      ],
+      "engineCodes": [
+        "G4FC",
+        "G4FA"
+      ],
+      "oemNumbers": [
+        "28113-1R100"
+      ],
+      "specs": "Panel filter · 256 × 146 × 54 mm",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "C 26 022",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Exact OE panel size"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "F 026 400 375",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "Direct replacement"
+        },
+        {
+          "brand": "MAHLE",
+          "mpn": "LX 3541",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://web.tecalliance.net/mahle-catalog/",
+          "notes": "Direct replacement"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "Accent RB",
+          "years": "2011–2026",
+          "engine": "1.6L Gamma",
+          "region": "Japanese_Korean",
+          "sharedNumber": "28113-1R100",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Shared RB/UB intake box"
+        },
+        {
+          "brand": "Kia",
+          "model": "Rio UB",
+          "years": "2012–2017",
+          "engine": "1.4L / 1.6L",
+          "region": "Japanese_Korean",
+          "sharedNumber": "28113-1R100",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Direct sister car"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:air-filter-elantra-hd-i30-cerato",
+      "system": "filters",
+      "category": "air_filter",
+      "photoCategory": "air_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Air Filter (Elantra HD / i30 / Cerato)",
+      "nameAr": "فلتر هواء موتور (النترا HD / i30)",
+      "position": "Air Cleaner Box",
+      "vgvModels": [
+        "hyundai-elantra-hd",
+        "hyundai-i30",
+        "kia-cerato-td"
+      ],
+      "engineCodes": [
+        "G4FC"
+      ],
+      "oemNumbers": [
+        "28113-2H000"
+      ],
+      "specs": "Panel filter · 198 × 192 × 54 mm",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "C 2029",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Exact HD / i30 air filter"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "1 987 429 405",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "Direct replacement"
+        },
+        {
+          "brand": "WIX",
+          "mpn": "49093",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.wixfilters.com/",
+          "notes": "Direct replacement"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "Elantra HD / i30",
+          "years": "2006–2024",
+          "engine": "1.6L G4FC",
+          "region": "Japanese_Korean",
+          "sharedNumber": "28113-2H000",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Exact shared air box"
+        },
+        {
+          "brand": "Kia",
+          "model": "Ceed / Cerato",
+          "years": "2007–2013",
+          "engine": "1.6L G4FC",
+          "region": "Japanese_Korean",
+          "sharedNumber": "28113-2H000",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Shared platform air filter"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:air-filter-elantra-md-cerato-yd",
+      "system": "filters",
+      "category": "air_filter",
+      "photoCategory": "air_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Air Filter (Elantra MD / Cerato YD)",
+      "nameAr": "فلتر هواء موتور (النترا MD / سيراتو K3)",
+      "position": "Air Cleaner Box",
+      "vgvModels": [
+        "hyundai-elantra-md",
+        "kia-cerato-yd"
+      ],
+      "engineCodes": [
+        "G4FG",
+        "G4NB"
+      ],
+      "oemNumbers": [
+        "28113-3X000",
+        "28113-2S000"
+      ],
+      "specs": "Panel filter · 257 × 164 × 54 mm",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "C 26 022",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Check housing: MD uses C 26 013 / C 26 022"
+        },
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "C 26 013",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Exact 28113-3X000 replacement"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "F 026 400 374",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "Direct replacement"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "Elantra MD",
+          "years": "2011–2016",
+          "engine": "1.6L G4FG",
+          "region": "Japanese_Korean",
+          "sharedNumber": "28113-3X000",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Shared MD/YD platform"
+        },
+        {
+          "brand": "Kia",
+          "model": "Cerato K3 (YD)",
+          "years": "2013–2018",
+          "engine": "1.6L G4FG",
+          "region": "Japanese_Korean",
+          "sharedNumber": "28113-3X000",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Direct sister car"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:air-filter-elantra-ad-grand-cerato",
+      "system": "filters",
+      "category": "air_filter",
+      "photoCategory": "air_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Air Filter (Elantra AD / Grand Cerato BD)",
+      "nameAr": "فلتر هواء موتور (النترا AD / جراند سيراتو)",
+      "position": "Air Cleaner Box",
+      "vgvModels": [
+        "hyundai-elantra-ad",
+        "kia-cerato-bd"
+      ],
+      "engineCodes": [
+        "G4FG",
+        "G4NH"
+      ],
+      "oemNumbers": [
+        "28113-F2000"
+      ],
+      "specs": "Panel filter · 243 × 163 × 53 mm",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "C 24 054",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Exact OE replacement for 28113-F2000"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "F 026 400 618",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "Direct replacement"
+        },
+        {
+          "brand": "MAHLE",
+          "mpn": "LX 4437",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://web.tecalliance.net/mahle-catalog/",
+          "notes": "Direct replacement"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "Elantra AD",
+          "years": "2016–2026",
+          "engine": "1.6L G4FG",
+          "region": "Japanese_Korean",
+          "sharedNumber": "28113-F2000",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Shared AD/BD intake"
+        },
+        {
+          "brand": "Kia",
+          "model": "Grand Cerato BD / Forte",
+          "years": "2018–2025",
+          "engine": "1.6L G4FG",
+          "region": "Japanese_Korean",
+          "sharedNumber": "28113-F2000",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Exact sister vehicle"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:air-filter-tucson-tl-sportage-ql",
+      "system": "filters",
+      "category": "air_filter",
+      "photoCategory": "air_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Air Filter (Tucson TL / Sportage QL)",
+      "nameAr": "فلتر هواء موتور (توسان TL / سبورتاج QL)",
+      "position": "Air Cleaner Box",
+      "vgvModels": [
+        "hyundai-tucson-tl",
+        "kia-sportage-ql"
+      ],
+      "engineCodes": [
+        "G4FD",
+        "G4FJ",
+        "G4NA"
+      ],
+      "oemNumbers": [
+        "28113-D3300",
+        "28113-D3100"
+      ],
+      "specs": "Panel filter · 276 × 198 × 41 mm (GDI/MPI) · Verify 1.6T vs NA housing",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "C 28 035",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Exact 28113-D3300 replacement"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "F 026 400 546",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "Direct replacement"
+        },
+        {
+          "brand": "WIX",
+          "mpn": "WA10335",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.wixfilters.com/",
+          "notes": "Direct replacement"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "Tucson TL",
+          "years": "2015–2021",
+          "engine": "1.6 GDI / 1.6T / 2.0",
+          "region": "Japanese_Korean",
+          "sharedNumber": "28113-D3300",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Shared TL/QL chassis"
+        },
+        {
+          "brand": "Kia",
+          "model": "Sportage QL",
+          "years": "2016–2021",
+          "engine": "1.6 GDI / 1.6T / 2.0",
+          "region": "Japanese_Korean",
+          "sharedNumber": "28113-D3300",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Exact sister SUV"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:air-filter-cn7-nx4-nq5",
+      "system": "filters",
+      "category": "air_filter",
+      "photoCategory": "air_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Air Filter (Elantra CN7 / Tucson NX4 / Sportage NQ5)",
+      "nameAr": "فلتر هواء موتور (النترا CN7 / توسان NX4 / سبورتاج NQ5)",
+      "position": "Air Cleaner Box",
+      "vgvModels": [
+        "hyundai-elantra-cn7",
+        "hyundai-tucson-nx4",
+        "kia-sportage-nq5"
+      ],
+      "engineCodes": [
+        "G4FM",
+        "G4FP"
+      ],
+      "oemNumbers": [
+        "28113-L1000",
+        "28113-N9000"
+      ],
+      "specs": "Smartstream panel filter · Verify CN7 (28113-L1000) vs NX4/NQ5 (28113-N9000)",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "C 25 046",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Matches 28113-L1000 / Smartstream"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "F 026 400 712",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "Direct Smartstream air filter"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "Elantra CN7 / Tucson NX4",
+          "years": "2020–2026",
+          "engine": "Smartstream 1.6 / 1.6T",
+          "region": "Japanese_Korean",
+          "sharedNumber": "28113-L1000",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Smartstream intake family"
+        },
+        {
+          "brand": "Kia",
+          "model": "Sportage NQ5",
+          "years": "2022–2026",
+          "engine": "Smartstream 1.6T",
+          "region": "Japanese_Korean",
+          "sharedNumber": "28113-N9000",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Sister Smartstream SUV"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:cabin-filter-hd-rb-cerato",
+      "system": "filters",
+      "category": "cabin_filter",
+      "photoCategory": "cabin_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Cabin A/C Filter (Elantra HD / Accent RB / Cerato TD / Sportage SL)",
+      "nameAr": "فلتر تكييف (النترا HD / أكسنت RB / سيراتو)",
+      "position": "Glovebox HVAC Slot",
+      "vgvModels": [
+        "hyundai-elantra-hd",
+        "hyundai-accent-rb",
+        "hyundai-i30",
+        "kia-cerato-td",
+        "kia-rio",
+        "kia-sportage-sl"
+      ],
+      "engineCodes": [
+        "G4FC",
+        "G4FA",
+        "G4FD"
+      ],
+      "oemNumbers": [
+        "97133-2H001",
+        "97133-2H000",
+        "97133-1R000"
+      ],
+      "specs": "Cabin filter · 239 × 195 × 20 mm (check Accent RB vs HD exact slot)",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "CUK 24 004",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Activated carbon cabin filter"
+        },
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "CU 24 004",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Standard particulate filter"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "1 987 432 231",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "Direct replacement"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "Elantra HD / i30 / Accent RB",
+          "years": "2006–2026",
+          "engine": "All trims",
+          "region": "Japanese_Korean",
+          "sharedNumber": "97133-2H001",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Shared HVAC housing"
+        },
+        {
+          "brand": "Kia",
+          "model": "Cerato TD / Sportage SL / Rio",
+          "years": "2009–2018",
+          "engine": "All trims",
+          "region": "Japanese_Korean",
+          "sharedNumber": "97133-2H001",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Shared HVAC housing"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:cabin-filter-ad-tl-ql-bd",
+      "system": "filters",
+      "category": "cabin_filter",
+      "photoCategory": "cabin_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Cabin A/C Filter (Elantra MD/AD / Tucson TL / Sportage QL / Cerato YD/BD)",
+      "nameAr": "فلتر تكييف (النترا AD / توسان TL / سبورتاج QL / جراند سيراتو)",
+      "position": "Glovebox HVAC Slot",
+      "vgvModels": [
+        "hyundai-elantra-md",
+        "hyundai-elantra-ad",
+        "hyundai-tucson-tl",
+        "kia-cerato-yd",
+        "kia-cerato-bd",
+        "kia-sportage-ql"
+      ],
+      "engineCodes": [
+        "G4FG",
+        "G4FD",
+        "G4FJ"
+      ],
+      "oemNumbers": [
+        "97133-F2000",
+        "97133-D3000",
+        "97133-2E250"
+      ],
+      "specs": "Cabin filter · 225 × 195 × 28 mm (AD/BD) & 226 × 202 × 28 mm (TL/QL)",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "CUK 23 016",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Activated carbon for AD / BD / TL / QL"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "1 987 435 557",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "Activated carbon equivalent"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "Elantra AD / Tucson TL",
+          "years": "2016–2026",
+          "engine": "All trims",
+          "region": "Japanese_Korean",
+          "sharedNumber": "97133-F2000",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Shared modern HMG HVAC box"
+        },
+        {
+          "brand": "Kia",
+          "model": "Grand Cerato BD / Sportage QL",
+          "years": "2016–2025",
+          "engine": "All trims",
+          "region": "Japanese_Korean",
+          "sharedNumber": "97133-D3000",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Shared modern HMG HVAC box"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:cabin-filter-cn7-nx4-nq5",
+      "system": "filters",
+      "category": "cabin_filter",
+      "photoCategory": "cabin_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Cabin A/C Filter (Elantra CN7 / Tucson NX4 / Sportage NQ5)",
+      "nameAr": "فلتر تكييف (النترا CN7 / توسان NX4 / سبورتاج NQ5)",
+      "position": "Glovebox HVAC Slot",
+      "vgvModels": [
+        "hyundai-elantra-cn7",
+        "hyundai-tucson-nx4",
+        "kia-sportage-nq5"
+      ],
+      "engineCodes": [
+        "G4FM",
+        "G4FP"
+      ],
+      "oemNumbers": [
+        "97133-L1000",
+        "97133-N9100"
+      ],
+      "specs": "Smartstream platform N3 cabin filter · 238 × 214 × 28 mm",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "CUK 24 025",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Activated carbon for N3 platform"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "1 987 435 612",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "Direct replacement"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "Elantra CN7 / Tucson NX4 / Santa Fe",
+          "years": "2020–2026",
+          "engine": "All trims",
+          "region": "Japanese_Korean",
+          "sharedNumber": "97133-L1000",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Shared N3 platform HVAC"
+        },
+        {
+          "brand": "Kia",
+          "model": "Sportage NQ5 / Sorento",
+          "years": "2021–2026",
+          "engine": "All trims",
+          "region": "Japanese_Korean",
+          "sharedNumber": "97133-L1000",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Shared N3 platform HVAC"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:fuel-filter-intank-31112",
+      "system": "filters",
+      "category": "fuel_filter",
+      "photoCategory": "fuel_filter",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "In-Tank Fuel Filter (Accent RB / Elantra / Cerato / Rio)",
+      "nameAr": "فلتر بنزين (داخل التانك)",
+      "position": "In-Tank Fuel Pump Module",
+      "vgvModels": [
+        "hyundai-accent-rb",
+        "hyundai-elantra-md",
+        "hyundai-elantra-ad",
+        "kia-rio",
+        "kia-cerato-yd",
+        "kia-cerato-bd"
+      ],
+      "engineCodes": [
+        "G4FC",
+        "G4FG",
+        "G4FA"
+      ],
+      "oemNumbers": [
+        "31112-1R000",
+        "31112-3Q500",
+        "31112-C1000"
+      ],
+      "specs": "In-tank fuel pump housing filter · Replace every 40,000–60,000 km in Egypt",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "Hyundai / Kia Genuine",
+          "mpn": "31112-1R000",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://hyundai-egypt.com/",
+          "notes": "Accent RB / Rio UB"
+        },
+        {
+          "brand": "Hyundai / Kia Genuine",
+          "mpn": "31112-3Q500",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://hyundai-egypt.com/",
+          "notes": "Elantra MD/AD / Cerato YD/BD"
+        },
+        {
+          "brand": "NIPPARTS",
+          "mpn": "N1330521",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.nipparts.com/",
+          "notes": "Aftermarket in-tank element"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "Accent RB / Elantra MD & AD",
+          "years": "2011–2026",
+          "engine": "1.4 / 1.6 MPI",
+          "region": "Japanese_Korean",
+          "sharedNumber": "31112-1R000",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://hyundai-egypt.com/",
+          "notes": "Shared fuel pump module"
+        },
+        {
+          "brand": "Kia",
+          "model": "Rio / Cerato YD & BD",
+          "years": "2012–2025",
+          "engine": "1.4 / 1.6 MPI",
+          "region": "Japanese_Korean",
+          "sharedNumber": "31112-3Q500",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kia.com.eg/",
+          "notes": "Shared fuel pump module"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:spark-plug-gamma-lzkr6b10e",
+      "system": "ignition",
+      "category": "spark_plug",
+      "photoCategory": "spark_plug",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Spark Plugs (Gamma 1.4 / 1.6 MPI — Set of 4)",
+      "nameAr": "بوجيهات (محرك جاما 1.4 / 1.6 — طقم 4)",
+      "position": "Cylinder Head (4 pcs)",
+      "vgvModels": [
+        "hyundai-accent-rb",
+        "hyundai-accent-hci",
+        "hyundai-elantra-hd",
+        "hyundai-elantra-md",
+        "hyundai-elantra-ad",
+        "hyundai-elantra-cn7",
+        "hyundai-i30",
+        "hyundai-creta",
+        "hyundai-venue",
+        "kia-cerato-td",
+        "kia-cerato-yd",
+        "kia-cerato-bd",
+        "kia-rio",
+        "kia-carens",
+        "kia-seltos"
+      ],
+      "engineCodes": [
+        "G4FA",
+        "G4FC",
+        "G4FG"
+      ],
+      "oemNumbers": [
+        "18855-10060",
+        "18854-10080"
+      ],
+      "specs": "M12x1.25 · 26.5mm reach · 16mm hex · Gap 1.0mm",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "NGK",
+          "mpn": "LZKR6B-10E",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ngkntk.com/part-finder/",
+          "notes": "Factory OE nickel spark plug for Gamma engines"
+        },
+        {
+          "brand": "DENSO",
+          "mpn": "XU22HDR9",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/",
+          "notes": "Direct Denso OE cross-ref"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "0 242 135 515",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "Iridium / Platinum upgrade"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "Accent RB / Elantra HD, MD, AD, CN7 / Creta",
+          "years": "2006–2026",
+          "engine": "1.4 / 1.6 Gamma",
+          "region": "Japanese_Korean",
+          "sharedNumber": "NGK LZKR6B-10E",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ngkntk.com/part-finder/",
+          "notes": "Universal Hyundai Gamma spark plug"
+        },
+        {
+          "brand": "Kia",
+          "model": "Cerato TD, YD, BD / Rio / Carens / Seltos",
+          "years": "2009–2026",
+          "engine": "1.4 / 1.6 Gamma",
+          "region": "Japanese_Korean",
+          "sharedNumber": "NGK LZKR6B-10E",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ngkntk.com/part-finder/",
+          "notes": "Universal Kia Gamma spark plug"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:spark-plug-alpha-verna-matrix",
+      "system": "ignition",
+      "category": "spark_plug",
+      "photoCategory": "spark_plug",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Spark Plugs (Verna / Matrix 1.5 & 1.6 Alpha — Set of 4)",
+      "nameAr": "بوجيهات (فيرنا / ماتريكس — طقم 4)",
+      "position": "Cylinder Head (4 pcs)",
+      "vgvModels": [
+        "hyundai-verna",
+        "hyundai-matrix"
+      ],
+      "engineCodes": [
+        "G4ED",
+        "G4EC"
+      ],
+      "oemNumbers": [
+        "18814-11051"
+      ],
+      "specs": "M14x1.25 · 19mm reach · 16mm hex · Gap 1.1mm",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "NGK",
+          "mpn": "BKR5ES-11",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ngkntk.com/part-finder/",
+          "notes": "Factory OE plug for Verna & Matrix"
+        },
+        {
+          "brand": "DENSO",
+          "mpn": "K16PR-U11",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/",
+          "notes": "Exact Denso equivalent"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "FR8DCX+",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "Exact Bosch equivalent"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "Verna / Matrix / Getz",
+          "years": "2000–2019",
+          "engine": "G4ED / G4EC 1.6",
+          "region": "Japanese_Korean",
+          "sharedNumber": "NGK BKR5ES-11",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ngkntk.com/part-finder/",
+          "notes": "Shared Alpha engine ignition"
+        },
+        {
+          "brand": "Mitsubishi",
+          "model": "Lancer / Colt",
+          "years": "2000–2012",
+          "engine": "4G13 / 4G15 / 4G18",
+          "region": "Japanese_Korean",
+          "sharedNumber": "NGK BKR5ES-11",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ngkntk.com/part-finder/",
+          "notes": "Shared 19mm M14 spark plug spec"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:spark-plug-turbo-16tgdi",
+      "system": "ignition",
+      "category": "spark_plug",
+      "photoCategory": "spark_plug",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Iridium Spark Plugs (1.6 T-GDI Tucson / Sportage — Set of 4)",
+      "nameAr": "بوجيهات إيريديوم (توسان / سبورتاج 1.6 تيربو)",
+      "position": "Cylinder Head (4 pcs)",
+      "vgvModels": [
+        "hyundai-tucson-tl",
+        "hyundai-tucson-nx4",
+        "kia-sportage-ql",
+        "kia-sportage-nq5",
+        "kia-xceed"
+      ],
+      "engineCodes": [
+        "G4FJ",
+        "G4FP"
+      ],
+      "oemNumbers": [
+        "18849-08080",
+        "18875-08085"
+      ],
+      "specs": "Laser Iridium · M12x1.25 · 26.5mm reach · Gap 0.8mm (turbo high-boost heat range)",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "NGK",
+          "mpn": "SILZKR8E9G",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ngkntk.com/part-finder/",
+          "notes": "OE Laser Iridium for G4FJ 1.6 T-GDI"
+        },
+        {
+          "brand": "NGK",
+          "mpn": "SILZKR7B11",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ngkntk.com/part-finder/",
+          "notes": "OE Laser Iridium for 1.6 GDI (G4FD)"
+        },
+        {
+          "brand": "DENSO",
+          "mpn": "VXUH22I",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/",
+          "notes": "Iridium Tough upgrade"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "Tucson TL & NX4 Turbo",
+          "years": "2016–2026",
+          "engine": "1.6 T-GDI",
+          "region": "Japanese_Korean",
+          "sharedNumber": "18849-08080",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ngkntk.com/part-finder/",
+          "notes": "Shared 1.6T direct-injection plug"
+        },
+        {
+          "brand": "Kia",
+          "model": "Sportage QL & NQ5 Turbo / XCeed",
+          "years": "2016–2026",
+          "engine": "1.6 T-GDI",
+          "region": "Japanese_Korean",
+          "sharedNumber": "18849-08080",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ngkntk.com/part-finder/",
+          "notes": "Shared 1.6T direct-injection plug"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:ignition-coil-gamma-27301-2b010",
+      "system": "ignition",
+      "category": "ignition_coil",
+      "photoCategory": "ignition_coil",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Ignition Coil Pack (Gamma 1.4 / 1.6 MPI)",
+      "nameAr": "موبينة إشعال (محرك جاما 1.4 / 1.6)",
+      "position": "Top of Spark Plugs (4 pcs)",
+      "vgvModels": [
+        "hyundai-accent-rb",
+        "hyundai-accent-hci",
+        "hyundai-elantra-hd",
+        "hyundai-elantra-md",
+        "hyundai-elantra-ad",
+        "hyundai-elantra-cn7",
+        "hyundai-i30",
+        "hyundai-creta",
+        "hyundai-venue",
+        "kia-cerato-td",
+        "kia-cerato-yd",
+        "kia-cerato-bd",
+        "kia-rio",
+        "kia-carens",
+        "kia-seltos"
+      ],
+      "engineCodes": [
+        "G4FA",
+        "G4FC",
+        "G4FG"
+      ],
+      "oemNumbers": [
+        "27301-2B010",
+        "27301-2B100"
+      ],
+      "specs": "2-pin coil-on-plug (2B010 for HD/RB/TD; 2B100 for MD/AD/YD/BD)",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "Hyundai / Kia Mobis",
+          "mpn": "27301-2B100",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://hyundai-egypt.com/",
+          "notes": "OE coil for G4FG Dual-CVVT"
+        },
+        {
+          "brand": "Hyundai / Kia Mobis",
+          "mpn": "27301-2B010",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://hyundai-egypt.com/",
+          "notes": "OE coil for G4FC Gamma"
+        },
+        {
+          "brand": "NGK",
+          "mpn": "U5098",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ngkntk.com/part-finder/",
+          "notes": "Aftermarket OE-grade ignition coil"
+        },
+        {
+          "brand": "DENSO",
+          "mpn": "DIC-0126",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/",
+          "notes": "Direct coil replacement"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "Accent RB / Elantra HD, MD, AD / Creta",
+          "years": "2006–2026",
+          "engine": "1.4 / 1.6 Gamma",
+          "region": "Japanese_Korean",
+          "sharedNumber": "27301-2B010 / 2B100",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://hyundai-egypt.com/",
+          "notes": "Verify 2B010 vs 2B100 connector"
+        },
+        {
+          "brand": "Kia",
+          "model": "Cerato TD, YD, BD / Rio / Carens",
+          "years": "2009–2025",
+          "engine": "1.4 / 1.6 Gamma",
+          "region": "Japanese_Korean",
+          "sharedNumber": "27301-2B010 / 2B100",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kia.com.eg/",
+          "notes": "Shared Gamma ignition coil"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:brake-pads-front-accent-rb-rio",
+      "system": "brakes",
+      "category": "brake_pad",
+      "photoCategory": "brake_pad",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Brake Pads (Accent RB / Rio UB / i20)",
+      "nameAr": "تيل فرامل أمامي (أكسنت RB / ريو)",
+      "position": "Front Axle",
+      "vgvModels": [
+        "hyundai-accent-rb",
+        "hyundai-accent-hci",
+        "hyundai-i20",
+        "kia-rio"
+      ],
+      "engineCodes": [
+        "G4FC",
+        "G4FA",
+        "G4LC"
+      ],
+      "oemNumbers": [
+        "58101-1RA00",
+        "58101-4LA00"
+      ],
+      "specs": "Front axle set (4 pads) · 132.8 × 58.1 × 17.5 mm",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "SANGSIN Hi-Q",
+          "mpn": "SP1399",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.e-sangsin.com/",
+          "notes": "Egypt #1 Korean OE-equivalent pad for Accent RB & Rio"
+        },
+        {
+          "brand": "SANGSIN Hi-Q",
+          "mpn": "SP1399A",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.e-sangsin.com/",
+          "notes": "Updated shim variant"
+        },
+        {
+          "brand": "TRW",
+          "mpn": "GDB3549",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.trwaftermarket.com/",
+          "notes": "Low-dust European OE compound"
+        },
+        {
+          "brand": "BREMBO",
+          "mpn": "P 30 056",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.bremboparts.com/",
+          "notes": "OE-equivalent ceramic/semi-metallic"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "Accent RB / Solaris / i20",
+          "years": "2011–2026",
+          "engine": "All trims",
+          "region": "Japanese_Korean",
+          "sharedNumber": "Sangsin SP1399",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.e-sangsin.com/",
+          "notes": "Exact front caliper match"
+        },
+        {
+          "brand": "Kia",
+          "model": "Rio UB",
+          "years": "2012–2018",
+          "engine": "All trims",
+          "region": "Japanese_Korean",
+          "sharedNumber": "Sangsin SP1399",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.e-sangsin.com/",
+          "notes": "Exact front caliper match"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:brake-pads-front-elantra-cerato",
+      "system": "brakes",
+      "category": "brake_pad",
+      "photoCategory": "brake_pad",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Brake Pads (Elantra MD / AD / Cerato YD / BD)",
+      "nameAr": "تيل فرامل أمامي (النترا MD / AD / سيراتو K3 / جراند سيراتو)",
+      "position": "Front Axle",
+      "vgvModels": [
+        "hyundai-elantra-md",
+        "hyundai-elantra-ad",
+        "kia-cerato-yd",
+        "kia-cerato-bd"
+      ],
+      "engineCodes": [
+        "G4FG",
+        "G4NH"
+      ],
+      "oemNumbers": [
+        "58101-3XA10",
+        "58101-F2A00"
+      ],
+      "specs": "Front axle set · 132.8 × 60.0 × 17.2 mm (verify MD SP1400 vs AD SP1720)",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "SANGSIN Hi-Q",
+          "mpn": "SP1400",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.e-sangsin.com/",
+          "notes": "Elantra MD / Cerato YD"
+        },
+        {
+          "brand": "SANGSIN Hi-Q",
+          "mpn": "SP1720",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.e-sangsin.com/",
+          "notes": "Elantra AD / Grand Cerato BD"
+        },
+        {
+          "brand": "TRW",
+          "mpn": "GDB3548",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.trwaftermarket.com/",
+          "notes": "Direct replacement"
+        },
+        {
+          "brand": "BREMBO",
+          "mpn": "P 30 065",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.bremboparts.com/",
+          "notes": "Direct replacement"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "Elantra MD / AD / i30",
+          "years": "2011–2026",
+          "engine": "All trims",
+          "region": "Japanese_Korean",
+          "sharedNumber": "Sangsin SP1400 / SP1720",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.e-sangsin.com/",
+          "notes": "Shared front brake caliper"
+        },
+        {
+          "brand": "Kia",
+          "model": "Cerato YD / Grand Cerato BD",
+          "years": "2013–2025",
+          "engine": "All trims",
+          "region": "Japanese_Korean",
+          "sharedNumber": "Sangsin SP1400 / SP1720",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.e-sangsin.com/",
+          "notes": "Shared front brake caliper"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:brake-pads-front-tucson-sportage",
+      "system": "brakes",
+      "category": "brake_pad",
+      "photoCategory": "brake_pad",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Brake Pads (Tucson TL / NX4 & Sportage SL / QL / NQ5)",
+      "nameAr": "تيل فرامل أمامي (توسان / سبورتاج)",
+      "position": "Front Axle",
+      "vgvModels": [
+        "hyundai-tucson-tl",
+        "hyundai-tucson-nx4",
+        "kia-sportage-sl",
+        "kia-sportage-ql",
+        "kia-sportage-nq5"
+      ],
+      "engineCodes": [
+        "G4FD",
+        "G4FJ",
+        "G4FP"
+      ],
+      "oemNumbers": [
+        "58101-D7A50",
+        "58101-2SA70",
+        "58101-N9A00"
+      ],
+      "specs": "Front axle SUV pad set · Verify manual vs electronic parking brake trim",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "SANGSIN Hi-Q",
+          "mpn": "SP1844",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.e-sangsin.com/",
+          "notes": "Tucson TL / Sportage QL front"
+        },
+        {
+          "brand": "SANGSIN Hi-Q",
+          "mpn": "SP1196",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.e-sangsin.com/",
+          "notes": "Sportage SL / Sonata YF front"
+        },
+        {
+          "brand": "TRW",
+          "mpn": "GDB3642",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.trwaftermarket.com/",
+          "notes": "Tucson TL / Sportage QL front"
+        },
+        {
+          "brand": "BREMBO",
+          "mpn": "P 30 089",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.bremboparts.com/",
+          "notes": "Direct OE-equivalent SUV pad"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "Tucson TL / NX4 / Sonata",
+          "years": "2010–2026",
+          "engine": "All trims",
+          "region": "Japanese_Korean",
+          "sharedNumber": "Sangsin SP1844 / SP1196",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.e-sangsin.com/",
+          "notes": "Shared SUV front caliper"
+        },
+        {
+          "brand": "Kia",
+          "model": "Sportage SL / QL / NQ5",
+          "years": "2010–2026",
+          "engine": "All trims",
+          "region": "Japanese_Korean",
+          "sharedNumber": "Sangsin SP1844 / SP1196",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.e-sangsin.com/",
+          "notes": "Shared SUV front caliper"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:brake-pads-rear-elantra-cerato-tucson",
+      "system": "brakes",
+      "category": "brake_pad",
+      "photoCategory": "brake_pad",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Rear Brake Pads (Elantra / Cerato / Tucson / Sportage)",
+      "nameAr": "تيل فرامل خلفي (النترا / سيراتو / توسان / سبورتاج)",
+      "position": "Rear Axle",
+      "vgvModels": [
+        "hyundai-elantra-hd",
+        "hyundai-elantra-md",
+        "hyundai-elantra-ad",
+        "hyundai-tucson-tl",
+        "kia-cerato-td",
+        "kia-cerato-yd",
+        "kia-cerato-bd",
+        "kia-sportage-ql"
+      ],
+      "engineCodes": [
+        "G4FC",
+        "G4FG",
+        "G4FD",
+        "G4FJ"
+      ],
+      "oemNumbers": [
+        "58302-2HA50",
+        "58302-3XA30",
+        "58302-D7A00"
+      ],
+      "specs": "Rear disc axle · Check mechanical handbrake (SP1187/SP1406) vs EPB caliper",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "SANGSIN Hi-Q",
+          "mpn": "SP1187",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.e-sangsin.com/",
+          "notes": "Rear pads for Elantra HD/MD & Cerato"
+        },
+        {
+          "brand": "SANGSIN Hi-Q",
+          "mpn": "SP1406",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.e-sangsin.com/",
+          "notes": "Rear pads for Elantra AD & Tucson/Sportage manual handbrake"
+        },
+        {
+          "brand": "TRW",
+          "mpn": "GDB3473",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.trwaftermarket.com/",
+          "notes": "Rear OE replacement"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "Elantra HD/MD/AD & Tucson TL",
+          "years": "2006–2026",
+          "engine": "Rear disc models",
+          "region": "Japanese_Korean",
+          "sharedNumber": "Sangsin SP1187 / SP1406",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.e-sangsin.com/",
+          "notes": "Shared rear caliper"
+        },
+        {
+          "brand": "Kia",
+          "model": "Cerato TD/YD/BD & Sportage QL",
+          "years": "2009–2025",
+          "engine": "Rear disc models",
+          "region": "Japanese_Korean",
+          "sharedNumber": "Sangsin SP1187 / SP1406",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.e-sangsin.com/",
+          "notes": "Shared rear caliper"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:brake-disc-front-elantra-cerato",
+      "system": "brakes",
+      "category": "brake_disc",
+      "photoCategory": "brake_disc",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Vented Brake Discs (280mm — Elantra / Cerato / i30)",
+      "nameAr": "طنابير فرامل أمامي (280 مم — النترا / سيراتو)",
+      "position": "Front Axle (Pair)",
+      "vgvModels": [
+        "hyundai-elantra-hd",
+        "hyundai-elantra-md",
+        "hyundai-elantra-ad",
+        "hyundai-i30",
+        "kia-cerato-td",
+        "kia-cerato-yd",
+        "kia-cerato-bd"
+      ],
+      "engineCodes": [
+        "G4FC",
+        "G4FG"
+      ],
+      "oemNumbers": [
+        "51712-3X000",
+        "51712-2H000"
+      ],
+      "specs": "Vented · 280mm outer diameter · 23mm thickness · 5x114.3 bolt pattern",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "BREMBO",
+          "mpn": "09.A532.11",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.bremboparts.com/",
+          "notes": "UV-coated vented front brake disc"
+        },
+        {
+          "brand": "TRW",
+          "mpn": "DF6199",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.trwaftermarket.com/",
+          "notes": "280mm vented disc pair"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "0 986 479 565",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "Direct replacement"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "Elantra HD / MD / AD / i30",
+          "years": "2006–2026",
+          "engine": "1.6L",
+          "region": "Japanese_Korean",
+          "sharedNumber": "51712-3X000",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.bremboparts.com/",
+          "notes": "Shared 5x114.3 280mm rotor"
+        },
+        {
+          "brand": "Kia",
+          "model": "Cerato TD / YD / BD / Carens",
+          "years": "2009–2025",
+          "engine": "1.6L",
+          "region": "Japanese_Korean",
+          "sharedNumber": "51712-3X000",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.bremboparts.com/",
+          "notes": "Shared 5x114.3 280mm rotor"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:timing-belt-kit-verna-matrix",
+      "system": "engine",
+      "category": "belt",
+      "photoCategory": "belt",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Timing Belt Kit (Verna / Matrix 1.6 Alpha II)",
+      "nameAr": "طقم سير كاتينة (فيرنا / ماتريكس)",
+      "position": "Engine Timing Cover",
+      "vgvModels": [
+        "hyundai-verna",
+        "hyundai-matrix"
+      ],
+      "engineCodes": [
+        "G4ED",
+        "G4EC"
+      ],
+      "oemNumbers": [
+        "24312-26050",
+        "24410-26000"
+      ],
+      "specs": "105 teeth · 22mm width · Replace every 60,000 km with tensioner & idler",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "GATES",
+          "mpn": "K015479XS",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.gates.com/",
+          "notes": "Complete PowerGrip timing belt + tensioner kit"
+        },
+        {
+          "brand": "CONTITECH",
+          "mpn": "CT1057K1",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.continental-aftermarket.com/",
+          "notes": "Complete timing belt kit"
+        },
+        {
+          "brand": "SKF",
+          "mpn": "VKMA 95638",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://vehicleaftermarket.skf.com/",
+          "notes": "Timing kit with bearing"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "Verna / Accent LC / Matrix / Getz",
+          "years": "2000–2019",
+          "engine": "G4ED / G4EC 1.6",
+          "region": "Japanese_Korean",
+          "sharedNumber": "Gates K015479XS",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.gates.com/",
+          "notes": "Shared Alpha II timing belt"
+        },
+        {
+          "brand": "Kia",
+          "model": "Rio JB 1.4 / 1.6",
+          "years": "2006–2011",
+          "engine": "G4EE / G4ED",
+          "region": "Japanese_Korean",
+          "sharedNumber": "Gates K015479XS",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.gates.com/",
+          "notes": "Shared Alpha II belt"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:drive-belt-gamma-6pk1255",
+      "system": "engine",
+      "category": "belt",
+      "photoCategory": "belt",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Serpentine Drive Belt (Gamma 1.4 / 1.6 MPI)",
+      "nameAr": "سير مجموعة (محرك جاما 1.4 / 1.6)",
+      "position": "Front Accessory Drive",
+      "vgvModels": [
+        "hyundai-accent-rb",
+        "hyundai-accent-hci",
+        "hyundai-elantra-hd",
+        "hyundai-elantra-md",
+        "hyundai-elantra-ad",
+        "hyundai-elantra-cn7",
+        "hyundai-i30",
+        "hyundai-creta",
+        "hyundai-venue",
+        "kia-cerato-td",
+        "kia-cerato-yd",
+        "kia-cerato-bd",
+        "kia-rio",
+        "kia-carens",
+        "kia-seltos"
+      ],
+      "engineCodes": [
+        "G4FA",
+        "G4FC",
+        "G4FG"
+      ],
+      "oemNumbers": [
+        "25212-2B020",
+        "25212-2B720"
+      ],
+      "specs": "6-rib serpentine belt · 6PK1255 (electric PS) or 6PK1270 (verify length)",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "GATES",
+          "mpn": "6PK1255",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.gates.com/",
+          "notes": "Micro-V serpentine belt"
+        },
+        {
+          "brand": "CONTITECH",
+          "mpn": "6PK1255",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.continental-aftermarket.com/",
+          "notes": "Direct OE belt"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "1 987 947 946",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "6PK1255 equivalent"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "Accent RB / Elantra HD, MD, AD",
+          "years": "2006–2026",
+          "engine": "1.6L Gamma",
+          "region": "Japanese_Korean",
+          "sharedNumber": "6PK1255",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.gates.com/",
+          "notes": "Shared Gamma accessory drive"
+        },
+        {
+          "brand": "Kia",
+          "model": "Cerato / Rio / Carens",
+          "years": "2009–2025",
+          "engine": "1.6L Gamma",
+          "region": "Japanese_Korean",
+          "sharedNumber": "6PK1255",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.gates.com/",
+          "notes": "Shared Gamma accessory drive"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:drain-plug-washer-21513-23001",
+      "system": "engine",
+      "category": "drain_plug",
+      "photoCategory": "drain_plug",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Oil Drain Plug & Crush Washer (M14x1.5)",
+      "nameAr": "طبة زيت ووردة أصلية",
+      "position": "Engine Oil Pan",
+      "vgvModels": [
+        "hyundai-verna",
+        "hyundai-accent-rb",
+        "hyundai-accent-hci",
+        "hyundai-elantra-hd",
+        "hyundai-elantra-md",
+        "hyundai-elantra-ad",
+        "hyundai-elantra-cn7",
+        "hyundai-tucson-tl",
+        "hyundai-tucson-nx4",
+        "hyundai-i10",
+        "hyundai-i20",
+        "hyundai-i30",
+        "hyundai-bayon",
+        "hyundai-venue",
+        "hyundai-creta",
+        "hyundai-matrix",
+        "hyundai-sonata",
+        "hyundai-santa-fe",
+        "kia-cerato-td",
+        "kia-cerato-yd",
+        "kia-cerato-bd",
+        "kia-sportage-sl",
+        "kia-sportage-ql",
+        "kia-sportage-nq5",
+        "kia-rio",
+        "kia-picanto",
+        "kia-carens",
+        "kia-seltos",
+        "kia-sorento",
+        "kia-xceed"
+      ],
+      "engineCodes": [
+        "G4ED",
+        "G4FC",
+        "G4FG",
+        "G4FD",
+        "G4FJ",
+        "G4FP",
+        "G4NA",
+        "G4LA"
+      ],
+      "oemNumbers": [
+        "21512-23001",
+        "21513-23001"
+      ],
+      "specs": "M14x1.5 plug + 14mm ID crush washer · Torque 35–44 N·m",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "Hyundai / Kia Genuine",
+          "mpn": "21513-23001",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://hyundai-egypt.com/",
+          "notes": "Replace crush washer every oil change"
+        },
+        {
+          "brand": "FEBI BILSTEIN",
+          "mpn": "30263",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://partsfinder.bilsteingroup.com/",
+          "notes": "M14x1.5 drain plug + washer"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "All Egypt Hyundai Models",
+          "years": "2000–2026",
+          "engine": "All petrol engines",
+          "region": "Japanese_Korean",
+          "sharedNumber": "21513-23001",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://hyundai-egypt.com/",
+          "notes": "Universal HMG drain washer"
+        },
+        {
+          "brand": "Kia",
+          "model": "All Egypt Kia Models",
+          "years": "2004–2026",
+          "engine": "All petrol engines",
+          "region": "Japanese_Korean",
+          "sharedNumber": "21513-23001",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kia.com.eg/",
+          "notes": "Universal HMG drain washer"
+        },
+        {
+          "brand": "Mitsubishi",
+          "model": "Lancer / Outlander",
+          "years": "2004–2022",
+          "engine": "4G/4B engines",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MD050317",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://hyundai-egypt.com/",
+          "notes": "Same M14x1.5 oil pan thread"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:water-pump-gamma-25100-2b700",
+      "system": "cooling_ac",
+      "category": "water_pump",
+      "photoCategory": "water_pump",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Water Pump (Gamma 1.4 / 1.6 MPI & GDI)",
+      "nameAr": "طرمبة مياه (محرك جاما 1.4 / 1.6)",
+      "position": "Front Engine Block",
+      "vgvModels": [
+        "hyundai-accent-rb",
+        "hyundai-accent-hci",
+        "hyundai-elantra-hd",
+        "hyundai-elantra-md",
+        "hyundai-elantra-ad",
+        "hyundai-elantra-cn7",
+        "hyundai-i30",
+        "hyundai-creta",
+        "hyundai-venue",
+        "kia-cerato-td",
+        "kia-cerato-yd",
+        "kia-cerato-bd",
+        "kia-rio",
+        "kia-carens",
+        "kia-seltos",
+        "hyundai-tucson-tl",
+        "kia-sportage-sl",
+        "kia-sportage-ql"
+      ],
+      "engineCodes": [
+        "G4FA",
+        "G4FC",
+        "G4FG",
+        "G4FD",
+        "G4FJ"
+      ],
+      "oemNumbers": [
+        "25100-2B700",
+        "25100-2B000"
+      ],
+      "specs": "Mechanical belt-driven water pump with gasket (2B000 early; 2B700 updated)",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "GMB",
+          "mpn": "GWHY-21A",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.gmb.jp/",
+          "notes": "Korean OE water pump supplier"
+        },
+        {
+          "brand": "AISIN",
+          "mpn": "WPY-018",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.aisinaftermarket.com/",
+          "notes": "OE-grade aluminum pump"
+        },
+        {
+          "brand": "SKF",
+          "mpn": "VKPC 95880",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://vehicleaftermarket.skf.com/",
+          "notes": "Complete with seal"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "Accent RB / Elantra / Tucson 1.6",
+          "years": "2006–2026",
+          "engine": "Gamma 1.4 / 1.6",
+          "region": "Japanese_Korean",
+          "sharedNumber": "25100-2B700",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://hyundai-egypt.com/",
+          "notes": "Shared Gamma water pump"
+        },
+        {
+          "brand": "Kia",
+          "model": "Cerato / Rio / Sportage 1.6",
+          "years": "2009–2025",
+          "engine": "Gamma 1.4 / 1.6",
+          "region": "Japanese_Korean",
+          "sharedNumber": "25100-2B700",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kia.com.eg/",
+          "notes": "Shared Gamma water pump"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:thermostat-gamma-25500-2b000",
+      "system": "cooling_ac",
+      "category": "thermostat",
+      "photoCategory": "thermostat",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Coolant Thermostat (82°C — Gamma 1.4 / 1.6)",
+      "nameAr": "ثرموستات كوعة مياه (82 درجة)",
+      "position": "Water Inlet Housing",
+      "vgvModels": [
+        "hyundai-accent-rb",
+        "hyundai-accent-hci",
+        "hyundai-elantra-hd",
+        "hyundai-elantra-md",
+        "hyundai-elantra-ad",
+        "hyundai-elantra-cn7",
+        "hyundai-i30",
+        "hyundai-creta",
+        "hyundai-venue",
+        "kia-cerato-td",
+        "kia-cerato-yd",
+        "kia-cerato-bd",
+        "kia-rio",
+        "kia-carens",
+        "kia-seltos"
+      ],
+      "engineCodes": [
+        "G4FA",
+        "G4FC",
+        "G4FG"
+      ],
+      "oemNumbers": [
+        "25500-2B000",
+        "25500-23010"
+      ],
+      "specs": "Opening temp 82°C · Includes rubber seal ring",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "Hyundai / Kia Genuine",
+          "mpn": "25500-2B000",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://hyundai-egypt.com/",
+          "notes": "Factory 82°C thermostat"
+        },
+        {
+          "brand": "GATES",
+          "mpn": "TH42182G1",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.gates.com/",
+          "notes": "Direct OE thermostat"
+        },
+        {
+          "brand": "MAHLE",
+          "mpn": "TX 190 82D",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://web.tecalliance.net/mahle-catalog/",
+          "notes": "Direct replacement"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "Accent RB / Elantra / i30 / Creta",
+          "years": "2006–2026",
+          "engine": "1.4 / 1.6 Gamma",
+          "region": "Japanese_Korean",
+          "sharedNumber": "25500-2B000",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.gates.com/",
+          "notes": "Shared thermostat housing"
+        },
+        {
+          "brand": "Kia",
+          "model": "Cerato / Rio / Carens / Seltos",
+          "years": "2009–2026",
+          "engine": "1.4 / 1.6 Gamma",
+          "region": "Japanese_Korean",
+          "sharedNumber": "25500-2B000",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.gates.com/",
+          "notes": "Shared thermostat housing"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:stabilizer-link-front-54830",
+      "system": "suspension_steering",
+      "category": "stabilizer_link",
+      "photoCategory": "stabilizer_link",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Stabilizer / Sway Bar Link",
+      "nameAr": "تيش ميزان أمامي",
+      "position": "Front Left & Right",
+      "vgvModels": [
+        "hyundai-elantra-md",
+        "hyundai-elantra-ad",
+        "hyundai-accent-rb",
+        "hyundai-tucson-tl",
+        "kia-cerato-yd",
+        "kia-cerato-bd",
+        "kia-rio",
+        "kia-sportage-ql"
+      ],
+      "engineCodes": [
+        "G4FC",
+        "G4FG",
+        "G4FD",
+        "G4FJ"
+      ],
+      "oemNumbers": [
+        "54830-3X000",
+        "54830-2S200",
+        "54830-0U000"
+      ],
+      "specs": "Verify length: 3X000 (Elantra MD/AD & Cerato), 2S200 (Tucson/Sportage), 0U000 (Accent RB/Rio)",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "CTR",
+          "mpn": "CL0209",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ctr.co.kr/",
+          "notes": "Korean OEM suspension supplier (Elantra/Cerato)"
+        },
+        {
+          "brand": "CTR",
+          "mpn": "CL0226",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ctr.co.kr/",
+          "notes": "Tucson / Sportage front link"
+        },
+        {
+          "brand": "TRW",
+          "mpn": "JTS7729",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.trwaftermarket.com/",
+          "notes": "OE-spec ball-joint sway link"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "Elantra MD & AD / Tucson TL / Accent RB",
+          "years": "2011–2026",
+          "engine": "All trims",
+          "region": "Japanese_Korean",
+          "sharedNumber": "54830-3X000 / 2S200",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.trwaftermarket.com/",
+          "notes": "Shared front anti-roll bar"
+        },
+        {
+          "brand": "Kia",
+          "model": "Cerato YD & BD / Sportage QL / Rio",
+          "years": "2012–2025",
+          "engine": "All trims",
+          "region": "Japanese_Korean",
+          "sharedNumber": "54830-3X000 / 2S200",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.trwaftermarket.com/",
+          "notes": "Shared front anti-roll bar"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:wheel-bearing-front-51720",
+      "system": "suspension_steering",
+      "category": "wheel_bearing",
+      "photoCategory": "wheel_bearing",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Wheel Bearing (Accent RB / Elantra / Cerato)",
+      "nameAr": "رمان بلي عجل أمامي",
+      "position": "Front Hub",
+      "vgvModels": [
+        "hyundai-accent-rb",
+        "hyundai-elantra-hd",
+        "hyundai-elantra-md",
+        "hyundai-elantra-ad",
+        "kia-rio",
+        "kia-cerato-td",
+        "kia-cerato-yd",
+        "kia-cerato-bd"
+      ],
+      "engineCodes": [
+        "G4FC",
+        "G4FG",
+        "G4FA"
+      ],
+      "oemNumbers": [
+        "51720-0Q000",
+        "51720-38110",
+        "51720-2H000"
+      ],
+      "specs": "Double-row angular ball bearing · 51720-0Q000 (42×78×38mm RB/MD/AD/Cerato)",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "SKF",
+          "mpn": "VKBA 7566",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://vehicleaftermarket.skf.com/",
+          "notes": "Front bearing kit for Accent RB / Elantra / Cerato"
+        },
+        {
+          "brand": "ILJIN",
+          "mpn": "IJ111009",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.iljin.com/",
+          "notes": "Original Korean factory bearing supplier"
+        },
+        {
+          "brand": "FAG",
+          "mpn": "713 6265 40",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://aftermarket.schaeffler.com/",
+          "notes": "Direct OE replacement"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "Accent RB / Elantra HD, MD, AD",
+          "years": "2006–2026",
+          "engine": "All trims",
+          "region": "Japanese_Korean",
+          "sharedNumber": "51720-0Q000",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://vehicleaftermarket.skf.com/",
+          "notes": "Shared front knuckle bearing"
+        },
+        {
+          "brand": "Kia",
+          "model": "Rio UB / Cerato TD, YD, BD",
+          "years": "2009–2025",
+          "engine": "All trims",
+          "region": "Japanese_Korean",
+          "sharedNumber": "51720-0Q000",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://vehicleaftermarket.skf.com/",
+          "notes": "Shared front knuckle bearing"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:shock-absorber-kyb-elantra-accent-tucson",
+      "system": "suspension_steering",
+      "category": "shock_absorber",
+      "photoCategory": "shock_absorber",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Shock Absorbers (KYB Excel-G Gas Struts)",
+      "nameAr": "مساعدين غاز أمامي وخلفي (KYB)",
+      "position": "Front & Rear Axles",
+      "vgvModels": [
+        "hyundai-accent-rb",
+        "hyundai-elantra-hd",
+        "hyundai-elantra-md",
+        "hyundai-elantra-ad",
+        "hyundai-tucson-tl",
+        "kia-cerato-yd",
+        "kia-cerato-bd",
+        "kia-sportage-ql",
+        "kia-rio"
+      ],
+      "engineCodes": [
+        "G4FC",
+        "G4FG",
+        "G4FD",
+        "G4FJ"
+      ],
+      "oemNumbers": [
+        "54651-1R000",
+        "54651-F2000",
+        "54651-D3000"
+      ],
+      "specs": "Twin-tube nitrogen gas struts · Always replace in axle pairs",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "KYB",
+          "mpn": "338022 / 338023",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/",
+          "notes": "Front L/R Excel-G for Accent RB & Rio UB"
+        },
+        {
+          "brand": "KYB",
+          "mpn": "339371 / 339372",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/",
+          "notes": "Front L/R Excel-G for Elantra MD & Cerato YD"
+        },
+        {
+          "brand": "KYB",
+          "mpn": "3340147 / 3340148",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/",
+          "notes": "Front L/R Excel-G for Tucson TL & Sportage QL"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "Accent RB / Elantra / Tucson TL",
+          "years": "2011–2026",
+          "engine": "All trims",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB Excel-G",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/",
+          "notes": "Shared suspension geometry"
+        },
+        {
+          "brand": "Kia",
+          "model": "Rio / Cerato / Sportage QL",
+          "years": "2012–2025",
+          "engine": "All trims",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB Excel-G",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/",
+          "notes": "Shared suspension geometry"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:crankshaft-sensor-39180-2b000",
+      "system": "electrical",
+      "category": "crank_cam_sensor",
+      "photoCategory": "crank_cam_sensor",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Crankshaft Position Sensor (Gamma 1.4 / 1.6)",
+      "nameAr": "حساس كرنك (محرك جاما 1.4 / 1.6)",
+      "position": "Engine Block Lower Side",
+      "vgvModels": [
+        "hyundai-accent-rb",
+        "hyundai-accent-hci",
+        "hyundai-elantra-hd",
+        "hyundai-elantra-md",
+        "hyundai-elantra-ad",
+        "hyundai-elantra-cn7",
+        "hyundai-i30",
+        "hyundai-creta",
+        "hyundai-venue",
+        "kia-cerato-td",
+        "kia-cerato-yd",
+        "kia-cerato-bd",
+        "kia-rio",
+        "kia-carens",
+        "kia-seltos"
+      ],
+      "engineCodes": [
+        "G4FA",
+        "G4FC",
+        "G4FG"
+      ],
+      "oemNumbers": [
+        "39180-2B000"
+      ],
+      "specs": "Inductive crank sensor · Famous hot-no-start / stalling fix on Egypt Elantra, Accent RB & Cerato!",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "Hyundai / Kia Mobis",
+          "mpn": "39180-2B000",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://hyundai-egypt.com/",
+          "notes": "Genuine sensor — strongly recommended over generic copies"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "0 986 280 491",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "OE-grade Bosch crank sensor"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "Accent RB / Elantra HD, MD, AD / i30 / Creta",
+          "years": "2006–2026",
+          "engine": "1.4 / 1.6 Gamma",
+          "region": "Japanese_Korean",
+          "sharedNumber": "39180-2B000",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://hyundai-egypt.com/",
+          "notes": "Exact universal Gamma crank sensor"
+        },
+        {
+          "brand": "Kia",
+          "model": "Cerato TD, YD, BD / Rio / Carens / Soul",
+          "years": "2009–2025",
+          "engine": "1.4 / 1.6 Gamma",
+          "region": "Japanese_Korean",
+          "sharedNumber": "39180-2B000",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kia.com.eg/",
+          "notes": "Exact universal Gamma crank sensor"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:battery-12v-din60",
+      "system": "electrical",
+      "category": "battery",
+      "photoCategory": "battery",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "12V Starter Battery (55–62Ah DIN / JIS)",
+      "nameAr": "بطارية 12 فولت (55–62 أمبير)",
+      "position": "Engine Bay Battery Tray",
+      "vgvModels": [
+        "hyundai-verna",
+        "hyundai-accent-rb",
+        "hyundai-accent-hci",
+        "hyundai-elantra-hd",
+        "hyundai-elantra-md",
+        "hyundai-elantra-ad",
+        "hyundai-elantra-cn7",
+        "hyundai-tucson-tl",
+        "hyundai-tucson-nx4",
+        "hyundai-i10",
+        "hyundai-i20",
+        "hyundai-i30",
+        "hyundai-bayon",
+        "hyundai-venue",
+        "hyundai-creta",
+        "hyundai-matrix",
+        "hyundai-sonata",
+        "hyundai-santa-fe",
+        "kia-cerato-td",
+        "kia-cerato-yd",
+        "kia-cerato-bd",
+        "kia-sportage-sl",
+        "kia-sportage-ql",
+        "kia-sportage-nq5",
+        "kia-rio",
+        "kia-picanto",
+        "kia-carens",
+        "kia-seltos",
+        "kia-sorento",
+        "kia-xceed"
+      ],
+      "engineCodes": [
+        "All"
+      ],
+      "oemNumbers": [
+        "37110-1R550",
+        "37110-D3600"
+      ],
+      "specs": "DIN L2 (242×175×190mm, 60Ah) for Elantra/Tucson/Cerato/Sportage; JIS 45–55Ah for Verna/i10/Picanto",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "VARTA",
+          "mpn": "Blue Dynamic D24 (60Ah 540A)",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Standard DIN60 for Elantra/Cerato/Tucson"
+        },
+        {
+          "brand": "VARTA",
+          "mpn": "Silver Dynamic EFB N60 (60Ah)",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "For Stop-Start NX4 / NQ5 trims"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "S4 005 (60Ah 540A)",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "DIN L2 direct fit"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Volkswagen",
+          "model": "Golf / Tiguan / Octavia",
+          "years": "2008–2026",
+          "engine": "All petrol",
+          "region": "European",
+          "sharedNumber": "VARTA D24 / DIN60",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Cross-family DIN L2 battery box"
+        },
+        {
+          "brand": "Chery",
+          "model": "Arrizo 5 / Tiggo 7 / Jetour X70",
+          "years": "2019–2026",
+          "engine": "1.5 / 1.5T",
+          "region": "Chinese",
+          "sharedNumber": "DIN60 60Ah",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Cross-family DIN L2 battery box"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:transmission-fluid-sp4",
+      "system": "drivetrain",
+      "category": "transmission_fluid",
+      "photoCategory": "transmission_fluid",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Automatic Transmission Fluid (Hyundai/Kia ATF SP-IV & SP-III)",
+      "nameAr": "زيت فتيس أوتوماتيك (SP-IV للـ 6 سرعات / SP-III للـ 4 سرعات)",
+      "position": "Automatic Transmission",
+      "vgvModels": [
+        "hyundai-verna",
+        "hyundai-accent-rb",
+        "hyundai-accent-hci",
+        "hyundai-elantra-hd",
+        "hyundai-elantra-md",
+        "hyundai-elantra-ad",
+        "hyundai-elantra-cn7",
+        "hyundai-tucson-tl",
+        "hyundai-tucson-nx4",
+        "hyundai-i10",
+        "hyundai-i20",
+        "hyundai-i30",
+        "hyundai-bayon",
+        "hyundai-venue",
+        "hyundai-creta",
+        "hyundai-matrix",
+        "hyundai-sonata",
+        "hyundai-santa-fe",
+        "kia-cerato-td",
+        "kia-cerato-yd",
+        "kia-cerato-bd",
+        "kia-sportage-sl",
+        "kia-sportage-ql",
+        "kia-sportage-nq5",
+        "kia-rio",
+        "kia-picanto",
+        "kia-carens",
+        "kia-seltos",
+        "kia-sorento",
+        "kia-xceed"
+      ],
+      "engineCodes": [
+        "A6GF1",
+        "A6MF1",
+        "A4CF1",
+        "A4AF3"
+      ],
+      "oemNumbers": [
+        "04500-00115",
+        "04500-00400"
+      ],
+      "specs": "6-speed AT (MD/AD/CN7/TL/QL/YD/BD) MUST use SP-IV · 4-speed AT (Verna/HD/RB) uses SP-III · Drain & fill ~4L",
+      "warnings": "Never mix SP-III and SP-IV; dry 7DCT (Tucson/Sportage Turbo) uses 70W API GL-4 gear oil, NOT ATF!",
+      "replacements": [
+        {
+          "brand": "Hyundai / Kia Genuine",
+          "mpn": "ATF SP-IV (04500-00115)",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://hyundai-egypt.com/",
+          "notes": "Mandatory for all 6-speed automatics"
+        },
+        {
+          "brand": "ZIC",
+          "mpn": "ATF SP-4",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.skzic.com/",
+          "notes": "Korean factory-fill lubricant supplier"
+        },
+        {
+          "brand": "LIQUI MOLY",
+          "mpn": "Top Tec ATF 1800",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.liqui-moly.com/",
+          "notes": "Approved SP-IV equivalent"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "Elantra MD/AD/CN7 · Tucson TL · Accent HCI · Bayon",
+          "years": "2011–2026",
+          "engine": "6AT A6GF1",
+          "region": "Japanese_Korean",
+          "sharedNumber": "ATF SP-IV",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://hyundai-egypt.com/",
+          "notes": "Exact factory transmission oil"
+        },
+        {
+          "brand": "Kia",
+          "model": "Cerato YD/BD · Sportage SL/QL · Seltos · Carens",
+          "years": "2011–2025",
+          "engine": "6AT A6GF1",
+          "region": "Japanese_Korean",
+          "sharedNumber": "ATF SP-IV",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kia.com.eg/",
+          "notes": "Exact factory transmission oil"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:wiper-blades-bosch-aerotwin",
+      "system": "wipers_lighting",
+      "category": "wiper",
+      "photoCategory": "wiper",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Wiper Blades (Bosch Aerotwin)",
+      "nameAr": "مساحات زجاج أمامي",
+      "position": "Front Windshield",
+      "vgvModels": [
+        "hyundai-verna",
+        "hyundai-accent-rb",
+        "hyundai-accent-hci",
+        "hyundai-elantra-hd",
+        "hyundai-elantra-md",
+        "hyundai-elantra-ad",
+        "hyundai-elantra-cn7",
+        "hyundai-tucson-tl",
+        "hyundai-tucson-nx4",
+        "hyundai-i10",
+        "hyundai-i20",
+        "hyundai-i30",
+        "hyundai-bayon",
+        "hyundai-venue",
+        "hyundai-creta",
+        "hyundai-matrix",
+        "hyundai-sonata",
+        "hyundai-santa-fe",
+        "kia-cerato-td",
+        "kia-cerato-yd",
+        "kia-cerato-bd",
+        "kia-sportage-sl",
+        "kia-sportage-ql",
+        "kia-sportage-nq5",
+        "kia-rio",
+        "kia-picanto",
+        "kia-carens",
+        "kia-seltos",
+        "kia-sorento",
+        "kia-xceed"
+      ],
+      "engineCodes": [
+        "All"
+      ],
+      "oemNumbers": [
+        "98350-F2000",
+        "98350-D3000"
+      ],
+      "specs": "650mm (26\") Driver + 400mm (16\") Passenger on Elantra/Cerato/Tucson/Sportage; 600+400mm on Accent RB/Rio",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "BOSCH",
+          "mpn": "Aerotwin AR653S (650/400mm)",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "J-hook flat blades for Elantra/Cerato/Tucson/Sportage"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "Aerotwin AR601S (600/400mm)",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "J-hook flat blades for Accent RB/Rio"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Corolla E150 / E170 / E210",
+          "years": "2007–2026",
+          "engine": "All trims",
+          "region": "Japanese_Korean",
+          "sharedNumber": "650mm + 400mm J-Hook",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "Cross-family shared wiper size"
+        },
+        {
+          "brand": "Chery",
+          "model": "Arrizo 5 / Tiggo 7",
+          "years": "2019–2026",
+          "engine": "All trims",
+          "region": "Chinese",
+          "sharedNumber": "600mm + 400mm",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "Cross-family wiper size"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:engine-oil-service-spec",
+      "system": "body_wheels_fluids",
+      "category": "coolant_fluid",
+      "photoCategory": "coolant_fluid",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Oil & Coolant Service Spec (5W-30 API SP + Phosphate Coolant)",
+      "nameAr": "مواصفات زيت الموتور ومياه التبريد",
+      "position": "Engine Crankcase & Radiator",
+      "vgvModels": [
+        "hyundai-verna",
+        "hyundai-accent-rb",
+        "hyundai-accent-hci",
+        "hyundai-elantra-hd",
+        "hyundai-elantra-md",
+        "hyundai-elantra-ad",
+        "hyundai-elantra-cn7",
+        "hyundai-tucson-tl",
+        "hyundai-tucson-nx4",
+        "hyundai-i10",
+        "hyundai-i20",
+        "hyundai-i30",
+        "hyundai-bayon",
+        "hyundai-venue",
+        "hyundai-creta",
+        "hyundai-matrix",
+        "hyundai-sonata",
+        "hyundai-santa-fe",
+        "kia-cerato-td",
+        "kia-cerato-yd",
+        "kia-cerato-bd",
+        "kia-sportage-sl",
+        "kia-sportage-ql",
+        "kia-sportage-nq5",
+        "kia-rio",
+        "kia-picanto",
+        "kia-carens",
+        "kia-seltos",
+        "kia-sorento",
+        "kia-xceed"
+      ],
+      "engineCodes": [
+        "All"
+      ],
+      "oemNumbers": [
+        "05100-00441",
+        "07100-00400"
+      ],
+      "specs": "Engine oil: 5W-30 API SP / ILSAC GF-6A (3.6L Gamma 1.6 · 4.5L 1.6T) · Coolant: Hyundai/Kia Phosphate-based (Green/Pink)",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "LIQUI MOLY",
+          "mpn": "Special Tec AA 5W-30",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.liqui-moly.com/",
+          "notes": "API SP / ILSAC GF-6A full synthetic"
+        },
+        {
+          "brand": "MOBIL",
+          "mpn": "Mobil 1 5W-30",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mobil.com/",
+          "notes": "API SP / ILSAC GF-6A"
+        },
+        {
+          "brand": "SHELL",
+          "mpn": "Helix Ultra 5W-30",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.shell.com/",
+          "notes": "Full synthetic"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Corolla / Yaris / RAV4",
+          "years": "2007–2026",
+          "engine": "All petrol",
+          "region": "Japanese_Korean",
+          "sharedNumber": "5W-30 API SP / GF-6A",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.liqui-moly.com/",
+          "notes": "Same Asian ILSAC GF-6A spec"
+        },
+        {
+          "brand": "Nissan",
+          "model": "Sunny N17 / Sentra B17",
+          "years": "2012–2026",
+          "engine": "HR15DE / HR16DE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "5W-30 API SP / GF-6A",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.liqui-moly.com/",
+          "notes": "Same Asian ILSAC GF-6A spec"
+        }
+      ]
+    }
+  ],
+  "discrepancies": []
+}

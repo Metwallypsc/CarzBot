@@ -1,0 +1,1758 @@
+{
+  "family": {
+    "id": "mg-saic",
+    "slug": "mg-saic",
+    "brand": "MG",
+    "brands": [
+      "MG",
+      "Roewe",
+      "Maxus"
+    ],
+    "nameEn": "MG & SAIC Group (Mansour)",
+    "nameAr": "عائلة إم جي (سايك / منصور)",
+    "parentCompany": "SAIC Motor Corporation (Mansour Automotive Egypt)",
+    "descriptionEn": "Complete Egypt master database covering 11 MG models from 2012 to 2026 (MG 350/360, MG 3, MG 5, MG 6, MG ZS & ZS EV, MG HS, MG RX5 & Plus, MG One, MG GT, MG4 EV, MG RX9) with verified cross-family links to VAG (Brembo P 85 020), GM/Chevrolet (MANN W 7030 / 12667389) & Chery.",
+    "descriptionAr": "قاعدة البيانات الشاملة لسيارات إم جي في مصر (11 موديل من 2012 حتى 2026: MG 5، MG 6، ZS، HS، RX5، وان، MG4 كهرباء، RX9) متصلة مباشرة بعائلة فولكس وسكودا وشيفروليه (GM) وشيري.",
+    "updatedAt": "2026-12-19",
+    "stats": {
+      "models": 11,
+      "partGroups": 16,
+      "replacements": 35,
+      "uniqueDonors": 27,
+      "donorsByRegion": {
+        "Chinese": 20,
+        "American": 4,
+        "European": 3
+      },
+      "systems": 9,
+      "vehiclePhotos": 7,
+      "partCategoryPhotos": 14
+    }
+  },
+  "systems": [
+    {
+      "id": "filters",
+      "nameEn": "Filters",
+      "nameAr": "الفلاتر"
+    },
+    {
+      "id": "ignition",
+      "nameEn": "Ignition & Spark",
+      "nameAr": "البوجيهات والإشعال"
+    },
+    {
+      "id": "brakes",
+      "nameEn": "Brakes",
+      "nameAr": "الفرامل"
+    },
+    {
+      "id": "engine",
+      "nameEn": "Engine & Belts",
+      "nameAr": "المحرك والسيور"
+    },
+    {
+      "id": "cooling_ac",
+      "nameEn": "Cooling & A/C",
+      "nameAr": "التبريد والتكييف"
+    },
+    {
+      "id": "drivetrain",
+      "nameEn": "Drivetrain & Gearbox",
+      "nameAr": "الفتيس والدبرياج"
+    },
+    {
+      "id": "electrical",
+      "nameEn": "Electrical & Sensors",
+      "nameAr": "الكهرباء والحساسات"
+    },
+    {
+      "id": "wipers_lighting",
+      "nameEn": "Wipers & Lighting",
+      "nameAr": "المساحات والإضاءة"
+    },
+    {
+      "id": "body_wheels_fluids",
+      "nameEn": "Fluids & Service Specs",
+      "nameAr": "الزيوت ومواصفات الصيانة"
+    }
+  ],
+  "models": [
+    {
+      "slug": "mg-350-360",
+      "brand": "MG",
+      "name": "MG 350 / MG 360",
+      "nameAr": "إم جي 350 / 360",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2012–2018",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "195/65R15 · 205/55R16 · 5x100",
+      "photo": null,
+      "status": "active",
+      "notesEn": "First wave of modern SAIC-MG sedans in Egypt on Hatla2ee.",
+      "notesAr": "أول جيل من سيدان إم جي في مصر بمحرك 1.5 تنفس طبيعي.",
+      "engines": [
+        {
+          "models": [
+            "mg-350-360"
+          ],
+          "modelLabel": "MG 350 / MG 360",
+          "code": "15S4U 1.5L VTi-Tech",
+          "cc": 1498,
+          "kw": 78,
+          "market": "Egypt",
+          "firstListing": "2012",
+          "notes": "Early SAIC 1.5L timing-chain sedan",
+          "source": "https://mgmotor.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "mg-350-360"
+          ],
+          "modelLabel": "MG 350 / MG 360",
+          "code": "4AT Aisin / 5MT",
+          "maxNm": 135,
+          "limits": "ATF T-IV",
+          "source": "https://mgmotor.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 8,
+        "replacements": 17,
+        "donors": 14
+      }
+    },
+    {
+      "slug": "mg-3",
+      "brand": "MG",
+      "name": "MG 3",
+      "nameAr": "إم جي 3",
+      "bodyType": "Hatchback",
+      "bodyTypeAr": "هاتشباك",
+      "years": "2015–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "185/65R15 · 195/55R16 · 4x100",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Compact MG hatchback returned to Mansour Automotive Egypt in 2025–2026.",
+      "notesAr": "هاتشباك إم جي 3 الاقتصادية من منصور للسيارات في مصر.",
+      "engines": [
+        {
+          "models": [
+            "mg-3"
+          ],
+          "modelLabel": "MG 3",
+          "code": "15S4C 1.5L NetBlue",
+          "cc": 1498,
+          "kw": 80,
+          "market": "Egypt",
+          "firstListing": "2015",
+          "notes": "1.5L NA petrol (2025–2026 Egypt comeback)",
+          "source": "https://mgmotor.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "mg-3"
+          ],
+          "modelLabel": "MG 3",
+          "code": "CVT / 4AT",
+          "maxNm": 142,
+          "limits": "CVT Fluid / ATF",
+          "source": "https://mgmotor.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 8,
+        "replacements": 17,
+        "donors": 14
+      }
+    },
+    {
+      "slug": "mg-5",
+      "brand": "MG",
+      "name": "MG 5",
+      "nameAr": "إم جي 5",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2019–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "195/65R15 · 205/55R16 · 5x100",
+      "photo": {
+        "src": "/cars/mg-one.jpg",
+        "author": "Jengtingchen",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:MG_One_%CE%B1_001.jpg",
+        "sha1": "55e146fe52edf3b4a4dec7adae6e2847f5387fae"
+      },
+      "status": "active",
+      "notesEn": "One of Egypt's #1 best-selling sedans on Hatla2ee & ContactCars (2019–2026 Mansour Automotive).",
+      "notesAr": "واحدة من أكثر سيارات السيدان مبيعاً في مصر من 2019 حتى 2026 عبر منصور للسيارات.",
+      "engines": [
+        {
+          "models": [
+            "mg-5"
+          ],
+          "modelLabel": "MG 5",
+          "code": "15S4C 1.5L NetBlue",
+          "cc": 1498,
+          "kw": 88,
+          "market": "Egypt",
+          "firstListing": "2019",
+          "notes": "Egypt top-selling budget sedan (uses MG10604737 / MANN W 7030 oil filter)",
+          "source": "https://mgmotor.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "mg-5"
+          ],
+          "modelLabel": "MG 5",
+          "code": "CVT180 8-Step CVT",
+          "maxNm": 150,
+          "limits": "SAIC CVT Fluid",
+          "source": "https://mgmotor.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 11,
+        "replacements": 24,
+        "donors": 19
+      }
+    },
+    {
+      "slug": "mg-6",
+      "brand": "MG",
+      "name": "MG 6",
+      "nameAr": "إم جي 6",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان رياضية",
+      "years": "2019–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "205/55R16 · 215/50R17 · 225/45R18 · 5x112",
+      "photo": {
+        "src": "/cars/mg-one.jpg",
+        "author": "Jengtingchen",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:MG_One_%CE%B1_001.jpg",
+        "sha1": "55e146fe52edf3b4a4dec7adae6e2847f5387fae"
+      },
+      "status": "active",
+      "notesEn": "Egypt's best-selling sporty Chinese turbo sedan; shares 1.5T GDI engine with MG RX5 & MG HS!",
+      "notesAr": "أشهر سيدان تيربو شبابية في مصر — بتشارك محرك 1.5T وفلاترها مع RX5 و HS!",
+      "engines": [
+        {
+          "models": [
+            "mg-6"
+          ],
+          "modelLabel": "MG 6",
+          "code": "15E4E 1.5T GDI NetBlue",
+          "cc": 1490,
+          "kw": 124,
+          "market": "Egypt",
+          "firstListing": "2019",
+          "notes": "SAIC-GM co-developed SGE 1.5T turbo (uses MG10604737 & MG10427930 / NGK 91970!)",
+          "source": "https://mgmotor.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "mg-6"
+          ],
+          "modelLabel": "MG 6",
+          "code": "TST 7-Speed Dry DCT",
+          "maxNm": 250,
+          "limits": "75W GL-4 Gear Oil",
+          "source": "https://mgmotor.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 10,
+        "replacements": 23,
+        "donors": 17
+      }
+    },
+    {
+      "slug": "mg-zs",
+      "brand": "MG",
+      "name": "MG ZS & ZS EV",
+      "nameAr": "إم جي ZS (بنزين وكهرباء)",
+      "bodyType": "Crossover",
+      "bodyTypeAr": "كروس أوفر",
+      "years": "2019–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "215/50R17 · 5x100",
+      "photo": {
+        "src": "/cars/mg-one.jpg",
+        "author": "Jengtingchen",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:MG_One_%CE%B1_001.jpg",
+        "sha1": "55e146fe52edf3b4a4dec7adae6e2847f5387fae"
+      },
+      "status": "active",
+      "notesEn": "Massive Egypt bestseller by Mansour; shares 1.5L engine with MG 5 and rear brake pads with VW/Skoda (Brembo P 85 020)!",
+      "notesAr": "كروس أوفر منصور الأشهر في مصر — بتشارك محرك MG 5 وتيل فرامل خلفي مشترك مع فولكس وسكودا!",
+      "engines": [
+        {
+          "models": [
+            "mg-zs"
+          ],
+          "modelLabel": "MG ZS & ZS EV",
+          "code": "15S4C 1.5L NetBlue",
+          "cc": 1498,
+          "kw": 88,
+          "market": "Egypt",
+          "firstListing": "2019",
+          "notes": "Exact MG 5 engine + MANN CU 20 078 cabin filter + Brembo P 85 020 VAG rear pads!",
+          "source": "https://mgmotor.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "mg-zs"
+          ],
+          "modelLabel": "MG ZS & ZS EV",
+          "code": "4-Speed Aisin Automatic",
+          "maxNm": 150,
+          "limits": "Aisin ATF AW-1 / T-IV",
+          "source": "https://mgmotor.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 11,
+        "replacements": 24,
+        "donors": 19
+      }
+    },
+    {
+      "slug": "mg-rx5",
+      "brand": "MG",
+      "name": "MG RX5 & RX5 Plus",
+      "nameAr": "إم جي RX5 و RX5 بلس",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV",
+      "years": "2019–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "215/60R17 · 235/50R18 · 235/45R19 · 5x112",
+      "photo": {
+        "src": "/cars/mg-one.jpg",
+        "author": "Jengtingchen",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:MG_One_%CE%B1_001.jpg",
+        "sha1": "55e146fe52edf3b4a4dec7adae6e2847f5387fae"
+      },
+      "status": "active",
+      "notesEn": "Popular family SUV in Egypt (RX5 2019–2023 & RX5 Plus 2023–2026); shares 1.5T drivetrain with MG 6 & HS.",
+      "notesAr": "SUV عائلية منتشرة في مصر (RX5 و RX5 بلس) بنفس محرك 1.5 تيربو في MG 6 و HS.",
+      "engines": [
+        {
+          "models": [
+            "mg-rx5"
+          ],
+          "modelLabel": "MG RX5 & RX5 Plus",
+          "code": "15E4E / 15C4E 1.5T GDI",
+          "cc": 1490,
+          "kw": 126,
+          "market": "Egypt",
+          "firstListing": "2019",
+          "notes": "SAIC-GM SGE 1.5T turbo shared with MG 6 & MG HS",
+          "source": "https://mgmotor.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "mg-rx5"
+          ],
+          "modelLabel": "MG RX5 & RX5 Plus",
+          "code": "TST 7-Speed Dry/Wet DCT",
+          "maxNm": 275,
+          "limits": "Wet DCTF (RX5 Plus) / 75W GL-4 (RX5)",
+          "source": "https://mgmotor.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 11,
+        "replacements": 25,
+        "donors": 19
+      }
+    },
+    {
+      "slug": "mg-hs",
+      "brand": "MG",
+      "name": "MG HS",
+      "nameAr": "إم جي HS",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV",
+      "years": "2020–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "235/50R18 · 5x112",
+      "photo": {
+        "src": "/cars/mg-one.jpg",
+        "author": "Jengtingchen",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:MG_One_%CE%B1_001.jpg",
+        "sha1": "55e146fe52edf3b4a4dec7adae6e2847f5387fae"
+      },
+      "status": "active",
+      "notesEn": "Flagship compact MG SUV in Egypt sharing 1.5T turbo parts with MG 6 & RX5.",
+      "notesAr": "SUV فاخرة من إم جي في مصر بتشارك محرك وفلاتر وبوجيهات MG 6 و RX5.",
+      "engines": [
+        {
+          "models": [
+            "mg-hs"
+          ],
+          "modelLabel": "MG HS",
+          "code": "15E4E 1.5T GDI",
+          "cc": 1490,
+          "kw": 124,
+          "market": "Egypt",
+          "firstListing": "2020",
+          "notes": "Same SAIC 1.5T GDI as MG 6 & RX5",
+          "source": "https://mgmotor.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "mg-hs"
+          ],
+          "modelLabel": "MG HS",
+          "code": "TST 7-Speed Dry/Wet DCT",
+          "maxNm": 250,
+          "limits": "7DCT Fluid",
+          "source": "https://mgmotor.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 13,
+        "replacements": 28,
+        "donors": 21
+      }
+    },
+    {
+      "slug": "mg-one",
+      "brand": "MG",
+      "name": "MG One",
+      "nameAr": "إم جي وان",
+      "bodyType": "SUV",
+      "bodyTypeAr": "كروس أوفر رياضية",
+      "years": "2024–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "225/55R18 · 225/50R19 · 5x112",
+      "photo": {
+        "src": "/cars/mg-one.jpg",
+        "author": "Jengtingchen",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:MG_One_%CE%B1_001.jpg",
+        "sha1": "55e146fe52edf3b4a4dec7adae6e2847f5387fae"
+      },
+      "status": "active",
+      "notesEn": "Sporty SIGMA-platform MG SUV launched in Egypt 2024–2026 by Mansour Automotive.",
+      "notesAr": "SUV رياضية حديثة من إم جي في مصر (2024–2026) بمحرك 1.5T ميجا تك وفتيس CVT.",
+      "engines": [
+        {
+          "models": [
+            "mg-one"
+          ],
+          "modelLabel": "MG One",
+          "code": "15C4E 1.5T MegaTech",
+          "cc": 1496,
+          "kw": 133,
+          "market": "Egypt",
+          "firstListing": "2024",
+          "notes": "Next-gen SAIC 1.5T MegaTech (verified MANN C 26 064 & MG10604737!)",
+          "source": "https://mgmotor.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "mg-one"
+          ],
+          "modelLabel": "MG One",
+          "code": "CVT280 Bosch Steel-Belt CVT",
+          "maxNm": 285,
+          "limits": "CVT280 Fluid",
+          "source": "https://mgmotor.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 9,
+        "replacements": 20,
+        "donors": 16
+      }
+    },
+    {
+      "slug": "mg-gt",
+      "brand": "MG",
+      "name": "MG GT & MG 7",
+      "nameAr": "إم جي GT و MG 7",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان رياضية",
+      "years": "2022–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "205/55R16 · 215/50R17 · 245/40R19 · 5x112",
+      "photo": {
+        "src": "/cars/mg-one.jpg",
+        "author": "Jengtingchen",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:MG_One_%CE%B1_001.jpg",
+        "sha1": "55e146fe52edf3b4a4dec7adae6e2847f5387fae"
+      },
+      "status": "active",
+      "notesEn": "Fastback sporty sedans in Mansour Egypt's 2024–2026 lineup.",
+      "notesAr": "سيدان فاستباك رياضية من إم جي في مصر.",
+      "engines": [
+        {
+          "models": [
+            "mg-gt"
+          ],
+          "modelLabel": "MG GT & MG 7",
+          "code": "15S4C 1.5L / 15C4E 1.5T",
+          "cc": 1496,
+          "kw": 133,
+          "market": "Egypt",
+          "firstListing": "2022",
+          "notes": "1.5L NA & 1.5T MegaTech",
+          "source": "https://mgmotor.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "mg-gt"
+          ],
+          "modelLabel": "MG GT & MG 7",
+          "code": "CVT / 7-Speed Wet DCT",
+          "maxNm": 285,
+          "limits": "CVT / Wet DCTF",
+          "source": "https://mgmotor.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 9,
+        "replacements": 20,
+        "donors": 16
+      }
+    },
+    {
+      "slug": "mg-4-ev",
+      "brand": "MG",
+      "name": "MG4 EV",
+      "nameAr": "إم جي 4 كهرباء",
+      "bodyType": "Hatchback (EV)",
+      "bodyTypeAr": "هاتشباك كهربائية",
+      "years": "2024–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "215/50R17 · 235/45R18 · 5x112",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Official agency electric hatchback in Egypt with direct European CCS2 charging & verified MANN CU 37 008 cabin filter.",
+      "notesAr": "هاتشباك كهربائية رسمية من توكيل منصور بفيشة أوروبي CCS2 مباشرة لمحطات مصر.",
+      "engines": [
+        {
+          "models": [
+            "mg-4-ev"
+          ],
+          "modelLabel": "MG4 EV",
+          "code": "TZ180XS0951 Electric Motor (MSP)",
+          "cc": null,
+          "kw": 150,
+          "market": "Egypt",
+          "firstListing": "2024",
+          "notes": "Official Mansour Egypt EV (European CCS2 direct fast charging · cabin filter 11263391 / MANN CU 37 008!)",
+          "source": "https://mgmotor.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "mg-4-ev"
+          ],
+          "modelLabel": "MG4 EV",
+          "code": "Single-Speed EV Reduction Gear",
+          "maxNm": 250,
+          "limits": "EV Reduction Oil",
+          "source": "https://mgmotor.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 4,
+        "replacements": 6,
+        "donors": 6
+      }
+    },
+    {
+      "slug": "mg-rx9",
+      "brand": "MG",
+      "name": "MG RX9 & MG G50",
+      "nameAr": "إم جي RX9 و G50",
+      "bodyType": "SUV / MPV",
+      "bodyTypeAr": "SUV / عائلية 7 راكب",
+      "years": "2025–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "245/50R20 · 5x112",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Newest 7-seat Mansour Automotive Egypt flagships (2025–2026 Hatla2ee).",
+      "notesAr": "أحدث الموديلات العائلية 7 راكب من إم جي في مصر (2025–2026).",
+      "engines": [
+        {
+          "models": [
+            "mg-rx9"
+          ],
+          "modelLabel": "MG RX9 & MG G50",
+          "code": "20L4E 2.0T (RX9) / 15C4E 1.5T (G50)",
+          "cc": 1986,
+          "kw": 178,
+          "market": "Egypt",
+          "firstListing": "2025",
+          "notes": "SAIC flagship 7-seat SUV & MPV (2025–2026 Egypt launch)",
+          "source": "https://mgmotor.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "mg-rx9"
+          ],
+          "modelLabel": "MG RX9 & MG G50",
+          "code": "ZF 9AT (RX9) / 7DCT (G50)",
+          "maxNm": 390,
+          "limits": "ZF Lifeguard 9 / Wet DCTF",
+          "source": "https://mgmotor.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 9,
+        "replacements": 20,
+        "donors": 16
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "mg-saic:oil-filter-saic-10604737",
+      "system": "filters",
+      "category": "oil_filter",
+      "photoCategory": "oil_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Oil Filter (MG 5 / MG 6 / ZS / HS / RX5 / MG One — SAIC-GM SGE)",
+      "nameAr": "فلتر زيت موتور (MG 5 / MG 6 / ZS / HS / RX5 / MG One)",
+      "position": "Engine Block",
+      "vgvModels": [
+        "mg-350-360",
+        "mg-3",
+        "mg-5",
+        "mg-6",
+        "mg-zs",
+        "mg-rx5",
+        "mg-hs",
+        "mg-one",
+        "mg-gt",
+        "mg-rx9"
+      ],
+      "engineCodes": [
+        "15S4C",
+        "15E4E",
+        "15C4E",
+        "20L4E"
+      ],
+      "oemNumbers": [
+        "10604737",
+        "MG10604737",
+        "12640445"
+      ],
+      "specs": "Spin-on · M22x1.5 (SAIC-GM SGE block) · Verified in CarzBot master DB (MANN W 7030 / Purflux LS718)!",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MG Genuine",
+          "mpn": "10604737",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://mgmotor.com.eg/",
+          "notes": "Factory OEM spin-on oil filter across modern MG lineup"
+        },
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "W 7030",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified in CarzBot master DB (shared with GM/Opel/Chevrolet SGE!)"
+        },
+        {
+          "brand": "PURFLUX",
+          "mpn": "LS718",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.sogefifilterdivision.com/",
+          "notes": "Verified direct replacement"
+        },
+        {
+          "brand": "FILTRON",
+          "mpn": "OP 570/2",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://filtron.eu/",
+          "notes": "Verified direct replacement"
+        },
+        {
+          "brand": "HENGST",
+          "mpn": "H344W",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.hengst.com/",
+          "notes": "Verified German replacement"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "MG",
+          "model": "MG 5 · MG 6 · MG ZS · MG HS · MG RX5 · MG One · MG GT",
+          "years": "2019–2026",
+          "engine": "15S4C / 15E4E / 15C4E",
+          "region": "Chinese",
+          "sharedNumber": "MG 10604737 / MANN W 7030",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Universal modern MG oil filter"
+        },
+        {
+          "brand": "Chevrolet",
+          "model": "Cruze / Malibu / Captiva / Equinox (GM SGE)",
+          "years": "2016–2025",
+          "engine": "1.4T / 1.5T LFV (PF64)",
+          "region": "American",
+          "sharedNumber": "MANN W 7030 / GM 12640445",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Cross-brand SAIC-GM joint SGE engine oil filter!"
+        },
+        {
+          "brand": "Opel",
+          "model": "Astra K / Insignia B (GM SGE)",
+          "years": "2016–2022",
+          "engine": "1.4T / 1.5T",
+          "region": "European",
+          "sharedNumber": "MANN W 7030",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Shared GM-SAIC filter family"
+        }
+      ]
+    },
+    {
+      "id": "mg-saic:air-filter-mg-c26064",
+      "system": "filters",
+      "category": "air_filter",
+      "photoCategory": "air_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Air Filter (MG 5 / ZS / RX5 / HS / MG One)",
+      "nameAr": "فلتر هواء موتور (إم جي 5 / ZS / RX5 / HS / وان)",
+      "position": "Air Cleaner Box",
+      "vgvModels": [
+        "mg-350-360",
+        "mg-3",
+        "mg-5",
+        "mg-6",
+        "mg-zs",
+        "mg-rx5",
+        "mg-hs",
+        "mg-one",
+        "mg-gt",
+        "mg-rx9"
+      ],
+      "engineCodes": [
+        "15S4C",
+        "15E4E",
+        "15C4E"
+      ],
+      "oemNumbers": [
+        "10349552",
+        "10287596",
+        "10221646"
+      ],
+      "specs": "Verified in CarzBot master DB: MANN C 26 064 & MG10349552 (verify exact housing between MG5/ZS vs HS/RX5/One)",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "C 26 064",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified MANN catalog fitment for MG in CarzBot DB"
+        },
+        {
+          "brand": "MG Genuine",
+          "mpn": "10349552",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://mgmotor.com.eg/",
+          "notes": "Verified OEM air filter in CarzBot DB"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "MG",
+          "model": "MG 5 · MG ZS · MG HS · MG RX5 · MG One",
+          "years": "2019–2026",
+          "engine": "1.5 / 1.5T",
+          "region": "Chinese",
+          "sharedNumber": "MANN C 26 064 / MG10349552",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified SAIC air filtration"
+        },
+        {
+          "brand": "Roewe",
+          "model": "i5 / RX5 / i6",
+          "years": "2018–2025",
+          "engine": "15S4C / 15E4E",
+          "region": "Chinese",
+          "sharedNumber": "MANN C 26 064",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Exact SAIC sister brand"
+        }
+      ]
+    },
+    {
+      "id": "mg-saic:cabin-filter-mg-zs-cu20078",
+      "system": "filters",
+      "category": "cabin_filter",
+      "photoCategory": "cabin_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Cabin A/C Filter (MG ZS / ZS EV / MG 5 / MG 6 / HS)",
+      "nameAr": "فلتر تكييف (إم جي ZS / MG 5 / MG 6 / HS)",
+      "position": "Glovebox HVAC Slot",
+      "vgvModels": [
+        "mg-zs",
+        "mg-5",
+        "mg-6",
+        "mg-hs",
+        "mg-rx5"
+      ],
+      "engineCodes": [
+        "All"
+      ],
+      "oemNumbers": [
+        "10264941",
+        "10869023",
+        "10248850"
+      ],
+      "specs": "Verified in CarzBot DB: MANN CU 20 078 (MG ZS & ZS EV) · MG10264941 / MG10869023 (MG5/MG6/HS)",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "CU 20 078",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified MANN catalog fitment for MG ZS & ZS EV"
+        },
+        {
+          "brand": "MG Genuine",
+          "mpn": "10264941",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://mgmotor.com.eg/",
+          "notes": "Verified OEM cabin filter in CarzBot DB"
+        },
+        {
+          "brand": "MG Genuine",
+          "mpn": "10869023",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://mgmotor.com.eg/",
+          "notes": "Verified OEM cabin filter in CarzBot DB"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "MG",
+          "model": "MG ZS & ZS EV · MG 5 · MG 6 · MG HS",
+          "years": "2019–2026",
+          "engine": "Petrol & EV",
+          "region": "Chinese",
+          "sharedNumber": "MANN CU 20 078 / MG10264941",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Shared SAIC HVAC filters"
+        }
+      ]
+    },
+    {
+      "id": "mg-saic:cabin-filter-mg4-ev-cu37008",
+      "system": "filters",
+      "category": "cabin_filter",
+      "photoCategory": "cabin_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Cabin A/C Filter (MG4 EV)",
+      "nameAr": "فلتر تكييف (إم جي 4 كهرباء)",
+      "position": "Glovebox HVAC Slot",
+      "vgvModels": [
+        "mg-4-ev"
+      ],
+      "engineCodes": [
+        "TZ180XS0951"
+      ],
+      "oemNumbers": [
+        "11263391"
+      ],
+      "specs": "MSP EV platform cabin filter · Verified MANN CU 37 008",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "CU 37 008",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified official MANN cabin filter for MG4 EV"
+        },
+        {
+          "brand": "SAIC / MG Genuine",
+          "mpn": "11263391",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://mgmotor.com.eg/",
+          "notes": "Factory OEM MG4 EV filter"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "MG",
+          "model": "MG4 EV (Mulan)",
+          "years": "2023–2026",
+          "engine": "Electric BEV",
+          "region": "Chinese",
+          "sharedNumber": "11263391 / MANN CU 37 008",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Exact MG4 EV cabin filter"
+        }
+      ]
+    },
+    {
+      "id": "mg-saic:fuel-filter-mg-10137854",
+      "system": "filters",
+      "category": "fuel_filter",
+      "photoCategory": "fuel_filter",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Fuel Filter (MG 5 / MG 6 / ZS / RX5 / HS)",
+      "nameAr": "فلتر بنزين (إم جي)",
+      "position": "Underbody / Fuel Line",
+      "vgvModels": [
+        "mg-350-360",
+        "mg-3",
+        "mg-5",
+        "mg-6",
+        "mg-zs",
+        "mg-rx5",
+        "mg-hs",
+        "mg-one",
+        "mg-gt",
+        "mg-rx9"
+      ],
+      "engineCodes": [
+        "15S4C",
+        "15E4E",
+        "15C4E"
+      ],
+      "oemNumbers": [
+        "10137854",
+        "50016740"
+      ],
+      "specs": "Verified OEM fuel filter references from CarzBot master DB",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MG Genuine",
+          "mpn": "10137854",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://mgmotor.com.eg/",
+          "notes": "Verified OEM fuel filter"
+        },
+        {
+          "brand": "MG Genuine",
+          "mpn": "50016740",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://mgmotor.com.eg/",
+          "notes": "Verified OEM fuel filter (updated)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "MG",
+          "model": "MG 5 · MG 6 · MG ZS · MG RX5 · MG HS",
+          "years": "2019–2026",
+          "engine": "1.5 / 1.5T",
+          "region": "Chinese",
+          "sharedNumber": "MG10137854 / MG50016740",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://mgmotor.com.eg/",
+          "notes": "Verified SAIC fuel filtration"
+        }
+      ]
+    },
+    {
+      "id": "mg-saic:spark-plug-mg-15t-10427930",
+      "system": "ignition",
+      "category": "spark_plug",
+      "photoCategory": "spark_plug",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Iridium Spark Plugs (MG 6 / RX5 / HS / One 1.5T — Set of 4)",
+      "nameAr": "بوجيهات إيريديوم (MG 6 / RX5 / HS / وان 1.5 تيربو)",
+      "position": "Cylinder Head (4 pcs)",
+      "vgvModels": [
+        "mg-6",
+        "mg-rx5",
+        "mg-hs",
+        "mg-one",
+        "mg-gt",
+        "mg-rx9"
+      ],
+      "engineCodes": [
+        "15E4E",
+        "15C4E"
+      ],
+      "oemNumbers": [
+        "10427930"
+      ],
+      "specs": "SAIC-GM 1.5T GDI Iridium spark plug · Verified NGK 91970 & Bosch 0 242 145 636!",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "NGK",
+          "mpn": "91970",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ngkntk.com/part-finder/",
+          "notes": "Verified NGK Laser Iridium cross-reference for MG 10427930"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "0 242 145 636",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "Verified Bosch Double Iridium cross-reference"
+        },
+        {
+          "brand": "CHAMPION",
+          "mpn": "OE258",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.championautoparts.com/",
+          "notes": "Verified OE cross-reference"
+        },
+        {
+          "brand": "MG Genuine",
+          "mpn": "10427930",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://mgmotor.com.eg/",
+          "notes": "Factory OEM 1.5T spark plug"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "MG",
+          "model": "MG 6 · MG HS · MG RX5 · MG One · MG GT 1.5T",
+          "years": "2019–2026",
+          "engine": "15E4E / 15C4E 1.5T",
+          "region": "Chinese",
+          "sharedNumber": "MG 10427930 / NGK 91970",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ngkntk.com/part-finder/",
+          "notes": "Universal SAIC 1.5T GDI plug"
+        },
+        {
+          "brand": "Chevrolet",
+          "model": "Cruze / Malibu / Equinox (1.4T/1.5T SGE)",
+          "years": "2016–2024",
+          "engine": "LE2 / LFV",
+          "region": "American",
+          "sharedNumber": "NGK 91970 / Bosch 0 242 145 636",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "Shared SAIC-GM SGE turbo ignition family"
+        }
+      ]
+    },
+    {
+      "id": "mg-saic:brake-pads-rear-mg-zs-vag-link",
+      "system": "brakes",
+      "category": "brake_pad",
+      "photoCategory": "brake_pad",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Rear Brake Pads (MG ZS — Shared with VW / Skoda / Audi!)",
+      "nameAr": "تيل فرامل خلفي (إم جي ZS — نفس تيل فولكس وسكودا!)",
+      "position": "Rear Axle",
+      "vgvModels": [
+        "mg-zs",
+        "mg-5"
+      ],
+      "engineCodes": [
+        "15S4C"
+      ],
+      "oemNumbers": [
+        "10347032",
+        "1J0 698 451"
+      ],
+      "specs": "Verified exact cross-reference: MG 10347032 = Brembo P 85 020 = Ferodo FDB541 = VW/Skoda/Audi rear pad!",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "BREMBO",
+          "mpn": "P 85 020",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.bremboparts.com/",
+          "notes": "Verified exact cross-reference for MG 10347032 & VAG!"
+        },
+        {
+          "brand": "FERODO",
+          "mpn": "FDB541",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ferodo.com/",
+          "notes": "Verified exact European cross-reference"
+        },
+        {
+          "brand": "MG Genuine",
+          "mpn": "10347032",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://mgmotor.com.eg/",
+          "notes": "Factory OEM rear brake pads"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Volkswagen",
+          "model": "Golf IV / V · Jetta · Passat · Polo",
+          "years": "2000–2016",
+          "engine": "Rear disc models",
+          "region": "European",
+          "sharedNumber": "Brembo P 85 020 / 1J0 698 451",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.bremboparts.com/",
+          "notes": "Cross-family link: exact same rear brake pad fits VW/Skoda/SEAT/Audi!"
+        },
+        {
+          "brand": "Skoda",
+          "model": "Octavia A4 / A5 · Fabia · Rapid",
+          "years": "2000–2018",
+          "engine": "Rear disc models",
+          "region": "European",
+          "sharedNumber": "Brembo P 85 020",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.bremboparts.com/",
+          "notes": "Cross-family link with VAG family!"
+        },
+        {
+          "brand": "MG",
+          "model": "MG ZS",
+          "years": "2019–2026",
+          "engine": "15S4C",
+          "region": "Chinese",
+          "sharedNumber": "MG 10347032",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://mgmotor.com.eg/",
+          "notes": "Direct OEM fit"
+        }
+      ]
+    },
+    {
+      "id": "mg-saic:water-pump-12667389-gm-saic",
+      "system": "cooling_ac",
+      "category": "water_pump",
+      "photoCategory": "water_pump",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Water Pump (MG 6 / RX5 / HS 1.5T — SAIC-GM SGE)",
+      "nameAr": "طرمبة مياه (MG 6 / RX5 / HS 1.5T — مشتركة مع شيفروليه!)",
+      "position": "Engine Block",
+      "vgvModels": [
+        "mg-6",
+        "mg-rx5",
+        "mg-hs",
+        "mg-one",
+        "mg-gt",
+        "mg-rx9"
+      ],
+      "engineCodes": [
+        "15E4E",
+        "15C4E"
+      ],
+      "oemNumbers": [
+        "12667389"
+      ],
+      "specs": "Verified GM/SAIC OEM water pump 12667389 from CarzBot master DB!",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "GM / SAIC Genuine",
+          "mpn": "12667389",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://mgmotor.com.eg/",
+          "notes": "Exact factory SGE 1.5T water pump"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Chevrolet",
+          "model": "Cruze / Malibu / Equinox (1.4T / 1.5T)",
+          "years": "2016–2024",
+          "engine": "LE2 / LFV SGE",
+          "region": "American",
+          "sharedNumber": "GM 12667389",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://mgmotor.com.eg/",
+          "notes": "Direct SAIC-GM co-developed engine water pump!"
+        },
+        {
+          "brand": "MG",
+          "model": "MG 6 · MG RX5 · MG HS",
+          "years": "2019–2026",
+          "engine": "15E4E 1.5T",
+          "region": "Chinese",
+          "sharedNumber": "12667389",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://mgmotor.com.eg/",
+          "notes": "Verified in CarzBot master DB"
+        }
+      ]
+    },
+    {
+      "id": "mg-saic:drive-belt-tensioner-mg24104891",
+      "system": "engine",
+      "category": "drive_belt_tensioner",
+      "photoCategory": "drive_belt_tensioner",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Drive Belt Tensioner (MG 5 / ZS / MG 6 / RX5)",
+      "nameAr": "شداد سير المجموعة (إم جي)",
+      "position": "Front Accessory Drive",
+      "vgvModels": [
+        "mg-350-360",
+        "mg-3",
+        "mg-5",
+        "mg-6",
+        "mg-zs",
+        "mg-rx5",
+        "mg-hs",
+        "mg-one",
+        "mg-gt",
+        "mg-rx9"
+      ],
+      "engineCodes": [
+        "15S4C",
+        "15E4E"
+      ],
+      "oemNumbers": [
+        "24104891",
+        "MG24104891"
+      ],
+      "specs": "Verified OEM belt tensioner from CarzBot master DB",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MG Genuine",
+          "mpn": "24104891",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://mgmotor.com.eg/",
+          "notes": "Factory OEM accessory belt tensioner"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "MG",
+          "model": "MG 5 · MG ZS · MG 6 · MG RX5",
+          "years": "2019–2026",
+          "engine": "15S4C / 15E4E",
+          "region": "Chinese",
+          "sharedNumber": "MG24104891",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://mgmotor.com.eg/",
+          "notes": "Verified in CarzBot master DB"
+        }
+      ]
+    },
+    {
+      "id": "mg-saic:engine-oil-dexos1-5w30",
+      "system": "body_wheels_fluids",
+      "category": "coolant_fluid",
+      "photoCategory": "coolant_fluid",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Oil Spec (5W-30 API SP / GM Dexos1 Gen3 — LSPI Protection)",
+      "nameAr": "مواصفات زيت الموتور (5W-30 Dexos1 Gen3 / API SP)",
+      "position": "Engine Crankcase",
+      "vgvModels": [
+        "mg-350-360",
+        "mg-3",
+        "mg-5",
+        "mg-6",
+        "mg-zs",
+        "mg-rx5",
+        "mg-hs",
+        "mg-one",
+        "mg-gt",
+        "mg-rx9"
+      ],
+      "engineCodes": [
+        "15S4C",
+        "15E4E",
+        "15C4E",
+        "20L4E"
+      ],
+      "oemNumbers": [
+        "5W-30 Dexos1 Gen3 / API SP"
+      ],
+      "specs": "1.5T GDI (MG 6/RX5/HS/One) MUST use 5W-30 API SP / GM Dexos1 Gen2 or Gen3 to prevent LSPI knock! Capacity ~4.0–4.3L",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MOBIL",
+          "mpn": "Mobil 1 x1 5W-30 (Dexos1 Gen3)",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mobil.com/",
+          "notes": "Official GM Dexos1 Gen3 / API SP"
+        },
+        {
+          "brand": "LIQUI MOLY",
+          "mpn": "Special Tec DX1 5W-30",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.liqui-moly.com/",
+          "notes": "Formulated specifically for GM/SAIC 1.5T GDI!"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Chevrolet",
+          "model": "Cruze / Malibu / Captiva (1.4T/1.5T)",
+          "years": "2016–2026",
+          "engine": "GM SGE",
+          "region": "American",
+          "sharedNumber": "Dexos1 Gen3 5W-30",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.liqui-moly.com/",
+          "notes": "Shared SAIC-GM oil standard"
+        },
+        {
+          "brand": "Chery",
+          "model": "Tiggo 7 Pro / Jetour Dashing (1.5T/1.6T)",
+          "years": "2020–2026",
+          "engine": "1.5T / 1.6T",
+          "region": "Chinese",
+          "sharedNumber": "5W-30 API SP",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.liqui-moly.com/",
+          "notes": "Cross-family Chinese turbo oil standard"
+        }
+      ]
+    },
+    {
+      "id": "mg-saic:ignition-coil-mg5-zs-f01r00a113",
+      "system": "ignition",
+      "category": "ignition_coil",
+      "photoCategory": "ignition_coil",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Ignition Coil Pack (MG 5 / MG ZS — 1.5L 15S4C)",
+      "nameAr": "موبينة إشعال (MG 5 و MG ZS موتور 1.5)",
+      "position": "Cylinder Head",
+      "vgvModels": [
+        "mg-5",
+        "mg-zs",
+        "mg-350-360",
+        "mg-3"
+      ],
+      "engineCodes": [
+        "15S4C"
+      ],
+      "oemNumbers": [
+        "F01R00A113",
+        "10239858",
+        "10577458"
+      ],
+      "specs": "Direct pencil ignition coil for SAIC 1.5L naturally aspirated 15S4C engine",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MG / Bosch OEM",
+          "mpn": "F01R00A113",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://mgmotor.com.eg/",
+          "notes": "Factory OEM ignition coil for MG5 & MG ZS 1.5L"
+        },
+        {
+          "brand": "NGK",
+          "mpn": "U5525 (4961)",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ngkntk.com/part-finder/",
+          "notes": "Direct aftermarket replacement coil"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "MG",
+          "model": "MG 5 · MG ZS · MG 3 · MG 350",
+          "years": "2015–2026",
+          "engine": "15S4C 1.5L",
+          "region": "Chinese",
+          "sharedNumber": "F01R00A113 / 10239858",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://mgmotor.com.eg/",
+          "notes": "Shared SAIC 1.5L ignition coil"
+        },
+        {
+          "brand": "Roewe",
+          "model": "i5 / 350",
+          "years": "2016–2024",
+          "engine": "15S4C",
+          "region": "Chinese",
+          "sharedNumber": "F01R00A113",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://mgmotor.com.eg/",
+          "notes": "Exact SAIC sister brand"
+        }
+      ]
+    },
+    {
+      "id": "mg-saic:brake-disc-front-mg-hs-10174827",
+      "system": "brakes",
+      "category": "brake_disc",
+      "photoCategory": "brake_disc",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Vented Brake Discs (MG HS 1.5T)",
+      "nameAr": "طنابير فرامل أمامي (MG HS 1.5T)",
+      "position": "Front Axle (Pair)",
+      "vgvModels": [
+        "mg-hs"
+      ],
+      "engineCodes": [
+        "15E4E"
+      ],
+      "oemNumbers": [
+        "10174827"
+      ],
+      "specs": "288mm × 25mm vented front disc pair · Verify exact disc diameter on Trophy trims",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MG Genuine",
+          "mpn": "10174827",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://mgmotor.com.eg/",
+          "notes": "Factory MG HS front brake disc"
+        },
+        {
+          "brand": "TEXTAR",
+          "mpn": "92343203",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://textar.com/",
+          "notes": "German aftermarket vented front disc"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "MG",
+          "model": "MG HS (1.5T)",
+          "years": "2019–2026",
+          "engine": "15E4E",
+          "region": "Chinese",
+          "sharedNumber": "10174827 / Textar 92343203",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://mgmotor.com.eg/",
+          "notes": "Direct MG HS front disc"
+        }
+      ]
+    },
+    {
+      "id": "mg-saic:cabin-filter-mg-hs-mg4-ev",
+      "system": "filters",
+      "category": "cabin_filter",
+      "photoCategory": "cabin_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Cabin A/C Filter (MG HS / RX5 Plus & MG4 EV)",
+      "nameAr": "فلتر تكييف (MG HS و MG4 كهرباء)",
+      "position": "Behind Glovebox",
+      "vgvModels": [
+        "mg-hs",
+        "mg-rx5",
+        "mg-4-ev"
+      ],
+      "engineCodes": [
+        "15E4E",
+        "EH32 EV"
+      ],
+      "oemNumbers": [
+        "10354972",
+        "10869026",
+        "11118193",
+        "11263391"
+      ],
+      "specs": "MG HS / RX5 Plus: 10354972 / 10869026 · MG4 EV (EH32): 11118193 / 11263391 (activated carbon pollen filter)",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MG Genuine",
+          "mpn": "10354972 / 10869026",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://mgmotor.com.eg/",
+          "notes": "Factory MG HS cabin A/C filter"
+        },
+        {
+          "brand": "MG Genuine",
+          "mpn": "11118193 / 11263391",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://mgmotor.com.eg/",
+          "notes": "Factory MG4 EV cabin A/C filter"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "MG",
+          "model": "MG HS · MG RX5 Plus",
+          "years": "2020–2026",
+          "engine": "1.5T",
+          "region": "Chinese",
+          "sharedNumber": "10354972",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://mgmotor.com.eg/",
+          "notes": "Shared SUV HVAC filter"
+        },
+        {
+          "brand": "MG",
+          "model": "MG4 EV (EH32)",
+          "years": "2023–2026",
+          "engine": "Electric RWD/AWD",
+          "region": "Chinese",
+          "sharedNumber": "11118193 / 11263391",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://mgmotor.com.eg/",
+          "notes": "Dedicated MG4 EV cabin filter"
+        }
+      ]
+    },
+    {
+      "id": "mg-saic:wiper-blades-mg4-ev-mg5",
+      "system": "wipers_lighting",
+      "category": "wiper",
+      "photoCategory": "wiper",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Windshield Wiper Blades (MG4 EV: 24\"/16\" · MG5/ZS/HS)",
+      "nameAr": "طقم مساحات أمامي (MG4 كهرباء مقاس 24 و 16 بوصة · MG5 / ZS / HS)",
+      "position": "Front Windshield",
+      "vgvModels": [
+        "mg-4-ev",
+        "mg-5",
+        "mg-zs",
+        "mg-hs"
+      ],
+      "engineCodes": [
+        "All"
+      ],
+      "oemNumbers": [
+        "600mm + 400mm (24\" + 16\")"
+      ],
+      "specs": "MG4 EV: 24\" (600mm) Driver + 16\" (400mm) Passenger push-button flat blade (+ 7–8\" rear wiper)",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "BOSCH",
+          "mpn": "Aerotwin 600mm + 400mm (Push-Button)",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "Direct flat blade set for MG4 EV"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "MG",
+          "model": "MG4 EV · MG 5 · MG ZS",
+          "years": "2019–2026",
+          "engine": "All trims",
+          "region": "Chinese",
+          "sharedNumber": "24\" + 16\" Push-Button",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "Standard Egypt wiper sizing"
+        }
+      ]
+    },
+    {
+      "id": "mg-saic:transmission-fluid-mg5-cvt-dct",
+      "system": "drivetrain",
+      "category": "transmission_fluid",
+      "photoCategory": "transmission_fluid",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Transmission Fluid (MG5 CVT Shell SL-2100 · MG6/HS/RX5 7-DCT)",
+      "nameAr": "زيت فتيس (MG5 CVT Shell SL-2100 · MG6 و HS و RX5 فتيس 7-DCT)",
+      "position": "Gearbox",
+      "vgvModels": [
+        "mg-350-360",
+        "mg-3",
+        "mg-5",
+        "mg-6",
+        "mg-zs",
+        "mg-rx5",
+        "mg-hs",
+        "mg-one",
+        "mg-gt",
+        "mg-rx9"
+      ],
+      "engineCodes": [
+        "CVT",
+        "TST7"
+      ],
+      "oemNumbers": [
+        "Shell SL-2100 (CVT)",
+        "Bot 351 C4 / DCTF"
+      ],
+      "specs": "MG5 1.5L CVT MUST use Shell SL-2100 / MG Genuine CVT Fluid (total capacity ~6.96L) · MG6 / HS / RX5 7-speed wet/dry DCT: follow exact gearbox code!",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "SHELL",
+          "mpn": "SL-2100 CVT Fluid",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.shell.com/",
+          "notes": "Factory-specified CVT fluid for MG5 1.5L"
+        },
+        {
+          "brand": "FEBI BILSTEIN",
+          "mpn": "39070 (Wet DCTF)",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.febi.com/",
+          "notes": "For wet dual-clutch applications — confirm dry vs wet DCT by VIN"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Chery",
+          "model": "Tiggo 7 Pro Max / Jetour Dashing (Wet 7-DCT)",
+          "years": "2021–2026",
+          "engine": "7-DCT",
+          "region": "Chinese",
+          "sharedNumber": "Wet DCTF / Febi 39070",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.febi.com/",
+          "notes": "Cross-family wet DCT fluid standard"
+        }
+      ]
+    },
+    {
+      "id": "mg-saic:battery-12v-mg-all",
+      "system": "electrical",
+      "category": "battery",
+      "photoCategory": "battery",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "12V Battery (60Ah DIN60 for ICE · 12V Aux for MG4 EV)",
+      "nameAr": "بطارية 12 فولت (60 أمبير لسيارات إم جي البنزين وبطارية 12V مساعدة لـ MG4 كهرباء)",
+      "position": "Engine Bay / Front Compartment",
+      "vgvModels": [
+        "mg-350-360",
+        "mg-3",
+        "mg-5",
+        "mg-6",
+        "mg-zs",
+        "mg-rx5",
+        "mg-hs",
+        "mg-one",
+        "mg-gt",
+        "mg-rx9",
+        "mg-4-ev"
+      ],
+      "engineCodes": [
+        "All"
+      ],
+      "oemNumbers": [
+        "DIN60 / VARTA D24"
+      ],
+      "specs": "MG5 / MG6 / ZS / HS / RX5 / MG One: 60Ah DIN L2 (VARTA D24 / N60) · MG4 EV uses a dedicated 12V auxiliary battery for computers & relays",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "VARTA",
+          "mpn": "Blue Dynamic D24 (60Ah)",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Direct DIN60 fit for MG5 / ZS / MG6 / HS"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Geely",
+          "model": "Emgrand 7 / Coolray / GX3 Pro",
+          "years": "2014–2026",
+          "engine": "All trims",
+          "region": "Chinese",
+          "sharedNumber": "VARTA D24 (60Ah)",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Cross-family DIN60 battery"
+        },
+        {
+          "brand": "Chery",
+          "model": "Arrizo 5 / Tiggo 7 / Jetour X70",
+          "years": "2019–2026",
+          "engine": "All trims",
+          "region": "Chinese",
+          "sharedNumber": "VARTA D24 (60Ah)",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Cross-family DIN60 battery"
+        }
+      ]
+    }
+  ],
+  "discrepancies": []
+}

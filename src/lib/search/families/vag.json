@@ -1,0 +1,3144 @@
+{
+  "family": {
+    "id": "vag",
+    "slug": "vag",
+    "brand": "Volkswagen",
+    "brands": [
+      "Volkswagen",
+      "Skoda",
+      "SEAT",
+      "Audi",
+      "CUPRA"
+    ],
+    "nameEn": "Volkswagen, Skoda, SEAT & Audi",
+    "nameAr": "عائلة فولكس وسكودا وسيات وأودي",
+    "parentCompany": "Volkswagen Group (EATC & Kayan Egypt)",
+    "descriptionEn": "Complete Egypt master database covering 24 VW, Skoda, SEAT, Audi & CUPRA models from 2005 to 2026 (Golf V–VIII, Tiguan, Passat, ID.4, Octavia A5–A8, Kodiaq, Karoq, Superb, Ibiza, Leon, Arona, Ateca, Tarraco, Audi A3/A4/Q3/Q5) directly linked to VGV (W 719/45), MG (Brembo P 85 020) & Chery/Jetour.",
+    "descriptionAr": "قاعدة البيانات الشاملة لمجموعة فولكس فاجن في مصر (24 موديل من 2005 حتى 2026: جولف، تيجوان، باسات، أوكتافيا A5–A8، كودياك، إبيزا، ليون، أودي A3 و Q5) متصلة مباشرة بعائلات VGV و MG وشيري.",
+    "updatedAt": "2026-12-19",
+    "stats": {
+      "models": 24,
+      "partGroups": 20,
+      "replacements": 54,
+      "uniqueDonors": 41,
+      "donorsByRegion": {
+        "European": 36,
+        "Chinese": 4,
+        "Japanese_Korean": 1
+      },
+      "systems": 10,
+      "vehiclePhotos": 13,
+      "partCategoryPhotos": 15
+    }
+  },
+  "systems": [
+    {
+      "id": "filters",
+      "nameEn": "Filters",
+      "nameAr": "الفلاتر"
+    },
+    {
+      "id": "ignition",
+      "nameEn": "Ignition & Spark",
+      "nameAr": "البوجيهات والإشعال"
+    },
+    {
+      "id": "brakes",
+      "nameEn": "Brakes",
+      "nameAr": "الفرامل"
+    },
+    {
+      "id": "engine",
+      "nameEn": "Engine & Belts",
+      "nameAr": "المحرك والسيور"
+    },
+    {
+      "id": "cooling_ac",
+      "nameEn": "Cooling & A/C",
+      "nameAr": "التبريد والتكييف"
+    },
+    {
+      "id": "suspension_steering",
+      "nameEn": "Suspension & Steering",
+      "nameAr": "العفشة والدركسيون"
+    },
+    {
+      "id": "drivetrain",
+      "nameEn": "Drivetrain & Gearbox",
+      "nameAr": "الفتيس والدبرياج"
+    },
+    {
+      "id": "electrical",
+      "nameEn": "Electrical & Sensors",
+      "nameAr": "الكهرباء والحساسات"
+    },
+    {
+      "id": "wipers_lighting",
+      "nameEn": "Wipers & Lighting",
+      "nameAr": "المساحات والإضاءة"
+    },
+    {
+      "id": "body_wheels_fluids",
+      "nameEn": "Fluids & Service Specs",
+      "nameAr": "الزيوت ومواصفات الصيانة"
+    }
+  ],
+  "models": [
+    {
+      "slug": "vw-golf-v-vi",
+      "brand": "Volkswagen",
+      "name": "Volkswagen Golf V / VI",
+      "nameAr": "فولكس فاجن جولف 5 / 6",
+      "bodyType": "Hatchback",
+      "bodyTypeAr": "هاتشباك",
+      "years": "2005–2013",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "195/65R15 · 205/55R16 · 5x112",
+      "photo": {
+        "src": "/cars/volkswagen-golf-vii.jpg",
+        "author": "M 93",
+        "license": "CC BY-SA 3.0 de",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:VW_Golf_1.4_TSI_BlueMotion_Technology_Highline_(VII)_%E2%80%93_Frontansicht,_11._Februar_2013,_D%C3%BCsseldorf.jpg",
+        "sha1": "09c84e50fd00266598478f14ce054f960fb1e9a0"
+      },
+      "status": "active",
+      "notesEn": "PQ35 platform icon in Egypt sharing filters, brakes & hubs with Octavia A5, Jetta & Audi A3 8P.",
+      "notesAr": "أيقونة منصة PQ35 في مصر — بتشارك الفلاتر والفرامل والبلّي مع أوكتافيا A5 وجيتا وأودي A3.",
+      "engines": [
+        {
+          "models": [
+            "vw-golf-v-vi"
+          ],
+          "modelLabel": "Volkswagen Golf V / VI",
+          "code": "BSE 1.6 MPI",
+          "cc": 1595,
+          "kw": 75,
+          "market": "Egypt",
+          "firstListing": "2005",
+          "notes": "8-valve timing-belt 1.6 MPI (PQ35)",
+          "source": "https://www.volkswagen-egypt.com/"
+        },
+        {
+          "models": [
+            "vw-golf-v-vi"
+          ],
+          "modelLabel": "Volkswagen Golf V / VI",
+          "code": "CAXA 1.4 TSI",
+          "cc": 1390,
+          "kw": 90,
+          "market": "Egypt",
+          "firstListing": "2005",
+          "notes": "EA111 1.4 TSI",
+          "source": "https://www.volkswagen-egypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "vw-golf-v-vi"
+          ],
+          "modelLabel": "Volkswagen Golf V / VI",
+          "code": "09G 6AT Aisin / DQ200 7DSG",
+          "maxNm": 200,
+          "limits": "G 055 025 A2 (6AT) / G 052 512 A2 (DQ200)",
+          "source": "https://www.volkswagen-egypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 4,
+        "replacements": 11,
+        "donors": 7
+      }
+    },
+    {
+      "slug": "vw-golf-vii",
+      "brand": "Volkswagen",
+      "name": "Volkswagen Golf VII",
+      "nameAr": "فولكس فاجن جولف 7",
+      "bodyType": "Hatchback",
+      "bodyTypeAr": "هاتشباك",
+      "years": "2013–2020",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "205/55R16 · 225/45R17 · 5x112",
+      "photo": {
+        "src": "/cars/volkswagen-golf-vii.jpg",
+        "author": "M 93",
+        "license": "CC BY-SA 3.0 de",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:VW_Golf_1.4_TSI_BlueMotion_Technology_Highline_(VII)_%E2%80%93_Frontansicht,_11._Februar_2013,_D%C3%BCsseldorf.jpg",
+        "sha1": "09c84e50fd00266598478f14ce054f960fb1e9a0"
+      },
+      "status": "active",
+      "notesEn": "Benchmark MQB hatchback in Egypt; shares nearly every filter, coil, belt & brake with Octavia A7, Leon Mk3 & Audi A3 8V!",
+      "notesAr": "مرجع منصة MQB في مصر — بتشارك نفس الفلاتر والمباين والفرامل مع أوكتافيا A7 وليون وأودي A3!",
+      "engines": [
+        {
+          "models": [
+            "vw-golf-vii"
+          ],
+          "modelLabel": "Volkswagen Golf VII",
+          "code": "CZDA / CHPA / CXSA 1.4 TSI EA211",
+          "cc": 1395,
+          "kw": 110,
+          "market": "Egypt",
+          "firstListing": "2013",
+          "notes": "EA211 timing-belt 1.4 TSI (MANN W 712/95)",
+          "source": "https://www.volkswagen-egypt.com/"
+        },
+        {
+          "models": [
+            "vw-golf-vii"
+          ],
+          "modelLabel": "Volkswagen Golf VII",
+          "code": "CHHB / CXDA 2.0 TSI GTI",
+          "cc": 1984,
+          "kw": 169,
+          "market": "Egypt",
+          "firstListing": "2013",
+          "notes": "EA888 Gen3 2.0 TSI (MANN HU 6013 z)",
+          "source": "https://www.volkswagen-egypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "vw-golf-vii"
+          ],
+          "modelLabel": "Volkswagen Golf VII",
+          "code": "DQ200 7-Speed Dry DSG / DQ250 6-Speed Wet DSG",
+          "maxNm": 350,
+          "limits": "G 052 512 A2 (DQ200) / G 052 182 A2 (DQ250)",
+          "source": "https://www.volkswagen-egypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 17,
+        "replacements": 48,
+        "donors": 35
+      }
+    },
+    {
+      "slug": "vw-golf-viii",
+      "brand": "Volkswagen",
+      "name": "Volkswagen Golf VIII",
+      "nameAr": "فولكس فاجن جولف 8",
+      "bodyType": "Hatchback",
+      "bodyTypeAr": "هاتشباك",
+      "years": "2021–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "205/55R16 · 225/45R17 · 5x112",
+      "photo": {
+        "src": "/cars/volkswagen-golf-vii.jpg",
+        "author": "M 93",
+        "license": "CC BY-SA 3.0 de",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:VW_Golf_1.4_TSI_BlueMotion_Technology_Highline_(VII)_%E2%80%93_Frontansicht,_11._Februar_2013,_D%C3%BCsseldorf.jpg",
+        "sha1": "09c84e50fd00266598478f14ce054f960fb1e9a0"
+      },
+      "status": "active",
+      "notesEn": "Current Egypt Golf VIII (MQB Evo) using proven EA211 1.4 TSI + Aisin 8AT shared with Octavia A8 & Leon Mk4.",
+      "notesAr": "الجيل الثامن من جولف في مصر بمحرك 1.4 TSI وفتيس 8 سرعات Aisin — شقيقة أوكتافيا A8 وليون الجديدة.",
+      "engines": [
+        {
+          "models": [
+            "vw-golf-viii"
+          ],
+          "modelLabel": "Volkswagen Golf VIII",
+          "code": "DJKA 1.4 TSI EA211",
+          "cc": 1395,
+          "kw": 110,
+          "market": "Egypt",
+          "firstListing": "2021",
+          "notes": "Egypt 1.4 TSI 150hp paired with Aisin 8AT!",
+          "source": "https://www.volkswagen-egypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "vw-golf-viii"
+          ],
+          "modelLabel": "Volkswagen Golf VIII",
+          "code": "AQ300 8-Speed Aisin Automatic",
+          "maxNm": 250,
+          "limits": "VW G 055 540 A2",
+          "source": "https://www.volkswagen-egypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 14,
+        "replacements": 39,
+        "donors": 29
+      }
+    },
+    {
+      "slug": "vw-jetta-mk5-mk6",
+      "brand": "Volkswagen",
+      "name": "Volkswagen Jetta (Mk5 / Mk6)",
+      "nameAr": "فولكس فاجن جيتا",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2006–2018",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "205/55R16 · 5x112",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Popular German family sedan on Hatla2ee Egypt.",
+      "notesAr": "سيدان ألمانية منتشرة جداً في مصر على منصة PQ35.",
+      "engines": [
+        {
+          "models": [
+            "vw-jetta-mk5-mk6"
+          ],
+          "modelLabel": "Volkswagen Jetta (Mk5 / Mk6)",
+          "code": "BSE 1.6 MPI / CAXA 1.4 TSI / CZCA 1.4 TSI",
+          "cc": 1595,
+          "kw": 75,
+          "market": "Egypt",
+          "firstListing": "2006",
+          "notes": "PQ35 sedan sharing mechanicals with Golf V/VI & Octavia A5",
+          "source": "https://www.volkswagen-egypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "vw-jetta-mk5-mk6"
+          ],
+          "modelLabel": "Volkswagen Jetta (Mk5 / Mk6)",
+          "code": "09G 6AT / DQ200 7DSG",
+          "maxNm": 200,
+          "limits": "ATF / DQ200 gear oil",
+          "source": "https://www.volkswagen-egypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 4,
+        "replacements": 11,
+        "donors": 7
+      }
+    },
+    {
+      "slug": "vw-passat-b6-b7",
+      "brand": "Volkswagen",
+      "name": "Volkswagen Passat (B6 / B7)",
+      "nameAr": "فولكس فاجن باسات B6 / B7",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان متوسطة",
+      "years": "2006–2015",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "215/55R16 · 235/45R17 · 5x112",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Executive German sedan widely traded in Egypt; EA888 Gen2 shares MANN W 719/45 directly with VGV U75 Plus!",
+      "notesAr": "باسات B6/B7 — محركها 1.8/2.0 TSI بيشارك فلتر الزيت W719/45 مباشرة مع VGV U75 Plus!",
+      "engines": [
+        {
+          "models": [
+            "vw-passat-b6-b7"
+          ],
+          "modelLabel": "Volkswagen Passat (B6 / B7)",
+          "code": "CAXA 1.4 TSI / CDAA 1.8 TSI / CCZB 2.0 TSI",
+          "cc": 1798,
+          "kw": 118,
+          "market": "Egypt",
+          "firstListing": "2006",
+          "notes": "EA888 1.8/2.0 TSI uses MANN W 719/45 (shared with VGV U75 Plus 2.0T!)",
+          "source": "https://www.volkswagen-egypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "vw-passat-b6-b7"
+          ],
+          "modelLabel": "Volkswagen Passat (B6 / B7)",
+          "code": "DQ200 7DSG / DQ250 6DSG",
+          "maxNm": 280,
+          "limits": "G 052 182 A2 (Wet DSG)",
+          "source": "https://www.volkswagen-egypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 6,
+        "replacements": 17,
+        "donors": 12
+      }
+    },
+    {
+      "slug": "vw-passat-b8",
+      "brand": "Volkswagen",
+      "name": "Volkswagen Passat (B8)",
+      "nameAr": "فولكس فاجن باسات B8",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان فاخرة",
+      "years": "2015–2024",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "215/60R16 · 215/55R17 · 5x112",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Egypt's flagship MQB German sedan; exact mechanical sister of Skoda Superb B8.",
+      "notesAr": "باسات B8 على منصة MQB — شقيقة ميكانيكية كاملة لسكودا سوبيرب.",
+      "engines": [
+        {
+          "models": [
+            "vw-passat-b8"
+          ],
+          "modelLabel": "Volkswagen Passat (B8)",
+          "code": "CZDA 1.4 TSI EA211",
+          "cc": 1395,
+          "kw": 110,
+          "market": "Egypt",
+          "firstListing": "2015",
+          "notes": "Egypt main 1.4 TSI 150hp MQB (MANN W 712/95 + CUK 26 009)",
+          "source": "https://www.volkswagen-egypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "vw-passat-b8"
+          ],
+          "modelLabel": "Volkswagen Passat (B8)",
+          "code": "DQ200 7-Speed DSG",
+          "maxNm": 250,
+          "limits": "G 052 512 A2",
+          "source": "https://www.volkswagen-egypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 15,
+        "replacements": 42,
+        "donors": 31
+      }
+    },
+    {
+      "slug": "vw-tiguan-mk1",
+      "brand": "Volkswagen",
+      "name": "Volkswagen Tiguan (Mk1 5N)",
+      "nameAr": "فولكس فاجن تيجوان (الشكل القديم)",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV",
+      "years": "2008–2016",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "215/65R16 · 235/55R17 · 5x112",
+      "photo": {
+        "src": "/cars/volkswagen-tiguan.jpg",
+        "author": "Overlaet",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_Tiguan_(front_side_quarter).jpg",
+        "sha1": "45d017fb91a45070922f4b8789705a56cc4ba25f"
+      },
+      "status": "active",
+      "notesEn": "First-gen Tiguan popular on Hatla2ee Egypt; shares PQ35 chassis with Audi Q3 8U.",
+      "notesAr": "الجيل الأول من تيجوان في مصر — شقيقة أودي Q3 الشكل القديم.",
+      "engines": [
+        {
+          "models": [
+            "vw-tiguan-mk1"
+          ],
+          "modelLabel": "Volkswagen Tiguan (Mk1 5N)",
+          "code": "CAVA / CAXA 1.4 TSI / CCZB 2.0 TSI",
+          "cc": 1984,
+          "kw": 147,
+          "market": "Egypt",
+          "firstListing": "2008",
+          "notes": "PQ35 SUV (2.0 TSI shares MANN W 719/45 with VGV U75 Plus!)",
+          "source": "https://www.volkswagen-egypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "vw-tiguan-mk1"
+          ],
+          "modelLabel": "Volkswagen Tiguan (Mk1 5N)",
+          "code": "DQ250 6-Speed Wet DSG / 09M 6AT",
+          "maxNm": 280,
+          "limits": "G 052 182 A2",
+          "source": "https://www.volkswagen-egypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 6,
+        "replacements": 17,
+        "donors": 12
+      }
+    },
+    {
+      "slug": "vw-tiguan-mk2",
+      "brand": "Volkswagen",
+      "name": "Volkswagen Tiguan (Mk2 / Mk3)",
+      "nameAr": "فولكس فاجن تيجوان (الشكل الحديث)",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV",
+      "years": "2017–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "215/65R17 · 235/55R18 · 255/45R19 · 5x112",
+      "photo": {
+        "src": "/cars/volkswagen-tiguan.jpg",
+        "author": "Overlaet",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_Tiguan_(front_side_quarter).jpg",
+        "sha1": "45d017fb91a45070922f4b8789705a56cc4ba25f"
+      },
+      "status": "active",
+      "notesEn": "Egypt's best-selling European SUV; exact mechanical sibling of Skoda Kodiaq, SEAT Tarraco & Audi Q3!",
+      "notesAr": "أكثر SUV أوروبية مبيعاً في مصر — شقيقة ميكانيكية كاملة لسكودا كودياك وسيات تاراكو وأودي Q3!",
+      "engines": [
+        {
+          "models": [
+            "vw-tiguan-mk2"
+          ],
+          "modelLabel": "Volkswagen Tiguan (Mk2 / Mk3)",
+          "code": "CZDA / DJKA 1.4 TSI EA211",
+          "cc": 1395,
+          "kw": 110,
+          "market": "Egypt",
+          "firstListing": "2017",
+          "notes": "Egypt #1 European SUV powertrain (MANN W 712/95 + C 27 009 + CUK 26 009)",
+          "source": "https://www.volkswagen-egypt.com/"
+        },
+        {
+          "models": [
+            "vw-tiguan-mk2"
+          ],
+          "modelLabel": "Volkswagen Tiguan (Mk2 / Mk3)",
+          "code": "DKZA 2.0 TSI R-Line",
+          "cc": 1984,
+          "kw": 140,
+          "market": "Egypt",
+          "firstListing": "2017",
+          "notes": "EA888 Gen3 2.0 TSI (MANN HU 6013 z)",
+          "source": "https://www.volkswagen-egypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "vw-tiguan-mk2"
+          ],
+          "modelLabel": "Volkswagen Tiguan (Mk2 / Mk3)",
+          "code": "DQ250 6-Speed Wet DSG / DQ381 7-Speed Wet DSG",
+          "maxNm": 320,
+          "limits": "VW G 052 182 A2 / Febi 39070",
+          "source": "https://www.volkswagen-egypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 17,
+        "replacements": 48,
+        "donors": 35
+      }
+    },
+    {
+      "slug": "vw-t-roc",
+      "brand": "Volkswagen",
+      "name": "Volkswagen T-Roc",
+      "nameAr": "فولكس فاجن T-Roc",
+      "bodyType": "Crossover",
+      "bodyTypeAr": "كروس أوفر",
+      "years": "2020–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "215/55R17 · 215/50R18 · 5x112",
+      "photo": {
+        "src": "/cars/volkswagen-tiguan.jpg",
+        "author": "Overlaet",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_Tiguan_(front_side_quarter).jpg",
+        "sha1": "45d017fb91a45070922f4b8789705a56cc4ba25f"
+      },
+      "status": "active",
+      "notesEn": "Compact MQB crossover sold by EATC Egypt.",
+      "notesAr": "كروس أوفر ألمانية من فولكس فاجن مصر بمحرك 1.4 TSI وفتيس 8 سرعات.",
+      "engines": [
+        {
+          "models": [
+            "vw-t-roc"
+          ],
+          "modelLabel": "Volkswagen T-Roc",
+          "code": "DJKA 1.4 TSI EA211",
+          "cc": 1395,
+          "kw": 110,
+          "market": "Egypt",
+          "firstListing": "2020",
+          "notes": "MQB 1.4 TSI + Aisin 8AT shared with Golf VIII & Karoq",
+          "source": "https://www.volkswagen-egypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "vw-t-roc"
+          ],
+          "modelLabel": "Volkswagen T-Roc",
+          "code": "AQ300 8-Speed Automatic",
+          "maxNm": 250,
+          "limits": "VW G 055 540 A2",
+          "source": "https://www.volkswagen-egypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 14,
+        "replacements": 39,
+        "donors": 29
+      }
+    },
+    {
+      "slug": "vw-id4",
+      "brand": "Volkswagen",
+      "name": "Volkswagen ID.4 (Crozz / X / Pro EV)",
+      "nameAr": "فولكس فاجن ID.4 (كهرباء)",
+      "bodyType": "SUV (EV)",
+      "bodyTypeAr": "SUV كهربائية",
+      "years": "2021–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "235/55R19 · 255/50R19 · 5x112",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Egypt's #1 electric SUV; shares MEB platform & cabin filter with Audi Q4 e-tron & Skoda Enyaq.",
+      "notesAr": "أكثر سيارة كهربائية انتشاراً في مصر — بتشارك فلتر التكييف ومنصة MEB مع أودي Q4 وسكودا إنياك.",
+      "engines": [
+        {
+          "models": [
+            "vw-id4"
+          ],
+          "modelLabel": "Volkswagen ID.4 (Crozz / X / Pro EV)",
+          "code": "APP310 Electric Motor (MEB)",
+          "cc": null,
+          "kw": 150,
+          "market": "Egypt",
+          "firstListing": "2021",
+          "notes": "77 kWh BEV — uses MEB cabin filter 1EA 819 669 / MANN CUK 36 006!",
+          "source": "https://www.volkswagen-egypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "vw-id4"
+          ],
+          "modelLabel": "Volkswagen ID.4 (Crozz / X / Pro EV)",
+          "code": "Single-Speed EV Reduction Gear",
+          "maxNm": 310,
+          "limits": "VW EV Gearbox Oil",
+          "source": "https://www.volkswagen-egypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 3,
+        "replacements": 5,
+        "donors": 5
+      }
+    },
+    {
+      "slug": "skoda-octavia-a5",
+      "brand": "Skoda",
+      "name": "Skoda Octavia (A5)",
+      "nameAr": "سكودا أوكتافيا A5",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2005–2013",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "195/65R15 · 205/55R16 · 5x112",
+      "photo": {
+        "src": "/cars/skoda-octavia.jpg",
+        "author": "Vauxford",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:2018_Skoda_Octavia_VRS_Estate_Front.jpg",
+        "sha1": "bf3bbe9ac5d198aba3e486ff52c32fe8f2318f5f"
+      },
+      "status": "active",
+      "notesEn": "One of Egypt's most beloved European family sedans; PQ35 sister of VW Golf V/VI & Jetta.",
+      "notesAr": "أشهر سيارة أوروبية عائلية في تاريخ مصر — شقيقة جولف 5/6 وجيتا.",
+      "engines": [
+        {
+          "models": [
+            "skoda-octavia-a5"
+          ],
+          "modelLabel": "Skoda Octavia (A5)",
+          "code": "BSE 1.6 MPI",
+          "cc": 1595,
+          "kw": 75,
+          "market": "Egypt",
+          "firstListing": "2005",
+          "notes": "Legendary Egypt A5 1.6 MPI (MANN W 719/30)",
+          "source": "https://www.skoda-egypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "skoda-octavia-a5"
+          ],
+          "modelLabel": "Skoda Octavia (A5)",
+          "code": "09G 6-Speed Aisin Automatic",
+          "maxNm": 155,
+          "limits": "VW G 055 025 A2",
+          "source": "https://www.skoda-egypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 4,
+        "replacements": 11,
+        "donors": 7
+      }
+    },
+    {
+      "slug": "skoda-octavia-a7",
+      "brand": "Skoda",
+      "name": "Skoda Octavia (A7)",
+      "nameAr": "سكودا أوكتافيا A7",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2014–2020",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "205/55R16 · 225/45R17 · 5x112",
+      "photo": {
+        "src": "/cars/skoda-octavia.jpg",
+        "author": "Vauxford",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:2018_Skoda_Octavia_VRS_Estate_Front.jpg",
+        "sha1": "bf3bbe9ac5d198aba3e486ff52c32fe8f2318f5f"
+      },
+      "status": "active",
+      "notesEn": "Massive Egypt hit on Hatla2ee; shares MQB filters, brakes & suspension with Golf VII & Leon Mk3!",
+      "notesAr": "أوكتافيا A7 — بتشارك الفلاتر والفرامل والعفشة بالكامل مع جولف 7 وسيات ليون!",
+      "engines": [
+        {
+          "models": [
+            "skoda-octavia-a7"
+          ],
+          "modelLabel": "Skoda Octavia (A7)",
+          "code": "CWVA 1.6 MPI EA211",
+          "cc": 1598,
+          "kw": 81,
+          "market": "Egypt",
+          "firstListing": "2014",
+          "notes": "Egypt 1.6 MPI (2015–2020) — uses MANN W 712/95!",
+          "source": "https://www.skoda-egypt.com/"
+        },
+        {
+          "models": [
+            "skoda-octavia-a7"
+          ],
+          "modelLabel": "Skoda Octavia (A7)",
+          "code": "CHPA / CZDA 1.4 TSI EA211",
+          "cc": 1395,
+          "kw": 110,
+          "market": "Egypt",
+          "firstListing": "2014",
+          "notes": "1.4 TSI turbo MQB",
+          "source": "https://www.skoda-egypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "skoda-octavia-a7"
+          ],
+          "modelLabel": "Skoda Octavia (A7)",
+          "code": "AQ160 6AT Aisin (1.6) / DQ200 7DSG (1.4T)",
+          "maxNm": 250,
+          "limits": "G 055 025 A2 / G 052 512 A2",
+          "source": "https://www.skoda-egypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 14,
+        "replacements": 39,
+        "donors": 29
+      }
+    },
+    {
+      "slug": "skoda-octavia-a8",
+      "brand": "Skoda",
+      "name": "Skoda Octavia (A8)",
+      "nameAr": "سكودا أوكتافيا A8",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2021–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "205/55R17 · 225/45R18 · 5x112",
+      "photo": {
+        "src": "/cars/skoda-octavia.jpg",
+        "author": "Vauxford",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:2018_Skoda_Octavia_VRS_Estate_Front.jpg",
+        "sha1": "bf3bbe9ac5d198aba3e486ff52c32fe8f2318f5f"
+      },
+      "status": "active",
+      "notesEn": "Current Kayan Egypt Octavia A8; mechanical twin of VW Golf VIII & SEAT Leon Mk4.",
+      "notesAr": "الجيل الحالي من أوكتافيا A8 في مصر — شقيقة توأم لفولكس جولف 8 وسيات ليون الجديدة.",
+      "engines": [
+        {
+          "models": [
+            "skoda-octavia-a8"
+          ],
+          "modelLabel": "Skoda Octavia (A8)",
+          "code": "DJKA 1.4 TSI EA211",
+          "cc": 1395,
+          "kw": 110,
+          "market": "Egypt",
+          "firstListing": "2021",
+          "notes": "Egypt 1.4 TSI 150hp + Aisin 8AT (exact Golf VIII twin!)",
+          "source": "https://www.skoda-egypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "skoda-octavia-a8"
+          ],
+          "modelLabel": "Skoda Octavia (A8)",
+          "code": "AQ300 8-Speed Aisin Automatic",
+          "maxNm": 250,
+          "limits": "VW G 055 540 A2",
+          "source": "https://www.skoda-egypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 14,
+        "replacements": 39,
+        "donors": 29
+      }
+    },
+    {
+      "slug": "skoda-superb",
+      "brand": "Skoda",
+      "name": "Skoda Superb",
+      "nameAr": "سكودا سوبيرب",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان فاخرة",
+      "years": "2009–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "215/55R17 · 235/45R18 · 5x112",
+      "photo": {
+        "src": "/cars/skoda-octavia.jpg",
+        "author": "Vauxford",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:2018_Skoda_Octavia_VRS_Estate_Front.jpg",
+        "sha1": "bf3bbe9ac5d198aba3e486ff52c32fe8f2318f5f"
+      },
+      "status": "active",
+      "notesEn": "Flagship Skoda sedan in Egypt sharing exact MQB platform & parts with VW Passat B8.",
+      "notesAr": "سكودا سوبيرب الفاخرة — شقيقة ميكانيكية كاملة لفولكس فاجن باسات B8.",
+      "engines": [
+        {
+          "models": [
+            "skoda-superb"
+          ],
+          "modelLabel": "Skoda Superb",
+          "code": "CZDA / DJKA 1.4 TSI / DKZA 2.0 TSI",
+          "cc": 1395,
+          "kw": 110,
+          "market": "Egypt",
+          "firstListing": "2009",
+          "notes": "Direct MQB sister of VW Passat B8!",
+          "source": "https://www.skoda-egypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "skoda-superb"
+          ],
+          "modelLabel": "Skoda Superb",
+          "code": "DQ200 7DSG / DQ381 7DSG",
+          "maxNm": 350,
+          "limits": "G 052 512 A2 / G 052 182 A2",
+          "source": "https://www.skoda-egypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 17,
+        "replacements": 48,
+        "donors": 35
+      }
+    },
+    {
+      "slug": "skoda-karoq",
+      "brand": "Skoda",
+      "name": "Skoda Karoq",
+      "nameAr": "سكودا كاروك",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV مدمجة",
+      "years": "2019–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "215/55R17 · 215/50R18 · 5x112",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Compact MQB SUV sharing mechanicals 1:1 with SEAT Ateca.",
+      "notesAr": "SUV مدمجة من كيان مصر — شقيقة توأم لسيات أتيكا.",
+      "engines": [
+        {
+          "models": [
+            "skoda-karoq"
+          ],
+          "modelLabel": "Skoda Karoq",
+          "code": "DJKA 1.4 TSI EA211",
+          "cc": 1395,
+          "kw": 110,
+          "market": "Egypt",
+          "firstListing": "2019",
+          "notes": "Exact twin of SEAT Ateca & VW T-Roc!",
+          "source": "https://www.skoda-egypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "skoda-karoq"
+          ],
+          "modelLabel": "Skoda Karoq",
+          "code": "AQ300 8-Speed Aisin Automatic",
+          "maxNm": 250,
+          "limits": "VW G 055 540 A2",
+          "source": "https://www.skoda-egypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 14,
+        "replacements": 39,
+        "donors": 29
+      }
+    },
+    {
+      "slug": "skoda-kodiaq",
+      "brand": "Skoda",
+      "name": "Skoda Kodiaq",
+      "nameAr": "سكودا كودياك",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV عائلية 7 راكب",
+      "years": "2018–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "215/65R17 · 235/55R18 · 235/50R19 · 5x112",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Egypt's favorite 7-seat European SUV; shares platform, filters, brakes & DSG with VW Tiguan Mk2 & SEAT Tarraco!",
+      "notesAr": "أشهر SUV أوروبية 7 راكب في مصر — شقيقة فولكس تيجوان وسيات تاراكو في كل قطع الصيانة!",
+      "engines": [
+        {
+          "models": [
+            "skoda-kodiaq"
+          ],
+          "modelLabel": "Skoda Kodiaq",
+          "code": "CZDA / DJKA 1.4 TSI EA211",
+          "cc": 1395,
+          "kw": 110,
+          "market": "Egypt",
+          "firstListing": "2018",
+          "notes": "Egypt #1 7-seat European SUV (exact Tiguan Mk2 & Tarraco mechanicals!)",
+          "source": "https://www.skoda-egypt.com/"
+        },
+        {
+          "models": [
+            "skoda-kodiaq"
+          ],
+          "modelLabel": "Skoda Kodiaq",
+          "code": "DKZA 2.0 TSI Sportline",
+          "cc": 1984,
+          "kw": 140,
+          "market": "Egypt",
+          "firstListing": "2018",
+          "notes": "EA888 Gen3 2.0 TSI (MANN HU 6013 z)",
+          "source": "https://www.skoda-egypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "skoda-kodiaq"
+          ],
+          "modelLabel": "Skoda Kodiaq",
+          "code": "DQ250 6-Speed Wet DSG / DQ381 7DSG",
+          "maxNm": 320,
+          "limits": "VW G 052 182 A2 / Febi 39070",
+          "source": "https://www.skoda-egypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 17,
+        "replacements": 48,
+        "donors": 35
+      }
+    },
+    {
+      "slug": "skoda-scala-kamiq",
+      "brand": "Skoda",
+      "name": "Skoda Scala / Kamiq / Rapid",
+      "nameAr": "سكودا سكالا / كاميك / رابيد",
+      "bodyType": "Hatchback / Crossover",
+      "bodyTypeAr": "هاتشباك / كروس أوفر",
+      "years": "2013–2025",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "205/55R16 · 205/50R17 · 5x100",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Compact Skoda family sharing 1.6 MPI EA211 & 6AT with SEAT Ibiza/Arona & VW Polo.",
+      "notesAr": "سكودا رابيد وسكالا وكاميك — بتشارك محرك 1.6 MPI وفتيس 6 سرعات مع سيات إبيزا وأرونا.",
+      "engines": [
+        {
+          "models": [
+            "skoda-scala-kamiq"
+          ],
+          "modelLabel": "Skoda Scala / Kamiq / Rapid",
+          "code": "CWVA 1.6 MPI EA211",
+          "cc": 1598,
+          "kw": 81,
+          "market": "Egypt",
+          "firstListing": "2013",
+          "notes": "1.6L MPI EA211 (MANN W 712/95) shared with SEAT Ibiza & Arona",
+          "source": "https://www.skoda-egypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "skoda-scala-kamiq"
+          ],
+          "modelLabel": "Skoda Scala / Kamiq / Rapid",
+          "code": "AQ160 6-Speed Automatic",
+          "maxNm": 155,
+          "limits": "VW G 055 025 A2",
+          "source": "https://www.skoda-egypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 6,
+        "replacements": 17,
+        "donors": 13
+      }
+    },
+    {
+      "slug": "seat-ibiza",
+      "brand": "SEAT",
+      "name": "SEAT Ibiza (Mk4 / Mk5)",
+      "nameAr": "سيات إبيزا",
+      "bodyType": "Hatchback",
+      "bodyTypeAr": "هاتشباك",
+      "years": "2009–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "185/65R15 · 215/45R17 · 5x100",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Huge youth favorite in Egypt; shares EA211 engine & filters with SEAT Arona, VW Polo & Skoda Fabia/Scala.",
+      "notesAr": "أشهر هاتشباك شبابية أوروبية في مصر — بتشارك محرك وفلاتر سيات أرونا وسكودا سكالا وفولكس بولو.",
+      "engines": [
+        {
+          "models": [
+            "seat-ibiza"
+          ],
+          "modelLabel": "SEAT Ibiza (Mk4 / Mk5)",
+          "code": "CWVA 1.6 MPI / DKLA 1.0 TSI EA211",
+          "cc": 1598,
+          "kw": 81,
+          "market": "Egypt",
+          "firstListing": "2009",
+          "notes": "MQB-A0 1.6 MPI / 1.0 TSI (MANN W 712/95)",
+          "source": "https://www.skoda-egypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "seat-ibiza"
+          ],
+          "modelLabel": "SEAT Ibiza (Mk4 / Mk5)",
+          "code": "AQ160 6AT / DQ200 7DSG",
+          "maxNm": 200,
+          "limits": "G 055 025 A2 / G 052 512 A2",
+          "source": "https://www.skoda-egypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 6,
+        "replacements": 17,
+        "donors": 13
+      }
+    },
+    {
+      "slug": "seat-leon",
+      "brand": "SEAT",
+      "name": "SEAT Leon (Mk3 / Mk4)",
+      "nameAr": "سيات ليون",
+      "bodyType": "Hatchback",
+      "bodyTypeAr": "هاتشباك رياضية",
+      "years": "2014–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "205/55R16 · 225/45R17 · 5x112",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Sporty MQB hatchback sharing 100% of core service parts with Golf VII/VIII & Octavia A7/A8.",
+      "notesAr": "شقيقة ميكانيكية كاملة لفولكس جولف 7/8 وسكودا أوكتافيا A7/A8.",
+      "engines": [
+        {
+          "models": [
+            "seat-leon"
+          ],
+          "modelLabel": "SEAT Leon (Mk3 / Mk4)",
+          "code": "CZDA / DJKA 1.4 TSI / CWVA 1.6 MPI",
+          "cc": 1395,
+          "kw": 110,
+          "market": "Egypt",
+          "firstListing": "2014",
+          "notes": "Exact mechanical twin of VW Golf VII/VIII & Skoda Octavia A7/A8!",
+          "source": "https://www.skoda-egypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "seat-leon"
+          ],
+          "modelLabel": "SEAT Leon (Mk3 / Mk4)",
+          "code": "DQ200 7DSG / AQ300 8AT",
+          "maxNm": 250,
+          "limits": "G 052 512 A2 / G 055 540 A2",
+          "source": "https://www.skoda-egypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 14,
+        "replacements": 39,
+        "donors": 29
+      }
+    },
+    {
+      "slug": "seat-arona",
+      "brand": "SEAT",
+      "name": "SEAT Arona",
+      "nameAr": "سيات أرونا",
+      "bodyType": "Crossover",
+      "bodyTypeAr": "كروس أوفر",
+      "years": "2018–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "205/60R16 · 205/55R17 · 5x100",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Popular European compact crossover in Egypt built directly on SEAT Ibiza MQB-A0.",
+      "notesAr": "كروس أوفر شبابية مبنية على نفس ميكانيكا سيات إبيزا.",
+      "engines": [
+        {
+          "models": [
+            "seat-arona"
+          ],
+          "modelLabel": "SEAT Arona",
+          "code": "CWVA 1.6 MPI / DKLA 1.0 TSI",
+          "cc": 1598,
+          "kw": 81,
+          "market": "Egypt",
+          "firstListing": "2018",
+          "notes": "Exact mechanical sister of SEAT Ibiza Mk5",
+          "source": "https://www.skoda-egypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "seat-arona"
+          ],
+          "modelLabel": "SEAT Arona",
+          "code": "AQ160 6AT / DQ200 7DSG",
+          "maxNm": 200,
+          "limits": "G 055 025 A2 / G 052 512 A2",
+          "source": "https://www.skoda-egypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 6,
+        "replacements": 17,
+        "donors": 13
+      }
+    },
+    {
+      "slug": "seat-ateca-tarraco",
+      "brand": "SEAT",
+      "name": "SEAT Ateca & Tarraco",
+      "nameAr": "سيات أتيكا وتاراكو",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV",
+      "years": "2018–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "215/55R17 · 235/50R19 · 5x112",
+      "photo": null,
+      "status": "active",
+      "notesEn": "SEAT SUVs sharing exact MQB hardware with Skoda Karoq/Kodiaq & VW Tiguan.",
+      "notesAr": "أتيكا شقيقة سكودا كاروك، وتاراكو شقيقة فولكس تيجوان وسكودا كودياك.",
+      "engines": [
+        {
+          "models": [
+            "seat-ateca-tarraco"
+          ],
+          "modelLabel": "SEAT Ateca & Tarraco",
+          "code": "CZDA / DJKA 1.4 TSI EA211",
+          "cc": 1395,
+          "kw": 110,
+          "market": "Egypt",
+          "firstListing": "2018",
+          "notes": "Ateca = Skoda Karoq · Tarraco = VW Tiguan / Skoda Kodiaq!",
+          "source": "https://www.skoda-egypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "seat-ateca-tarraco"
+          ],
+          "modelLabel": "SEAT Ateca & Tarraco",
+          "code": "AQ300 8AT / DQ250 6-Speed Wet DSG",
+          "maxNm": 250,
+          "limits": "G 052 182 A2 (Tarraco) / G 055 540 A2 (Ateca)",
+          "source": "https://www.skoda-egypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 16,
+        "replacements": 45,
+        "donors": 33
+      }
+    },
+    {
+      "slug": "audi-a3",
+      "brand": "Audi",
+      "name": "Audi A3 (8P / 8V / 8Y)",
+      "nameAr": "أودي A3",
+      "bodyType": "Sedan / Hatchback",
+      "bodyTypeAr": "سيدان / هاتشباك فاخرة",
+      "years": "2005–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "205/55R16 · 225/45R17 · 5x112",
+      "photo": {
+        "src": "/cars/audi-a1-8x.jpg",
+        "author": "M 93",
+        "license": "CC BY-SA 3.0 DE",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:Audi_A1_1.2_TFSI_Ambition_S-line_%E2%80%93_Frontansicht,_14._April_2011,_Velbert.jpg",
+        "sha1": "58228089b88c4222f7b2443b0a7f89317c685175"
+      },
+      "status": "active",
+      "notesEn": "Best-selling Audi in Egypt; shares MQB filters, spark plugs, timing belt & brakes with Golf & Octavia!",
+      "notesAr": "أكثر سيارات أودي انتشاراً في مصر — بتشارك فلاتر وبوجيهات وسير كاتينة وفرامل جولف وأوكتافيا!",
+      "engines": [
+        {
+          "models": [
+            "audi-a3"
+          ],
+          "modelLabel": "Audi A3 (8P / 8V / 8Y)",
+          "code": "CZDA / DJKA 1.4 TSI / 1.5 TSI / 1.0 TSI",
+          "cc": 1395,
+          "kw": 110,
+          "market": "Egypt",
+          "firstListing": "2005",
+          "notes": "Exact MQB luxury twin of VW Golf & Skoda Octavia!",
+          "source": "https://www.volkswagen-egypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "audi-a3"
+          ],
+          "modelLabel": "Audi A3 (8P / 8V / 8Y)",
+          "code": "DQ200 7DSG / AQ300 8AT",
+          "maxNm": 250,
+          "limits": "G 052 512 A2 / G 055 540 A2",
+          "source": "https://www.volkswagen-egypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 16,
+        "replacements": 45,
+        "donors": 29
+      }
+    },
+    {
+      "slug": "audi-a4-q5",
+      "brand": "Audi",
+      "name": "Audi A4 & Q5 (B8 / B9 / 8R / FY)",
+      "nameAr": "أودي A4 و Q5",
+      "bodyType": "Sedan / SUV",
+      "bodyTypeAr": "سيدان / SUV فاخرة",
+      "years": "2008–2025",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "225/50R17 · 235/60R18 · 5x112",
+      "photo": {
+        "src": "/cars/audi-q5.jpg",
+        "author": "Vauxford",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:2021_Audi_Q5_S_Line_45_TFSi_MHEV_Quattro_facelift_2.0_Front.jpg",
+        "sha1": "0d1b6f642e7e04a8835e68c8cfc8fb352c0caa05"
+      },
+      "status": "active",
+      "notesEn": "Luxury MLB Audi models in Egypt; EA888 2.0T connects directly to VGV U75 Plus via MANN W 719/45!",
+      "notesAr": "أودي A4 و Q5 — محرك 2.0 TFSI بيشارك فلتر الزيت W719/45 مع VGV U75 Plus!",
+      "engines": [
+        {
+          "models": [
+            "audi-a4-q5"
+          ],
+          "modelLabel": "Audi A4 & Q5 (B8 / B9 / 8R / FY)",
+          "code": "CDNC / CYMC 2.0 TFSI EA888",
+          "cc": 1984,
+          "kw": 155,
+          "market": "Egypt",
+          "firstListing": "2008",
+          "notes": "EA888 Gen2 uses MANN W 719/45 (shared with VGV U75 Plus 2.0T!); Gen3 uses HU 6013 z!",
+          "source": "https://www.volkswagen-egypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "audi-a4-q5"
+          ],
+          "modelLabel": "Audi A4 & Q5 (B8 / B9 / 8R / FY)",
+          "code": "DL501 / DL382 7-Speed S-Tronic",
+          "maxNm": 370,
+          "limits": "VW G 052 529 A2",
+          "source": "https://www.volkswagen-egypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 4,
+        "replacements": 11,
+        "donors": 8
+      }
+    },
+    {
+      "slug": "audi-q3-cupra",
+      "brand": "Audi",
+      "name": "Audi Q2 / Q3 & CUPRA Formentor",
+      "nameAr": "أودي Q2 / Q3 وكوبرا فورمينتور",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV رياضية",
+      "years": "2012–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "215/65R17 · 245/45R18 · 5x112",
+      "photo": {
+        "src": "/cars/audi-q5.jpg",
+        "author": "Vauxford",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:2021_Audi_Q5_S_Line_45_TFSi_MHEV_Quattro_facelift_2.0_Front.jpg",
+        "sha1": "0d1b6f642e7e04a8835e68c8cfc8fb352c0caa05"
+      },
+      "status": "active",
+      "notesEn": "Premium MQB crossovers in Egypt sharing exact maintenance hardware with Tiguan & Kodiaq.",
+      "notesAr": "كروس أوفر فاخرة على منصة MQB بتشارك نفس فلاتر وفرامل تيجوان وكودياك.",
+      "engines": [
+        {
+          "models": [
+            "audi-q3-cupra"
+          ],
+          "modelLabel": "Audi Q2 / Q3 & CUPRA Formentor",
+          "code": "CZDA / DJKA 1.4 TSI / DKZA 2.0 TSI",
+          "cc": 1395,
+          "kw": 110,
+          "market": "Egypt",
+          "firstListing": "2012",
+          "notes": "Shares MQB EA211/EA888 filters & brakes with VW Tiguan & Skoda Kodiaq!",
+          "source": "https://www.volkswagen-egypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "audi-q3-cupra"
+          ],
+          "modelLabel": "Audi Q2 / Q3 & CUPRA Formentor",
+          "code": "DQ250 / DQ381 Wet DSG",
+          "maxNm": 320,
+          "limits": "VW G 052 182 A2",
+          "source": "https://www.volkswagen-egypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 17,
+        "replacements": 48,
+        "donors": 35
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "vag:oil-filter-ea211-w712-95",
+      "system": "filters",
+      "category": "oil_filter",
+      "photoCategory": "oil_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Oil Filter (EA211 1.4 TSI / 1.5 TSI / 1.6 MPI — All MQB)",
+      "nameAr": "فلتر زيت موتور (محرك 1.4 TSI و 1.6 MPI — جولف / أوكتافيا / تيجوان / كودياك / ليون / أودي A3)",
+      "position": "Engine Block",
+      "vgvModels": [
+        "vw-golf-vii",
+        "vw-golf-viii",
+        "vw-passat-b8",
+        "vw-tiguan-mk2",
+        "vw-t-roc",
+        "skoda-octavia-a7",
+        "skoda-octavia-a8",
+        "skoda-superb",
+        "skoda-karoq",
+        "skoda-kodiaq",
+        "skoda-scala-kamiq",
+        "seat-ibiza",
+        "seat-leon",
+        "seat-arona",
+        "seat-ateca-tarraco",
+        "audi-a3",
+        "audi-q3-cupra"
+      ],
+      "engineCodes": [
+        "CZDA",
+        "CZEA",
+        "CHPA",
+        "DJKA",
+        "CWVA",
+        "DADA",
+        "DKLA"
+      ],
+      "oemNumbers": [
+        "04E 115 561 H",
+        "04E 115 561 T",
+        "04E 115 561 AC"
+      ],
+      "specs": "Spin-on · Thread 3/4-16 UNF · OD 76mm · Height 79mm · Universal EA211 oil filter!",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "W 712/95",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Exact VW/Audi/Skoda/SEAT factory OE oil filter (verified in CarzBot DB!)"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "0 451 103 314",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "Direct OE replacement"
+        },
+        {
+          "brand": "MAHLE",
+          "mpn": "OC 977/1",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://web.tecalliance.net/mahle-catalog/",
+          "notes": "Direct OE replacement"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Volkswagen",
+          "model": "Golf VII & VIII · Passat B8 · Tiguan Mk2 · T-Roc",
+          "years": "2013–2026",
+          "engine": "1.4 TSI EA211",
+          "region": "European",
+          "sharedNumber": "04E 115 561 H / MANN W 712/95",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Exact 5-brand VAG EA211 oil filter"
+        },
+        {
+          "brand": "Skoda",
+          "model": "Octavia A7 & A8 · Kodiaq · Karoq · Superb · Scala",
+          "years": "2014–2026",
+          "engine": "1.4 TSI / 1.6 MPI",
+          "region": "European",
+          "sharedNumber": "MANN W 712/95",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Exact 5-brand VAG EA211 oil filter"
+        },
+        {
+          "brand": "SEAT",
+          "model": "Ibiza · Leon · Arona · Ateca · Tarraco",
+          "years": "2014–2026",
+          "engine": "1.4 TSI / 1.6 MPI / 1.0 TSI",
+          "region": "European",
+          "sharedNumber": "MANN W 712/95",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Exact 5-brand VAG EA211 oil filter"
+        },
+        {
+          "brand": "Audi",
+          "model": "A3 · Q2 · Q3 · CUPRA Formentor",
+          "years": "2014–2026",
+          "engine": "1.4 TFSI / 35 TFSI",
+          "region": "European",
+          "sharedNumber": "MANN W 712/95",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Exact 5-brand VAG EA211 oil filter"
+        }
+      ]
+    },
+    {
+      "id": "vag:oil-filter-ea888-gen2-w719-45",
+      "system": "filters",
+      "category": "oil_filter",
+      "photoCategory": "oil_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Oil Filter (EA888 Gen2 1.8 / 2.0 TSI — Shared with VGV U75 Plus!)",
+      "nameAr": "فلتر زيت موتور (2.0 TSI باسات / تيجوان / أودي A4 و Q5 — مشترك مع VGV U75 Plus!)",
+      "position": "Top Engine Oil Filter Mount",
+      "vgvModels": [
+        "vw-passat-b6-b7",
+        "vw-tiguan-mk1",
+        "audi-a4-q5"
+      ],
+      "engineCodes": [
+        "CDAA",
+        "CCZB",
+        "CDNC"
+      ],
+      "oemNumbers": [
+        "06J 115 403 Q",
+        "06J 115 403 J",
+        "06J 115 561 B"
+      ],
+      "specs": "Spin-on · Thread M27x1.5 · OD 76mm · Height 142mm · Direct cross-family match with VGV U75 Plus 2.0T!",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "W 719/45",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Factory OE filter for EA888 Gen2 & VGV U75 Plus 2.0T!"
+        },
+        {
+          "brand": "MAHLE",
+          "mpn": "OC 456",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://web.tecalliance.net/mahle-catalog/",
+          "notes": "Exact OE replacement"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "0 451 103 324",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "Direct replacement"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "VGV",
+          "model": "U75 Plus (2.0T GDI HY4C20B)",
+          "years": "2021–2026",
+          "engine": "HY4C20B 2.0T",
+          "region": "Chinese",
+          "sharedNumber": "MANN W 719/45 / 06J 115 403 Q",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Cross-family link: exact M27x1.5 oil filter shared with Sinotruk VGV U75 Plus!"
+        },
+        {
+          "brand": "Audi",
+          "model": "A4 B8 · A5 · Q5 8R (2.0 TFSI)",
+          "years": "2008–2016",
+          "engine": "CDNC 2.0 TFSI",
+          "region": "European",
+          "sharedNumber": "06J 115 403 Q / W 719/45",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Direct VAG EA888 Gen2 fit"
+        },
+        {
+          "brand": "Volkswagen",
+          "model": "Passat B6/B7 · Tiguan Mk1 · Golf VI GTI",
+          "years": "2008–2016",
+          "engine": "1.8 / 2.0 TSI",
+          "region": "European",
+          "sharedNumber": "MANN W 719/45",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Direct VAG EA888 Gen2 fit"
+        }
+      ]
+    },
+    {
+      "id": "vag:oil-filter-ea888-gen3-hu6013z",
+      "system": "filters",
+      "category": "oil_filter",
+      "photoCategory": "oil_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Oil Filter Cartridge (EA888 Gen3 2.0 TSI)",
+      "nameAr": "فلتر زيت كارتريدج (2.0 TSI الجيل الحديث — جولف GTI / تيجوان R / كودياك / أودي Q5)",
+      "position": "Top Filter Housing",
+      "vgvModels": [
+        "vw-golf-vii",
+        "vw-tiguan-mk2",
+        "skoda-kodiaq",
+        "skoda-superb",
+        "audi-a4-q5",
+        "audi-q3-cupra"
+      ],
+      "engineCodes": [
+        "CHHB",
+        "DKZA",
+        "CYMC"
+      ],
+      "oemNumbers": [
+        "06L 115 562 B",
+        "06L 115 466"
+      ],
+      "specs": "Paper cartridge element with O-ring · OD 64mm · Height 112mm",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "HU 6013 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified in CarzBot catalog for EA888 Gen3"
+        },
+        {
+          "brand": "MAHLE",
+          "mpn": "OX 982D",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://web.tecalliance.net/mahle-catalog/",
+          "notes": "Direct OE replacement"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "F 026 407 157",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "Direct replacement"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Volkswagen",
+          "model": "Golf VII GTI · Tiguan Mk2 2.0 TSI",
+          "years": "2014–2026",
+          "engine": "EA888 Gen3",
+          "region": "European",
+          "sharedNumber": "06L 115 562 B / HU 6013 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Shared EA888 Gen3 cartridge"
+        },
+        {
+          "brand": "Audi",
+          "model": "A4 B9 · Q5 FY · Q3 · Skoda Kodiaq 2.0",
+          "years": "2016–2026",
+          "engine": "EA888 Gen3",
+          "region": "European",
+          "sharedNumber": "MANN HU 6013 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Shared EA888 Gen3 cartridge"
+        }
+      ]
+    },
+    {
+      "id": "vag:air-filter-ea211-c27009",
+      "system": "filters",
+      "category": "air_filter",
+      "photoCategory": "air_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Air Filter (EA211 1.4 TSI — Golf / Octavia / Tiguan / Kodiaq / Leon / A3)",
+      "nameAr": "فلتر هواء موتور (1.4 TSI — جولف / أوكتافيا / تيجوان / كودياك / ليون / أودي A3)",
+      "position": "Engine Top Air Box",
+      "vgvModels": [
+        "vw-golf-vii",
+        "vw-golf-viii",
+        "vw-passat-b8",
+        "vw-tiguan-mk2",
+        "vw-t-roc",
+        "skoda-octavia-a7",
+        "skoda-octavia-a8",
+        "skoda-superb",
+        "skoda-karoq",
+        "skoda-kodiaq",
+        "seat-leon",
+        "seat-ateca-tarraco",
+        "audi-a3",
+        "audi-q3-cupra"
+      ],
+      "engineCodes": [
+        "CZDA",
+        "CZEA",
+        "CHPA",
+        "DJKA"
+      ],
+      "oemNumbers": [
+        "04E 129 620",
+        "04E 129 620 D"
+      ],
+      "specs": "Panel filter · 270 × 191 × 24 mm (EA211 1.4 TSI) · 1.6 MPI CWVA uses C 22 035 / C 30 004",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "C 27 009",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified in CarzBot catalog for EA211 1.4 TSI"
+        },
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "C 30 005",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "For MQB 1.8/2.0 TSI engines (5Q0 129 620 B)"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "F 026 400 364",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "Direct 04E 129 620 equivalent"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Volkswagen",
+          "model": "Golf VII/VIII · Passat B8 · Tiguan Mk2 · T-Roc",
+          "years": "2013–2026",
+          "engine": "1.4 TSI EA211",
+          "region": "European",
+          "sharedNumber": "04E 129 620 / C 27 009",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Exact MQB 1.4 TSI air box"
+        },
+        {
+          "brand": "Skoda",
+          "model": "Octavia A7/A8 · Kodiaq · Karoq · Superb",
+          "years": "2014–2026",
+          "engine": "1.4 TSI EA211",
+          "region": "European",
+          "sharedNumber": "MANN C 27 009",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Exact MQB 1.4 TSI air box"
+        },
+        {
+          "brand": "SEAT",
+          "model": "Leon · Ateca · Tarraco · Audi A3/Q3",
+          "years": "2014–2026",
+          "engine": "1.4 TSI EA211",
+          "region": "European",
+          "sharedNumber": "MANN C 27 009",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Exact MQB 1.4 TSI air box"
+        }
+      ]
+    },
+    {
+      "id": "vag:cabin-filter-mqb-cuk26009",
+      "system": "filters",
+      "category": "cabin_filter",
+      "photoCategory": "cabin_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Cabin A/C Filter (ALL MQB Cars: Golf / Octavia / Tiguan / Kodiaq / Passat / Leon / Audi A3 & Q3)",
+      "nameAr": "فلتر تكييف كربون (كل سيارات MQB: جولف / أوكتافيا / تيجوان / كودياك / باسات / ليون / أودي A3)",
+      "position": "Glovebox HVAC Slot",
+      "vgvModels": [
+        "vw-golf-vii",
+        "vw-golf-viii",
+        "vw-passat-b8",
+        "vw-tiguan-mk2",
+        "vw-t-roc",
+        "skoda-octavia-a7",
+        "skoda-octavia-a8",
+        "skoda-superb",
+        "skoda-karoq",
+        "skoda-kodiaq",
+        "seat-leon",
+        "seat-ateca-tarraco",
+        "audi-a3",
+        "audi-q3-cupra"
+      ],
+      "engineCodes": [
+        "All"
+      ],
+      "oemNumbers": [
+        "5Q0 819 653",
+        "5Q0 819 669",
+        "5Q0 819 644 A"
+      ],
+      "specs": "254 × 235 × 32 mm · One single filter fits nearly EVERY 2013–2026 VW, Skoda, SEAT, Audi & CUPRA MQB vehicle!",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "CUK 26 009",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Activated carbon MQB cabin filter"
+        },
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "FP 26 009",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "FreciousPlus anti-allergen (verified in CarzBot catalog!)"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "1 987 432 543",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "Activated carbon equivalent"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Volkswagen",
+          "model": "Golf VII/VIII · Passat B8 · Tiguan Mk2 · T-Roc",
+          "years": "2013–2026",
+          "engine": "All MQB trims",
+          "region": "European",
+          "sharedNumber": "5Q0 819 653 / CUK 26 009",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Universal MQB HVAC slot"
+        },
+        {
+          "brand": "Skoda",
+          "model": "Octavia A7/A8 · Superb · Kodiaq · Karoq",
+          "years": "2014–2026",
+          "engine": "All MQB trims",
+          "region": "European",
+          "sharedNumber": "MANN CUK 26 009 / FP 26 009",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Universal MQB HVAC slot"
+        },
+        {
+          "brand": "SEAT",
+          "model": "Leon · Ateca · Tarraco · CUPRA Formentor",
+          "years": "2014–2026",
+          "engine": "All MQB trims",
+          "region": "European",
+          "sharedNumber": "MANN CUK 26 009",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Universal MQB HVAC slot"
+        },
+        {
+          "brand": "Audi",
+          "model": "A3 8V/8Y · Q2 · Q3 F3",
+          "years": "2013–2026",
+          "engine": "All MQB trims",
+          "region": "European",
+          "sharedNumber": "MANN CUK 26 009",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Universal MQB HVAC slot"
+        }
+      ]
+    },
+    {
+      "id": "vag:cabin-filter-meb-id4-cuk36006",
+      "system": "filters",
+      "category": "cabin_filter",
+      "photoCategory": "cabin_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Cabin A/C Filter (VW ID.4 / Audi Q4 e-tron / Skoda Enyaq — MEB Electric)",
+      "nameAr": "فلتر تكييف (فولكس ID.4 / ID.6 / أودي Q4 / سكودا إنياك الكهرباء)",
+      "position": "Front Frunk Cowl Access",
+      "vgvModels": [
+        "vw-id4"
+      ],
+      "engineCodes": [
+        "APP310"
+      ],
+      "oemNumbers": [
+        "1EA 819 669",
+        "1EA 819 653"
+      ],
+      "specs": "MEB platform EV cabin filter · 354 × 197 × 32 mm",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "CUK 36 006",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Activated carbon MEB cabin filter"
+        },
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "FP 36 006",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "FreciousPlus PM2.5 filter"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Volkswagen",
+          "model": "ID.3 / ID.4 / ID.5 / ID.6",
+          "years": "2020–2026",
+          "engine": "Electric MEB",
+          "region": "European",
+          "sharedNumber": "1EA 819 669 / CUK 36 006",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Universal VW MEB EV cabin filter"
+        },
+        {
+          "brand": "Audi",
+          "model": "Q4 e-tron · Skoda Enyaq",
+          "years": "2021–2026",
+          "engine": "Electric MEB",
+          "region": "European",
+          "sharedNumber": "MANN CUK 36 006",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Shared MEB electric HVAC box"
+        }
+      ]
+    },
+    {
+      "id": "vag:spark-plug-ea211-pzker7a8egs",
+      "system": "ignition",
+      "category": "spark_plug",
+      "photoCategory": "spark_plug",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Laser Platinum Spark Plugs (EA211 1.4 TSI — Set of 4)",
+      "nameAr": "بوجيهات ليزر بلاتينيوم (1.4 TSI — جولف / أوكتافيا / تيجوان / كودياك / باسات / ليون / A3)",
+      "position": "Cylinder Head (4 pcs)",
+      "vgvModels": [
+        "vw-golf-vii",
+        "vw-golf-viii",
+        "vw-passat-b8",
+        "vw-tiguan-mk2",
+        "vw-t-roc",
+        "skoda-octavia-a7",
+        "skoda-octavia-a8",
+        "skoda-superb",
+        "skoda-karoq",
+        "skoda-kodiaq",
+        "seat-leon",
+        "seat-ateca-tarraco",
+        "audi-a3",
+        "audi-q3-cupra"
+      ],
+      "engineCodes": [
+        "CZDA",
+        "CZEA",
+        "CHPA",
+        "DJKA"
+      ],
+      "oemNumbers": [
+        "04E 905 601 B",
+        "04E 905 612 C"
+      ],
+      "specs": "M12x1.25 · 19mm reach · 16mm hex · Gap 0.8mm · Verified in CarzBot master DB!",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "NGK",
+          "mpn": "PZKER7A8EGS",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ngkntk.com/part-finder/",
+          "notes": "Factory VAG EA211 Laser Platinum spark plug (verified in CarzBot DB!)"
+        },
+        {
+          "brand": "NGK",
+          "mpn": "IKER7A8EGS",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ngkntk.com/part-finder/",
+          "notes": "Updated NGK Iridium/Platinum EA211 revision"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "0 241 145 515",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "Double Platinum Y5KPP332S equivalent"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Volkswagen",
+          "model": "Golf VII/VIII · Passat B8 · Tiguan Mk2 · T-Roc",
+          "years": "2013–2026",
+          "engine": "1.4 TSI EA211",
+          "region": "European",
+          "sharedNumber": "NGK PZKER7A8EGS",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ngkntk.com/part-finder/",
+          "notes": "Universal EA211 1.4 TSI plug"
+        },
+        {
+          "brand": "Skoda",
+          "model": "Octavia A7/A8 · Kodiaq · Karoq · Superb",
+          "years": "2014–2026",
+          "engine": "1.4 TSI EA211",
+          "region": "European",
+          "sharedNumber": "NGK PZKER7A8EGS",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ngkntk.com/part-finder/",
+          "notes": "Universal EA211 1.4 TSI plug"
+        },
+        {
+          "brand": "SEAT",
+          "model": "Leon · Ateca · Tarraco · Audi A3/Q3",
+          "years": "2014–2026",
+          "engine": "1.4 TSI EA211",
+          "region": "European",
+          "sharedNumber": "NGK PZKER7A8EGS",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ngkntk.com/part-finder/",
+          "notes": "Universal EA211 1.4 TSI plug"
+        }
+      ]
+    },
+    {
+      "id": "vag:ignition-coil-ea211-04e905110k",
+      "system": "ignition",
+      "category": "ignition_coil",
+      "photoCategory": "ignition_coil",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Ignition Coil Pack (EA211 1.4 TSI / 1.6 MPI)",
+      "nameAr": "موبينة إشعال (محركات EA211 — 1.4 TSI و 1.6 MPI)",
+      "position": "Cylinder Head (4 pcs)",
+      "vgvModels": [
+        "vw-golf-vii",
+        "vw-golf-viii",
+        "vw-passat-b8",
+        "vw-tiguan-mk2",
+        "vw-t-roc",
+        "skoda-octavia-a7",
+        "skoda-octavia-a8",
+        "skoda-superb",
+        "skoda-karoq",
+        "skoda-kodiaq",
+        "skoda-scala-kamiq",
+        "seat-ibiza",
+        "seat-leon",
+        "seat-arona",
+        "seat-ateca-tarraco",
+        "audi-a3",
+        "audi-q3-cupra"
+      ],
+      "engineCodes": [
+        "CZDA",
+        "CZEA",
+        "CHPA",
+        "DJKA",
+        "CWVA",
+        "DKLA"
+      ],
+      "oemNumbers": [
+        "04E 905 110 K",
+        "04E 905 110 E",
+        "04E 905 110 B"
+      ],
+      "specs": "4-pin pencil coil-on-plug for ALL EA211 engines across VW, Skoda, SEAT & Audi",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "NGK",
+          "mpn": "U5055",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ngkntk.com/part-finder/",
+          "notes": "Verified OE-grade NGK coil (Stock No. 48705)"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "0 986 221 057",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "Direct VAG EA211 coil"
+        },
+        {
+          "brand": "ELDOR",
+          "mpn": "04E 905 110 K",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.volkswagen-egypt.com/",
+          "notes": "Original VW factory coil manufacturer"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Volkswagen",
+          "model": "Golf VII/VIII · Passat B8 · Tiguan · T-Roc",
+          "years": "2013–2026",
+          "engine": "EA211",
+          "region": "European",
+          "sharedNumber": "04E 905 110 K / NGK U5055",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ngkntk.com/part-finder/",
+          "notes": "Universal EA211 coil"
+        },
+        {
+          "brand": "Skoda",
+          "model": "Octavia A7/A8 · Kodiaq · Karoq · Scala · SEAT Leon/Ibiza · Audi A3",
+          "years": "2014–2026",
+          "engine": "EA211",
+          "region": "European",
+          "sharedNumber": "NGK U5055",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ngkntk.com/part-finder/",
+          "notes": "Universal EA211 coil"
+        }
+      ]
+    },
+    {
+      "id": "vag:brake-pads-front-mqb-gdb1956",
+      "system": "brakes",
+      "category": "brake_pad",
+      "photoCategory": "brake_pad",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Brake Pads (MQB — Golf VII/VIII / Octavia A7/A8 / Leon / Audi A3)",
+      "nameAr": "تيل فرامل أمامي (جولف 7/8 / أوكتافيا A7/A8 / ليون / أودي A3)",
+      "position": "Front Axle",
+      "vgvModels": [
+        "vw-golf-vii",
+        "vw-golf-viii",
+        "vw-passat-b8",
+        "vw-tiguan-mk2",
+        "vw-t-roc",
+        "skoda-octavia-a7",
+        "skoda-octavia-a8",
+        "skoda-superb",
+        "skoda-karoq",
+        "skoda-kodiaq",
+        "seat-leon",
+        "seat-ateca-tarraco",
+        "audi-a3",
+        "audi-q3-cupra"
+      ],
+      "engineCodes": [
+        "All"
+      ],
+      "oemNumbers": [
+        "5Q0 698 151 B",
+        "5Q0 698 151 M",
+        "8V0 698 151 B"
+      ],
+      "specs": "With integrated wear sensor · 160.2 × 64.5 × 20.3 mm (verify PR code 1ZE/1ZP vs 1ZA 312mm)",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "TRW",
+          "mpn": "GDB1956",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.trwaftermarket.com/",
+          "notes": "Factory-spec MQB front pads with wear contact"
+        },
+        {
+          "brand": "BREMBO",
+          "mpn": "P 85 126",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.bremboparts.com/",
+          "notes": "Low-dust European ECE R90 certified"
+        },
+        {
+          "brand": "ATE",
+          "mpn": "13.0460-2785.2",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ate-brakes.com/",
+          "notes": "Original German brake supplier"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Volkswagen",
+          "model": "Golf VII/VIII · Passat B8 · T-Roc",
+          "years": "2013–2026",
+          "engine": "MQB",
+          "region": "European",
+          "sharedNumber": "5Q0 698 151 / TRW GDB1956",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.trwaftermarket.com/",
+          "notes": "Shared MQB front caliper"
+        },
+        {
+          "brand": "Skoda",
+          "model": "Octavia A7/A8 · Superb · Karoq · SEAT Leon · Audi A3",
+          "years": "2013–2026",
+          "engine": "MQB",
+          "region": "European",
+          "sharedNumber": "TRW GDB1956",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.trwaftermarket.com/",
+          "notes": "Shared MQB front caliper"
+        }
+      ]
+    },
+    {
+      "id": "vag:brake-pads-rear-mqb-gdb1957",
+      "system": "brakes",
+      "category": "brake_pad",
+      "photoCategory": "brake_pad",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Rear Brake Pads (MQB — Golf / Octavia / Passat / Tiguan / Kodiaq / Leon / A3)",
+      "nameAr": "تيل فرامل خلفي (منصة MQB: جولف / أوكتافيا / تيجوان / كودياك / باسات)",
+      "position": "Rear Axle",
+      "vgvModels": [
+        "vw-golf-vii",
+        "vw-golf-viii",
+        "vw-passat-b8",
+        "vw-tiguan-mk2",
+        "vw-t-roc",
+        "skoda-octavia-a7",
+        "skoda-octavia-a8",
+        "skoda-superb",
+        "skoda-karoq",
+        "skoda-kodiaq",
+        "seat-leon",
+        "seat-ateca-tarraco",
+        "audi-a3",
+        "audi-q3-cupra"
+      ],
+      "engineCodes": [
+        "All"
+      ],
+      "oemNumbers": [
+        "5Q0 698 451 C",
+        "3Q0 698 451",
+        "8V0 698 451 B"
+      ],
+      "specs": "Rear disc pads (electronic parking brake requires diagnostic service mode before compressing piston!)",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "TRW",
+          "mpn": "GDB1957",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.trwaftermarket.com/",
+          "notes": "Verified TRW MQB rear brake pad set"
+        },
+        {
+          "brand": "BREMBO",
+          "mpn": "P 85 124",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.bremboparts.com/",
+          "notes": "Direct MQB rear replacement"
+        },
+        {
+          "brand": "BREMBO",
+          "mpn": "P 85 020",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.bremboparts.com/",
+          "notes": "PQ35/PQ34 rear pad (Octavia A5 / Golf IV-V — ALSO fits MG ZS rear!)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "MG",
+          "model": "MG ZS (Rear Axle — 10347032)",
+          "years": "2019–2026",
+          "engine": "1.5L 15S4C",
+          "region": "Chinese",
+          "sharedNumber": "Brembo P 85 020",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.bremboparts.com/",
+          "notes": "Cross-family link: PQ35 VAG rear brake pad (Brembo P 85 020) directly fits MG ZS rear!"
+        },
+        {
+          "brand": "Volkswagen",
+          "model": "Golf VII/VIII · Tiguan · Passat · Skoda Octavia/Kodiaq · Audi A3",
+          "years": "2013–2026",
+          "engine": "MQB",
+          "region": "European",
+          "sharedNumber": "5Q0 698 451 C / TRW GDB1957",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.trwaftermarket.com/",
+          "notes": "Shared MQB rear brake"
+        }
+      ]
+    },
+    {
+      "id": "vag:brake-disc-front-mqb-312mm",
+      "system": "brakes",
+      "category": "brake_disc",
+      "photoCategory": "brake_disc",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Vented Brake Discs (312mm — Tiguan / Kodiaq / Passat / GTI / Audi Q3)",
+      "nameAr": "طنابير فرامل أمامي (312 مم — تيجوان / كودياك / باسات / أودي Q3)",
+      "position": "Front Axle (Pair)",
+      "vgvModels": [
+        "vw-tiguan-mk2",
+        "vw-passat-b8",
+        "vw-golf-vii",
+        "skoda-kodiaq",
+        "skoda-superb",
+        "seat-ateca-tarraco",
+        "audi-q3-cupra"
+      ],
+      "engineCodes": [
+        "All"
+      ],
+      "oemNumbers": [
+        "5Q0 615 301 F",
+        "1K0 615 301 AA"
+      ],
+      "specs": "312mm × 25mm vented · 5x112 bolt pattern · High-carbon UV coated",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "BREMBO",
+          "mpn": "09.9772.11",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.bremboparts.com/",
+          "notes": "UV-coated 312mm vented disc"
+        },
+        {
+          "brand": "TRW",
+          "mpn": "DF4464",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.trwaftermarket.com/",
+          "notes": "312mm OE-spec vented disc"
+        },
+        {
+          "brand": "ATE",
+          "mpn": "24.0125-0158.1",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ate-brakes.com/",
+          "notes": "Coated German disc"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Volkswagen",
+          "model": "Tiguan · Passat · Golf GTI",
+          "years": "2008–2026",
+          "engine": "5x112 312mm",
+          "region": "European",
+          "sharedNumber": "5Q0 615 301 F",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.bremboparts.com/",
+          "notes": "Universal VAG 312mm front disc"
+        },
+        {
+          "brand": "Skoda",
+          "model": "Kodiaq · Superb · SEAT Tarraco · Audi Q3/A3",
+          "years": "2013–2026",
+          "engine": "5x112 312mm",
+          "region": "European",
+          "sharedNumber": "5Q0 615 301 F",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.bremboparts.com/",
+          "notes": "Universal VAG 312mm front disc"
+        }
+      ]
+    },
+    {
+      "id": "vag:timing-belt-kit-ea211-ct1167k1",
+      "system": "engine",
+      "category": "belt",
+      "photoCategory": "belt",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Timing Belt Kit (EA211 1.4 TSI / 1.6 MPI — Complete Kit)",
+      "nameAr": "طقم سير كاتينة كامل (محرك 1.4 TSI و 1.6 MPI — جولف / أوكتافيا / تيجوان / كودياك)",
+      "position": "Engine Timing Side",
+      "vgvModels": [
+        "vw-golf-vii",
+        "vw-golf-viii",
+        "vw-passat-b8",
+        "vw-tiguan-mk2",
+        "vw-t-roc",
+        "skoda-octavia-a7",
+        "skoda-octavia-a8",
+        "skoda-superb",
+        "skoda-karoq",
+        "skoda-kodiaq",
+        "skoda-scala-kamiq",
+        "seat-ibiza",
+        "seat-leon",
+        "seat-arona",
+        "seat-ateca-tarraco",
+        "audi-a3",
+        "audi-q3-cupra"
+      ],
+      "engineCodes": [
+        "CZDA",
+        "CZEA",
+        "CHPA",
+        "DJKA",
+        "CWVA"
+      ],
+      "oemNumbers": [
+        "04E 198 119 A",
+        "04E 109 119 F"
+      ],
+      "specs": "163 teeth × 20mm belt + tensioner + idler pulley + bolts · Replace every 90,000–120,000 km in Egypt heat",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "CONTITECH",
+          "mpn": "CT1167K1",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.continental-aftermarket.com/",
+          "notes": "Complete German OE timing belt kit for EA211"
+        },
+        {
+          "brand": "GATES",
+          "mpn": "K01T354",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.gates.com/",
+          "notes": "PowerGrip complete kit"
+        },
+        {
+          "brand": "INA",
+          "mpn": "530 0592 10",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://aftermarket.schaeffler.com/",
+          "notes": "VAG OEM pulley supplier"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Volkswagen",
+          "model": "Golf VII/VIII · Tiguan Mk2 · Passat B8 · T-Roc",
+          "years": "2013–2026",
+          "engine": "EA211 1.4 TSI",
+          "region": "European",
+          "sharedNumber": "04E 198 119 A / CT1167K1",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.continental-aftermarket.com/",
+          "notes": "Universal EA211 timing kit"
+        },
+        {
+          "brand": "Skoda",
+          "model": "Octavia A7/A8 · Kodiaq · Karoq · Superb · SEAT Leon/Ibiza · Audi A3",
+          "years": "2014–2026",
+          "engine": "EA211",
+          "region": "European",
+          "sharedNumber": "ContiTech CT1167K1",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.continental-aftermarket.com/",
+          "notes": "Universal EA211 timing kit"
+        }
+      ]
+    },
+    {
+      "id": "vag:water-pump-ea211-04e121600cb",
+      "system": "cooling_ac",
+      "category": "water_pump",
+      "photoCategory": "water_pump",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Coolant Water Pump Module (EA211 1.4 TSI / 1.6 MPI)",
+      "nameAr": "طرمبة مياه كاملة بالثرموستات (محرك EA211)",
+      "position": "Transmission Side of Cylinder Head",
+      "vgvModels": [
+        "vw-golf-vii",
+        "vw-golf-viii",
+        "vw-passat-b8",
+        "vw-tiguan-mk2",
+        "vw-t-roc",
+        "skoda-octavia-a7",
+        "skoda-octavia-a8",
+        "skoda-superb",
+        "skoda-karoq",
+        "skoda-kodiaq",
+        "skoda-scala-kamiq",
+        "seat-ibiza",
+        "seat-leon",
+        "seat-arona",
+        "seat-ateca-tarraco",
+        "audi-a3",
+        "audi-q3-cupra"
+      ],
+      "engineCodes": [
+        "CZDA",
+        "CZEA",
+        "CHPA",
+        "DJKA",
+        "CWVA"
+      ],
+      "oemNumbers": [
+        "04E 121 600 CB",
+        "04E 121 600 AL",
+        "04E 121 600 D"
+      ],
+      "specs": "Gearbox-side integrated dual-thermostat water pump module (belt-driven from intake camshaft)",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "INA",
+          "mpn": "538 0360 10",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://aftermarket.schaeffler.com/",
+          "notes": "OE-grade complete module with thermostats"
+        },
+        {
+          "brand": "HEPU",
+          "mpn": "P670",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.hepu.de/",
+          "notes": "German metal-impeller pump"
+        },
+        {
+          "brand": "VW / Audi Genuine",
+          "mpn": "04E 121 600 CB",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.volkswagen-egypt.com/",
+          "notes": "Latest factory revision"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Volkswagen",
+          "model": "Golf VII/VIII · Tiguan · Passat · T-Roc",
+          "years": "2013–2026",
+          "engine": "EA211",
+          "region": "European",
+          "sharedNumber": "04E 121 600 CB",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.volkswagen-egypt.com/",
+          "notes": "Universal EA211 water pump"
+        },
+        {
+          "brand": "Skoda",
+          "model": "Octavia A7/A8 · Kodiaq · Karoq · SEAT Leon/Ateca · Audi A3",
+          "years": "2014–2026",
+          "engine": "EA211",
+          "region": "European",
+          "sharedNumber": "04E 121 600 CB",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.skoda-egypt.com/",
+          "notes": "Universal EA211 water pump"
+        }
+      ]
+    },
+    {
+      "id": "vag:stabilizer-link-mqb-5q0411315a",
+      "system": "suspension_steering",
+      "category": "stabilizer_link",
+      "photoCategory": "stabilizer_link",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Stabilizer / Sway Bar Link (ALL MQB & PQ35 Cars)",
+      "nameAr": "تيش ميزان أمامي (جولف / أوكتافيا / تيجوان / كودياك / ليون / أودي A3)",
+      "position": "Front Left & Right",
+      "vgvModels": [
+        "vw-golf-vii",
+        "vw-golf-viii",
+        "vw-passat-b8",
+        "vw-tiguan-mk2",
+        "vw-t-roc",
+        "skoda-octavia-a7",
+        "skoda-octavia-a8",
+        "skoda-superb",
+        "skoda-karoq",
+        "skoda-kodiaq",
+        "seat-leon",
+        "seat-ateca-tarraco",
+        "audi-a3",
+        "audi-q3-cupra",
+        "vw-golf-v-vi",
+        "vw-jetta-mk5-mk6",
+        "vw-passat-b6-b7",
+        "vw-tiguan-mk1",
+        "skoda-octavia-a5",
+        "audi-a3"
+      ],
+      "engineCodes": [
+        "All"
+      ],
+      "oemNumbers": [
+        "5Q0 411 315 A",
+        "5Q0 411 315 D",
+        "1K0 411 315 R"
+      ],
+      "specs": "Length 335mm · M12x1.5 · Fits Golf V–VIII, Octavia A5–A8, Tiguan, Kodiaq, Leon, Audi A3 & Q3!",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "LEMFÖRDER",
+          "mpn": "26774 01",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://aftermarket.zf.com/",
+          "notes": "Original VAG OEM suspension supplier"
+        },
+        {
+          "brand": "TRW",
+          "mpn": "JTS483",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.trwaftermarket.com/",
+          "notes": "Direct OE replacement"
+        },
+        {
+          "brand": "FEBI BILSTEIN",
+          "mpn": "26074",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://partsfinder.bilsteingroup.com/",
+          "notes": "Direct replacement"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Volkswagen",
+          "model": "Golf V–VIII · Jetta · Passat · Tiguan · T-Roc",
+          "years": "2005–2026",
+          "engine": "PQ35 / MQB",
+          "region": "European",
+          "sharedNumber": "5Q0 411 315 A / Lemförder 26774 01",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://aftermarket.zf.com/",
+          "notes": "Universal VAG front sway link"
+        },
+        {
+          "brand": "Skoda",
+          "model": "Octavia A5–A8 · Superb · Kodiaq · Karoq · SEAT Leon · Audi A3/Q3",
+          "years": "2005–2026",
+          "engine": "PQ35 / MQB",
+          "region": "European",
+          "sharedNumber": "5Q0 411 315 A",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://aftermarket.zf.com/",
+          "notes": "Universal VAG front sway link"
+        }
+      ]
+    },
+    {
+      "id": "vag:wheel-bearing-front-mqb-vkba7011",
+      "system": "suspension_steering",
+      "category": "wheel_bearing",
+      "photoCategory": "wheel_bearing",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Wheel Bearing & Hub Kit (MQB vs PQ35 — Verified Distinction)",
+      "nameAr": "رمان بلي وصرة عجل أمامي (منصة MQB و PQ35)",
+      "position": "Front Hub (4-Bolt Flange)",
+      "vgvModels": [
+        "vw-golf-vii",
+        "vw-golf-viii",
+        "vw-passat-b8",
+        "vw-tiguan-mk2",
+        "vw-t-roc",
+        "skoda-octavia-a7",
+        "skoda-octavia-a8",
+        "skoda-superb",
+        "skoda-karoq",
+        "skoda-kodiaq",
+        "seat-leon",
+        "seat-ateca-tarraco",
+        "audi-a3",
+        "audi-q3-cupra",
+        "vw-golf-v-vi",
+        "vw-jetta-mk5-mk6",
+        "vw-passat-b6-b7",
+        "vw-tiguan-mk1",
+        "skoda-octavia-a5",
+        "audi-a3"
+      ],
+      "engineCodes": [
+        "All"
+      ],
+      "oemNumbers": [
+        "5Q0 407 621 A",
+        "8V0 498 625 A",
+        "1T0 498 621"
+      ],
+      "specs": "CRITICAL: MQB (Golf VII/VIII, Octavia A7/A8, Tiguan Mk2, Kodiaq) uses SKF VKBA 7011 · PQ35 (Golf V/VI, Octavia A5) uses SKF VKBA 3643!",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "SKF",
+          "mpn": "VKBA 7011",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://vehicleaftermarket.skf.com/",
+          "notes": "Verified MQB front hub bearing kit (5Q0 407 621 A)"
+        },
+        {
+          "brand": "SKF",
+          "mpn": "VKBA 3643",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://vehicleaftermarket.skf.com/",
+          "notes": "Verified PQ35 front hub bearing kit (Octavia A5 / Golf V-VI)"
+        },
+        {
+          "brand": "FAG",
+          "mpn": "713 6109 60",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://aftermarket.schaeffler.com/",
+          "notes": "German OE bearing supplier (MQB)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Volkswagen",
+          "model": "Golf VII/VIII · Passat B8 · Tiguan Mk2",
+          "years": "2013–2026",
+          "engine": "MQB",
+          "region": "European",
+          "sharedNumber": "5Q0 407 621 A / SKF VKBA 7011",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://vehicleaftermarket.skf.com/",
+          "notes": "Exact MQB front hub"
+        },
+        {
+          "brand": "Skoda",
+          "model": "Octavia A7/A8 · Kodiaq · SEAT Leon · Audi A3",
+          "years": "2013–2026",
+          "engine": "MQB",
+          "region": "European",
+          "sharedNumber": "SKF VKBA 7011",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://vehicleaftermarket.skf.com/",
+          "notes": "Exact MQB front hub"
+        }
+      ]
+    },
+    {
+      "id": "vag:dsg-fluid-wet-g052182a2",
+      "system": "drivetrain",
+      "category": "transmission_fluid",
+      "photoCategory": "transmission_fluid",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Wet DSG Transmission Fluid (DQ250 6-Speed / DQ381 7-Speed — Tiguan / Kodiaq / Tarraco / GTI)",
+      "nameAr": "زيت فتيس DSG الرطب (تيجوان / كودياك / تاراكو / GTI)",
+      "position": "DSG Gearbox",
+      "vgvModels": [
+        "vw-tiguan-mk1",
+        "vw-tiguan-mk2",
+        "vw-golf-vii",
+        "vw-passat-b6-b7",
+        "skoda-kodiaq",
+        "skoda-superb",
+        "seat-ateca-tarraco",
+        "audi-q3-cupra"
+      ],
+      "engineCodes": [
+        "DQ250",
+        "DQ381"
+      ],
+      "oemNumbers": [
+        "G 052 182 A2",
+        "02E 305 051 C"
+      ],
+      "specs": "Change every 60,000 km with DSG cartridge filter (02E 305 051 C / MANN H 6003 z) · Capacity ~5.2–6.0L",
+      "warnings": "DQ200 7-speed DRY clutch uses G 052 512 A2 (1.7L gear oil) + G 004 000 M2 (1L mechatronic) — NEVER pour wet DSG fluid into DQ200!",
+      "replacements": [
+        {
+          "brand": "VW / Audi Genuine",
+          "mpn": "G 052 182 A2",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.volkswagen-egypt.com/",
+          "notes": "Factory wet-DSG fluid (1L bottles)"
+        },
+        {
+          "brand": "FEBI BILSTEIN",
+          "mpn": "39070",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://partsfinder.bilsteingroup.com/",
+          "notes": "German-made approved G 052 182 A2 fluid"
+        },
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "H 6003 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "DQ250 wet DSG transmission oil filter"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Chery",
+          "model": "Tiggo 7 Pro Max / Tiggo 8 Pro · Jetour Dashing 1.6T (7DCT300)",
+          "years": "2021–2026",
+          "engine": "7DCT Wet Clutch",
+          "region": "Chinese",
+          "sharedNumber": "Febi 39070 / Wet DCTF",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://partsfinder.bilsteingroup.com/",
+          "notes": "Cross-family link: shared wet dual-clutch fluid spec!"
+        },
+        {
+          "brand": "Volkswagen",
+          "model": "Tiguan · Golf GTI · Skoda Kodiaq · SEAT Tarraco · Audi Q3",
+          "years": "2008–2026",
+          "engine": "DQ250 / DQ381",
+          "region": "European",
+          "sharedNumber": "G 052 182 A2",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.volkswagen-egypt.com/",
+          "notes": "Universal wet DSG service"
+        }
+      ]
+    },
+    {
+      "id": "vag:engine-oil-vw504-507",
+      "system": "body_wheels_fluids",
+      "category": "coolant_fluid",
+      "photoCategory": "coolant_fluid",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Oil & Coolant Spec (VW 504 00 / 507 00 5W-30 + G12evo Coolant)",
+      "nameAr": "مواصفات زيت الموتور (VW 504/507) ومياه التبريد G12evo",
+      "position": "Engine Crankcase & Cooling System",
+      "vgvModels": [
+        "vw-golf-v-vi",
+        "vw-golf-vii",
+        "vw-golf-viii",
+        "vw-jetta-mk5-mk6",
+        "vw-passat-b6-b7",
+        "vw-passat-b8",
+        "vw-tiguan-mk1",
+        "vw-tiguan-mk2",
+        "vw-t-roc",
+        "skoda-octavia-a5",
+        "skoda-octavia-a7",
+        "skoda-octavia-a8",
+        "skoda-superb",
+        "skoda-karoq",
+        "skoda-kodiaq",
+        "skoda-scala-kamiq",
+        "seat-ibiza",
+        "seat-leon",
+        "seat-arona",
+        "seat-ateca-tarraco",
+        "audi-a3",
+        "audi-a4-q5",
+        "audi-q3-cupra"
+      ],
+      "engineCodes": [
+        "All"
+      ],
+      "oemNumbers": [
+        "G 052 195 M4",
+        "G 12E 050 A2"
+      ],
+      "specs": "EA211 / EA888: 5W-30 VW 504 00 / 507 00 (4.0L for 1.4 TSI · 5.7L for 2.0 TSI) · Coolant: G12evo / G13 Purple",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "LIQUI MOLY",
+          "mpn": "Top Tec 4200 5W-30",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.liqui-moly.com/",
+          "notes": "Official VW 504 00 / 507 00 approval"
+        },
+        {
+          "brand": "CASTROL",
+          "mpn": "Edge 5W-30 LL",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.castrol.com/",
+          "notes": "VW 504 00 / 507 00"
+        },
+        {
+          "brand": "MOBIL",
+          "mpn": "Mobil 1 ESP 5W-30",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mobil.com/",
+          "notes": "VW 504 00 / 507 00"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Volkswagen",
+          "model": "All VAG Egypt Models (VW / Skoda / SEAT / Audi / CUPRA)",
+          "years": "2005–2026",
+          "engine": "TSI / MPI",
+          "region": "European",
+          "sharedNumber": "VW 504 00 / 507 00",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.liqui-moly.com/",
+          "notes": "Universal VAG factory oil standard"
+        }
+      ]
+    },
+    {
+      "id": "vag:brake-pads-front-id4-meb-1ea698151",
+      "system": "brakes",
+      "category": "brake_pad",
+      "photoCategory": "brake_pad",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Brake Pads (VW ID.4 / ID.3 / Skoda Enyaq — MEB EV)",
+      "nameAr": "تيل فرامل أمامي (فولكس ID.4 و ID.3 كهرباء — منصة MEB)",
+      "position": "Front Axle",
+      "vgvModels": [
+        "vw-id4"
+      ],
+      "engineCodes": [
+        "APP310 EV"
+      ],
+      "oemNumbers": [
+        "1EA 698 151",
+        "10A 698 151"
+      ],
+      "specs": "MEB electric vehicle front disc pad set · Verify exact suffix (L/P) & disc size (330mm vs 340mm) by VIN!",
+      "warnings": "ID.4 uses rear DRUM brakes (rarely wear due to regenerative braking) and front disc brakes — verify front disc diameter by VIN.",
+      "replacements": [
+        {
+          "brand": "VW Genuine",
+          "mpn": "1EA 698 151",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.volkswagen-egypt.com/",
+          "notes": "Factory MEB EV front brake pad set"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Volkswagen",
+          "model": "ID.3 / ID.4 / ID.5 / ID.6 · Skoda Enyaq · Audi Q4 e-tron",
+          "years": "2020–2026",
+          "engine": "MEB EV",
+          "region": "European",
+          "sharedNumber": "1EA 698 151",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.volkswagen-egypt.com/",
+          "notes": "Shared MEB EV braking platform"
+        }
+      ]
+    },
+    {
+      "id": "vag:wiper-blades-mqb-a863s",
+      "system": "wipers_lighting",
+      "category": "wiper",
+      "photoCategory": "wiper",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Wiper Blade Set (Bosch Aerotwin A863S — 650/450mm MQB)",
+      "nameAr": "طقم مساحات أمامي (بوش أيروتوين A863S — جولف 7 / أوكتافيا A7 / باسات / أودي A3)",
+      "position": "Front Windshield",
+      "vgvModels": [
+        "vw-golf-vii",
+        "vw-golf-viii",
+        "vw-passat-b8",
+        "vw-tiguan-mk2",
+        "vw-t-roc",
+        "skoda-octavia-a7",
+        "skoda-octavia-a8",
+        "skoda-superb",
+        "skoda-karoq",
+        "skoda-kodiaq",
+        "seat-leon",
+        "seat-ateca-tarraco",
+        "audi-a3",
+        "audi-q3-cupra"
+      ],
+      "engineCodes": [
+        "All"
+      ],
+      "oemNumbers": [
+        "3 397 007 863",
+        "5G1 998 002"
+      ],
+      "specs": "650mm Driver + 450mm Passenger flat beam wiper set · Top-Lock connector (LHD Egypt)",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "BOSCH",
+          "mpn": "Aerotwin A863S (3 397 007 863)",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "Exact LHD OE-spec wiper pair for MQB"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Volkswagen",
+          "model": "Golf VII · Passat B8",
+          "years": "2013–2024",
+          "engine": "MQB",
+          "region": "European",
+          "sharedNumber": "Bosch A863S",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "Direct flat wiper pair"
+        },
+        {
+          "brand": "Skoda",
+          "model": "Octavia A7 · Audi A3 8V",
+          "years": "2013–2020",
+          "engine": "MQB",
+          "region": "European",
+          "sharedNumber": "Bosch A863S",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "Shared MQB windshield wiper spec"
+        }
+      ]
+    },
+    {
+      "id": "vag:battery-12v-vag-efb-n70",
+      "system": "electrical",
+      "category": "battery",
+      "photoCategory": "battery",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "12V EFB / AGM Battery (VW / Skoda / SEAT / Audi & ID.4 12V Aux)",
+      "nameAr": "بطارية 12 فولت (EFB / AGM — لجميع سيارات مجموعة فولكس و ID.4)",
+      "position": "Engine Bay (or Front Bonnet on ID.4)",
+      "vgvModels": [
+        "vw-golf-v-vi",
+        "vw-golf-vii",
+        "vw-golf-viii",
+        "vw-jetta-mk5-mk6",
+        "vw-passat-b6-b7",
+        "vw-passat-b8",
+        "vw-tiguan-mk1",
+        "vw-tiguan-mk2",
+        "vw-t-roc",
+        "skoda-octavia-a5",
+        "skoda-octavia-a7",
+        "skoda-octavia-a8",
+        "skoda-superb",
+        "skoda-karoq",
+        "skoda-kodiaq",
+        "skoda-scala-kamiq",
+        "seat-ibiza",
+        "seat-leon",
+        "seat-arona",
+        "seat-ateca-tarraco",
+        "audi-a3",
+        "audi-a4-q5",
+        "audi-q3-cupra",
+        "vw-id4"
+      ],
+      "engineCodes": [
+        "All"
+      ],
+      "oemNumbers": [
+        "000 915 105 EC",
+        "DIN60 / DIN70 EFB"
+      ],
+      "specs": "MQB Start-Stop (Golf/Octavia/Tiguan/Kodiaq/Audi): 60Ah–70Ah EFB (VARTA N60 / N70) · ID.4 12V auxiliary battery requires exact DIN EFB coding!",
+      "warnings": "VAG vehicles with BMS (Battery Management System) should be coded via VCDS/OBD after replacing the 12V battery.",
+      "replacements": [
+        {
+          "brand": "VARTA",
+          "mpn": "Silver Dynamic EFB N70 (70Ah)",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "OE Start-Stop battery for Tiguan/Kodiaq/Passat/Octavia"
+        },
+        {
+          "brand": "VARTA",
+          "mpn": "Silver Dynamic EFB N60 (60Ah)",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "OE Start-Stop battery for Golf/Ibiza/Leon/A3"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "Tucson NX4 / Kia Sportage NQ5",
+          "years": "2021–2026",
+          "engine": "1.6 T-GDi",
+          "region": "Japanese_Korean",
+          "sharedNumber": "VARTA EFB N60 / N70",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Cross-family DIN EFB battery"
+        },
+        {
+          "brand": "Geely",
+          "model": "Coolray / Okavango / Monjaro",
+          "years": "2021–2026",
+          "engine": "1.5T / 2.0T",
+          "region": "Chinese",
+          "sharedNumber": "VARTA EFB N60 / N70",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Cross-family DIN EFB battery"
+        }
+      ]
+    }
+  ],
+  "discrepancies": []
+}

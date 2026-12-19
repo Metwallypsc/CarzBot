@@ -1,0 +1,2411 @@
+{
+  "family": {
+    "id": "toyota-lexus",
+    "slug": "toyota-lexus",
+    "brand": "Toyota",
+    "brands": [
+      "Toyota",
+      "Lexus"
+    ],
+    "nameEn": "Toyota & Lexus Group",
+    "nameAr": "عائلة تويوتا ولكزس",
+    "parentCompany": "Toyota Motor Corporation (Toyota Egypt)",
+    "descriptionEn": "Complete Egypt master database covering 17 Toyota & Lexus models from 2001 to 2026 (Corolla E120/E150/E170/E210 & Hybrid, Yaris, Camry, RAV4, C-HR, Corolla Cross, Fortuner, Hilux, HiAce, Prado, Belta & Lexus ES/NX/UX) with verified cross-family links to Geely (W68/3 & BKR5EYA-11) & Chery/Jetour (CUK 1919 & RAV4).",
+    "descriptionAr": "قاعدة البيانات الشاملة لعائلة تويوتا ولكزس في مصر (17 موديل من 2001 حتى 2026: كورولا بكل أجيالها وبنزين وهايبرد، يارس، كامري، راف 4، فورتشنر، هايلكس، برادو، لكزس) متصلة مباشرة بعائلة جيلي وعائلة شيري وجيتور.",
+    "updatedAt": "2026-12-19",
+    "stats": {
+      "models": 17,
+      "partGroups": 19,
+      "replacements": 50,
+      "uniqueDonors": 31,
+      "donorsByRegion": {
+        "Chinese": 6,
+        "Japanese_Korean": 25
+      },
+      "systems": 7,
+      "vehiclePhotos": 4,
+      "partCategoryPhotos": 13
+    }
+  },
+  "systems": [
+    {
+      "id": "filters",
+      "nameEn": "Filters",
+      "nameAr": "الفلاتر"
+    },
+    {
+      "id": "ignition",
+      "nameEn": "Ignition & Spark",
+      "nameAr": "البوجيهات والإشعال"
+    },
+    {
+      "id": "brakes",
+      "nameEn": "Brakes",
+      "nameAr": "الفرامل"
+    },
+    {
+      "id": "cooling_ac",
+      "nameEn": "Cooling & A/C",
+      "nameAr": "التبريد والتكييف"
+    },
+    {
+      "id": "suspension_steering",
+      "nameEn": "Suspension & Steering",
+      "nameAr": "العفشة والدركسيون"
+    },
+    {
+      "id": "drivetrain",
+      "nameEn": "Drivetrain & Gearbox",
+      "nameAr": "الفتيس والدبرياج"
+    },
+    {
+      "id": "electrical",
+      "nameEn": "Electrical & Sensors",
+      "nameAr": "الكهرباء والحساسات"
+    }
+  ],
+  "models": [
+    {
+      "slug": "toyota-corolla-e120",
+      "brand": "Toyota",
+      "name": "Toyota Corolla (E120)",
+      "nameAr": "تويوتا كورولا E120 (الجنوب أفريقي / الياباني)",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2001–2007",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "195/60R15 · 4x100",
+      "photo": {
+        "src": "/cars/toyota-corolla.jpg",
+        "author": "LuvsMG481",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:2020_Toyota_Corolla_Altis_petrol_version_front.jpg",
+        "sha1": "060ed2097e7f9aca600ae39beea9ed7803e89549"
+      },
+      "status": "active",
+      "notesEn": "Egypt's most iconic Corolla generation on Hatla2ee; engineering blueprint for Geely Emgrand 7.",
+      "notesAr": "أيقونة تويوتا في مصر (2001–2007) — محركها وعفشتها هم الأساس اللي اتبنت عليه جيلي إمجراند 7.",
+      "engines": [
+        {
+          "models": [
+            "toyota-corolla-e120"
+          ],
+          "modelLabel": "Toyota Corolla (E120)",
+          "code": "3ZZ-FE 1.6 VVT-i",
+          "cc": 1598,
+          "kw": 81,
+          "market": "Egypt",
+          "firstListing": "2001",
+          "notes": "Legendary 1.6L timing-chain VVT-i (shares W68/3 & BKR5EYA-11 with Geely Emgrand 7!)",
+          "source": "https://toyota.com.eg/"
+        },
+        {
+          "models": [
+            "toyota-corolla-e120"
+          ],
+          "modelLabel": "Toyota Corolla (E120)",
+          "code": "2NZ-FE 1.3 VVT-i",
+          "cc": 1299,
+          "kw": 63,
+          "market": "Egypt",
+          "firstListing": "2001",
+          "notes": "1.3L economy Egypt trim",
+          "source": "https://toyota.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "toyota-corolla-e120"
+          ],
+          "modelLabel": "Toyota Corolla (E120)",
+          "code": "U340E 4AT / C50 5MT",
+          "maxNm": 150,
+          "limits": "Toyota ATF T-IV",
+          "source": "https://toyota.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 4,
+        "replacements": 10,
+        "donors": 9
+      }
+    },
+    {
+      "slug": "toyota-corolla-e140-e150",
+      "brand": "Toyota",
+      "name": "Toyota Corolla (E140 / E150)",
+      "nameAr": "تويوتا كورولا E140 / E150",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2007–2013",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "195/65R15 · 205/55R16 · 5x114.3",
+      "photo": {
+        "src": "/cars/toyota-corolla.jpg",
+        "author": "LuvsMG481",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:2020_Toyota_Corolla_Altis_petrol_version_front.jpg",
+        "sha1": "060ed2097e7f9aca600ae39beea9ed7803e89549"
+      },
+      "status": "active",
+      "notesEn": "Tenth-generation Corolla heavily traded in Egypt; shares MANN CUK 1919 cabin filter with Jetour X70/Dashing!",
+      "notesAr": "الجيل العاشر من كورولا في مصر — فلتر تكييفها (CUK 1919) مشترك مع جيتور X70 وداشينج!",
+      "engines": [
+        {
+          "models": [
+            "toyota-corolla-e140-e150"
+          ],
+          "modelLabel": "Toyota Corolla (E140 / E150)",
+          "code": "1ZR-FE 1.6 Dual VVT-i",
+          "cc": 1598,
+          "kw": 91,
+          "market": "Egypt",
+          "firstListing": "2007",
+          "notes": "Egypt main 1.6L (uses cartridge oil filter 04152-YZZA6 / MANN HU 6006 z)",
+          "source": "https://toyota.com.eg/"
+        },
+        {
+          "models": [
+            "toyota-corolla-e140-e150"
+          ],
+          "modelLabel": "Toyota Corolla (E140 / E150)",
+          "code": "2ZR-FE 1.8 Dual VVT-i",
+          "cc": 1798,
+          "kw": 100,
+          "market": "Egypt",
+          "firstListing": "2007",
+          "notes": "1.8L Gulf / US import",
+          "source": "https://toyota.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "toyota-corolla-e140-e150"
+          ],
+          "modelLabel": "Toyota Corolla (E140 / E150)",
+          "code": "U341E 4AT / MMT / 6MT",
+          "maxNm": 160,
+          "limits": "Toyota ATF WS",
+          "source": "https://toyota.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 12,
+        "replacements": 31,
+        "donors": 18
+      }
+    },
+    {
+      "slug": "toyota-corolla-e170",
+      "brand": "Toyota",
+      "name": "Toyota Corolla (E170)",
+      "nameAr": "تويوتا كورولا E170",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2013–2019",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "195/65R15 · 205/55R16 · 5x114.3",
+      "photo": {
+        "src": "/cars/toyota-corolla.jpg",
+        "author": "LuvsMG481",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:2020_Toyota_Corolla_Altis_petrol_version_front.jpg",
+        "sha1": "060ed2097e7f9aca600ae39beea9ed7803e89549"
+      },
+      "status": "active",
+      "notesEn": "Eleventh-generation Corolla sold by Toyota Egypt; huge availability on Hatla2ee and ContactCars.",
+      "notesAr": "الجيل الحادي عشر من كورولا في مصر بمحرك 1ZR-FE وفتيس CVT.",
+      "engines": [
+        {
+          "models": [
+            "toyota-corolla-e170"
+          ],
+          "modelLabel": "Toyota Corolla (E170)",
+          "code": "1ZR-FE 1.6 Dual VVT-i",
+          "cc": 1598,
+          "kw": 90,
+          "market": "Egypt",
+          "firstListing": "2013",
+          "notes": "Same 1ZR-FE powertrain & HU 6006 z / CUK 1919 filters as E150",
+          "source": "https://toyota.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "toyota-corolla-e170"
+          ],
+          "modelLabel": "Toyota Corolla (E170)",
+          "code": "K311 CVT / 6MT",
+          "maxNm": 154,
+          "limits": "Toyota CVT Fluid FE",
+          "source": "https://toyota.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 12,
+        "replacements": 31,
+        "donors": 18
+      }
+    },
+    {
+      "slug": "toyota-corolla-e210",
+      "brand": "Toyota",
+      "name": "Toyota Corolla (E210 & Hybrid)",
+      "nameAr": "تويوتا كورولا E210 (بنزين وهايبرد)",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2019–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "195/65R15 · 205/55R16 · 225/45R17 · 5x100 / 5x114.3",
+      "photo": {
+        "src": "/cars/toyota-corolla.jpg",
+        "author": "LuvsMG481",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:2020_Toyota_Corolla_Altis_petrol_version_front.jpg",
+        "sha1": "060ed2097e7f9aca600ae39beea9ed7803e89549"
+      },
+      "status": "active",
+      "notesEn": "Current TNGA-C Corolla (2019–2026) sold by Toyota Egypt in both 1.6 petrol and 1.8 Hybrid.",
+      "notesAr": "الجيل الحالي من كورولا (TNGA) في مصر بنزين وهايبرد من 2019 حتى 2026.",
+      "engines": [
+        {
+          "models": [
+            "toyota-corolla-e210"
+          ],
+          "modelLabel": "Toyota Corolla (E210 & Hybrid)",
+          "code": "1ZR-FAE 1.6 Valvematic",
+          "cc": 1598,
+          "kw": 88,
+          "market": "Egypt",
+          "firstListing": "2019",
+          "notes": "Egypt petrol trims (returns to spin-on oil filter 90915-YZZE1 / W68/3 on many builds — check housing!)",
+          "source": "https://toyota.com.eg/"
+        },
+        {
+          "models": [
+            "toyota-corolla-e210"
+          ],
+          "modelLabel": "Toyota Corolla (E210 & Hybrid)",
+          "code": "2ZR-FXE 1.8 Hybrid",
+          "cc": 1798,
+          "kw": 90,
+          "market": "Egypt",
+          "firstListing": "2019",
+          "notes": "Corolla Hybrid (uses HV battery cooling filter G92DH-02050 + MANN CUK 22 032)",
+          "source": "https://toyota.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "toyota-corolla-e210"
+          ],
+          "modelLabel": "Toyota Corolla (E210 & Hybrid)",
+          "code": "K313 CVT / P610 e-CVT Hybrid",
+          "maxNm": 154,
+          "limits": "Toyota CVT Fluid FE / ATF WS (Hybrid e-CVT)",
+          "source": "https://toyota.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 9,
+        "replacements": 25,
+        "donors": 17
+      }
+    },
+    {
+      "slug": "toyota-yaris-xp90",
+      "brand": "Toyota",
+      "name": "Toyota Yaris (XP90)",
+      "nameAr": "تويوتا يارس XP90",
+      "bodyType": "Sedan / Hatchback",
+      "bodyTypeAr": "سيدان / هاتشباك",
+      "years": "2006–2013",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "185/60R15 · 4x100",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Ultra-reliable Egypt subcompact sharing W68/3 oil filter and CUK 1919 cabin filter.",
+      "notesAr": "يارس 2006–2013 الشهيرة في مصر باعتماديتها وتشارك فلاتر وبوجيهات كورولا.",
+      "engines": [
+        {
+          "models": [
+            "toyota-yaris-xp90"
+          ],
+          "modelLabel": "Toyota Yaris (XP90)",
+          "code": "2NZ-FE 1.3 VVT-i",
+          "cc": 1299,
+          "kw": 63,
+          "market": "Egypt",
+          "firstListing": "2006",
+          "notes": "1.3L timing-chain (shares W68/3 & BKR5EYA-11 with Corolla E120 & Geely!)",
+          "source": "https://toyota.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "toyota-yaris-xp90"
+          ],
+          "modelLabel": "Toyota Yaris (XP90)",
+          "code": "U340E 4AT / 5MT",
+          "maxNm": 121,
+          "limits": "Toyota ATF WS",
+          "source": "https://toyota.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 6,
+        "replacements": 16,
+        "donors": 13
+      }
+    },
+    {
+      "slug": "toyota-yaris-xp150",
+      "brand": "Toyota",
+      "name": "Toyota Yaris (XP130 / XP150)",
+      "nameAr": "تويوتا يارس (الشكل الحديث)",
+      "bodyType": "Sedan / Hatchback",
+      "bodyTypeAr": "سيدان / هاتشباك",
+      "years": "2014–2024",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "185/60R15 · 195/50R16 · 4x100",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Modern Yaris hatchback and sedan traded across Egypt.",
+      "notesAr": "يارس الجيل الحديث (سيدان وهاتشباك) في السوق المصري.",
+      "engines": [
+        {
+          "models": [
+            "toyota-yaris-xp150"
+          ],
+          "modelLabel": "Toyota Yaris (XP130 / XP150)",
+          "code": "1NR-FE 1.3 / 2NR-FE 1.5 Dual VVT-i",
+          "cc": 1496,
+          "kw": 79,
+          "market": "Egypt",
+          "firstListing": "2014",
+          "notes": "Modern NR-series Dual VVT-i",
+          "source": "https://toyota.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "toyota-yaris-xp150"
+          ],
+          "modelLabel": "Toyota Yaris (XP130 / XP150)",
+          "code": "K411 CVT / 4AT",
+          "maxNm": 140,
+          "limits": "Toyota CVT Fluid FE",
+          "source": "https://toyota.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 5,
+        "replacements": 14,
+        "donors": 11
+      }
+    },
+    {
+      "slug": "toyota-camry",
+      "brand": "Toyota",
+      "name": "Toyota Camry (XV40 / XV50 / XV70 & Hybrid)",
+      "nameAr": "تويوتا كامري (بنزين وهايبرد)",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان فاخرة",
+      "years": "2007–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "215/55R17 · 235/45R18 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Executive Toyota sedan popular in Egypt via Toyota Egypt & GCC imports; shares TNGA parts with RAV4 & Lexus ES.",
+      "notesAr": "السيدان الفاخرة من تويوتا في مصر — بتشارك فلاتر وميكانيكا منصة TNGA مع راف 4 ولكزس ES.",
+      "engines": [
+        {
+          "models": [
+            "toyota-camry"
+          ],
+          "modelLabel": "Toyota Camry (XV40 / XV50 / XV70 & Hybrid)",
+          "code": "2AR-FE 2.5",
+          "cc": 2494,
+          "kw": 133,
+          "market": "Egypt",
+          "firstListing": "2007",
+          "notes": "2.5L Dual VVT-i",
+          "source": "https://toyota.com.eg/"
+        },
+        {
+          "models": [
+            "toyota-camry"
+          ],
+          "modelLabel": "Toyota Camry (XV40 / XV50 / XV70 & Hybrid)",
+          "code": "A25A-FKS / A25A-FXS 2.5 Hybrid",
+          "cc": 2487,
+          "kw": 160,
+          "market": "Egypt",
+          "firstListing": "2007",
+          "notes": "TNGA-K 2.5L / Hybrid (uses 90915-YZZN1/YZZE1 & HV filter G92DH-33050)",
+          "source": "https://toyota.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "toyota-camry"
+          ],
+          "modelLabel": "Toyota Camry (XV40 / XV50 / XV70 & Hybrid)",
+          "code": "U760E 6AT / UB80E 8AT / e-CVT",
+          "maxNm": 243,
+          "limits": "Toyota ATF WS",
+          "source": "https://toyota.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 7,
+        "replacements": 19,
+        "donors": 15
+      }
+    },
+    {
+      "slug": "toyota-rav4",
+      "brand": "Toyota",
+      "name": "Toyota RAV4 (XA20 / XA30 / XA40 / XA50 & Hybrid)",
+      "nameAr": "تويوتا راف 4 (بنزين وهايبرد)",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV",
+      "years": "2001–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "225/65R17 · 225/60R18 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Global benchmark SUV across 4 generations in Egypt; shares cabin/oil filters with Corolla, Camry & Chery/Jetour.",
+      "notesAr": "راف 4 عبر أجيالها في مصر — بتشارك فلاتر التكييف والزيت مع كورولا وكامري وجيتور.",
+      "engines": [
+        {
+          "models": [
+            "toyota-rav4"
+          ],
+          "modelLabel": "Toyota RAV4 (XA20 / XA30 / XA40 / XA50 & Hybrid)",
+          "code": "1AZ-FE / 3ZR-FE 2.0",
+          "cc": 1987,
+          "kw": 112,
+          "market": "Egypt",
+          "firstListing": "2001",
+          "notes": "XA20–XA40 2.0L (XA20 chassis inspired Speranza/Chery Tiggo!)",
+          "source": "https://toyota.com.eg/"
+        },
+        {
+          "models": [
+            "toyota-rav4"
+          ],
+          "modelLabel": "Toyota RAV4 (XA20 / XA30 / XA40 / XA50 & Hybrid)",
+          "code": "A25A-FXS 2.5 Hybrid",
+          "cc": 2487,
+          "kw": 160,
+          "market": "Egypt",
+          "firstListing": "2001",
+          "notes": "XA50 TNGA Hybrid (uses HV battery filter G92DH-42010 & MANN CUK 22 032)",
+          "source": "https://toyota.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "toyota-rav4"
+          ],
+          "modelLabel": "Toyota RAV4 (XA20 / XA30 / XA40 / XA50 & Hybrid)",
+          "code": "6AT / CVT / e-CVT",
+          "maxNm": 221,
+          "limits": "Toyota ATF WS",
+          "source": "https://toyota.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 9,
+        "replacements": 26,
+        "donors": 19
+      }
+    },
+    {
+      "slug": "toyota-chr",
+      "brand": "Toyota",
+      "name": "Toyota C-HR",
+      "nameAr": "تويوتا C-HR",
+      "bodyType": "Crossover",
+      "bodyTypeAr": "كروس أوفر",
+      "years": "2017–2025",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "215/60R17 · 225/50R18 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Stylish TNGA-C crossover sold officially by Toyota Egypt.",
+      "notesAr": "كروس أوفر من تويوتا مصر مبنية على نفس منصة كورولا E210.",
+      "engines": [
+        {
+          "models": [
+            "toyota-chr"
+          ],
+          "modelLabel": "Toyota C-HR",
+          "code": "8NR-FTS 1.2T",
+          "cc": 1197,
+          "kw": 85,
+          "market": "Egypt",
+          "firstListing": "2017",
+          "notes": "Egypt 1.2L Turbo TNGA-C (shares CUK 22 032 cabin filter with Corolla E210!)",
+          "source": "https://toyota.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "toyota-chr"
+          ],
+          "modelLabel": "Toyota C-HR",
+          "code": "K313 CVT",
+          "maxNm": 185,
+          "limits": "Toyota CVT Fluid FE",
+          "source": "https://toyota.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 5,
+        "replacements": 13,
+        "donors": 10
+      }
+    },
+    {
+      "slug": "toyota-corolla-cross",
+      "brand": "Toyota",
+      "name": "Toyota Corolla Cross",
+      "nameAr": "تويوتا كورولا كروس",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV مدمجة",
+      "years": "2021–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "215/60R17 · 225/50R18 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Compact SUV twin of Corolla E210 sharing nearly every filter and service component.",
+      "notesAr": "نسخة الـ SUV من كورولا E210 وتشارك نفس الفلاتر والمحرك.",
+      "engines": [
+        {
+          "models": [
+            "toyota-corolla-cross"
+          ],
+          "modelLabel": "Toyota Corolla Cross",
+          "code": "2ZR-FE / 2ZR-FXE 1.8 Hybrid",
+          "cc": 1798,
+          "kw": 90,
+          "market": "Egypt",
+          "firstListing": "2021",
+          "notes": "Exact Corolla E210 TNGA-C powertrain & filters",
+          "source": "https://toyota.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "toyota-corolla-cross"
+          ],
+          "modelLabel": "Toyota Corolla Cross",
+          "code": "CVT / e-CVT",
+          "maxNm": 172,
+          "limits": "Toyota ATF WS / CVT FE",
+          "source": "https://toyota.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 8,
+        "replacements": 22,
+        "donors": 15
+      }
+    },
+    {
+      "slug": "toyota-fortuner",
+      "brand": "Toyota",
+      "name": "Toyota Fortuner (AN50 / AN160)",
+      "nameAr": "تويوتا فورتشنر",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV دفع رباعي",
+      "years": "2006–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "265/65R17 · 265/60R18 · 6x139.7",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Locally assembled flagship 7-seat body-on-frame SUV by Toyota Egypt; shares mechanicals with Hilux & Prado.",
+      "notesAr": "أقوى SUV دفع رباعي تجميع محلي في مصر — بتشارك المحركات والفلاتر مع هايلكس وبرادو.",
+      "engines": [
+        {
+          "models": [
+            "toyota-fortuner"
+          ],
+          "modelLabel": "Toyota Fortuner (AN50 / AN160)",
+          "code": "2TR-FE 2.7L 4-Cyl",
+          "cc": 2694,
+          "kw": 122,
+          "market": "Egypt",
+          "firstListing": "2006",
+          "notes": "Locally assembled in Egypt (uses 90915-YZZD2 / MANN W 712/83 oil filter!)",
+          "source": "https://toyota.com.eg/"
+        },
+        {
+          "models": [
+            "toyota-fortuner"
+          ],
+          "modelLabel": "Toyota Fortuner (AN50 / AN160)",
+          "code": "1GR-FE 4.0L V6",
+          "cc": 3956,
+          "kw": 175,
+          "market": "Egypt",
+          "firstListing": "2006",
+          "notes": "4.0L V6 Elegance / Sport locally assembled in Egypt",
+          "source": "https://toyota.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "toyota-fortuner"
+          ],
+          "modelLabel": "Toyota Fortuner (AN50 / AN160)",
+          "code": "AC60F 6-Speed Automatic",
+          "maxNm": 376,
+          "limits": "Toyota ATF WS",
+          "source": "https://toyota.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 4,
+        "replacements": 10,
+        "donors": 9
+      }
+    },
+    {
+      "slug": "toyota-hilux",
+      "brand": "Toyota",
+      "name": "Toyota Hilux",
+      "nameAr": "تويوتا هايلكس",
+      "bodyType": "Pickup",
+      "bodyTypeAr": "بيك أب",
+      "years": "2005–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "225/70R17 · 265/65R17 · 6x139.7",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Egypt's benchmark pickup sharing IMV platform and service parts directly with Fortuner.",
+      "notesAr": "أشهر بيك أب في مصر وتشارك منصة IMV والفلاتر مباشرة مع فورتشنر.",
+      "engines": [
+        {
+          "models": [
+            "toyota-hilux"
+          ],
+          "modelLabel": "Toyota Hilux",
+          "code": "2TR-FE 2.7L Petrol / 2GD-FTV 2.4D",
+          "cc": 2393,
+          "kw": 110,
+          "market": "Egypt",
+          "firstListing": "2005",
+          "notes": "Shares 90915-YZZD2 / W 712/83 oil filter & IMV chassis with Fortuner!",
+          "source": "https://toyota.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "toyota-hilux"
+          ],
+          "modelLabel": "Toyota Hilux",
+          "code": "5MT / 6MT / 6AT",
+          "maxNm": 400,
+          "limits": "Toyota ATF WS / 75W-90 GL-4",
+          "source": "https://toyota.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 4,
+        "replacements": 10,
+        "donors": 9
+      }
+    },
+    {
+      "slug": "toyota-hiace",
+      "brand": "Toyota",
+      "name": "Toyota HiAce",
+      "nameAr": "تويوتا هاي إيس",
+      "bodyType": "Van",
+      "bodyTypeAr": "ميكروباص / فان",
+      "years": "2005–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "195R15C · 235/65R16C · 6x139.7",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Egypt's ubiquitous passenger & commercial van using Toyota IMV 2TR/GD powertrains.",
+      "notesAr": "ميكروباص مصر الأول بنفس محركات وفلاتر تويوتا فورتشنر وهايلكس.",
+      "engines": [
+        {
+          "models": [
+            "toyota-hiace"
+          ],
+          "modelLabel": "Toyota HiAce",
+          "code": "2TR-FE 2.7L / 1GD-FTV 2.8D",
+          "cc": 2755,
+          "kw": 130,
+          "market": "Egypt",
+          "firstListing": "2005",
+          "notes": "Shares 90915-YZZD2 / W 712/83 oil filter family with Fortuner & Hilux!",
+          "source": "https://toyota.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "toyota-hiace"
+          ],
+          "modelLabel": "Toyota HiAce",
+          "code": "5MT / 6MT / 6AT",
+          "maxNm": 420,
+          "limits": "75W-90 / ATF WS",
+          "source": "https://toyota.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 3,
+        "replacements": 7,
+        "donors": 6
+      }
+    },
+    {
+      "slug": "toyota-prado",
+      "brand": "Toyota",
+      "name": "Toyota Land Cruiser Prado",
+      "nameAr": "تويوتا لاند كروزر برادو",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV دفع رباعي",
+      "years": "2003–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "265/65R17 · 265/60R18 · 6x139.7",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Premium 4x4 SUV in Egypt sharing engine filters with Fortuner/Hilux and cabin filter with Corolla/RAV4.",
+      "notesAr": "برادو الدفع الرباعي — بتشارك محركات فورتشنر وفلتر تكييف كورولا.",
+      "engines": [
+        {
+          "models": [
+            "toyota-prado"
+          ],
+          "modelLabel": "Toyota Land Cruiser Prado",
+          "code": "2TR-FE 2.7L / 1GR-FE 4.0L V6 / T24A-FTS 2.4T",
+          "cc": 3956,
+          "kw": 202,
+          "market": "Egypt",
+          "firstListing": "2003",
+          "notes": "Shares 2TR-FE/1GR-FE filters & CUK 1919 cabin filter with Fortuner & Corolla!",
+          "source": "https://toyota.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "toyota-prado"
+          ],
+          "modelLabel": "Toyota Land Cruiser Prado",
+          "code": "AC60F 6AT / 8AT",
+          "maxNm": 385,
+          "limits": "Toyota ATF WS",
+          "source": "https://toyota.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 4,
+        "replacements": 10,
+        "donors": 9
+      }
+    },
+    {
+      "slug": "toyota-belta-rush",
+      "brand": "Toyota",
+      "name": "Toyota Belta / Rush / Rumion",
+      "nameAr": "تويوتا بيلتا / راش / روميون",
+      "bodyType": "Sedan / Crossover",
+      "bodyTypeAr": "سيدان / عائلية",
+      "years": "2019–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "185/65R15 · 215/60R17 · 4x100 / 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Budget Toyota Egypt lineup sharing mechanicals with Suzuki Ciaz/Ertiga (Belta/Rumion) & Daihatsu Terios (Rush).",
+      "notesAr": "موديلات تويوتا الاقتصادية في مصر — بيلتا وروميون مشتركين مع سوزوكي سياز وإرتيجا.",
+      "engines": [
+        {
+          "models": [
+            "toyota-belta-rush"
+          ],
+          "modelLabel": "Toyota Belta / Rush / Rumion",
+          "code": "K15B 1.5L (Belta/Rumion) / 2NR-VE 1.5L (Rush)",
+          "cc": 1462,
+          "kw": 77,
+          "market": "Egypt",
+          "firstListing": "2019",
+          "notes": "Suzuki/Daihatsu-partnered Toyota Egypt models (uses W68/3 spin-on family)",
+          "source": "https://toyota.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "toyota-belta-rush"
+          ],
+          "modelLabel": "Toyota Belta / Rush / Rumion",
+          "code": "4AT Automatic",
+          "maxNm": 138,
+          "limits": "Toyota ATF WS / Suzuki AW-1",
+          "source": "https://toyota.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 4,
+        "replacements": 10,
+        "donors": 8
+      }
+    },
+    {
+      "slug": "lexus-es",
+      "brand": "Lexus",
+      "name": "Lexus ES (250 / 300h / 350)",
+      "nameAr": "لكزس ES",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان فاخرة",
+      "years": "2013–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "215/55R17 · 235/45R18 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Luxury executive sedan sharing almost every service filter, brake & hybrid part with Toyota Camry.",
+      "notesAr": "لكزس ES الفاخرة — بتشارك كل الفلاتر والمحرك والهايبرد مباشرة مع تويوتا كامري.",
+      "engines": [
+        {
+          "models": [
+            "lexus-es"
+          ],
+          "modelLabel": "Lexus ES (250 / 300h / 350)",
+          "code": "A25A-FXS 2.5 Hybrid / 2AR-FE",
+          "cc": 2487,
+          "kw": 160,
+          "market": "Egypt",
+          "firstListing": "2013",
+          "notes": "Exact mechanical sister of Toyota Camry XV50/XV70!",
+          "source": "https://toyota.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "lexus-es"
+          ],
+          "modelLabel": "Lexus ES (250 / 300h / 350)",
+          "code": "8AT / e-CVT",
+          "maxNm": 243,
+          "limits": "Toyota ATF WS",
+          "source": "https://toyota.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 7,
+        "replacements": 19,
+        "donors": 15
+      }
+    },
+    {
+      "slug": "lexus-nx-ux",
+      "brand": "Lexus",
+      "name": "Lexus NX / UX / CT200h",
+      "nameAr": "لكزس NX / UX / CT200h",
+      "bodyType": "Crossover",
+      "bodyTypeAr": "كروس أوفر فاخرة",
+      "years": "2014–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "225/60R18 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Luxury crossovers sharing TNGA filters, cabin CUK 22 032 & hybrid components with Corolla/RAV4.",
+      "notesAr": "كروس أوفر فاخرة من لكزس بتشارك نفس فلاتر ومنصة تويوتا كورولا وراف 4.",
+      "engines": [
+        {
+          "models": [
+            "lexus-nx-ux"
+          ],
+          "modelLabel": "Lexus NX / UX / CT200h",
+          "code": "2ZR-FXE / M20A-FXS / A25A-FXS",
+          "cc": 1987,
+          "kw": 135,
+          "market": "Egypt",
+          "firstListing": "2014",
+          "notes": "Direct TNGA mechanical sisters of Toyota Corolla Cross & RAV4!",
+          "source": "https://toyota.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "lexus-nx-ux"
+          ],
+          "modelLabel": "Lexus NX / UX / CT200h",
+          "code": "e-CVT / 8AT",
+          "maxNm": 221,
+          "limits": "Toyota ATF WS",
+          "source": "https://toyota.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 9,
+        "replacements": 26,
+        "donors": 17
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "toyota-lexus:oil-filter-spinon-90915-yzze1",
+      "system": "filters",
+      "category": "oil_filter",
+      "photoCategory": "oil_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Oil Filter (Spin-On 90915-YZZE1 — Shared with Geely!)",
+      "nameAr": "فلتر زيت موتور حديد (كورولا E120 و E210 / يارس / كامري — مشترك مع جيلي!)",
+      "position": "Engine Block",
+      "vgvModels": [
+        "toyota-corolla-e120",
+        "toyota-corolla-e210",
+        "toyota-yaris-xp90",
+        "toyota-yaris-xp150",
+        "toyota-camry",
+        "toyota-rav4",
+        "toyota-chr",
+        "toyota-corolla-cross",
+        "toyota-belta-rush",
+        "lexus-es",
+        "lexus-nx-ux"
+      ],
+      "engineCodes": [
+        "3ZZ-FE",
+        "1ZZ-FE",
+        "2NZ-FE",
+        "1NZ-FE",
+        "1ZR-FAE",
+        "2ZR-FXE",
+        "A25A-FXS",
+        "M20A-FKS"
+      ],
+      "oemNumbers": [
+        "90915-YZZE1",
+        "90915-YZZF2",
+        "90915-YZZN1"
+      ],
+      "specs": "Spin-on · Thread 3/4-16 UNF · OD 66mm · Height 75mm",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "Toyota Genuine",
+          "mpn": "90915-YZZE1",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://toyota.com.eg/",
+          "notes": "Factory genuine Toyota spin-on filter"
+        },
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "W 68/3",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Exact OE-spec aftermarket spin-on"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "0 986 452 028",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "Direct replacement"
+        },
+        {
+          "brand": "DENSO",
+          "mpn": "150-2001",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/",
+          "notes": "Direct Toyota OE supplier"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Geely",
+          "model": "Emgrand 7 (EC7) / GX3 Pro / CK / MK / Pandino",
+          "years": "2006–2026",
+          "engine": "JL4G15 / JLY-4G15 / MR479Q",
+          "region": "Chinese",
+          "sharedNumber": "90915-YZZE1 / MANN W 68/3",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Cross-family link: Geely Emgrand/GX3/CK engines use this exact Toyota oil filter!"
+        },
+        {
+          "brand": "Lexus",
+          "model": "ES 300h / UX / NX",
+          "years": "2018–2026",
+          "engine": "A25A-FXS / M20A",
+          "region": "Japanese_Korean",
+          "sharedNumber": "90915-YZZN1 / W 68/3",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Direct sister Lexus hybrid filter"
+        },
+        {
+          "brand": "Suzuki",
+          "model": "Ciaz / Ertiga / Swift",
+          "years": "2015–2026",
+          "engine": "K15B / K12",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN W 68/3",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Shared with Toyota Belta/Rumion"
+        }
+      ]
+    },
+    {
+      "id": "toyota-lexus:oil-filter-cartridge-04152-yzza6",
+      "system": "filters",
+      "category": "oil_filter",
+      "photoCategory": "oil_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Oil Filter Cartridge (Corolla E140 / E150 / E170 — 1ZR/2ZR)",
+      "nameAr": "فلتر زيت كارتريدج ورق (كورولا 2007–2019)",
+      "position": "Oil Filter Housing",
+      "vgvModels": [
+        "toyota-corolla-e140-e150",
+        "toyota-corolla-e170",
+        "toyota-rav4",
+        "lexus-nx-ux"
+      ],
+      "engineCodes": [
+        "1ZR-FE",
+        "2ZR-FE",
+        "3ZR-FE"
+      ],
+      "oemNumbers": [
+        "04152-YZZA6",
+        "04152-37010"
+      ],
+      "specs": "Paper cartridge element + O-ring · OD 60mm · Height 56mm",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "Toyota Genuine",
+          "mpn": "04152-YZZA6",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://toyota.com.eg/",
+          "notes": "Factory cartridge element"
+        },
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "HU 6006 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified in CarzBot catalog for Corolla 1ZR/2ZR"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "F 026 407 098",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "Direct replacement"
+        },
+        {
+          "brand": "MAHLE",
+          "mpn": "OX 416D1",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://web.tecalliance.net/mahle-catalog/",
+          "notes": "Direct replacement"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Corolla E140 / E150 / E170 / RAV4 2.0",
+          "years": "2007–2019",
+          "engine": "1ZR-FE / 2ZR-FE / 3ZR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "04152-YZZA6 / HU 6006 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Exact ZR-series cartridge"
+        },
+        {
+          "brand": "Lexus",
+          "model": "CT200h",
+          "years": "2011–2020",
+          "engine": "2ZR-FXE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "04152-YZZA6 / HU 6006 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Exact hybrid sister cartridge"
+        }
+      ]
+    },
+    {
+      "id": "toyota-lexus:oil-filter-imv-90915-yzzd2",
+      "system": "filters",
+      "category": "oil_filter",
+      "photoCategory": "oil_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Oil Filter (Fortuner / Hilux / HiAce / Prado — 2TR / 1GR / GD)",
+      "nameAr": "فلتر زيت موتور (فورتشنر / هايلكس / هاي إيس / برادو)",
+      "position": "Engine Block",
+      "vgvModels": [
+        "toyota-fortuner",
+        "toyota-hilux",
+        "toyota-hiace",
+        "toyota-prado"
+      ],
+      "engineCodes": [
+        "2TR-FE",
+        "1GR-FE",
+        "2GD-FTV",
+        "1GD-FTV"
+      ],
+      "oemNumbers": [
+        "90915-YZZD2",
+        "90915-YZZD4",
+        "90915-20003"
+      ],
+      "specs": "Heavy-duty spin-on · Thread 3/4-16 UNF · OD 74mm · Height 86–101mm",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "Toyota Genuine",
+          "mpn": "90915-YZZD2",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://toyota.com.eg/",
+          "notes": "Factory genuine Fortuner/Hilux/HiAce filter"
+        },
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "W 712/83",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified OE cross-reference"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "0 986 452 044",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "Direct replacement"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Fortuner / Hilux / HiAce / Land Cruiser Prado",
+          "years": "2003–2026",
+          "engine": "2TR-FE 2.7 / 1GR-FE 4.0 / 2GD / 1GD",
+          "region": "Japanese_Korean",
+          "sharedNumber": "90915-YZZD2 / MANN W 712/83",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Universal Toyota 4x4 & van oil filter"
+        },
+        {
+          "brand": "Chery",
+          "model": "Arrizo 5 / Tiggo 3 / Tiggo 7",
+          "years": "2016–2026",
+          "engine": "ACTECO 1.5 / 1.5T",
+          "region": "Chinese",
+          "sharedNumber": "MANN W 712/83",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Cross-family link: MANN W 712/83 spin-on family"
+        }
+      ]
+    },
+    {
+      "id": "toyota-lexus:air-filter-corolla-e150-e170-yaris",
+      "system": "filters",
+      "category": "air_filter",
+      "photoCategory": "air_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Air Filter (Corolla E140 / E150 / E170 & Yaris)",
+      "nameAr": "فلتر هواء موتور (كورولا 2007–2019 ويارس)",
+      "position": "Air Cleaner Box",
+      "vgvModels": [
+        "toyota-corolla-e140-e150",
+        "toyota-corolla-e170",
+        "toyota-yaris-xp90",
+        "toyota-yaris-xp150"
+      ],
+      "engineCodes": [
+        "1ZR-FE",
+        "2ZR-FE",
+        "2NZ-FE",
+        "1NR-FE"
+      ],
+      "oemNumbers": [
+        "17801-21050",
+        "17801-0D060",
+        "17801-0T030"
+      ],
+      "specs": "Panel filter · 242 × 176 × 50 mm · Verified MANN C 24 005",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "C 24 005",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified in CarzBot catalog for Corolla E140–E170 & Yaris"
+        },
+        {
+          "brand": "DENSO",
+          "mpn": "DFA-0102",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/",
+          "notes": "Direct Toyota OE supplier"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "F 026 400 183",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "Direct replacement"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Corolla E140 / E150 / E170 / Yaris",
+          "years": "2006–2019",
+          "engine": "1ZR-FE / 2NZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "17801-21050 / C 24 005",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Shared compact Toyota air box"
+        }
+      ]
+    },
+    {
+      "id": "toyota-lexus:air-filter-tnga-e210-rav4-camry",
+      "system": "filters",
+      "category": "air_filter",
+      "photoCategory": "air_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Air Filter (TNGA: Corolla E210 / RAV4 / Camry / Lexus ES)",
+      "nameAr": "فلتر هواء موتور (كورولا E210 / راف 4 / كامري / لكزس ES)",
+      "position": "Air Cleaner Box",
+      "vgvModels": [
+        "toyota-corolla-e210",
+        "toyota-camry",
+        "toyota-rav4",
+        "toyota-chr",
+        "toyota-corolla-cross",
+        "lexus-es",
+        "lexus-nx-ux"
+      ],
+      "engineCodes": [
+        "1ZR-FAE",
+        "2ZR-FXE",
+        "A25A-FXS",
+        "M20A-FKS"
+      ],
+      "oemNumbers": [
+        "17801-77050",
+        "17801-F0020",
+        "17801-21060"
+      ],
+      "specs": "TNGA panel filter · Verify petrol 1.6 (17801-0T060) vs Hybrid/2.5 (17801-77050 / MANN C 25 024)",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "C 25 024",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Exact TNGA 17801-77050 air filter"
+        },
+        {
+          "brand": "Toyota Genuine",
+          "mpn": "17801-77050",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://toyota.com.eg/",
+          "notes": "Factory TNGA Hybrid/2.5 air filter"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Corolla E210 Hybrid / RAV4 XA50 / Camry XV70",
+          "years": "2018–2026",
+          "engine": "2ZR-FXE / A25A",
+          "region": "Japanese_Korean",
+          "sharedNumber": "17801-77050 / C 25 024",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Shared TNGA intake"
+        },
+        {
+          "brand": "Lexus",
+          "model": "ES 300h / UX / NX",
+          "years": "2019–2026",
+          "engine": "A25A / M20A",
+          "region": "Japanese_Korean",
+          "sharedNumber": "17801-77050",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Direct Lexus TNGA sister"
+        }
+      ]
+    },
+    {
+      "id": "toyota-lexus:cabin-filter-cuk1919-cross-jetour",
+      "system": "filters",
+      "category": "cabin_filter",
+      "photoCategory": "cabin_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Cabin A/C Filter (Corolla 2007–2019 / Yaris / RAV4 / Fortuner — Shared with Jetour!)",
+      "nameAr": "فلتر تكييف (كورولا 2007–2019 / يارس / راف 4 / فورتشنر — مشترك مع جيتور!)",
+      "position": "Glovebox HVAC Slot",
+      "vgvModels": [
+        "toyota-corolla-e140-e150",
+        "toyota-corolla-e170",
+        "toyota-yaris-xp90",
+        "toyota-yaris-xp150",
+        "toyota-camry",
+        "toyota-rav4",
+        "toyota-fortuner",
+        "toyota-hilux",
+        "toyota-prado",
+        "lexus-es"
+      ],
+      "engineCodes": [
+        "All"
+      ],
+      "oemNumbers": [
+        "87139-02020",
+        "87139-YZZ08",
+        "87139-07010"
+      ],
+      "specs": "215 × 193 × 29 mm · Activated carbon (CUK 1919) or particulate (CU 1919)",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "CUK 1919",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Activated carbon OE-grade filter"
+        },
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "CU 1919",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified in CarzBot catalog (shared across Toyota & Jetour!)"
+        },
+        {
+          "brand": "DENSO",
+          "mpn": "DCF356P",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/",
+          "notes": "Toyota factory HVAC supplier"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Jetour",
+          "model": "X70 / X70 Plus / Dashing",
+          "years": "2020–2026",
+          "engine": "1.5T / 1.6T",
+          "region": "Chinese",
+          "sharedNumber": "MANN CU 1919 / CUK 1919",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Cross-family link: exact 215x193x29mm filter shared with Jetour & Chery!"
+        },
+        {
+          "brand": "Chery",
+          "model": "Tiggo 3 / Tiggo T11",
+          "years": "2008–2024",
+          "engine": "1.6 / 2.0",
+          "region": "Chinese",
+          "sharedNumber": "MANN CU 1919",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Cross-family link with Chery-Jetour"
+        },
+        {
+          "brand": "Lexus",
+          "model": "ES / RX / CT200h",
+          "years": "2007–2018",
+          "engine": "All trims",
+          "region": "Japanese_Korean",
+          "sharedNumber": "87139-02020 / CUK 1919",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Direct Lexus sister cabin filter"
+        }
+      ]
+    },
+    {
+      "id": "toyota-lexus:cabin-filter-tnga-cuk22032",
+      "system": "filters",
+      "category": "cabin_filter",
+      "photoCategory": "cabin_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Cabin A/C Filter (TNGA: Corolla E210 / RAV4 XA50 / Camry XV70 / C-HR / Lexus)",
+      "nameAr": "فلتر تكييف (كورولا E210 / راف 4 / كامري / C-HR / لكزس)",
+      "position": "Glovebox HVAC Slot",
+      "vgvModels": [
+        "toyota-corolla-e210",
+        "toyota-camry",
+        "toyota-rav4",
+        "toyota-chr",
+        "toyota-corolla-cross",
+        "lexus-es",
+        "lexus-nx-ux"
+      ],
+      "engineCodes": [
+        "All"
+      ],
+      "oemNumbers": [
+        "87139-0E040",
+        "87139-58010",
+        "87139-YZZ37"
+      ],
+      "specs": "TNGA cabin filter · 215 × 185 × 29 mm · Shared across ALL modern TNGA Toyota & Lexus models!",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "CUK 22 032",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Activated carbon TNGA cabin filter"
+        },
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "FP 22 032",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "FreciousPlus anti-allergen filter"
+        },
+        {
+          "brand": "DENSO",
+          "mpn": "DCC1014",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/",
+          "notes": "Genuine OE supplier"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Corolla E210 / Corolla Cross / C-HR / Camry / RAV4",
+          "years": "2017–2026",
+          "engine": "Petrol & Hybrid",
+          "region": "Japanese_Korean",
+          "sharedNumber": "87139-0E040 / CUK 22 032",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Universal TNGA cabin filter"
+        },
+        {
+          "brand": "Lexus",
+          "model": "ES / UX / NX",
+          "years": "2018–2026",
+          "engine": "All trims",
+          "region": "Japanese_Korean",
+          "sharedNumber": "CUK 22 032",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Direct Lexus TNGA cabin filter"
+        }
+      ]
+    },
+    {
+      "id": "toyota-lexus:hv-battery-filter-toyota-hybrid",
+      "system": "filters",
+      "category": "hv_battery_filter",
+      "photoCategory": "hv_battery_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Hybrid HV Battery Cooling Intake Filter (Corolla / RAV4 / Camry Hybrid)",
+      "nameAr": "فلتر تبريد بطارية الهايبرد (تحت الكنبة الخلفية)",
+      "position": "Under Rear Seat Air Intake",
+      "vgvModels": [
+        "toyota-corolla-e210",
+        "toyota-rav4",
+        "toyota-camry",
+        "toyota-corolla-cross",
+        "lexus-es"
+      ],
+      "engineCodes": [
+        "2ZR-FXE",
+        "A25A-FXS"
+      ],
+      "oemNumbers": [
+        "G92DH-02050",
+        "G92DH-42010",
+        "G92DH-33050"
+      ],
+      "specs": "Clean or replace every 15,000–20,000 km in Egypt dust to protect the HV hybrid battery from overheating!",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "Toyota Genuine",
+          "mpn": "G92DH-02050",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://toyota.com.eg/",
+          "notes": "Corolla E210 Hybrid HV cooling intake filter"
+        },
+        {
+          "brand": "Toyota Genuine",
+          "mpn": "G92DH-42010",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://toyota.com.eg/",
+          "notes": "RAV4 XA50 Hybrid HV cooling intake filter"
+        },
+        {
+          "brand": "Toyota Genuine",
+          "mpn": "G92DH-33050",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://toyota.com.eg/",
+          "notes": "Camry XV70 Hybrid HV cooling intake filter"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Corolla Hybrid / RAV4 Hybrid / Camry Hybrid",
+          "years": "2019–2026",
+          "engine": "2ZR-FXE / A25A-FXS",
+          "region": "Japanese_Korean",
+          "sharedNumber": "G92DH-02050 / 42010 / 33050",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://toyota.com.eg/",
+          "notes": "Essential Egypt hybrid battery maintenance"
+        },
+        {
+          "brand": "Lexus",
+          "model": "ES 300h / UX 250h",
+          "years": "2019–2026",
+          "engine": "A25A-FXS",
+          "region": "Japanese_Korean",
+          "sharedNumber": "G92DH series",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://toyota.com.eg/",
+          "notes": "Same Toyota Hybrid Synergy Drive cooling"
+        }
+      ]
+    },
+    {
+      "id": "toyota-lexus:spark-plug-denso-sc16hr11",
+      "system": "ignition",
+      "category": "spark_plug",
+      "photoCategory": "spark_plug",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Iridium Spark Plugs (Corolla 2007–2026 1ZR / 2ZR — Set of 4)",
+      "nameAr": "بوجيهات إيريديوم (كورولا 2007–2026 — طقم 4)",
+      "position": "Cylinder Head (4 pcs)",
+      "vgvModels": [
+        "toyota-corolla-e140-e150",
+        "toyota-corolla-e170",
+        "toyota-corolla-e210",
+        "toyota-corolla-cross",
+        "lexus-nx-ux"
+      ],
+      "engineCodes": [
+        "1ZR-FE",
+        "1ZR-FAE",
+        "2ZR-FE",
+        "2ZR-FXE"
+      ],
+      "oemNumbers": [
+        "90919-01275",
+        "90919-01253"
+      ],
+      "specs": "Long-reach M12x1.25 · 26.5mm · 14mm hex · Iridium TT 100,000 km interval",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "SC16HR11",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/",
+          "notes": "Factory Toyota Genuine iridium spark plug"
+        },
+        {
+          "brand": "DENSO",
+          "mpn": "IXEH20TT",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/",
+          "notes": "Iridium TT twin-tip upgrade"
+        },
+        {
+          "brand": "NGK",
+          "mpn": "ILKAR7B11",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ngkntk.com/part-finder/",
+          "notes": "Direct Laser Iridium equivalent"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Corolla E140 / E150 / E170 / E210 / Corolla Cross",
+          "years": "2007–2026",
+          "engine": "1ZR / 2ZR",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO SC16HR11",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/",
+          "notes": "Universal ZR-engine spark plug"
+        },
+        {
+          "brand": "Lexus",
+          "model": "CT200h / UX",
+          "years": "2011–2024",
+          "engine": "2ZR-FXE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO SC16HR11",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/",
+          "notes": "Direct sister Lexus plug"
+        }
+      ]
+    },
+    {
+      "id": "toyota-lexus:spark-plug-e120-yaris-k16ru11",
+      "system": "ignition",
+      "category": "spark_plug",
+      "photoCategory": "spark_plug",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Spark Plugs (Corolla E120 / Yaris XP90 — Shared with Geely!)",
+      "nameAr": "بوجيهات (كورولا E120 / يارس — مشتركة مع جيلي إمجراند 7!)",
+      "position": "Cylinder Head (4 pcs)",
+      "vgvModels": [
+        "toyota-corolla-e120",
+        "toyota-yaris-xp90"
+      ],
+      "engineCodes": [
+        "3ZZ-FE",
+        "1ZZ-FE",
+        "2NZ-FE",
+        "1NZ-FE"
+      ],
+      "oemNumbers": [
+        "90919-01164"
+      ],
+      "specs": "M14x1.25 · 19mm reach · 16mm hex · Gap 1.1mm",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "K16R-U11",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/",
+          "notes": "Factory Toyota OE spark plug"
+        },
+        {
+          "brand": "NGK",
+          "mpn": "BKR5EYA-11",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ngkntk.com/part-finder/",
+          "notes": "Factory NGK equivalent"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Geely",
+          "model": "Emgrand 7 (EC7) / CK / MK / GX3 Pro",
+          "years": "2006–2026",
+          "engine": "JL4G15 / JLY-4G15 / MR479Q",
+          "region": "Chinese",
+          "sharedNumber": "NGK BKR5EYA-11 / Denso K16R-U11",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ngkntk.com/part-finder/",
+          "notes": "Cross-family link: exact same spark plug used on Geely NA engines!"
+        },
+        {
+          "brand": "Toyota",
+          "model": "Corolla E120 / Yaris XP90",
+          "years": "2001–2013",
+          "engine": "3ZZ / 2NZ / 1NZ",
+          "region": "Japanese_Korean",
+          "sharedNumber": "Denso K16R-U11",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/",
+          "notes": "Direct OE fit"
+        }
+      ]
+    },
+    {
+      "id": "toyota-lexus:ignition-coil-90919-02258",
+      "system": "ignition",
+      "category": "ignition_coil",
+      "photoCategory": "ignition_coil",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Direct Ignition Coil (Corolla 1ZR / 2ZR / C-HR / Lexus)",
+      "nameAr": "موبينة إشعال (كورولا 2007–2026)",
+      "position": "Cylinder Head (4 pcs)",
+      "vgvModels": [
+        "toyota-corolla-e140-e150",
+        "toyota-corolla-e170",
+        "toyota-corolla-e210",
+        "toyota-corolla-cross",
+        "lexus-nx-ux"
+      ],
+      "engineCodes": [
+        "1ZR-FE",
+        "1ZR-FAE",
+        "2ZR-FE",
+        "2ZR-FXE"
+      ],
+      "oemNumbers": [
+        "90919-02258",
+        "90919-02252"
+      ],
+      "specs": "4-pin pencil coil-on-plug · Original Denso unit",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DIC-0106",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/",
+          "notes": "Original Toyota factory coil supplier"
+        },
+        {
+          "brand": "Toyota Genuine",
+          "mpn": "90919-02258",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://toyota.com.eg/",
+          "notes": "Genuine OEM coil"
+        },
+        {
+          "brand": "NGK",
+          "mpn": "U5084",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ngkntk.com/part-finder/",
+          "notes": "OE-grade coil replacement"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Corolla E140 / E150 / E170 / E210",
+          "years": "2007–2026",
+          "engine": "1ZR / 2ZR",
+          "region": "Japanese_Korean",
+          "sharedNumber": "90919-02258",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/",
+          "notes": "Shared ZR ignition coil"
+        },
+        {
+          "brand": "Lexus",
+          "model": "CT200h / UX",
+          "years": "2011–2024",
+          "engine": "2ZR-FXE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "90919-02258",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/",
+          "notes": "Shared hybrid coil"
+        }
+      ]
+    },
+    {
+      "id": "toyota-lexus:brake-pads-front-corolla-04465",
+      "system": "brakes",
+      "category": "brake_pad",
+      "photoCategory": "brake_pad",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Brake Pads (Corolla E150 / E170 / E210)",
+      "nameAr": "تيل فرامل أمامي (تويوتا كورولا)",
+      "position": "Front Axle",
+      "vgvModels": [
+        "toyota-corolla-e140-e150",
+        "toyota-corolla-e170",
+        "toyota-corolla-e210"
+      ],
+      "engineCodes": [
+        "1ZR-FE",
+        "1ZR-FAE",
+        "2ZR-FE",
+        "2ZR-FXE"
+      ],
+      "oemNumbers": [
+        "04465-02220",
+        "04465-02440",
+        "04465-12610"
+      ],
+      "specs": "Front axle set · Verify E150/E170 (04465-02220 / Advics SN138) vs E210 (04465-02440)",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "ADVICS",
+          "mpn": "SN138",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.advics.co.jp/",
+          "notes": "Toyota original factory brake pad manufacturer!"
+        },
+        {
+          "brand": "BREMBO",
+          "mpn": "P 83 090",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.bremboparts.com/",
+          "notes": "Low-dust European OE equivalent"
+        },
+        {
+          "brand": "TRW",
+          "mpn": "GDB3431",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.trwaftermarket.com/",
+          "notes": "Direct replacement for E150/E170"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Corolla E140 / E150 / E170 / Auris",
+          "years": "2007–2019",
+          "engine": "All trims",
+          "region": "Japanese_Korean",
+          "sharedNumber": "04465-02220 / Advics SN138",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.bremboparts.com/",
+          "notes": "Exact front caliper"
+        },
+        {
+          "brand": "Toyota",
+          "model": "Corolla E210 (2019–2026)",
+          "years": "2019–2026",
+          "engine": "1.6 / 1.8 Hybrid",
+          "region": "Japanese_Korean",
+          "sharedNumber": "04465-02440",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://toyota.com.eg/",
+          "notes": "TNGA front pad"
+        }
+      ]
+    },
+    {
+      "id": "toyota-lexus:water-pump-aisin-wpt140",
+      "system": "cooling_ac",
+      "category": "water_pump",
+      "photoCategory": "water_pump",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Water Pump (Corolla E140 / E150 / E170 — AISIN)",
+      "nameAr": "طرمبة مياه أصلية (تويوتا كورولا — AISIN)",
+      "position": "Engine Block",
+      "vgvModels": [
+        "toyota-corolla-e140-e150",
+        "toyota-corolla-e170"
+      ],
+      "engineCodes": [
+        "1ZR-FE",
+        "2ZR-FE"
+      ],
+      "oemNumbers": [
+        "16100-39466",
+        "16100-09560"
+      ],
+      "specs": "AISIN OE aluminum die-cast water pump with factory metal gasket",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "AISIN",
+          "mpn": "WPT-140",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.aisinaftermarket.com/",
+          "notes": "Exact Toyota factory OEM water pump!"
+        },
+        {
+          "brand": "GMB",
+          "mpn": "GWT-144A",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.gmb.jp/",
+          "notes": "Japanese aftermarket pump"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Corolla E140 / E150 / E170 / Auris",
+          "years": "2007–2019",
+          "engine": "1ZR-FE / 2ZR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "AISIN WPT-140",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.aisinaftermarket.com/",
+          "notes": "Factory OE pump"
+        }
+      ]
+    },
+    {
+      "id": "toyota-lexus:stabilizer-link-48820-47010",
+      "system": "suspension_steering",
+      "category": "stabilizer_link",
+      "photoCategory": "stabilizer_link",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Stabilizer / Sway Bar Link (Corolla / RAV4 / Lexus)",
+      "nameAr": "تيش ميزان أمامي (كورولا / راف 4)",
+      "position": "Front Left & Right",
+      "vgvModels": [
+        "toyota-corolla-e140-e150",
+        "toyota-corolla-e170",
+        "toyota-rav4",
+        "lexus-nx-ux"
+      ],
+      "engineCodes": [
+        "All"
+      ],
+      "oemNumbers": [
+        "48820-47010",
+        "48820-02070"
+      ],
+      "specs": "Front anti-roll bar coupling rod · Length 285mm · M12x1.25 studs",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "TRW",
+          "mpn": "JTS7555",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.trwaftermarket.com/",
+          "notes": "OE-grade sway link"
+        },
+        {
+          "brand": "CTR",
+          "mpn": "CL0609",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ctr.co.kr/",
+          "notes": "Heavy-duty aftermarket link"
+        },
+        {
+          "brand": "Toyota Genuine",
+          "mpn": "48820-47010",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://toyota.com.eg/",
+          "notes": "Genuine link"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Corolla E150 / E170 / RAV4 / Prius",
+          "years": "2007–2019",
+          "engine": "All trims",
+          "region": "Japanese_Korean",
+          "sharedNumber": "48820-47010",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.trwaftermarket.com/",
+          "notes": "Shared front stabilizer bar"
+        },
+        {
+          "brand": "Lexus",
+          "model": "CT200h / NX",
+          "years": "2011–2020",
+          "engine": "All trims",
+          "region": "Japanese_Korean",
+          "sharedNumber": "48820-47010",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.trwaftermarket.com/",
+          "notes": "Shared stabilizer link"
+        }
+      ]
+    },
+    {
+      "id": "toyota-lexus:wheel-bearing-front-43550-02010",
+      "system": "suspension_steering",
+      "category": "wheel_bearing",
+      "photoCategory": "wheel_bearing",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Wheel Hub & Bearing Assembly (Corolla E150 / E170)",
+      "nameAr": "رمان بلي وصرة عجل أمامي (تويوتا كورولا)",
+      "position": "Front Hub",
+      "vgvModels": [
+        "toyota-corolla-e140-e150",
+        "toyota-corolla-e170"
+      ],
+      "engineCodes": [
+        "1ZR-FE",
+        "2ZR-FE"
+      ],
+      "oemNumbers": [
+        "43550-02010",
+        "43550-02070"
+      ],
+      "specs": "Integrated 5-stud hub + bearing + ABS sensor ring",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "SKF",
+          "mpn": "VKBA 6873",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://vehicleaftermarket.skf.com/",
+          "notes": "OE-grade complete hub bearing kit"
+        },
+        {
+          "brand": "KOYO",
+          "mpn": "3DACF041D-3DR",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://koyo.jtekt.co.jp/",
+          "notes": "Japanese Toyota OEM bearing supplier"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Corolla E140 / E150 / E170 / Auris",
+          "years": "2007–2019",
+          "engine": "All trims",
+          "region": "Japanese_Korean",
+          "sharedNumber": "43550-02010 / SKF VKBA 6873",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://vehicleaftermarket.skf.com/",
+          "notes": "Shared 5x114.3 front hub"
+        }
+      ]
+    },
+    {
+      "id": "toyota-lexus:shock-absorber-kyb-corolla",
+      "system": "suspension_steering",
+      "category": "shock_absorber",
+      "photoCategory": "shock_absorber",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Gas Shock Absorbers (KYB Excel-G — Corolla E140 / E150)",
+      "nameAr": "مساعدين غاز أمامي (تويوتا كورولا — KYB)",
+      "position": "Front Left & Right",
+      "vgvModels": [
+        "toyota-corolla-e140-e150",
+        "toyota-corolla-e170"
+      ],
+      "engineCodes": [
+        "1ZR-FE",
+        "2ZR-FE"
+      ],
+      "oemNumbers": [
+        "48510-02440",
+        "48520-02440"
+      ],
+      "specs": "Twin-tube nitrogen gas MacPherson struts · KYB 339114 (RH) & 339115 (LH)",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "KYB",
+          "mpn": "339114 (Right) / 339115 (Left)",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/",
+          "notes": "Original Japanese KYB Excel-G front strut pair"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Corolla E140 / E150 / Matrix",
+          "years": "2007–2013",
+          "engine": "1.6 / 1.8",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 339114 / 339115",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/",
+          "notes": "Exact OE strut pair"
+        }
+      ]
+    },
+    {
+      "id": "toyota-lexus:transmission-coolant-toyota-ws-fe",
+      "system": "drivetrain",
+      "category": "transmission_fluid",
+      "photoCategory": "transmission_fluid",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Toyota Genuine Fluids (CVT Fluid FE · ATF WS · Super Long Life Pink Coolant)",
+      "nameAr": "سوائل تويوتا الأصلية (زيت CVT FE · زيت فتيس WS · مياه تبريد بينك)",
+      "position": "Gearbox & Cooling System",
+      "vgvModels": [
+        "toyota-corolla-e120",
+        "toyota-corolla-e140-e150",
+        "toyota-corolla-e170",
+        "toyota-corolla-e210",
+        "toyota-yaris-xp90",
+        "toyota-yaris-xp150",
+        "toyota-camry",
+        "toyota-rav4",
+        "toyota-chr",
+        "toyota-corolla-cross",
+        "toyota-fortuner",
+        "toyota-hilux",
+        "toyota-hiace",
+        "toyota-prado",
+        "toyota-belta-rush",
+        "lexus-es",
+        "lexus-nx-ux"
+      ],
+      "engineCodes": [
+        "All"
+      ],
+      "oemNumbers": [
+        "08886-02505",
+        "08886-02305",
+        "08889-80072",
+        "90430-12031"
+      ],
+      "specs": "Corolla E170/E210 CVT MUST use Toyota CVT Fluid FE · Hybrid e-CVT & Fortuner/Camry 6AT/8AT use Toyota ATF WS · Drain washer 90430-12031",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "Toyota Genuine",
+          "mpn": "CVT Fluid FE (08886-02505)",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://toyota.com.eg/",
+          "notes": "Mandatory for Corolla E170/E210 & Yaris CVT"
+        },
+        {
+          "brand": "Toyota Genuine",
+          "mpn": "ATF WS (08886-02305)",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://toyota.com.eg/",
+          "notes": "Mandatory for Hybrid e-CVT, Fortuner, Camry, Prado"
+        },
+        {
+          "brand": "Toyota Genuine",
+          "mpn": "Super Long Life Pink Coolant (08889-80072)",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://toyota.com.eg/",
+          "notes": "Pre-mixed 50/50 silicate-free"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Lexus",
+          "model": "ES / NX / UX / RX",
+          "years": "2007–2026",
+          "engine": "All trims",
+          "region": "Japanese_Korean",
+          "sharedNumber": "Toyota ATF WS / Pink Coolant",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://toyota.com.eg/",
+          "notes": "Exact factory fluids"
+        },
+        {
+          "brand": "Geely",
+          "model": "Emgrand 7 / GX3 Pro / CK",
+          "years": "2006–2026",
+          "engine": "JL4G15 / MR479Q",
+          "region": "Chinese",
+          "sharedNumber": "90430-12031 crush washer",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://toyota.com.eg/",
+          "notes": "Cross-family link with Geely"
+        }
+      ]
+    },
+    {
+      "id": "toyota-lexus:oil-filter-belta-ciaz-w610-1",
+      "system": "filters",
+      "category": "oil_filter",
+      "photoCategory": "oil_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Oil Filter (Toyota Belta / Rumion / Suzuki Ciaz — K15B)",
+      "nameAr": "فلتر زيت موتور (تويوتا بيلتا / روميون — مشترك مع سوزوكي سياز)",
+      "position": "Engine Block",
+      "vgvModels": [
+        "toyota-belta-rush"
+      ],
+      "engineCodes": [
+        "K15B"
+      ],
+      "oemNumbers": [
+        "16510-61A31",
+        "16510-61A00"
+      ],
+      "specs": "Spin-on · 3/4-16 UNF · OD 66mm · Height 90mm · Toyota Belta Egypt is a rebadged Suzuki Ciaz K15B!",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "W 610/1",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Exact OE-spec spin-on filter for K15B Belta & Ciaz"
+        },
+        {
+          "brand": "Suzuki Genuine",
+          "mpn": "16510-61A31",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.globalsuzuki.com/",
+          "notes": "Original K15B oil filter"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Suzuki",
+          "model": "Ciaz / Ertiga / Vitara / Swift",
+          "years": "2015–2026",
+          "engine": "K15B 1.5L",
+          "region": "Japanese_Korean",
+          "sharedNumber": "16510-61A31 / MANN W 610/1",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Toyota Belta & Rumion are Suzuki-built siblings!"
+        }
+      ]
+    },
+    {
+      "id": "toyota-lexus:battery-12v-toyota-din-jis",
+      "system": "electrical",
+      "category": "battery",
+      "photoCategory": "battery",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "12V Starter Battery (55Ah–75Ah JIS / DIN — All Toyota & Lexus)",
+      "nameAr": "بطارية 12 فولت (55–75 أمبير — جميع موديلات تويوتا ولكزس)",
+      "position": "Engine Bay (or Trunk for Hybrids)",
+      "vgvModels": [
+        "toyota-corolla-e120",
+        "toyota-corolla-e140-e150",
+        "toyota-corolla-e170",
+        "toyota-corolla-e210",
+        "toyota-yaris-xp90",
+        "toyota-yaris-xp150",
+        "toyota-camry",
+        "toyota-rav4",
+        "toyota-chr",
+        "toyota-corolla-cross",
+        "toyota-fortuner",
+        "toyota-hilux",
+        "toyota-hiace",
+        "toyota-prado",
+        "toyota-belta-rush",
+        "lexus-es",
+        "lexus-nx-ux"
+      ],
+      "engineCodes": [
+        "All"
+      ],
+      "oemNumbers": [
+        "55B24L / DIN60 / 80D26L"
+      ],
+      "specs": "Corolla E120–E170 / Yaris / Belta: 45–55Ah JIS · Corolla E210: DIN55/60 · Fortuner / Hilux / HiAce / Prado: 70–80Ah JIS (80D26L/R)",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "VARTA",
+          "mpn": "Blue Dynamic B32 (45Ah) / D24 (60Ah) / E23 (70Ah)",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Match exact terminal orientation (L vs R) by model"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "Elantra / Accent / Tucson",
+          "years": "2010–2026",
+          "engine": "All trims",
+          "region": "Japanese_Korean",
+          "sharedNumber": "VARTA D24 (60Ah)",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Cross-family DIN60 battery"
+        },
+        {
+          "brand": "Nissan",
+          "model": "Sunny / Sentra / Qashqai",
+          "years": "2012–2026",
+          "engine": "All trims",
+          "region": "Japanese_Korean",
+          "sharedNumber": "VARTA B32 / D24",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Cross-family JIS/DIN battery"
+        }
+      ]
+    }
+  ],
+  "discrepancies": []
+}

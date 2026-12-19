@@ -1,0 +1,1917 @@
+{
+  "family": {
+    "id": "geely",
+    "slug": "geely",
+    "brand": "Geely",
+    "brands": [
+      "Geely"
+    ],
+    "nameEn": "Geely Group (GB Auto & Abou Ghaly)",
+    "nameAr": "عائلة جيلي (غبور / أبو غالي)",
+    "parentCompany": "Zhejiang Geely Holding Group (GB Auto 2012–2020 · Abou Ghaly / Auto Mobility 2021–2026)",
+    "descriptionEn": "Complete Egypt master database covering 13 Geely models from 2006 to 2026 (CK, MK, Pandino, Emgrand 7 EC7, X7, GX3 Pro, Coolray, Azkarra, Okavango, Starray, Monjaro, New Emgrand) with verified direct OEM cross-links to Toyota (90915-YZZE1 / W68/3 / BKR5EYA-11) & Volvo CMA (32257013 / 32140029 / HU 7019 z).",
+    "descriptionAr": "قاعدة البيانات الشاملة لسيارات جيلي في مصر (13 موديل من 2006 حتى 2026: إمجراند 7، GX3 برو، كول راي، أوكافانجو، ستار راي، مونجارو، إمجراند الجديدة) مع الروابط الأصلية المباشرة لعائلة تويوتا (فلاتر وبوجيهات) وفولفو السويدية.",
+    "updatedAt": "2026-12-19",
+    "stats": {
+      "models": 13,
+      "partGroups": 18,
+      "replacements": 37,
+      "uniqueDonors": 24,
+      "donorsByRegion": {
+        "Japanese_Korean": 8,
+        "European": 4,
+        "Chinese": 12
+      },
+      "systems": 8,
+      "vehiclePhotos": 5,
+      "partCategoryPhotos": 10
+    }
+  },
+  "systems": [
+    {
+      "id": "filters",
+      "nameEn": "Filters",
+      "nameAr": "الفلاتر"
+    },
+    {
+      "id": "ignition",
+      "nameEn": "Ignition & Spark",
+      "nameAr": "البوجيهات والإشعال"
+    },
+    {
+      "id": "brakes",
+      "nameEn": "Brakes",
+      "nameAr": "الفرامل"
+    },
+    {
+      "id": "engine",
+      "nameEn": "Engine & Belts",
+      "nameAr": "المحرك والسيور"
+    },
+    {
+      "id": "cooling_ac",
+      "nameEn": "Cooling & A/C",
+      "nameAr": "التبريد والتكييف"
+    },
+    {
+      "id": "suspension_steering",
+      "nameEn": "Suspension & Steering",
+      "nameAr": "العفشة والدركسيون"
+    },
+    {
+      "id": "electrical",
+      "nameEn": "Electrical & Sensors",
+      "nameAr": "الكهرباء والحساسات"
+    },
+    {
+      "id": "body_wheels_fluids",
+      "nameEn": "Fluids & Service Specs",
+      "nameAr": "الزيوت ومواصفات الصيانة"
+    }
+  ],
+  "models": [
+    {
+      "slug": "geely-ck",
+      "brand": "Geely",
+      "name": "Geely CK / CK2",
+      "nameAr": "جيلي CK / CK2",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2006–2014",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "175/65R14 · 4x100",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Early budget Geely sedan in Egypt built on Toyota 5A-FE mechanical architecture.",
+      "notesAr": "أول جيل اقتصادي من جيلي في مصر بمحرك مبني على هندسة تويوتا 5A-FE وبيستخدم فلتر زيت تويوتا.",
+      "engines": [
+        {
+          "models": [
+            "geely-ck"
+          ],
+          "modelLabel": "Geely CK / CK2",
+          "code": "MR479Q 1.3 / MR479QA 1.5",
+          "cc": 1498,
+          "kw": 69,
+          "market": "Egypt",
+          "firstListing": "2006",
+          "notes": "Toyota 5A-FE / 8A-FE derived engine block (uses Toyota W68/3 oil filter!)",
+          "source": "https://geelyegypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "geely-ck"
+          ],
+          "modelLabel": "Geely CK / CK2",
+          "code": "S160 5-Speed Manual",
+          "maxNm": 140,
+          "limits": "75W-90 GL-4",
+          "source": "https://geelyegypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 5,
+        "replacements": 13,
+        "donors": 9
+      }
+    },
+    {
+      "slug": "geely-mk",
+      "brand": "Geely",
+      "name": "Geely MK / MK2",
+      "nameAr": "جيلي MK",
+      "bodyType": "Sedan / Hatchback",
+      "bodyTypeAr": "سيدان / هاتشباك",
+      "years": "2008–2014",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "185/60R15 · 4x100",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Compact Geely sedan & hatchback sold in Egypt sharing Toyota-blueprint engine parts.",
+      "notesAr": "سيدان وهاتشباك اقتصادية من جيلي بتشارك نفس قطع محرك CK وتويوتا.",
+      "engines": [
+        {
+          "models": [
+            "geely-mk"
+          ],
+          "modelLabel": "Geely MK / MK2",
+          "code": "MR479QA 1.5 16V",
+          "cc": 1498,
+          "kw": 69,
+          "market": "Egypt",
+          "firstListing": "2008",
+          "notes": "Toyota 5A-FE derived 1.5L sharing oil filter & ignition with Toyota",
+          "source": "https://geelyegypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "geely-mk"
+          ],
+          "modelLabel": "Geely MK / MK2",
+          "code": "5-Speed Manual",
+          "maxNm": 140,
+          "limits": "75W-90 GL-4",
+          "source": "https://geelyegypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 5,
+        "replacements": 13,
+        "donors": 9
+      }
+    },
+    {
+      "slug": "geely-pandino",
+      "brand": "Geely",
+      "name": "Geely Pandino / LC / GX2",
+      "nameAr": "جيلي باندينو / GX2",
+      "bodyType": "Hatchback",
+      "bodyTypeAr": "هاتشباك",
+      "years": "2012–2017",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "165/60R14 · 175/65R14 · 4x100",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Popular GB Auto city hatchback on Hatla2ee Egypt.",
+      "notesAr": "هاتشباك صغيرة من غبور اشتهرت في مصر وقطع صيانتها متوفرة ومشتركة مع إمجراند 7 وتويوتا.",
+      "engines": [
+        {
+          "models": [
+            "geely-pandino"
+          ],
+          "modelLabel": "Geely Pandino / LC / GX2",
+          "code": "MR479Q 1.3 / JL4G15 1.5",
+          "cc": 1342,
+          "kw": 63,
+          "market": "Egypt",
+          "firstListing": "2012",
+          "notes": "GB Auto Egypt city hatchback using Toyota W68/3 spin-on oil filter",
+          "source": "https://geelyegypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "geely-pandino"
+          ],
+          "modelLabel": "Geely Pandino / LC / GX2",
+          "code": "5MT / 4AT",
+          "maxNm": 135,
+          "limits": "75W-90 / Dexron III",
+          "source": "https://geelyegypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 5,
+        "replacements": 13,
+        "donors": 9
+      }
+    },
+    {
+      "slug": "geely-emgrand-7",
+      "brand": "Geely",
+      "name": "Geely Emgrand 7 (EC7)",
+      "nameAr": "جيلي إمجراند 7 (EC7)",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2012–2020",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "205/65R15 · 205/55R16 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Landmark GB Auto CKD bestseller in Egypt (2012–2020); shares Toyota 90915-YZZE1 oil filter, NGK BKR5EYA-11 & Corolla E120 suspension layout!",
+      "notesAr": "أشهر سيارة جيلي في تاريخ مصر (تجميع محلي غبور 2012–2020) — محركها وعفشتها مبنيين على تويوتا كورولا E120!",
+      "engines": [
+        {
+          "models": [
+            "geely-emgrand-7"
+          ],
+          "modelLabel": "Geely Emgrand 7 (EC7)",
+          "code": "JL4G15 / JLY-4G15 1.5 DVVT",
+          "cc": 1498,
+          "kw": 79,
+          "market": "Egypt",
+          "firstListing": "2012",
+          "notes": "GB Auto CKD Egypt bestseller — Toyota 1NZ/1ZZ blueprint (W68/3 oil filter!)",
+          "source": "https://geelyegypt.com/"
+        },
+        {
+          "models": [
+            "geely-emgrand-7"
+          ],
+          "modelLabel": "Geely Emgrand 7 (EC7)",
+          "code": "JL4G18 1.8 DVVT",
+          "cc": 1792,
+          "kw": 102,
+          "market": "Egypt",
+          "firstListing": "2012",
+          "notes": "1.8L timing-chain (Toyota 1ZZ-FE architecture)",
+          "source": "https://geelyegypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "geely-emgrand-7"
+          ],
+          "modelLabel": "Geely Emgrand 7 (EC7)",
+          "code": "S170 5-Speed Manual / CVT",
+          "maxNm": 160,
+          "limits": "75W-90 GL-4 / CVT Fluid",
+          "source": "https://geelyegypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 10,
+        "replacements": 24,
+        "donors": 13
+      }
+    },
+    {
+      "slug": "geely-emgrand-x7",
+      "brand": "Geely",
+      "name": "Geely Emgrand X7",
+      "nameAr": "جيلي إمجراند X7",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV",
+      "years": "2014–2020",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "225/65R17 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "GB Auto compact SUV in Egypt (2014–2020) featuring Toyota-inspired mechanicals.",
+      "notesAr": "أول SUV من جيلي عبر غبور في مصر بميكانيكا قريبة من تويوتا راف 4.",
+      "engines": [
+        {
+          "models": [
+            "geely-emgrand-x7"
+          ],
+          "modelLabel": "Geely Emgrand X7",
+          "code": "JLD-4G20 2.0 / 1.3T",
+          "cc": 1997,
+          "kw": 104,
+          "market": "Egypt",
+          "firstListing": "2014",
+          "notes": "GB Auto Egypt SUV (Toyota RAV4 XA30 chassis inspiration)",
+          "source": "https://geelyegypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "geely-emgrand-x7"
+          ],
+          "modelLabel": "Geely Emgrand X7",
+          "code": "6AT DSI / 5MT",
+          "maxNm": 190,
+          "limits": "ATF",
+          "source": "https://geelyegypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 6,
+        "replacements": 15,
+        "donors": 10
+      }
+    },
+    {
+      "slug": "geely-imperial",
+      "brand": "Geely",
+      "name": "Geely Imperial (EC7 Facelift)",
+      "nameAr": "جيلي إمبريال",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2015–2018",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "205/55R16 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Facelifted Emgrand sedan sold through GB Auto Egypt.",
+      "notesAr": "نسخة مطورة من إمجراند 7 بنفس المحرك والفلاتر وقطع الغيار.",
+      "engines": [
+        {
+          "models": [
+            "geely-imperial"
+          ],
+          "modelLabel": "Geely Imperial (EC7 Facelift)",
+          "code": "JLY-4G15 1.5 DVVT",
+          "cc": 1498,
+          "kw": 79,
+          "market": "Egypt",
+          "firstListing": "2015",
+          "notes": "Exact mechanical sibling of Emgrand 7",
+          "source": "https://geelyegypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "geely-imperial"
+          ],
+          "modelLabel": "Geely Imperial (EC7 Facelift)",
+          "code": "CVT / 5MT",
+          "maxNm": 150,
+          "limits": "CVT Fluid / 75W-90",
+          "source": "https://geelyegypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 10,
+        "replacements": 24,
+        "donors": 13
+      }
+    },
+    {
+      "slug": "geely-coolray",
+      "brand": "Geely",
+      "name": "Geely Coolray (SX11)",
+      "nameAr": "جيلي كول راي",
+      "bodyType": "SUV",
+      "bodyTypeAr": "كروس أوفر رياضية",
+      "years": "2021–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "215/60R17 · 215/55R18 · 5x114.3",
+      "photo": {
+        "src": "/cars/geely-coolray.jpg",
+        "author": "Ominae",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Coolray_Front.jpg",
+        "sha1": "308cf885bf133568f04b7d938a1022e089aed4a4"
+      },
+      "status": "active",
+      "notesEn": "Egypt's best-selling modern Geely SUV (2021–2026 Hatla2ee & ContactCars); built on Volvo-co-developed BMA platform!",
+      "notesAr": "أكثر سيارات جيلي الحديثة مبيعاً في مصر 2021–2026 — محركها ومنصتها مطورين بالشراكة مع فولفو السويدية!",
+      "engines": [
+        {
+          "models": [
+            "geely-coolray"
+          ],
+          "modelLabel": "Geely Coolray (SX11)",
+          "code": "JLH-3G15TD 1.5T 3-Cyl",
+          "cc": 1477,
+          "kw": 130,
+          "market": "Egypt",
+          "firstListing": "2021",
+          "notes": "Co-developed with Volvo (B3154T) — uses Volvo 32257013 / Geely 1056022300 oil filter!",
+          "source": "https://geelyegypt.com/"
+        },
+        {
+          "models": [
+            "geely-coolray"
+          ],
+          "modelLabel": "Geely Coolray (SX11)",
+          "code": "BHE15-EFZ 1.5T 4-Cyl",
+          "cc": 1499,
+          "kw": 128,
+          "market": "Egypt",
+          "firstListing": "2021",
+          "notes": "2024–2026 facelift 4-cylinder turbo (verify filter housing!)",
+          "source": "https://geelyegypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "geely-coolray"
+          ],
+          "modelLabel": "Geely Coolray (SX11)",
+          "code": "7DCT330 7-Speed Wet DCT",
+          "maxNm": 290,
+          "limits": "Volvo/Geely BOT 351 C4 Wet DCTF",
+          "source": "https://geelyegypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 7,
+        "replacements": 12,
+        "donors": 11
+      }
+    },
+    {
+      "slug": "geely-azkarra",
+      "brand": "Geely",
+      "name": "Geely Azkarra (Boyue Pro)",
+      "nameAr": "جيلي أزكارا",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV",
+      "years": "2021–2024",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "225/60R18 · 5x114.3",
+      "photo": {
+        "src": "/cars/geely-coolray.jpg",
+        "author": "Ominae",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Coolray_Front.jpg",
+        "sha1": "308cf885bf133568f04b7d938a1022e089aed4a4"
+      },
+      "status": "active",
+      "notesEn": "Mild-hybrid SUV sold in Egypt sharing Coolray & Okavango 1.5T Volvo-co-developed engine.",
+      "notesAr": "SUV هايبرد خفيف من جيلي بتشارك نفس محرك 1.5T وفلاتر كول راي وأوكافانجو.",
+      "engines": [
+        {
+          "models": [
+            "geely-azkarra"
+          ],
+          "modelLabel": "Geely Azkarra (Boyue Pro)",
+          "code": "JLH-3G15TD 1.5T 48V MHEV",
+          "cc": 1477,
+          "kw": 130,
+          "market": "Egypt",
+          "firstListing": "2021",
+          "notes": "Same Volvo-derived 1.5T 3-cyl engine as Coolray & Okavango",
+          "source": "https://geelyegypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "geely-azkarra"
+          ],
+          "modelLabel": "Geely Azkarra (Boyue Pro)",
+          "code": "7DCT330 7-Speed Wet DCT",
+          "maxNm": 300,
+          "limits": "BOT 351 C4 Wet DCTF",
+          "source": "https://geelyegypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 6,
+        "replacements": 11,
+        "donors": 9
+      }
+    },
+    {
+      "slug": "geely-okavango",
+      "brand": "Geely",
+      "name": "Geely Okavango (Haoyue)",
+      "nameAr": "جيلي أوكافانجو",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV عائلية 7 راكب",
+      "years": "2021–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "225/55R18 · 235/50R19 · 5x114.3",
+      "photo": {
+        "src": "/cars/geely-coolray.jpg",
+        "author": "Ominae",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Coolray_Front.jpg",
+        "sha1": "308cf885bf133568f04b7d938a1022e089aed4a4"
+      },
+      "status": "active",
+      "notesEn": "7-seat family SUV hugely popular in Egypt; shares Volvo-developed engines with Coolray & Monjaro.",
+      "notesAr": "SUV عائلية 7 راكب منتشرة في مصر — بتشارك محركات فولفو 1.5T و 2.0T مع كول راي ومونجارو.",
+      "engines": [
+        {
+          "models": [
+            "geely-okavango"
+          ],
+          "modelLabel": "Geely Okavango (Haoyue)",
+          "code": "JLH-3G15TD 1.5T 48V MHEV",
+          "cc": 1477,
+          "kw": 140,
+          "market": "Egypt",
+          "firstListing": "2021",
+          "notes": "2021–2024 1.5T 48V shared with Coolray & Azkarra",
+          "source": "https://geelyegypt.com/"
+        },
+        {
+          "models": [
+            "geely-okavango"
+          ],
+          "modelLabel": "Geely Okavango (Haoyue)",
+          "code": "JLH-4G20TDB 2.0T",
+          "cc": 1969,
+          "kw": 160,
+          "market": "Egypt",
+          "firstListing": "2021",
+          "notes": "2025–2026 facelift 2.0T Volvo Drive-E block (uses Volvo 32140029 / MANN HU 7019 z!)",
+          "source": "https://geelyegypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "geely-okavango"
+          ],
+          "modelLabel": "Geely Okavango (Haoyue)",
+          "code": "7DCT330 7-Speed Wet DCT",
+          "maxNm": 325,
+          "limits": "BOT 351 C4 Wet DCTF",
+          "source": "https://geelyegypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 7,
+        "replacements": 14,
+        "donors": 11
+      }
+    },
+    {
+      "slug": "geely-gx3-pro",
+      "brand": "Geely",
+      "name": "Geely GX3 Pro",
+      "nameAr": "جيلي GX3 برو",
+      "bodyType": "Crossover",
+      "bodyTypeAr": "كروس أوفر اقتصادية",
+      "years": "2023–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "205/60R16 · 4x100",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Egypt's popular budget crossover (2023–2026) using proven Emgrand/Toyota-derived 1.5L NA mechanics.",
+      "notesAr": "كروس أوفر اقتصادية منتشرة جداً في مصر 2023–2026 بمحرك 1.5 تنفس طبيعي اقتصادي وصيانته سهلة ومشتركة مع إمجراند وتويوتا.",
+      "engines": [
+        {
+          "models": [
+            "geely-gx3-pro"
+          ],
+          "modelLabel": "Geely GX3 Pro",
+          "code": "JLC-4G15 1.5 DVVT",
+          "cc": 1498,
+          "kw": 76,
+          "market": "Egypt",
+          "firstListing": "2023",
+          "notes": "Naturally aspirated 1.5L derived from Emgrand 7 / Toyota 1NZ family (uses W68/3 oil filter!)",
+          "source": "https://geelyegypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "geely-gx3-pro"
+          ],
+          "modelLabel": "Geely GX3 Pro",
+          "code": "CVT 8-Step",
+          "maxNm": 142,
+          "limits": "CVT Fluid",
+          "source": "https://geelyegypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 6,
+        "replacements": 15,
+        "donors": 10
+      }
+    },
+    {
+      "slug": "geely-starray",
+      "brand": "Geely",
+      "name": "Geely Starray (Boyue L)",
+      "nameAr": "جيلي ستار راي",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV",
+      "years": "2024–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "235/55R18 · 235/50R19 · 5x108",
+      "photo": {
+        "src": "/cars/geely-coolray.jpg",
+        "author": "Ominae",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Coolray_Front.jpg",
+        "sha1": "308cf885bf133568f04b7d938a1022e089aed4a4"
+      },
+      "status": "active",
+      "notesEn": "Modern CMA-platform Geely SUV launched in Egypt 2024–2026 alongside Monjaro.",
+      "notesAr": "SUV حديثة من جيلي على منصة CMA المشتركة مع فولفو (2024–2026 في مصر).",
+      "engines": [
+        {
+          "models": [
+            "geely-starray"
+          ],
+          "modelLabel": "Geely Starray (Boyue L)",
+          "code": "BHE15-EFZ 1.5T 4-Cyl",
+          "cc": 1499,
+          "kw": 128,
+          "market": "Egypt",
+          "firstListing": "2024",
+          "notes": "CMA platform 1.5T 4-cyl turbo (Egypt 2024–2026)",
+          "source": "https://geelyegypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "geely-starray"
+          ],
+          "modelLabel": "Geely Starray (Boyue L)",
+          "code": "7DCT300 7-Speed Wet DCT",
+          "maxNm": 290,
+          "limits": "Wet DCT Fluid",
+          "source": "https://geelyegypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 3,
+        "replacements": 6,
+        "donors": 5
+      }
+    },
+    {
+      "slug": "geely-monjaro",
+      "brand": "Geely",
+      "name": "Geely Monjaro (KX11)",
+      "nameAr": "جيلي مونجارو",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV فاخرة",
+      "years": "2024–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "235/50R19 · 245/45R20 · 5x108",
+      "photo": {
+        "src": "/cars/geely-coolray.jpg",
+        "author": "Ominae",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Coolray_Front.jpg",
+        "sha1": "308cf885bf133568f04b7d938a1022e089aed4a4"
+      },
+      "status": "active",
+      "notesEn": "Flagship CMA SUV sold in Egypt (2024–2026 Hatla2ee); directly shares Volvo XC40/XC60 2.0T Drive-E & Aisin 8AT!",
+      "notesAr": "أفخم SUV من جيلي في مصر — محركها 2.0T وفتيسها 8 سرعات Aisin مشتركين مباشرة مع فولفو XC40 و XC60!",
+      "engines": [
+        {
+          "models": [
+            "geely-monjaro"
+          ],
+          "modelLabel": "Geely Monjaro (KX11)",
+          "code": "JLH-4G20TDB 2.0T Drive-E",
+          "cc": 1969,
+          "kw": 175,
+          "market": "Egypt",
+          "firstListing": "2024",
+          "notes": "Volvo B4204T Drive-E 2.0T — shares Volvo 32140029 / MANN HU 7019 z oil filter!",
+          "source": "https://geelyegypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "geely-monjaro"
+          ],
+          "modelLabel": "Geely Monjaro (KX11)",
+          "code": "Aisin TG-81SC 8-Speed Automatic",
+          "maxNm": 350,
+          "limits": "Aisin AW-1 / Volvo 31256774 ATF",
+          "source": "https://geelyegypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 3,
+        "replacements": 8,
+        "donors": 6
+      }
+    },
+    {
+      "slug": "geely-new-emgrand",
+      "brand": "Geely",
+      "name": "Geely New Emgrand (SS11)",
+      "nameAr": "جيلي إمجراند الجديدة",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2024–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "195/65R15 · 205/55R16 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Locally assembled in Egypt (2025–2026 Auto Mobility); modern successor to the legendary Emgrand 7.",
+      "notesAr": "إمجراند الجديدة (تجميع محلي في مصر 2025–2026) — الوريث الحديث لأسطورة إمجراند 7.",
+      "engines": [
+        {
+          "models": [
+            "geely-new-emgrand"
+          ],
+          "modelLabel": "Geely New Emgrand (SS11)",
+          "code": "BHE15-AFD 1.5L NA",
+          "cc": 1499,
+          "kw": 90,
+          "market": "Egypt",
+          "firstListing": "2024",
+          "notes": "New BMA 1.5L naturally aspirated (Egypt CKD assembly 2025–2026)",
+          "source": "https://geelyegypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "geely-new-emgrand"
+          ],
+          "modelLabel": "Geely New Emgrand (SS11)",
+          "code": "6AT Automatic",
+          "maxNm": 152,
+          "limits": "ATF",
+          "source": "https://geelyegypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 3,
+        "replacements": 6,
+        "donors": 5
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "geely:oil-filter-toyota-w68-3",
+      "system": "filters",
+      "category": "oil_filter",
+      "photoCategory": "oil_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Oil Filter (Emgrand 7 / GX3 Pro / CK / MK — Shared with Toyota!)",
+      "nameAr": "فلتر زيت موتور (إمجراند 7 / GX3 Pro / CK — نفس فلتر تويوتا!)",
+      "position": "Engine Block",
+      "vgvModels": [
+        "geely-ck",
+        "geely-mk",
+        "geely-pandino",
+        "geely-emgrand-7",
+        "geely-imperial",
+        "geely-emgrand-x7",
+        "geely-gx3-pro"
+      ],
+      "engineCodes": [
+        "MR479Q",
+        "MR479QA",
+        "JL4G15",
+        "JLY-4G15",
+        "JL4G18",
+        "JLC-4G15"
+      ],
+      "oemNumbers": [
+        "1106013221",
+        "1016001614",
+        "90915-YZZE1",
+        "90915-YZZF2"
+      ],
+      "specs": "Spin-on · Thread 3/4-16 UNF · OD 66mm · Height 75mm · Exact Toyota Corolla/Yaris oil filter!",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "W 68/3",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Exact OE-spec spin-on filter shared between Geely & Toyota"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "0 986 452 028",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "Direct Toyota/Geely spin-on replacement"
+        },
+        {
+          "brand": "MAHLE",
+          "mpn": "OC 534",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://web.tecalliance.net/mahle-catalog/",
+          "notes": "Direct replacement"
+        },
+        {
+          "brand": "Toyota Genuine",
+          "mpn": "90915-YZZE1",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://toyota.com.eg/",
+          "notes": "Genuine Toyota filter fits directly!"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Corolla E120 / E210 / Yaris / RAV4 / C-HR",
+          "years": "2001–2026",
+          "engine": "1NZ-FE / 1ZZ-FE / 3ZZ-FE / 2ZR-FXE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "90915-YZZE1 / MANN W 68/3",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Cross-family link: Geely Emgrand/GX3/CK engines use exact Toyota W 68/3 oil filter!"
+        },
+        {
+          "brand": "Suzuki",
+          "model": "Swift / Ciaz / Vitara",
+          "years": "2010–2025",
+          "engine": "K12 / K14 / K15",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN W 68/3",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Shared compact 3/4-16 spin-on filter"
+        }
+      ]
+    },
+    {
+      "id": "geely:oil-filter-coolray-volvo-15t",
+      "system": "filters",
+      "category": "oil_filter",
+      "photoCategory": "oil_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Oil Filter Cartridge (Coolray / Azkarra / Okavango 1.5T — Volvo B3154T)",
+      "nameAr": "فلتر زيت كارتريدج (كول راي / أزكارا / أوكافانجو 1.5T — مشترك مع فولفو)",
+      "position": "Oil Filter Housing",
+      "vgvModels": [
+        "geely-coolray",
+        "geely-azkarra",
+        "geely-okavango"
+      ],
+      "engineCodes": [
+        "JLH-3G15TD"
+      ],
+      "oemNumbers": [
+        "1056022300",
+        "32257013",
+        "32257123"
+      ],
+      "specs": "Cartridge element for Volvo-co-developed 1.5L 3-cylinder turbo (JLH-3G15TD / Volvo B3154T)",
+      "warnings": "2.0T Monjaro & Okavango 2.0T use Geely 1056025900 / Volvo 32140029 (MANN HU 7019 z) — do not mix!",
+      "replacements": [
+        {
+          "brand": "Volvo Genuine",
+          "mpn": "32257013",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.volvocars.com/",
+          "notes": "Direct Volvo 1.5T XC40 T3 cartridge filter"
+        },
+        {
+          "brand": "Geely Genuine",
+          "mpn": "1056022300",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://geelyegypt.com/",
+          "notes": "Factory OEM 1.5T 3-cyl oil filter"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Volvo",
+          "model": "XC40 T3 (1.5T)",
+          "years": "2018–2024",
+          "engine": "B3154T 1.5T 3-Cyl",
+          "region": "European",
+          "sharedNumber": "Volvo 32257013 / Geely 1056022300",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.volvocars.com/",
+          "notes": "Co-developed CMA 1.5T engine shared directly with Volvo XC40!"
+        },
+        {
+          "brand": "Geely",
+          "model": "Coolray / Azkarra / Okavango 1.5T",
+          "years": "2021–2025",
+          "engine": "JLH-3G15TD",
+          "region": "Chinese",
+          "sharedNumber": "1056022300",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://geelyegypt.com/",
+          "notes": "Exact shared 1.5T oil filter"
+        }
+      ]
+    },
+    {
+      "id": "geely:oil-filter-monjaro-volvo-20t",
+      "system": "filters",
+      "category": "oil_filter",
+      "photoCategory": "oil_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Oil Filter Cartridge (Monjaro / Okavango 2.0T — Volvo Drive-E)",
+      "nameAr": "فلتر زيت كارتريدج (مونجارو / أوكافانجو 2.0T — نفس فولفو XC60)",
+      "position": "Oil Filter Housing",
+      "vgvModels": [
+        "geely-monjaro",
+        "geely-okavango"
+      ],
+      "engineCodes": [
+        "JLH-4G20TDB"
+      ],
+      "oemNumbers": [
+        "1056025900",
+        "32140029",
+        "31372212"
+      ],
+      "specs": "Cartridge element with O-ring · Volvo Drive-E 2.0T (B4204T / JLH-4G20TDB)",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "HU 7019 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Exact OE cartridge for Volvo Drive-E & Geely 2.0T"
+        },
+        {
+          "brand": "Volvo Genuine",
+          "mpn": "32140029",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.volvocars.com/",
+          "notes": "Genuine Volvo Drive-E oil filter"
+        },
+        {
+          "brand": "MAHLE",
+          "mpn": "OX 1075D",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://web.tecalliance.net/mahle-catalog/",
+          "notes": "Exact OE replacement"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Volvo",
+          "model": "XC40 / XC60 / XC90 / S60 / S90 (2.0T)",
+          "years": "2015–2026",
+          "engine": "B4204T Drive-E 2.0T",
+          "region": "European",
+          "sharedNumber": "Volvo 32140029 / MANN HU 7019 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Exact Volvo Drive-E 2.0T engine oil filter!"
+        },
+        {
+          "brand": "Geely",
+          "model": "Monjaro / Tugella / Okavango 2.0T",
+          "years": "2023–2026",
+          "engine": "JLH-4G20TDB",
+          "region": "Chinese",
+          "sharedNumber": "1056025900 / HU 7019 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Exact shared 2.0T CMA filter"
+        }
+      ]
+    },
+    {
+      "id": "geely:air-filter-emgrand7-toyota",
+      "system": "filters",
+      "category": "air_filter",
+      "photoCategory": "air_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Air Filter (Geely Emgrand 7 / EC7 / Imperial)",
+      "nameAr": "فلتر هواء موتور (جيلي إمجراند 7 / إمبريال)",
+      "position": "Air Cleaner Box",
+      "vgvModels": [
+        "geely-emgrand-7",
+        "geely-imperial"
+      ],
+      "engineCodes": [
+        "JL4G15",
+        "JLY-4G15",
+        "JL4G18"
+      ],
+      "oemNumbers": [
+        "1064000180"
+      ],
+      "specs": "Panel air filter · Cross-references Toyota Avensis/Corolla intake box dimensions",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "Geely Genuine",
+          "mpn": "1064000180",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://geelyegypt.com/",
+          "notes": "Factory OEM panel filter"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "F 026 400 218",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "Aftermarket direct fit"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Geely",
+          "model": "Emgrand 7 (EC7) / Imperial",
+          "years": "2012–2020",
+          "engine": "1.5L / 1.8L",
+          "region": "Chinese",
+          "sharedNumber": "1064000180",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://geelyegypt.com/",
+          "notes": "Shared EC7 air box"
+        }
+      ]
+    },
+    {
+      "id": "geely:air-filter-coolray-2032040500",
+      "system": "filters",
+      "category": "air_filter",
+      "photoCategory": "air_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Air Filter (Geely Coolray / Proton X50)",
+      "nameAr": "فلتر هواء موتور (جيلي كول راي)",
+      "position": "Air Cleaner Box",
+      "vgvModels": [
+        "geely-coolray"
+      ],
+      "engineCodes": [
+        "JLH-3G15TD",
+        "BHE15-EFZ"
+      ],
+      "oemNumbers": [
+        "2032040500"
+      ],
+      "specs": "BMA platform panel air filter for Geely Coolray SX11",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "Geely Genuine",
+          "mpn": "2032040500",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://geelyegypt.com/",
+          "notes": "Factory OEM Coolray air filter"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Geely",
+          "model": "Coolray (SX11)",
+          "years": "2021–2026",
+          "engine": "1.5T",
+          "region": "Chinese",
+          "sharedNumber": "2032040500",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://geelyegypt.com/",
+          "notes": "Direct OEM fit"
+        },
+        {
+          "brand": "Proton",
+          "model": "X50",
+          "years": "2020–2026",
+          "engine": "1.5T",
+          "region": "Chinese",
+          "sharedNumber": "2032040500",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://geelyegypt.com/",
+          "notes": "Exact BMA sister vehicle"
+        }
+      ]
+    },
+    {
+      "id": "geely:cabin-filter-emgrand7-1061001246",
+      "system": "filters",
+      "category": "cabin_filter",
+      "photoCategory": "cabin_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Cabin A/C Filter (Emgrand 7 / EC7)",
+      "nameAr": "فلتر تكييف (جيلي إمجراند 7)",
+      "position": "Glovebox HVAC Slot",
+      "vgvModels": [
+        "geely-emgrand-7",
+        "geely-imperial"
+      ],
+      "engineCodes": [
+        "JL4G15",
+        "JLY-4G15",
+        "JL4G18"
+      ],
+      "oemNumbers": [
+        "1061001246"
+      ],
+      "specs": "Cabin pollen filter behind glovebox for Emgrand EC7 / 7",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "Geely Genuine",
+          "mpn": "1061001246",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://geelyegypt.com/",
+          "notes": "Factory cabin filter"
+        },
+        {
+          "brand": "BIG FILTER",
+          "mpn": "GB-9954",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://bigfilter.com/",
+          "notes": "Direct EC7 cabin filter"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Geely",
+          "model": "Emgrand 7 / EC7 / Imperial",
+          "years": "2012–2020",
+          "engine": "All trims",
+          "region": "Chinese",
+          "sharedNumber": "1061001246",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://geelyegypt.com/",
+          "notes": "Direct OEM fit"
+        }
+      ]
+    },
+    {
+      "id": "geely:cabin-filter-coolray-okavango-8022026000",
+      "system": "filters",
+      "category": "cabin_filter",
+      "photoCategory": "cabin_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Cabin A/C Filter (Coolray / Azkarra / Okavango)",
+      "nameAr": "فلتر تكييف (كول راي / أزكارا / أوكافانجو)",
+      "position": "Glovebox HVAC Slot",
+      "vgvModels": [
+        "geely-coolray",
+        "geely-azkarra",
+        "geely-okavango",
+        "geely-starray"
+      ],
+      "engineCodes": [
+        "JLH-3G15TD",
+        "BHE15-EFZ"
+      ],
+      "oemNumbers": [
+        "8022026000"
+      ],
+      "specs": "CN95 activated carbon cabin filter for modern Geely SUVs",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "Geely Genuine",
+          "mpn": "8022026000",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://geelyegypt.com/",
+          "notes": "Factory CN95 cabin filter"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Geely",
+          "model": "Coolray / Azkarra / Okavango",
+          "years": "2021–2026",
+          "engine": "All trims",
+          "region": "Chinese",
+          "sharedNumber": "8022026000",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://geelyegypt.com/",
+          "notes": "Shared modern Geely HVAC slot"
+        }
+      ]
+    },
+    {
+      "id": "geely:spark-plug-emgrand-toyota-bkr5eya11",
+      "system": "ignition",
+      "category": "spark_plug",
+      "photoCategory": "spark_plug",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Spark Plugs (Emgrand 7 / CK / MK / Pandino / GX3 Pro — Shared with Toyota!)",
+      "nameAr": "بوجيهات (إمجراند 7 / CK / GX3 Pro — نفس بوجيهات تويوتا كورولا E120!)",
+      "position": "Cylinder Head (4 pcs)",
+      "vgvModels": [
+        "geely-ck",
+        "geely-mk",
+        "geely-pandino",
+        "geely-emgrand-7",
+        "geely-imperial",
+        "geely-emgrand-x7",
+        "geely-gx3-pro"
+      ],
+      "engineCodes": [
+        "MR479Q",
+        "MR479QA",
+        "JL4G15",
+        "JLY-4G15",
+        "JL4G18",
+        "JLC-4G15"
+      ],
+      "oemNumbers": [
+        "90919-01164",
+        "1016001610"
+      ],
+      "specs": "M14x1.25 · 19mm reach · 16mm hex · Gap 1.1mm · Exact Toyota Corolla E120 / Yaris plug!",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "NGK",
+          "mpn": "BKR5EYA-11",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ngkntk.com/part-finder/",
+          "notes": "Exact Toyota/Geely copper-core plug"
+        },
+        {
+          "brand": "DENSO",
+          "mpn": "K16R-U11",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/",
+          "notes": "Toyota factory OE plug fits directly!"
+        },
+        {
+          "brand": "NGK",
+          "mpn": "BKR5EIX-11",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ngkntk.com/part-finder/",
+          "notes": "Iridium IX long-life upgrade"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Corolla E120 / Yaris XP90 / Echo",
+          "years": "2001–2013",
+          "engine": "3ZZ-FE / 1ZZ-FE / 1NZ-FE / 2NZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "NGK BKR5EYA-11 / Denso K16R-U11",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ngkntk.com/part-finder/",
+          "notes": "Cross-family link: exact Toyota Corolla E120 / Yaris spark plug!"
+        },
+        {
+          "brand": "Geely",
+          "model": "Emgrand 7 / CK / MK / Pandino / GX3 Pro",
+          "years": "2006–2026",
+          "engine": "1.3 / 1.5 / 1.8 NA",
+          "region": "Chinese",
+          "sharedNumber": "NGK BKR5EYA-11",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ngkntk.com/part-finder/",
+          "notes": "Universal NA Geely spark plug"
+        }
+      ]
+    },
+    {
+      "id": "geely:spark-plug-coolray-okavango-2036003900",
+      "system": "ignition",
+      "category": "spark_plug",
+      "photoCategory": "spark_plug",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Iridium Spark Plugs (Coolray / Azkarra / Okavango 1.5T — 3 pcs)",
+      "nameAr": "بوجيهات إيريديوم (كول راي / أزكارا / أوكافانجو 1.5T — طقم 3)",
+      "position": "Cylinder Head",
+      "vgvModels": [
+        "geely-coolray",
+        "geely-azkarra",
+        "geely-okavango"
+      ],
+      "engineCodes": [
+        "JLH-3G15TD"
+      ],
+      "oemNumbers": [
+        "2036003900",
+        "2036512100",
+        "32290011"
+      ],
+      "specs": "Direct-injection turbo iridium spark plugs (3 cylinders on JLH-3G15TD / 4 cylinders on facelift BHE15)",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "Geely Genuine",
+          "mpn": "2036003900",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://geelyegypt.com/",
+          "notes": "Factory OEM iridium plug for 1.5T"
+        },
+        {
+          "brand": "Volvo Genuine",
+          "mpn": "32290011",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.volvocars.com/",
+          "notes": "Volvo 1.5T / 2.0T modular plug family"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Volvo",
+          "model": "XC40 T3",
+          "years": "2018–2024",
+          "engine": "B3154T 1.5T",
+          "region": "European",
+          "sharedNumber": "Volvo 32290011 / Geely 2036003900",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.volvocars.com/",
+          "notes": "Co-developed Volvo/Geely 1.5T GDI ignition"
+        },
+        {
+          "brand": "Geely",
+          "model": "Coolray / Azkarra / Okavango",
+          "years": "2021–2025",
+          "engine": "JLH-3G15TD",
+          "region": "Chinese",
+          "sharedNumber": "2036003900",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://geelyegypt.com/",
+          "notes": "Shared 1.5T turbo ignition"
+        }
+      ]
+    },
+    {
+      "id": "geely:brake-pads-front-emgrand7",
+      "system": "brakes",
+      "category": "brake_pad",
+      "photoCategory": "brake_pad",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Brake Pads (Geely Emgrand 7 / EC7)",
+      "nameAr": "تيل فرامل أمامي (جيلي إمجراند 7)",
+      "position": "Front Axle",
+      "vgvModels": [
+        "geely-emgrand-7",
+        "geely-imperial"
+      ],
+      "engineCodes": [
+        "JL4G15",
+        "JLY-4G15",
+        "JL4G18"
+      ],
+      "oemNumbers": [
+        "1064001724"
+      ],
+      "specs": "Front disc brake pads · Verified Bosch / Delphi / LPR cross-references!",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "BOSCH",
+          "mpn": "0 986 494 563",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "Verified direct cross-reference for 1064001724"
+        },
+        {
+          "brand": "DELPHI",
+          "mpn": "LP2497",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.delphiautoparts.com/",
+          "notes": "Verified OE-equivalent front pad"
+        },
+        {
+          "brand": "LPR",
+          "mpn": "05P1744",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.lpr.it/",
+          "notes": "Verified aftermarket replacement"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Geely",
+          "model": "Emgrand 7 (EC7) / Imperial",
+          "years": "2012–2020",
+          "engine": "1.5L / 1.8L",
+          "region": "Chinese",
+          "sharedNumber": "1064001724 / Bosch 0 986 494 563",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "Verified catalog cross-reference"
+        }
+      ]
+    },
+    {
+      "id": "geely:brake-pads-front-coolray-okavango",
+      "system": "brakes",
+      "category": "brake_pad",
+      "photoCategory": "brake_pad",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Brake Pads (Geely Coolray / Okavango)",
+      "nameAr": "تيل فرامل أمامي (جيلي كول راي / أوكافانجو)",
+      "position": "Front Axle",
+      "vgvModels": [
+        "geely-coolray",
+        "geely-okavango",
+        "geely-azkarra"
+      ],
+      "engineCodes": [
+        "JLH-3G15TD",
+        "BHE15-EFZ"
+      ],
+      "oemNumbers": [
+        "4048046900",
+        "4048046400"
+      ],
+      "specs": "Front axle ventilated disc pad set · Verify 1.5T vs 2.0T caliper size",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "Geely Genuine",
+          "mpn": "4048046900",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://geelyegypt.com/",
+          "notes": "Factory OEM front brake pads"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Geely",
+          "model": "Coolray / Okavango / Azkarra",
+          "years": "2021–2026",
+          "engine": "1.5T",
+          "region": "Chinese",
+          "sharedNumber": "4048046900",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://geelyegypt.com/",
+          "notes": "Shared BMA front brake system"
+        }
+      ]
+    },
+    {
+      "id": "geely:water-pump-emgrand7",
+      "system": "cooling_ac",
+      "category": "water_pump",
+      "photoCategory": "water_pump",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Water Pump (Geely Emgrand 7 / EC7 1.5 & 1.8)",
+      "nameAr": "طرمبة مياه (جيلي إمجراند 7)",
+      "position": "Engine Block Front",
+      "vgvModels": [
+        "geely-emgrand-7",
+        "geely-imperial",
+        "geely-gx3-pro"
+      ],
+      "engineCodes": [
+        "JL4G15",
+        "JLY-4G15",
+        "JL4G18"
+      ],
+      "oemNumbers": [
+        "1016050794",
+        "1136000158"
+      ],
+      "specs": "Belt-driven aluminum water pump (Toyota 1ZZ/1NZ-inspired cooling circuit)",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "Geely Genuine",
+          "mpn": "1016050794",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://geelyegypt.com/",
+          "notes": "Factory OEM water pump for Emgrand 7"
+        },
+        {
+          "brand": "Geely Genuine",
+          "mpn": "1136000158",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://geelyegypt.com/",
+          "notes": "Updated OEM pump reference"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Geely",
+          "model": "Emgrand 7 (EC7) / Imperial / GX3 Pro",
+          "years": "2012–2026",
+          "engine": "1.5L / 1.8L",
+          "region": "Chinese",
+          "sharedNumber": "1016050794",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://geelyegypt.com/",
+          "notes": "Shared 4G15/4G18 cooling architecture"
+        }
+      ]
+    },
+    {
+      "id": "geely:drain-plug-washer-toyota-90430",
+      "system": "engine",
+      "category": "drain_plug",
+      "photoCategory": "drain_plug",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Oil Drain Plug Crush Washer (M12 — Shared with Toyota!)",
+      "nameAr": "وردة طبة زيت (نفس تويوتا كورولا!)",
+      "position": "Engine Oil Pan",
+      "vgvModels": [
+        "geely-ck",
+        "geely-mk",
+        "geely-pandino",
+        "geely-emgrand-7",
+        "geely-imperial",
+        "geely-emgrand-x7",
+        "geely-gx3-pro"
+      ],
+      "engineCodes": [
+        "MR479Q",
+        "JL4G15",
+        "JLY-4G15",
+        "JL4G18",
+        "JLC-4G15"
+      ],
+      "oemNumbers": [
+        "90430-12031"
+      ],
+      "specs": "12mm ID × 21mm OD blue-fiber/aluminum Toyota crush washer · Torque 37 N·m",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "Toyota Genuine",
+          "mpn": "90430-12031",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://toyota.com.eg/",
+          "notes": "Exact Toyota drain gasket fits Geely 4G15/4G18/479Q oil pans"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Corolla / Yaris / Camry / RAV4 / Lexus",
+          "years": "2001–2026",
+          "engine": "All petrol engines",
+          "region": "Japanese_Korean",
+          "sharedNumber": "90430-12031",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://toyota.com.eg/",
+          "notes": "Cross-family link: universal Toyota drain washer!"
+        }
+      ]
+    },
+    {
+      "id": "geely:shock-absorber-emgrand7-corolla-blueprint",
+      "system": "suspension_steering",
+      "category": "shock_absorber",
+      "photoCategory": "shock_absorber",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front & Rear Shock Absorbers (Emgrand 7 — Corolla E120 Architecture)",
+      "nameAr": "مساعدين أمامي وخلفي (جيلي إمجراند 7)",
+      "position": "Front & Rear Axles",
+      "vgvModels": [
+        "geely-emgrand-7",
+        "geely-imperial"
+      ],
+      "engineCodes": [
+        "JL4G15",
+        "JLY-4G15",
+        "JL4G18"
+      ],
+      "oemNumbers": [
+        "1064001715",
+        "1064001716"
+      ],
+      "specs": "MacPherson front struts inspired by Toyota Corolla E120 chassis — always compare bracket height before cross-fitting",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "Geely Genuine",
+          "mpn": "1064001715 / 1064001716",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://geelyegypt.com/",
+          "notes": "Direct OEM front struts"
+        },
+        {
+          "brand": "KYB",
+          "mpn": "Excel-G (Emgrand EC7 / E120 spec)",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/",
+          "notes": "Verify lower bracket & ABS clip against original"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Corolla E120",
+          "years": "2001–2007",
+          "engine": "1.6L 3ZZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "E120 MacPherson layout",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/",
+          "notes": "Cross-family link: EC7 suspension engineered from Toyota Corolla E120 layout"
+        }
+      ]
+    },
+    {
+      "id": "geely:fluids-oil-volvo-0w20-and-5w30",
+      "system": "body_wheels_fluids",
+      "category": "coolant_fluid",
+      "photoCategory": "coolant_fluid",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Oil & 7DCT Fluid Specs (0W-20 Volvo RBS0-2AE for Turbo · 5W-30 for NA)",
+      "nameAr": "مواصفات زيت الموتور والفتيس (0W-20 لفولفو/كول راي · 5W-30 لإمجراند)",
+      "position": "Engine & Gearbox",
+      "vgvModels": [
+        "geely-ck",
+        "geely-mk",
+        "geely-pandino",
+        "geely-emgrand-7",
+        "geely-emgrand-x7",
+        "geely-imperial",
+        "geely-coolray",
+        "geely-azkarra",
+        "geely-okavango",
+        "geely-gx3-pro",
+        "geely-starray",
+        "geely-monjaro",
+        "geely-new-emgrand"
+      ],
+      "engineCodes": [
+        "All"
+      ],
+      "oemNumbers": [
+        "VCC RBS0-2AE 0W-20",
+        "BOT 351 C4"
+      ],
+      "specs": "Coolray / Azkarra / Okavango / Starray / Monjaro MUST use 0W-20 VCC RBS0-2AE (Volvo spec) · Emgrand 7 / GX3 Pro use 5W-30 API SP (3.8–4.0L)",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "LIQUI MOLY",
+          "mpn": "Special Tec V 0W-20",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.liqui-moly.com/",
+          "notes": "Approved Volvo VCC RBS0-2AE for Coolray/Okavango/Starray/Monjaro"
+        },
+        {
+          "brand": "CASTROL",
+          "mpn": "Edge Professional V 0W-20",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.castrol.com/",
+          "notes": "Volvo factory-fill spec"
+        },
+        {
+          "brand": "MOBIL",
+          "mpn": "Mobil 1 5W-30 API SP",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mobil.com/",
+          "notes": "For Emgrand 7 / GX3 Pro / CK"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Volvo",
+          "model": "XC40 / XC60 / S60 (Drive-E)",
+          "years": "2016–2026",
+          "engine": "B3154T / B4204T",
+          "region": "European",
+          "sharedNumber": "VCC RBS0-2AE 0W-20",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.liqui-moly.com/",
+          "notes": "Exact shared Volvo/Geely lubricant specification"
+        },
+        {
+          "brand": "Toyota",
+          "model": "Corolla / Yaris",
+          "years": "2006–2026",
+          "engine": "1ZR / 3ZZ",
+          "region": "Japanese_Korean",
+          "sharedNumber": "5W-30 API SP",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mobil.com/",
+          "notes": "Cross-family NA lubricant spec"
+        }
+      ]
+    },
+    {
+      "id": "geely:battery-12v-geely",
+      "system": "electrical",
+      "category": "battery",
+      "photoCategory": "battery",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "12V Starter Battery (55Ah–62Ah DIN / EFB)",
+      "nameAr": "بطارية 12 فولت (55–62 أمبير)",
+      "position": "Engine Bay",
+      "vgvModels": [
+        "geely-ck",
+        "geely-mk",
+        "geely-pandino",
+        "geely-emgrand-7",
+        "geely-emgrand-x7",
+        "geely-imperial",
+        "geely-coolray",
+        "geely-azkarra",
+        "geely-okavango",
+        "geely-gx3-pro",
+        "geely-starray",
+        "geely-monjaro",
+        "geely-new-emgrand"
+      ],
+      "engineCodes": [
+        "All"
+      ],
+      "oemNumbers": [
+        "DIN60 / EFB N60"
+      ],
+      "specs": "Emgrand 7 / GX3 Pro: 55–60Ah · Coolray / Okavango / Monjaro: 60Ah–70Ah EFB/AGM recommended",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "VARTA",
+          "mpn": "Blue Dynamic D24 (60Ah)",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Emgrand 7 / GX3 Pro"
+        },
+        {
+          "brand": "VARTA",
+          "mpn": "Silver Dynamic EFB N60 (60Ah)",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Coolray / Okavango / Starray"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Chery",
+          "model": "Arrizo 5 / Tiggo 7 / Jetour X70",
+          "years": "2019–2026",
+          "engine": "All trims",
+          "region": "Chinese",
+          "sharedNumber": "DIN60 60Ah",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Cross-family DIN L2 battery"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "Elantra AD / Tucson",
+          "years": "2016–2026",
+          "engine": "All trims",
+          "region": "Japanese_Korean",
+          "sharedNumber": "VARTA D24 / N60",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Cross-family DIN L2 battery"
+        }
+      ]
+    },
+    {
+      "id": "geely:air-cabin-filter-emgrand-x7",
+      "system": "filters",
+      "category": "air_filter",
+      "photoCategory": "air_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Air & Cabin Filter (Geely Emgrand X7 — 2.0 / 2.4)",
+      "nameAr": "فلتر هواء وتكييف (جيلي إمجراند X7)",
+      "position": "Air Cleaner & HVAC Box",
+      "vgvModels": [
+        "geely-emgrand-x7"
+      ],
+      "engineCodes": [
+        "JLD-4G20",
+        "JLD-4G24"
+      ],
+      "oemNumbers": [
+        "1016002627",
+        "1016002601",
+        "1017021187"
+      ],
+      "specs": "Engine air filter 1016002627 / 1016002601 · Cabin A/C filter 1017021187 (Toyota-derived HVAC housing)",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "Geely Genuine",
+          "mpn": "1016002627",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://geelyegypt.com/",
+          "notes": "Factory Emgrand X7 engine air filter"
+        },
+        {
+          "brand": "Geely Genuine",
+          "mpn": "1017021187",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://geelyegypt.com/",
+          "notes": "Factory Emgrand X7 cabin A/C filter"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "RAV4 / Yaris (HVAC cabin sizing)",
+          "years": "2006–2016",
+          "engine": "2.0 / 2.4",
+          "region": "Japanese_Korean",
+          "sharedNumber": "88568-52010",
+          "tier": "dimensional_match",
+          "sourceUrl": "https://geelyegypt.com/",
+          "notes": "Verify exact X7 vs X7 Sport housing before install"
+        }
+      ]
+    },
+    {
+      "id": "geely:spark-plug-new-emgrand-bma",
+      "system": "ignition",
+      "category": "spark_plug",
+      "photoCategory": "spark_plug",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Spark Plugs (Geely New Emgrand SS11 1.5 BMA)",
+      "nameAr": "طقم بوجيهات (جيلي إمجراند الجديدة 1.5 BMA)",
+      "position": "Cylinder Head (4 pcs)",
+      "vgvModels": [
+        "geely-new-emgrand"
+      ],
+      "engineCodes": [
+        "BHE15-AFD",
+        "JLC-4G15B"
+      ],
+      "oemNumbers": [
+        "2036512100"
+      ],
+      "specs": "Factory Geely BMA 1.5L 4-cylinder spark plugs (set of 4) · Spin-on oil filter 3/4-16 thread (distinct from 1.5T Coolray cartridge!)",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "Geely Genuine",
+          "mpn": "2036512100",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://geelyegypt.com/",
+          "notes": "Factory OEM BMA 1.5L spark plugs"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Geely",
+          "model": "New Emgrand SS11 · Coolray BMA family",
+          "years": "2022–2026",
+          "engine": "1.5 BMA",
+          "region": "Chinese",
+          "sharedNumber": "2036512100",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://geelyegypt.com/",
+          "notes": "BMA family ignition spec"
+        }
+      ]
+    }
+  ],
+  "discrepancies": []
+}

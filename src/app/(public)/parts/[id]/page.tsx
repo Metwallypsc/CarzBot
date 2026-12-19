@@ -18,21 +18,30 @@ export default async function PartPage({params}:{params:Promise<{id:string}>}){
   const t=await getText();
 
  let id:string;try{id=decodeURIComponent((await params).id);}catch{notFound();}
- if(id.startsWith("vgv:")){
-   const found=getFamilyPartById(id);
-   if(!found)notFound();
+ const familyFound=getFamilyPartById(id);
+ if(familyFound){
    const en=await getEnglish();
-   const {family,part}=found;
+   const {family,part}=familyFound;
    const primaryModel=family.models.find(m=>part.vgvModels.includes(m.slug)&&m.photo)??family.models.find(m=>part.vgvModels.includes(m.slug))??null;
+   const modelLabels=Object.fromEntries(family.models.map(m=>[m.slug,m.name.replace(/^Sinotruk\s+/i,'')]));
    return <section className="mx-auto w-full max-w-4xl space-y-5 px-5 py-8">
      <div className="flex flex-wrap items-center justify-between gap-3">
-       <Link href="/families/vgv" className="text-sm font-bold text-teal-900 underline">{en?"← Back to Sinotruk VGV":"العودة لعائلة VGV →"}</Link>
+       <Link href={`/families/${family.family.slug}`} className="text-sm font-bold text-teal-900 underline">
+         {en?`← Back to ${family.family.nameEn}`:`العودة لـ ${family.family.nameAr} →`}
+       </Link>
        <div className="flex flex-wrap items-center gap-3">
          <form action={savePart}><input type="hidden" name="productId" value={part.id}/><button className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50">{t("حفظ القطعة في حسابي")}</button></form>
          <Link href="/search" className="text-sm font-bold text-slate-600 underline">{t("بحث جديد")}</Link>
        </div>
      </div>
-     <FamilyPartCard part={part} detail carPhoto={primaryModel?.photo??null} carLabel={primaryModel?.name}/>
+     <FamilyPartCard
+       part={part}
+       detail
+       familyBrand={family.family.brand}
+       modelLabels={modelLabels}
+       carPhoto={primaryModel?.photo??null}
+       carLabel={primaryModel?.name}
+     />
    </section>;
  }
  if(id.startsWith("research:")){

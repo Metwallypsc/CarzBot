@@ -49,6 +49,7 @@ export type FamilyGearbox = {
 
 export type FamilyModel = {
   slug: string;
+  brand?: string;
   name: string;
   nameAr: string;
   bodyType: string;
@@ -155,11 +156,20 @@ export type OwnerReport = {
   alternatives: OwnerReportAlternative[];
 };
 
+export type FamilyConnection = {
+  slug: string;
+  nameEn: string;
+  nameAr: string;
+  sharedCount: number;
+  examples: string[];
+};
+
 export type FamilyDatabase = {
   family: {
     id: string;
     slug: string;
     brand: string;
+    brands?: string[];
     nameEn: string;
     nameAr: string;
     parentCompany: string;

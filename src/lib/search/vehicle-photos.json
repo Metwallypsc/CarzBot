@@ -174,5 +174,53 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:2022_Hyundai_Tucson_SEL,_front_5.2.22.jpg",
     "sha1": "550a1ba42371152908feeb0a55f73127087a64bd"
+  },
+  "geely-coolray": {
+    "src": "/cars/geely-coolray.jpg",
+    "author": "Ominae",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Coolray_Front.jpg",
+    "sha1": "308cf885bf133568f04b7d938a1022e089aed4a4"
+  },
+  "toyota-corolla": {
+    "src": "/cars/toyota-corolla.jpg",
+    "author": "LuvsMG481",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2020_Toyota_Corolla_Altis_petrol_version_front.jpg",
+    "sha1": "060ed2097e7f9aca600ae39beea9ed7803e89549"
+  },
+  "nissan-sunny": {
+    "src": "/cars/nissan-sunny.jpg",
+    "author": "Ethan Llamas",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2016_Nissan_Almera_1.5_VL_in_Alpine_White,_front_right.jpg",
+    "sha1": "ad395c39ae259a6a332d8c795c68ea1e70b7326a"
+  },
+  "kia-sportage": {
+    "src": "/cars/kia-sportage.jpg",
+    "author": "MercurySable99",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2002_Kia_Sportage_4-Door,_front_right,_09-24-2022.jpg",
+    "sha1": "6ffda52e4653a46492cbbb137879ee7b1671692a"
+  },
+  "skoda-octavia": {
+    "src": "/cars/skoda-octavia.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2018_Skoda_Octavia_VRS_Estate_Front.jpg",
+    "sha1": "bf3bbe9ac5d198aba3e486ff52c32fe8f2318f5f"
+  },
+  "renault-duster": {
+    "src": "/cars/renault-duster.jpg",
+    "author": "The Drivers Hub",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2026_Renault_Duster_1.3_Turbo_(India).png",
+    "sha1": "5abae048c1cbbf3227f6274040cae5a28ec0c084"
   }
 }

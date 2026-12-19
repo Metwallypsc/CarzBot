@@ -1,0 +1,2256 @@
+{
+  "family": {
+    "id": "nissan-renault",
+    "slug": "nissan-renault",
+    "brand": "Nissan",
+    "brands": [
+      "Nissan",
+      "Renault",
+      "Dacia",
+      "Infiniti"
+    ],
+    "nameEn": "Nissan & Renault Alliance",
+    "nameAr": "عائلة نيسان ورينو",
+    "parentCompany": "Renault-Nissan-Mitsubishi Alliance (Nissan Egypt & EIM)",
+    "descriptionEn": "Complete Egypt master database covering 16 Nissan & Renault models from 2000 to 2026 (Sunny N16/N17, Sentra B17, Tiida, Qashqai J10/J11/J12, Juke, X-Trail, Logan, Sandero, Duster, Fluence, Megane, Kadjar, Austral) directly connected to Hyundai/Kia (W 67/1), Mitsubishi & Mercedes (1.3T M282).",
+    "descriptionAr": "قاعدة البيانات الشاملة لتحالف نيسان ورينو في مصر (16 موديل من 2000 حتى 2026: صني N16/N17، سنترا، تيدا، قشقاي، جوك، لوجان، سانديرو، داستر، ميجان، كادجار، أوسترال) متصلة مباشرة بعائلة هيونداي وكيا وميتسوبيشي ومرسيدس.",
+    "updatedAt": "2026-12-19",
+    "stats": {
+      "models": 16,
+      "partGroups": 18,
+      "replacements": 47,
+      "uniqueDonors": 28,
+      "donorsByRegion": {
+        "Japanese_Korean": 14,
+        "European": 14
+      },
+      "systems": 8,
+      "vehiclePhotos": 6,
+      "partCategoryPhotos": 11
+    }
+  },
+  "systems": [
+    {
+      "id": "filters",
+      "nameEn": "Filters",
+      "nameAr": "الفلاتر"
+    },
+    {
+      "id": "ignition",
+      "nameEn": "Ignition & Spark",
+      "nameAr": "البوجيهات والإشعال"
+    },
+    {
+      "id": "brakes",
+      "nameEn": "Brakes",
+      "nameAr": "الفرامل"
+    },
+    {
+      "id": "engine",
+      "nameEn": "Engine & Belts",
+      "nameAr": "المحرك والسيور"
+    },
+    {
+      "id": "cooling_ac",
+      "nameEn": "Cooling & A/C",
+      "nameAr": "التبريد والتكييف"
+    },
+    {
+      "id": "suspension_steering",
+      "nameEn": "Suspension & Steering",
+      "nameAr": "العفشة والدركسيون"
+    },
+    {
+      "id": "drivetrain",
+      "nameEn": "Drivetrain & Gearbox",
+      "nameAr": "الفتيس والدبرياج"
+    },
+    {
+      "id": "electrical",
+      "nameEn": "Electrical & Sensors",
+      "nameAr": "الكهرباء والحساسات"
+    }
+  ],
+  "models": [
+    {
+      "slug": "nissan-sunny-n16",
+      "brand": "Nissan",
+      "name": "Nissan Sunny (N16 Super Saloon)",
+      "nameAr": "نيسان صني N16 (الشكل القديم)",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2000–2013",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "185/65R15 · 4x114.3",
+      "photo": {
+        "src": "/cars/nissan-sunny.jpg",
+        "author": "Ethan Llamas",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:2016_Nissan_Almera_1.5_VL_in_Alpine_White,_front_right.jpg",
+        "sha1": "ad395c39ae259a6a332d8c795c68ea1e70b7326a"
+      },
+      "status": "active",
+      "notesEn": "Egypt's iconic 2000–2013 locally assembled sedan; massive presence on Hatla2ee.",
+      "notesAr": "نيسان صني الشكل القديم (تجميع محلي 2000–2013) — من أكثر العربيات انتشاراً في مصر.",
+      "engines": [
+        {
+          "models": [
+            "nissan-sunny-n16"
+          ],
+          "modelLabel": "Nissan Sunny (N16 Super Saloon)",
+          "code": "QG16DE 1.6 DOHC",
+          "cc": 1597,
+          "kw": 81,
+          "market": "Egypt",
+          "firstListing": "2000",
+          "notes": "Classic Egypt CKD timing-chain 1.6L (uses MANN W 67/1)",
+          "source": "https://www.nissan.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "nissan-sunny-n16"
+          ],
+          "modelLabel": "Nissan Sunny (N16 Super Saloon)",
+          "code": "RE4F03B 4AT / 5MT",
+          "maxNm": 145,
+          "limits": "Nissan Matic-D ATF",
+          "source": "https://www.nissan.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 4,
+        "replacements": 10,
+        "donors": 9
+      }
+    },
+    {
+      "slug": "nissan-sunny-n17",
+      "brand": "Nissan",
+      "name": "Nissan Sunny (N17)",
+      "nameAr": "نيسان صني N17 (الشكل الجديد)",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2012–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "185/65R15 · 4x100",
+      "photo": {
+        "src": "/cars/nissan-sunny.jpg",
+        "author": "Ethan Llamas",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:2016_Nissan_Almera_1.5_VL_in_Alpine_White,_front_right.jpg",
+        "sha1": "ad395c39ae259a6a332d8c795c68ea1e70b7326a"
+      },
+      "status": "active",
+      "notesEn": "Egypt's #1 locally assembled mass-market sedan (2012–2026 Hatla2ee & ContactCars); shares HR-series parts across Nissan & Renault!",
+      "notesAr": "السيارة الأكثر مبيعاً في مصر (تجميع محلي من 2012 حتى 2026) — بتشارك محرك وفلاتر عائلة HR مع سنترا وجوك ورينو.",
+      "engines": [
+        {
+          "models": [
+            "nissan-sunny-n17"
+          ],
+          "modelLabel": "Nissan Sunny (N17)",
+          "code": "HR15DE 1.5 DOHC",
+          "cc": 1498,
+          "kw": 79,
+          "market": "Egypt",
+          "firstListing": "2012",
+          "notes": "Egypt #1 best-selling sedan (uses MANN W 67/1, NGK LZKAR6AP-11, Sangsin SP1599!)",
+          "source": "https://www.nissan.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "nissan-sunny-n17"
+          ],
+          "modelLabel": "Nissan Sunny (N17)",
+          "code": "RE4F03B 4-Speed Automatic / 5MT",
+          "maxNm": 134,
+          "limits": "Nissan Matic-D / Matic-S ATF",
+          "source": "https://www.nissan.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 9,
+        "replacements": 25,
+        "donors": 15
+      }
+    },
+    {
+      "slug": "nissan-sentra-b17",
+      "brand": "Nissan",
+      "name": "Nissan Sentra (B17)",
+      "nameAr": "نيسان سنترا B17",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2015–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "195/60R16 · 205/55R16 · 5x114.3",
+      "photo": {
+        "src": "/cars/nissan-sunny.jpg",
+        "author": "Ethan Llamas",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:2016_Nissan_Almera_1.5_VL_in_Alpine_White,_front_right.jpg",
+        "sha1": "ad395c39ae259a6a332d8c795c68ea1e70b7326a"
+      },
+      "status": "active",
+      "notesEn": "Locally assembled C-segment sedan in Egypt (2015–2026); direct mechanical cousin of Renault Fluence/Megane H4M!",
+      "notesAr": "سنترا تجميع محلي في مصر 2015–2026 — محركها HR16DE هو نفسه محرك رينو H4M في فلوانس وميجان وداستر!",
+      "engines": [
+        {
+          "models": [
+            "nissan-sentra-b17"
+          ],
+          "modelLabel": "Nissan Sentra (B17)",
+          "code": "HR16DE 1.6 Dual Injector",
+          "cc": 1598,
+          "kw": 87,
+          "market": "Egypt",
+          "firstListing": "2015",
+          "notes": "Locally assembled in Egypt — exact same block as Renault H4M (Fluence/Megane/Duster)!",
+          "source": "https://www.nissan.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "nissan-sentra-b17"
+          ],
+          "modelLabel": "Nissan Sentra (B17)",
+          "code": "JF015E Xtronic CVT",
+          "maxNm": 154,
+          "limits": "Nissan NS-3 CVT Fluid",
+          "source": "https://www.nissan.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 6,
+        "replacements": 17,
+        "donors": 13
+      }
+    },
+    {
+      "slug": "nissan-tiida-c11",
+      "brand": "Nissan",
+      "name": "Nissan Tiida (C11)",
+      "nameAr": "نيسان تيدا",
+      "bodyType": "Hatchback / Sedan",
+      "bodyTypeAr": "هاتشباك / سيدان",
+      "years": "2006–2016",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "185/65R15 · 4x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Beloved Egyptian hatchback & sedan sharing HR16DE engine parts with Sunny N17, Sentra & Renault Fluence.",
+      "notesAr": "تيدا الشهيرة في مصر بتشارك الفلاتر والمباين وطرمبة المياه مع سنترا وصني ورينو.",
+      "engines": [
+        {
+          "models": [
+            "nissan-tiida-c11"
+          ],
+          "modelLabel": "Nissan Tiida (C11)",
+          "code": "HR16DE 1.6 DOHC",
+          "cc": 1598,
+          "kw": 81,
+          "market": "Egypt",
+          "firstListing": "2006",
+          "notes": "Shares HR16DE oil filter (W 67/1), plugs, coils & water pump with Sunny/Sentra/Renault!",
+          "source": "https://www.nissan.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "nissan-tiida-c11"
+          ],
+          "modelLabel": "Nissan Tiida (C11)",
+          "code": "4AT / 5MT",
+          "maxNm": 153,
+          "limits": "Nissan Matic-D",
+          "source": "https://www.nissan.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 6,
+        "replacements": 17,
+        "donors": 13
+      }
+    },
+    {
+      "slug": "nissan-qashqai-j10",
+      "brand": "Nissan",
+      "name": "Nissan Qashqai (J10)",
+      "nameAr": "نيسان قشقاي J10 (الشكل القديم)",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV",
+      "years": "2008–2014",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "215/65R16 · 215/60R17 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "First-generation Qashqai widely traded on Hatla2ee Egypt.",
+      "notesAr": "الجيل الأول من قشقاي في مصر — فلاترها وبوجيهاتها مشتركة مع صني وسنترا وتيدا.",
+      "engines": [
+        {
+          "models": [
+            "nissan-qashqai-j10"
+          ],
+          "modelLabel": "Nissan Qashqai (J10)",
+          "code": "HR16DE 1.6 / MR20DE 2.0",
+          "cc": 1598,
+          "kw": 86,
+          "market": "Egypt",
+          "firstListing": "2008",
+          "notes": "1.6L & 2.0L petrol (uses MANN W 67/1 & NGK LZKAR6AP-11)",
+          "source": "https://www.nissan.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "nissan-qashqai-j10"
+          ],
+          "modelLabel": "Nissan Qashqai (J10)",
+          "code": "JF011E CVT / 5MT",
+          "maxNm": 196,
+          "limits": "Nissan NS-2 CVT Fluid",
+          "source": "https://www.nissan.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 6,
+        "replacements": 17,
+        "donors": 13
+      }
+    },
+    {
+      "slug": "nissan-qashqai-j11",
+      "brand": "Nissan",
+      "name": "Nissan Qashqai (J11)",
+      "nameAr": "نيسان قشقاي J11",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV",
+      "years": "2014–2021",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "215/60R17 · 225/45R19 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Egypt's benchmark European-built Japanese SUV; exact twin of Renault Kadjar (same filters, brakes & suspension!).",
+      "notesAr": "قشقاي J11 — شقيقة توأم لرينو كادجار في المحرك والفلاتر والفرامل والعفشة!",
+      "engines": [
+        {
+          "models": [
+            "nissan-qashqai-j11"
+          ],
+          "modelLabel": "Nissan Qashqai (J11)",
+          "code": "HRA2DDT (H5Ft) 1.2 DIG-T",
+          "cc": 1197,
+          "kw": 85,
+          "market": "Egypt",
+          "firstListing": "2014",
+          "notes": "Exact alliance 1.2T engine & CMF-CD chassis shared 1:1 with Renault Kadjar!",
+          "source": "https://www.nissan.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "nissan-qashqai-j11"
+          ],
+          "modelLabel": "Nissan Qashqai (J11)",
+          "code": "JF016E Xtronic CVT",
+          "maxNm": 190,
+          "limits": "Nissan NS-3 CVT Fluid",
+          "source": "https://www.nissan.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 6,
+        "replacements": 14,
+        "donors": 10
+      }
+    },
+    {
+      "slug": "nissan-qashqai-j12",
+      "brand": "Nissan",
+      "name": "Nissan Qashqai (J12)",
+      "nameAr": "نيسان قشقاي J12 (الشكل الجديد)",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV",
+      "years": "2022–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "215/65R17 · 235/55R18 · 235/50R19 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Current Qashqai J12 sold by Nissan Egypt; shares 1.3T engine directly with Renault Austral/Megane & Mercedes A-Class!",
+      "notesAr": "قشقاي J12 الجديدة في مصر — محركها 1.3 تيربو مشترك مباشرة مع رينو أوسترال وميجان ومرسيدس A200!",
+      "engines": [
+        {
+          "models": [
+            "nissan-qashqai-j12"
+          ],
+          "modelLabel": "Nissan Qashqai (J12)",
+          "code": "HR13DDT (H5H) 1.3 DIG-T",
+          "cc": 1332,
+          "kw": 110,
+          "market": "Egypt",
+          "firstListing": "2022",
+          "notes": "Renault-Nissan-Mercedes co-developed 1.3T (shared with Renault Megane/Austral/Duster & Mercedes A200 M282!)",
+          "source": "https://www.nissan.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "nissan-qashqai-j12"
+          ],
+          "modelLabel": "Nissan Qashqai (J12)",
+          "code": "Xtronic CVT / e-Power",
+          "maxNm": 250,
+          "limits": "Nissan NS-3 CVT Fluid",
+          "source": "https://www.nissan.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 4,
+        "replacements": 9,
+        "donors": 10
+      }
+    },
+    {
+      "slug": "nissan-juke",
+      "brand": "Nissan",
+      "name": "Nissan Juke (F15 / F16)",
+      "nameAr": "نيسان جوك",
+      "bodyType": "Crossover",
+      "bodyTypeAr": "كروس أوفر",
+      "years": "2012–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "215/55R17 · 225/45R19 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Popular funky crossover in Egypt across both F15 (1.6) and F16 (1.0T) generations.",
+      "notesAr": "كروس أوفر شبابية منتشرة في مصر بجيلها الأول 1.6 والجيل الحديث 1.0 تيربو.",
+      "engines": [
+        {
+          "models": [
+            "nissan-juke"
+          ],
+          "modelLabel": "Nissan Juke (F15 / F16)",
+          "code": "HR16DE 1.6 (F15) / HR10DDT 1.0T (F16)",
+          "cc": 1598,
+          "kw": 86,
+          "market": "Egypt",
+          "firstListing": "2012",
+          "notes": "F15 uses HR16DE (W 67/1); F16 uses 1.0T 3-cyl DCT",
+          "source": "https://www.nissan.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "nissan-juke"
+          ],
+          "modelLabel": "Nissan Juke (F15 / F16)",
+          "code": "Xtronic CVT / 7DCT",
+          "maxNm": 200,
+          "limits": "Nissan NS-3 / DCTF",
+          "source": "https://www.nissan.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 6,
+        "replacements": 17,
+        "donors": 13
+      }
+    },
+    {
+      "slug": "nissan-x-trail",
+      "brand": "Nissan",
+      "name": "Nissan X-Trail (T31 / T32 / T33)",
+      "nameAr": "نيسان إكس تريل",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV عائلية",
+      "years": "2008–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "225/65R17 · 225/60R18 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Family SUV sharing CMF-CD air/cabin filters and brakes directly with Qashqai & Renault Kadjar.",
+      "notesAr": "SUV عائلية من نيسان بتشارك فلاتر الهواء والتكييف والفرامل مع قشقاي ورينو كادجار.",
+      "engines": [
+        {
+          "models": [
+            "nissan-x-trail"
+          ],
+          "modelLabel": "Nissan X-Trail (T31 / T32 / T33)",
+          "code": "MR20DE / QR25DE / e-Power 1.5T",
+          "cc": 2488,
+          "kw": 126,
+          "market": "Egypt",
+          "firstListing": "2008",
+          "notes": "Shares CMF-CD filters & brakes with Qashqai J11 & Renault Koleos/Kadjar!",
+          "source": "https://www.nissan.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "nissan-x-trail"
+          ],
+          "modelLabel": "Nissan X-Trail (T31 / T32 / T33)",
+          "code": "Xtronic CVT / e-Power",
+          "maxNm": 233,
+          "limits": "Nissan NS-3 CVT Fluid",
+          "source": "https://www.nissan.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 6,
+        "replacements": 15,
+        "donors": 11
+      }
+    },
+    {
+      "slug": "renault-logan",
+      "brand": "Renault",
+      "name": "Renault Logan (Mk1 / Mk2)",
+      "nameAr": "رينو لوجان",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2009–2022",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "185/65R15 · 4x100",
+      "photo": {
+        "src": "/cars/renault-duster.jpg",
+        "author": "The Drivers Hub",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:2026_Renault_Duster_1.3_Turbo_(India).png",
+        "sha1": "5abae048c1cbbf3227f6274040cae5a28ec0c084"
+      },
+      "status": "active",
+      "notesEn": "One of Egypt's most widely traded budget European sedans on Hatla2ee; shares B0 platform with Sandero & Duster!",
+      "notesAr": "من أشهر السيارات الأوروبية الاقتصادية في مصر — بتشارك كل قطع الميكانيكا والعفشة مع سانديرو وداستر.",
+      "engines": [
+        {
+          "models": [
+            "renault-logan"
+          ],
+          "modelLabel": "Renault Logan (Mk1 / Mk2)",
+          "code": "K7M 1.6 8V (MT) / K4M 1.6 16V (AT)",
+          "cc": 1598,
+          "kw": 77,
+          "market": "Egypt",
+          "firstListing": "2009",
+          "notes": "Iconic Renault Egypt sedan (uses MANN W 75/3 & Gates K015671XS timing kit)",
+          "source": "https://www.renault.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "renault-logan"
+          ],
+          "modelLabel": "Renault Logan (Mk1 / Mk2)",
+          "code": "JH3 5MT / DP2 4AT",
+          "maxNm": 148,
+          "limits": "Elfmatic G3 / Renaultmatic D3 Syn",
+          "source": "https://www.renault.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 6,
+        "replacements": 15,
+        "donors": 9
+      }
+    },
+    {
+      "slug": "renault-sandero-stepway",
+      "brand": "Renault",
+      "name": "Renault Sandero & Stepway",
+      "nameAr": "رينو سانديرو وستيب واي",
+      "bodyType": "Hatchback / Crossover",
+      "bodyTypeAr": "هاتشباك / كروس أوفر",
+      "years": "2010–2023",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "185/65R15 · 205/55R16 · 4x100",
+      "photo": {
+        "src": "/cars/renault-duster.jpg",
+        "author": "The Drivers Hub",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:2026_Renault_Duster_1.3_Turbo_(India).png",
+        "sha1": "5abae048c1cbbf3227f6274040cae5a28ec0c084"
+      },
+      "status": "active",
+      "notesEn": "Hugely popular raised hatchback in Egypt sharing 100% of filters, brakes, timing & engine parts with Logan!",
+      "notesAr": "سانديرو وستيب واي — شقيقة توأم لرينو لوجان في المحرك والفلاتر وسير الكاتينة والفرامل.",
+      "engines": [
+        {
+          "models": [
+            "renault-sandero-stepway"
+          ],
+          "modelLabel": "Renault Sandero & Stepway",
+          "code": "K7M 1.6 8V / K4M 1.6 16V",
+          "cc": 1598,
+          "kw": 77,
+          "market": "Egypt",
+          "firstListing": "2010",
+          "notes": "Exact 1:1 mechanical twin of Renault Logan!",
+          "source": "https://www.renault.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "renault-sandero-stepway"
+          ],
+          "modelLabel": "Renault Sandero & Stepway",
+          "code": "JH3 5MT / DP2 4AT",
+          "maxNm": 148,
+          "limits": "Renaultmatic D3 Syn",
+          "source": "https://www.renault.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 6,
+        "replacements": 15,
+        "donors": 9
+      }
+    },
+    {
+      "slug": "renault-duster",
+      "brand": "Renault",
+      "name": "Renault Duster (H79 / HM / Mk3)",
+      "nameAr": "رينو داستر",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV",
+      "years": "2012–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "215/65R16 · 215/60R17 · 5x114.3",
+      "photo": {
+        "src": "/cars/renault-duster.jpg",
+        "author": "The Drivers Hub",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:2026_Renault_Duster_1.3_Turbo_(India).png",
+        "sha1": "5abae048c1cbbf3227f6274040cae5a28ec0c084"
+      },
+      "status": "active",
+      "notesEn": "Egypt's best-value rugged SUV (2012–2026); bridges Renault B0 chassis with Nissan HR16DE/H4M engine!",
+      "notesAr": "داستر في مصر 2012–2026 — بتربط بين هيكل رينو ومحرك نيسان H4M (نفس سنترا) ومحرك 1.3 تيربو (نفس قشقاي)!",
+      "engines": [
+        {
+          "models": [
+            "renault-duster"
+          ],
+          "modelLabel": "Renault Duster (H79 / HM / Mk3)",
+          "code": "K4M 1.6 16V (2012–2018)",
+          "cc": 1598,
+          "kw": 77,
+          "market": "Egypt",
+          "firstListing": "2012",
+          "notes": "Early Duster K4M (MANN W 75/3)",
+          "source": "https://www.renault.com.eg/"
+        },
+        {
+          "models": [
+            "renault-duster"
+          ],
+          "modelLabel": "Renault Duster (H79 / HM / Mk3)",
+          "code": "H4M (Nissan HR16DE) 1.6 (2019–2024)",
+          "cc": 1598,
+          "kw": 85,
+          "market": "Egypt",
+          "firstListing": "2012",
+          "notes": "Nissan-powered Duster H4M — uses MANN W 67/1 & Nissan CVT!",
+          "source": "https://www.renault.com.eg/"
+        },
+        {
+          "models": [
+            "renault-duster"
+          ],
+          "modelLabel": "Renault Duster (H79 / HM / Mk3)",
+          "code": "H5H 1.3 TCe (2024–2026)",
+          "cc": 1332,
+          "kw": 110,
+          "market": "Egypt",
+          "firstListing": "2012",
+          "notes": "Alliance 1.3T shared with Qashqai J12 & Megane Mk4!",
+          "source": "https://www.renault.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "renault-duster"
+          ],
+          "modelLabel": "Renault Duster (H79 / HM / Mk3)",
+          "code": "DP2 4AT / Nissan Xtronic CVT / 7EDC",
+          "maxNm": 250,
+          "limits": "Nissan NS-3 (H4M CVT) / DCTF (EDC)",
+          "source": "https://www.renault.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 12,
+        "replacements": 33,
+        "donors": 22
+      }
+    },
+    {
+      "slug": "renault-fluence",
+      "brand": "Renault",
+      "name": "Renault Fluence",
+      "nameAr": "رينو فلوانس",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2010–2017",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "205/65R15 · 205/60R16 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Spacious French-Japanese sedan in Egypt sharing Nissan Sentra HR16DE drivetrain on facelift years.",
+      "notesAr": "سيدان عائلية منتشرة في مصر — النسخة الفيس ليفت بتستخدم محرك وفتيس نيسان سنترا بالكامل!",
+      "engines": [
+        {
+          "models": [
+            "renault-fluence"
+          ],
+          "modelLabel": "Renault Fluence",
+          "code": "K4M 1.6 (2010–2013) / H4M (Nissan HR16DE) 1.6 (2014–2017)",
+          "cc": 1598,
+          "kw": 85,
+          "market": "Egypt",
+          "firstListing": "2010",
+          "notes": "Facelift Fluence uses Nissan HR16DE + CVT (W 67/1 + NGK LZKAR6AP-11!)",
+          "source": "https://www.renault.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "renault-fluence"
+          ],
+          "modelLabel": "Renault Fluence",
+          "code": "DP2 4AT / Nissan JF015E CVT",
+          "maxNm": 156,
+          "limits": "Nissan NS-3 CVT (H4M)",
+          "source": "https://www.renault.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 8,
+        "replacements": 22,
+        "donors": 15
+      }
+    },
+    {
+      "slug": "renault-megane-mk4",
+      "brand": "Renault",
+      "name": "Renault Megane (Mk3 / Mk4)",
+      "nameAr": "رينو ميجان",
+      "bodyType": "Sedan / Hatchback",
+      "bodyTypeAr": "سيدان / هاتشباك",
+      "years": "2010–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "205/55R16 · 205/50R17 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Major EIM Egypt bestseller (2017–2026); 1.6 uses Nissan Sentra HR16DE and 1.3T uses Qashqai J12/Mercedes engine!",
+      "notesAr": "ميجان في مصر — نسخة 1.6 بمحرك نيسان سنترا، ونسخة 1.3 تيربو بمحرك قشقاي J12 ومرسيدس!",
+      "engines": [
+        {
+          "models": [
+            "renault-megane-mk4"
+          ],
+          "modelLabel": "Renault Megane (Mk3 / Mk4)",
+          "code": "H4M 1.6 SCe (Nissan HR16DE)",
+          "cc": 1598,
+          "kw": 84,
+          "market": "Egypt",
+          "firstListing": "2010",
+          "notes": "Egypt NA Megane Mk4 — exact Nissan Sentra HR16DE + CVT (MANN W 67/1!)",
+          "source": "https://www.renault.com.eg/"
+        },
+        {
+          "models": [
+            "renault-megane-mk4"
+          ],
+          "modelLabel": "Renault Megane (Mk3 / Mk4)",
+          "code": "H5H 1.3 TCe Turbo",
+          "cc": 1332,
+          "kw": 110,
+          "market": "Egypt",
+          "firstListing": "2010",
+          "notes": "Egypt Turbo Megane Mk4 — exact Qashqai J12 & Mercedes M282 1.3T!",
+          "source": "https://www.renault.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "renault-megane-mk4"
+          ],
+          "modelLabel": "Renault Megane (Mk3 / Mk4)",
+          "code": "Nissan Xtronic CVT (1.6) / 7EDC Wet DCT (1.3T)",
+          "maxNm": 240,
+          "limits": "Nissan NS-3 / Getrag 7DCT fluid",
+          "source": "https://www.renault.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 8,
+        "replacements": 22,
+        "donors": 19
+      }
+    },
+    {
+      "slug": "renault-kadjar",
+      "brand": "Renault",
+      "name": "Renault Kadjar",
+      "nameAr": "رينو كادجار",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV",
+      "years": "2016–2023",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "215/60R17 · 225/45R19 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Direct mechanical twin of Nissan Qashqai J11 sharing oil, air, cabin filters, brakes & suspension!",
+      "notesAr": "شقيقة ميكانيكية توأم لنيسان قشقاي J11 في الفلاتر والفرامل والعفشة!",
+      "engines": [
+        {
+          "models": [
+            "renault-kadjar"
+          ],
+          "modelLabel": "Renault Kadjar",
+          "code": "H5Ft 1.2 TCe (Nissan HRA2DDT)",
+          "cc": 1197,
+          "kw": 96,
+          "market": "Egypt",
+          "firstListing": "2016",
+          "notes": "Exact CMF-CD mechanical twin of Nissan Qashqai J11!",
+          "source": "https://www.renault.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "renault-kadjar"
+          ],
+          "modelLabel": "Renault Kadjar",
+          "code": "7-Speed EDC Dual-Clutch",
+          "maxNm": 205,
+          "limits": "EDC / DCT Fluid",
+          "source": "https://www.renault.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 6,
+        "replacements": 14,
+        "donors": 10
+      }
+    },
+    {
+      "slug": "renault-austral-arkana",
+      "brand": "Renault",
+      "name": "Renault Austral / Arkana / Taliant",
+      "nameAr": "رينو أوسترال / أركانا / تاليانت",
+      "bodyType": "SUV / Sedan",
+      "bodyTypeAr": "SUV / سيدان",
+      "years": "2022–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "215/60R17 · 235/45R20 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Latest EIM Renault Egypt lineup (ContactCars 2024–2026) powered by alliance 1.0T & 1.3T engines.",
+      "notesAr": "أحدث موديلات رينو في مصر (أوسترال وأركانا وتاليانت) بمحركات التحالف 1.0T و 1.3T.",
+      "engines": [
+        {
+          "models": [
+            "renault-austral-arkana"
+          ],
+          "modelLabel": "Renault Austral / Arkana / Taliant",
+          "code": "H5H 1.3 TCe (Austral/Arkana) / H4Dt 1.0 TCe (Taliant)",
+          "cc": 1332,
+          "kw": 114,
+          "market": "Egypt",
+          "firstListing": "2022",
+          "notes": "Shared alliance 1.3T engine with Nissan Qashqai J12 & Megane Mk4!",
+          "source": "https://www.renault.com.eg/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "renault-austral-arkana"
+          ],
+          "modelLabel": "Renault Austral / Arkana / Taliant",
+          "code": "Xtronic CVT / 7EDC",
+          "maxNm": 250,
+          "limits": "Nissan NS-3 / DCTF",
+          "source": "https://www.renault.com.eg/"
+        }
+      ],
+      "stats": {
+        "parts": 4,
+        "replacements": 9,
+        "donors": 10
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "nissan-renault:oil-filter-nissan-w67-1",
+      "system": "filters",
+      "category": "oil_filter",
+      "photoCategory": "oil_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Oil Filter (Nissan Sunny / Sentra / Tiida / Qashqai & Renault H4M — MANN W 67/1)",
+      "nameAr": "فلتر زيت موتور (صني / سنترا / تيدا / قشقاي / جوك / رينو H4M)",
+      "position": "Engine Block",
+      "vgvModels": [
+        "nissan-sunny-n16",
+        "nissan-sunny-n17",
+        "nissan-sentra-b17",
+        "nissan-tiida-c11",
+        "nissan-qashqai-j10",
+        "nissan-juke",
+        "nissan-x-trail",
+        "renault-duster",
+        "renault-fluence",
+        "renault-megane-mk4"
+      ],
+      "engineCodes": [
+        "QG16DE",
+        "HR15DE",
+        "HR16DE",
+        "H4M",
+        "MR20DE"
+      ],
+      "oemNumbers": [
+        "15208-65F0A",
+        "15208-65F0E",
+        "15208-9F60A",
+        "15208-5758R"
+      ],
+      "specs": "Spin-on · M20x1.5 · OD 66mm · Height 65mm · Fits Nissan, Renault H4M, Hyundai i10/Picanto & Mitsubishi!",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "W 67/1",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Exact OE-spec spin-on filter across Nissan & Renault H4M"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "0 986 452 061",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "Direct replacement"
+        },
+        {
+          "brand": "PURFLUX",
+          "mpn": "LS892",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.sogefifilterdivision.com/",
+          "notes": "French OEM filter supplier"
+        },
+        {
+          "brand": "Nissan Genuine",
+          "mpn": "15208-65F0A",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.nissan.com.eg/",
+          "notes": "Genuine Nissan spin-on filter"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Nissan",
+          "model": "Sunny N16 & N17 · Sentra B17 · Tiida · Qashqai · Juke · X-Trail",
+          "years": "2000–2026",
+          "engine": "QG / HR / MR",
+          "region": "Japanese_Korean",
+          "sharedNumber": "15208-65F0A / MANN W 67/1",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Universal Nissan Egypt petrol filter"
+        },
+        {
+          "brand": "Renault",
+          "model": "Megane Mk4 (1.6) · Fluence · Duster (H4M)",
+          "years": "2014–2026",
+          "engine": "H4M 1.6",
+          "region": "European",
+          "sharedNumber": "15208-5758R / MANN W 67/1",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Exact Nissan HR16DE = Renault H4M"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "i10 / Grand i10 & Kia Picanto (Kappa)",
+          "years": "2008–2025",
+          "engine": "G4LA / G4HG",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN W 67/1",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Cross-family link: exact MANN W 67/1 shared with Hyundai-Kia Kappa!"
+        },
+        {
+          "brand": "Mitsubishi",
+          "model": "Lancer / Colt / Mazda 3",
+          "years": "2004–2022",
+          "engine": "4A91 / Z6",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN W 67/1",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Cross-brand compact M20x1.5 spin-on"
+        }
+      ]
+    },
+    {
+      "id": "nissan-renault:oil-filter-renault-w75-3",
+      "system": "filters",
+      "category": "oil_filter",
+      "photoCategory": "oil_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Oil Filter (Renault Logan / Sandero / Stepway / Duster K4M & K7M)",
+      "nameAr": "فلتر زيت موتور (رينو لوجان / سانديرو / ستيب واي / داستر K4M)",
+      "position": "Engine Block",
+      "vgvModels": [
+        "renault-logan",
+        "renault-sandero-stepway",
+        "renault-duster",
+        "renault-fluence"
+      ],
+      "engineCodes": [
+        "K7M",
+        "K4M"
+      ],
+      "oemNumbers": [
+        "8200768913",
+        "7700274177",
+        "8200033408"
+      ],
+      "specs": "Spin-on · M20x1.5 · OD 76mm · Height 50mm · Classic compact Renault filter",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "W 75/3",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Exact Renault OE spin-on filter"
+        },
+        {
+          "brand": "PURFLUX",
+          "mpn": "LS932",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.sogefifilterdivision.com/",
+          "notes": "Original Renault factory-fill filter!"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "0 451 103 336",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "Direct replacement"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Renault",
+          "model": "Logan · Sandero · Stepway · Duster (K4M) · Fluence (K4M)",
+          "years": "2009–2023",
+          "engine": "K7M 8V / K4M 16V",
+          "region": "European",
+          "sharedNumber": "8200768913 / MANN W 75/3",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Universal Renault K-series oil filter"
+        }
+      ]
+    },
+    {
+      "id": "nissan-renault:oil-filter-tce-12-13-cartridge",
+      "system": "filters",
+      "category": "oil_filter",
+      "photoCategory": "oil_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Oil Filter Cartridge (1.2 DIG-T & 1.3 TCe — Qashqai / Kadjar / Megane / Austral / Mercedes M282)",
+      "nameAr": "فلتر زيت كارتريدج (قشقاي J11/J12 / كادجار / ميجان 1.3T / أوسترال)",
+      "position": "Oil Filter Housing",
+      "vgvModels": [
+        "nissan-qashqai-j11",
+        "nissan-qashqai-j12",
+        "renault-kadjar",
+        "renault-megane-mk4",
+        "renault-duster",
+        "renault-austral-arkana"
+      ],
+      "engineCodes": [
+        "HRA2DDT",
+        "H5Ft",
+        "HR13DDT",
+        "H5H"
+      ],
+      "oemNumbers": [
+        "15209-5084R",
+        "15209-00Q0F",
+        "A282 180 00 10"
+      ],
+      "specs": "Paper cartridge element + O-ring · Shared across Nissan Qashqai, Renault Kadjar/Megane/Austral & Mercedes A200!",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "HU 10 002 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Exact 15209-5084R cartridge for 1.2 TCe / 1.3 TCe"
+        },
+        {
+          "brand": "PURFLUX",
+          "mpn": "L441",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.sogefifilterdivision.com/",
+          "notes": "Original Renault-Nissan OEM cartridge"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "F 026 407 176",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "Direct replacement"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Nissan",
+          "model": "Qashqai J11 (1.2T) & J12 (1.3T)",
+          "years": "2014–2026",
+          "engine": "HRA2DDT / HR13DDT",
+          "region": "Japanese_Korean",
+          "sharedNumber": "15209-5084R / HU 10 002 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Exact alliance cartridge"
+        },
+        {
+          "brand": "Renault",
+          "model": "Kadjar · Megane Mk4 (1.3T) · Austral · Arkana · Duster 1.3T",
+          "years": "2016–2026",
+          "engine": "H5Ft / H5H",
+          "region": "European",
+          "sharedNumber": "15209-5084R / Purflux L441",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Exact alliance cartridge"
+        },
+        {
+          "brand": "Mercedes-Benz",
+          "model": "A 200 / CLA 200 / GLA 200 (W177)",
+          "years": "2018–2026",
+          "engine": "M282 1.3T",
+          "region": "European",
+          "sharedNumber": "A282 180 00 10 / HU 10 002 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Co-developed Renault-Nissan-Mercedes 1.3T engine!"
+        }
+      ]
+    },
+    {
+      "id": "nissan-renault:air-filter-sunny-n17",
+      "system": "filters",
+      "category": "air_filter",
+      "photoCategory": "air_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Air Filter (Nissan Sunny N17)",
+      "nameAr": "فلتر هواء موتور (نيسان صني N17)",
+      "position": "Air Cleaner Box",
+      "vgvModels": [
+        "nissan-sunny-n17"
+      ],
+      "engineCodes": [
+        "HR15DE"
+      ],
+      "oemNumbers": [
+        "16546-1HC2A",
+        "16546-1HK0A"
+      ],
+      "specs": "Panel filter · 231 × 116 × 33 mm",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "C 2329",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Direct Sunny N17 / Micra K13 air filter"
+        },
+        {
+          "brand": "Nissan Genuine",
+          "mpn": "16546-1HC2A",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.nissan.com.eg/",
+          "notes": "Factory OEM panel filter"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "F 026 400 356",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "Direct replacement"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Nissan",
+          "model": "Sunny N17 / Versa / Micra K13",
+          "years": "2012–2026",
+          "engine": "HR15DE / HR12DE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "16546-1HC2A / C 2329",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Exact Sunny N17 intake"
+        }
+      ]
+    },
+    {
+      "id": "nissan-renault:air-filter-qashqai-kadjar-xtrail",
+      "system": "filters",
+      "category": "air_filter",
+      "photoCategory": "air_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Air Filter (Qashqai J11 / Renault Kadjar / X-Trail T32)",
+      "nameAr": "فلتر هواء موتور (قشقاي J11 / رينو كادجار / إكس تريل)",
+      "position": "Air Cleaner Box",
+      "vgvModels": [
+        "nissan-qashqai-j11",
+        "nissan-x-trail",
+        "renault-kadjar"
+      ],
+      "engineCodes": [
+        "HRA2DDT",
+        "H5Ft",
+        "MR20DE"
+      ],
+      "oemNumbers": [
+        "16546-4BA1A",
+        "16546-4BA1B"
+      ],
+      "specs": "CMF-CD panel filter · 252 × 172 × 30 mm · Exact 1:1 fit across Qashqai J11, X-Trail T32 & Renault Kadjar!",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "C 25 040",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Exact 16546-4BA1A air filter"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "F 026 400 471",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "Direct replacement"
+        },
+        {
+          "brand": "PURFLUX",
+          "mpn": "A1626",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.sogefifilterdivision.com/",
+          "notes": "Original Renault/Nissan supplier"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Nissan",
+          "model": "Qashqai J11 · X-Trail T32",
+          "years": "2014–2021",
+          "engine": "1.2T / 2.0",
+          "region": "Japanese_Korean",
+          "sharedNumber": "16546-4BA1A / C 25 040",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Shared CMF-CD air box"
+        },
+        {
+          "brand": "Renault",
+          "model": "Kadjar · Koleos II",
+          "years": "2016–2023",
+          "engine": "1.2 TCe / 2.5",
+          "region": "European",
+          "sharedNumber": "16546-4BA1A / C 25 040",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Exact CMF-CD sister SUV"
+        }
+      ]
+    },
+    {
+      "id": "nissan-renault:cabin-filter-qashqai-kadjar-27277",
+      "system": "filters",
+      "category": "cabin_filter",
+      "photoCategory": "cabin_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Cabin A/C Filter (Qashqai J11 / Renault Kadjar / X-Trail T32)",
+      "nameAr": "فلتر تكييف (قشقاي J11 / كادجار / إكس تريل)",
+      "position": "Footwell HVAC Slot",
+      "vgvModels": [
+        "nissan-qashqai-j11",
+        "nissan-x-trail",
+        "renault-kadjar"
+      ],
+      "engineCodes": [
+        "All"
+      ],
+      "oemNumbers": [
+        "27277-4BU0A",
+        "27277-4BA0A"
+      ],
+      "specs": "CMF-CD cabin filter · 250 × 180 × 35 mm",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "CUK 25 012",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Activated carbon CMF-CD cabin filter"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "1 987 435 554",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "Direct replacement"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Nissan",
+          "model": "Qashqai J11 · X-Trail T32",
+          "years": "2014–2021",
+          "engine": "All trims",
+          "region": "Japanese_Korean",
+          "sharedNumber": "27277-4BU0A / CUK 25 012",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Shared CMF-CD HVAC"
+        },
+        {
+          "brand": "Renault",
+          "model": "Kadjar",
+          "years": "2016–2023",
+          "engine": "All trims",
+          "region": "European",
+          "sharedNumber": "27277-4BU0A / CUK 25 012",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Exact sister HVAC"
+        }
+      ]
+    },
+    {
+      "id": "nissan-renault:spark-plug-hr-h4m-lzkar6ap11",
+      "system": "ignition",
+      "category": "spark_plug",
+      "photoCategory": "spark_plug",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Laser Platinum Spark Plugs (Nissan HR15/HR16 & Renault H4M — Set of 4)",
+      "nameAr": "بوجيهات ليزر بلاتينيوم (صني N17 / سنترا / تيدا / قشقاي / رينو فلوانس وميجان وداستر H4M)",
+      "position": "Cylinder Head (4 pcs)",
+      "vgvModels": [
+        "nissan-sunny-n17",
+        "nissan-sentra-b17",
+        "nissan-tiida-c11",
+        "nissan-qashqai-j10",
+        "nissan-juke",
+        "renault-duster",
+        "renault-fluence",
+        "renault-megane-mk4"
+      ],
+      "engineCodes": [
+        "HR15DE",
+        "HR16DE",
+        "H4M",
+        "MR20DE"
+      ],
+      "oemNumbers": [
+        "22401-ED815",
+        "22401-CK81B",
+        "22401-8760R"
+      ],
+      "specs": "M12x1.25 · 26.5mm long-reach · 14mm hex · Gap 1.1mm (note: intake manifold removal required on Sunny/Sentra/H4M)",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "NGK",
+          "mpn": "LZKAR6AP-11",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ngkntk.com/part-finder/",
+          "notes": "Factory OE Laser Platinum spark plug for HR15/HR16/H4M"
+        },
+        {
+          "brand": "NGK",
+          "mpn": "PLZKAR6A-11",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ngkntk.com/part-finder/",
+          "notes": "Long-life Double Platinum equivalent"
+        },
+        {
+          "brand": "DENSO",
+          "mpn": "FXE20HR11",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/",
+          "notes": "Iridium long-life alternative"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Nissan",
+          "model": "Sunny N17 · Sentra B17 · Tiida · Qashqai J10 · Juke F15",
+          "years": "2006–2026",
+          "engine": "HR15DE / HR16DE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "NGK LZKAR6AP-11",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ngkntk.com/part-finder/",
+          "notes": "Universal Nissan HR spark plug"
+        },
+        {
+          "brand": "Renault",
+          "model": "Fluence · Megane Mk4 (1.6) · Duster (H4M)",
+          "years": "2014–2026",
+          "engine": "H4M 1.6",
+          "region": "European",
+          "sharedNumber": "NGK LZKAR6AP-11",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ngkntk.com/part-finder/",
+          "notes": "Exact Nissan-Renault H4M spark plug"
+        }
+      ]
+    },
+    {
+      "id": "nissan-renault:ignition-coil-hr-h4m-22448",
+      "system": "ignition",
+      "category": "ignition_coil",
+      "photoCategory": "ignition_coil",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Ignition Coil Pack (Nissan Sunny N17 / Sentra / Tiida & Renault H4M / K4M)",
+      "nameAr": "موبينة إشعال (صني N17 / سنترا / تيدا / رينو لوجان وداستر)",
+      "position": "Cylinder Head (4 pcs)",
+      "vgvModels": [
+        "nissan-sunny-n17",
+        "nissan-sentra-b17",
+        "nissan-tiida-c11",
+        "nissan-qashqai-j10",
+        "nissan-juke",
+        "renault-duster",
+        "renault-fluence",
+        "renault-megane-mk4",
+        "renault-logan",
+        "renault-sandero-stepway",
+        "renault-duster"
+      ],
+      "engineCodes": [
+        "HR15DE",
+        "HR16DE",
+        "H4M",
+        "K4M"
+      ],
+      "oemNumbers": [
+        "22448-1KT0A",
+        "22448-ED000",
+        "7700875000",
+        "8200568671"
+      ],
+      "specs": "Verify engine: HR15/HR16/H4M uses 22448-1KT0A (3-pin) · Renault K4M 16V uses 7700875000 / Valeo 245104 (2-pin)",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "Nissan Genuine",
+          "mpn": "22448-1KT0A",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.nissan.com.eg/",
+          "notes": "OE coil for Sunny N17 / Sentra / Juke / Qashqai / Renault H4M"
+        },
+        {
+          "brand": "VALEO",
+          "mpn": "245104",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.valeoservice.com/",
+          "notes": "Factory French OE coil for Renault K4M 16V (7700875000)"
+        },
+        {
+          "brand": "NGK",
+          "mpn": "U5081",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ngkntk.com/part-finder/",
+          "notes": "OE-grade HR-series coil"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Nissan",
+          "model": "Sunny N17 · Sentra B17 · Tiida · Juke",
+          "years": "2006–2026",
+          "engine": "HR15DE / HR16DE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "22448-1KT0A",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.nissan.com.eg/",
+          "notes": "Shared HR coil"
+        },
+        {
+          "brand": "Renault",
+          "model": "Logan · Sandero · Duster · Fluence · Megane",
+          "years": "2009–2026",
+          "engine": "K4M / H4M",
+          "region": "European",
+          "sharedNumber": "7700875000 / 22448-1KT0A",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.renault.com.eg/",
+          "notes": "Alliance ignition coils"
+        }
+      ]
+    },
+    {
+      "id": "nissan-renault:brake-pads-front-sunny-n17",
+      "system": "brakes",
+      "category": "brake_pad",
+      "photoCategory": "brake_pad",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Brake Pads (Nissan Sunny N17)",
+      "nameAr": "تيل فرامل أمامي (نيسان صني N17)",
+      "position": "Front Axle",
+      "vgvModels": [
+        "nissan-sunny-n17"
+      ],
+      "engineCodes": [
+        "HR15DE"
+      ],
+      "oemNumbers": [
+        "D1060-1HL0B",
+        "D1060-1HM0A"
+      ],
+      "specs": "Front disc brake pads · Egypt #1 high-turnover brake pad!",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "SANGSIN Hi-Q",
+          "mpn": "SP1599",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.e-sangsin.com/",
+          "notes": "Egypt favorite low-dust quiet pad for Sunny N17"
+        },
+        {
+          "brand": "TRW",
+          "mpn": "GDB3575",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.trwaftermarket.com/",
+          "notes": "European OE-grade front brake pads"
+        },
+        {
+          "brand": "Nissan Genuine",
+          "mpn": "D1060-1HL0B",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.nissan.com.eg/",
+          "notes": "Factory OEM Sunny N17 pads"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Nissan",
+          "model": "Sunny N17 / Micra K13 / Versa",
+          "years": "2012–2026",
+          "engine": "HR15DE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "D1060-1HL0B / Sangsin SP1599",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.e-sangsin.com/",
+          "notes": "Exact Sunny N17 front caliper"
+        }
+      ]
+    },
+    {
+      "id": "nissan-renault:brake-pads-front-qashqai-kadjar-xtrail",
+      "system": "brakes",
+      "category": "brake_pad",
+      "photoCategory": "brake_pad",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Brake Pads (Qashqai J11 / Renault Kadjar / X-Trail T32)",
+      "nameAr": "تيل فرامل أمامي (قشقاي J11 / كادجار / إكس تريل)",
+      "position": "Front Axle",
+      "vgvModels": [
+        "nissan-qashqai-j11",
+        "nissan-x-trail",
+        "renault-kadjar"
+      ],
+      "engineCodes": [
+        "HRA2DDT",
+        "H5Ft",
+        "MR20DE"
+      ],
+      "oemNumbers": [
+        "41060-4EA0A",
+        "D1060-4EA0A"
+      ],
+      "specs": "Exact CMF-CD front brake pad set shared between Nissan Qashqai J11, X-Trail T32 & Renault Kadjar!",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "TRW",
+          "mpn": "GDB3601",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.trwaftermarket.com/",
+          "notes": "Verified CMF-CD front brake pad"
+        },
+        {
+          "brand": "BREMBO",
+          "mpn": "P 56 099",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.bremboparts.com/",
+          "notes": "ECE R90 low-dust pad"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Nissan",
+          "model": "Qashqai J11 · X-Trail T32",
+          "years": "2014–2021",
+          "engine": "All trims",
+          "region": "Japanese_Korean",
+          "sharedNumber": "41060-4EA0A / TRW GDB3601",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.trwaftermarket.com/",
+          "notes": "Shared CMF-CD caliper"
+        },
+        {
+          "brand": "Renault",
+          "model": "Kadjar · Koleos II",
+          "years": "2016–2023",
+          "engine": "All trims",
+          "region": "European",
+          "sharedNumber": "TRW GDB3601",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.trwaftermarket.com/",
+          "notes": "Exact CMF-CD sister SUV"
+        }
+      ]
+    },
+    {
+      "id": "nissan-renault:brake-pads-front-logan-sandero-duster",
+      "system": "brakes",
+      "category": "brake_pad",
+      "photoCategory": "brake_pad",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Brake Pads (Renault Logan / Sandero / Stepway / Duster)",
+      "nameAr": "تيل فرامل أمامي (رينو لوجان / سانديرو / ستيب واي / داستر)",
+      "position": "Front Axle",
+      "vgvModels": [
+        "renault-logan",
+        "renault-sandero-stepway",
+        "renault-duster"
+      ],
+      "engineCodes": [
+        "K7M",
+        "K4M",
+        "H4M"
+      ],
+      "oemNumbers": [
+        "41060-8481R",
+        "7701208265"
+      ],
+      "specs": "TRW Lucas caliper system · Check Logan Mk1/Mk2 (TRW GDB1332) vs Duster (GDB1789)",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "TRW",
+          "mpn": "GDB1332",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.trwaftermarket.com/",
+          "notes": "Original TRW caliper pad for Logan & Sandero"
+        },
+        {
+          "brand": "TRW",
+          "mpn": "GDB1789",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.trwaftermarket.com/",
+          "notes": "For Renault Duster & Stepway larger disc"
+        },
+        {
+          "brand": "BREMBO",
+          "mpn": "P 68 033",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.bremboparts.com/",
+          "notes": "Direct Logan/Sandero replacement"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Renault",
+          "model": "Logan · Sandero · Stepway · Duster",
+          "years": "2009–2024",
+          "engine": "1.6 K7M / K4M / H4M",
+          "region": "European",
+          "sharedNumber": "TRW GDB1332 / GDB1789",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.trwaftermarket.com/",
+          "notes": "Shared B0 braking system"
+        }
+      ]
+    },
+    {
+      "id": "nissan-renault:timing-belt-kit-renault-k4m",
+      "system": "engine",
+      "category": "belt",
+      "photoCategory": "belt",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Timing Belt Kit (Renault K4M 1.6 16V — Logan / Sandero / Duster / Fluence)",
+      "nameAr": "طقم سير كاتينة كامل (رينو 16 صباب K4M — لوجان / سانديرو / داستر / فلوانس)",
+      "position": "Engine Timing Cover",
+      "vgvModels": [
+        "renault-logan",
+        "renault-sandero-stepway",
+        "renault-duster",
+        "renault-fluence"
+      ],
+      "engineCodes": [
+        "K4M"
+      ],
+      "oemNumbers": [
+        "7701477023",
+        "130C17529R"
+      ],
+      "specs": "132 teeth × 27mm belt + tensioner + idler + crank bolt · Replace every 60,000 km with water pump!",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "GATES",
+          "mpn": "K015671XS",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.gates.com/",
+          "notes": "Complete PowerGrip timing belt kit for K4M 16V"
+        },
+        {
+          "brand": "Renault Genuine",
+          "mpn": "130C17529R",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.renault.com.eg/",
+          "notes": "Factory OEM timing kit"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Renault",
+          "model": "Logan 16V · Sandero 16V · Duster 16V · Fluence · Megane K4M",
+          "years": "2009–2023",
+          "engine": "K4M 1.6 16V",
+          "region": "European",
+          "sharedNumber": "Gates K015671XS",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.gates.com/",
+          "notes": "Universal K4M timing belt kit"
+        }
+      ]
+    },
+    {
+      "id": "nissan-renault:water-pump-hr-h4m-21010-ed025",
+      "system": "cooling_ac",
+      "category": "water_pump",
+      "photoCategory": "water_pump",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Water Pump (Nissan Sunny N17 / Sentra / Tiida & Renault H4M)",
+      "nameAr": "طرمبة مياه (صني N17 / سنترا / تيدا / جوك / رينو H4M)",
+      "position": "Engine Block Side",
+      "vgvModels": [
+        "nissan-sunny-n17",
+        "nissan-sentra-b17",
+        "nissan-tiida-c11",
+        "nissan-qashqai-j10",
+        "nissan-juke",
+        "renault-duster",
+        "renault-fluence",
+        "renault-megane-mk4"
+      ],
+      "engineCodes": [
+        "HR15DE",
+        "HR16DE",
+        "H4M"
+      ],
+      "oemNumbers": [
+        "21010-ED025",
+        "21010-1KT0A"
+      ],
+      "specs": "Belt-driven aluminum water pump with metal gasket · Shared directly between Nissan HR & Renault H4M!",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "AISIN",
+          "mpn": "WPN-115",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.aisinaftermarket.com/",
+          "notes": "Japanese OE-grade aluminum water pump"
+        },
+        {
+          "brand": "GMB",
+          "mpn": "GWN-95A",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.gmb.jp/",
+          "notes": "Direct replacement"
+        },
+        {
+          "brand": "Nissan Genuine",
+          "mpn": "21010-ED025",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.nissan.com.eg/",
+          "notes": "Factory OEM water pump"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Nissan",
+          "model": "Sunny N17 · Sentra B17 · Tiida · Qashqai 1.6 · Juke",
+          "years": "2006–2026",
+          "engine": "HR15DE / HR16DE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "21010-ED025",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.nissan.com.eg/",
+          "notes": "Exact HR-series pump"
+        },
+        {
+          "brand": "Renault",
+          "model": "Fluence · Megane Mk4 (1.6) · Duster (H4M)",
+          "years": "2014–2026",
+          "engine": "H4M 1.6",
+          "region": "European",
+          "sharedNumber": "21010-ED025",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.renault.com.eg/",
+          "notes": "Exact Nissan-Renault shared pump"
+        }
+      ]
+    },
+    {
+      "id": "nissan-renault:transmission-fluid-nissan-ns3-cvt",
+      "system": "drivetrain",
+      "category": "transmission_fluid",
+      "photoCategory": "transmission_fluid",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "CVT & Automatic Transmission Fluid (Nissan NS-3 CVT · Matic-D · Renault DP2)",
+      "nameAr": "زيت فتيس (نيسان CVT NS-3 لسنترا وقشقاي وميجان · Matic-D لصني)",
+      "position": "Gearbox",
+      "vgvModels": [
+        "nissan-sunny-n16",
+        "nissan-sunny-n17",
+        "nissan-sentra-b17",
+        "nissan-tiida-c11",
+        "nissan-qashqai-j10",
+        "nissan-qashqai-j11",
+        "nissan-qashqai-j12",
+        "nissan-juke",
+        "nissan-x-trail",
+        "renault-logan",
+        "renault-sandero-stepway",
+        "renault-duster",
+        "renault-fluence",
+        "renault-megane-mk4",
+        "renault-kadjar",
+        "renault-austral-arkana"
+      ],
+      "engineCodes": [
+        "JF015E",
+        "JF016E",
+        "RE4F03B",
+        "DP2"
+      ],
+      "oemNumbers": [
+        "KE909-99943",
+        "999MP-NS300P"
+      ],
+      "specs": "CRITICAL: Sentra B17, Qashqai J11/J12, Juke, Megane 1.6 CVT & Duster H4M CVT MUST use Nissan NS-3 (change every 40,000 km in Egypt!) · Sunny N17 4AT uses Matic-D!",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "Nissan Genuine",
+          "mpn": "NS-3 CVT Fluid (KE909-99943)",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.nissan.com.eg/",
+          "notes": "Mandatory for Sentra / Qashqai / Renault H4M Xtronic CVT"
+        },
+        {
+          "brand": "Nissan Genuine",
+          "mpn": "Matic-D ATF",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.nissan.com.eg/",
+          "notes": "For Sunny N16 & N17 4-speed automatic"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Nissan",
+          "model": "Sentra B17 · Qashqai J11/J12 · Juke · X-Trail",
+          "years": "2014–2026",
+          "engine": "Xtronic CVT",
+          "region": "Japanese_Korean",
+          "sharedNumber": "Nissan NS-3 CVT",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.nissan.com.eg/",
+          "notes": "Exact CVT fluid"
+        },
+        {
+          "brand": "Renault",
+          "model": "Fluence · Megane Mk4 · Duster (H4M CVT) · Austral",
+          "years": "2014–2026",
+          "engine": "Xtronic CVT",
+          "region": "European",
+          "sharedNumber": "Nissan NS-3 CVT",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.renault.com.eg/",
+          "notes": "Exact alliance CVT fluid"
+        }
+      ]
+    },
+    {
+      "id": "nissan-renault:air-filter-sunny-n16-c2964",
+      "system": "filters",
+      "category": "air_filter",
+      "photoCategory": "air_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Air Filter (Nissan Sunny N16 — QG15DE / QG16DE)",
+      "nameAr": "فلتر هواء موتور (نيسان صني N16 الشكل القديم)",
+      "position": "Air Filter Box",
+      "vgvModels": [
+        "nissan-sunny-n16"
+      ],
+      "engineCodes": [
+        "QG15DE",
+        "QG16DE"
+      ],
+      "oemNumbers": [
+        "16546-V0100",
+        "16546-0Z000"
+      ],
+      "specs": "Panel air filter for classic Egyptian Nissan Sunny N16 (2000–2013)",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "C 2964",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Direct aftermarket replacement for Sunny N16 / Almera"
+        },
+        {
+          "brand": "Nissan Genuine",
+          "mpn": "16546-V0100",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.nissan.com.eg/",
+          "notes": "Classic Nissan QG-series panel air filter"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Nissan",
+          "model": "Sunny N16 / Almera / Sentra B15",
+          "years": "2000–2013",
+          "engine": "QG15DE / QG16DE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "16546-V0100 / MANN C 2964",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Classic Nissan panel air filter"
+        }
+      ]
+    },
+    {
+      "id": "nissan-renault:spark-plug-tce13-ilkar7q7",
+      "system": "ignition",
+      "category": "spark_plug",
+      "photoCategory": "spark_plug",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Laser Iridium Spark Plugs (1.3 TCe Turbo — Qashqai J12 / Austral / Arkana / Megane 1.3T)",
+      "nameAr": "طقم بوجيهات ليزر إيريديوم (محرك 1.3 تيربو — قشقاي J12 / رينو أوسترال / ميجان 1.3T)",
+      "position": "Cylinder Head (4 pcs)",
+      "vgvModels": [
+        "nissan-qashqai-j12",
+        "renault-austral-arkana",
+        "renault-megane-mk4",
+        "renault-duster"
+      ],
+      "engineCodes": [
+        "HR13DDT",
+        "H5H"
+      ],
+      "oemNumbers": [
+        "22401-00Q0P",
+        "22401-6177R"
+      ],
+      "specs": "NGK Laser Iridium ILKAR7Q7 (Stock No. 90391) · Co-developed Alliance + Mercedes-Benz 1.3T direct-injection spark plug!",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "NGK",
+          "mpn": "ILKAR7Q7 (90391)",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ngkntk.com/part-finder/",
+          "notes": "Exact OE laser iridium plug for 1.3 TCe / HR13DDT"
+        },
+        {
+          "brand": "Nissan / Renault Genuine",
+          "mpn": "22401-00Q0P",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.nissan.com.eg/",
+          "notes": "Factory 1.3T spark plug"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Nissan",
+          "model": "Qashqai J12 (1.3 DIG-T)",
+          "years": "2022–2026",
+          "engine": "HR13DDT 1.3T",
+          "region": "Japanese_Korean",
+          "sharedNumber": "NGK ILKAR7Q7 / 22401-00Q0P",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ngkntk.com/part-finder/",
+          "notes": "Exact factory plug"
+        },
+        {
+          "brand": "Renault",
+          "model": "Austral · Arkana · Megane Mk4 (1.3 TCe) · Duster (1.3 TCe)",
+          "years": "2020–2026",
+          "engine": "H5H 1.3 TCe",
+          "region": "European",
+          "sharedNumber": "NGK ILKAR7Q7",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ngkntk.com/part-finder/",
+          "notes": "Exact alliance 1.3T plug"
+        },
+        {
+          "brand": "Mercedes-Benz",
+          "model": "A200 / CLA200 / GLA200 (1.3T)",
+          "years": "2019–2025",
+          "engine": "M282 1.3T",
+          "region": "European",
+          "sharedNumber": "NGK ILKAR7Q7",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ngkntk.com/part-finder/",
+          "notes": "Co-developed Mercedes-Renault-Nissan 1.3T engine!"
+        }
+      ]
+    },
+    {
+      "id": "nissan-renault:wheel-bearing-front-sunny-n17-40210",
+      "system": "suspension_steering",
+      "category": "wheel_bearing",
+      "photoCategory": "wheel_bearing",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Wheel Bearing (Nissan Sunny N17)",
+      "nameAr": "رمان بلي عجل أمامي (نيسان صني N17 الشكل الجديد)",
+      "position": "Front Knuckle",
+      "vgvModels": [
+        "nissan-sunny-n17"
+      ],
+      "engineCodes": [
+        "HR15DE"
+      ],
+      "oemNumbers": [
+        "40210-1HA9D",
+        "40210-1HA1A"
+      ],
+      "specs": "Front press-in wheel bearing with magnetic ABS encoder ring · 37mm × 72mm × 37mm",
+      "warnings": "Always align the magnetic ABS encoder side toward the wheel speed sensor when pressing.",
+      "replacements": [
+        {
+          "brand": "Nissan Genuine",
+          "mpn": "40210-1HA9D",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.nissan.com.eg/",
+          "notes": "Factory N17 front bearing with ABS ring"
+        },
+        {
+          "brand": "SKF",
+          "mpn": "Verify VKBA by VIN (37×72×37mm ABS)",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://vehicleaftermarket.skf.com/",
+          "notes": "Confirm ABS magnetic side during pressing!"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Nissan",
+          "model": "Sunny N17 / Versa / Micra K13",
+          "years": "2012–2026",
+          "engine": "HR15DE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "40210-1HA9D",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.nissan.com.eg/",
+          "notes": "Shared V-platform front knuckle"
+        }
+      ]
+    },
+    {
+      "id": "nissan-renault:battery-12v-nissan-renault",
+      "system": "electrical",
+      "category": "battery",
+      "photoCategory": "battery",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "12V Starter Battery (55Ah–70Ah DIN / EFB — All Nissan & Renault)",
+      "nameAr": "بطارية 12 فولت (55–70 أمبير — جميع سيارات نيسان ورينو)",
+      "position": "Engine Bay",
+      "vgvModels": [
+        "nissan-sunny-n16",
+        "nissan-sunny-n17",
+        "nissan-sentra-b17",
+        "nissan-tiida-c11",
+        "nissan-qashqai-j10",
+        "nissan-qashqai-j11",
+        "nissan-qashqai-j12",
+        "nissan-juke",
+        "nissan-x-trail",
+        "renault-logan",
+        "renault-sandero-stepway",
+        "renault-duster",
+        "renault-fluence",
+        "renault-megane-mk4",
+        "renault-kadjar",
+        "renault-austral-arkana"
+      ],
+      "engineCodes": [
+        "All"
+      ],
+      "oemNumbers": [
+        "DIN55 / DIN60 / EFB N70"
+      ],
+      "specs": "Sunny N16/N17 & Sentra: 55–60Ah · Logan/Sandero/Duster/Megane: DIN60 (VARTA D24) · Qashqai J11/J12 & Austral Start-Stop: 70Ah EFB (VARTA N70)",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "VARTA",
+          "mpn": "Blue Dynamic D24 (60Ah)",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Standard DIN60 for Logan/Duster/Sentra/Megane"
+        },
+        {
+          "brand": "VARTA",
+          "mpn": "Silver Dynamic EFB N70 (70Ah)",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Start-Stop EFB for Qashqai J11/J12 & Austral"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "Elantra / Tucson",
+          "years": "2014–2026",
+          "engine": "All trims",
+          "region": "Japanese_Korean",
+          "sharedNumber": "VARTA D24 / N70",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Cross-family DIN battery"
+        },
+        {
+          "brand": "Volkswagen",
+          "model": "Golf / Tiguan / Skoda Octavia",
+          "years": "2014–2026",
+          "engine": "All trims",
+          "region": "European",
+          "sharedNumber": "VARTA EFB N70",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Cross-family EFB battery"
+        }
+      ]
+    }
+  ],
+  "discrepancies": []
+}

@@ -1,0 +1,2733 @@
+{
+  "family": {
+    "id": "chery-jetour",
+    "slug": "chery-jetour",
+    "brand": "Chery",
+    "brands": [
+      "Chery",
+      "Jetour",
+      "OMODA",
+      "EXEED"
+    ],
+    "nameEn": "Chery, Jetour & OMODA (GB Auto)",
+    "nameAr": "عائلة شيري وجيتور وأومودا (غبور)",
+    "parentCompany": "Chery Holding Group (GB Auto & Kasrawy Egypt)",
+    "descriptionEn": "Complete Egypt master database covering 19 models from Speranza A113/A516/Tiggo (2006) through Chery Arrizo 5/6/8, Tiggo 3/4/7/8 Pro Max, Jetour X70/X90/Dashing/T2 & OMODA C5 (2026), directly linked to Toyota (CUK 1919 & RAV4), VGV (NGK BKR6E) & VAG.",
+    "descriptionAr": "قاعدة البيانات الشاملة لمجموعة شيري وجيتور وأومودا في مصر (19 موديل من اسبيرانزا 2006 حتى أريزو 5/6/8 وتيجو 3/4/7/8 برو ماكس وجيتور X70/داشينج/T2 وأومودا C5 حتى 2026) متصلة مباشرة بعائلة تويوتا و VGV وفولكس فاجن.",
+    "updatedAt": "2026-12-19",
+    "stats": {
+      "models": 19,
+      "partGroups": 19,
+      "replacements": 45,
+      "uniqueDonors": 35,
+      "donorsByRegion": {
+        "Chinese": 27,
+        "Japanese_Korean": 5,
+        "European": 3
+      },
+      "systems": 10,
+      "vehiclePhotos": 11,
+      "partCategoryPhotos": 14
+    }
+  },
+  "systems": [
+    {
+      "id": "filters",
+      "nameEn": "Filters",
+      "nameAr": "الفلاتر"
+    },
+    {
+      "id": "ignition",
+      "nameEn": "Ignition & Spark",
+      "nameAr": "البوجيهات والإشعال"
+    },
+    {
+      "id": "brakes",
+      "nameEn": "Brakes",
+      "nameAr": "الفرامل"
+    },
+    {
+      "id": "engine",
+      "nameEn": "Engine & Belts",
+      "nameAr": "المحرك والسيور"
+    },
+    {
+      "id": "cooling_ac",
+      "nameEn": "Cooling & A/C",
+      "nameAr": "التبريد والتكييف"
+    },
+    {
+      "id": "suspension_steering",
+      "nameEn": "Suspension & Steering",
+      "nameAr": "العفشة والدركسيون"
+    },
+    {
+      "id": "fuel_exhaust",
+      "nameEn": "Fuel & Exhaust",
+      "nameAr": "الوقود والشكمان"
+    },
+    {
+      "id": "drivetrain",
+      "nameEn": "Drivetrain & Gearbox",
+      "nameAr": "الفتيس والدبرياج"
+    },
+    {
+      "id": "electrical",
+      "nameEn": "Electrical & Sensors",
+      "nameAr": "الكهرباء والحساسات"
+    },
+    {
+      "id": "body_wheels_fluids",
+      "nameEn": "Fluids & Service Specs",
+      "nameAr": "الزيوت ومواصفات الصيانة"
+    }
+  ],
+  "models": [
+    {
+      "slug": "speranza-a113",
+      "brand": "Chery",
+      "name": "Speranza A113 (Chery Kimo)",
+      "nameAr": "اسبيرانزا A113",
+      "bodyType": "Hatchback",
+      "bodyTypeAr": "هاتشباك",
+      "years": "2007–2014",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "175/60R14 · 4x100",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Popular budget Egyptian hatchback from the Speranza era; shares ACTECO 480 oil filter family.",
+      "notesAr": "هاتشباك اقتصادية شهيرة من جيل اسبيرانزا في مصر وبتشارك فلاتر محركات أكتيكو.",
+      "engines": [
+        {
+          "models": [
+            "speranza-a113"
+          ],
+          "modelLabel": "Speranza A113 (Chery Kimo)",
+          "code": "SQR473F 1.3 ACTECO",
+          "cc": 1297,
+          "kw": 61,
+          "market": "Egypt",
+          "firstListing": "2007",
+          "notes": "1.3L 16V timing-belt ACTECO engine",
+          "source": "https://chery-eg.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "speranza-a113"
+          ],
+          "modelLabel": "Speranza A113 (Chery Kimo)",
+          "code": "QR513 5-Speed Manual",
+          "maxNm": 130,
+          "limits": "75W-90 GL-4",
+          "source": "https://chery-eg.com/"
+        }
+      ],
+      "stats": {
+        "parts": 6,
+        "replacements": 16,
+        "donors": 14
+      }
+    },
+    {
+      "slug": "speranza-a516",
+      "brand": "Chery",
+      "name": "Speranza A516 (Chery A5)",
+      "nameAr": "اسبيرانزا A516",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2006–2014",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "195/55R15 · 4x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Mass-market Egyptian sedan assembled locally; widely traded on Hatla2ee.",
+      "notesAr": "سيدان منتشرة جداً في سوق المستعمل المصري بمحرك أكتيكو 1.6.",
+      "engines": [
+        {
+          "models": [
+            "speranza-a516"
+          ],
+          "modelLabel": "Speranza A516 (Chery A5)",
+          "code": "SQR481F 1.6 ACTECO",
+          "cc": 1597,
+          "kw": 87,
+          "market": "Egypt",
+          "firstListing": "2006",
+          "notes": "1.6L 16V ACTECO timing-belt engine",
+          "source": "https://chery-eg.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "speranza-a516"
+          ],
+          "modelLabel": "Speranza A516 (Chery A5)",
+          "code": "QR519 5-Speed Manual",
+          "maxNm": 160,
+          "limits": "75W-90 GL-4",
+          "source": "https://chery-eg.com/"
+        }
+      ],
+      "stats": {
+        "parts": 6,
+        "replacements": 14,
+        "donors": 12
+      }
+    },
+    {
+      "slug": "speranza-a620",
+      "brand": "Chery",
+      "name": "Speranza A620 (Chery Eastar)",
+      "nameAr": "اسبيرانزا A620",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان متوسطة",
+      "years": "2007–2013",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "205/55R16 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Mid-size sedan sharing ACTECO 2.0 engine & cooling hardware with early Tiggo.",
+      "notesAr": "سيدان متوسطة بتشارك محرك 2.0 أكتيكو مع اسبيرانزا تيجو.",
+      "engines": [
+        {
+          "models": [
+            "speranza-a620"
+          ],
+          "modelLabel": "Speranza A620 (Chery Eastar)",
+          "code": "SQR484F 2.0 ACTECO",
+          "cc": 1971,
+          "kw": 102,
+          "market": "Egypt",
+          "firstListing": "2007",
+          "notes": "2.0L 16V ACTECO timing-belt engine",
+          "source": "https://chery-eg.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "speranza-a620"
+          ],
+          "modelLabel": "Speranza A620 (Chery Eastar)",
+          "code": "4AT / 5MT",
+          "maxNm": 200,
+          "limits": "Dexron III / SP-III",
+          "source": "https://chery-eg.com/"
+        }
+      ],
+      "stats": {
+        "parts": 6,
+        "replacements": 14,
+        "donors": 12
+      }
+    },
+    {
+      "slug": "speranza-tiggo-t11",
+      "brand": "Chery",
+      "name": "Speranza Tiggo (T11)",
+      "nameAr": "اسبيرانزا تيجو (T11)",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV",
+      "years": "2008–2015",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "215/65R16 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Egypt's pioneering affordable Chinese SUV; built on chassis geometry closely linked to Toyota RAV4 XA20.",
+      "notesAr": "أول SUV صينية تنتشر بقوة في مصر — هيكلها وعفشتها مرتبطين بتصميم تويوتا راف 4 XA20.",
+      "engines": [
+        {
+          "models": [
+            "speranza-tiggo-t11"
+          ],
+          "modelLabel": "Speranza Tiggo (T11)",
+          "code": "SQR481F 1.6 / SQR484F 2.0 ACTECO",
+          "cc": 1597,
+          "kw": 87,
+          "market": "Egypt",
+          "firstListing": "2008",
+          "notes": "1.6L & 2.0L ACTECO (chassis modeled on Toyota RAV4 XA20!)",
+          "source": "https://chery-eg.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "speranza-tiggo-t11"
+          ],
+          "modelLabel": "Speranza Tiggo (T11)",
+          "code": "5MT / CVT",
+          "maxNm": 180,
+          "limits": "75W-90 / CVT fluid",
+          "source": "https://chery-eg.com/"
+        }
+      ],
+      "stats": {
+        "parts": 9,
+        "replacements": 21,
+        "donors": 17
+      }
+    },
+    {
+      "slug": "chery-envy",
+      "brand": "Chery",
+      "name": "Chery Envy (A5 Facelift)",
+      "nameAr": "شيري إنفي",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2014–2019",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "195/55R15 · 4x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Locally assembled GB Auto sedan transition between Speranza A516 and Arrizo 5.",
+      "notesAr": "تجميع محلي من غبور بعد A516 وقبل أريزو 5 — منتشرة جداً في مصر.",
+      "engines": [
+        {
+          "models": [
+            "chery-envy"
+          ],
+          "modelLabel": "Chery Envy (A5 Facelift)",
+          "code": "SQR477F 1.5 ACTECO",
+          "cc": 1497,
+          "kw": 80,
+          "market": "Egypt",
+          "firstListing": "2014",
+          "notes": "1.5L SOHC 16V timing-belt ACTECO",
+          "source": "https://chery-eg.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "chery-envy"
+          ],
+          "modelLabel": "Chery Envy (A5 Facelift)",
+          "code": "QR515 5-Speed Manual",
+          "maxNm": 150,
+          "limits": "75W-90 GL-4",
+          "source": "https://chery-eg.com/"
+        }
+      ],
+      "stats": {
+        "parts": 7,
+        "replacements": 18,
+        "donors": 15
+      }
+    },
+    {
+      "slug": "chery-arrizo-5",
+      "brand": "Chery",
+      "name": "Chery Arrizo 5",
+      "nameAr": "شيري أريزو 5",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2019–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "195/65R15 · 205/55R16 · 5x108",
+      "photo": {
+        "src": "/cars/chery-arrizo-5.jpg",
+        "author": "Kevauto",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:2018_Chery_Arrizo_5,_front_8.3.18.jpg",
+        "sha1": "900adb93501c61faba7a93624dc158ff036ced16"
+      },
+      "status": "active",
+      "notesEn": "GB Auto CKD bestseller in Egypt from 2019 through 2026; listed top-5 on Hatla2ee and ContactCars.",
+      "notesAr": "أكثر سيارات شيري مبيعاً في مصر وتجميع محلي من غبور من 2019 حتى 2026.",
+      "engines": [
+        {
+          "models": [
+            "chery-arrizo-5"
+          ],
+          "modelLabel": "Chery Arrizo 5",
+          "code": "SQRE4G15B / SQRE4G15C 1.5 DVVT",
+          "cc": 1499,
+          "kw": 85,
+          "market": "Egypt",
+          "firstListing": "2019",
+          "notes": "1.5L naturally aspirated timing-chain ACTECO",
+          "source": "https://chery-eg.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "chery-arrizo-5"
+          ],
+          "modelLabel": "Chery Arrizo 5",
+          "code": "QR018CHA CVT / 5MT",
+          "maxNm": 160,
+          "limits": "Chery CVT Fluid (CVT18/CVT19)",
+          "source": "https://chery-eg.com/"
+        }
+      ],
+      "stats": {
+        "parts": 9,
+        "replacements": 22,
+        "donors": 19
+      }
+    },
+    {
+      "slug": "chery-arrizo-6-pro",
+      "brand": "Chery",
+      "name": "Chery Arrizo 6 Pro / GT",
+      "nameAr": "شيري أريزو 6 برو / GT",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2022–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "205/50R17 · 5x108",
+      "photo": {
+        "src": "/cars/chery-arrizo-5.jpg",
+        "author": "Kevauto",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:2018_Chery_Arrizo_5,_front_8.3.18.jpg",
+        "sha1": "900adb93501c61faba7a93624dc158ff036ced16"
+      },
+      "status": "active",
+      "notesEn": "Sporty turbo sedan on the Arrizo platform; shares 1.5T/1.6T powertrains with Tiggo 7 Pro & Jetour Dashing.",
+      "notesAr": "سيدان تيربو من شيري بتشارك نفس محرك 1.5T و 1.6T مع تيجو 7 برو وجيتور داشينج.",
+      "engines": [
+        {
+          "models": [
+            "chery-arrizo-6-pro"
+          ],
+          "modelLabel": "Chery Arrizo 6 Pro / GT",
+          "code": "SQRE4T15C 1.5T ACTECO",
+          "cc": 1498,
+          "kw": 115,
+          "market": "Egypt",
+          "firstListing": "2022",
+          "notes": "1.5T turbo shared with Tiggo 7 Pro & Jetour X70",
+          "source": "https://chery-eg.com/"
+        },
+        {
+          "models": [
+            "chery-arrizo-6-pro"
+          ],
+          "modelLabel": "Chery Arrizo 6 Pro / GT",
+          "code": "SQRF4J16 1.6T Kunpeng GDI",
+          "cc": 1598,
+          "kw": 145,
+          "market": "Egypt",
+          "firstListing": "2022",
+          "notes": "1.6T GDI in Arrizo 6 GT (2026–2027)",
+          "source": "https://chery-eg.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "chery-arrizo-6-pro"
+          ],
+          "modelLabel": "Chery Arrizo 6 Pro / GT",
+          "code": "CVT25 / 7DCT300",
+          "maxNm": 290,
+          "limits": "CVT25 fluid / 7DCT wet clutch fluid",
+          "source": "https://chery-eg.com/"
+        }
+      ],
+      "stats": {
+        "parts": 9,
+        "replacements": 22,
+        "donors": 19
+      }
+    },
+    {
+      "slug": "chery-arrizo-8",
+      "brand": "Chery",
+      "name": "Chery Arrizo 8",
+      "nameAr": "شيري أريزو 8",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان متوسطة",
+      "years": "2025–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "225/45R18 · 5x108",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Flagship Chery executive sedan in Egypt (2025–2026 ContactCars lineup).",
+      "notesAr": "السيدان الفاخرة الجديدة من شيري في مصر بمحرك 1.6 تيربو كونبنج.",
+      "engines": [
+        {
+          "models": [
+            "chery-arrizo-8"
+          ],
+          "modelLabel": "Chery Arrizo 8",
+          "code": "SQRF4J16 1.6T Kunpeng GDI",
+          "cc": 1598,
+          "kw": 145,
+          "market": "Egypt",
+          "firstListing": "2025",
+          "notes": "1.6T GDI shared with Tiggo 8 Pro, Jetour Dashing & OMODA C5",
+          "source": "https://chery-eg.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "chery-arrizo-8"
+          ],
+          "modelLabel": "Chery Arrizo 8",
+          "code": "7DCT300 7-Speed Wet DCT",
+          "maxNm": 300,
+          "limits": "Wet DCT Fluid",
+          "source": "https://chery-eg.com/"
+        }
+      ],
+      "stats": {
+        "parts": 6,
+        "replacements": 14,
+        "donors": 14
+      }
+    },
+    {
+      "slug": "chery-tiggo-3",
+      "brand": "Chery",
+      "name": "Chery Tiggo 3",
+      "nameAr": "شيري تيجو 3",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV",
+      "years": "2016–2024",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "215/60R17 · 5x114.3",
+      "photo": {
+        "src": "/cars/chery-tiggo-7.jpg",
+        "author": "Throwawayacc222",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:2024_Chery_Tiggo7_Pro_Max_white_front.jpg",
+        "sha1": "99fc4c2eda6cc2b310bd55462ab270c8a357d4ae"
+      },
+      "status": "active",
+      "notesEn": "Long-running GB Auto CKD SUV evolved directly from Tiggo T11; shares cabin/chassis heritage with Toyota RAV4.",
+      "notesAr": "SUV تجميع محلي من غبور 2016–2024 مطورة من تيجو T11 ومنتشرة في كل شوارع مصر.",
+      "engines": [
+        {
+          "models": [
+            "chery-tiggo-3"
+          ],
+          "modelLabel": "Chery Tiggo 3",
+          "code": "SQRE4G16 1.6 DVVT",
+          "cc": 1598,
+          "kw": 93,
+          "market": "Egypt",
+          "firstListing": "2016",
+          "notes": "1.6L DVVT timing-chain engine (GB Auto Egypt CKD)",
+          "source": "https://chery-eg.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "chery-tiggo-3"
+          ],
+          "modelLabel": "Chery Tiggo 3",
+          "code": "QR019CHA CVT",
+          "maxNm": 180,
+          "limits": "Chery CVT Fluid",
+          "source": "https://chery-eg.com/"
+        }
+      ],
+      "stats": {
+        "parts": 9,
+        "replacements": 23,
+        "donors": 19
+      }
+    },
+    {
+      "slug": "chery-tiggo-4-pro",
+      "brand": "Chery",
+      "name": "Chery Tiggo 4 Pro",
+      "nameAr": "شيري تيجو 4 برو",
+      "bodyType": "SUV",
+      "bodyTypeAr": "كروس أوفر",
+      "years": "2022–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "215/60R17 · 215/55R18 · 5x108",
+      "photo": {
+        "src": "/cars/chery-tiggo-7.jpg",
+        "author": "Throwawayacc222",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:2024_Chery_Tiggo7_Pro_Max_white_front.jpg",
+        "sha1": "99fc4c2eda6cc2b310bd55462ab270c8a357d4ae"
+      },
+      "status": "active",
+      "notesEn": "GB Auto compact crossover (locally assembled 2025–2026); shares T1X mechanicals with Tiggo 7 & Arrizo 5.",
+      "notesAr": "كروس أوفر مدمجة من غبور بتشارك المحركات والفلاتر مع أريزو 5 وتيجو 7.",
+      "engines": [
+        {
+          "models": [
+            "chery-tiggo-4-pro"
+          ],
+          "modelLabel": "Chery Tiggo 4 Pro",
+          "code": "SQRE4G15C 1.5 DVVT",
+          "cc": 1499,
+          "kw": 85,
+          "market": "Egypt",
+          "firstListing": "2022",
+          "notes": "1.5L NA shared with Arrizo 5",
+          "source": "https://chery-eg.com/"
+        },
+        {
+          "models": [
+            "chery-tiggo-4-pro"
+          ],
+          "modelLabel": "Chery Tiggo 4 Pro",
+          "code": "SQRE4T15C 1.5T",
+          "cc": 1498,
+          "kw": 108,
+          "market": "Egypt",
+          "firstListing": "2022",
+          "notes": "1.5T turbo shared with Tiggo 7 & Jetour X70",
+          "source": "https://chery-eg.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "chery-tiggo-4-pro"
+          ],
+          "modelLabel": "Chery Tiggo 4 Pro",
+          "code": "CVT18 / CVT25",
+          "maxNm": 210,
+          "limits": "Chery CVT Fluid",
+          "source": "https://chery-eg.com/"
+        }
+      ],
+      "stats": {
+        "parts": 8,
+        "replacements": 20,
+        "donors": 16
+      }
+    },
+    {
+      "slug": "chery-tiggo-7",
+      "brand": "Chery",
+      "name": "Chery Tiggo 7 (CKD)",
+      "nameAr": "شيري تيجو 7",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV",
+      "years": "2019–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "225/60R18 · 5x108",
+      "photo": {
+        "src": "/cars/chery-tiggo-7.jpg",
+        "author": "Throwawayacc222",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:2024_Chery_Tiggo7_Pro_Max_white_front.jpg",
+        "sha1": "99fc4c2eda6cc2b310bd55462ab270c8a357d4ae"
+      },
+      "status": "active",
+      "notesEn": "Locally assembled GB Auto SUV (2019–2026); exact powertrain twin of Jetour X70.",
+      "notesAr": "SUV تجميع محلي من غبور 2019–2026 — نفس محرك 1.5 تيربو الموجود في جيتور X70.",
+      "engines": [
+        {
+          "models": [
+            "chery-tiggo-7"
+          ],
+          "modelLabel": "Chery Tiggo 7 (CKD)",
+          "code": "SQRE4T15B 1.5T ACTECO",
+          "cc": 1498,
+          "kw": 108,
+          "market": "Egypt",
+          "firstListing": "2019",
+          "notes": "1.5T turbo (GB Auto CKD Egypt)",
+          "source": "https://chery-eg.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "chery-tiggo-7"
+          ],
+          "modelLabel": "Chery Tiggo 7 (CKD)",
+          "code": "6DCT250 6-Speed Dry DCT",
+          "maxNm": 250,
+          "limits": "75W GL-4 gear oil",
+          "source": "https://chery-eg.com/"
+        }
+      ],
+      "stats": {
+        "parts": 13,
+        "replacements": 31,
+        "donors": 24
+      }
+    },
+    {
+      "slug": "chery-tiggo-7-pro",
+      "brand": "Chery",
+      "name": "Chery Tiggo 7 Pro / Pro Max",
+      "nameAr": "شيري تيجو 7 برو / برو ماكس",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV",
+      "years": "2021–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "225/60R18 · 5x108",
+      "photo": {
+        "src": "/cars/chery-tiggo-7.jpg",
+        "author": "Throwawayacc222",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:2024_Chery_Tiggo7_Pro_Max_white_front.jpg",
+        "sha1": "99fc4c2eda6cc2b310bd55462ab270c8a357d4ae"
+      },
+      "status": "active",
+      "notesEn": "Flagship compact Chery SUV in Egypt; shares T1X filters & powertrains with Jetour X70 Plus & Dashing.",
+      "notesAr": "تيجو 7 برو وبرو ماكس في مصر — بتشارك فلاتر ومحركات منصة T1X مع جيتور X70 Plus وداشينج.",
+      "engines": [
+        {
+          "models": [
+            "chery-tiggo-7-pro"
+          ],
+          "modelLabel": "Chery Tiggo 7 Pro / Pro Max",
+          "code": "SQRE4T15C 1.5T",
+          "cc": 1498,
+          "kw": 115,
+          "market": "Egypt",
+          "firstListing": "2021",
+          "notes": "1.5T turbo (Tiggo 7 Pro)",
+          "source": "https://chery-eg.com/"
+        },
+        {
+          "models": [
+            "chery-tiggo-7-pro"
+          ],
+          "modelLabel": "Chery Tiggo 7 Pro / Pro Max",
+          "code": "SQRF4J16 1.6T GDI",
+          "cc": 1598,
+          "kw": 145,
+          "market": "Egypt",
+          "firstListing": "2021",
+          "notes": "1.6T GDI (Tiggo 7 Pro Max 2025–2026)",
+          "source": "https://chery-eg.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "chery-tiggo-7-pro"
+          ],
+          "modelLabel": "Chery Tiggo 7 Pro / Pro Max",
+          "code": "CVT25 / 7DCT300",
+          "maxNm": 290,
+          "limits": "CVT25 / 7DCT Wet Fluid",
+          "source": "https://chery-eg.com/"
+        }
+      ],
+      "stats": {
+        "parts": 14,
+        "replacements": 33,
+        "donors": 27
+      }
+    },
+    {
+      "slug": "chery-tiggo-8",
+      "brand": "Chery",
+      "name": "Chery Tiggo 8 / 8 Pro / Pro Max",
+      "nameAr": "شيري تيجو 8 / 8 برو / برو ماكس",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV عائلية 7 راكب",
+      "years": "2020–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "235/55R18 · 235/50R19 · 5x108",
+      "photo": {
+        "src": "/cars/chery-tiggo-7.jpg",
+        "author": "Throwawayacc222",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:2024_Chery_Tiggo7_Pro_Max_white_front.jpg",
+        "sha1": "99fc4c2eda6cc2b310bd55462ab270c8a357d4ae"
+      },
+      "status": "active",
+      "notesEn": "7-seat flagship Chery SUV on T1X platform; mechanical sister of Jetour X70 Plus & X90 Plus.",
+      "notesAr": "SUV عائلية 7 راكب من شيري على منصة T1X — شقيقة جيتور X70 Plus و X90 Plus.",
+      "engines": [
+        {
+          "models": [
+            "chery-tiggo-8"
+          ],
+          "modelLabel": "Chery Tiggo 8 / 8 Pro / Pro Max",
+          "code": "SQRE4T15C 1.5T",
+          "cc": 1498,
+          "kw": 108,
+          "market": "Egypt",
+          "firstListing": "2020",
+          "notes": "1.5T (Tiggo 8 CKD)",
+          "source": "https://chery-eg.com/"
+        },
+        {
+          "models": [
+            "chery-tiggo-8"
+          ],
+          "modelLabel": "Chery Tiggo 8 / 8 Pro / Pro Max",
+          "code": "SQRF4J16 1.6T GDI",
+          "cc": 1598,
+          "kw": 145,
+          "market": "Egypt",
+          "firstListing": "2020",
+          "notes": "1.6T Kunpeng (Tiggo 8 Pro / Pro Max)",
+          "source": "https://chery-eg.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "chery-tiggo-8"
+          ],
+          "modelLabel": "Chery Tiggo 8 / 8 Pro / Pro Max",
+          "code": "6DCT250 / 7DCT300",
+          "maxNm": 290,
+          "limits": "Wet 7DCT fluid on 1.6T",
+          "source": "https://chery-eg.com/"
+        }
+      ],
+      "stats": {
+        "parts": 13,
+        "replacements": 31,
+        "donors": 25
+      }
+    },
+    {
+      "slug": "jetour-x70",
+      "brand": "Jetour",
+      "name": "Jetour X70",
+      "nameAr": "جيتور X70",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV عائلية 7 راكب",
+      "years": "2020–2025",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "235/60R18 · 255/45R20 · 5x108",
+      "photo": {
+        "src": "/cars/jetour-x70.jpg",
+        "author": "Navigator84",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Jetour_X70_01_China_2019-03-14.jpg",
+        "sha1": "67d8683aeaf7e6c745b108ca772adead05418104"
+      },
+      "status": "active",
+      "notesEn": "Popular 7-seat Jetour SUV in Egypt; built on Chery T1X platform and uses Toyota-sized CUK 1919 cabin filter!",
+      "notesAr": "جيتور X70 الـ 7 راكب في مصر — مبنية على منصة شيري T1X وبتستخدم فلتر تكييف نفس مقاس تويوتا كورولا!",
+      "engines": [
+        {
+          "models": [
+            "jetour-x70"
+          ],
+          "modelLabel": "Jetour X70",
+          "code": "SQRE4T15B / SQRE4T15C 1.5T",
+          "cc": 1498,
+          "kw": 108,
+          "market": "Egypt",
+          "firstListing": "2020",
+          "notes": "Chery ACTECO 1.5T turbo",
+          "source": "https://jetouregypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "jetour-x70"
+          ],
+          "modelLabel": "Jetour X70",
+          "code": "8AT Shengrui / 6DCT",
+          "maxNm": 230,
+          "limits": "ATF / 6DCT fluid",
+          "source": "https://jetouregypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 13,
+        "replacements": 32,
+        "donors": 25
+      }
+    },
+    {
+      "slug": "jetour-x70-plus",
+      "brand": "Jetour",
+      "name": "Jetour X70 Plus",
+      "nameAr": "جيتور X70 بلس",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV عائلية 7 راكب",
+      "years": "2022–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "235/55R19 · 255/45R20 · 5x108",
+      "photo": {
+        "src": "/cars/jetour-x70-plus.jpg",
+        "author": "Throwawayacc222",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:2025_Jetour_X70_Plus_1.6T_DCT_Comfort_white_front.jpg",
+        "sha1": "d6cb7bbb8c2fa62ce4132d1c0548c368cb9174aa"
+      },
+      "status": "active",
+      "notesEn": "Upgraded 7-seat Jetour SUV assembled in Egypt; shares ACTECO engines & filters with Chery Tiggo 7/8 Pro.",
+      "notesAr": "جيتور X70 Plus (وتجميع محلي في مصر) — بتشارك محركات وفلاتر شيري تيجو 7 و 8 برو.",
+      "engines": [
+        {
+          "models": [
+            "jetour-x70-plus"
+          ],
+          "modelLabel": "Jetour X70 Plus",
+          "code": "SQRE4T15C 1.5T",
+          "cc": 1498,
+          "kw": 115,
+          "market": "Egypt",
+          "firstListing": "2022",
+          "notes": "Chery 1.5T (Egypt CKD 2025–2026)",
+          "source": "https://jetouregypt.com/"
+        },
+        {
+          "models": [
+            "jetour-x70-plus"
+          ],
+          "modelLabel": "Jetour X70 Plus",
+          "code": "SQRF4J16 1.6T GDI",
+          "cc": 1598,
+          "kw": 145,
+          "market": "Egypt",
+          "firstListing": "2022",
+          "notes": "Chery 1.6T Kunpeng",
+          "source": "https://jetouregypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "jetour-x70-plus"
+          ],
+          "modelLabel": "Jetour X70 Plus",
+          "code": "6DCT / 7DCT300",
+          "maxNm": 290,
+          "limits": "Wet DCT Fluid",
+          "source": "https://jetouregypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 13,
+        "replacements": 32,
+        "donors": 26
+      }
+    },
+    {
+      "slug": "jetour-x90-plus",
+      "brand": "Jetour",
+      "name": "Jetour X90 Plus",
+      "nameAr": "جيتور X90 بلس",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV كبيرة 7 راكب",
+      "years": "2021–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "255/45R20 · 5x108",
+      "photo": {
+        "src": "/cars/jetour-x70-plus.jpg",
+        "author": "Throwawayacc222",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:2025_Jetour_X70_Plus_1.6T_DCT_Comfort_white_front.jpg",
+        "sha1": "d6cb7bbb8c2fa62ce4132d1c0548c368cb9174aa"
+      },
+      "status": "active",
+      "notesEn": "Large 7-seat Jetour SUV sharing Chery 1.6T Kunpeng engine with Tiggo 8 Pro & Dashing.",
+      "notesAr": "SUV كبيرة 7 راكب من جيتور بنفس محرك 1.6T الموجود في تيجو 8 برو وداشينج.",
+      "engines": [
+        {
+          "models": [
+            "jetour-x90-plus"
+          ],
+          "modelLabel": "Jetour X90 Plus",
+          "code": "SQRF4J16 1.6T GDI",
+          "cc": 1598,
+          "kw": 145,
+          "market": "Egypt",
+          "firstListing": "2021",
+          "notes": "Chery 1.6T Kunpeng GDI",
+          "source": "https://jetouregypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "jetour-x90-plus"
+          ],
+          "modelLabel": "Jetour X90 Plus",
+          "code": "7DCT300 7-Speed Wet DCT",
+          "maxNm": 290,
+          "limits": "Wet DCT Fluid",
+          "source": "https://jetouregypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 10,
+        "replacements": 23,
+        "donors": 20
+      }
+    },
+    {
+      "slug": "jetour-dashing",
+      "brand": "Jetour",
+      "name": "Jetour Dashing",
+      "nameAr": "جيتور داشينج",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV رياضية",
+      "years": "2023–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "235/55R19 · 255/45R20 · 5x108",
+      "photo": {
+        "src": "/cars/jetour-dashing.jpg",
+        "author": "Zoerides",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Jetour_Dasheng_001.jpg",
+        "sha1": "0afd0147c19c57c38a6e117c6a967a0512903e20"
+      },
+      "status": "active",
+      "notesEn": "Egypt's hottest sporty Chinese crossover (2023–2026); uses Chery T1X powertrains & MANN C 27 089 / CUK 1919 filters!",
+      "notesAr": "أشهر كروس أوفر رياضية من جيتور في مصر — بتشارك فلاتر ومحركات شيري تيجو 7 برو وتويوتا CUK 1919!",
+      "engines": [
+        {
+          "models": [
+            "jetour-dashing"
+          ],
+          "modelLabel": "Jetour Dashing",
+          "code": "SQRE4T15C 1.5T",
+          "cc": 1498,
+          "kw": 115,
+          "market": "Egypt",
+          "firstListing": "2023",
+          "notes": "Chery 1.5T (Egypt Comfort/Luxury)",
+          "source": "https://jetouregypt.com/"
+        },
+        {
+          "models": [
+            "jetour-dashing"
+          ],
+          "modelLabel": "Jetour Dashing",
+          "code": "SQRF4J16 1.6T GDI",
+          "cc": 1598,
+          "kw": 145,
+          "market": "Egypt",
+          "firstListing": "2023",
+          "notes": "Chery 1.6T Kunpeng (Egypt Luxury 1.6T)",
+          "source": "https://jetouregypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "jetour-dashing"
+          ],
+          "modelLabel": "Jetour Dashing",
+          "code": "6DCT / 7DCT300",
+          "maxNm": 290,
+          "limits": "Wet DCT Fluid",
+          "source": "https://jetouregypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 13,
+        "replacements": 32,
+        "donors": 26
+      }
+    },
+    {
+      "slug": "jetour-t2",
+      "brand": "Jetour",
+      "name": "Jetour T2 (Traveller)",
+      "nameAr": "جيتور T2",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV دفع رباعي",
+      "years": "2024–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "255/60R19 · 255/55R20 · 5x108",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Rugged boxy SUV wildly popular in Egypt (2024–2026 ContactCars & Hatla2ee).",
+      "notesAr": "جيتور T2 الجديدة في مصر بمحرك 1.5T و 2.0T من عائلة كونبنج.",
+      "engines": [
+        {
+          "models": [
+            "jetour-t2"
+          ],
+          "modelLabel": "Jetour T2 (Traveller)",
+          "code": "SQRE4T15C 1.5T",
+          "cc": 1498,
+          "kw": 135,
+          "market": "Egypt",
+          "firstListing": "2024",
+          "notes": "1.5T Egypt FWD trim (2025–2026)",
+          "source": "https://jetouregypt.com/"
+        },
+        {
+          "models": [
+            "jetour-t2"
+          ],
+          "modelLabel": "Jetour T2 (Traveller)",
+          "code": "SQRF4J20 2.0T GDI",
+          "cc": 1998,
+          "kw": 187,
+          "market": "Egypt",
+          "firstListing": "2024",
+          "notes": "2.0T Kunpeng AWD",
+          "source": "https://jetouregypt.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "jetour-t2"
+          ],
+          "modelLabel": "Jetour T2 (Traveller)",
+          "code": "7DCT300 / 8AT",
+          "maxNm": 390,
+          "limits": "Wet DCT / 8AT Fluid",
+          "source": "https://jetouregypt.com/"
+        }
+      ],
+      "stats": {
+        "parts": 7,
+        "replacements": 18,
+        "donors": 17
+      }
+    },
+    {
+      "slug": "omoda-c5",
+      "brand": "OMODA",
+      "name": "OMODA C5 (Omoda 5)",
+      "nameAr": "أومودا C5",
+      "bodyType": "Crossover",
+      "bodyTypeAr": "كروس أوفر",
+      "years": "2024–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "215/55R18 · 5x108",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Chery's global design sub-brand in Egypt sharing exact T1X platform & engines with Tiggo 7 Pro & Jetour Dashing.",
+      "notesAr": "علامة أومودا من شيري في مصر — بتشارك نفس محركات وفلاتر تيجو 7 برو وجيتور داشينج.",
+      "engines": [
+        {
+          "models": [
+            "omoda-c5"
+          ],
+          "modelLabel": "OMODA C5 (Omoda 5)",
+          "code": "SQRE4T15C 1.5T",
+          "cc": 1498,
+          "kw": 115,
+          "market": "Egypt",
+          "firstListing": "2024",
+          "notes": "Chery 1.5T ACTECO",
+          "source": "https://chery-eg.com/"
+        },
+        {
+          "models": [
+            "omoda-c5"
+          ],
+          "modelLabel": "OMODA C5 (Omoda 5)",
+          "code": "SQRF4J16 1.6T GDI",
+          "cc": 1598,
+          "kw": 145,
+          "market": "Egypt",
+          "firstListing": "2024",
+          "notes": "Chery 1.6T Kunpeng",
+          "source": "https://chery-eg.com/"
+        }
+      ],
+      "gearboxes": [
+        {
+          "models": [
+            "omoda-c5"
+          ],
+          "modelLabel": "OMODA C5 (Omoda 5)",
+          "code": "CVT25 / 7DCT300",
+          "maxNm": 290,
+          "limits": "CVT25 / Wet 7DCT Fluid",
+          "source": "https://chery-eg.com/"
+        }
+      ],
+      "stats": {
+        "parts": 13,
+        "replacements": 31,
+        "donors": 25
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "chery-jetour:oil-filter-acteco-480-1012010",
+      "system": "filters",
+      "category": "oil_filter",
+      "photoCategory": "oil_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Oil Filter (Chery ACTECO 1.5 / 1.5T / 1.6)",
+      "nameAr": "فلتر زيت موتور (أريزو 5 / تيجو 3 و 4 و 7 / جيتور X70 وداشينج 1.5T)",
+      "position": "Engine Block",
+      "vgvModels": [
+        "speranza-a113",
+        "chery-envy",
+        "chery-arrizo-5",
+        "chery-arrizo-6-pro",
+        "chery-tiggo-3",
+        "chery-tiggo-4-pro",
+        "chery-tiggo-7",
+        "chery-tiggo-7-pro",
+        "chery-tiggo-8",
+        "jetour-x70",
+        "jetour-x70-plus",
+        "jetour-dashing",
+        "jetour-t2",
+        "omoda-c5"
+      ],
+      "engineCodes": [
+        "SQR477F",
+        "SQRE4G15B",
+        "SQRE4G15C",
+        "SQRE4G16",
+        "SQRE4T15B",
+        "SQRE4T15C"
+      ],
+      "oemNumbers": [
+        "480-1012010",
+        "480-1012010BA",
+        "480-1012010CA"
+      ],
+      "specs": "Spin-on · Thread 3/4-16 UNF · Verified across Chery, Jetour & OMODA 1.5L/1.5T!",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "W 711/80",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Official MANN catalog fitment for Chery/Jetour 1.5T"
+        },
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "W 712/83",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Official MANN cross-ref for 480-1012010"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "0 986 AF0 144",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "Direct 480-1012010 replacement"
+        },
+        {
+          "brand": "BIG FILTER",
+          "mpn": "GB-1208",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://bigfilter.com/",
+          "notes": "Direct Chery ACTECO spin-on"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Chery",
+          "model": "Arrizo 5 / Tiggo 3 / Tiggo 4 Pro / Tiggo 7 / Tiggo 8",
+          "years": "2016–2026",
+          "engine": "1.5 / 1.5T / 1.6",
+          "region": "Chinese",
+          "sharedNumber": "480-1012010 / MANN W 711/80",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Universal Chery ACTECO spin-on oil filter"
+        },
+        {
+          "brand": "Jetour",
+          "model": "X70 / X70 Plus / Dashing",
+          "years": "2020–2026",
+          "engine": "SQRE4T15B / C 1.5T",
+          "region": "Chinese",
+          "sharedNumber": "480-1012010 / MANN W 711/80",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Exact shared Chery T1X oil filter"
+        },
+        {
+          "brand": "OMODA",
+          "model": "C5 (Omoda 5)",
+          "years": "2024–2026",
+          "engine": "1.5T",
+          "region": "Chinese",
+          "sharedNumber": "480-1012010",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Same Chery Holding 1.5T filter"
+        },
+        {
+          "brand": "Toyota",
+          "model": "Fortuner / Hilux / Prado",
+          "years": "2006–2024",
+          "engine": "2TR-FE / 1GR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN W 712/83",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Cross-family link: MANN W 712/83 thread/seal family"
+        }
+      ]
+    },
+    {
+      "id": "chery-jetour:oil-filter-kunpeng-f4j16",
+      "system": "filters",
+      "category": "oil_filter",
+      "photoCategory": "oil_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Oil Filter (1.6T / 2.0T Kunpeng GDI — F4J16)",
+      "nameAr": "فلتر زيت موتور (محرك 1.6T / 2.0T كونبنج)",
+      "position": "Engine Block",
+      "vgvModels": [
+        "chery-arrizo-6-pro",
+        "chery-arrizo-8",
+        "chery-tiggo-7-pro",
+        "chery-tiggo-8",
+        "jetour-x70-plus",
+        "jetour-x90-plus",
+        "jetour-dashing",
+        "jetour-t2",
+        "omoda-c5"
+      ],
+      "engineCodes": [
+        "SQRF4J16",
+        "SQRF4J20"
+      ],
+      "oemNumbers": [
+        "F4J16-1012010",
+        "F4J20-1012010"
+      ],
+      "specs": "Cartridge/spin-on high-pressure filter for 1.6T & 2.0T Kunpeng GDI engines",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "HU 6027 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified MANN cartridge for Chery F4J16/F4J20"
+        },
+        {
+          "brand": "Chery Genuine",
+          "mpn": "F4J16-1012010",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://chery-eg.com/",
+          "notes": "Factory OEM 1.6T GDI oil filter"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Chery",
+          "model": "Tiggo 7 Pro Max / Tiggo 8 Pro / Arrizo 8",
+          "years": "2021–2026",
+          "engine": "SQRF4J16 1.6T",
+          "region": "Chinese",
+          "sharedNumber": "F4J16-1012010 / HU 6027 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Shared Kunpeng 1.6T oil filter"
+        },
+        {
+          "brand": "Jetour",
+          "model": "Dashing 1.6T / X70 Plus 1.6T / X90 Plus / T2",
+          "years": "2021–2026",
+          "engine": "SQRF4J16 / F4J20",
+          "region": "Chinese",
+          "sharedNumber": "F4J16-1012010",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Exact shared Kunpeng oil filter"
+        },
+        {
+          "brand": "OMODA",
+          "model": "C5 1.6T",
+          "years": "2024–2026",
+          "engine": "SQRF4J16",
+          "region": "Chinese",
+          "sharedNumber": "F4J16-1012010",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Exact shared Kunpeng oil filter"
+        }
+      ]
+    },
+    {
+      "id": "chery-jetour:air-filter-t1x-c27089",
+      "system": "filters",
+      "category": "air_filter",
+      "photoCategory": "air_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Air Filter (Tiggo 7 / 7 Pro / 8 & Jetour X70 / Dashing)",
+      "nameAr": "فلتر هواء موتور (تيجو 7 / 8 وجيتور X70 / داشينج)",
+      "position": "Air Cleaner Box",
+      "vgvModels": [
+        "chery-tiggo-7",
+        "chery-tiggo-7-pro",
+        "chery-tiggo-8",
+        "jetour-x70",
+        "jetour-x70-plus",
+        "jetour-x90-plus",
+        "jetour-dashing",
+        "omoda-c5"
+      ],
+      "engineCodes": [
+        "SQRE4T15B",
+        "SQRE4T15C",
+        "SQRF4J16"
+      ],
+      "oemNumbers": [
+        "T15-1109111",
+        "T15-1109111AB",
+        "F01-1109111"
+      ],
+      "specs": "Panel filter · 268 × 214 × 43 mm · Official MANN-FILTER C 27 089",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "C 27 089",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified MANN catalog fitment for Chery Tiggo 7/8 & Jetour X70/Dashing"
+        },
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "C 32 061",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Jetour X70 Plus / Dashing alternate box (check dimensions)"
+        },
+        {
+          "brand": "FILTRON",
+          "mpn": "AP 185/8",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://filtron.eu/",
+          "notes": "Direct T15-1109111 replacement"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Chery",
+          "model": "Tiggo 7 / Tiggo 7 Pro / Tiggo 8 / Tiggo 8 Pro",
+          "years": "2019–2026",
+          "engine": "1.5T / 1.6T",
+          "region": "Chinese",
+          "sharedNumber": "T15-1109111 / C 27 089",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Shared T1X air box"
+        },
+        {
+          "brand": "Jetour",
+          "model": "X70 / X70 Plus / Dashing",
+          "years": "2020–2026",
+          "engine": "1.5T / 1.6T",
+          "region": "Chinese",
+          "sharedNumber": "MANN C 27 089",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Shared T1X air box"
+        },
+        {
+          "brand": "OMODA",
+          "model": "C5",
+          "years": "2024–2026",
+          "engine": "1.5T / 1.6T",
+          "region": "Chinese",
+          "sharedNumber": "MANN C 27 089",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Shared T1X air box"
+        }
+      ]
+    },
+    {
+      "id": "chery-jetour:air-filter-arrizo5-tiggo4",
+      "system": "filters",
+      "category": "air_filter",
+      "photoCategory": "air_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Air Filter (Chery Arrizo 5 & Tiggo 4 Pro)",
+      "nameAr": "فلتر هواء موتور (شيري أريزو 5 وتيجو 4 برو)",
+      "position": "Air Cleaner Box",
+      "vgvModels": [
+        "chery-arrizo-5",
+        "chery-arrizo-6-pro",
+        "chery-tiggo-4-pro"
+      ],
+      "engineCodes": [
+        "SQRE4G15B",
+        "SQRE4G15C",
+        "SQRE4T15C"
+      ],
+      "oemNumbers": [
+        "J69-1109111",
+        "T15-1109111"
+      ],
+      "specs": "Panel filter · Verified for Arrizo 5 1.5L & Tiggo 4 Pro",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "C 27 073",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified MANN catalog fitment for Chery Arrizo 5 / Tiggo 4"
+        },
+        {
+          "brand": "Chery Genuine",
+          "mpn": "J69-1109111",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://chery-eg.com/",
+          "notes": "Factory OEM panel filter"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Chery",
+          "model": "Arrizo 5 / Arrizo 6 Pro / Tiggo 4 Pro",
+          "years": "2019–2026",
+          "engine": "1.5 / 1.5T",
+          "region": "Chinese",
+          "sharedNumber": "MANN C 27 073",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Shared compact Chery air cleaner"
+        }
+      ]
+    },
+    {
+      "id": "chery-jetour:cabin-filter-toyota-cross-cuk1919",
+      "system": "filters",
+      "category": "cabin_filter",
+      "photoCategory": "cabin_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Cabin A/C Filter (Jetour X70 / Dashing & Chery — Shared with Toyota!)",
+      "nameAr": "فلتر تكييف (جيتور X70 / داشينج — نفس مقاس تويوتا كورولا!)",
+      "position": "Glovebox HVAC Slot",
+      "vgvModels": [
+        "jetour-x70",
+        "jetour-x70-plus",
+        "jetour-dashing",
+        "chery-tiggo-3",
+        "speranza-tiggo-t11"
+      ],
+      "engineCodes": [
+        "SQRE4T15B",
+        "SQRE4T15C",
+        "SQRE4G16"
+      ],
+      "oemNumbers": [
+        "F01-8107911",
+        "T11-8107910"
+      ],
+      "specs": "215 × 193 × 29 mm · Famous verified cross-fit with Toyota Corolla E140/E150/E170 & RAV4!",
+      "warnings": "Chery Tiggo 7 Pro / 8 Pro use larger T15-8107011 / MANN CUK 25 040 — verify box width before buying.",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "CUK 1919",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Activated carbon — fits Toyota Corolla/RAV4 & Jetour X70/Dashing"
+        },
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "CU 1919",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Standard particulate filter (verified in CarzBot master DB!)"
+        },
+        {
+          "brand": "DENSO",
+          "mpn": "DCF356P",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/",
+          "notes": "Toyota/Jetour direct cross-ref"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Corolla E140 / E150 / E170 / RAV4 / Yaris / Camry",
+          "years": "2007–2019",
+          "engine": "All trims",
+          "region": "Japanese_Korean",
+          "sharedNumber": "87139-02020 / MANN CUK 1919",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Cross-family link: exact same 215x193x29mm cabin filter as Toyota!"
+        },
+        {
+          "brand": "Lexus",
+          "model": "CT200h / ES / RX",
+          "years": "2009–2018",
+          "engine": "All trims",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN CUK 1919",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Cross-family link with Toyota-Lexus"
+        },
+        {
+          "brand": "Jetour",
+          "model": "X70 / X70 Plus / Dashing",
+          "years": "2020–2026",
+          "engine": "All trims",
+          "region": "Chinese",
+          "sharedNumber": "F01-8107911 / CU 1919",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified in CarzBot published catalog"
+        }
+      ]
+    },
+    {
+      "id": "chery-jetour:cabin-filter-tiggo7-tiggo8-cuk25040",
+      "system": "filters",
+      "category": "cabin_filter",
+      "photoCategory": "cabin_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Cabin A/C Filter (Chery Tiggo 7 Pro / Tiggo 8 / OMODA C5)",
+      "nameAr": "فلتر تكييف (شيري تيجو 7 برو / تيجو 8 / أومودا C5)",
+      "position": "Glovebox HVAC Slot",
+      "vgvModels": [
+        "chery-tiggo-7",
+        "chery-tiggo-7-pro",
+        "chery-tiggo-8",
+        "omoda-c5",
+        "chery-arrizo-5"
+      ],
+      "engineCodes": [
+        "SQRE4T15C",
+        "SQRF4J16",
+        "SQRE4G15C"
+      ],
+      "oemNumbers": [
+        "T15-8107011",
+        "301001157AA"
+      ],
+      "specs": "Activated carbon T1X cabin filter · Verify Arrizo 5 (CU 25 007) vs Tiggo 7/8 (CUK 25 040)",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "CUK 25 040",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified MANN carbon cabin filter for Tiggo 7 / 8 / OMODA"
+        },
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "CU 25 007",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified MANN cabin filter for Arrizo 5"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Chery",
+          "model": "Tiggo 7 / Tiggo 7 Pro / Tiggo 8 / Arrizo 5",
+          "years": "2019–2026",
+          "engine": "All trims",
+          "region": "Chinese",
+          "sharedNumber": "MANN CUK 25 040 / CU 25 007",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Shared Chery HVAC unit"
+        },
+        {
+          "brand": "OMODA",
+          "model": "C5",
+          "years": "2024–2026",
+          "engine": "All trims",
+          "region": "Chinese",
+          "sharedNumber": "MANN CUK 25 040",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Shared T1X HVAC unit"
+        }
+      ]
+    },
+    {
+      "id": "chery-jetour:spark-plug-acteco-na-bkr6e",
+      "system": "ignition",
+      "category": "spark_plug",
+      "photoCategory": "spark_plug",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Spark Plugs (Chery Arrizo 5 / Tiggo 3 / Speranza NA — Set of 4)",
+      "nameAr": "بوجيهات (أريزو 5 / تيجو 3 / اسبيرانزا — طقم 4)",
+      "position": "Cylinder Head (4 pcs)",
+      "vgvModels": [
+        "speranza-a113",
+        "speranza-a516",
+        "speranza-a620",
+        "speranza-tiggo-t11",
+        "chery-envy",
+        "chery-arrizo-5",
+        "chery-tiggo-3",
+        "chery-tiggo-4-pro"
+      ],
+      "engineCodes": [
+        "SQR477F",
+        "SQR481F",
+        "SQR484F",
+        "SQRE4G15B",
+        "SQRE4G15C",
+        "SQRE4G16"
+      ],
+      "oemNumbers": [
+        "F4J16-3707010",
+        "A11-3707110CA"
+      ],
+      "specs": "M14x1.25 · 19mm reach · 16mm hex · Gap 0.8–0.9mm",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "NGK",
+          "mpn": "BKR6E",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ngkntk.com/part-finder/",
+          "notes": "Verified in CarzBot catalog for Chery NA ACTECO engines"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "FR7DC+",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "Direct copper/yttrium equivalent"
+        },
+        {
+          "brand": "DENSO",
+          "mpn": "K20PR-U",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/",
+          "notes": "Direct Denso equivalent"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "VGV",
+          "model": "U70 / U70 Pro (1.5T)",
+          "years": "2019–2026",
+          "engine": "TLE4G15D",
+          "region": "Chinese",
+          "sharedNumber": "NGK BKR6E",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ngkntk.com/part-finder/",
+          "notes": "Cross-family link: exact NGK BKR6E spark plug used on VGV!"
+        },
+        {
+          "brand": "Renault",
+          "model": "Logan / Sandero / Duster",
+          "years": "2009–2023",
+          "engine": "K7M / K4M 1.6",
+          "region": "European",
+          "sharedNumber": "NGK BKR6E / BKR6EZ",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ngkntk.com/part-finder/",
+          "notes": "Cross-family link with Nissan-Renault Alliance!"
+        },
+        {
+          "brand": "Chery",
+          "model": "Arrizo 5 / Tiggo 3 / Envy / Speranza",
+          "years": "2006–2026",
+          "engine": "1.5 / 1.6 / 2.0 NA",
+          "region": "Chinese",
+          "sharedNumber": "NGK BKR6E",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ngkntk.com/part-finder/",
+          "notes": "Universal NA ACTECO spark plug"
+        }
+      ]
+    },
+    {
+      "id": "chery-jetour:spark-plug-turbo-15t-16t",
+      "system": "ignition",
+      "category": "spark_plug",
+      "photoCategory": "spark_plug",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Iridium Spark Plugs (1.5T / 1.6T Turbo — Tiggo 7/8 Pro & Jetour)",
+      "nameAr": "بوجيهات إيريديوم (محركات 1.5T / 1.6T تيربو شيري وجيتور)",
+      "position": "Cylinder Head (4 pcs)",
+      "vgvModels": [
+        "chery-arrizo-6-pro",
+        "chery-arrizo-8",
+        "chery-tiggo-7-pro",
+        "chery-tiggo-8",
+        "jetour-x70-plus",
+        "jetour-x90-plus",
+        "jetour-dashing",
+        "jetour-t2",
+        "omoda-c5",
+        "chery-tiggo-7",
+        "jetour-x70"
+      ],
+      "engineCodes": [
+        "SQRE4T15B",
+        "SQRE4T15C",
+        "SQRF4J16"
+      ],
+      "oemNumbers": [
+        "F4J16-3707010",
+        "E4T15B-3707010"
+      ],
+      "specs": "Laser Iridium / Double Platinum turbo heat-range spark plug",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "NGK",
+          "mpn": "ILKAR7F7G",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ngkntk.com/part-finder/",
+          "notes": "Laser Iridium for Chery/Jetour 1.5T & 1.6T GDI"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "FR6KPP332S",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "Double Platinum turbo alternative for 1.5T"
+        },
+        {
+          "brand": "Chery Genuine",
+          "mpn": "F4J16-3707010",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://chery-eg.com/",
+          "notes": "Factory OEM 1.6T Kunpeng spark plug"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Chery",
+          "model": "Tiggo 7 Pro / Tiggo 8 Pro / Arrizo 6 Pro / Arrizo 8",
+          "years": "2020–2026",
+          "engine": "1.5T / 1.6T",
+          "region": "Chinese",
+          "sharedNumber": "F4J16-3707010 / ILKAR7F7G",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ngkntk.com/part-finder/",
+          "notes": "Shared turbo ignition"
+        },
+        {
+          "brand": "Jetour",
+          "model": "X70 / X70 Plus / X90 Plus / Dashing / T2",
+          "years": "2020–2026",
+          "engine": "1.5T / 1.6T",
+          "region": "Chinese",
+          "sharedNumber": "F4J16-3707010 / ILKAR7F7G",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ngkntk.com/part-finder/",
+          "notes": "Shared turbo ignition"
+        },
+        {
+          "brand": "OMODA",
+          "model": "C5",
+          "years": "2024–2026",
+          "engine": "1.5T / 1.6T",
+          "region": "Chinese",
+          "sharedNumber": "F4J16-3707010",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ngkntk.com/part-finder/",
+          "notes": "Shared turbo ignition"
+        }
+      ]
+    },
+    {
+      "id": "chery-jetour:ignition-coil-e4t15b",
+      "system": "ignition",
+      "category": "ignition_coil",
+      "photoCategory": "ignition_coil",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Ignition Coil (Chery & Jetour 1.5T ACTECO)",
+      "nameAr": "موبينة إشعال (شيري وجيتور 1.5 تيربو)",
+      "position": "Cylinder Head",
+      "vgvModels": [
+        "chery-tiggo-7",
+        "chery-tiggo-7-pro",
+        "chery-tiggo-8",
+        "chery-tiggo-4-pro",
+        "chery-arrizo-6-pro",
+        "jetour-x70",
+        "jetour-x70-plus",
+        "jetour-dashing",
+        "omoda-c5"
+      ],
+      "engineCodes": [
+        "SQRE4T15B",
+        "SQRE4T15C"
+      ],
+      "oemNumbers": [
+        "E4T15B-3705110",
+        "F01R00A092"
+      ],
+      "specs": "Bosch-architecture pencil ignition coil for 1.5T ACTECO",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "BOSCH",
+          "mpn": "F 01R 00A 092",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "Original factory Bosch coil for Chery/Jetour 1.5T"
+        },
+        {
+          "brand": "Chery Genuine",
+          "mpn": "E4T15B-3705110",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://chery-eg.com/",
+          "notes": "Factory OEM coil"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Chery",
+          "model": "Tiggo 7 / Tiggo 7 Pro / Tiggo 8 / Tiggo 4 Pro",
+          "years": "2019–2026",
+          "engine": "SQRE4T15B/C 1.5T",
+          "region": "Chinese",
+          "sharedNumber": "E4T15B-3705110",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "Exact Bosch coil"
+        },
+        {
+          "brand": "Jetour",
+          "model": "X70 / X70 Plus / Dashing",
+          "years": "2020–2026",
+          "engine": "SQRE4T15B/C 1.5T",
+          "region": "Chinese",
+          "sharedNumber": "E4T15B-3705110",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "Exact Bosch coil"
+        }
+      ]
+    },
+    {
+      "id": "chery-jetour:brake-pads-front-tiggo3-t11",
+      "system": "brakes",
+      "category": "brake_pad",
+      "photoCategory": "brake_pad",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Brake Pads (Tiggo 3 / Speranza Tiggo T11)",
+      "nameAr": "تيل فرامل أمامي (تيجو 3 / اسبيرانزا تيجو T11)",
+      "position": "Front Axle",
+      "vgvModels": [
+        "chery-tiggo-3",
+        "speranza-tiggo-t11"
+      ],
+      "engineCodes": [
+        "SQR481F",
+        "SQR484F",
+        "SQRE4G16"
+      ],
+      "oemNumbers": [
+        "T11-3501080",
+        "T11-3501080EP"
+      ],
+      "specs": "Front disc pad set · Shared geometry with Toyota RAV4 XA20 caliper!",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "SANGSIN Hi-Q",
+          "mpn": "SP1360",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.e-sangsin.com/",
+          "notes": "Popular verified aftermarket front pad for Tiggo T11 / Tiggo 3"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "0 986 494 316",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "Direct T11 front pad equivalent"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "RAV4 (XA20)",
+          "years": "2001–2005",
+          "engine": "2.0L 1AZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "T11-3501080 / SP1360",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.e-sangsin.com/",
+          "notes": "Cross-family link: Tiggo T11/3 shares Toyota RAV4 XA20 front brake architecture!"
+        },
+        {
+          "brand": "Chery",
+          "model": "Tiggo 3 / Speranza Tiggo T11",
+          "years": "2008–2024",
+          "engine": "1.6 / 2.0",
+          "region": "Chinese",
+          "sharedNumber": "T11-3501080",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.e-sangsin.com/",
+          "notes": "Direct fitment"
+        }
+      ]
+    },
+    {
+      "id": "chery-jetour:brake-pads-front-t1x-tiggo7-jetour",
+      "system": "brakes",
+      "category": "brake_pad",
+      "photoCategory": "brake_pad",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Brake Pads (Tiggo 7 / 7 Pro / 8 & Jetour X70 / Dashing)",
+      "nameAr": "تيل فرامل أمامي (تيجو 7 / 8 وجيتور X70 / داشينج)",
+      "position": "Front Axle",
+      "vgvModels": [
+        "chery-tiggo-7",
+        "chery-tiggo-7-pro",
+        "chery-tiggo-8",
+        "jetour-x70",
+        "jetour-x70-plus",
+        "jetour-x90-plus",
+        "jetour-dashing",
+        "omoda-c5"
+      ],
+      "engineCodes": [
+        "SQRE4T15B",
+        "SQRE4T15C",
+        "SQRF4J16"
+      ],
+      "oemNumbers": [
+        "T15-3501080",
+        "204000383AA"
+      ],
+      "specs": "Front axle disc brake pads · Verify caliper generation (T15 vs Pro Max)",
+      "warnings": "Safety-critical component: visually compare pad backing plate before installation.",
+      "replacements": [
+        {
+          "brand": "Chery Genuine",
+          "mpn": "T15-3501080",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://chery-eg.com/",
+          "notes": "Factory OEM T1X front pads"
+        },
+        {
+          "brand": "SANGSIN Hi-Q",
+          "mpn": "SP1720",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.e-sangsin.com/",
+          "notes": "Verified Sangsin cross-ref (compare ear profile before install)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Chery",
+          "model": "Tiggo 7 / Tiggo 7 Pro / Tiggo 8",
+          "years": "2019–2026",
+          "engine": "1.5T / 1.6T",
+          "region": "Chinese",
+          "sharedNumber": "T15-3501080",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://chery-eg.com/",
+          "notes": "Shared T1X front brake caliper"
+        },
+        {
+          "brand": "Jetour",
+          "model": "X70 / X70 Plus / Dashing",
+          "years": "2020–2026",
+          "engine": "1.5T / 1.6T",
+          "region": "Chinese",
+          "sharedNumber": "T15-3501080",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://jetouregypt.com/",
+          "notes": "Shared T1X front brake caliper"
+        }
+      ]
+    },
+    {
+      "id": "chery-jetour:timing-belt-speranza-acteco",
+      "system": "engine",
+      "category": "belt",
+      "photoCategory": "belt",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Timing Belt (Speranza A516 / A620 / Tiggo T11 / Envy)",
+      "nameAr": "سير كاتينة (اسبيرانزا A516 / A620 / تيجو T11 / إنفي)",
+      "position": "Engine Timing Cover",
+      "vgvModels": [
+        "speranza-a516",
+        "speranza-a620",
+        "speranza-tiggo-t11",
+        "chery-envy"
+      ],
+      "engineCodes": [
+        "SQR481F",
+        "SQR484F",
+        "SQR477F"
+      ],
+      "oemNumbers": [
+        "481H-1007073",
+        "477F-1007073"
+      ],
+      "specs": "173-tooth timing belt (SQR481F/484F) · Replace every 50,000–60,000 km with tensioner & rollers",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "GATES",
+          "mpn": "5672XS",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.gates.com/",
+          "notes": "PowerGrip belt for SQR481F / SQR484F"
+        },
+        {
+          "brand": "CONTITECH",
+          "mpn": "CT1131",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.continental-aftermarket.com/",
+          "notes": "Direct OE belt"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Chery",
+          "model": "Speranza A516 / A620 / Tiggo T11",
+          "years": "2006–2015",
+          "engine": "SQR481F / SQR484F",
+          "region": "Chinese",
+          "sharedNumber": "Gates 5672XS",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.gates.com/",
+          "notes": "Shared ACTECO 1.6/2.0 timing drive"
+        }
+      ]
+    },
+    {
+      "id": "chery-jetour:water-pump-acteco-family",
+      "system": "cooling_ac",
+      "category": "water_pump",
+      "photoCategory": "water_pump",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Water Pump (Chery ACTECO 1.5 / 1.5T / 1.6 / 2.0)",
+      "nameAr": "طرمبة مياه (محركات شيري أكتيكو وجيتور)",
+      "position": "Engine Block Front",
+      "vgvModels": [
+        "speranza-a113",
+        "speranza-a516",
+        "speranza-a620",
+        "speranza-tiggo-t11",
+        "chery-envy",
+        "chery-arrizo-5",
+        "chery-arrizo-6-pro",
+        "chery-arrizo-8",
+        "chery-tiggo-3",
+        "chery-tiggo-4-pro",
+        "chery-tiggo-7",
+        "chery-tiggo-7-pro",
+        "chery-tiggo-8",
+        "jetour-x70",
+        "jetour-x70-plus",
+        "jetour-x90-plus",
+        "jetour-dashing",
+        "jetour-t2",
+        "omoda-c5"
+      ],
+      "engineCodes": [
+        "SQR481F",
+        "SQRE4G16",
+        "SQRE4G15B",
+        "SQRE4T15B",
+        "SQRE4T15C",
+        "SQRF4J16"
+      ],
+      "oemNumbers": [
+        "481H-1307010BA",
+        "E4G16-1307010AB",
+        "D4G15B-1307010",
+        "F4J16-1118071AC"
+      ],
+      "specs": "Verified OEM numbers from CarzBot master DB: 481H (Speranza), E4G16 (Tiggo 3), D4G15B (Arrizo 5/1.5T), F4J16 (1.6T aux pump)",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "Chery Genuine",
+          "mpn": "E4G16-1307010AB",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://chery-eg.com/",
+          "notes": "Tiggo 3 / 1.6 DVVT"
+        },
+        {
+          "brand": "Chery Genuine",
+          "mpn": "D4G15B-1307010",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://chery-eg.com/",
+          "notes": "Arrizo 5 / 1.5L & 1.5T"
+        },
+        {
+          "brand": "Chery Genuine",
+          "mpn": "481H-1307010BA",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://chery-eg.com/",
+          "notes": "Speranza A516 / A620 / Tiggo T11"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Chery",
+          "model": "Arrizo 5 / Tiggo 3 / Tiggo 7 / Tiggo 8",
+          "years": "2006–2026",
+          "engine": "ACTECO family",
+          "region": "Chinese",
+          "sharedNumber": "E4G16-1307010AB / D4G15B-1307010",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://chery-eg.com/",
+          "notes": "Verified in CarzBot master catalog"
+        },
+        {
+          "brand": "Jetour",
+          "model": "X70 / X70 Plus / Dashing",
+          "years": "2020–2026",
+          "engine": "SQRE4T15B/C",
+          "region": "Chinese",
+          "sharedNumber": "D4G15B-1307010",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://jetouregypt.com/",
+          "notes": "Shared ACTECO cooling block"
+        }
+      ]
+    },
+    {
+      "id": "chery-jetour:radiator-intercooler-jetour-chery",
+      "system": "cooling_ac",
+      "category": "radiator",
+      "photoCategory": "radiator",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Radiator & Intercooler Assembly (Jetour X70 / Dashing & Tiggo 7/8)",
+      "nameAr": "ردياتير ومبرد هواء تيربو (انتركولر)",
+      "position": "Front Core Support",
+      "vgvModels": [
+        "chery-tiggo-7",
+        "chery-tiggo-7-pro",
+        "chery-tiggo-8",
+        "jetour-x70",
+        "jetour-x70-plus",
+        "jetour-x90-plus",
+        "jetour-dashing",
+        "omoda-c5"
+      ],
+      "engineCodes": [
+        "SQRE4T15B",
+        "SQRE4T15C",
+        "SQRF4J16"
+      ],
+      "oemNumbers": [
+        "F20-1301110",
+        "F20-1119120",
+        "F20-1308010"
+      ],
+      "specs": "Verified OEM numbers from CarzBot master DB: F20-1301110 (Radiator), F20-1119120 (Intercooler), F20-1308010 (Cooling Fan)",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "Jetour / Chery Genuine",
+          "mpn": "F20-1301110",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://jetouregypt.com/",
+          "notes": "Radiator assembly"
+        },
+        {
+          "brand": "Jetour / Chery Genuine",
+          "mpn": "F20-1119120",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://jetouregypt.com/",
+          "notes": "Turbo intercooler"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Jetour",
+          "model": "Dashing / X70 Plus",
+          "years": "2022–2026",
+          "engine": "1.5T / 1.6T",
+          "region": "Chinese",
+          "sharedNumber": "F20-1301110",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://jetouregypt.com/",
+          "notes": "Verified in CarzBot master catalog"
+        },
+        {
+          "brand": "Chery",
+          "model": "Tiggo 7 Pro / Tiggo 8",
+          "years": "2021–2026",
+          "engine": "1.5T / 1.6T",
+          "region": "Chinese",
+          "sharedNumber": "T1X Cooling Module",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://chery-eg.com/",
+          "notes": "Shared T1X front cooling module"
+        }
+      ]
+    },
+    {
+      "id": "chery-jetour:shock-absorber-tiggo3-rav4-link",
+      "system": "suspension_steering",
+      "category": "shock_absorber",
+      "photoCategory": "shock_absorber",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Shock Absorbers (Tiggo 3 / T11 — RAV4 Heritage & T1X SUVs)",
+      "nameAr": "مساعدين أمامي وخلفي (تيجو 3 / تيجو 7 / جيتور X70)",
+      "position": "Front & Rear Axles",
+      "vgvModels": [
+        "speranza-tiggo-t11",
+        "chery-tiggo-3",
+        "chery-tiggo-7",
+        "chery-tiggo-7-pro",
+        "jetour-x70"
+      ],
+      "engineCodes": [
+        "SQRE4G16",
+        "SQRE4T15B",
+        "SQRE4T15C"
+      ],
+      "oemNumbers": [
+        "T11-2905010",
+        "T15-2905010"
+      ],
+      "specs": "Gas-charged struts · Tiggo T11/3 front/rear geometry closely mirrors Toyota RAV4 XA20; T1X uses T15 struts",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "KYB",
+          "mpn": "335040 / 335041",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/",
+          "notes": "Toyota RAV4 XA20 / Tiggo T11 geometry — verify mount before install"
+        },
+        {
+          "brand": "Chery Genuine",
+          "mpn": "T15-2905010",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://chery-eg.com/",
+          "notes": "Tiggo 7 / Jetour X70 front strut"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "RAV4 (XA20)",
+          "years": "2001–2005",
+          "engine": "2.0L",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 335040 / 335041",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/",
+          "notes": "Cross-family link: Tiggo T11/3 suspension blueprint"
+        },
+        {
+          "brand": "Jetour",
+          "model": "X70 / X70 Plus",
+          "years": "2020–2026",
+          "engine": "1.5T",
+          "region": "Chinese",
+          "sharedNumber": "T15-2905010",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://jetouregypt.com/",
+          "notes": "Shared T1X strut tower"
+        }
+      ]
+    },
+    {
+      "id": "chery-jetour:oxygen-sensor-j60-3611061",
+      "system": "fuel_exhaust",
+      "category": "oxygen_sensor",
+      "photoCategory": "oxygen_sensor",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Oxygen / Lambda Sensor (Chery & Jetour 1.5T / 1.6T)",
+      "nameAr": "حساس شكمان / أكسجين",
+      "position": "Exhaust Manifold / Catalyst",
+      "vgvModels": [
+        "chery-tiggo-7",
+        "chery-tiggo-7-pro",
+        "chery-tiggo-8",
+        "jetour-x70",
+        "jetour-x70-plus",
+        "jetour-x90-plus",
+        "jetour-dashing",
+        "omoda-c5",
+        "chery-arrizo-5"
+      ],
+      "engineCodes": [
+        "SQRE4G15C",
+        "SQRE4T15B",
+        "SQRE4T15C",
+        "SQRF4J16"
+      ],
+      "oemNumbers": [
+        "J60-3611061 AB",
+        "F01R00C056"
+      ],
+      "specs": "Bosch planar lambda sensor · Verified J60-3611061 AB in CarzBot master DB",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "BOSCH",
+          "mpn": "F 01R 00C 056",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "Factory Bosch lambda sensor"
+        },
+        {
+          "brand": "Jetour / Chery Genuine",
+          "mpn": "J60-3611061 AB",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://jetouregypt.com/",
+          "notes": "Verified OEM lambda sensor"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Jetour",
+          "model": "Dashing / X70 / X70 Plus",
+          "years": "2020–2026",
+          "engine": "1.5T / 1.6T",
+          "region": "Chinese",
+          "sharedNumber": "J60-3611061 AB",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://jetouregypt.com/",
+          "notes": "Verified in CarzBot master DB"
+        },
+        {
+          "brand": "Chery",
+          "model": "Tiggo 7 Pro / Tiggo 8 / Arrizo 5",
+          "years": "2019–2026",
+          "engine": "1.5 / 1.5T",
+          "region": "Chinese",
+          "sharedNumber": "Bosch F01R00C056",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com/",
+          "notes": "Shared Bosch EMS sensor"
+        }
+      ]
+    },
+    {
+      "id": "chery-jetour:transmission-fluid-cvt-dct",
+      "system": "drivetrain",
+      "category": "transmission_fluid",
+      "photoCategory": "transmission_fluid",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Transmission Fluid (Chery CVT18/CVT25 & 7DCT Wet Clutch)",
+      "nameAr": "زيت فتيس (CVT لأريزو وتيجو 3/4 · و 7DCT لتيجو 7/8 وجيتور)",
+      "position": "Gearbox",
+      "vgvModels": [
+        "speranza-a113",
+        "speranza-a516",
+        "speranza-a620",
+        "speranza-tiggo-t11",
+        "chery-envy",
+        "chery-arrizo-5",
+        "chery-arrizo-6-pro",
+        "chery-arrizo-8",
+        "chery-tiggo-3",
+        "chery-tiggo-4-pro",
+        "chery-tiggo-7",
+        "chery-tiggo-7-pro",
+        "chery-tiggo-8",
+        "jetour-x70",
+        "jetour-x70-plus",
+        "jetour-x90-plus",
+        "jetour-dashing",
+        "jetour-t2",
+        "omoda-c5"
+      ],
+      "engineCodes": [
+        "CVT18",
+        "CVT25",
+        "7DCT300",
+        "6DCT250"
+      ],
+      "oemNumbers": [
+        "CHERY-CVT-WCF1",
+        "DCTF-7DCT"
+      ],
+      "specs": "Arrizo 5 / Tiggo 3 / Tiggo 4 Pro / Tiggo 7 Pro 1.5T use CVT fluid (change every 40,000 km) · 1.6T 7DCT300 uses Wet DCTF (VW G 052 182 / Pentosin FFL-2 spec)",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "LIQUI MOLY",
+          "mpn": "Top Tec ATF 1400 (CVT)",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.liqui-moly.com/",
+          "notes": "For Chery CVT18 / CVT25"
+        },
+        {
+          "brand": "FEBI BILSTEIN",
+          "mpn": "39070 (Wet DCTF)",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://partsfinder.bilsteingroup.com/",
+          "notes": "For 7DCT300 wet dual-clutch (shared VAG/Chinese DCT spec)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Volkswagen",
+          "model": "Golf / Tiguan / Octavia (Wet DSG)",
+          "years": "2013–2026",
+          "engine": "DQ250 / DQ381",
+          "region": "European",
+          "sharedNumber": "Febi 39070 / DCTF",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://partsfinder.bilsteingroup.com/",
+          "notes": "Cross-family link: shared wet dual-clutch transmission fluid spec!"
+        },
+        {
+          "brand": "MG",
+          "model": "MG HS / RX5 Plus (Wet 7DCT)",
+          "years": "2020–2026",
+          "engine": "1.5T",
+          "region": "Chinese",
+          "sharedNumber": "Wet DCTF",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://partsfinder.bilsteingroup.com/",
+          "notes": "Cross-family wet DCT fluid spec"
+        }
+      ]
+    },
+    {
+      "id": "chery-jetour:battery-12v-din60",
+      "system": "electrical",
+      "category": "battery",
+      "photoCategory": "battery",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "12V Battery (DIN60 / L2-400 — 60Ah)",
+      "nameAr": "بطارية 12 فولت (60 أمبير DIN)",
+      "position": "Engine Bay",
+      "vgvModels": [
+        "speranza-a113",
+        "speranza-a516",
+        "speranza-a620",
+        "speranza-tiggo-t11",
+        "chery-envy",
+        "chery-arrizo-5",
+        "chery-arrizo-6-pro",
+        "chery-arrizo-8",
+        "chery-tiggo-3",
+        "chery-tiggo-4-pro",
+        "chery-tiggo-7",
+        "chery-tiggo-7-pro",
+        "chery-tiggo-8",
+        "jetour-x70",
+        "jetour-x70-plus",
+        "jetour-x90-plus",
+        "jetour-dashing",
+        "jetour-t2",
+        "omoda-c5"
+      ],
+      "engineCodes": [
+        "All"
+      ],
+      "oemNumbers": [
+        "T15-3703010"
+      ],
+      "specs": "DIN L2 box · 242 × 175 × 190 mm · 60Ah 540A CCA (EFB recommended on Start-Stop models)",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "VARTA",
+          "mpn": "Blue Dynamic D24 (60Ah)",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Standard DIN60"
+        },
+        {
+          "brand": "VARTA",
+          "mpn": "Silver Dynamic EFB N60 (60Ah)",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Start-Stop models (Dashing / Tiggo 8 Pro)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "Elantra AD / CN7 / Tucson",
+          "years": "2016–2026",
+          "engine": "All trims",
+          "region": "Japanese_Korean",
+          "sharedNumber": "VARTA D24 DIN60",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Cross-family DIN60 battery"
+        },
+        {
+          "brand": "Volkswagen",
+          "model": "Golf / Tiguan / Octavia",
+          "years": "2013–2026",
+          "engine": "All trims",
+          "region": "European",
+          "sharedNumber": "VARTA D24 / N60",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Cross-family DIN60 battery"
+        }
+      ]
+    },
+    {
+      "id": "chery-jetour:engine-oil-5w30-c3-sp",
+      "system": "body_wheels_fluids",
+      "category": "coolant_fluid",
+      "photoCategory": "coolant_fluid",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Oil Spec (5W-30 API SP / ACEA C3 Full Synthetic)",
+      "nameAr": "مواصفات زيت الموتور (5W-30 تخليقي بالكامل)",
+      "position": "Engine Crankcase",
+      "vgvModels": [
+        "speranza-a113",
+        "speranza-a516",
+        "speranza-a620",
+        "speranza-tiggo-t11",
+        "chery-envy",
+        "chery-arrizo-5",
+        "chery-arrizo-6-pro",
+        "chery-arrizo-8",
+        "chery-tiggo-3",
+        "chery-tiggo-4-pro",
+        "chery-tiggo-7",
+        "chery-tiggo-7-pro",
+        "chery-tiggo-8",
+        "jetour-x70",
+        "jetour-x70-plus",
+        "jetour-x90-plus",
+        "jetour-dashing",
+        "jetour-t2",
+        "omoda-c5"
+      ],
+      "engineCodes": [
+        "All"
+      ],
+      "oemNumbers": [
+        "5W-30 API SP / ACEA C3"
+      ],
+      "specs": "Turbo 1.5T / 1.6T GDI: MUST use 5W-30 API SP (LSPI-protected) · Capacity 4.3–4.7L · NA 1.5/1.6: 5W-30/5W-40 API SN/SP",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "LIQUI MOLY",
+          "mpn": "Top Tec 4200 / Special Tec AA 5W-30",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.liqui-moly.com/",
+          "notes": "API SP turbo-safe LSPI protection"
+        },
+        {
+          "brand": "MOBIL",
+          "mpn": "Mobil 1 ESP 5W-30",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mobil.com/",
+          "notes": "ACEA C3 / API SP"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "VGV",
+          "model": "U70 Pro / U75 Plus",
+          "years": "2019–2026",
+          "engine": "1.5T / 2.0T",
+          "region": "Chinese",
+          "sharedNumber": "5W-30 API SP / ACEA C3",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mobil.com/",
+          "notes": "Cross-family Chinese turbo oil spec"
+        },
+        {
+          "brand": "MG",
+          "model": "MG 6 / RX5 / HS / One",
+          "years": "2019–2026",
+          "engine": "1.5T",
+          "region": "Chinese",
+          "sharedNumber": "5W-30 API SP",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mobil.com/",
+          "notes": "Cross-family Chinese turbo oil spec"
+        }
+      ]
+    }
+  ],
+  "discrepancies": []
+}

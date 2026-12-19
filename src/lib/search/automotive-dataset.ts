@@ -126,6 +126,30 @@ export const AUTOMOTIVE_DATASET_EPC_BRANDS: Readonly<Record<string, string>> = {
 const CARZBOT_FAMILY_BRANDS: Readonly<Record<string, string>> = {
   vgv: 'vgv',
   sinotruk: 'vgv',
+  hyundai: 'hyundai-kia',
+  kia: 'hyundai-kia',
+  genesis: 'hyundai-kia',
+  chery: 'chery-jetour',
+  speranza: 'chery-jetour',
+  jetour: 'chery-jetour',
+  omoda: 'chery-jetour',
+  exeed: 'chery-jetour',
+  geely: 'geely',
+  toyota: 'toyota-lexus',
+  lexus: 'toyota-lexus',
+  volkswagen: 'vag',
+  vw: 'vag',
+  skoda: 'vag',
+  seat: 'vag',
+  audi: 'vag',
+  cupra: 'vag',
+  nissan: 'nissan-renault',
+  renault: 'nissan-renault',
+  dacia: 'nissan-renault',
+  infiniti: 'nissan-renault',
+  mg: 'mg-saic',
+  roewe: 'mg-saic',
+  maxus: 'mg-saic',
 };
 
 // Verified SAE/ISO 3779 World Manufacturer Identifiers (positions 1-3) for Egypt & global markets.
@@ -471,26 +495,38 @@ async function fetchDatasetJson(
 function parseFluids(raw: unknown): FluidSpecItem[] {
   const root = unwrapPayload(raw);
   if (!root) return [];
-  const list = Array.isArray(root.fluids)
-    ? root.fluids
-    : Array.isArray(root.systems)
-      ? root.systems
-      : Array.isArray(raw)
-        ? raw
-        : [];
+  const rawFluids = root.fluids ?? root.systems ?? raw;
+  const entries: { fallbackName?: string; rec: Record<string, unknown> }[] = [];
+  if (Array.isArray(rawFluids)) {
+    for (const item of rawFluids.slice(0, 20)) {
+      const rec = asRecord(item);
+      if (rec) entries.push({ rec });
+    }
+  } else {
+    const obj = asRecord(rawFluids);
+    if (obj) {
+      for (const [key, val] of Object.entries(obj).slice(0, 20)) {
+        const rec = asRecord(val);
+        if (rec) entries.push({ fallbackName: key.replace(/_/g, ' '), rec });
+      }
+    }
+  }
   const out: FluidSpecItem[] = [];
-  for (const item of list.slice(0, 20)) {
-    const rec = asRecord(item);
-    if (!rec) continue;
-    const system = pickString(rec, ['system', 'name', 'fluidType', 'type']);
+  for (const { fallbackName, rec } of entries) {
+    const system = pickString(rec, ['system', 'system_name', 'name', 'fluidType', 'type']) ?? fallbackName;
     if (!system) continue;
+    const capObj = asRecord(rec.capacity_with_filter) ?? asRecord(rec.capacity);
+    const torqueObj = asRecord(rec.drain_plug_torque);
+    const liters = pickString(capObj, ['liters', 'l']);
+    const quarts = pickString(capObj, ['quarts', 'qt']);
+    const torqueNm = pickString(torqueObj, ['nm']);
     out.push({
       system,
-      spec: pickString(rec, ['spec', 'specification', 'oemStandard', 'standard', 'grade']),
-      viscosity: pickString(rec, ['viscosity', 'saeGrade', 'sae']),
-      capacityMetric: pickString(rec, ['capacityMetric', 'capacityLiters', 'liters', 'metricCapacity']),
-      capacityImperial: pickString(rec, ['capacityImperial', 'capacityQuarts', 'quarts', 'imperialCapacity']),
-      drainPlugTorque: pickString(rec, ['drainPlugTorque', 'torqueNm', 'torque']),
+      spec: pickString(rec, ['spec', 'specification', 'specification_standard', 'oemStandard', 'standard', 'grade']),
+      viscosity: pickString(rec, ['viscosity', 'recommended_viscosity', 'saeGrade', 'sae']),
+      capacityMetric: pickString(rec, ['capacityMetric', 'capacityLiters', 'metricCapacity']) ?? (liters ? `${liters} L` : null),
+      capacityImperial: pickString(rec, ['capacityImperial', 'capacityQuarts', 'imperialCapacity']) ?? (quarts ? `${quarts} qt` : null),
+      drainPlugTorque: pickString(rec, ['drainPlugTorque', 'torqueNm', 'torque']) ?? (torqueNm ? `${torqueNm} N·m` : null),
     });
   }
   return out;
@@ -730,23 +766,27 @@ export async function lookupVin(
     ]);
 
     const globalObj = unwrapPayload(globalRaw);
+    const globalVehicle = asRecord(globalObj?.vehicle) ?? globalObj;
+    const globalEngine = asRecord(globalObj?.engine);
+    const globalTrans = asRecord(globalObj?.transmission);
     const epcObj = unwrapPayload(epcRaw);
     const epcVehicle = asRecord(epcObj?.vehicle) ?? epcObj;
 
     if (globalObj || epcObj) {
       source = 'automotive_dataset';
-      vehicle.year = pickNumber(globalObj, ['year', 'modelYear', 'model_year']) ?? pickNumber(epcVehicle, ['year', 'modelYear']) ?? vehicle.year;
-      vehicle.make = pickString(globalObj, ['make', 'brand', 'manufacturer']) ?? pickString(epcVehicle, ['make', 'brand']) ?? vehicle.make;
-      vehicle.model = pickString(globalObj, ['model', 'modelName']) ?? pickString(epcVehicle, ['model', 'modelName']) ?? vehicle.model;
-      vehicle.trim = pickString(globalObj, ['trim', 'grade', 'series']) ?? pickString(epcVehicle, ['trim', 'grade']) ?? vehicle.trim;
-      vehicle.engine = pickString(globalObj, ['engine', 'engineCode', 'engine_code']) ?? pickString(epcVehicle, ['engine', 'engineCode']) ?? vehicle.engine;
-      vehicle.displacement = pickString(globalObj, ['displacement', 'engineDisplacement', 'displacementL']) ?? vehicle.displacement;
-      vehicle.fuelType = pickString(globalObj, ['fuelType', 'fuel_type', 'primaryFuelType']) ?? vehicle.fuelType;
-      vehicle.transmission = pickString(globalObj, ['transmission', 'transmissionStyle', 'gearbox']) ?? vehicle.transmission;
-      vehicle.driveType = pickString(globalObj, ['driveType', 'drive_type', 'drivetrain']) ?? vehicle.driveType;
-      vehicle.bodyStyle = pickString(globalObj, ['bodyStyle', 'body_style', 'bodyClass']) ?? vehicle.bodyStyle;
-      vehicle.originCountry = pickString(globalObj, ['country', 'countryOfOrigin', 'plantCountry']) ?? vehicle.originCountry;
-      vehicle.plantCode = pickString(globalObj, ['plantCode', 'plant', 'assemblyPlant']) ?? vehicle.plantCode;
+      vehicle.year = pickNumber(globalVehicle, ['year', 'modelYear', 'model_year']) ?? pickNumber(epcVehicle, ['year', 'modelYear']) ?? vehicle.year;
+      vehicle.make = pickString(globalVehicle, ['make', 'brand', 'manufacturer']) ?? pickString(epcVehicle, ['make', 'brand', 'manufacturer']) ?? vehicle.make;
+      vehicle.model = pickString(globalVehicle, ['model', 'modelName']) ?? pickString(epcVehicle, ['model', 'modelName']) ?? vehicle.model;
+      vehicle.trim = pickString(globalVehicle, ['trim', 'grade', 'series']) ?? pickString(epcVehicle, ['trim', 'grade', 'modelCode']) ?? vehicle.trim;
+      vehicle.engine = pickString(globalEngine, ['model', 'code', 'description']) ?? pickString(globalVehicle, ['engine', 'engineCode', 'engine_code']) ?? pickString(epcVehicle, ['engine', 'engineCode']) ?? vehicle.engine;
+      const dispL = pickString(globalEngine, ['displacement_l', 'displacement']);
+      vehicle.displacement = (dispL ? (dispL.endsWith('L') ? dispL : `${dispL}L`) : null) ?? pickString(globalVehicle, ['displacement', 'engineDisplacement', 'displacementL']) ?? vehicle.displacement;
+      vehicle.fuelType = pickString(globalEngine, ['fuel_type', 'fuelType']) ?? pickString(globalVehicle, ['fuelType', 'fuel_type', 'primaryFuelType']) ?? vehicle.fuelType;
+      vehicle.transmission = pickString(globalTrans, ['style', 'type']) ?? pickString(globalVehicle, ['transmission', 'transmissionStyle', 'gearbox']) ?? pickString(epcVehicle, ['transmission']) ?? vehicle.transmission;
+      vehicle.driveType = pickString(globalVehicle, ['drivetrain', 'driveType', 'drive_type']) ?? vehicle.driveType;
+      vehicle.bodyStyle = pickString(globalVehicle, ['body_type', 'bodyStyle', 'body_style', 'bodyClass']) ?? pickString(epcVehicle, ['body']) ?? vehicle.bodyStyle;
+      vehicle.originCountry = pickString(globalVehicle, ['country', 'countryOfOrigin', 'plantCountry']) ?? pickString(epcVehicle, ['manufacturedIn']) ?? vehicle.originCountry;
+      vehicle.plantCode = pickString(globalVehicle, ['plantCode', 'plant', 'assemblyPlant']) ?? pickString(epcVehicle, ['plant']) ?? vehicle.plantCode;
 
       catalogueRegion = pickString(epcObj, ['catalogueRegion', 'region']);
       catalogueGroupCode = pickString(epcObj, ['catalogueGroupCode', 'groupCode']);

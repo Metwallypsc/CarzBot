@@ -4,7 +4,7 @@ import { CATEGORY, numberKey, parseSearch } from './intent';
 import { activeCatalog, publishedHits } from './release-search';
 import { attachDimensions } from './technical';
 import { attachOffers } from './offers';
-import { searchFamilies } from './families';
+import { getFamilyPartById, searchFamilies } from './families';
 import type {
   OemAftermarketItem,
   OemCompatiblesResponse,
@@ -202,18 +202,22 @@ export async function resolveOemCompatibles(
     }
   }
 
-  // 2) Merge CarzBot Family Master DBs (e.g. VGV OEM numbers + 230 replacements + 495 donor cars)
+  // 2) Merge CarzBot Family Master DBs (all 8 interconnected Egypt Master Families)
   for (const fp of familyParts) {
     if (!category) category = fp.category;
     if (!partNameAr) partNameAr = fp.nameAr;
     if (!partNameEn) partNameEn = fp.nameEn;
 
+    const owner = getFamilyPartById(fp.id);
+    const famBrand = owner?.family.family.brand ?? 'OEM';
+    const modelBySlug = new Map((owner?.family.models ?? []).map(m => [m.slug, m]));
+
     for (const oem of fp.oemNumbers) {
       const k = numberKey(oem);
       if (!k) continue;
-      const mapKey = `VGV|${k}`;
+      const mapKey = `${famBrand.toUpperCase()}|${k}`;
       if (!oeMap.has(mapKey)) {
-        oeMap.set(mapKey, { issuer: 'VGV', number: oem, normalized: k });
+        oeMap.set(mapKey, { issuer: famBrand, number: oem, normalized: k });
       }
     }
     for (const rep of fp.replacements) {
@@ -233,13 +237,17 @@ export async function resolveOemCompatibles(
       }
     }
     for (const slug of fp.vgvModels) {
-      const label = slug.toUpperCase().replace(/-/g, ' ').replace('PRO', 'Pro').replace('PLUS', 'Plus');
-      const vk = `vgv|${label.toLowerCase()}`;
+      const rec = modelBySlug.get(slug);
+      const brandLabel = rec?.brand ?? famBrand;
+      const modelLabel = rec
+        ? rec.name.replace(new RegExp(`^(?:Sinotruk\\s+)?${brandLabel}\\s+`, 'i'), '').trim()
+        : slug.toUpperCase().replace(/-/g, ' ').replace('PRO', 'Pro').replace('PLUS', 'Plus');
+      const vk = `${brandLabel.toLowerCase()}|${modelLabel.toLowerCase()}`;
       if (!vehicleMap.has(vk)) {
         vehicleMap.set(vk, {
-          brand: 'VGV',
-          model: label,
-          years: slug.startsWith('bolden') ? '2024+' : slug === 'u70' ? '2019+' : '2021+',
+          brand: brandLabel,
+          model: modelLabel,
+          years: rec?.years ?? (slug.startsWith('bolden') ? '2024+' : slug === 'u70' ? '2019+' : '2021+'),
           engine: fp.engineCodes[0] ?? null,
         });
       }

@@ -20,7 +20,7 @@ export async function GET(
     return NextResponse.json({ error: 'Family not found' }, { status: 404 });
   }
   return NextResponse.json(
-    { ...loaded.family, ownerReports: loaded.ownerReports },
+    { ...loaded.family, ownerReports: loaded.ownerReports, connectedFamilies: loaded.connectedFamilies },
     { headers: { 'Cache-Control': 'public, max-age=300' } }
   );
 }

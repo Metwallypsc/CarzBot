@@ -13,6 +13,7 @@ import {
   Flame,
   Gauge,
   Layers,
+  Link2,
   Search,
   ShieldCheck,
   Sparkles,
@@ -25,7 +26,7 @@ import {
 import { useEnglish } from './language';
 import { FamilyPartCard } from './family-part-card';
 import { OwnerReportCard } from './owner-report-card';
-import type { FamilyDatabase, OwnerReport } from '@/lib/search/families/types';
+import type { FamilyConnection, FamilyDatabase, OwnerReport } from '@/lib/search/families/types';
 
 const SYSTEM_ICONS: Record<string, typeof Wrench> = {
   filters: Droplets,
@@ -48,6 +49,7 @@ export function FamilyExplorer({
   data,
   ownerReports = [],
   familyBrands = [],
+  connectedFamilies = [],
   initialTab = 'verified',
   initialModel = 'all',
   initialSystem = 'all',
@@ -56,6 +58,7 @@ export function FamilyExplorer({
   data: FamilyDatabase;
   ownerReports?: OwnerReport[];
   familyBrands?: string[];
+  connectedFamilies?: FamilyConnection[];
   initialTab?: 'verified' | 'owners';
   initialModel?: string;
   initialSystem?: string;
@@ -85,7 +88,11 @@ export function FamilyExplorer({
     for (const m of data.models) {
       if (m.status === 'unreleased') continue;
       for (const b of familyBrands) {
-        if (m.name.toLowerCase().startsWith(b.toLowerCase() + ' ') || m.bodyType.toLowerCase() === b.toLowerCase()) {
+        if (
+          m.brand?.toLowerCase() === b.toLowerCase() ||
+          m.name.toLowerCase().startsWith(b.toLowerCase() + ' ') ||
+          m.bodyType.toLowerCase() === b.toLowerCase()
+        ) {
           present.add(b);
         }
       }
@@ -100,6 +107,7 @@ export function FamilyExplorer({
       .filter(m => {
         if (selectedBrand === 'all') return true;
         return (
+          m.brand?.toLowerCase() === selectedBrand.toLowerCase() ||
           m.name.toLowerCase().startsWith(selectedBrand.toLowerCase() + ' ') ||
           m.bodyType.toLowerCase() === selectedBrand.toLowerCase()
         );
@@ -200,10 +208,11 @@ export function FamilyExplorer({
       ? filteredOwnerReports
       : [];
 
-  const activeExcludeBrand = activeModelObj ? activeModelObj.bodyType : null;
+  const activeExcludeBrand = activeModelObj ? activeModelObj.brand ?? activeModelObj.bodyType : null;
   const activeExcludeModel = activeModelObj
-    ? activeModelObj.name.replace(new RegExp(`^${activeModelObj.bodyType}\\s+`, 'i'), '')
+    ? activeModelObj.name.replace(new RegExp(`^(?:Sinotruk\\s+)?(?:${activeExcludeBrand ?? ''}|VW)\\s+`, 'i'), '')
     : null;
+  const combinedFamilyBrand = (data.family.brands?.length ? data.family.brands : familyBrands.length ? familyBrands : [data.family.brand]).join(' / ');
 
   return (
     <div className="mx-auto w-full min-w-0 max-w-6xl px-4 py-6 sm:px-8 sm:py-8">
@@ -234,6 +243,31 @@ export function FamilyExplorer({
             {en ? 'All Car Families' : 'كل عائلات السيارات'}
           </Link>
         </div>
+
+        {/* Clean, clickable Cross-Family Connections strip */}
+        {connectedFamilies.length > 0 && (
+          <div className="mt-5 border-t border-white/15 pt-4">
+            <p className="mb-2 flex items-center gap-1.5 text-xs font-extrabold text-teal-100">
+              <Link2 size={13} aria-hidden />
+              {en ? 'Connected families sharing verified parts:' : 'عائلات تانية بتشارك نفس القطع:'}
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {connectedFamilies.map(conn => (
+                <Link
+                  key={conn.slug}
+                  href={`/families/${conn.slug}`}
+                  className="cb-pill inline-flex items-center gap-1.5 rounded-full bg-white/12 px-3 py-1 text-xs font-bold text-white ring-1 ring-white/20 transition hover:bg-white/25"
+                  title={conn.examples.join(' · ')}
+                >
+                  <span>{en ? conn.nameEn : conn.nameAr}</span>
+                  <span className="rounded-full bg-white/20 px-1.5 py-0.5 text-[10px] font-black">
+                    {conn.sharedCount}
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
       </header>
 
       {/* Step 1: Clean Visual Model Picker (with sister-brand filter pills for multi-brand families) */}
@@ -598,7 +632,7 @@ export function FamilyExplorer({
                   <FamilyPartCard
                     key={part.id}
                     part={part}
-                    familyBrand={data.family.brand}
+                    familyBrand={combinedFamilyBrand}
                     modelLabels={modelLabels}
                     excludeBrand={activeExcludeBrand}
                     excludeModel={activeExcludeModel}

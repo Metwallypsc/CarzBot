@@ -4,9 +4,10 @@ import { CATEGORY, canonicalBrand, norm } from '../intent';
 import { localPhoto } from '../discovery';
 import { registry } from '../registry';
 import vehiclePhotos from '../vehicle-photos.json';
-import { getFamily, getFamilyOwnerReports, listFamilies } from './index';
+import { getConnectedFamilies, getFamily, getFamilyOwnerReports, listFamilies } from './index';
 import type {
   DonorRegion,
+  FamilyConnection,
   FamilyDatabase,
   FamilyDonor,
   FamilyModel,
@@ -38,6 +39,7 @@ export type FamilyDirectoryItem = {
   };
   hasOwnerReports: boolean;
   isMasterDb: boolean;
+  connectedFamilies: FamilyConnection[];
 };
 
 type FamilySpec = {
@@ -113,6 +115,24 @@ export const FAMILY_SPECS: readonly FamilySpec[] = [
     modelsPreview: 'Dashing · X70 · X70 Plus · Tiggo 7 Pro · Arrizo 5 · Omoda 5',
   },
   {
+    slug: 'geely',
+    nameEn: 'Geely Group (GB Auto & Abou Ghaly)',
+    nameAr: 'عائلة جيلي (غبور / أبو غالي)',
+    parentCompany: 'Zhejiang Geely Holding Group',
+    originEn: 'Toyota & Volvo CMA Links',
+    originAr: 'متصلة بتويوتا وفولفو',
+    platformEn: 'Emgrand 7 & GX3 Pro share Toyota parts · Coolray & Monjaro share Volvo CMA',
+    platformAr: 'إمجراند 7 وGX3 Pro بتشارك قطع تويوتا · كول راي ومونجارو بتشارك فولفو السويدية',
+    descriptionEn:
+      'Complete Egypt master database covering 13 Geely models from 2006 to 2026 (CK, MK, Emgrand 7, GX3 Pro, Coolray, Azkarra, Okavango, Starray, Monjaro, New Emgrand) with verified Toyota and Volvo cross-links.',
+    descriptionAr:
+      'الدليل الشامل لسيارات جيلي في مصر (من 2006 حتى 2026: إمجراند 7، GX3 برو، كول راي، أوكافانجو، ستار راي، مونجارو، إمجراند الجديدة) مع الروابط الأصلية المباشرة لتويوتا وفولفو.',
+    brands: ['Geely'],
+    photoSlug: 'geely-coolray',
+    accent: 'from-cyan-600 to-sky-800',
+    modelsPreview: 'Emgrand 7 · GX3 Pro · Coolray · Okavango · Starray · Monjaro',
+  },
+  {
     slug: 'vgv',
     nameEn: 'Sinotruk VGV Family',
     nameAr: 'عائلة سينوتراك VGV',
@@ -144,7 +164,7 @@ export const FAMILY_SPECS: readonly FamilySpec[] = [
     descriptionAr:
       'سيارات نيسان ورينو وداسيا المشتركة في المحركات والمنصة — شوف القطع المشتركة بين جوك وقشقاي وصني مع فلوانس وميجان وداستر.',
     brands: ['Nissan', 'Renault', 'Dacia', 'Infiniti'],
-    photoSlug: 'nissan-juke',
+    photoSlug: 'nissan-sunny',
     accent: 'from-amber-600 to-orange-700',
     modelsPreview: 'Sunny · Sentra · Qashqai · Juke · Logan · Duster · Megane',
   },
@@ -587,28 +607,31 @@ export async function loadFamilyBySlug(slug: string): Promise<{
   family: FamilyDatabase;
   ownerReports: OwnerReport[];
   brands: string[];
+  connectedFamilies: FamilyConnection[];
 } | null> {
   const cleanSlug = slug.toLowerCase().trim();
   const staticFamily = getFamily(cleanSlug);
   const spec = FAMILY_SPECS.find(s => s.slug === cleanSlug);
+  const connectedFamilies = getConnectedFamilies(cleanSlug);
   if (staticFamily) {
     return {
       family: staticFamily,
       ownerReports: getFamilyOwnerReports(cleanSlug),
-      brands: spec?.brands ?? [staticFamily.family.brand],
+      brands: spec?.brands ?? staticFamily.family.brands ?? [staticFamily.family.brand],
+      connectedFamilies,
     };
   }
   if (!spec) return null;
 
   const cached = liveFamilyCache.get(cleanSlug);
   if (cached && cached.expiresAt > Date.now()) {
-    return { family: cached.data, ownerReports: [], brands: spec.brands };
+    return { family: cached.data, ownerReports: [], brands: spec.brands, connectedFamilies };
   }
 
   try {
     const data = await buildLiveFamily(spec);
     liveFamilyCache.set(cleanSlug, { expiresAt: Date.now() + CACHE_TTL_MS, data });
-    return { family: data, ownerReports: [], brands: spec.brands };
+    return { family: data, ownerReports: [], brands: spec.brands, connectedFamilies };
   } catch (err) {
     console.warn('Live family query unavailable', { slug: cleanSlug, err: err instanceof Error ? err.name : 'unknown' });
     // Graceful empty shell so the route never crashes even without DB connectivity
@@ -642,6 +665,7 @@ export async function loadFamilyBySlug(slug: string): Promise<{
       },
       ownerReports: [],
       brands: spec.brands,
+      connectedFamilies,
     };
   }
 }
@@ -723,6 +747,7 @@ export async function listAllFamiliesLive(): Promise<FamilyDirectoryItem[]> {
       },
       hasOwnerReports: ownerReports.length > 0,
       isMasterDb: Boolean(staticFam),
+      connectedFamilies: getConnectedFamilies(spec.slug),
     };
   });
 

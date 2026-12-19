@@ -21,6 +21,7 @@ export default async function FamilyDetailPage({
       data={loaded.family}
       ownerReports={loaded.ownerReports}
       familyBrands={loaded.brands}
+      connectedFamilies={loaded.connectedFamilies}
       initialTab={sp.tab === 'owners' && loaded.ownerReports.length > 0 ? 'owners' : 'verified'}
       initialModel={typeof sp.model === 'string' && sp.model ? sp.model : 'all'}
       initialSystem={typeof sp.system === 'string' && sp.system ? sp.system : 'all'}
