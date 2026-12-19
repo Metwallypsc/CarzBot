@@ -36,66 +36,182 @@ type CachedSearch = { votes?: Record<string, Vote>; query: string; hits: SearchH
 
 const EV_GUIDE_CATEGORIES = new Set(['ev_dc_adapter', 'ev_ac_cable', 'ev_home_charger', 'hv_battery_filter']);
 
-function EvMatchCard({ item }: { item: EvSearchMatch }) {
+function EvMatchCard({ item, exactMode = false }: { item: EvSearchMatch; exactMode?: boolean }) {
   const en = useEnglish();
+  const [showMechanic, setShowMechanic] = useState(exactMode);
+  const hasTechDetails = item.specs.length > 0 || item.brands.length > 0 || Boolean(item.safetyNoteAr);
+
   return (
-    <article className="cb-card cb-fade-up min-w-0 rounded-3xl border border-emerald-200 bg-white p-5 shadow-xs sm:p-6">
+    <article className="cb-card cb-fade-up min-w-0 rounded-3xl border border-slate-200/90 bg-white p-5 shadow-xs sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
-          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-extrabold text-emerald-900 ring-1 ring-emerald-200">
+          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-900">
             <Zap size={12} aria-hidden />
-            {item.kind === 'vehicle_ev_guide'
-              ? en ? 'Egypt EV & Hybrid Profile' : 'ملف كهرباء وهايبرد مصر'
-              : en ? 'EV Charging / Verified EV Filter' : 'شحن وقطع السيارات الكهربائية'}
+            {en ? 'Electric & Hybrid' : 'كهرباء وهايبرد'}
           </span>
-          <h3 className="mt-2 text-xl font-black text-slate-950">{en ? item.titleEn : item.titleAr}</h3>
+          <h3 className="mt-2 text-lg font-black text-slate-950 sm:text-xl">{en ? item.titleEn : item.titleAr}</h3>
         </div>
         {item.portBadgeAr && (
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-3 py-1 text-xs font-extrabold text-teal-950 ring-1 ring-teal-200">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-3 py-1 text-xs font-extrabold text-teal-950">
             <PlugZap size={13} aria-hidden />
             {en ? item.portBadgeEn : item.portBadgeAr}
           </span>
         )}
       </div>
 
-      <p className="mt-2.5 text-sm leading-6 text-slate-700">{en ? item.subtitleEn : item.subtitleAr}</p>
-
-      {item.specs.length > 0 && (
-        <dl className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-          {item.specs.map(s => (
-            <div key={s.labelEn} className="rounded-2xl border border-slate-100 bg-slate-50/80 p-3">
-              <dt className="text-[11px] font-bold text-slate-500">{en ? s.labelEn : s.labelAr}</dt>
-              <dd className="mt-0.5 text-xs font-black text-slate-900" dir="ltr">{s.value}</dd>
-            </div>
-          ))}
-        </dl>
-      )}
-
-      {item.brands.length > 0 && (
-        <div className="mt-3 flex flex-wrap gap-1.5">
-          {item.brands.map(b => (
-            <span key={b} dir="ltr" className="rounded-xl bg-teal-50 px-2.5 py-1 font-mono text-xs font-extrabold text-teal-950">
-              {b}
-            </span>
-          ))}
-        </div>
-      )}
+      <p className="mt-2 text-sm leading-6 text-slate-700">{en ? item.subtitleEn : item.subtitleAr}</p>
 
       {item.compatibleCars.length > 0 && (
         <div className="mt-3">
-          <AlternativesTable rows={item.compatibleCars} initialLimit={6} />
+          <AlternativesTable rows={item.compatibleCars} initialLimit={5} />
         </div>
       )}
 
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-amber-50/80 px-3.5 py-2.5 text-xs leading-5 text-amber-950">
-        <p className="flex items-start gap-2">
-          <AlertTriangle size={14} className="mt-0.5 shrink-0 text-amber-700" aria-hidden />
-          <span>{en ? item.safetyNoteEn : item.safetyNoteAr}</span>
-        </p>
-        <Link href="/ev" className="shrink-0 font-extrabold text-teal-900 underline">
-          {en ? 'Open full EV Hub ↗' : 'دليل الكهرباء الكامل ↗'}
+      {/* Technical specs & OEM part numbers tucked neatly for mechanics */}
+      {hasTechDetails && (
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
+          <button
+            type="button"
+            aria-expanded={showMechanic}
+            onClick={() => setShowMechanic(!showMechanic)}
+            className="cb-pill inline-flex items-center gap-1.5 rounded-xl bg-slate-100/90 px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-teal-50 hover:text-teal-950"
+          >
+            <Wrench size={13} aria-hidden />
+            {showMechanic
+              ? en ? 'Hide technical specs & numbers' : 'إخفاء الأرقام والتفاصيل الفنية'
+              : en ? 'Show specs & OEM numbers (for mechanics)' : 'عرض الأرقام والتفاصيل الفنية (للفنيين)'}
+            {showMechanic ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+          </button>
+          <Link href="/ev" className="text-xs font-bold text-teal-800 underline-offset-4 hover:underline">
+            {en ? 'EV helper ↗' : 'دليل الكهرباء ↗'}
+          </Link>
+        </div>
+      )}
+
+      {showMechanic && (
+        <div className="cb-fade-up mt-3 space-y-3 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 text-xs">
+          {item.specs.length > 0 && (
+            <dl className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {item.specs.map(s => (
+                <div key={s.labelEn} className="rounded-xl bg-white p-2.5">
+                  <dt className="text-[11px] font-bold text-slate-500">{en ? s.labelEn : s.labelAr}</dt>
+                  <dd className="mt-0.5 font-black text-slate-900" dir="ltr">{s.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          {item.brands.length > 0 && (
+            <div className="flex flex-wrap gap-1.5">
+              {item.brands.map(b => (
+                <span key={b} dir="ltr" className="rounded-lg bg-white px-2.5 py-1 font-mono font-bold text-teal-950 ring-1 ring-slate-200">
+                  {b}
+                </span>
+              ))}
+            </div>
+          )}
+          {item.safetyNoteAr && (
+            <p className="flex items-start gap-2 rounded-xl bg-amber-50/80 px-3 py-2 text-amber-950">
+              <AlertTriangle size={14} className="mt-0.5 shrink-0 text-amber-700" aria-hidden />
+              <span>{en ? item.safetyNoteEn : item.safetyNoteAr}</span>
+            </p>
+          )}
+        </div>
+      )}
+    </article>
+  );
+}
+
+function VinResultCard({
+  vin,
+  onSearchCar,
+}: {
+  vin: NonNullable<Intent['vinDecoded']>;
+  onSearchCar: (q: string) => void;
+}) {
+  const en = useEnglish();
+  const [showTech, setShowTech] = useState(false);
+  const title = [vin.make, vin.model, vin.year].filter(Boolean).join(' ') || vin.vin;
+
+  return (
+    <article className="cb-fade-up rounded-3xl border border-teal-200 bg-white p-5 shadow-xs sm:p-6">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-3 py-1 text-[11px] font-extrabold text-teal-900">
+            <Sparkles size={12} aria-hidden />
+            {en ? 'Vehicle decoded from VIN' : 'تم التعرف على العربية من رقم الشاسيه'}
+          </span>
+          <h3 className="mt-2 text-xl font-black text-slate-950 sm:text-2xl" dir="ltr">{title}</h3>
+          {vin.originCountry && (
+            <p className="mt-0.5 text-xs text-slate-500">
+              {en ? `Origin: ${vin.originCountry}` : `بلد التصنيع: ${vin.originCountry}`}
+            </p>
+          )}
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {vin.carzbotSearchQuery && (
+            <button
+              type="button"
+              onClick={() => onSearchCar(vin.carzbotSearchQuery!)}
+              className="cb-pill rounded-xl bg-[#103f39] px-4 py-2 text-xs font-extrabold text-white hover:bg-teal-800"
+            >
+              {en ? `Search ${vin.make ?? 'car'} parts` : `ابحث عن قطع العربية`}
+            </button>
+          )}
+          {vin.carzbotFamilySlug && (
+            <Link
+              href={`/families/${vin.carzbotFamilySlug}`}
+              className="cb-pill rounded-xl border border-teal-200 bg-teal-50 px-3.5 py-2 text-xs font-extrabold text-teal-950 hover:bg-teal-100"
+            >
+              {en ? 'Open Car Family ↗' : 'عائلة العربية ↗'}
+            </Link>
+          )}
+        </div>
+      </div>
+
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
+        <button
+          type="button"
+          aria-expanded={showTech}
+          onClick={() => setShowTech(!showTech)}
+          className="cb-pill inline-flex items-center gap-1.5 rounded-xl bg-slate-100/90 px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-teal-50 hover:text-teal-950"
+        >
+          <Wrench size={13} aria-hidden />
+          {showTech
+            ? en ? 'Hide VIN technical specs' : 'إخفاء تفاصيل الشاسيه'
+            : en ? 'Show VIN technical details (for mechanics)' : 'عرض تفاصيل الشاسيه (للفنيين)'}
+          {showTech ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+        </button>
+        <Link href={`/vin?vin=${encodeURIComponent(vin.vin)}`} className="text-xs font-bold text-teal-800 hover:underline">
+          {en ? 'Full VIN & OEM tool ↗' : 'أداة الشاسيه الكاملة ↗'}
         </Link>
       </div>
+
+      {showTech && (
+        <dl className="cb-fade-up mt-3 grid grid-cols-2 gap-2 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 text-xs sm:grid-cols-4">
+          <div className="rounded-xl bg-white p-2.5">
+            <dt className="text-[11px] font-bold text-slate-500">VIN</dt>
+            <dd className="mt-0.5 break-all font-mono font-bold text-slate-900" dir="ltr">{vin.vin}</dd>
+          </div>
+          {vin.engine && (
+            <div className="rounded-xl bg-white p-2.5">
+              <dt className="text-[11px] font-bold text-slate-500">{en ? 'Engine' : 'الموتور'}</dt>
+              <dd className="mt-0.5 font-bold text-slate-900" dir="ltr">{vin.engine}</dd>
+            </div>
+          )}
+          {vin.fuelType && (
+            <div className="rounded-xl bg-white p-2.5">
+              <dt className="text-[11px] font-bold text-slate-500">{en ? 'Fuel' : 'الوقود'}</dt>
+              <dd className="mt-0.5 font-bold text-slate-900" dir="ltr">{vin.fuelType}</dd>
+            </div>
+          )}
+          {vin.bodyStyle && (
+            <div className="rounded-xl bg-white p-2.5">
+              <dt className="text-[11px] font-bold text-slate-500">{en ? 'Body' : 'الهيكل'}</dt>
+              <dd className="mt-0.5 font-bold text-slate-900" dir="ltr">{vin.bodyStyle}</dd>
+            </div>
+          )}
+        </dl>
+      )}
     </article>
   );
 }
@@ -468,7 +584,7 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
   const specs=engineChoice||selectedPart?[]:displayIntent?.serviceSpecs??[];
   const leads=engineChoice?[]:(displayIntent?.supplierReferences??[]).filter(r=>!selectedPart||r.category===selectedPart);
   const engines=selectedPart?[]:(displayIntent?.engineRecords??[]).filter(r=>!chosenCode||r.code===chosenCode&&(!chosenPower||r.kw===Number(chosenPower)));
-  const noResults = !engines.length && !leads.length && !specs.length && !regional.length && !displayFamilyParts.length && !displayOwnerReports.length && !displayEvMatches.length && !displayIntent?.chooseFilter && !activePendingPart && (displayIntent?.requestedYears?.length??0)<2 && !displayHits.length && !displayCommunity.length && !displayEvidence.length && !isLocked && !displayIntent?.clarification;
+  const noResults = !engines.length && !leads.length && !specs.length && !regional.length && !displayFamilyParts.length && !displayOwnerReports.length && !displayEvMatches.length && !displayIntent?.vinDecoded && !displayIntent?.chooseFilter && !activePendingPart && (displayIntent?.requestedYears?.length??0)<2 && !displayHits.length && !displayCommunity.length && !displayEvidence.length && !isLocked && !displayIntent?.clarification;
 
   const refinement=[!displayIntent?.engineCode&&chosenCode,!displayIntent?.powerKw&&chosenPower&&chosenPower+' kW'].filter(Boolean).join(' ');
   const yearTerm=[displayTerm,refinement,selectedPart&&CATEGORY[selectedPart]?.label].filter(Boolean).join(' ');
@@ -489,12 +605,11 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
   const showHomeHero = home && !displayTerm && !busy && !guidedFilter && !activePendingPart;
 
   return (
-    <section className={`mx-auto w-full min-w-0 max-w-[850px] px-5 ${showHomeHero ? 'cb-hero pt-[clamp(55px,13vh,145px)] pb-20' : 'py-4 sm:py-8'}`}>
+    <section className={`mx-auto w-full min-w-0 max-w-[780px] px-5 ${showHomeHero ? 'cb-hero flex flex-1 flex-col justify-center py-16 sm:py-24' : 'py-4 sm:py-8'}`}>
       {showHomeHero && (
-        <div className="mb-9 text-center motion-safe:animate-in motion-safe:fade-in motion-safe:duration-500">
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-teal-100 bg-white px-3.5 py-1.5 text-xs font-bold text-teal-800"><span className="h-2 w-2 rounded-full bg-teal-600 ring-4 ring-teal-50"/>{t("بحث ومقارنة قطع الغيار")}</div>
-          <h1 className="text-[clamp(2.1rem,5.4vw,4.2rem)] font-black leading-tight tracking-tight text-slate-950">{t("ابحث عن قطعة")} <span className="text-[#17695f]">{t("عربيتك")}</span></h1>
-          <p className="mt-4 text-base leading-8 text-slate-500">{t("اكتب اسم القطعة وموديل العربية وسنة الصنع، أو اختار عربيتك من تحت.")}</p>
+        <div className="mb-7 text-center motion-safe:animate-in motion-safe:fade-in motion-safe:duration-500">
+          <h1 className="text-[clamp(2rem,5vw,3.6rem)] font-black leading-tight tracking-tight text-slate-950">{t("ابحث عن قطعة")} <span className="text-[#17695f]">{t("عربيتك")}</span></h1>
+          <p className="mt-3 text-sm leading-7 text-slate-500 sm:text-base">{en ? 'Type your car, part, or problem in plain words — or paste a part number or VIN.' : 'اكتب اسم عربيتك أو القطعة بالطريقة العادية — أو حتى أوصف المشكلة.'}</p>
         </div>
       )}
 
@@ -504,7 +619,7 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
           setQ(val);
           if (!val.trim()) { setGuidedFilter(false); setPendingPart(null); }
         }}
-        run={() => void run()}
+        run={override => void run(override)}
         disabled={busy || isLocked}
         busy={busy}
         home={showHomeHero}
@@ -577,6 +692,11 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
                 </span>
               )}
             </div>
+          )}
+
+          {/* Inline Decoded VIN Card (when a mechanic or driver pastes a 17-char VIN into main search!) */}
+          {displayIntent?.vinDecoded && (
+            <VinResultCard vin={displayIntent.vinDecoded} onSearchCar={carQ => void run(carQ)} />
           )}
 
           {/* 1. CAR PHOTO HERO CARD (Top of results — clean, visual, zero clutter!) */}
@@ -672,15 +792,18 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
           )}
 
           {allHits.length > 0 && !(displayIntent?.brand === 'VGV' && displayIntent.model) && engineOptions.length > 1 && !displayIntent?.compareWith && !displayIntent?.engineCode && (
-            <div className="flex flex-wrap items-end gap-3 rounded-2xl border bg-slate-50 p-3.5">
-              <div className="min-w-48 flex-1">
-                <label htmlFor="engine-choice" className="mb-1 block text-xs font-bold text-slate-700">{t("تصفية حسب المحرك")}</label>
+            <details className="rounded-2xl border border-slate-200/80 bg-slate-50/70">
+              <summary className="cursor-pointer px-4 py-2.5 text-xs font-bold text-slate-600 hover:text-teal-900">
+                {en ? `Filter by engine code (${engineOptions.length} — for mechanics)` : `تصفية حسب كود الموتور (${engineOptions.length} — للفنيين)`}
+              </summary>
+              <div className="px-4 pb-3.5 pt-1">
+                <label htmlFor="engine-choice" className="sr-only">{t("تصفية حسب المحرك")}</label>
                 <select id="engine-choice" value={engineChoice} onChange={e => { setEngineChoice(e.target.value); setSelectedPart(''); }} className="w-full rounded-xl border bg-white px-3 py-2 text-sm">
                   <option value="">{t("كل المحركات")}</option>
                   {engineOptions.map(code => <option key={code} value={code}>{code}</option>)}
                 </select>
               </div>
-            </div>
+            </details>
           )}
 
           {/* Part category tabs when browsing all parts of one vehicle */}
@@ -744,7 +867,7 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
           {displayEvMatches.length > 0 && (
             <section className="space-y-4" aria-label={en ? 'EV & Hybrid Matches' : 'نتائج الكهرباء والهايبرد'}>
               {displayEvMatches.map(item => (
-                <EvMatchCard key={item.id} item={item} />
+                <EvMatchCard key={item.id} item={item} exactMode={!!displayIntent?.exactNumber} />
               ))}
             </section>
           )}
@@ -783,6 +906,7 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
                   initialVote={showCached ? cached.votes?.[part.id] : undefined}
                   excludeBrand={displayIntent?.brand}
                   excludeModel={displayIntent?.model}
+                  defaultExpanded={!!displayIntent?.exactNumber || !!displayIntent?.engineCode}
                 />
               ))}
             </section>
@@ -795,7 +919,7 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
               hit={hit}
               year={displayIntent?.year}
               comparison={displayIntent?.compareWith}
-              exactMode={!!displayIntent?.exactNumber}
+              exactMode={!!displayIntent?.exactNumber || !!displayIntent?.engineCode}
               searchedBrand={displayIntent?.brand}
               searchedModel={displayIntent?.model}
               initialVote={showCached ? cached.votes?.[hit.id] : undefined}

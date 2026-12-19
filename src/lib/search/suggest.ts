@@ -82,11 +82,40 @@ async function suggestionDirectory(){
    return entries(catalog,directory);
  }).finally(()=>{refreshing=undefined;});
 }
+// Fast Franco-Arabic prefix map for instant autocomplete as normal Egyptian users type in Latin characters
+const FRANCO_SUGGEST_PREFIX: Readonly<Record<string, string>> = {
+  felter: 'فلتر',
+  flter: 'فلتر',
+  zait: 'زيت',
+  zeet: 'زيت',
+  faramel: 'تيل فرامل',
+  teel: 'تيل',
+  bojyhat: 'بوجيهات',
+  bogehat: 'بوجيهات',
+  takyeef: 'تكييف',
+  takyef: 'تكييف',
+  takeef: 'تكييف',
+  mosa3deen: 'مساعدين',
+  mosa3din: 'مساعدين',
+  batarya: 'بطارية',
+  masahat: 'مساحات',
+  kabl: 'كابل',
+  sha7n: 'شحن',
+  shahen: 'شاحن',
+};
+
+const SUGGEST_CACHE = new Map<string, { ts: number; items: string[] }>();
+const SUGGEST_CACHE_TTL_MS = 60_000;
+
 export async function suggestions(raw:string,en=false){
  if(raw.trim().length<2)return [];
+ const cacheKey = `${en ? '1' : '0'}:${raw.trim().toLowerCase()}`;
+ const cached = SUGGEST_CACHE.get(cacheKey);
+ if (cached && Date.now() - cached.ts < SUGGEST_CACHE_TTL_MS) return cached.items;
  const directory=await suggestionDirectory();
  const t=translator(en);
- const tokens=raw.trim().split(/\s+/);
+ const rawTokens=raw.trim().split(/\s+/);
+ const tokens=rawTokens.map(tok => FRANCO_SUGGEST_PREFIX[tok.toLowerCase()] ?? tok);
  const original=norm(raw);
  const out=new Map<string,number>();
  for(let size=Math.min(4,tokens.length);size>0;size--){
@@ -103,5 +132,8 @@ export async function suggestions(raw:string,en=false){
   }
   if(out.size>=5)break;
  }
- return [...out].sort((a,b)=>a[1]-b[1]).slice(0,5).map(([label])=>label);
+ const result = [...out].sort((a,b)=>a[1]-b[1]).slice(0,5).map(([label])=>label);
+ if (SUGGEST_CACHE.size > 250) SUGGEST_CACHE.clear();
+ SUGGEST_CACHE.set(cacheKey, { ts: Date.now(), items: result });
+ return result;
 }

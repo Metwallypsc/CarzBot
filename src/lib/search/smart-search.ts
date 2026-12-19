@@ -8,7 +8,8 @@ import { discoverNames, oilLeads, vehicleInfo, localPhoto } from './discovery';
 import {attachOffers} from './offers';
 import {registry,enrichVehicle,identityKey} from './registry';
 import { catalogNames, CATEGORY, knownBrands, knownModels, norm, numberKey, parseIntent, parseSearch, type Intent, type RegionalReference, type VehicleName } from './intent';
-import { detectPlainSymptom, fuzzyCorrectQuery } from './fuzzy';
+import { detectPlainSymptom, extractIsoVin, fuzzyCorrectQuery } from './fuzzy';
+import { lookupVin } from './automotive-dataset';
 import { evVehicleNames, searchEvGuide, type EvSearchMatch } from './ev';
 import {activeCatalog,catalogYears,publishedHits,type ActiveCatalog} from './release-search';
 import { researchHits, type SearchHit } from './research-preview';
@@ -66,6 +67,59 @@ export async function smartSearch(q:string, modelId:number|null, context?:Search
  const listings=trustarListings();
  const names=[...evVehicleNames(),...familyVehicleNames(),...technicalNames,...catalogNames(catalog.vehicles),...models.candidates(q),...discoverNames(q),...[...products,...listings].flatMap(p=>p.fitments.map(f=>({brand:String(f.brand),model:String(f.model)}))),...previewVehicleNames(useLocal),...registered.map(v=>({brand:String(v.brand),model:String(v.model)}))];
  const exact=trustarIdentifier(q);
+ // Seamless 17-character ISO 3779 VIN auto-detection right inside the ONE main search bar (great for mechanics & owners!)
+ const pastedVin = !exact && !modelId ? extractIsoVin(q) : null;
+ if (pastedVin) {
+   const decoded = await lookupVin(pastedVin, { lang: 'ar', includeFluids: false, includeMaintenance: false }).catch(() => null);
+   if (decoded) {
+     const vinDecoded = {
+       vin: decoded.vin,
+       make: decoded.vehicle.make,
+       model: decoded.vehicle.model,
+       year: decoded.vehicle.year,
+       originCountry: decoded.vehicle.originCountry,
+       engine: decoded.vehicle.engine,
+       fuelType: decoded.vehicle.fuelType,
+       transmission: decoded.vehicle.transmission,
+       bodyStyle: decoded.vehicle.bodyStyle,
+       source: decoded.source,
+       carzbotSearchQuery: decoded.carzbotSearchQuery,
+       carzbotFamilySlug: decoded.carzbotFamilySlug,
+     };
+     const derivedQuery = [decoded.vehicle.make, decoded.vehicle.model, decoded.vehicle.year].filter(Boolean).join(' ').trim();
+     const derivedIntent: Intent = {
+       ...(derivedQuery ? parseSearch(derivedQuery, [...names, ...models.candidates(derivedQuery)]) : parseSearch('', [])),
+       mode: 'vehicle',
+       unresolvedVehicle: false,
+       clarification: null,
+       vinDecoded,
+     };
+     if (derivedIntent.brand && derivedIntent.model) {
+       const details = vehicleInfo(derivedIntent.brand, derivedIntent.model, derivedIntent.year);
+       derivedIntent.vehicleInfo = enrichVehicle(
+         details ?? { brand: derivedIntent.brand, model: derivedIntent.model.toUpperCase(), parent: null, years: [], filterYears: [], generations: [] },
+         models.find({ brand: derivedIntent.brand, model: derivedIntent.model }),
+       );
+       derivedIntent.vehicleInfo.catalogYears = catalogYears(catalog.vehicles, { brand: derivedIntent.brand, model: derivedIntent.model });
+     }
+     const vinEv = derivedQuery ? searchEvGuide(derivedQuery, derivedIntent) : [];
+     const vinFamily = derivedIntent.brand ? searchFamilies(derivedIntent, derivedQuery) : [];
+     const vinReports = derivedIntent.brand ? searchOwnerReports(derivedIntent, derivedQuery) : [];
+     const vinHits = derivedIntent.brand && derivedIntent.model && !useLocal
+       ? await publishedHits(sqlClient, catalog, derivedIntent, [])
+       : [];
+     attachDimensions(vinHits);
+     return {
+       intent: derivedIntent,
+       hits: vinHits,
+       externalEvidence: [],
+       community: [],
+       familyParts: vinFamily,
+       ownerReports: vinReports,
+       evMatches: vinEv,
+     };
+   }
+ }
  let effectiveQuery = q;
  let intent=exact ? {...parseSearch('',[]),mode:'identifier' as const,exactNumber:numberKey(exact.mpn)} : parseSearch(q,names);
 

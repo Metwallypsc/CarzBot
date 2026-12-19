@@ -197,12 +197,37 @@ function itemToMatch(item: EvPartOrAdapter): EvSearchMatch {
   };
 }
 
+function brandReferenceCodes(brands: string[]): string[] {
+  const codes: string[] = [];
+  for (const b of brands) {
+    // Extract OEM / aftermarket codes like "1EA 819 669", "CUK 36 006", "G92DH-02050", "11263391"
+    const stripped = b.replace(/\([^)]*\)/g, ' ');
+    const afterPrefix = stripped.replace(/^(?:MANN-FILTER|VAG OEM|SAIC \/ MG OEM|Toyota Genuine|BYD OEM|Tesla OEM)\s+/i, '').trim();
+    const compact = afterPrefix.replace(/[^a-z0-9]/gi, '').toUpperCase();
+    if (compact.length >= 6 && /\d/.test(compact)) codes.push(compact);
+    for (const m of stripped.matchAll(/\b[A-Z0-9]{2,}[-\s]?[A-Z0-9]{2,}(?:[-\s]?[A-Z0-9]{2,})?\b/gi)) {
+      const tok = m[0].replace(/[^a-z0-9]/gi, '').toUpperCase();
+      if (tok.length >= 6 && /\d/.test(tok)) codes.push(tok);
+    }
+  }
+  return [...new Set(codes)];
+}
+
 /**
  * Search Egypt EV & Hybrid models, AC/DC charging cables & adapters, and verified EV/Hybrid filters.
+ * Also supports direct mechanic OEM/aftermarket part-number lookup (e.g. "1EA 819 669", "CUK 20 060", "G92DH-02050").
  * Never interferes with regular ICE car queries (e.g. VGV, Jetour, Corolla petrol).
  */
 export function searchEvGuide(rawQuery: string, intent: Intent): EvSearchMatch[] {
-  if (intent.compareWith || intent.exactNumber) return [];
+  if (intent.compareWith) return [];
+
+  // Mechanic OEM / aftermarket part-number lookup for verified EV & Hybrid filters
+  if (intent.exactNumber) {
+    const target = intent.exactNumber.replace(/[^a-z0-9]/gi, '').toUpperCase();
+    if (target.length < 6) return [];
+    const matched = CATALOG.items.filter(item => brandReferenceCodes(item.brands).includes(target));
+    return matched.map(itemToMatch);
+  }
 
   const qNorm = norm(rawQuery);
   const asksEvTerm =

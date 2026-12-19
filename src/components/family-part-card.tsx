@@ -170,6 +170,7 @@ export function FamilyPartCard({
   excludeModel,
   familyBrand = 'VGV',
   modelLabels,
+  defaultExpanded = false,
 }: {
   part: FamilyPart;
   eventId?: string | null;
@@ -183,9 +184,10 @@ export function FamilyPartCard({
   excludeModel?: string | null;
   familyBrand?: string;
   modelLabels?: Record<string, string>;
+  defaultExpanded?: boolean;
 }) {
   const en = useEnglish();
-  const [showMechanic, setShowMechanic] = useState(false);
+  const [showMechanic, setShowMechanic] = useState(defaultExpanded);
 
   const sortedReps = useMemo(() => sortFriendlyReplacements(part.replacements), [part.replacements]);
   const isVgvFamily = familyBrand.toLowerCase() === 'vgv';
@@ -230,6 +232,11 @@ export function FamilyPartCard({
   }, [part.donors, part.vgvModels, defaultRegion, excludeBrand, excludeModel, isVgvFamily]);
 
   const friendlyTitle = cleanPartTitle(en ? part.nameEn : part.nameAr);
+  const searchedOtherBrand = Boolean(excludeBrand && excludeBrand.toLowerCase() !== familyBrand.toLowerCase());
+  const searchedLabel = [excludeBrand, excludeModel]
+    .filter(Boolean)
+    .join(' ')
+    .replace(/\b[a-z]/g, c => c.toUpperCase());
   const vehicleDisplay = carLabel || (isVgvFamily ? `VGV ${modelsSummary}` : modelsSummary);
 
   return (
@@ -290,10 +297,24 @@ export function FamilyPartCard({
 
           {!carPhoto && (
             <p className="mt-1 text-xs font-medium text-slate-500" dir="auto">
-              {en ? 'Vehicle: ' : 'العربية: '}
-              <bdi dir="ltr" className="font-bold text-slate-700">
-                {vehicleDisplay}
-              </bdi>
+              {searchedOtherBrand && searchedLabel ? (
+                <>
+                  {en ? 'Fits: ' : 'مطابق لـ '}
+                  <bdi dir="ltr" className="font-bold text-teal-900">
+                    {searchedLabel}
+                  </bdi>
+                  <span className="ms-1 text-slate-400">
+                    {en ? '(shared part)' : '(قطعة مشتركة)'}
+                  </span>
+                </>
+              ) : (
+                <>
+                  {en ? 'Vehicle: ' : 'العربية: '}
+                  <bdi dir="ltr" className="font-bold text-slate-700">
+                    {vehicleDisplay}
+                  </bdi>
+                </>
+              )}
             </p>
           )}
         </div>

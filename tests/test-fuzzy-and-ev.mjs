@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { CATEGORY, knownBrands, knownModels, norm, parseSearch } from '../src/lib/search/intent.ts';
-import { detectPlainSymptom, fuzzyCorrectQuery } from '../src/lib/search/fuzzy.ts';
+import { detectPlainSymptom, extractIsoVin, fuzzyCorrectQuery } from '../src/lib/search/fuzzy.ts';
 import { evVehicleNames, getEvCatalog, searchEvGuide } from '../src/lib/search/ev/index.ts';
 
 // Build lexicon identically to smart-search.ts
@@ -34,6 +34,9 @@ const typoCases = [
   ['بوجبهات في جي في يو 70 برو', 'VGV', 'u70 pro', 'spark_plug'],
   ['مساعيدين VGV U70 Pro', 'VGV', 'u70 pro', 'shock_absorber'],
   ['تيل فراملل VGV U70 Pro', 'VGV', 'u70 pro', 'brake_pad'],
+  ['felter zet hyundai elantra', 'Hyundai', 'elantra', 'oil_filter'],
+  ['felter takyeef toyota corolla', 'Toyota', 'corolla', 'cabin_filter'],
+  ['faramel toyota corolla', 'Toyota', 'corolla', 'brake_pad'],
 ];
 
 for (const [raw, expBrand, expModel, expCat] of typoCases) {
@@ -62,7 +65,12 @@ assert.equal(detectPlainSymptom('تنتيش وتقطيع في السحب')?.cate
 assert.equal(detectPlainSymptom('عايز شاحن منزلي للعربية الكهرباء')?.category, 'ev_home_charger');
 assert.equal(detectPlainSymptom('أدابتور شحن سريع CCS2 to GBT')?.category, 'ev_dc_adapter');
 assert.equal(detectPlainSymptom('فلتر تبريد بطارية الهايبرد')?.category, 'hv_battery_filter');
-console.log('PASS plain-language everyday symptom detection for non-technical drivers');
+assert.equal(detectPlainSymptom('صوت ونة في العجل')?.category, 'wheel_bearing');
+assert.equal(detectPlainSymptom('المساحات بتخطط')?.category, 'wiper');
+assert.equal(extractIsoVin('JTDBU4EE9A9123456'), 'JTDBU4EE9A9123456');
+assert.equal(extractIsoVin('26300-35504'), null);
+assert.equal(extractIsoVin('1EA 819 669'), null);
+console.log('PASS plain-language everyday symptom detection & ISO 3779 VIN auto-detection');
 
 // 4. Egypt EV & Hybrid database (OpenEV Data v1.24.0 + Verified MANN-FILTER / OEM catalogs)
 const evCatalog = getEvCatalog();
@@ -88,7 +96,16 @@ const corollaHybIntent = parseSearch('فلتر بطارية تويوتا كور�
 const corollaHyb = searchEvGuide('فلتر بطارية تويوتا كورولا هايبرد', corollaHybIntent);
 assert.ok(corollaHyb.some(m => m.id === 'toyota-hv-battery-filter'));
 
+// Mechanic EV OEM part-number lookup (works directly from main search bar)
+const mebOemIntent = parseSearch('1EA 819 669', sampleVehicles);
+assert.equal(mebOemIntent.exactNumber, '1EA819669');
+assert.ok(searchEvGuide('1EA 819 669', mebOemIntent).some(m => m.id === 'meb-cabin'));
+
+const hvOemIntent = parseSearch('G92DH-02050', sampleVehicles);
+assert.equal(hvOemIntent.exactNumber, 'G92DH02050');
+assert.ok(searchEvGuide('G92DH-02050', hvOemIntent).some(m => m.id === 'toyota-hv-battery-filter'));
+
 // Regular petrol car query must NOT trigger EV matches
 const petrolIntent = parseSearch('فلتر زيت VGV U70 Pro', sampleVehicles);
 assert.deepEqual(searchEvGuide('فلتر زيت VGV U70 Pro', petrolIntent), []);
-console.log('PASS Egypt EV & Hybrid database (OpenEV Data v1.24.0), AC/DC adapters, EV/HV filters, and ICE isolation');
+console.log('PASS Egypt EV & Hybrid database (OpenEV Data v1.24.0), AC/DC adapters, mechanic EV OEM codes, and ICE isolation');

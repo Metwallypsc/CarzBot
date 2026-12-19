@@ -123,6 +123,55 @@ const EXACT_TYPO_MAP: Readonly<Record<string, string>> = {
   'chager': 'charger',
   'cabel': 'cable',
   'dolfin': 'dolphin',
+  // Egyptian Franco-Arabic everyday words (lets normal users type naturally in Latin letters)
+  'felter': 'فلتر',
+  'flter': 'فلتر',
+  'falater': 'فلتر',
+  'zait': 'زيت',
+  'zeet': 'زيت',
+  'zet': 'زيت',
+  'hawa': 'هواء',
+  'hawa2': 'هواء',
+  'hawaa': 'هواء',
+  'takyeef': 'تكييف',
+  'takyef': 'تكييف',
+  'takeef': 'تكييف',
+  'banzeen': 'بنزين',
+  'benzin': 'بنزين',
+  'benzeen': 'بنزين',
+  'faramel': 'تيل فرامل',
+  'teel': 'تيل',
+  'til': 'تيل',
+  'bojyhat': 'بوجيهات',
+  'bogehat': 'بوجيهات',
+  'bogeehat': 'بوجيهات',
+  'boge': 'بوجيهات',
+  'mosa3deen': 'مساعدين',
+  'mosa3din': 'مساعدين',
+  'mosaadeen': 'مساعدين',
+  'mosaadin': 'مساعدين',
+  'batarya': 'بطارية',
+  'bateria': 'بطارية',
+  'masahat': 'مساحات',
+  'masa7at': 'مساحات',
+  'tanabeer': 'طنابير',
+  'tanabir': 'طنابير',
+  'ma2asat': 'مقصات',
+  'kobaln': 'كبالن',
+  'kobl': 'كبالن',
+  'mobina': 'موبينة',
+  'dinamo': 'دينامو',
+  'marsh': 'مارش',
+  'tirmostat': 'ثرموستات',
+  'raditor': 'ردياتير',
+  'kabl': 'كابل شحن',
+  'sha7n': 'شحن',
+  'shahen': 'شاحن',
+  'kahraba': 'كهرباء',
+  'kahrba': 'كهرباء',
+  'fanoos': 'فانوس',
+  'fanos': 'فانوس',
+  'ekesdam': 'اكصدام',
 };
 
 export type PlainSymptomMatch = {
@@ -205,7 +254,45 @@ const SYMPTOM_RULES: readonly { patterns: RegExp[]; match: PlainSymptomMatch }[]
     ],
     match: { category: 'hv_battery_filter', labelAr: 'فلتر تبريد بطارية الهايبرد', labelEn: 'HV Battery Cooling Filter', isEvGuide: true },
   },
+  {
+    patterns: [
+      /(?:صوت\s*)?(?:ون[ةه]|زنة|وش)\s*(?:في\s*)?(?:العجل|الكاوتش|العجلة)/iu,
+      /\b(?:wheel\s*(?:humming|roaring|noise))\b/i,
+    ],
+    match: { category: 'wheel_bearing', labelAr: 'رمان بلي عجل', labelEn: 'Wheel Bearing' },
+  },
+  {
+    patterns: [
+      /(?:المساحات|مساحات).*(?:بتخطط|مبتمسحش|مش\s*بتمسح|ناشف[ةه]|بتزيق)/iu,
+      /\b(?:streaking\s*wipers?|bad\s*wipers?)\b/i,
+    ],
+    match: { category: 'wiper', labelAr: 'مساحات زجاج', labelEn: 'Wiper Blades' },
+  },
+  {
+    patterns: [
+      /(?:رعش[ةه]|رج[ةه]|اهتزاز).*(?:مع\s*الفرامل|وقت\s*الفرامل|لما\s*ادوس\s*فرامل)/iu,
+      /\b(?:brake\s*(?:vibration|shaking|warped))\b/i,
+    ],
+    match: { category: 'brake_disc', labelAr: 'طنابير فرامل', labelEn: 'Brake Discs' },
+  },
+  {
+    patterns: [
+      /(?:النور\s*(?:ضعيف|اتحرق|مقطوع)|لمب[ةه]\s*(?:محروق[ةه]|اتحرقت))/iu,
+      /\b(?:burnt?\s*headlight|headlight\s*(?:out|dim))\b/i,
+    ],
+    match: { category: 'headlamp_bulb', labelAr: 'لمبة الفانوس الأمامي', labelEn: 'Headlight Bulb' },
+  },
 ];
+
+// Detect a strict 17-character ISO 3779 VIN pasted directly into the main search bar (never false-triggers on OEM numbers).
+export function extractIsoVin(raw: string): string | null {
+  const cleaned = raw.trim().replace(/[\s-]+/g, '').toUpperCase();
+  if (!/^[A-HJ-NPR-Z0-9]{17}$/.test(cleaned)) return null;
+  if (!/[A-Z]/.test(cleaned) || !/\d/.test(cleaned)) return null;
+  // Position 10 (index 9) must be a valid ISO 3779 model-year character (excludes I, O, Q, U, Z, 0)
+  if (!/^[A-HJ-NPR-TV-Y1-9]$/.test(cleaned[9])) return null;
+  return cleaned;
+}
 
 export function detectPlainSymptom(raw: string): PlainSymptomMatch | null {
   const cleaned = normalizeArabic(raw);
