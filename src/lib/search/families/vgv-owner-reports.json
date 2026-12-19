@@ -163,6 +163,16 @@
         "statusEn": "Owner suggestion (rear · verify)",
         "noteAr": "ذُكر كبديل محتمل للتيل الخلفي عند عدم توفر تيجو 7.",
         "noteEn": "Mentioned as a possible rear fallback when Tiggo 7 pads are out of stock."
+      },
+      {
+        "brand": "Zotye",
+        "model": "T600 / T300 (تيل خلفي)",
+        "years": "—",
+        "status": "suggested",
+        "statusAr": "اقتراح مالك (خلفي · طابق الشكل)",
+        "statusEn": "Owner suggestion (rear · verify)",
+        "noteAr": "ذُكرت زوتي T600 / T300 في الجروب كخيار إضافي للتيل الخلفي — قارن المقاس قبل التركيب.",
+        "noteEn": "Zotye T600 / T300 mentioned in group discussions as an additional rear pad candidate — verify physically."
       }
     ]
   },

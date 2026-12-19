@@ -168,6 +168,8 @@ export function FamilyPartCard({
   carLabel,
   excludeBrand,
   excludeModel,
+  familyBrand = 'VGV',
+  modelLabels,
 }: {
   part: FamilyPart;
   eventId?: string | null;
@@ -179,12 +181,19 @@ export function FamilyPartCard({
   carLabel?: string;
   excludeBrand?: string | null;
   excludeModel?: string | null;
+  familyBrand?: string;
+  modelLabels?: Record<string, string>;
 }) {
   const en = useEnglish();
   const [showMechanic, setShowMechanic] = useState(false);
 
   const sortedReps = useMemo(() => sortFriendlyReplacements(part.replacements), [part.replacements]);
-  const modelsSummary = part.vgvModels.map(s => MODEL_LABELS[s] ?? s).join(' · ');
+  const isVgvFamily = familyBrand.toLowerCase() === 'vgv';
+  const modelsSummary = useMemo(() => {
+    const names = part.vgvModels.map(s => modelLabels?.[s] ?? MODEL_LABELS[s] ?? s.replace(/-/g, ' '));
+    const shown = names.slice(0, 4).join(' · ');
+    return names.length > 4 ? `${shown} (+${names.length - 4})` : shown;
+  }, [part.vgvModels, modelLabels]);
 
   // Build simple 3-column rows: Brand | Model | Model Year
   const tableRows = useMemo<AlternativeCarRow[]>(() => {
@@ -206,8 +215,8 @@ export function FamilyPartCard({
         region: d.region,
       });
     }
-    // If user searched a non-VGV car (e.g. Audi Q5), include the matching VGV cars as alternatives in the table too!
-    if (exB && exB !== 'vgv') {
+    // If user searched a non-VGV car against VGV family DB (e.g. Audi Q5), include matching VGV cars too
+    if (isVgvFamily && exB && exB !== 'vgv') {
       for (const slug of part.vgvModels) {
         out.unshift({
           brand: 'VGV',
@@ -218,9 +227,10 @@ export function FamilyPartCard({
       }
     }
     return out;
-  }, [part.donors, part.vgvModels, defaultRegion, excludeBrand, excludeModel]);
+  }, [part.donors, part.vgvModels, defaultRegion, excludeBrand, excludeModel, isVgvFamily]);
 
   const friendlyTitle = cleanPartTitle(en ? part.nameEn : part.nameAr);
+  const vehicleDisplay = carLabel || (isVgvFamily ? `VGV ${modelsSummary}` : modelsSummary);
 
   return (
     <article
@@ -234,7 +244,7 @@ export function FamilyPartCard({
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={carPhoto.src}
-              alt={carLabel || `VGV ${modelsSummary}`}
+              alt={vehicleDisplay}
               className="h-full w-full object-cover"
             />
           </div>
@@ -243,7 +253,7 @@ export function FamilyPartCard({
               {en ? 'Selected Vehicle' : 'العربية المختارة'}
             </p>
             <p className="mt-0.5 text-xl font-black text-slate-950">
-              <bdi dir="ltr">{carLabel || `VGV ${modelsSummary}`}</bdi>
+              <bdi dir="ltr">{vehicleDisplay}</bdi>
             </p>
           </div>
         </div>
@@ -282,15 +292,67 @@ export function FamilyPartCard({
             <p className="mt-1 text-xs font-medium text-slate-500" dir="auto">
               {en ? 'Vehicle: ' : 'العربية: '}
               <bdi dir="ltr" className="font-bold text-slate-700">
-                VGV {modelsSummary}
+                {vehicleDisplay}
               </bdi>
             </p>
           )}
         </div>
       </div>
 
-      {/* 3. SIMPLE 3-COLUMN ALTERNATIVES TABLE (Brand | Model | Model Year) */}
-      <AlternativesTable rows={tableRows} initialLimit={detail ? 10 : 6} />
+      {/* 3. SIMPLE 3-COLUMN ALTERNATIVES TABLE (Donor Cars when available, or Verified Brands when specific to model) */}
+      {tableRows.length > 0 ? (
+        <AlternativesTable rows={tableRows} initialLimit={detail ? 10 : 6} />
+      ) : sortedReps.length > 0 ? (
+        <div className="mt-4">
+          <h4 className="mb-2 text-sm font-extrabold text-slate-900">
+            {en ? 'Verified Replacement Brands' : 'الماركات البديلة المعتمدة للقطعة'}
+          </h4>
+          <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+            <table className="w-full border-collapse text-sm">
+              <thead>
+                <tr className="border-b border-slate-200 bg-slate-50/90 text-xs font-extrabold text-slate-600">
+                  <th scope="col" className="px-3.5 py-2.5 text-start sm:px-4">
+                    {en ? 'Brand' : 'الشركة البديلة'}
+                  </th>
+                  <th scope="col" className="px-3.5 py-2.5 text-start sm:px-4">
+                    {en ? 'Model Fit' : 'الموديل'}
+                  </th>
+                  <th scope="col" className="px-3.5 py-2.5 text-start sm:px-4">
+                    {en ? 'Type' : 'الحالة'}
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {sortedReps.slice(0, 6).map((rep, idx) => (
+                  <tr key={`${rep.brand}-${rep.mpn}-${idx}`} className="transition hover:bg-teal-50/40">
+                    <td className="px-3.5 py-2.5 text-start font-extrabold text-slate-950 sm:px-4">
+                      <bdi dir="ltr">{rep.brand}</bdi>
+                    </td>
+                    <td className="px-3.5 py-2.5 text-start font-semibold text-slate-800 sm:px-4">
+                      <bdi dir="ltr">{modelsSummary || vehicleDisplay}</bdi>
+                    </td>
+                    <td className="px-3.5 py-2.5 text-start text-xs font-bold text-teal-800 sm:px-4">
+                      {rep.tier === 'vgv_regional_oem'
+                        ? en
+                          ? 'Original OEM'
+                          : 'أصلي من المصنع'
+                        : rep.tier === 'manual_spec'
+                          ? en
+                            ? 'Owner Manual Spec'
+                            : 'مواصفة الكتيّب'
+                          : en
+                            ? 'Verified Aftermarket'
+                            : 'بديل كتالوج معتمد'}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ) : (
+        <AlternativesTable rows={[]} initialLimit={6} />
+      )}
 
       {/* 4. COLLAPSED MECHANIC DRAWER (Part numbers, OEMs, dimensions & sources — hidden until requested!) */}
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
@@ -338,7 +400,13 @@ export function FamilyPartCard({
                     dir="ltr"
                     className="inline-flex items-center gap-1 rounded-lg bg-teal-50 px-2 py-0.5 font-mono font-bold text-teal-950"
                   >
-                    {oem}
+                    <Link
+                      href={`/vin?tab=oem&part=${encodeURIComponent(oem.split(/\s+/).at(-1) ?? oem)}`}
+                      className="hover:underline"
+                      title={en ? 'Cross-reference OEM number' : 'فحص بدائل رقم المصنع'}
+                    >
+                      {oem}
+                    </Link>
                     <CopyPill value={oem} />
                   </span>
                 ))}

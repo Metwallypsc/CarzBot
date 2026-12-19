@@ -16,9 +16,79 @@ import type {
 } from './automotive-dataset-types';
 
 const DEFAULT_BASE_URL = 'https://api.automotivedataset.com';
+const NHTSA_VPIC_BASE_URL = 'https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValuesExtended';
 const PROVIDER_DOCS_URL = 'https://automotivedataset.com/developers/parts-catalogue';
 const MAX_RESPONSE_BYTES = 512 * 1024;
 const REQUEST_TIMEOUT_MS = 6_500;
+const VPIC_TIMEOUT_MS = 4_000;
+const VPIC_CACHE_TTL_MS = 10 * 60_000;
+
+const vpicCache = new Map<string, { expiresAt: number; data: Record<string, string> | null }>();
+
+function titleCaseMake(raw: string): string {
+  const clean = raw.trim();
+  if (!clean) return clean;
+  if (/^(BMW|GMC|BYD|MG|VGV|VW|SEAT|JAC|GAC|BAIC|RAM|MINI|ORA)$/i.test(clean)) return clean.toUpperCase();
+  return clean
+    .toLowerCase()
+    .replace(/\b[a-z]/g, ch => ch.toUpperCase());
+}
+
+async function fetchFreeNhtsaVpic(
+  vin: string,
+  options: { fetchImpl?: typeof fetch; signal?: AbortSignal } = {},
+): Promise<Record<string, string> | null> {
+  const now = Date.now();
+  const cached = vpicCache.get(vin);
+  if (cached && cached.expiresAt > now) return cached.data;
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), VPIC_TIMEOUT_MS);
+  const onExternalAbort = () => controller.abort();
+  if (options.signal) {
+    if (options.signal.aborted) {
+      clearTimeout(timer);
+      return null;
+    }
+    options.signal.addEventListener('abort', onExternalAbort, { once: true });
+  }
+
+  try {
+    const fetcher = options.fetchImpl ?? fetch;
+    const url = `${NHTSA_VPIC_BASE_URL}/${encodeURIComponent(vin)}?format=json`;
+    const res = await fetcher(url, {
+      method: 'GET',
+      headers: { Accept: 'application/json' },
+      redirect: 'error',
+      signal: controller.signal,
+    });
+    if (!res.ok) {
+      await res.body?.cancel();
+      return null;
+    }
+    const text = await res.text();
+    if (text.length > MAX_RESPONSE_BYTES) return null;
+    const parsed = JSON.parse(text) as { Results?: Record<string, unknown>[] };
+    const row = Array.isArray(parsed.Results) ? parsed.Results[0] : null;
+    if (!row || typeof row !== 'object') return null;
+
+    const cleanRow: Record<string, string> = {};
+    for (const [k, v] of Object.entries(row)) {
+      if (typeof v === 'string' && v.trim() && !/^(not applicable|null|none)$/i.test(v.trim())) {
+        cleanRow[k] = v.trim();
+      }
+    }
+    const hasVehicle = Boolean(cleanRow.Make || cleanRow.Model);
+    const result = hasVehicle ? cleanRow : null;
+    vpicCache.set(vin, { expiresAt: Date.now() + VPIC_CACHE_TTL_MS, data: result });
+    return result;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+    if (options.signal) options.signal.removeEventListener('abort', onExternalAbort);
+  }
+}
 
 // 19 OEM EPC catalogue groups documented by AutomotiveDataset (22+ global brands).
 // Chinese domestic brands (VGV, Chery, Jetour, MG, Geely, BYD, Haval, Changan, BAIC)
@@ -588,6 +658,7 @@ export async function lookupVin(
     lang?: CatalogLang;
     includeFluids?: boolean;
     includeMaintenance?: boolean;
+    allowFreeVpic?: boolean;
     fetchImpl?: typeof fetch;
     env?: Record<string, string | undefined>;
     signal?: AbortSignal;
@@ -606,11 +677,13 @@ export async function lookupVin(
     trim: null,
     engine: null,
     displacement: null,
+    cylinders: null,
     fuelType: null,
     transmission: null,
     driveType: null,
     bodyStyle: null,
     originCountry: offline.originCountry,
+    plantCity: null,
     plantCode: offline.format === 'iso3779' ? offline.vin[10] : null,
   };
 
@@ -692,6 +765,30 @@ export async function lookupVin(
     maintenance = parseMaintenance(maintenanceRaw);
   }
 
+  // Tier 2 (100% Free Live Official NHTSA vPIC dataset): enriches Make/Model/Trim/Engine/Body/Plant when live paid key isn't active.
+  if (source === 'offline_wmi' && offline.format === 'iso3779' && options.allowFreeVpic !== false) {
+    const vpic = await fetchFreeNhtsaVpic(offline.vin, { fetchImpl: options.fetchImpl, signal: options.signal });
+    if (vpic && (vpic.Model || vpic.Make)) {
+      source = 'nhtsa_vpic';
+      if (vpic.Make) vehicle.make = canonicalBrand(titleCaseMake(vpic.Make));
+      if (vpic.Model) vehicle.model = vpic.Model;
+      if (vpic.ModelYear && /^\d{4}$/.test(vpic.ModelYear)) vehicle.year = Number(vpic.ModelYear);
+      if (vpic.Trim) vehicle.trim = vpic.Trim;
+      if (vpic.EngineModel) vehicle.engine = vpic.EngineModel;
+      if (vpic.DisplacementL) {
+        const disp = vpic.DisplacementL.includes('L') ? vpic.DisplacementL : `${vpic.DisplacementL}L`;
+        vehicle.displacement = vpic.EngineCylinders ? `${disp} (${vpic.EngineCylinders} cyl)` : disp;
+      }
+      if (vpic.EngineCylinders) vehicle.cylinders = vpic.EngineCylinders;
+      if (vpic.FuelTypePrimary) vehicle.fuelType = vpic.FuelTypePrimary;
+      if (vpic.TransmissionStyle) vehicle.transmission = vpic.TransmissionStyle;
+      if (vpic.DriveType) vehicle.driveType = vpic.DriveType;
+      if (vpic.BodyClass) vehicle.bodyStyle = vpic.BodyClass;
+      if (vpic.PlantCountry) vehicle.originCountry = titleCaseMake(vpic.PlantCountry);
+      if (vpic.PlantCity) vehicle.plantCity = titleCaseMake(vpic.PlantCity);
+    }
+  }
+
   const slug = epcBrandSlug(vehicle.make) ?? offline.epcBrandSlug;
   const familySlug = vehicle.make ? CARZBOT_FAMILY_BRANDS[vehicle.make.toLowerCase()] ?? offline.carzbotFamilySlug : offline.carzbotFamilySlug;
   const searchParts = [vehicle.make, vehicle.model, vehicle.year ? String(vehicle.year) : null].filter(Boolean);
@@ -716,7 +813,7 @@ export async function lookupVin(
     maintenance,
     carzbotSearchQuery: searchParts.length ? searchParts.join(' ') : null,
     carzbotFamilySlug: familySlug,
-    providerUrl: PROVIDER_DOCS_URL,
+    providerUrl: source === 'nhtsa_vpic' ? 'https://vpic.nhtsa.dot.gov/api/' : PROVIDER_DOCS_URL,
   };
 }
 

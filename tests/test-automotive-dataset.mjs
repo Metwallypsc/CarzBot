@@ -57,20 +57,55 @@ assert.equal(supportsEpcBrand('Jetour'), false);
 assert.equal(supportsEpcBrand('Chery'), false);
 console.log('PASS ISO 3779 validation, check digit, WMI decoding, and EPC vs Chinese family mapping');
 
-// 3. Fail-closed behavior when AUTOMOTIVE_DATASET_API_KEY is unset (0 network calls)
+// 3. Fail-closed behavior when AUTOMOTIVE_DATASET_API_KEY is unset and free vPIC disabled (0 network calls)
 let networkCalls = 0;
 const failIfCalled = async () => {
   networkCalls++;
-  throw new Error('Network should never be called without an API key');
+  throw new Error('Network should never be called when live APIs are disabled');
 };
 assert.equal(automotiveDatasetConfigured({}), false);
-const offlineResult = await lookupVin('4T1B11HK5JU623819', { env: {}, fetchImpl: failIfCalled });
+const offlineResult = await lookupVin('4T1B11HK0JU623819', { env: {}, allowFreeVpic: false, fetchImpl: failIfCalled });
 assert.ok(offlineResult);
 assert.equal(offlineResult.source, 'offline_wmi');
 assert.equal(offlineResult.liveApiConfigured, false);
 assert.equal(offlineResult.vehicle.make, 'Toyota');
 assert.equal(offlineResult.carzbotSearchQuery, 'Toyota 2018');
 assert.equal(networkCalls, 0);
+
+// 3b. Tier 2 Free Live NHTSA vPIC dataset fallback when paid key is unset
+const mockVpicFetch = async url => {
+  assert.ok(String(url).includes('vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValuesExtended/4T1B11HK0JU623819'));
+  return new Response(
+    JSON.stringify({
+      Results: [
+        {
+          Make: 'TOYOTA',
+          Model: 'Camry',
+          ModelYear: '2018',
+          Trim: 'LE',
+          EngineModel: 'A25A-FKS',
+          DisplacementL: '2.5',
+          EngineCylinders: '4',
+          FuelTypePrimary: 'Gasoline',
+          TransmissionStyle: 'Automatic',
+          DriveType: '4x2',
+          BodyClass: 'Sedan/Saloon',
+          PlantCountry: 'UNITED STATES (USA)',
+          PlantCity: 'GEORGETOWN',
+        },
+      ],
+    }),
+    { status: 200, headers: { 'content-type': 'application/json' } },
+  );
+};
+const freeVpicResult = await lookupVin('4T1B11HK0JU623819', { env: {}, fetchImpl: mockVpicFetch });
+assert.ok(freeVpicResult);
+assert.equal(freeVpicResult.source, 'nhtsa_vpic');
+assert.equal(freeVpicResult.vehicle.make, 'Toyota');
+assert.equal(freeVpicResult.vehicle.model, 'Camry');
+assert.equal(freeVpicResult.vehicle.engine, 'A25A-FKS');
+assert.equal(freeVpicResult.carzbotSearchQuery, 'Toyota Camry 2018');
+console.log('PASS Tier 2 free NHTSA vPIC VIN decoding when AutomotiveDataset API key is absent');
 
 const unconfiguredProvider = createAutomotiveDatasetProvider({
   id: 'automotive-dataset-unconfigured-test',

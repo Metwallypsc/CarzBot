@@ -4,6 +4,8 @@ import Link from 'next/link';
 import {
   BatteryCharging,
   Car,
+  ChevronDown,
+  ChevronUp,
   CloudRain,
   Cog,
   Disc,
@@ -21,9 +23,9 @@ import {
   X,
 } from 'lucide-react';
 import { useEnglish } from './language';
-import { FamilyPartCard, REGION_META } from './family-part-card';
+import { FamilyPartCard } from './family-part-card';
 import { OwnerReportCard } from './owner-report-card';
-import type { DonorRegion, FamilyDatabase, OwnerReport } from '@/lib/search/families/types';
+import type { FamilyDatabase, OwnerReport } from '@/lib/search/families/types';
 
 const SYSTEM_ICONS: Record<string, typeof Wrench> = {
   filters: Droplets,
@@ -39,11 +41,13 @@ const SYSTEM_ICONS: Record<string, typeof Wrench> = {
   body_wheels_fluids: Sparkles,
 };
 
-const PAGE_SIZE = 12;
+const PAGE_SIZE = 10;
+const INITIAL_MODELS_VISIBLE = 8;
 
 export function FamilyExplorer({
   data,
   ownerReports = [],
+  familyBrands = [],
   initialTab = 'verified',
   initialModel = 'all',
   initialSystem = 'all',
@@ -51,6 +55,7 @@ export function FamilyExplorer({
 }: {
   data: FamilyDatabase;
   ownerReports?: OwnerReport[];
+  familyBrands?: string[];
   initialTab?: 'verified' | 'owners';
   initialModel?: string;
   initialSystem?: string;
@@ -58,21 +63,81 @@ export function FamilyExplorer({
 }) {
   const en = useEnglish();
   const [activeTab, setActiveTab] = useState<'verified' | 'owners'>(initialTab);
+  const [selectedBrand, setSelectedBrand] = useState<string>('all');
   const [selectedModel, setSelectedModel] = useState<string>(initialModel);
   const [selectedSystem, setSelectedSystem] = useState<string>(initialSystem);
-  const [regionFilter, setRegionFilter] = useState<DonorRegion | 'ALL'>('ALL');
+  const [showAllModels, setShowAllModels] = useState(false);
   const [query, setQuery] = useState(initialQuery);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+
+  // Build slug -> clean display label map for FamilyPartCard
+  const modelLabels = useMemo(() => {
+    const map: Record<string, string> = {};
+    for (const m of data.models) {
+      map[m.slug] = m.name.replace(/^Sinotruk\s+/i, '');
+    }
+    return map;
+  }, [data.models]);
+
+  // Distinct sister brands inside this family (only show brand switcher when >1 brand has models)
+  const availableBrands = useMemo(() => {
+    const present = new Set<string>();
+    for (const m of data.models) {
+      if (m.status === 'unreleased') continue;
+      for (const b of familyBrands) {
+        if (m.name.toLowerCase().startsWith(b.toLowerCase() + ' ') || m.bodyType.toLowerCase() === b.toLowerCase()) {
+          present.add(b);
+        }
+      }
+    }
+    return familyBrands.filter(b => present.has(b));
+  }, [data.models, familyBrands]);
+
+  // Photographed active models first; obscure / unphotographed models cleanly tucked behind "+ More models"
+  const activeModels = useMemo(() => {
+    return data.models
+      .filter(m => m.status !== 'unreleased')
+      .filter(m => {
+        if (selectedBrand === 'all') return true;
+        return (
+          m.name.toLowerCase().startsWith(selectedBrand.toLowerCase() + ' ') ||
+          m.bodyType.toLowerCase() === selectedBrand.toLowerCase()
+        );
+      })
+      .sort((a, b) => {
+        const photoDiff = (b.photo ? 1 : 0) - (a.photo ? 1 : 0);
+        if (photoDiff !== 0) return photoDiff;
+        return b.stats.parts - a.stats.parts;
+      });
+  }, [data.models, selectedBrand]);
+
+  const photographedModels = useMemo(() => activeModels.filter(m => m.photo), [activeModels]);
+  const primaryModels = useMemo(() => {
+    if (showAllModels) return activeModels;
+    if (photographedModels.length >= 4 && photographedModels.length < activeModels.length) {
+      return photographedModels.slice(0, INITIAL_MODELS_VISIBLE);
+    }
+    return activeModels.slice(0, INITIAL_MODELS_VISIBLE);
+  }, [activeModels, photographedModels, showAllModels]);
+
+  const hiddenModelCount = Math.max(0, activeModels.length - primaryModels.length);
 
   const activeModelObj = useMemo(
     () => data.models.find(m => m.slug === selectedModel) ?? null,
     [data.models, selectedModel]
   );
 
+  // Scope parts to selected brand or selected model, and sort donor-rich cross-brand parts first
   const modelScopedParts = useMemo(() => {
-    if (selectedModel === 'all') return data.parts;
-    return data.parts.filter(p => p.vgvModels.includes(selectedModel));
-  }, [data.parts, selectedModel]);
+    let scoped = data.parts;
+    if (selectedModel !== 'all') {
+      scoped = scoped.filter(p => p.vgvModels.includes(selectedModel));
+    } else if (selectedBrand !== 'all') {
+      const slugs = new Set(activeModels.map(m => m.slug));
+      scoped = scoped.filter(p => p.vgvModels.some(s => slugs.has(s)));
+    }
+    return [...scoped].sort((a, b) => b.donors.length - a.donors.length || b.replacements.length - a.replacements.length);
+  }, [data.parts, selectedModel, selectedBrand, activeModels]);
 
   const systemCounts = useMemo(() => {
     const map = new Map<string, number>();
@@ -86,7 +151,6 @@ export function FamilyExplorer({
     const q = query.trim().toLowerCase();
     return modelScopedParts.filter(p => {
       if (selectedSystem !== 'all' && p.system !== selectedSystem) return false;
-      if (regionFilter !== 'ALL' && !p.donors.some(d => d.region === regionFilter)) return false;
       if (q) {
         const hay = [
           p.nameEn,
@@ -104,7 +168,7 @@ export function FamilyExplorer({
       }
       return true;
     });
-  }, [modelScopedParts, selectedSystem, regionFilter, query]);
+  }, [modelScopedParts, selectedSystem, query]);
 
   const displayedParts = filteredParts.slice(0, visibleCount);
 
@@ -130,6 +194,17 @@ export function FamilyExplorer({
     });
   }, [ownerReports, selectedModel, query]);
 
+  // If user searches on Verified tab and owner reports match (e.g. "مساعدين" or "تربو"), surface them automatically!
+  const inlineOwnerMatches =
+    activeTab === 'verified' && query.trim().length >= 2 && filteredOwnerReports.length > 0
+      ? filteredOwnerReports
+      : [];
+
+  const activeExcludeBrand = activeModelObj ? activeModelObj.bodyType : null;
+  const activeExcludeModel = activeModelObj
+    ? activeModelObj.name.replace(new RegExp(`^${activeModelObj.bodyType}\\s+`, 'i'), '')
+    : null;
+
   return (
     <div className="mx-auto w-full min-w-0 max-w-6xl px-4 py-6 sm:px-8 sm:py-8">
       {/* Breadcrumb */}
@@ -141,7 +216,7 @@ export function FamilyExplorer({
         <span className="text-slate-900">{en ? data.family.nameEn : data.family.nameAr}</span>
       </nav>
 
-      {/* Clean, Inviting Hero */}
+      {/* Clean, Focused Hero */}
       <header className="cb-fade-up rounded-3xl bg-gradient-to-br from-[#0f3c37] via-[#15534c] to-[#1f756a] p-6 text-white shadow-md sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="max-w-2xl">
@@ -149,9 +224,7 @@ export function FamilyExplorer({
               {en ? data.family.nameEn : data.family.nameAr}
             </h1>
             <p className="mt-1.5 text-sm leading-6 text-teal-50/90">
-              {en
-                ? 'Pick your model below, choose what you need, and get clean replacement names right away.'
-                : 'اختار موديل عربيتك، حدد القطعة المطلوبة، وشوف أشهر البدائل والعربيات المشتركة ببساطة.'}
+              {en ? data.family.descriptionEn : data.family.descriptionAr}
             </p>
           </div>
           <Link
@@ -163,81 +236,147 @@ export function FamilyExplorer({
         </div>
       </header>
 
-      {/* Step 1: Compact, Clean Visual Model Picker */}
-      <section className="mt-6" aria-label={en ? 'Choose a model' : 'اختار الموديل'}>
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-base font-black text-slate-950 sm:text-lg">
-            {en ? '1. Pick your model' : '١. اختار الموديل'}
-          </h2>
-          {selectedModel !== 'all' && (
-            <button
-              type="button"
-              onClick={() => { setSelectedModel('all'); setVisibleCount(PAGE_SIZE); }}
-              className="cb-pill inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-bold text-slate-700 hover:bg-slate-50"
-            >
-              <X size={13} />
-              {en ? 'All models' : 'كل الموديلات'}
-            </button>
-          )}
-        </div>
-
-        <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-          {data.models.filter(m => m.status !== 'unreleased').map(m => {
-            const active = selectedModel === m.slug;
-            return (
+      {/* Step 1: Clean Visual Model Picker (with sister-brand filter pills for multi-brand families) */}
+      {data.models.length > 0 && (
+        <section className="mt-6" aria-label={en ? 'Choose a model' : 'اختار الموديل'}>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-base font-black text-slate-950 sm:text-lg">
+              {en ? '1. Pick your car model' : '١. اختار موديل عربيتك'}
+            </h2>
+            {(selectedModel !== 'all' || selectedBrand !== 'all') && (
               <button
-                key={m.slug}
                 type="button"
-                aria-pressed={active}
                 onClick={() => {
-                  setSelectedModel(active ? 'all' : m.slug);
+                  setSelectedBrand('all');
+                  setSelectedModel('all');
                   setVisibleCount(PAGE_SIZE);
                 }}
-                className={`cb-card group flex flex-col overflow-hidden rounded-2xl border text-start ${
-                  active
-                    ? 'border-[#103f39] bg-teal-50/70 ring-2 ring-[#103f39]'
-                    : 'border-slate-200 bg-white hover:border-teal-400'
+                className="cb-pill inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-bold text-slate-700 hover:bg-slate-50"
+              >
+                <X size={13} />
+                {en ? 'Show all models' : 'عرض كل الموديلات'}
+              </button>
+            )}
+          </div>
+
+          {availableBrands.length > 1 && (
+            <div className="mt-3 flex flex-wrap gap-1.5" role="group" aria-label={en ? 'Sister brands' : 'الماركات الشقيقة'}>
+              <button
+                type="button"
+                aria-pressed={selectedBrand === 'all'}
+                onClick={() => {
+                  setSelectedBrand('all');
+                  setSelectedModel('all');
+                  setVisibleCount(PAGE_SIZE);
+                }}
+                className={`cb-pill rounded-full border px-3 py-1.5 text-xs font-extrabold ${
+                  selectedBrand === 'all'
+                    ? 'border-[#103f39] bg-[#103f39] text-white'
+                    : 'border-slate-200 bg-white text-slate-700 hover:border-teal-500'
                 }`}
               >
-                <div className="relative h-28 w-full overflow-hidden bg-slate-100">
-                  {m.photo ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={m.photo.src}
-                      alt={en ? m.name : m.nameAr}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
-                    />
-                  ) : (
-                    <div className="flex h-full flex-col items-center justify-center gap-1.5 bg-gradient-to-br from-[#0e3834] via-[#134a43] to-[#1a5f56] p-3 text-center text-white">
-                      <Car size={24} className="text-teal-200" aria-hidden />
-                      <span className="line-clamp-1 text-[11px] font-extrabold text-white" dir="ltr">
-                        {m.name.replace(/^Sinotruk\s+/i, '')}
-                      </span>
-                      <span className="rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-bold text-teal-100" dir="ltr">
-                        {m.years}
-                      </span>
-                    </div>
-                  )}
-                </div>
-
-                <div className="p-3">
-                  <h3 className="truncate text-sm font-extrabold text-slate-950" dir="ltr">
-                    {m.name}
-                  </h3>
-                  <p className="mt-0.5 text-[11px] text-slate-500">
-                    {m.stats.parts} {en ? 'parts ready' : 'قطعة متوفرة'}
-                  </p>
-                </div>
+                {en ? 'All brands' : 'كل الماركات'}
               </button>
-            );
-          })}
-        </div>
-      </section>
+              {availableBrands.map(b => (
+                <button
+                  key={b}
+                  type="button"
+                  aria-pressed={selectedBrand === b}
+                  onClick={() => {
+                    setSelectedBrand(b);
+                    setSelectedModel('all');
+                    setVisibleCount(PAGE_SIZE);
+                  }}
+                  className={`cb-pill rounded-full border px-3 py-1.5 text-xs font-extrabold ${
+                    selectedBrand === b
+                      ? 'border-[#103f39] bg-[#103f39] text-white'
+                      : 'border-slate-200 bg-white text-slate-700 hover:border-teal-500'
+                  }`}
+                >
+                  <bdi dir="ltr">{b}</bdi>
+                </button>
+              ))}
+            </div>
+          )}
 
-      {/* Selected Vehicle Hero Strip (Car Photo + Clean Model Name) */}
+          <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+            {primaryModels.map(m => {
+              const active = selectedModel === m.slug;
+              return (
+                <button
+                  key={m.slug}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => {
+                    setSelectedModel(active ? 'all' : m.slug);
+                    setVisibleCount(PAGE_SIZE);
+                  }}
+                  className={`cb-card group flex flex-col overflow-hidden rounded-2xl border text-start ${
+                    active
+                      ? 'border-[#103f39] bg-teal-50/70 ring-2 ring-[#103f39]'
+                      : 'border-slate-200 bg-white hover:border-teal-400'
+                  }`}
+                >
+                  <div className="relative h-28 w-full overflow-hidden bg-slate-100">
+                    {m.photo ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={m.photo.src}
+                        alt={en ? m.name : m.nameAr}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                      />
+                    ) : (
+                      <div className="flex h-full flex-col items-center justify-center gap-1.5 bg-gradient-to-br from-[#0e3834] via-[#134a43] to-[#1a5f56] p-3 text-center text-white">
+                        <Car size={24} className="text-teal-200" aria-hidden />
+                        <span className="line-clamp-1 text-[11px] font-extrabold text-white" dir="ltr">
+                          {m.name.replace(/^Sinotruk\s+/i, '')}
+                        </span>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="p-3">
+                    <h3 className="truncate text-sm font-extrabold text-slate-950" dir="ltr">
+                      {m.name.replace(/^Sinotruk\s+/i, '')}
+                    </h3>
+                    <p className="mt-0.5 text-[11px] text-slate-500">
+                      {m.stats.parts} {en ? 'parts' : 'قطعة'}
+                      {m.years && m.years !== '—' ? ` · ${m.years}` : ''}
+                    </p>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+
+          {hiddenModelCount > 0 && (
+            <div className="mt-3 text-center">
+              <button
+                type="button"
+                onClick={() => setShowAllModels(!showAllModels)}
+                className="cb-pill inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-4 py-1.5 text-xs font-bold text-slate-700 hover:border-teal-600 hover:text-teal-950"
+              >
+                {showAllModels ? (
+                  <>
+                    <ChevronUp size={14} />
+                    {en ? 'Show fewer models' : 'عرض الموديلات الرئيسية فقط'}
+                  </>
+                ) : (
+                  <>
+                    <ChevronDown size={14} />
+                    {en ? `Show ${hiddenModelCount} more models` : `عرض ${hiddenModelCount} موديل إضافي`}
+                  </>
+                )}
+              </button>
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* Selected Vehicle Banner (Clean Car Photo + Model Name) */}
       {activeModelObj && (
-        <div className="cb-fade-up mt-4 flex flex-col items-center gap-4 rounded-3xl border border-teal-200 bg-white p-4 shadow-xs sm:flex-row">
+        <div className="cb-fade-up mt-5 flex flex-col items-center gap-4 rounded-3xl border border-teal-200 bg-white p-4 shadow-xs sm:flex-row">
           {activeModelObj.photo && (
             <div className="h-28 w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 sm:h-24 sm:w-44 sm:shrink-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -250,101 +389,96 @@ export function FamilyExplorer({
           )}
           <div className="min-w-0 flex-1 text-center sm:text-start">
             <p className="text-xs font-bold text-teal-800">{en ? 'Selected Vehicle' : 'العربية المختارة'}</p>
-            <p className="text-lg font-black text-slate-950"><bdi dir="ltr">{activeModelObj.name}</bdi></p>
-            <p className="mt-0.5 text-xs text-slate-600">{en ? activeModelObj.bodyType : activeModelObj.bodyTypeAr} · {activeModelObj.years}</p>
+            <p className="text-lg font-black text-slate-950">
+              <bdi dir="ltr">{activeModelObj.name.replace(/^Sinotruk\s+/i, '')}</bdi>
+            </p>
+            <p className="mt-0.5 text-xs text-slate-600">
+              {en ? activeModelObj.bodyType : activeModelObj.bodyTypeAr}
+              {activeModelObj.years && activeModelObj.years !== '—' ? ` · ${activeModelObj.years}` : ''}
+            </p>
           </div>
+          <Link
+            href={`/search?q=${encodeURIComponent(activeModelObj.name.replace(/^Sinotruk\s+/i, ''))}`}
+            className="cb-pill inline-flex items-center gap-1.5 rounded-2xl bg-[#103f39] px-4 py-2.5 text-xs font-extrabold text-white hover:bg-teal-800"
+          >
+            <Search size={14} aria-hidden />
+            {en ? 'Full Search' : 'بحث شامل'}
+          </Link>
         </div>
       )}
 
-      {/* Step 2: Source Switcher (Verified Catalog vs Egypt Owners Group Reports) */}
+      {/* Step 2: Clean Part Search & Category Chips */}
       <section className="mt-7 space-y-4">
-        {ownerReports.length > 0 && (
-          <div className="flex flex-wrap gap-2" role="tablist" aria-label={en ? 'Data source layer' : 'مصدر البيانات'}>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === 'verified'}
-              onClick={() => { setActiveTab('verified'); setVisibleCount(PAGE_SIZE); }}
-              className={`cb-pill inline-flex items-center gap-2 rounded-2xl border px-4 py-2.5 text-xs font-extrabold sm:text-sm ${
-                activeTab === 'verified'
-                  ? 'border-[#103f39] bg-[#103f39] text-white shadow-xs'
-                  : 'border-slate-200 bg-white text-slate-700 hover:border-teal-400'
-              }`}
-            >
-              <ShieldCheck size={16} aria-hidden />
-              {en ? `Verified Catalog (${filteredParts.length})` : `القطع الموثّقة من الكتالوج (${filteredParts.length})`}
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === 'owners'}
-              onClick={() => setActiveTab('owners')}
-              className={`cb-pill inline-flex items-center gap-2 rounded-2xl border px-4 py-2.5 text-xs font-extrabold sm:text-sm ${
-                activeTab === 'owners'
-                  ? 'border-amber-600 bg-amber-600 text-white shadow-xs'
-                  : 'border-amber-200 bg-amber-50/70 text-amber-950 hover:border-amber-400'
-              }`}
-            >
-              <Users size={16} aria-hidden />
-              {en ? `Egypt Owners Reports (${filteredOwnerReports.length})` : `تجارب ملاك جروب مصر (${filteredOwnerReports.length})`}
-            </button>
-          </div>
-        )}
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-base font-black text-slate-950 sm:text-lg">
+            {en ? '2. Browse parts & replacements' : '٢. اختار القطعة وشوف البدائل'}
+          </h2>
 
-        <div className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-xs sm:flex-row sm:items-center">
-          <div className="relative flex flex-1 items-center">
-            <Search size={18} className="pointer-events-none absolute start-3.5 text-teal-700" aria-hidden />
-            <input
-              type="search"
-              value={query}
-              onChange={e => { setQuery(e.target.value); setVisibleCount(PAGE_SIZE); }}
-              placeholder={
-                en
-                  ? 'Type a part (oil filter, brake pad), brand (Bosch, MANN), or car (Audi, Hyundai)...'
-                  : 'اكتب اسم القطعة (فلتر زيت، تيل فرامل) أو الماركة (Bosch, MANN) أو عربية (Audi, Hyundai)...'
-              }
-              aria-label={en ? 'Filter parts and replacements' : 'فلترة القطع والبدائل'}
-              className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pe-9 ps-10 text-sm text-slate-950 outline-none focus:border-teal-600 focus:bg-white"
-            />
-            {query && (
+          {ownerReports.length > 0 && (
+            <div className="flex flex-wrap gap-2" role="tablist" aria-label={en ? 'Data source layer' : 'مصدر البيانات'}>
               <button
                 type="button"
-                onClick={() => setQuery('')}
-                aria-label={en ? 'Clear search' : 'مسح'}
-                className="absolute end-2.5 rounded-full p-1 text-slate-400 hover:bg-slate-200 hover:text-slate-700"
-              >
-                <X size={15} />
-              </button>
-            )}
-          </div>
-
-          <div className="flex flex-wrap items-center gap-1.5">
-            <button
-              type="button"
-              aria-pressed={regionFilter === 'ALL'}
-              onClick={() => { setRegionFilter('ALL'); setVisibleCount(PAGE_SIZE); }}
-              className={`cb-pill rounded-full border px-2.5 py-1 text-xs font-bold ${
-                regionFilter === 'ALL'
-                  ? 'border-slate-900 bg-slate-900 text-white'
-                  : 'border-slate-200 bg-white text-slate-600'
-              }`}
-            >
-              {en ? 'All origins' : 'كل المنشأ'}
-            </button>
-            {(['European', 'Chinese', 'Japanese_Korean', 'American'] as DonorRegion[]).map(r => (
-              <button
-                key={r}
-                type="button"
-                aria-pressed={regionFilter === r}
-                onClick={() => { setRegionFilter(regionFilter === r ? 'ALL' : r); setVisibleCount(PAGE_SIZE); }}
-                className={`cb-pill rounded-full border px-2.5 py-1 text-xs font-bold ${
-                  regionFilter === r ? REGION_META[r].active : REGION_META[r].pill
+                role="tab"
+                aria-selected={activeTab === 'verified'}
+                onClick={() => {
+                  setActiveTab('verified');
+                  setVisibleCount(PAGE_SIZE);
+                }}
+                className={`cb-pill inline-flex items-center gap-1.5 rounded-2xl border px-3.5 py-2 text-xs font-extrabold ${
+                  activeTab === 'verified'
+                    ? 'border-[#103f39] bg-[#103f39] text-white shadow-xs'
+                    : 'border-slate-200 bg-white text-slate-700 hover:border-teal-400'
                 }`}
               >
-                {en ? REGION_META[r].en : REGION_META[r].ar}
+                <ShieldCheck size={14} aria-hidden />
+                {en ? `Verified Catalog (${filteredParts.length})` : `الكتالوج الموثّق (${filteredParts.length})`}
               </button>
-            ))}
-          </div>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === 'owners'}
+                onClick={() => setActiveTab('owners')}
+                className={`cb-pill inline-flex items-center gap-1.5 rounded-2xl border px-3.5 py-2 text-xs font-extrabold ${
+                  activeTab === 'owners'
+                    ? 'border-amber-600 bg-amber-600 text-white shadow-xs'
+                    : 'border-amber-200 bg-amber-50/70 text-amber-950 hover:border-amber-400'
+                }`}
+              >
+                <Users size={14} aria-hidden />
+                {en ? `Egypt Owners Notes (${filteredOwnerReports.length})` : `تجارب جروب مصر (${filteredOwnerReports.length})`}
+              </button>
+            </div>
+          )}
+        </div>
+
+        {/* Single Clean Search Input */}
+        <div className="relative flex items-center rounded-2xl border border-slate-200 bg-white p-2 shadow-xs">
+          <Search size={18} className="pointer-events-none absolute start-5 text-teal-700" aria-hidden />
+          <input
+            type="search"
+            value={query}
+            onChange={e => {
+              setQuery(e.target.value);
+              setVisibleCount(PAGE_SIZE);
+            }}
+            placeholder={
+              en
+                ? 'Filter by part name (oil filter, brake pads, shocks...) or compatible car...'
+                : 'ابحث باسم القطعة (فلتر زيت، تيل فرامل، مساعدين، تربو...) أو اسم عربية بديلة...'
+            }
+            aria-label={en ? 'Filter parts and replacements' : 'فلترة القطع والبدائل'}
+            className="h-11 w-full rounded-xl bg-transparent pe-9 ps-10 text-sm text-slate-950 outline-none"
+          />
+          {query && (
+            <button
+              type="button"
+              onClick={() => setQuery('')}
+              aria-label={en ? 'Clear search' : 'مسح'}
+              className="absolute end-3.5 rounded-full p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+            >
+              <X size={15} />
+            </button>
+          )}
         </div>
 
         {activeTab === 'owners' ? (
@@ -352,17 +486,20 @@ export function FamilyExplorer({
             <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-4 text-xs leading-6 text-amber-950">
               <strong>{en ? 'Transparent Community Layer:' : 'طبقة تجارب الملاك (منفصلة عن الكتالوج الرسمي):'}</strong>{' '}
               {en
-                ? `These ${ownerReports.length} entries summarize real-world replacements, workshop notes, and mismatch warnings shared by VGV owners in Egypt (such as shocks, turbo, brake discs, bushings, CV joints, coils, battery, and wipers). They are NOT factory approvals — always compare dimensions physically before installing.`
-                : `تجمع هذه الطبقة ${ownerReports.length} قطعة شائعة من تجارب ملاك جروب VGV مصر (مثل المساعدين والتربو والطنابير وجلب المقصات والكبالن والموبينة والبطارية والمساحات وتحذيرات عدم التطابق). هذه تجارب ملاك وليست اعتماداً رسمياً من الوكيل — طابق المقاس دائماً قبل التركيب.`}
+                ? `These ${ownerReports.length} entries summarize real-world replacements, workshop notes, and mismatch warnings shared by VGV owners in Egypt. They are NOT factory approvals — always compare dimensions physically before installing.`
+                : `تجمع هذه الطبقة ${ownerReports.length} قطعة شائعة من تجارب ملاك جروب VGV مصر (مثل المساعدين والتربو والطنابير والمقصات والكبالن والموبينة والبطارية والمساحات وتحذيرات عدم التطابق). هذه تجارب ملاك وليست اعتماداً رسمياً — طابق المقاس دائماً قبل التركيب.`}
             </div>
             {filteredOwnerReports.length === 0 ? (
               <div className="rounded-3xl border border-slate-200 bg-white p-10 text-center">
                 <p className="text-base font-bold text-slate-900">
-                  {en ? 'No owner reports match this model or filter.' : 'مفيش تقارير ملاك مطابقة للموديل أو الفلتر ده.'}
+                  {en ? 'No owner reports match this filter.' : 'مفيش تقارير ملاك مطابقة للبحث ده.'}
                 </p>
                 <button
                   type="button"
-                  onClick={() => { setSelectedModel('all'); setQuery(''); }}
+                  onClick={() => {
+                    setSelectedModel('all');
+                    setQuery('');
+                  }}
                   className="cb-pill mt-3 rounded-2xl bg-amber-600 px-5 py-2.5 text-sm font-bold text-white"
                 >
                   {en ? 'Show all owner reports' : 'عرض كل تجارب الملاك'}
@@ -374,77 +511,113 @@ export function FamilyExplorer({
           </div>
         ) : (
           <>
-            {/* Friendly Icon Category Chips */}
-            <div className="flex flex-wrap gap-2" role="group" aria-label={en ? 'Choose part system' : 'اختار النظام'}>
-              <button
-                type="button"
-                aria-pressed={selectedSystem === 'all'}
-                onClick={() => { setSelectedSystem('all'); setVisibleCount(PAGE_SIZE); }}
-                className={`cb-pill inline-flex items-center gap-1.5 rounded-2xl border px-3.5 py-2 text-xs font-extrabold ${
-                  selectedSystem === 'all'
-                    ? 'border-[#103f39] bg-[#103f39] text-white'
-                    : 'border-slate-200 bg-white text-slate-700 hover:border-teal-400'
-                }`}
-              >
-                <Wrench size={14} aria-hidden />
-                {en ? 'All Parts' : 'كل القطع'} ({modelScopedParts.length})
-              </button>
-              {data.systems.map(sys => {
-                const count = systemCounts.get(sys.id) ?? 0;
-                if (!count) return null;
-                const active = selectedSystem === sys.id;
-                const Icon = SYSTEM_ICONS[sys.id] ?? Wrench;
-                return (
-                  <button
-                    key={sys.id}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => { setSelectedSystem(active ? 'all' : sys.id); setVisibleCount(PAGE_SIZE); }}
-                    className={`cb-pill inline-flex items-center gap-1.5 rounded-2xl border px-3.5 py-2 text-xs font-bold ${
-                      active
-                        ? 'border-[#103f39] bg-[#103f39] text-white'
-                        : 'border-slate-200 bg-white text-slate-700 hover:border-teal-400'
-                    }`}
-                  >
-                    <Icon size={14} aria-hidden className={active ? 'text-teal-200' : 'text-teal-700'} />
-                    {en ? sys.nameEn : sys.nameAr}
-                  </button>
-                );
-              })}
-            </div>
+            {/* Clean Category Chips */}
+            {data.systems.length > 1 && (
+              <div className="flex flex-wrap gap-2" role="group" aria-label={en ? 'Choose part system' : 'اختار النظام'}>
+                <button
+                  type="button"
+                  aria-pressed={selectedSystem === 'all'}
+                  onClick={() => {
+                    setSelectedSystem('all');
+                    setVisibleCount(PAGE_SIZE);
+                  }}
+                  className={`cb-pill inline-flex items-center gap-1.5 rounded-2xl border px-3.5 py-2 text-xs font-extrabold ${
+                    selectedSystem === 'all'
+                      ? 'border-[#103f39] bg-[#103f39] text-white'
+                      : 'border-slate-200 bg-white text-slate-700 hover:border-teal-400'
+                  }`}
+                >
+                  <Wrench size={14} aria-hidden />
+                  {en ? 'All Parts' : 'كل القطع'} ({modelScopedParts.length})
+                </button>
+                {data.systems.map(sys => {
+                  const count = systemCounts.get(sys.id) ?? 0;
+                  if (!count) return null;
+                  const active = selectedSystem === sys.id;
+                  const Icon = SYSTEM_ICONS[sys.id] ?? Wrench;
+                  return (
+                    <button
+                      key={sys.id}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => {
+                        setSelectedSystem(active ? 'all' : sys.id);
+                        setVisibleCount(PAGE_SIZE);
+                      }}
+                      className={`cb-pill inline-flex items-center gap-1.5 rounded-2xl border px-3.5 py-2 text-xs font-extrabold ${
+                        active
+                          ? 'border-[#103f39] bg-[#103f39] text-white'
+                          : 'border-slate-200 bg-white text-slate-700 hover:border-teal-400'
+                      }`}
+                    >
+                      <Icon size={14} aria-hidden />
+                      {en ? sys.nameEn : sys.nameAr} ({count})
+                    </button>
+                  );
+                })}
+              </div>
+            )}
 
-            {/* Clean Parts List */}
-            {displayedParts.length === 0 ? (
+            {/* Inline Egypt Owner Matches (prevents false "0 results" when searching shocks/turbo/coils inside Verified tab!) */}
+            {inlineOwnerMatches.length > 0 && (
+              <div className="space-y-3">
+                <p className="flex items-center gap-1.5 text-xs font-extrabold text-amber-900">
+                  <Users size={14} aria-hidden />
+                  {en
+                    ? `Matching Egypt Owners Group Reports (${inlineOwnerMatches.length})`
+                    : `نتائج مطابقة من تجارب ملاك جروب مصر (${inlineOwnerMatches.length})`}
+                </p>
+                {inlineOwnerMatches.map(report => (
+                  <OwnerReportCard key={report.id} report={report} />
+                ))}
+              </div>
+            )}
+
+            {/* Verified Part Cards */}
+            {displayedParts.length === 0 && inlineOwnerMatches.length === 0 ? (
               <div className="rounded-3xl border border-slate-200 bg-white p-10 text-center">
                 <p className="text-base font-bold text-slate-900">
-                  {en ? 'No parts match your filter.' : 'مفيش قطع مطابقة للفلتر ده.'}
+                  {en ? 'No parts match this filter.' : 'مفيش قطع مطابقة للفلتر ده.'}
                 </p>
                 <button
                   type="button"
-                  onClick={() => { setSelectedSystem('all'); setRegionFilter('ALL'); setQuery(''); }}
+                  onClick={() => {
+                    setSelectedBrand('all');
+                    setSelectedModel('all');
+                    setSelectedSystem('all');
+                    setQuery('');
+                  }}
                   className="cb-pill mt-3 rounded-2xl bg-[#103f39] px-5 py-2.5 text-sm font-bold text-white"
                 >
-                  {en ? 'Reset filters' : 'إعادة ضبط الفلاتر'}
+                  {en ? 'Show all parts' : 'عرض كل القطع'}
                 </button>
               </div>
             ) : (
               <div className="space-y-4">
                 {displayedParts.map(part => (
-                  <FamilyPartCard key={part.id} part={part} defaultRegion={regionFilter} />
+                  <FamilyPartCard
+                    key={part.id}
+                    part={part}
+                    familyBrand={data.family.brand}
+                    modelLabels={modelLabels}
+                    excludeBrand={activeExcludeBrand}
+                    excludeModel={activeExcludeModel}
+                  />
                 ))}
-                {filteredParts.length > visibleCount && (
-                  <div className="pt-2 text-center">
-                    <button
-                      type="button"
-                      onClick={() => setVisibleCount(c => c + PAGE_SIZE)}
-                      className="cb-pill rounded-2xl border border-teal-800/20 bg-white px-6 py-3 text-sm font-extrabold text-teal-950 shadow-xs hover:bg-teal-50"
-                    >
-                      {en
-                        ? `Show more parts (${filteredParts.length - visibleCount} remaining)`
-                        : `عرض المزيد من القطع (متبقي ${filteredParts.length - visibleCount})`}
-                    </button>
-                  </div>
-                )}
+              </div>
+            )}
+
+            {filteredParts.length > visibleCount && (
+              <div className="pt-2 text-center">
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount(c => c + PAGE_SIZE)}
+                  className="cb-pill rounded-2xl border border-slate-200 bg-white px-6 py-3 text-sm font-extrabold text-slate-800 shadow-xs hover:border-teal-600 hover:text-teal-900"
+                >
+                  {en
+                    ? `Show more parts (${filteredParts.length - visibleCount} remaining)`
+                    : `عرض قطع أكتر (${filteredParts.length - visibleCount} متبقية)`}
+                </button>
               </div>
             )}
           </>

@@ -1,0 +1,720 @@
+import 'server-only';
+import { sqlClient } from '@/db';
+import { CATEGORY, canonicalBrand, norm } from '../intent';
+import { localPhoto } from '../discovery';
+import { registry } from '../registry';
+import vehiclePhotos from '../vehicle-photos.json';
+import { getFamily, getFamilyOwnerReports, listFamilies } from './index';
+import type {
+  DonorRegion,
+  FamilyDatabase,
+  FamilyDonor,
+  FamilyModel,
+  FamilyPart,
+  FamilySystem,
+  OwnerReport,
+  PhotoCredit,
+} from './types';
+
+export type FamilyDirectoryItem = {
+  slug: string;
+  nameEn: string;
+  nameAr: string;
+  parentCompany: string;
+  originEn: string;
+  originAr: string;
+  platformEn: string;
+  platformAr: string;
+  brands: string[];
+  photoSlug: string;
+  photo: PhotoCredit | null;
+  accent: string;
+  modelsPreview: string;
+  stats: {
+    models: number;
+    partGroups: number;
+    replacements: number;
+    ownerReports: number;
+  };
+  hasOwnerReports: boolean;
+  isMasterDb: boolean;
+};
+
+type FamilySpec = {
+  slug: string;
+  nameEn: string;
+  nameAr: string;
+  parentCompany: string;
+  originEn: string;
+  originAr: string;
+  platformEn: string;
+  platformAr: string;
+  descriptionEn: string;
+  descriptionAr: string;
+  brands: string[];
+  photoSlug: string;
+  accent: string;
+  modelsPreview: string;
+};
+
+export const FAMILY_SPECS: readonly FamilySpec[] = [
+  {
+    slug: 'hyundai-kia',
+    nameEn: 'Hyundai & Kia Group',
+    nameAr: 'عائلة هيونداي وكيا',
+    parentCompany: 'Hyundai Motor Group',
+    originEn: 'Korean Platform',
+    originAr: 'منصة كورية مشتركة',
+    platformEn: 'Shared Gamma/Nu engines & filters across Hyundai, Kia & Genesis',
+    platformAr: 'تشترك هيونداي وكيا في نفس المحركات والفلاتر وقطع الصيانة الأساسية',
+    descriptionEn:
+      'Hyundai, Kia, and Genesis models built on shared Hyundai Motor Group platforms — browse verified parts and see every sister car that uses the exact same component.',
+    descriptionAr:
+      'موديلات هيونداي وكيا وجينيسيس المبنية على نفس المنصة — اختار عربيتك وشوف القطع الموثّقة وكل العربيات الشقيقة اللي بتركب نفس القطعة.',
+    brands: ['Hyundai', 'Kia', 'Genesis'],
+    photoSlug: 'hyundai-tucson',
+    accent: 'from-emerald-600 to-teal-700',
+    modelsPreview: 'Elantra · Tucson · Accent · Cerato · Sportage · Rio',
+  },
+  {
+    slug: 'vag',
+    nameEn: 'Volkswagen, Audi & Skoda',
+    nameAr: 'عائلة فولكس وأودي وسكودا',
+    parentCompany: 'Volkswagen Group',
+    originEn: 'European MQB',
+    originAr: 'منصة MQB الأوروبية',
+    platformEn: 'VW, Audi, Skoda, SEAT & CUPRA share MQB/EA211/EA888 parts',
+    platformAr: 'فولكس فاجن وأودي وسكودا وسيات بتشارك نفس قطع منصة MQB ومحركات TSI',
+    descriptionEn:
+      'Volkswagen, Audi, Skoda, SEAT, and CUPRA vehicles sharing MQB chassis and EA211/EA888 powertrains — find verified cross-brand replacements cleanly.',
+    descriptionAr:
+      'مجموعة فولكس فاجن (VW · Audi · Skoda · SEAT · CUPRA) المبنية على منصة MQB — اعرف كل القطع المشتركة بين الماركات الأوروبية ببساطة.',
+    brands: ['Volkswagen', 'Audi', 'Skoda', 'SEAT', 'CUPRA'],
+    photoSlug: 'volkswagen-golf-vii',
+    accent: 'from-indigo-600 to-blue-800',
+    modelsPreview: 'Golf VII · Tiguan · Passat · Octavia · Audi A3 · Q5 · Leon',
+  },
+  {
+    slug: 'chery-jetour',
+    nameEn: 'Chery & Jetour Group',
+    nameAr: 'عائلة شيري وجيتور',
+    parentCompany: 'Chery Holding Group',
+    originEn: 'Chinese SUVs',
+    originAr: 'منصة T1X الصينية',
+    platformEn: 'Jetour, Chery, OMODA & EXEED share ACTECO engines & filters',
+    platformAr: 'جيتور وشيري وأومودا وإكسيد بتشارك نفس محركات ACTECO وفلاتر الصيانة',
+    descriptionEn:
+      'Chery, Jetour, OMODA, and EXEED SUVs and sedans sharing Chery T1X platforms and ACTECO powertrains — with verified MANN/WIX cross-references.',
+    descriptionAr:
+      'سيارات شيري وجيتور وأومودا وإكسيد المبنية على نفس منصة T1X ومحركات ACTECO — استعرض البدائل الموثّقة والموديلات المشتركة.',
+    brands: ['Jetour', 'Chery', 'OMODA', 'EXEED'],
+    photoSlug: 'jetour-dashing',
+    accent: 'from-sky-600 to-teal-700',
+    modelsPreview: 'Dashing · X70 · X70 Plus · Tiggo 7 Pro · Arrizo 5 · Omoda 5',
+  },
+  {
+    slug: 'vgv',
+    nameEn: 'Sinotruk VGV Family',
+    nameAr: 'عائلة سينوتراك VGV',
+    parentCompany: 'China National Heavy Duty Truck Group (Sinotruk)',
+    originEn: 'Master DB + Egypt Notes',
+    originAr: 'دليل شامل + تجارب مصر',
+    platformEn: 'Full 67-part verified catalog + 21 Egypt VGV owner report groups',
+    platformAr: 'أكبر دليل شامل لـ VGV في مصر: 67 قطعة موثّقة + 21 تجربة من جروب الملاك',
+    descriptionEn:
+      'Complete verified replacement catalog and Egypt owner-report layer for VGV U70, U70 Pro, U70 Pro Plus, U75 Plus, and VX7 across European, Asian, and Chinese donor cars.',
+    descriptionAr:
+      'الدليل الكامل لسيارات VGV (U70 Pro · U70 Pro Plus · U75 Plus · VX7) مع 67 مجموعة قطع موثّقة و21 تجربة من جروب ملاك مصر.',
+    brands: ['VGV'],
+    photoSlug: 'vgv-u75-plus',
+    accent: 'from-teal-700 to-emerald-800',
+    modelsPreview: 'U70 Pro · U70 Pro Plus · U70 · U75 Plus · VX7 · U70 Plus',
+  },
+  {
+    slug: 'nissan-renault',
+    nameEn: 'Nissan & Renault Alliance',
+    nameAr: 'عائلة نيسان ورينو',
+    parentCompany: 'Renault-Nissan-Mitsubishi Alliance',
+    originEn: 'CMF Platform',
+    originAr: 'تحالف نيسان ورينو',
+    platformEn: 'Nissan, Renault, Dacia & Infiniti share HR/H4M/K9K engines & parts',
+    platformAr: 'نيسان ورينو وداسيا بتشارك نفس المحركات وفلاتر الصيانة ضمن التحالف',
+    descriptionEn:
+      'Nissan, Renault, Dacia, and Infiniti vehicles sharing alliance engines and service components — see exact shared parts between Nissan Juke/Qashqai/Sunny and Renault Fluence/Duster/Megane.',
+    descriptionAr:
+      'سيارات نيسان ورينو وداسيا المشتركة في المحركات والمنصة — شوف القطع المشتركة بين جوك وقشقاي وصني مع فلوانس وميجان وداستر.',
+    brands: ['Nissan', 'Renault', 'Dacia', 'Infiniti'],
+    photoSlug: 'nissan-juke',
+    accent: 'from-amber-600 to-orange-700',
+    modelsPreview: 'Sunny · Sentra · Qashqai · Juke · Logan · Duster · Megane',
+  },
+  {
+    slug: 'mg-saic',
+    nameEn: 'MG & SAIC Group',
+    nameAr: 'عائلة إم جي (SAIC)',
+    parentCompany: 'SAIC Motor',
+    originEn: 'SAIC Platform',
+    originAr: 'مجموعة سايك موتور',
+    platformEn: 'MG, Roewe & Maxus share NetBlue 1.5L/1.5T engines & cross-brand filters',
+    platformAr: 'إم جي ورووي وماكسوس بتشارك نفس محركات 1.5 و1.5T وقطع الصيانة',
+    descriptionEn:
+      'MG, Roewe, and Maxus vehicles powered by SAIC NetBlue engines — including verified cross-brand matches with VGV and European filters.',
+    descriptionAr:
+      'سيارات إم جي (MG5 · MG6 · ZS · HS · RX5 · One) مع رووي وماكسوس — تصفح البدائل الموثّقة والموديلات المشتركة.',
+    brands: ['MG', 'Roewe', 'Maxus'],
+    photoSlug: 'mg-one',
+    accent: 'from-rose-600 to-red-700',
+    modelsPreview: 'MG5 · MG6 · ZS · HS · RX5 Plus · MG One · Roewe',
+  },
+  {
+    slug: 'toyota-lexus',
+    nameEn: 'Toyota & Lexus Group',
+    nameAr: 'عائلة تويوتا ولكزس',
+    parentCompany: 'Toyota Motor Corporation',
+    originEn: 'Japanese TNGA',
+    originAr: 'منصة تويوتا اليابانية',
+    platformEn: 'Toyota & Lexus share ZR/AR engines, hybrid systems & OEM filters',
+    platformAr: 'تويوتا ولكزس بتشارك نفس المحركات والفلاتر الأصلية عبر الموديلات',
+    descriptionEn:
+      'Toyota and Lexus models sharing Toyota ZR/Dynamic Force platforms — browse verified Corolla, Camry, RAV4, Yaris, and Lexus CT/UX replacements.',
+    descriptionAr:
+      'سيارات تويوتا ولكزس المشتركة في الفلاتر وقطع الصيانة الأصلية — استعرض بدائل كورولا وكامري وراف 4 ويارس ولكزس.',
+    brands: ['Toyota', 'Lexus'],
+    photoSlug: 'toyota-corolla',
+    accent: 'from-red-600 to-rose-800',
+    modelsPreview: 'Corolla · Camry · RAV4 · Yaris · Lexus CT · UX',
+  },
+  {
+    slug: 'changan-gwm',
+    nameEn: 'Changan, Haval & BAIC',
+    nameAr: 'شانجان وهافال وبايك',
+    parentCompany: 'Chinese SUV Cross-Platform',
+    originEn: 'Chinese SUVs',
+    originAr: 'SUV صينية',
+    platformEn: 'Changan, Haval, ORA, Tank & BAIC sharing turbo filters & cross-brand parts',
+    platformAr: 'شانجان وهافال وبايك وأورا — بدائل موثّقة مشتركة مع VGV وفلاتر عالمية',
+    descriptionEn:
+      'Changan CS55/CS75/UNI-T, Haval H9/F7, ORA, and BAIC SUVs with verified MANN, WIX, BIG Filter, and cross-brand donor fitments.',
+    descriptionAr:
+      'موديلات شانجان وهافال وأورا وبايك مع البدائل المعتمدة من MANN وWIX وBIG Filter والموديلات المشتركة.',
+    brands: ['Changan', 'Haval', 'ORA', 'Tank', 'Great Wall', 'BAIC'],
+    photoSlug: 'changan-cs55-plus',
+    accent: 'from-cyan-700 to-teal-800',
+    modelsPreview: 'CS55 Plus · CS75 Plus · UNI-T · Haval H9 · BAIC BJ40',
+  },
+  {
+    slug: 'stellantis',
+    nameEn: 'Peugeot & Citroën',
+    nameAr: 'عائلة بيجو وسيتروين',
+    parentCompany: 'Stellantis (PSA)',
+    originEn: 'European EMP2',
+    originAr: 'منصة PSA الأوروبية',
+    platformEn: 'Peugeot, Citroën & Opel share PureTech/EP6 engines & EMP2 components',
+    platformAr: 'بيجو وسيتروين وأوبل بتشارك نفس محركات PureTech وEP6 ومنصة EMP2',
+    descriptionEn:
+      'Peugeot, Citroën, and Opel vehicles built on PSA/EMP2 platforms — discover shared filters and cross-brand replacements.',
+    descriptionAr:
+      'مجموعة ستيلانتس (بيجو · سيتروين · أوبل) — شوف القطع المشتركة بين 301 و3008 و508 وC-Elysée وC5 Aircross.',
+    brands: ['Peugeot', 'Citroën', 'Opel'],
+    photoSlug: 'peugeot-301',
+    accent: 'from-blue-700 to-indigo-800',
+    modelsPreview: 'Peugeot 301 · 3008 · 2008 · 508 · Citroën C4 · C5',
+  },
+  {
+    slug: 'honda',
+    nameEn: 'Honda & Acura Group',
+    nameAr: 'عائلة هوندا وأكورا',
+    parentCompany: 'Honda Motor Co.',
+    originEn: 'Japanese',
+    originAr: 'ياباني',
+    platformEn: 'Honda & Acura share R18/L15B/K24 engines and genuine filter families',
+    platformAr: 'هوندا وأكورا بتشارك نفس المحركات وفلاتر الصيانة الأصلية',
+    descriptionEn:
+      'Honda Civic, Accord, CR-V, City, and Acura models with verified cross-brand filter and service part compatibility.',
+    descriptionAr:
+      'موديلات هوندا (سيفيك · أكورد · CR-V) وأكورا مع بدائل الفلاتر والقطع المعتمدة.',
+    brands: ['Honda', 'Acura'],
+    photoSlug: 'honda-civic',
+    accent: 'from-slate-700 to-slate-900',
+    modelsPreview: 'Civic · Accord · CR-V · HR-V · Jazz · Acura',
+  },
+];
+
+const SYSTEM_DEF: Readonly<Record<string, FamilySystem>> = {
+  filters: { id: 'filters', nameEn: 'Filters', nameAr: 'الفلاتر' },
+  ignition: { id: 'ignition', nameEn: 'Ignition & Spark', nameAr: 'البوجيهات والإشعال' },
+  brakes: { id: 'brakes', nameEn: 'Brakes', nameAr: 'الفرامل' },
+  engine: { id: 'engine', nameEn: 'Engine & Belts', nameAr: 'المحرك والسيور' },
+  cooling_ac: { id: 'cooling_ac', nameEn: 'Cooling & A/C', nameAr: 'التبريد والتكييف' },
+  suspension_steering: { id: 'suspension_steering', nameEn: 'Suspension & Steering', nameAr: 'العفشة والدركسيون' },
+  wipers_lighting: { id: 'wipers_lighting', nameEn: 'Wipers & Lighting', nameAr: 'المساحات والإضاءة' },
+  electrical: { id: 'electrical', nameEn: 'Electrical & Sensors', nameAr: 'الكهرباء والحساسات' },
+  body_wheels_fluids: { id: 'body_wheels_fluids', nameEn: 'Fluids & Service', nameAr: 'الزيوت والصيانة' },
+};
+
+function categoryToSystem(cat: string): string {
+  if (cat.includes('filter')) return 'filters';
+  if (cat === 'spark_plug' || cat === 'ignition_coil') return 'ignition';
+  if (cat.includes('brake')) return 'brakes';
+  if (['wiper', 'headlamp', 'tail_lamp', 'daytime_running_light'].some(k => cat.includes(k)) || cat.includes('bulb'))
+    return 'wipers_lighting';
+  if (['radiator', 'water_pump', 'thermostat', 'condenser', 'ac_compressor', 'cooling_fan', 'intercooler'].includes(cat))
+    return 'cooling_ac';
+  if (['shock_absorber', 'control_arm', 'stabilizer_link', 'wheel_bearing', 'tie_rod', 'cv_joint', 'steering_rack'].includes(cat))
+    return 'suspension_steering';
+  if (['battery', 'alternator', 'starter', 'oxygen_sensor', 'tpms_sensor', 'crank_cam_sensor'].includes(cat))
+    return 'electrical';
+  if (cat.includes('fluid') || cat === 'tyre' || cat === 'gearbox') return 'body_wheels_fluids';
+  return 'engine';
+}
+
+function brandRegion(brand: string): DonorRegion {
+  const b = canonicalBrand(brand).toLowerCase();
+  if (['volkswagen', 'audi', 'skoda', 'seat', 'cupra', 'bmw', 'mercedes-benz', 'opel', 'renault', 'dacia', 'peugeot', 'citroën', 'fiat', 'land rover', 'volvo', 'mini', 'porsche'].includes(b))
+    return 'European';
+  if (['ford', 'chevrolet', 'buick', 'gmc', 'cadillac', 'jeep', 'dodge', 'chrysler', 'ram', 'lincoln'].includes(b))
+    return 'American';
+  if (['toyota', 'lexus', 'hyundai', 'kia', 'genesis', 'nissan', 'infiniti', 'mitsubishi', 'honda', 'acura', 'mazda', 'subaru', 'suzuki', 'isuzu', 'daihatsu'].includes(b))
+    return 'Japanese_Korean';
+  return 'Chinese';
+}
+
+function slugifyModel(brand: string, model: string): string {
+  return norm(`${brand} ${model}`).replace(/\s+/g, '-');
+}
+
+function formatYearRange(years: number[]): string {
+  if (!years.length) return '—';
+  const min = Math.min(...years);
+  const max = Math.max(...years);
+  return min === max ? String(min) : `${min}–${max}`;
+}
+
+function yearsFromScope(claim: Record<string, unknown>): number[] {
+  const out: number[] = [];
+  const my = claim.model_year;
+  if (typeof my === 'number' && my >= 1980 && my <= 2035) out.push(my);
+  else if (typeof my === 'string' && /^\d{4}/.test(my)) out.push(Number(my.slice(0, 4)));
+  const pf = typeof claim.production_from === 'string' && /^\d{4}/.test(claim.production_from) ? Number(claim.production_from.slice(0, 4)) : null;
+  const pt = typeof claim.production_to === 'string' && /^\d{4}/.test(claim.production_to) ? Number(claim.production_to.slice(0, 4)) : null;
+  if (pf) out.push(pf);
+  if (pt) out.push(pt);
+  return out;
+}
+
+function scopeYearLabel(claim: Record<string, unknown>): string {
+  const my = claim.model_year;
+  if (typeof my === 'number' || (typeof my === 'string' && /^\d{4}/.test(my))) return String(my).slice(0, 4);
+  const pf = typeof claim.production_from === 'string' && /^\d{4}/.test(claim.production_from) ? claim.production_from.slice(0, 4) : '';
+  const pt = typeof claim.production_to === 'string' && /^\d{4}/.test(claim.production_to) ? claim.production_to.slice(0, 4) : '';
+  if (pf && pt) return pf === pt ? pf : `${pf}–${pt}`;
+  if (pf) return `${pf}+`;
+  return '—';
+}
+
+type ClaimRow = {
+  product_id: string;
+  manufacturer: string;
+  mpn: string;
+  category: string;
+  kind: string;
+  claim: Record<string, unknown>;
+  source: string;
+};
+
+const liveFamilyCache = new Map<string, { expiresAt: number; data: FamilyDatabase }>();
+let directoryCache: { expiresAt: number; items: FamilyDirectoryItem[] } | null = null;
+const CACHE_TTL_MS = 5 * 60_000;
+
+function pickSpecPhoto(spec: FamilySpec): PhotoCredit | null {
+  const photos = vehiclePhotos as Record<string, PhotoCredit>;
+  return photos[spec.photoSlug] ?? null;
+}
+
+async function buildLiveFamily(spec: FamilySpec): Promise<FamilyDatabase> {
+  const brandSet = new Set(spec.brands.map(b => norm(canonicalBrand(b))));
+  const brandList = [...brandSet];
+
+  const [dir, rows] = await Promise.all([
+    registry(),
+    sqlClient`WITH active AS (SELECT sha FROM carzbot_catalog.active_release WHERE slot=1),
+      matched_products AS (
+        SELECT DISTINCT c.product_id
+        FROM carzbot_catalog.claims c JOIN active USING(sha)
+        WHERE c.kind='fitment' AND lower(trim(c.claim->>'brand')) = ANY(${brandList}::text[])
+        LIMIT 260
+      )
+      SELECT c.product_id, c.manufacturer, c.mpn, c.category, c.kind, c.claim, c.source
+      FROM matched_products mp
+      JOIN carzbot_catalog.claims c USING(product_id)
+      JOIN active USING(sha)
+      WHERE c.kind IN ('fitment', 'oe_reference')
+      ORDER BY c.product_id, c.id` as unknown as Promise<ClaimRow[]>,
+  ]);
+
+  // Group rows by product_id
+  const byProduct = new Map<
+    string,
+    {
+      id: string;
+      manufacturer: string;
+      mpn: string;
+      category: string;
+      source: string;
+      fitments: { brand: string; model: string; yearLabel: string; years: number[]; engine: string; source: string }[];
+      oes: { issuer: string; number: string; source: string }[];
+    }
+  >();
+
+  for (const r of rows) {
+    const pid = String(r.product_id);
+    let entry = byProduct.get(pid);
+    if (!entry) {
+      entry = {
+        id: pid,
+        manufacturer: String(r.manufacturer),
+        mpn: String(r.mpn),
+        category: String(r.category),
+        source: String(r.source),
+        fitments: [],
+        oes: [],
+      };
+      byProduct.set(pid, entry);
+    }
+    if (r.kind === 'fitment') {
+      const b = canonicalBrand(String(r.claim.brand ?? '').trim());
+      const m = String(r.claim.model ?? '').trim();
+      if (!b || !m) continue;
+      entry.fitments.push({
+        brand: b,
+        model: m,
+        yearLabel: scopeYearLabel(r.claim),
+        years: yearsFromScope(r.claim),
+        engine: String(r.claim.engine_code ?? r.claim.qualifier ?? '').trim(),
+        source: String(r.source),
+      });
+    } else if (r.kind === 'oe_reference') {
+      const issuer = String(r.claim.issuer ?? '').trim();
+      const num = String(r.claim.oe_number ?? '').trim();
+      if (issuer && num && !/^(unknown|unresolved|n\/a)$/i.test(issuer)) {
+        entry.oes.push({ issuer, number: num, source: String(r.source) });
+      }
+    }
+  }
+
+  // Build models inside this family + parts
+  const modelMap = new Map<
+    string,
+    {
+      slug: string;
+      brand: string;
+      model: string;
+      years: Set<number>;
+      partIds: Set<string>;
+      donorKeys: Set<string>;
+      photo: PhotoCredit | null;
+    }
+  >();
+
+  const parts: FamilyPart[] = [];
+  const usedSystems = new Set<string>();
+  const uniqueDonors = new Set<string>();
+  const donorsByRegion: Record<string, number> = {};
+
+  for (const prod of byProduct.values()) {
+    const familyFitments = prod.fitments.filter(f => brandSet.has(norm(f.brand)));
+    if (!familyFitments.length) continue;
+
+    const modelSlugs = new Set<string>();
+    const engineCodes = new Set<string>();
+    for (const f of familyFitments) {
+      const slug = slugifyModel(f.brand, f.model);
+      modelSlugs.add(slug);
+      if (f.engine) engineCodes.add(f.engine);
+
+      let mEntry = modelMap.get(slug);
+      if (!mEntry) {
+        const reg = dir.find({ brand: f.brand, model: f.model });
+        const photo = (localPhoto(f.brand, f.model) ?? reg?.photo ?? null) as PhotoCredit | null;
+        mEntry = {
+          slug,
+          brand: f.brand,
+          model: f.model,
+          years: new Set<number>(),
+          partIds: new Set<string>(),
+          donorKeys: new Set<string>(),
+          photo,
+        };
+        modelMap.set(slug, mEntry);
+      }
+      for (const y of f.years) mEntry.years.add(y);
+      mEntry.partIds.add(prod.id);
+    }
+
+    // All vehicles that share this exact verified product (both sister brands inside family AND external donor brands!)
+    const donorMap = new Map<string, FamilyDonor>();
+    for (const f of prod.fitments) {
+      const dk = `${norm(f.brand)}|${norm(f.model)}`;
+      if (donorMap.has(dk)) continue;
+      const region = brandRegion(f.brand);
+      donorMap.set(dk, {
+        brand: f.brand,
+        model: f.model,
+        years: f.yearLabel,
+        engine: f.engine,
+        region,
+        sharedNumber: `${prod.manufacturer} ${prod.mpn}`,
+        tier: 'manufacturer_catalog',
+        sourceUrl: f.source.startsWith('https://') ? f.source : prod.source,
+        notes: `${prod.manufacturer} ${prod.mpn}`,
+      });
+      uniqueDonors.add(dk);
+      donorsByRegion[region] = (donorsByRegion[region] ?? 0) + 1;
+      for (const s of modelSlugs) {
+        modelMap.get(s)?.donorKeys.add(dk);
+      }
+    }
+
+    const catLabelAr = CATEGORY[prod.category]?.label ?? prod.category;
+    const catLabelEn = prod.category
+      .split('_')
+      .map(w => w.charAt(0).toUpperCase() + w.slice(1))
+      .join(' ');
+    const sysId = categoryToSystem(prod.category);
+    usedSystems.add(sysId);
+
+    const oeNumbers = [...new Set(prod.oes.map(o => `${o.issuer} ${o.number}`))].slice(0, 16);
+    const donors = [...donorMap.values()];
+
+    parts.push({
+      id: prod.id,
+      system: sysId,
+      category: prod.category,
+      photoCategory: prod.category,
+      safetySensitive: ['brake_pad', 'brake_disc', 'fuel_filter', 'shock_absorber', 'control_arm'].includes(prod.category),
+      bestTier: 'manufacturer_catalog',
+      nameEn: `${catLabelEn} (${prod.manufacturer} ${prod.mpn})`,
+      nameAr: `${catLabelAr}`,
+      position: '',
+      vgvModels: [...modelSlugs],
+      engineCodes: [...engineCodes].slice(0, 6),
+      oemNumbers: oeNumbers,
+      specs: `${prod.manufacturer} ${prod.mpn}`,
+      warnings: '',
+      replacements: [
+        {
+          brand: prod.manufacturer,
+          mpn: prod.mpn,
+          tier: 'manufacturer_catalog',
+          sourceUrl: prod.source.startsWith('https://') ? prod.source : 'https://carzbot-demo.vercel.app',
+          notes: oeNumbers.length ? `OE: ${oeNumbers.slice(0, 3).join(', ')}` : 'Published manufacturer catalog',
+        },
+      ],
+      donors,
+    });
+  }
+
+  // Sort models: photographed + most parts first
+  const models: FamilyModel[] = [...modelMap.values()]
+    .sort((a, b) => {
+      const photoDiff = (b.photo ? 1 : 0) - (a.photo ? 1 : 0);
+      if (photoDiff !== 0) return photoDiff;
+      return b.partIds.size - a.partIds.size || a.brand.localeCompare(b.brand) || a.model.localeCompare(b.model);
+    })
+    .map(m => ({
+      slug: m.slug,
+      name: `${m.brand} ${m.model}`,
+      nameAr: `${m.brand} ${m.model}`,
+      bodyType: m.brand,
+      bodyTypeAr: m.brand,
+      years: formatYearRange([...m.years]),
+      markets: ['Global', 'Egypt'],
+      wheelSpec: '',
+      photo: m.photo,
+      status: 'active',
+      notesEn: '',
+      notesAr: '',
+      engines: [],
+      gearboxes: [],
+      stats: {
+        parts: m.partIds.size,
+        replacements: m.partIds.size,
+        donors: m.donorKeys.size,
+      },
+    }));
+
+  // Sort parts: highest cross-brand donor coverage first
+  parts.sort((a, b) => b.donors.length - a.donors.length || b.oemNumbers.length - a.oemNumbers.length);
+
+  const systems = Object.values(SYSTEM_DEF).filter(s => usedSystems.has(s.id));
+
+  return {
+    family: {
+      id: `family:${spec.slug}`,
+      slug: spec.slug,
+      brand: spec.brands[0],
+      nameEn: spec.nameEn,
+      nameAr: spec.nameAr,
+      parentCompany: spec.parentCompany,
+      descriptionEn: spec.descriptionEn,
+      descriptionAr: spec.descriptionAr,
+      updatedAt: new Date().toISOString().slice(0, 10),
+      stats: {
+        models: models.length,
+        partGroups: parts.length,
+        replacements: parts.length,
+        uniqueDonors: uniqueDonors.size,
+        donorsByRegion,
+        systems: systems.length,
+        vehiclePhotos: models.filter(m => m.photo).length,
+        partCategoryPhotos: systems.length,
+      },
+    },
+    systems,
+    models,
+    parts,
+    discrepancies: [],
+  };
+}
+
+export async function loadFamilyBySlug(slug: string): Promise<{
+  family: FamilyDatabase;
+  ownerReports: OwnerReport[];
+  brands: string[];
+} | null> {
+  const cleanSlug = slug.toLowerCase().trim();
+  const staticFamily = getFamily(cleanSlug);
+  const spec = FAMILY_SPECS.find(s => s.slug === cleanSlug);
+  if (staticFamily) {
+    return {
+      family: staticFamily,
+      ownerReports: getFamilyOwnerReports(cleanSlug),
+      brands: spec?.brands ?? [staticFamily.family.brand],
+    };
+  }
+  if (!spec) return null;
+
+  const cached = liveFamilyCache.get(cleanSlug);
+  if (cached && cached.expiresAt > Date.now()) {
+    return { family: cached.data, ownerReports: [], brands: spec.brands };
+  }
+
+  try {
+    const data = await buildLiveFamily(spec);
+    liveFamilyCache.set(cleanSlug, { expiresAt: Date.now() + CACHE_TTL_MS, data });
+    return { family: data, ownerReports: [], brands: spec.brands };
+  } catch (err) {
+    console.warn('Live family query unavailable', { slug: cleanSlug, err: err instanceof Error ? err.name : 'unknown' });
+    // Graceful empty shell so the route never crashes even without DB connectivity
+    return {
+      family: {
+        family: {
+          id: `family:${spec.slug}`,
+          slug: spec.slug,
+          brand: spec.brands[0],
+          nameEn: spec.nameEn,
+          nameAr: spec.nameAr,
+          parentCompany: spec.parentCompany,
+          descriptionEn: spec.descriptionEn,
+          descriptionAr: spec.descriptionAr,
+          updatedAt: new Date().toISOString().slice(0, 10),
+          stats: {
+            models: 0,
+            partGroups: 0,
+            replacements: 0,
+            uniqueDonors: 0,
+            donorsByRegion: {},
+            systems: 0,
+            vehiclePhotos: 0,
+            partCategoryPhotos: 0,
+          },
+        },
+        systems: [],
+        models: [],
+        parts: [],
+        discrepancies: [],
+      },
+      ownerReports: [],
+      brands: spec.brands,
+    };
+  }
+}
+
+export async function listAllFamiliesLive(): Promise<FamilyDirectoryItem[]> {
+  if (directoryCache && directoryCache.expiresAt > Date.now()) {
+    return directoryCache.items;
+  }
+
+  const staticMap = new Map(listFamilies().map(f => [f.slug, f]));
+  const liveBrandStats = new Map<string, { models: number; products: number }>();
+
+  try {
+    const rows = (await sqlClient`
+      SELECT lower(trim(c.claim->>'brand')) AS brand,
+             count(DISTINCT c.claim->>'model') AS models,
+             count(DISTINCT c.product_id) AS products
+      FROM carzbot_catalog.claims c
+      JOIN carzbot_catalog.active_release a USING(sha)
+      WHERE a.slot=1 AND c.kind='fitment'
+      GROUP BY 1
+    `) as unknown as { brand: string; models: string | number; products: string | number }[];
+    for (const r of rows) {
+      liveBrandStats.set(norm(canonicalBrand(r.brand)), {
+        models: Number(r.models),
+        products: Number(r.products),
+      });
+    }
+  } catch {
+    // Offline fallback uses static family stats only.
+  }
+
+  const items: FamilyDirectoryItem[] = FAMILY_SPECS.map(spec => {
+    const staticFam = staticMap.get(spec.slug);
+    const ownerReports = getFamilyOwnerReports(spec.slug);
+    let models = 0;
+    let partGroups = 0;
+    let replacements = 0;
+
+    if (staticFam) {
+      models = staticFam.stats.models;
+      partGroups = staticFam.stats.partGroups;
+      replacements = staticFam.stats.replacements;
+    } else {
+      for (const b of spec.brands) {
+        const s = liveBrandStats.get(norm(canonicalBrand(b)));
+        if (s) {
+          models += s.models;
+          partGroups += s.products;
+          replacements += s.products;
+        }
+      }
+    }
+
+    return {
+      slug: spec.slug,
+      nameEn: spec.nameEn,
+      nameAr: spec.nameAr,
+      parentCompany: spec.parentCompany,
+      originEn: spec.originEn,
+      originAr: spec.originAr,
+      platformEn: spec.platformEn,
+      platformAr: spec.platformAr,
+      brands: spec.brands,
+      photoSlug: spec.photoSlug,
+      photo: pickSpecPhoto(spec),
+      accent: spec.accent,
+      modelsPreview: spec.modelsPreview,
+      stats: {
+        models,
+        partGroups,
+        replacements,
+        ownerReports: ownerReports.length,
+      },
+      hasOwnerReports: ownerReports.length > 0,
+      isMasterDb: Boolean(staticFam),
+    };
+  });
+
+  directoryCache = { expiresAt: Date.now() + CACHE_TTL_MS, items };
+  return items;
+}

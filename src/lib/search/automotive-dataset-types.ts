@@ -21,11 +21,13 @@ export type DecodedVehicle = {
   trim: string | null;
   engine: string | null;
   displacement: string | null;
+  cylinders?: string | null;
   fuelType: string | null;
   transmission: string | null;
   driveType: string | null;
   bodyStyle: string | null;
   originCountry: string | null;
+  plantCity?: string | null;
   plantCode: string | null;
 };
 
@@ -78,7 +80,7 @@ export type MaintenanceMilestone = {
 export type VinLookupResult = {
   vin: string;
   format: 'iso3779' | 'jdm_frame';
-  source: 'automotive_dataset' | 'offline_wmi';
+  source: 'automotive_dataset' | 'nhtsa_vpic' | 'offline_wmi';
   liveApiConfigured: boolean;
   checkDigitValid: boolean | null;
   vehicle: DecodedVehicle;
@@ -96,4 +98,55 @@ export type VinLookupResult = {
   carzbotSearchQuery: string | null;
   carzbotFamilySlug: string | null;
   providerUrl: string;
+};
+
+export type OemCrossRefItem = {
+  issuer: string;
+  number: string;
+  normalized: string;
+};
+
+export type OemAftermarketItem = {
+  brand: string;
+  mpn: string;
+  normalized: string;
+  category: string;
+  dimensionsMm: number[] | null;
+  sourceUrl: string | null;
+  inRetailerStock: boolean;
+};
+
+export type OemVehicleFitment = {
+  brand: string;
+  model: string;
+  years: string;
+  engine: string | null;
+};
+
+export type OemSupplierOfferItem = {
+  supplier: string;
+  priceEgp: number | null;
+  stock: string;
+  mpn: string;
+};
+
+export type OemCompatiblesResponse = {
+  query: string;
+  normalizedPartNumber: string;
+  found: boolean;
+  responseTimeMs: number;
+  partNameAr: string | null;
+  partNameEn: string | null;
+  category: string | null;
+  dimensionsMm: number[] | null;
+  oeCrossReferences: OemCrossRefItem[];
+  aftermarketEquivalents: OemAftermarketItem[];
+  compatibleVehicles: OemVehicleFitment[];
+  supplierOffers: OemSupplierOfferItem[];
+  inventoryFilter: {
+    active: boolean;
+    suppliedSkus: number;
+    matchedSkus: string[];
+    unstockedEquivalentsCount: number;
+  };
 };
