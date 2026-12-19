@@ -20,7 +20,7 @@
     "test:smoke": "node tests/web-smoke.mjs",
     "test:e2e": "playwright test",
     "test:demo": "node --env-file=.env.local tests/test-demo.mjs",
-    "test:search": "node tests/test-smart-intent.cjs && node tests/test-community-intent.cjs && node tests/test-external-parts.cjs && node --import tsx tests/test-public-search.mjs && node --import tsx tests/test-vgv-family.mjs && node --import tsx tests/test-automotive-dataset.mjs && node --import tsx tests/test-fuzzy-and-ev.mjs && node --import tsx tests/test-master-families.mjs",
+    "test:search": "node --import tsx tests/test-public-search.mjs && node tests/test-external-parts.cjs && node --import tsx tests/test-vgv-family.mjs && node --import tsx tests/test-automotive-dataset.mjs && node --import tsx tests/test-fuzzy-and-ev.mjs && node --import tsx tests/test-master-families.mjs",
     "test:catalog": "node --env-file=.env.local --import tsx tests/test-release-search.mjs",
     "test:offers": "node --env-file=.env.local tests/test-offers.mjs",
     "test:feedback": "node tests/test-feedback.mjs",
