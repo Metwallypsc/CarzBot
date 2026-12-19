@@ -1,0 +1,870 @@
+// AutomotiveDataset.com REST API adapter + deterministic ISO 3779 VIN decoder.
+// Official API docs: https://automotivedataset.com/developers/parts-catalogue
+// Never import this module into client components; import types from ./automotive-dataset-types.
+import { CATEGORY, canonicalBrand, norm, type Intent } from './intent';
+import type {
+  CatalogLang,
+  DecodedVehicle,
+  EpcCatalogueGroup,
+  EpcDiagramPart,
+  EpcFigureDetail,
+  EpcFigureSummary,
+  FluidSpecItem,
+  MaintenanceMilestone,
+  OfflineVinInfo,
+  VinLookupResult,
+} from './automotive-dataset-types';
+
+const DEFAULT_BASE_URL = 'https://api.automotivedataset.com';
+const PROVIDER_DOCS_URL = 'https://automotivedataset.com/developers/parts-catalogue';
+const MAX_RESPONSE_BYTES = 512 * 1024;
+const REQUEST_TIMEOUT_MS = 6_500;
+
+// 19 OEM EPC catalogue groups documented by AutomotiveDataset (22+ global brands).
+// Chinese domestic brands (VGV, Chery, Jetour, MG, Geely, BYD, Haval, Changan, BAIC)
+// are NOT covered by AutomotiveDataset's OEM EPC and stay served by CarzBot's local Families DB.
+export const AUTOMOTIVE_DATASET_EPC_BRANDS: Readonly<Record<string, string>> = {
+  toyota: 'toyota',
+  lexus: 'lexus',
+  bmw: 'bmw',
+  'mercedes-benz': 'mercedes-benz',
+  mercedes: 'mercedes-benz',
+  honda: 'honda',
+  nissan: 'nissan',
+  mitsubishi: 'mitsubishi',
+  mazda: 'mazda',
+  subaru: 'subaru',
+  ford: 'ford',
+  chevrolet: 'gm',
+  gm: 'gm',
+  opel: 'opel',
+  vauxhall: 'opel',
+  'land rover': 'land-rover',
+  hyundai: 'hyundai',
+  kia: 'kia',
+  volkswagen: 'vw',
+  vw: 'vw',
+  audi: 'audi',
+  skoda: 'skoda',
+  seat: 'seat',
+  renault: 'renault',
+  dacia: 'renault',
+  suzuki: 'suzuki',
+  isuzu: 'isuzu',
+};
+
+const CARZBOT_FAMILY_BRANDS: Readonly<Record<string, string>> = {
+  vgv: 'vgv',
+  sinotruk: 'vgv',
+};
+
+// Verified SAE/ISO 3779 World Manufacturer Identifiers (positions 1-3) for Egypt & global markets.
+const WMI_MAKE: Readonly<Record<string, { make: string; country: string }>> = {
+  // Toyota / Lexus
+  JTD: { make: 'Toyota', country: 'Japan' },
+  JTE: { make: 'Toyota', country: 'Japan' },
+  JTM: { make: 'Toyota', country: 'Japan' },
+  JTN: { make: 'Toyota', country: 'Japan' },
+  JT2: { make: 'Toyota', country: 'Japan' },
+  JTK: { make: 'Toyota', country: 'Japan' },
+  NMT: { make: 'Toyota', country: 'Turkey' },
+  SB1: { make: 'Toyota', country: 'United Kingdom' },
+  VNK: { make: 'Toyota', country: 'France' },
+  '2T1': { make: 'Toyota', country: 'Canada' },
+  '4T1': { make: 'Toyota', country: 'United States' },
+  '5TD': { make: 'Toyota', country: 'United States' },
+  MR0: { make: 'Toyota', country: 'Thailand' },
+  AHT: { make: 'Toyota', country: 'South Africa' },
+  JTH: { make: 'Lexus', country: 'Japan' },
+  JTJ: { make: 'Lexus', country: 'Japan' },
+  // Hyundai / Kia
+  KMH: { make: 'Hyundai', country: 'South Korea' },
+  KM8: { make: 'Hyundai', country: 'South Korea' },
+  TMA: { make: 'Hyundai', country: 'Czech Republic' },
+  NLH: { make: 'Hyundai', country: 'Turkey' },
+  MAL: { make: 'Hyundai', country: 'India' },
+  '5NP': { make: 'Hyundai', country: 'United States' },
+  KNA: { make: 'Kia', country: 'South Korea' },
+  KND: { make: 'Kia', country: 'South Korea' },
+  KNE: { make: 'Kia', country: 'South Korea' },
+  U5Y: { make: 'Kia', country: 'Slovakia' },
+  '5XX': { make: 'Kia', country: 'United States' },
+  // Nissan / Mitsubishi / Suzuki / Honda / Mazda / Subaru / Isuzu
+  JN1: { make: 'Nissan', country: 'Japan' },
+  JN8: { make: 'Nissan', country: 'Japan' },
+  SJN: { make: 'Nissan', country: 'United Kingdom' },
+  '1N4': { make: 'Nissan', country: 'United States' },
+  '3N1': { make: 'Nissan', country: 'Mexico' },
+  MDH: { make: 'Nissan', country: 'India' },
+  JMB: { make: 'Mitsubishi', country: 'Japan' },
+  JMZ: { make: 'Mazda', country: 'Japan' },
+  MMB: { make: 'Mitsubishi', country: 'Thailand' },
+  MMT: { make: 'Mitsubishi', country: 'Thailand' },
+  JSA: { make: 'Suzuki', country: 'Japan' },
+  JS2: { make: 'Suzuki', country: 'Japan' },
+  TSM: { make: 'Suzuki', country: 'Hungary' },
+  MA3: { make: 'Suzuki', country: 'India' },
+  JHM: { make: 'Honda', country: 'Japan' },
+  '1HG': { make: 'Honda', country: 'United States' },
+  '2HG': { make: 'Honda', country: 'Canada' },
+  SHH: { make: 'Honda', country: 'United Kingdom' },
+  JF1: { make: 'Subaru', country: 'Japan' },
+  JF2: { make: 'Subaru', country: 'Japan' },
+  JAA: { make: 'Isuzu', country: 'Japan' },
+  MP1: { make: 'Isuzu', country: 'Thailand' },
+  // European: VW Group, BMW, Mercedes, Opel, Renault, Peugeot, Citroen, Fiat, Land Rover
+  WVW: { make: 'Volkswagen', country: 'Germany' },
+  WV1: { make: 'Volkswagen', country: 'Germany' },
+  WV2: { make: 'Volkswagen', country: 'Germany' },
+  '3VW': { make: 'Volkswagen', country: 'Mexico' },
+  WAU: { make: 'Audi', country: 'Germany' },
+  TMB: { make: 'Skoda', country: 'Czech Republic' },
+  VSS: { make: 'SEAT', country: 'Spain' },
+  WBA: { make: 'BMW', country: 'Germany' },
+  WBS: { make: 'BMW', country: 'Germany' },
+  WBY: { make: 'BMW', country: 'Germany' },
+  WDB: { make: 'Mercedes-Benz', country: 'Germany' },
+  WDD: { make: 'Mercedes-Benz', country: 'Germany' },
+  WDC: { make: 'Mercedes-Benz', country: 'Germany' },
+  W1K: { make: 'Mercedes-Benz', country: 'Germany' },
+  W1N: { make: 'Mercedes-Benz', country: 'Germany' },
+  W0L: { make: 'Opel', country: 'Germany' },
+  W0V: { make: 'Opel', country: 'Germany' },
+  VXK: { make: 'Opel', country: 'France' },
+  VF1: { make: 'Renault', country: 'France' },
+  VF2: { make: 'Renault', country: 'France' },
+  UU1: { make: 'Dacia', country: 'Romania' },
+  VF3: { make: 'Peugeot', country: 'France' },
+  VR3: { make: 'Peugeot', country: 'France' },
+  VF7: { make: 'Citroën', country: 'France' },
+  VR7: { make: 'Citroën', country: 'France' },
+  ZFA: { make: 'Fiat', country: 'Italy' },
+  NM4: { make: 'Fiat', country: 'Turkey' },
+  SAL: { make: 'Land Rover', country: 'United Kingdom' },
+  // American: Ford, Chevrolet / GM
+  '1FA': { make: 'Ford', country: 'United States' },
+  '1FM': { make: 'Ford', country: 'United States' },
+  '1FT': { make: 'Ford', country: 'United States' },
+  WF0: { make: 'Ford', country: 'Germany' },
+  '1G1': { make: 'Chevrolet', country: 'United States' },
+  KL1: { make: 'Chevrolet', country: 'South Korea' },
+  LSG: { make: 'Chevrolet', country: 'China' },
+  // Chinese & Egypt-market brands (CarzBot Families focus)
+  LZZ: { make: 'VGV', country: 'China' },
+  L5N: { make: 'VGV', country: 'China' },
+  LVV: { make: 'Chery', country: 'China' },
+  LVT: { make: 'Chery', country: 'China' },
+  HJ4: { make: 'Jetour', country: 'China' },
+  LSJ: { make: 'MG', country: 'China' },
+  LS5: { make: 'Changan', country: 'China' },
+  LS4: { make: 'Changan', country: 'China' },
+  LB3: { make: 'Geely', country: 'China' },
+  L6T: { make: 'Geely', country: 'China' },
+  LGX: { make: 'BYD', country: 'China' },
+  LC0: { make: 'BYD', country: 'China' },
+  LGW: { make: 'Haval', country: 'China' },
+  LNB: { make: 'BAIC', country: 'China' },
+  LJU: { make: 'JAC', country: 'China' },
+  LMG: { make: 'GAC', country: 'China' },
+};
+
+// ISO 3779 first-character region/country mapping.
+function countryFromChar1(c: string): string | null {
+  if ('145'.includes(c)) return 'United States';
+  if (c === '2') return 'Canada';
+  if (c === '3') return 'Mexico';
+  if (c === 'J') return 'Japan';
+  if (c === 'K') return 'South Korea';
+  if (c === 'L') return 'China';
+  if (c === 'W') return 'Germany';
+  if (c === 'V') return 'France / Spain';
+  if (c === 'S') return 'United Kingdom / Poland';
+  if (c === 'T') return 'Czech Republic / Hungary';
+  if (c === 'U') return 'Slovakia / Romania';
+  if (c === 'Z') return 'Italy';
+  if (c === 'N') return 'Turkey';
+  if (c === 'M') return 'India / Thailand';
+  if (c === 'A') return 'South Africa';
+  if (c === 'E') return 'Egypt / Africa';
+  return null;
+}
+
+// ISO 3779 position 10 model year codes (2010-2039 modern 30-year cycle).
+const YEAR_CODE_MODERN: Readonly<Record<string, number>> = {
+  A: 2010, B: 2011, C: 2012, D: 2013, E: 2014, F: 2015, G: 2016, H: 2017, J: 2018, K: 2019,
+  L: 2020, M: 2021, N: 2022, P: 2023, R: 2024, S: 2025, T: 2026, V: 2027, W: 2028, X: 2029,
+  Y: 2030, '1': 2001, '2': 2002, '3': 2003, '4': 2004, '5': 2005, '6': 2006, '7': 2007, '8': 2008, '9': 2009,
+};
+
+const VIN_TRANSLIT: Readonly<Record<string, number>> = {
+  A: 1, B: 2, C: 3, D: 4, E: 5, F: 6, G: 7, H: 8,
+  J: 1, K: 2, L: 3, M: 4, N: 5, P: 7, R: 9,
+  S: 2, T: 3, U: 4, V: 5, W: 6, X: 7, Y: 8, Z: 9,
+};
+const VIN_WEIGHTS = [8, 7, 6, 5, 4, 3, 2, 10, 0, 9, 8, 7, 6, 5, 4, 3, 2] as const;
+
+export function normalizeVinInput(raw: string): string {
+  return raw.trim().toUpperCase().replace(/[\s]+/g, '');
+}
+
+export function isValidIsoVin(vin: string): boolean {
+  return /^[A-HJ-NPR-Z0-9]{17}$/.test(vin);
+}
+
+export function isValidJdmFrame(frame: string): boolean {
+  return /^[A-Z0-9]{2,12}-[A-Z0-9]{4,16}$/.test(frame) && frame.length >= 7 && frame.length <= 40;
+}
+
+export function verifyVinCheckDigit(vin: string): boolean {
+  if (!isValidIsoVin(vin)) return false;
+  let sum = 0;
+  for (let i = 0; i < 17; i++) {
+    const ch = vin[i];
+    const val = ch >= '0' && ch <= '9' ? Number(ch) : VIN_TRANSLIT[ch];
+    if (val === undefined) return false;
+    sum += val * VIN_WEIGHTS[i];
+  }
+  const rem = sum % 11;
+  const expected = rem === 10 ? 'X' : String(rem);
+  return vin[8] === expected;
+}
+
+export function epcBrandSlug(brand: string | null | undefined): string | null {
+  if (!brand) return null;
+  const canonical = canonicalBrand(brand).toLowerCase();
+  return AUTOMOTIVE_DATASET_EPC_BRANDS[canonical] ?? AUTOMOTIVE_DATASET_EPC_BRANDS[brand.trim().toLowerCase()] ?? null;
+}
+
+export function supportsEpcBrand(brand: string | null | undefined): boolean {
+  return epcBrandSlug(brand) !== null;
+}
+
+export function decodeVinOffline(raw: string): OfflineVinInfo | null {
+  const vin = normalizeVinInput(raw);
+  if (isValidIsoVin(vin)) {
+    const wmi = vin.slice(0, 3);
+    const wmiInfo = WMI_MAKE[wmi];
+    const make = wmiInfo?.make ?? null;
+    const originCountry = wmiInfo?.country ?? countryFromChar1(vin[0]);
+    const yearCode = vin[9];
+    const rawYear = YEAR_CODE_MODERN[yearCode] ?? null;
+    // ISO 3779 30-year cycle: position 7 numeric implies 1980-2009 only for NA; default to modern passenger range unless > currentYear+1.
+    const maxYear = new Date().getUTCFullYear() + 1;
+    const modelYear = rawYear && rawYear > maxYear ? rawYear - 30 : rawYear;
+    const slug = epcBrandSlug(make);
+    const familySlug = make ? CARZBOT_FAMILY_BRANDS[make.toLowerCase()] ?? null : null;
+    return {
+      vin,
+      format: 'iso3779',
+      checkDigitValid: verifyVinCheckDigit(vin),
+      wmi,
+      make,
+      originCountry,
+      modelYear,
+      modelYearNote: modelYear ? 'ISO 3779 position-10 code' : null,
+      epcSupported: slug !== null,
+      epcBrandSlug: slug,
+      carzbotFamilySlug: familySlug,
+    };
+  }
+  if (isValidJdmFrame(vin)) {
+    return {
+      vin,
+      format: 'jdm_frame',
+      checkDigitValid: null,
+      wmi: null,
+      make: null,
+      originCountry: 'Japan',
+      modelYear: null,
+      modelYearNote: null,
+      epcSupported: true,
+      epcBrandSlug: null,
+      carzbotFamilySlug: null,
+    };
+  }
+  return null;
+}
+
+export function automotiveDatasetConfigured(env: Record<string, string | undefined> = process.env): boolean {
+  return Boolean(env.AUTOMOTIVE_DATASET_API_KEY?.trim());
+}
+
+function resolveBaseUrl(env: Record<string, string | undefined> = process.env): string {
+  const raw = env.AUTOMOTIVE_DATASET_BASE_URL?.trim();
+  if (!raw) return DEFAULT_BASE_URL;
+  try {
+    const parsed = new URL(raw);
+    if (parsed.protocol === 'https:' || (parsed.protocol === 'http:' && (parsed.hostname === '127.0.0.1' || parsed.hostname === 'localhost'))) {
+      return parsed.origin + parsed.pathname.replace(/\/+$/, '');
+    }
+  } catch {
+    // Fall back to default HTTPS host.
+  }
+  return DEFAULT_BASE_URL;
+}
+
+function asRecord(value: unknown): Record<string, unknown> | null {
+  return value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>) : null;
+}
+
+function pickString(obj: Record<string, unknown> | null, keys: readonly string[]): string | null {
+  if (!obj) return null;
+  for (const key of keys) {
+    const val = obj[key];
+    if (typeof val === 'string' && val.trim()) return val.trim();
+    if (typeof val === 'number' && Number.isFinite(val)) return String(val);
+  }
+  return null;
+}
+
+function pickNumber(obj: Record<string, unknown> | null, keys: readonly string[]): number | null {
+  if (!obj) return null;
+  for (const key of keys) {
+    const val = obj[key];
+    if (typeof val === 'number' && Number.isFinite(val)) return val;
+    if (typeof val === 'string' && /^-?\d+(?:\.\d+)?$/.test(val.trim())) return Number(val.trim());
+  }
+  return null;
+}
+
+function unwrapPayload(raw: unknown): Record<string, unknown> | null {
+  const rec = asRecord(raw);
+  if (!rec) return null;
+  const nested = asRecord(rec.data) ?? asRecord(rec.result);
+  return nested ?? rec;
+}
+
+async function fetchDatasetJson(
+  path: string,
+  options: {
+    method?: 'GET' | 'POST';
+    body?: Record<string, unknown>;
+    lang?: CatalogLang;
+    signal?: AbortSignal;
+    fetchImpl?: typeof fetch;
+    env?: Record<string, string | undefined>;
+  } = {},
+): Promise<unknown | null> {
+  const env = options.env ?? process.env;
+  const apiKey = env.AUTOMOTIVE_DATASET_API_KEY?.trim();
+  if (!apiKey) return null;
+
+  const baseUrl = resolveBaseUrl(env);
+  const url = `${baseUrl}${path.startsWith('/') ? path : '/' + path}`;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+  const onExternalAbort = () => controller.abort();
+  if (options.signal) {
+    if (options.signal.aborted) {
+      clearTimeout(timer);
+      return null;
+    }
+    options.signal.addEventListener('abort', onExternalAbort, { once: true });
+  }
+
+  try {
+    const headers: Record<string, string> = {
+      'x-api-key': apiKey,
+      Accept: 'application/json',
+    };
+    if (options.lang) headers['X-Catalog-Lang'] = options.lang;
+    if (options.body) headers['Content-Type'] = 'application/json';
+
+    const fetcher = options.fetchImpl ?? fetch;
+    const res = await fetcher(url, {
+      method: options.method ?? 'GET',
+      headers,
+      body: options.body ? JSON.stringify(options.body) : undefined,
+      redirect: 'error',
+      signal: controller.signal,
+    });
+    if (!res.ok) {
+      await res.body?.cancel();
+      return null;
+    }
+    const contentLength = Number(res.headers.get('content-length') ?? '0');
+    if (Number.isFinite(contentLength) && contentLength > MAX_RESPONSE_BYTES) {
+      await res.body?.cancel();
+      return null;
+    }
+    const text = await res.text();
+    if (text.length > MAX_RESPONSE_BYTES) return null;
+    return JSON.parse(text) as unknown;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+    if (options.signal) options.signal.removeEventListener('abort', onExternalAbort);
+  }
+}
+
+function parseFluids(raw: unknown): FluidSpecItem[] {
+  const root = unwrapPayload(raw);
+  if (!root) return [];
+  const list = Array.isArray(root.fluids)
+    ? root.fluids
+    : Array.isArray(root.systems)
+      ? root.systems
+      : Array.isArray(raw)
+        ? raw
+        : [];
+  const out: FluidSpecItem[] = [];
+  for (const item of list.slice(0, 20)) {
+    const rec = asRecord(item);
+    if (!rec) continue;
+    const system = pickString(rec, ['system', 'name', 'fluidType', 'type']);
+    if (!system) continue;
+    out.push({
+      system,
+      spec: pickString(rec, ['spec', 'specification', 'oemStandard', 'standard', 'grade']),
+      viscosity: pickString(rec, ['viscosity', 'saeGrade', 'sae']),
+      capacityMetric: pickString(rec, ['capacityMetric', 'capacityLiters', 'liters', 'metricCapacity']),
+      capacityImperial: pickString(rec, ['capacityImperial', 'capacityQuarts', 'quarts', 'imperialCapacity']),
+      drainPlugTorque: pickString(rec, ['drainPlugTorque', 'torqueNm', 'torque']),
+    });
+  }
+  return out;
+}
+
+function parseMaintenance(raw: unknown): MaintenanceMilestone[] {
+  const root = unwrapPayload(raw);
+  if (!root) return [];
+  const list = Array.isArray(root.schedules)
+    ? root.schedules
+    : Array.isArray(root.intervals)
+      ? root.intervals
+      : Array.isArray(root.milestones)
+        ? root.milestones
+        : Array.isArray(raw)
+          ? raw
+          : [];
+  const out: MaintenanceMilestone[] = [];
+  for (const item of list.slice(0, 15)) {
+    const rec = asRecord(item);
+    if (!rec) continue;
+    const rawItems = Array.isArray(rec.items)
+      ? rec.items
+      : Array.isArray(rec.tasks)
+        ? rec.tasks
+        : Array.isArray(rec.services)
+          ? rec.services
+          : [];
+    const items = rawItems
+      .map(entry => {
+        if (typeof entry === 'string') return entry.trim();
+        const r = asRecord(entry);
+        return pickString(r, ['description', 'name', 'task', 'item']) ?? '';
+      })
+      .filter(Boolean)
+      .slice(0, 12);
+    if (!items.length) continue;
+    out.push({
+      mileage: pickNumber(rec, ['mileage', 'miles', 'kilometers', 'km']),
+      intervalMonths: pickNumber(rec, ['months', 'intervalMonths', 'calendarMonths']),
+      items,
+    });
+  }
+  return out;
+}
+
+function parseGroups(root: Record<string, unknown> | null): EpcCatalogueGroup[] {
+  if (!root) return [];
+  const list = Array.isArray(root.groups)
+    ? root.groups
+    : Array.isArray(root.categories)
+      ? root.categories
+      : Array.isArray(root.assemblies)
+        ? root.assemblies
+        : [];
+  const out: EpcCatalogueGroup[] = [];
+  for (const item of list.slice(0, 30)) {
+    const rec = asRecord(item);
+    if (!rec) continue;
+    const code = pickString(rec, ['code', 'groupCode', 'id']);
+    const name = pickString(rec, ['name', 'title', 'label']);
+    if (!code || !name) continue;
+    out.push({
+      code,
+      name,
+      figureCount: pickNumber(rec, ['figureCount', 'count', 'figuresCount']),
+    });
+  }
+  return out;
+}
+
+function parseFigures(raw: unknown): EpcFigureSummary[] {
+  const root = unwrapPayload(raw);
+  const list = Array.isArray(raw)
+    ? raw
+    : root && Array.isArray(root.figures)
+      ? root.figures
+      : root && Array.isArray(root.items)
+        ? root.items
+        : [];
+  const out: EpcFigureSummary[] = [];
+  for (const item of list.slice(0, 40)) {
+    const rec = asRecord(item);
+    if (!rec) continue;
+    const figureNumber = pickString(rec, ['figureNumber', 'number', 'id', 'code']);
+    const title = pickString(rec, ['title', 'name', 'description']);
+    if (!figureNumber || !title) continue;
+    out.push({
+      figureNumber,
+      title,
+      groupCode: pickString(rec, ['groupCode', 'group']),
+    });
+  }
+  return out;
+}
+
+function parseFigureDetail(
+  raw: unknown,
+  region: string,
+  groupCode: string,
+  figureNumber: string,
+): EpcFigureDetail | null {
+  const root = unwrapPayload(raw);
+  if (!root) return null;
+  const rawParts = Array.isArray(root.parts) ? root.parts : Array.isArray(root.items) ? root.items : [];
+  const parts: EpcDiagramPart[] = [];
+  for (const item of rawParts.slice(0, 120)) {
+    const rec = asRecord(item);
+    if (!rec) continue;
+    const partNumber = pickString(rec, ['partNumber', 'oemNumber', 'number', 'code']);
+    const name = pickString(rec, ['name', 'description', 'title']);
+    if (!partNumber || !name) continue;
+    const rawFitment = pickString(rec, ['fitmentStatus', 'fitment'])?.toLowerCase();
+    const fitmentStatus: EpcDiagramPart['fitmentStatus'] =
+      rawFitment === 'vin-confirmed'
+        ? 'vin-confirmed'
+        : rawFitment === 'catalogue-candidate'
+          ? 'catalogue-candidate'
+          : 'unknown';
+    parts.push({
+      callout: pickString(rec, ['callout', 'pnc', 'ref', 'index']),
+      partNumber,
+      name,
+      quantity: pickString(rec, ['quantity', 'qty']),
+      fitmentStatus,
+      xPercent: pickNumber(rec, ['xPercent', 'x_percent']),
+      yPercent: pickNumber(rec, ['yPercent', 'y_percent']),
+    });
+  }
+  const diagramUrl = pickString(root, ['diagramUrl', 'imageUrl', 'image']);
+  const safeDiagramUrl = diagramUrl && diagramUrl.startsWith('https://') ? diagramUrl : null;
+  return {
+    region,
+    groupCode,
+    figureNumber,
+    title: pickString(root, ['title', 'name', 'description']) ?? figureNumber,
+    diagramUrl: safeDiagramUrl,
+    parts,
+  };
+}
+
+export async function fetchEpcFigureDetail(
+  params: { region: string; groupCode: string; figureNumber: string; vin: string; lang?: CatalogLang },
+  deps: { fetchImpl?: typeof fetch; env?: Record<string, string | undefined>; signal?: AbortSignal } = {},
+): Promise<EpcFigureDetail | null> {
+  if (!automotiveDatasetConfigured(deps.env)) return null;
+  const vin = normalizeVinInput(params.vin);
+  if (!decodeVinOffline(vin)) return null;
+  const region = encodeURIComponent(params.region.trim());
+  const groupCode = encodeURIComponent(params.groupCode.trim());
+  const figureNumber = encodeURIComponent(params.figureNumber.trim());
+  if (!region || !groupCode || !figureNumber) return null;
+
+  const raw = await fetchDatasetJson(
+    `/parts-catalogue/epc/${region}/${groupCode}/figures/${figureNumber}?vin=${encodeURIComponent(vin)}`,
+    { lang: params.lang ?? 'ar', fetchImpl: deps.fetchImpl, env: deps.env, signal: deps.signal },
+  );
+  if (!raw) return null;
+  return parseFigureDetail(raw, params.region.trim(), params.groupCode.trim(), params.figureNumber.trim());
+}
+
+export async function lookupVin(
+  rawVin: string,
+  options: {
+    lang?: CatalogLang;
+    includeFluids?: boolean;
+    includeMaintenance?: boolean;
+    fetchImpl?: typeof fetch;
+    env?: Record<string, string | undefined>;
+    signal?: AbortSignal;
+  } = {},
+): Promise<VinLookupResult | null> {
+  const offline = decodeVinOffline(rawVin);
+  if (!offline) return null;
+
+  const lang: CatalogLang = options.lang ?? 'ar';
+  const configured = automotiveDatasetConfigured(options.env);
+
+  const vehicle: DecodedVehicle = {
+    year: offline.modelYear,
+    make: offline.make,
+    model: null,
+    trim: null,
+    engine: null,
+    displacement: null,
+    fuelType: null,
+    transmission: null,
+    driveType: null,
+    bodyStyle: null,
+    originCountry: offline.originCountry,
+    plantCode: offline.format === 'iso3779' ? offline.vin[10] : null,
+  };
+
+  let source: VinLookupResult['source'] = 'offline_wmi';
+  let catalogueRegion: string | null = null;
+  let catalogueGroupCode: string | null = null;
+  let groups: EpcCatalogueGroup[] = [];
+  let figures: EpcFigureSummary[] = [];
+  let fluids: FluidSpecItem[] = [];
+  let maintenance: MaintenanceMilestone[] = [];
+
+  if (configured) {
+    const encodedVin = encodeURIComponent(offline.vin);
+    const [globalRaw, epcRaw, fluidsRaw, maintenanceRaw] = await Promise.all([
+      offline.format === 'iso3779'
+        ? fetchDatasetJson(`/global-vin-decode?vin=${encodedVin}`, {
+            fetchImpl: options.fetchImpl,
+            env: options.env,
+            signal: options.signal,
+          })
+        : Promise.resolve(null),
+      fetchDatasetJson('/parts-catalogue/vin/decode', {
+        method: 'POST',
+        body: { vin: offline.vin, lang },
+        lang,
+        fetchImpl: options.fetchImpl,
+        env: options.env,
+        signal: options.signal,
+      }),
+      options.includeFluids && offline.format === 'iso3779'
+        ? fetchDatasetJson(`/fluid-information?vin=${encodedVin}`, {
+            fetchImpl: options.fetchImpl,
+            env: options.env,
+            signal: options.signal,
+          })
+        : Promise.resolve(null),
+      options.includeMaintenance && offline.format === 'iso3779'
+        ? fetchDatasetJson(`/maintenance-schedules?vin=${encodedVin}`, {
+            fetchImpl: options.fetchImpl,
+            env: options.env,
+            signal: options.signal,
+          })
+        : Promise.resolve(null),
+    ]);
+
+    const globalObj = unwrapPayload(globalRaw);
+    const epcObj = unwrapPayload(epcRaw);
+    const epcVehicle = asRecord(epcObj?.vehicle) ?? epcObj;
+
+    if (globalObj || epcObj) {
+      source = 'automotive_dataset';
+      vehicle.year = pickNumber(globalObj, ['year', 'modelYear', 'model_year']) ?? pickNumber(epcVehicle, ['year', 'modelYear']) ?? vehicle.year;
+      vehicle.make = pickString(globalObj, ['make', 'brand', 'manufacturer']) ?? pickString(epcVehicle, ['make', 'brand']) ?? vehicle.make;
+      vehicle.model = pickString(globalObj, ['model', 'modelName']) ?? pickString(epcVehicle, ['model', 'modelName']) ?? vehicle.model;
+      vehicle.trim = pickString(globalObj, ['trim', 'grade', 'series']) ?? pickString(epcVehicle, ['trim', 'grade']) ?? vehicle.trim;
+      vehicle.engine = pickString(globalObj, ['engine', 'engineCode', 'engine_code']) ?? pickString(epcVehicle, ['engine', 'engineCode']) ?? vehicle.engine;
+      vehicle.displacement = pickString(globalObj, ['displacement', 'engineDisplacement', 'displacementL']) ?? vehicle.displacement;
+      vehicle.fuelType = pickString(globalObj, ['fuelType', 'fuel_type', 'primaryFuelType']) ?? vehicle.fuelType;
+      vehicle.transmission = pickString(globalObj, ['transmission', 'transmissionStyle', 'gearbox']) ?? vehicle.transmission;
+      vehicle.driveType = pickString(globalObj, ['driveType', 'drive_type', 'drivetrain']) ?? vehicle.driveType;
+      vehicle.bodyStyle = pickString(globalObj, ['bodyStyle', 'body_style', 'bodyClass']) ?? vehicle.bodyStyle;
+      vehicle.originCountry = pickString(globalObj, ['country', 'countryOfOrigin', 'plantCountry']) ?? vehicle.originCountry;
+      vehicle.plantCode = pickString(globalObj, ['plantCode', 'plant', 'assemblyPlant']) ?? vehicle.plantCode;
+
+      catalogueRegion = pickString(epcObj, ['catalogueRegion', 'region']);
+      catalogueGroupCode = pickString(epcObj, ['catalogueGroupCode', 'groupCode']);
+      groups = parseGroups(epcObj);
+
+      if (catalogueRegion && catalogueGroupCode) {
+        const figRaw = await fetchDatasetJson(
+          `/parts-catalogue/epc/${encodeURIComponent(catalogueRegion)}/${encodeURIComponent(catalogueGroupCode)}/figures?vin=${encodedVin}`,
+          { lang, fetchImpl: options.fetchImpl, env: options.env, signal: options.signal },
+        );
+        figures = parseFigures(figRaw);
+      }
+    }
+
+    fluids = parseFluids(fluidsRaw);
+    maintenance = parseMaintenance(maintenanceRaw);
+  }
+
+  const slug = epcBrandSlug(vehicle.make) ?? offline.epcBrandSlug;
+  const familySlug = vehicle.make ? CARZBOT_FAMILY_BRANDS[vehicle.make.toLowerCase()] ?? offline.carzbotFamilySlug : offline.carzbotFamilySlug;
+  const searchParts = [vehicle.make, vehicle.model, vehicle.year ? String(vehicle.year) : null].filter(Boolean);
+
+  return {
+    vin: offline.vin,
+    format: offline.format,
+    source,
+    liveApiConfigured: configured,
+    checkDigitValid: offline.checkDigitValid,
+    vehicle,
+    epc: {
+      supported: slug !== null || Boolean(catalogueRegion && catalogueGroupCode),
+      brandSlug: slug,
+      catalogueRegion,
+      catalogueGroupCode,
+      language: lang,
+      groups,
+      figures,
+    },
+    fluids,
+    maintenance,
+    carzbotSearchQuery: searchParts.length ? searchParts.join(' ') : null,
+    carzbotFamilySlug: familySlug,
+    providerUrl: PROVIDER_DOCS_URL,
+  };
+}
+
+// Map CarzBot part category slugs to crisp English keywords for AutomotiveDataset OEM catalogue search.
+function categoryKeyword(category: string | null): string | null {
+  if (!category) return null;
+  const map: Record<string, string> = {
+    oil_filter: 'oil filter',
+    air_filter: 'air filter',
+    cabin_filter: 'cabin filter',
+    fuel_filter: 'fuel filter',
+    brake_pad: 'brake pad',
+    brake_disc: 'brake disc',
+    spark_plug: 'spark plug',
+    ignition_coil: 'ignition coil',
+    shock_absorber: 'shock absorber',
+    control_arm: 'control arm',
+    stabilizer_link: 'stabilizer link',
+    wheel_bearing: 'wheel bearing',
+    water_pump: 'water pump',
+    thermostat: 'thermostat',
+    radiator: 'radiator',
+    alternator: 'alternator',
+    starter: 'starter',
+    oxygen_sensor: 'oxygen sensor',
+    turbocharger: 'turbocharger',
+    clutch_kit: 'clutch',
+    wiper: 'wiper',
+    belt: 'belt',
+  };
+  return map[category] ?? CATEGORY[category]?.aliases.find(a => /^[a-z0-9\s-]+$/i.test(a)) ?? null;
+}
+
+export type ExternalPartCandidateLike = {
+  recordId: string;
+  name: string;
+  category: string;
+  manufacturer: string | null;
+  identifier: string | null;
+  sourceUrl: string;
+};
+
+export function createAutomotiveDatasetProvider(deps: {
+  id?: string;
+  fetchImpl?: typeof fetch;
+  env?: Record<string, string | undefined>;
+} = {}) {
+  return {
+    id: deps.id ?? 'automotive-dataset-epc',
+    async search(query: string, intent: Intent, signal: AbortSignal): Promise<ExternalPartCandidateLike[]> {
+      if (!automotiveDatasetConfigured(deps.env)) return [];
+
+      // Case 1: Customer pasted a 17-char VIN directly into the search bar.
+      const vinToken = normalizeVinInput(query);
+      if (isValidIsoVin(vinToken)) {
+        const decoded = await lookupVin(vinToken, { lang: 'ar', signal, fetchImpl: deps.fetchImpl, env: deps.env });
+        if (!decoded || decoded.source !== 'automotive_dataset') return [];
+        const label = [decoded.vehicle.make, decoded.vehicle.model, decoded.vehicle.year].filter(Boolean).join(' ').trim();
+        if (!label) return [];
+        const out: ExternalPartCandidateLike[] = [
+          {
+            recordId: `vin:${decoded.vin}`,
+            name: `${label}${decoded.vehicle.engine ? ` (${decoded.vehicle.engine})` : ''}`,
+            category: 'vin_decode',
+            manufacturer: decoded.vehicle.make,
+            identifier: decoded.vin,
+            sourceUrl: PROVIDER_DOCS_URL,
+          },
+        ];
+        for (const fig of decoded.epc.figures.slice(0, 6)) {
+          out.push({
+            recordId: `epc:${decoded.epc.catalogueRegion ?? 'global'}:${fig.figureNumber}`,
+            name: fig.title,
+            category: 'oem_epc_diagram',
+            manufacturer: decoded.vehicle.make,
+            identifier: fig.figureNumber,
+            sourceUrl: PROVIDER_DOCS_URL,
+          });
+        }
+        return out;
+      }
+
+      // Case 2: Supported OEM brand + model + part category lookup via Brand Catalogue search.
+      const slug = epcBrandSlug(intent.brand);
+      const keyword = categoryKeyword(intent.category);
+      if (!slug || !intent.model || !keyword) return [];
+
+      const modelsRaw = await fetchDatasetJson(`/parts-catalogue/catalogues/${encodeURIComponent(slug)}/models`, {
+        lang: 'en',
+        signal,
+        fetchImpl: deps.fetchImpl,
+        env: deps.env,
+      });
+      const modelsRoot = unwrapPayload(modelsRaw);
+      const modelList = Array.isArray(modelsRaw)
+        ? modelsRaw
+        : modelsRoot && Array.isArray(modelsRoot.models)
+          ? modelsRoot.models
+          : [];
+
+      const wantedModel = norm(intent.model);
+      let matchedModelId: string | null = null;
+      for (const row of modelList) {
+        const rec = asRecord(row);
+        if (!rec) continue;
+        const name = pickString(rec, ['name', 'model', 'title']);
+        const id = pickString(rec, ['id', 'modelId', 'code']);
+        if (!name || !id) continue;
+        const n = norm(name);
+        if (n === wantedModel || n.includes(wantedModel) || wantedModel.includes(n)) {
+          matchedModelId = id;
+          break;
+        }
+      }
+      if (!matchedModelId) return [];
+
+      const partsRaw = await fetchDatasetJson(
+        `/parts-catalogue/catalogues/${encodeURIComponent(slug)}/models/${encodeURIComponent(matchedModelId)}/parts/search?q=${encodeURIComponent(keyword)}`,
+        { lang: 'ar', signal, fetchImpl: deps.fetchImpl, env: deps.env },
+      );
+      const partsRoot = unwrapPayload(partsRaw);
+      const partList = Array.isArray(partsRaw)
+        ? partsRaw
+        : partsRoot && Array.isArray(partsRoot.parts)
+          ? partsRoot.parts
+          : partsRoot && Array.isArray(partsRoot.items)
+            ? partsRoot.items
+            : [];
+
+      const candidates: ExternalPartCandidateLike[] = [];
+      for (const row of partList.slice(0, 8)) {
+        const rec = asRecord(row);
+        if (!rec) continue;
+        const partNumber = pickString(rec, ['partNumber', 'oemNumber', 'number', 'code']);
+        const name = pickString(rec, ['name', 'description', 'title']);
+        if (!name || !partNumber) continue;
+        candidates.push({
+          recordId: `${slug}:${matchedModelId}:${partNumber}`,
+          name,
+          category: intent.category ?? 'oem_part',
+          manufacturer: intent.brand,
+          identifier: partNumber,
+          sourceUrl: PROVIDER_DOCS_URL,
+        });
+      }
+      return candidates;
+    },
+  };
+}
+
+export const automotiveDatasetProvider = createAutomotiveDatasetProvider();

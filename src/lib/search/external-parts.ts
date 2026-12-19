@@ -1,4 +1,5 @@
 import { norm, type Intent } from './intent';
+import { automotiveDatasetProvider } from './automotive-dataset';
 
 export type ExternalPartCandidate = {
   recordId: string;
@@ -23,7 +24,7 @@ export type ExternalPartsProvider = {
   search(query: string, intent: Intent, signal: AbortSignal): Promise<ExternalPartCandidate[]>;
 };
 
-export const externalPartsProviders: ExternalPartsProvider[] = [];
+export const externalPartsProviders: ExternalPartsProvider[] = [automotiveDatasetProvider];
 
 const cache = new Map<string, { expiresAt: number; retrievedAt: string; candidates: ExternalPartCandidate[] }>();
 const lastRequest = new Map<string, number>();

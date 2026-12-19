@@ -16,7 +16,7 @@
     "db:seed-admin": "dotenv -e .env.local -- tsx db/scripts/seed-admin.ts",
     "typecheck": "tsc --noEmit",
     "check": "npm run typecheck && npm run lint && npm run build",
-    "test:search": "node --import tsx tests/test-public-search.mjs && node tests/test-external-parts.cjs && node --import tsx tests/test-vgv-family.mjs",
+    "test:search": "node --import tsx tests/test-public-search.mjs && node tests/test-external-parts.cjs && node --import tsx tests/test-vgv-family.mjs && node --import tsx tests/test-automotive-dataset.mjs",
     "test:catalog": "node --env-file=.env.local --import tsx tests/test-release-search.mjs",
     "test:privacy": "dotenv -e .env.local -- node tests/test-production-privacy.mjs",
     "check:runtime": "dotenv -e .env.local -- node --import tsx scripts/check-runtime.mjs",
