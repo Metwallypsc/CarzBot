@@ -352,8 +352,8 @@ export function FamilyExplorer({
             <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-4 text-xs leading-6 text-amber-950">
               <strong>{en ? 'Transparent Community Layer:' : 'طبقة تجارب الملاك (منفصلة عن الكتالوج الرسمي):'}</strong>{' '}
               {en
-                ? 'These 20 entries summarize real-world replacements, workshop notes, and mismatch warnings shared by VGV owners in Egypt (such as shocks, turbo, brake discs, bushings, CV joints, coils, battery, and wipers). They are NOT factory approvals — always compare dimensions physically before installing.'
-                : 'تجمع هذه الطبقة 20 قطعة شائعة من تجارب ملاك جروب VGV مصر (مثل المساعدين والتربو والطنابير وجلب المقصات والكبالن والموبينة والبطارية والمساحات وتحذيرات عدم التطابق). هذه تجارب ملاك وليست اعتماداً رسمياً من الوكيل — طابق المقاس دائماً قبل التركيب.'}
+                ? `These ${ownerReports.length} entries summarize real-world replacements, workshop notes, and mismatch warnings shared by VGV owners in Egypt (such as shocks, turbo, brake discs, bushings, CV joints, coils, battery, and wipers). They are NOT factory approvals — always compare dimensions physically before installing.`
+                : `تجمع هذه الطبقة ${ownerReports.length} قطعة شائعة من تجارب ملاك جروب VGV مصر (مثل المساعدين والتربو والطنابير وجلب المقصات والكبالن والموبينة والبطارية والمساحات وتحذيرات عدم التطابق). هذه تجارب ملاك وليست اعتماداً رسمياً من الوكيل — طابق المقاس دائماً قبل التركيب.`}
             </div>
             {filteredOwnerReports.length === 0 ? (
               <div className="rounded-3xl border border-slate-200 bg-white p-10 text-center">

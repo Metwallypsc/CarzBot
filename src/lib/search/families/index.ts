@@ -145,16 +145,17 @@ const EARLIEST_YEAR: Record<string, number> = {
 function matchesCategory(part: FamilyPart, intentCategory: string | null): boolean {
   if (!intentCategory) return true;
   if (part.category === intentCategory) return true;
+  if (intentCategory === 'engine_assembly') {
+    return ['belt', 'timing_chain', 'turbocharger', 'head_gasket', 'engine_mount', 'water_pump', 'thermostat'].includes(part.category);
+  }
   const groups: Record<string, string[]> = {
     headlamp_bulb: ['headlamp_bulb', 'fog_bulb', 'indicator_bulb', 'rear_indicator_bulb', 'reverse_bulb', 'rear_fog_bulb', 'plate_bulb', 'upper_stop_bulb', 'boot_bulb', 'headlamp'],
     drain_plug: ['drain_plug', 'drain_plug_seal', 'copper_gasket'],
-    belt: ['belt', 'drive_belt_tensioner', 'timing_chain'],
+    belt: ['belt', 'drive_belt_tensioner'],
     clutch_kit: ['clutch_kit', 'clutch_disc'],
     transmission_fluid: ['transmission_fluid', 'transmission_filter', 'gearbox'],
     catalytic_converter: ['catalytic_converter', 'catalyst_bracket', 'gpr_assembly'],
     tie_rod: ['tie_rod', 'control_arm', 'shock_absorber', 'wheel_bearing'],
-    engine_assembly: ['belt', 'timing_chain', 'turbocharger', 'head_gasket', 'engine_mount', 'water_pump', 'thermostat'],
-    tyre: ['service_fluids', 'wheel_bearing'],
     coolant_fluid: ['coolant_fluid', 'service_fluids'],
     brake_fluid: ['brake_fluid', 'service_fluids'],
   };
