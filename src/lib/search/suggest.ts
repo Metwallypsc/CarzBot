@@ -52,14 +52,18 @@ function entries(catalog:ActiveCatalog,directory:Registry){
  return index.items;
 }
 // Fast typo tolerance: handles extra/missing/wrong/transposed/repeated letters cleanly without touching digits.
+// Also matches against the first word of multi-word phrases (e.g. "فلتل" -> "فلتر زيت", "تويوتاا" -> "تويوتا كورولا").
 function near(a:string,b:string){
- if(a.length<3||/\d| /.test(a+b))return false;
+ if(a.length<3||/\d| /.test(a))return false;
+ const target=b.includes(' ')?b.split(' ')[0]:b;
+ if(!target||target.length<3||/\d/.test(target))return false;
  const sqA=a.replace(/(.)\1+/gu,'$1');
- const sqB=b.replace(/(.)\1+/gu,'$1');
+ const sqB=target.replace(/(.)\1+/gu,'$1');
  if(sqA.length>=3&&sqB.startsWith(sqA))return true;
- if(a.length<4||Math.abs(a.length-b.length)>2)return false;
+ if(a.length<4||Math.abs(a.length-target.length)>2)return false;
+ if(a.length<=5&&target[0]!==a[0]&&!(target[0]===a[1]&&target[1]===a[0]))return false;
  const maxDist=a.length>=7?2:1;
- return damerauDistance(a,b,maxDist)<=maxDist;
+ return damerauDistance(a,target,maxDist)<=maxDist;
 }
 // Recheck publication and administrator edits before reusing the index.
 let refreshing:Promise<Entry[]>|undefined;
@@ -91,7 +95,7 @@ export async function suggestions(raw:string,en=false){
   const prefix=tokens.slice(0,-size);
   for(const entry of directory){
    const exact=entry.terms.some(t=>t.startsWith(tail));
-   if(!exact&&(size!==1||entry.priority>=2||!entry.terms.some(t=>near(tail,t))))continue;
+   if(!exact&&(size!==1||entry.priority>2||!entry.terms.some(t=>near(tail,t))))continue;
    const label=[...prefix,entry.priority===0?t(entry.label):entry.label].join(' ');
    if(norm(label)===original||label.length>500)continue;
    const score=(4-size)*1000+(exact?0:250)+entry.priority*60+entry.label.length;

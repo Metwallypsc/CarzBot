@@ -70,7 +70,8 @@ export async function smartSearch(q:string, modelId:number|null, context?:Search
  let intent=exact ? {...parseSearch('',[]),mode:'identifier' as const,exactNumber:numberKey(exact.mpn)} : parseSearch(q,names);
 
  // Fast, safe typo recovery (handles accidental extra/missing/swapped letters without touching digits or trim boundaries).
- if (!exact && !intent.compareWith && !intent.clarification && (intent.mode === 'unknown' || intent.unresolvedVehicle)) {
+ // Also runs when a known brand is paired with an unrecognized/misspelled model (e.g. "air fliter Jetour Dashingg", "Toyota Corollla").
+ if (!exact && !intent.compareWith && (!intent.clarification || intent.hasUnknownTerms) && (intent.mode === 'unknown' || intent.unresolvedVehicle)) {
    const { corrected, changed } = fuzzyCorrectQuery(q, buildLexicon(names));
    if (changed) {
      const retryNames = [...names, ...models.candidates(corrected)];
@@ -78,6 +79,7 @@ export async function smartSearch(q:string, modelId:number|null, context?:Search
      if (
        retried.chooseFilter ||
        (retried.mode !== 'unknown' && !retried.unresolvedVehicle) ||
+       (retried.brand && retried.model && !intent.model) ||
        (retried.brand && retried.clarification === 'model' && !intent.brand)
      ) {
        effectiveQuery = corrected;
