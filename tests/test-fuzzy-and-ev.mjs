@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { CATEGORY, knownBrands, knownModels, norm, parseSearch } from '../src/lib/search/intent.ts';
 import { detectPlainSymptom, extractIsoVin, fuzzyCorrectQuery } from '../src/lib/search/fuzzy.ts';
+import { diagnoseSymptom } from '../src/lib/search/diagnostics.ts';
 import { evVehicleNames, getEvCatalog, searchEvGuide } from '../src/lib/search/ev/index.ts';
 
 // Build lexicon identically to smart-search.ts
@@ -71,6 +72,22 @@ assert.equal(extractIsoVin('JTDBU4EE9A9123456'), 'JTDBU4EE9A9123456');
 assert.equal(extractIsoVin('26300-35504'), null);
 assert.equal(extractIsoVin('1EA 819 669'), null);
 console.log('PASS plain-language everyday symptom detection & ISO 3779 VIN auto-detection');
+
+// 3b. Smart Diagnostic Symptom Layer (explains WHY + likely causes for everyday Arabic & English problems)
+const khash = diagnoseSymptom('في صوت خشخشة فالعربية');
+assert.ok(khash && khash.id === 'rattling_scraping', 'Expected rattling_scraping diagnosis for في صوت خشخشة فالعربية');
+assert.ok(khash.causes.length >= 3, 'Expected multiple actionable causes for rattling/scraping noise');
+assert.ok(khash.causes.some(c => c.category === 'brake_pad'), 'Expected brake_pad among causes');
+assert.ok(khash.causes.some(c => c.category === 'wheel_bearing'), 'Expected wheel_bearing among causes');
+
+assert.equal(diagnoseSymptom('صوت طقطقة مع اللفة')?.id, 'clicking_turning');
+assert.equal(diagnoseSymptom('العربية بتسخن في الزحمة')?.id, 'overheating');
+assert.equal(diagnoseSymptom('العربية بتنتش وسحبها ضعيف')?.id, 'misfire_hesitation');
+assert.equal(diagnoseSymptom('رجة مع الفرامل')?.id, 'brake_vibration');
+assert.equal(diagnoseSymptom('الفتيس بيهبد')?.id, 'transmission_shift');
+assert.equal(diagnoseSymptom('في صوت خشخشة في VGV U70 Pro')?.id, 'rattling_scraping');
+assert.equal(diagnoseSymptom('فلتر زيت VGV U70 Pro'), null, 'Direct part search must NOT trigger symptom diagnostic');
+console.log('PASS Smart Diagnostic Symptom Layer (في صوت خشخشة فالعربية & 17+ Egyptian fault patterns)');
 
 // 4. Egypt EV, PHEV & Hybrid database (OpenEV Data v1.24.0 + Verified EV/PHEV OEM catalogs)
 const evCatalog = getEvCatalog();

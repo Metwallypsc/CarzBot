@@ -295,26 +295,19 @@ export function FamilyPartCard({
         </div>
       )}
 
-      {/* 2. PART PHOTO + CLEAN PART NAME (ZERO NUMBERS OR TECHNICAL CLUTTER!) */}
-      <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:items-center sm:text-start">
+      {/* 2. PART PHOTO + CLEAN PART NAME (ZERO CLUTTER ABOVE THE FOLD) */}
+      <div className="flex items-center gap-3.5 text-start">
         <PartVisual
           category={part.photoCategory || part.category}
           label={friendlyTitle}
-          size={detail ? 'lg' : 'md'}
+          size={detail ? 'lg' : 'sm'}
         />
 
         <div className="min-w-0 flex-1">
-          {part.safetySensitive && (
-            <span className="mb-1.5 inline-flex items-center gap-1 rounded-full border border-rose-200 bg-rose-50 px-2.5 py-0.5 text-xs font-bold text-rose-800">
-              <ShieldAlert size={12} aria-hidden />
-              {en ? 'Verify with a mechanic' : 'راجع مع فني قبل التركيب'}
-            </span>
-          )}
-
           {detail ? (
             <h1 className="text-2xl font-black text-slate-950 sm:text-3xl">{friendlyTitle}</h1>
           ) : (
-            <h3 className="text-xl font-black text-slate-950">
+            <h3 className="text-lg font-black text-slate-950 sm:text-xl">
               <Link
                 href={`/parts/${encodeURIComponent(part.id)}`}
                 className="transition hover:text-teal-800"
@@ -324,88 +317,53 @@ export function FamilyPartCard({
             </h3>
           )}
 
-          {!carPhoto && (
-            <p className="mt-1 text-xs font-medium text-slate-500" dir="auto">
-              {searchedOtherBrand && searchedLabel ? (
-                <>
-                  {en ? 'Fits: ' : 'مطابق لـ '}
-                  <bdi dir="ltr" className="font-bold text-teal-900">
-                    {searchedLabel}
-                  </bdi>
-                  <span className="ms-1 text-slate-400">
-                    {en ? '(shared part)' : '(قطعة مشتركة)'}
-                  </span>
-                </>
-              ) : (
-                <>
-                  {en ? 'Vehicle: ' : 'العربية: '}
-                  <bdi dir="ltr" className="font-bold text-slate-700">
-                    {vehicleDisplay}
-                  </bdi>
-                </>
-              )}
+          {!carPhoto && searchedOtherBrand && searchedLabel && (
+            <p className="mt-0.5 text-xs font-semibold text-teal-800" dir="auto">
+              <bdi dir="ltr">{searchedLabel}</bdi>
             </p>
           )}
         </div>
       </div>
 
-      {/* 3. SIMPLE 3-COLUMN ALTERNATIVES TABLE (Donor Cars when available, or Verified Brands when specific to model) */}
+      {/* 3. DIRECT REPLACEMENT ONLY (Donor Cars Table OR Direct Brand/OEM Replacement) */}
       {tableRows.length > 0 ? (
-        <AlternativesTable rows={tableRows} initialLimit={detail ? 10 : 6} />
+        <AlternativesTable rows={tableRows} initialLimit={detail ? 10 : 5} />
       ) : sortedReps.length > 0 ? (
-        <div className="mt-4">
-          <h4 className="mb-2 text-sm font-extrabold text-slate-900">
-            {en ? 'Verified Replacement Brands' : 'الماركات البديلة المعتمدة للقطعة'}
-          </h4>
-          <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
-            <table className="w-full border-collapse text-sm">
-              <thead>
-                <tr className="border-b border-slate-200 bg-slate-50/90 text-xs font-extrabold text-slate-600">
-                  <th scope="col" className="px-3.5 py-2.5 text-start sm:px-4">
-                    {en ? 'Brand' : 'الشركة البديلة'}
-                  </th>
-                  <th scope="col" className="px-3.5 py-2.5 text-start sm:px-4">
-                    {en ? 'Model Fit' : 'الموديل'}
-                  </th>
-                  <th scope="col" className="px-3.5 py-2.5 text-start sm:px-4">
-                    {en ? 'Type' : 'الحالة'}
-                  </th>
+        <div className="mt-4 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+          <table className="w-full border-collapse text-sm">
+            <thead>
+              <tr className="border-b border-slate-200 bg-slate-50/90 text-xs font-extrabold text-slate-600">
+                <th scope="col" className="px-3.5 py-2.5 text-start sm:px-4">
+                  {en ? 'Replacement' : 'البديل المباشر'}
+                </th>
+                <th scope="col" className="px-3.5 py-2.5 text-start sm:px-4">
+                  {en ? 'Part No.' : 'الرقم'}
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {sortedReps.slice(0, 4).map((rep, idx) => (
+                <tr key={`${rep.brand}-${rep.mpn}-${idx}`} className="transition hover:bg-teal-50/40">
+                  <td className="px-3.5 py-2.5 text-start font-extrabold text-slate-950 sm:px-4">
+                    <bdi dir="ltr">{rep.brand}</bdi>
+                  </td>
+                  <td className="px-3.5 py-2.5 text-start font-mono text-xs font-bold text-teal-900 sm:px-4">
+                    <span className="inline-flex items-center gap-1.5" dir="ltr">
+                      <span>{rep.mpn}</span>
+                      <CopyPill value={rep.mpn} />
+                    </span>
+                  </td>
                 </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                {sortedReps.slice(0, 6).map((rep, idx) => (
-                  <tr key={`${rep.brand}-${rep.mpn}-${idx}`} className="transition hover:bg-teal-50/40">
-                    <td className="px-3.5 py-2.5 text-start font-extrabold text-slate-950 sm:px-4">
-                      <bdi dir="ltr">{rep.brand}</bdi>
-                    </td>
-                    <td className="px-3.5 py-2.5 text-start font-semibold text-slate-800 sm:px-4">
-                      <bdi dir="ltr">{modelsSummary || vehicleDisplay}</bdi>
-                    </td>
-                    <td className="px-3.5 py-2.5 text-start text-xs font-bold text-teal-800 sm:px-4">
-                      {rep.tier === 'vgv_regional_oem'
-                        ? en
-                          ? 'Original OEM'
-                          : 'أصلي من المصنع'
-                        : rep.tier === 'manual_spec'
-                          ? en
-                            ? 'Owner Manual Spec'
-                            : 'مواصفة الكتيّب'
-                          : en
-                            ? 'Verified Aftermarket'
-                            : 'بديل كتالوج معتمد'}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+              ))}
+            </tbody>
+          </table>
         </div>
       ) : (
-        <AlternativesTable rows={[]} initialLimit={6} />
+        <AlternativesTable rows={[]} initialLimit={5} />
       )}
 
-      {/* 4. COLLAPSED MECHANIC DRAWER (Part numbers, OEMs, dimensions & sources — hidden until requested!) */}
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
+      {/* 4. ONE CLEAN DROPDOWN FOR ALL EXTRA INFO (OEM numbers, specs, notes, sources & feedback) */}
+      <div className="mt-3.5 border-t border-slate-100 pt-3">
         <button
           type="button"
           aria-expanded={showMechanic}
@@ -415,29 +373,32 @@ export function FamilyPartCard({
           <Wrench size={13} aria-hidden />
           {showMechanic
             ? en
-              ? 'Hide part numbers & technical details'
-              : 'إخفاء أرقام القطعة والتفاصيل الفنية'
+              ? 'Hide details'
+              : 'إخفاء التفاصيل'
             : en
-              ? 'Show part numbers & technical details (for mechanics)'
-              : 'عرض أرقام القطعة والتفاصيل الفنية (للفنيين)'}
+              ? 'More info & technical details'
+              : 'معلومات أكتر وتفاصيل فنية'}
           {showMechanic ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
         </button>
-
-        {!detail && (
-          <Link
-            href={`/parts/${encodeURIComponent(part.id)}`}
-            className="text-xs font-bold text-teal-800 underline-offset-4 hover:underline"
-          >
-            {en ? 'Open full page ↗' : 'صفحة القطعة ↗'}
-          </Link>
-        )}
       </div>
 
       {showMechanic && (
-        <div className="cb-fade-up mt-4 space-y-4 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4">
+        <div className="cb-fade-up mt-3.5 space-y-3.5 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4">
           <div className="space-y-2 rounded-xl bg-white p-3.5 text-xs">
-            <p className="font-bold text-slate-900">
-              {en ? part.nameEn : part.nameAr}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="font-bold text-slate-900">
+                {en ? part.nameEn : part.nameAr}
+              </p>
+              {part.safetySensitive && (
+                <span className="inline-flex items-center gap-1 rounded-full border border-rose-200 bg-rose-50 px-2.5 py-0.5 text-[11px] font-bold text-rose-800">
+                  <ShieldAlert size={12} aria-hidden />
+                  {en ? 'Verify with a mechanic' : 'راجع مع فني قبل التركيب'}
+                </span>
+              )}
+            </div>
+            <p className="text-slate-600" dir="auto">
+              <strong>{en ? 'Fits: ' : 'الموديلات: '}</strong>
+              <bdi dir="ltr">{vehicleDisplay}</bdi>
             </p>
             {part.oemNumbers.length > 0 && (
               <div className="flex flex-wrap items-center gap-1.5">
@@ -524,17 +485,25 @@ export function FamilyPartCard({
               <p>{part.warnings}</p>
             </div>
           )}
-        </div>
-      )}
 
-      {eventId && (
-        <div className="mt-3">
-          <ResultFeedback
-            initialVote={initialVote}
-            key={`${eventId}:${part.id}`}
-            eventId={eventId}
-            resultId={part.id}
-          />
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+            {!detail && (
+              <Link
+                href={`/parts/${encodeURIComponent(part.id)}`}
+                className="text-xs font-bold text-teal-800 underline-offset-4 hover:underline"
+              >
+                {en ? 'Open full part page ↗' : 'فتح صفحة القطعة الكاملة ↗'}
+              </Link>
+            )}
+            {eventId && (
+              <ResultFeedback
+                initialVote={initialVote}
+                key={`${eventId}:${part.id}`}
+                eventId={eventId}
+                resultId={part.id}
+              />
+            )}
+          </div>
         </div>
       )}
     </article>

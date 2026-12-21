@@ -12,17 +12,17 @@
     "parentCompany": "Toyota Motor Corporation (Toyota Egypt)",
     "descriptionEn": "Complete Egypt master database covering 17 Toyota & Lexus models from 2001 to 2026 (Corolla E120/E150/E170/E210 & Hybrid, Yaris, Camry, RAV4, C-HR, Corolla Cross, Fortuner, Hilux, HiAce, Prado, Belta & Lexus ES/NX/UX) with verified cross-family links to Geely (W68/3 & BKR5EYA-11) & Chery/Jetour (CUK 1919 & RAV4).",
     "descriptionAr": "قاعدة البيانات الشاملة لعائلة تويوتا ولكزس في مصر (17 موديل من 2001 حتى 2026: كورولا بكل أجيالها وبنزين وهايبرد، يارس، كامري، راف 4، فورتشنر، هايلكس، برادو، لكزس) متصلة مباشرة بعائلة جيلي وعائلة شيري وجيتور.",
-    "updatedAt": "2026-12-19",
+    "updatedAt": "2026-12-22",
     "stats": {
       "models": 17,
-      "partGroups": 19,
-      "replacements": 50,
-      "uniqueDonors": 31,
+      "partGroups": 54,
+      "replacements": 85,
+      "uniqueDonors": 137,
       "donorsByRegion": {
-        "Chinese": 6,
-        "Japanese_Korean": 25
+        "Chinese": 12,
+        "Japanese_Korean": 125
       },
-      "systems": 7,
+      "systems": 8,
       "vehiclePhotos": 4,
       "partCategoryPhotos": 13
     }
@@ -62,6 +62,11 @@
       "id": "electrical",
       "nameEn": "Electrical & Sensors",
       "nameAr": "الكهرباء والحساسات"
+    },
+    {
+      "id": "fuel_exhaust",
+      "nameEn": "Fuel & Exhaust",
+      "nameAr": "الوقود والشكمان"
     }
   ],
   "models": [
@@ -130,9 +135,9 @@
         }
       ],
       "stats": {
-        "parts": 4,
-        "replacements": 10,
-        "donors": 9
+        "parts": 19,
+        "replacements": 25,
+        "donors": 53
       }
     },
     {
@@ -200,9 +205,9 @@
         }
       ],
       "stats": {
-        "parts": 12,
-        "replacements": 31,
-        "donors": 18
+        "parts": 29,
+        "replacements": 48,
+        "donors": 80
       }
     },
     {
@@ -257,9 +262,9 @@
         }
       ],
       "stats": {
-        "parts": 12,
-        "replacements": 31,
-        "donors": 18
+        "parts": 30,
+        "replacements": 49,
+        "donors": 83
       }
     },
     {
@@ -327,9 +332,9 @@
         }
       ],
       "stats": {
-        "parts": 9,
-        "replacements": 25,
-        "donors": 17
+        "parts": 21,
+        "replacements": 37,
+        "donors": 51
       }
     },
     {
@@ -377,9 +382,9 @@
         }
       ],
       "stats": {
-        "parts": 6,
-        "replacements": 16,
-        "donors": 13
+        "parts": 20,
+        "replacements": 30,
+        "donors": 51
       }
     },
     {
@@ -427,9 +432,9 @@
         }
       ],
       "stats": {
-        "parts": 5,
-        "replacements": 14,
-        "donors": 11
+        "parts": 15,
+        "replacements": 24,
+        "donors": 41
       }
     },
     {
@@ -490,9 +495,9 @@
         }
       ],
       "stats": {
-        "parts": 7,
-        "replacements": 19,
-        "donors": 15
+        "parts": 14,
+        "replacements": 26,
+        "donors": 60
       }
     },
     {
@@ -555,7 +560,7 @@
       "stats": {
         "parts": 9,
         "replacements": 26,
-        "donors": 19
+        "donors": 42
       }
     },
     {
@@ -603,9 +608,9 @@
         }
       ],
       "stats": {
-        "parts": 5,
-        "replacements": 13,
-        "donors": 10
+        "parts": 7,
+        "replacements": 15,
+        "donors": 20
       }
     },
     {
@@ -655,7 +660,7 @@
       "stats": {
         "parts": 8,
         "replacements": 22,
-        "donors": 15
+        "donors": 16
       }
     },
     {
@@ -716,9 +721,9 @@
         }
       ],
       "stats": {
-        "parts": 4,
-        "replacements": 10,
-        "donors": 9
+        "parts": 5,
+        "replacements": 11,
+        "donors": 15
       }
     },
     {
@@ -766,9 +771,9 @@
         }
       ],
       "stats": {
-        "parts": 4,
-        "replacements": 10,
-        "donors": 9
+        "parts": 12,
+        "replacements": 18,
+        "donors": 44
       }
     },
     {
@@ -816,9 +821,9 @@
         }
       ],
       "stats": {
-        "parts": 3,
-        "replacements": 7,
-        "donors": 6
+        "parts": 9,
+        "replacements": 13,
+        "donors": 35
       }
     },
     {
@@ -866,9 +871,9 @@
         }
       ],
       "stats": {
-        "parts": 4,
-        "replacements": 10,
-        "donors": 9
+        "parts": 12,
+        "replacements": 18,
+        "donors": 60
       }
     },
     {
@@ -918,7 +923,7 @@
       "stats": {
         "parts": 4,
         "replacements": 10,
-        "donors": 8
+        "donors": 10
       }
     },
     {
@@ -966,9 +971,9 @@
         }
       ],
       "stats": {
-        "parts": 7,
-        "replacements": 19,
-        "donors": 15
+        "parts": 12,
+        "replacements": 24,
+        "donors": 48
       }
     },
     {
@@ -1016,9 +1021,9 @@
         }
       ],
       "stats": {
-        "parts": 9,
-        "replacements": 26,
-        "donors": 17
+        "parts": 12,
+        "replacements": 29,
+        "donors": 58
       }
     }
   ],
@@ -1096,14 +1101,25 @@
       "donors": [
         {
           "brand": "Geely",
-          "model": "Emgrand 7 (EC7) / GX3 Pro / CK / MK / Pandino",
+          "model": "CK / CK2 / MK / MK2 / Pandino / LC / GX2 / Emgrand 7 (+3)",
           "years": "2006–2026",
-          "engine": "JL4G15 / JLY-4G15 / MR479Q",
+          "engine": "MR479Q, MR479QA",
           "region": "Chinese",
-          "sharedNumber": "90915-YZZE1 / MANN W 68/3",
+          "sharedNumber": "Toyota Genuine 90915-YZZE1",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Bidirectional verified match via Toyota Genuine 90915-YZZE1"
+        },
+        {
+          "brand": "Suzuki",
+          "model": "Ciaz / Ertiga / Swift",
+          "years": "2015–2026",
+          "engine": "K15B / K12",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN W 68/3",
           "tier": "manufacturer_catalog",
           "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
-          "notes": "Cross-family link: Geely Emgrand/GX3/CK engines use this exact Toyota oil filter!"
+          "notes": "Shared with Toyota Belta/Rumion"
         },
         {
           "brand": "Lexus",
@@ -1117,15 +1133,15 @@
           "notes": "Direct sister Lexus hybrid filter"
         },
         {
-          "brand": "Suzuki",
-          "model": "Ciaz / Ertiga / Swift",
-          "years": "2015–2026",
-          "engine": "K15B / K12",
-          "region": "Japanese_Korean",
-          "sharedNumber": "MANN W 68/3",
+          "brand": "Geely",
+          "model": "Emgrand 7 (EC7) / GX3 Pro / CK / MK / Pandino",
+          "years": "2006–2026",
+          "engine": "JL4G15 / JLY-4G15 / MR479Q",
+          "region": "Chinese",
+          "sharedNumber": "90915-YZZE1 / MANN W 68/3",
           "tier": "manufacturer_catalog",
           "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
-          "notes": "Shared with Toyota Belta/Rumion"
+          "notes": "Cross-family link: Geely Emgrand/GX3/CK engines use this exact Toyota oil filter!"
         }
       ]
     },
@@ -1200,6 +1216,28 @@
         },
         {
           "brand": "Lexus",
+          "model": "CT",
+          "years": "2010–present",
+          "engine": "2ZR-FXE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 6006 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu6006z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Toyota",
+          "model": "Corolla X (E14/E15)",
+          "years": "2008–2014",
+          "engine": "1NR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 6006 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu6006z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Lexus",
           "model": "CT200h",
           "years": "2011–2020",
           "engine": "2ZR-FXE",
@@ -1208,6 +1246,215 @@
           "tier": "manufacturer_catalog",
           "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
           "notes": "Exact hybrid sister cartridge"
+        },
+        {
+          "brand": "Toyota",
+          "model": "Premio/Allion II (T26)",
+          "years": "2007–present",
+          "engine": "2ZR-FAE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 6006 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu6006z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Lexus",
+          "model": "NX",
+          "years": "2014–present",
+          "engine": "3ZR-FAE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 6006 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu6006z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Toyota",
+          "model": "Prius / Prius",
+          "years": "2009–present",
+          "engine": "2ZR-FXE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 6006 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu6006z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Toyota",
+          "model": "Corolla XI (E18)",
+          "years": "2013–2018",
+          "engine": "1NR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 6006 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu6006z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Toyota",
+          "model": "Yaris II (XP9)",
+          "years": "2009–2011",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 6006 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu6006z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Toyota",
+          "model": "Yaris III (XP13)",
+          "years": "2011–present",
+          "engine": "1NR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 6006 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu6006z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Toyota",
+          "model": "Auris I (E150)",
+          "years": "2009–2018",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 6006 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu6006z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Toyota",
+          "model": "Auris II (E180)",
+          "years": "2012–2018",
+          "engine": "1NR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 6006 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu6006z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Toyota",
+          "model": "Avensis III (T27)",
+          "years": "2009–2018",
+          "engine": "1ZR-FAE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 6006 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu6006z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Toyota",
+          "model": "BB",
+          "years": "2005–2016",
+          "engine": "K3-VE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 6006 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu6006z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Toyota",
+          "model": "C-HR",
+          "years": "2016–present",
+          "engine": "2ZR-FXE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 6006 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu6006z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Toyota",
+          "model": "IQ",
+          "years": "2009–2015",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 6006 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu6006z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Toyota",
+          "model": "Isis",
+          "years": "2007–2014",
+          "engine": "2ZR-FAE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 6006 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu6006z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Toyota",
+          "model": "Matrix (Voltz)",
+          "years": "2008–2014",
+          "engine": "2ZR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 6006 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu6006z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Toyota",
+          "model": "RAV 4 III",
+          "years": "2008–2013",
+          "engine": "3ZR-FAE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 6006 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu6006z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Toyota",
+          "model": "RAV 4 IV",
+          "years": "2012–2018",
+          "engine": "3ZR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 6006 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu6006z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Toyota",
+          "model": "Urban Cruiser",
+          "years": "2009–2016",
+          "engine": "1NR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 6006 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu6006z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Toyota",
+          "model": "Verso",
+          "years": "2009–2018",
+          "engine": "1ZR-FAE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 6006 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu6006z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Toyota",
+          "model": "Verso-S",
+          "years": "2010–2016",
+          "engine": "1NR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 6006 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu6006z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
         }
       ]
     },
@@ -1285,6 +1532,39 @@
           "tier": "manufacturer_catalog",
           "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
           "notes": "Cross-family link: MANN W 712/83 spin-on family"
+        },
+        {
+          "brand": "Jetour",
+          "model": "X70 / X70 Plus / Dashing / T2",
+          "years": "2020–2026",
+          "engine": "SQR477F, SQRE4G15B",
+          "region": "Chinese",
+          "sharedNumber": "MANN-FILTER W 712/83",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Bidirectional verified match via MANN-FILTER W 712/83"
+        },
+        {
+          "brand": "OMODA",
+          "model": "C5",
+          "years": "2024–2026",
+          "engine": "SQR477F, SQRE4G15B",
+          "region": "Chinese",
+          "sharedNumber": "MANN-FILTER W 712/83",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Bidirectional verified match via MANN-FILTER W 712/83"
+        },
+        {
+          "brand": "Chery",
+          "model": "Speranza A113 / Envy / Arrizo 5 / Arrizo 6 Pro / GT (+5)",
+          "years": "2007–2026",
+          "engine": "SQR477F, SQRE4G15B",
+          "region": "Chinese",
+          "sharedNumber": "MANN-FILTER W 712/83",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Bidirectional verified match via MANN-FILTER W 712/83"
         }
       ]
     },
@@ -1484,26 +1764,26 @@
       ],
       "donors": [
         {
+          "brand": "Chery",
+          "model": "Tiggo 3 / Speranza Tiggo",
+          "years": "2008–2024",
+          "engine": "SQRE4T15B, SQRE4T15C",
+          "region": "Chinese",
+          "sharedNumber": "87139-02020 / MANN CUK 1919",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Symmetric cross-family link with Chery"
+        },
+        {
           "brand": "Jetour",
           "model": "X70 / X70 Plus / Dashing",
           "years": "2020–2026",
-          "engine": "1.5T / 1.6T",
+          "engine": "SQRE4T15B, SQRE4T15C",
           "region": "Chinese",
-          "sharedNumber": "MANN CU 1919 / CUK 1919",
-          "tier": "manufacturer_catalog",
+          "sharedNumber": "87139-02020 / MANN CUK 1919",
+          "tier": "shared_oe_cross_ref",
           "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
-          "notes": "Cross-family link: exact 215x193x29mm filter shared with Jetour & Chery!"
-        },
-        {
-          "brand": "Chery",
-          "model": "Tiggo 3 / Tiggo T11",
-          "years": "2008–2024",
-          "engine": "1.6 / 2.0",
-          "region": "Chinese",
-          "sharedNumber": "MANN CU 1919",
-          "tier": "manufacturer_catalog",
-          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
-          "notes": "Cross-family link with Chery-Jetour"
+          "notes": "Symmetric cross-family link with Jetour"
         },
         {
           "brand": "Lexus",
@@ -1515,6 +1795,17 @@
           "tier": "manufacturer_catalog",
           "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
           "notes": "Direct Lexus sister cabin filter"
+        },
+        {
+          "brand": "Chery",
+          "model": "Tiggo 3 / Tiggo T11",
+          "years": "2008–2024",
+          "engine": "1.6 / 2.0",
+          "region": "Chinese",
+          "sharedNumber": "MANN CU 1919",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Cross-family link with Chery-Jetour"
         }
       ]
     },
@@ -1791,17 +2082,6 @@
       ],
       "donors": [
         {
-          "brand": "Geely",
-          "model": "Emgrand 7 (EC7) / CK / MK / GX3 Pro",
-          "years": "2006–2026",
-          "engine": "JL4G15 / JLY-4G15 / MR479Q",
-          "region": "Chinese",
-          "sharedNumber": "NGK BKR5EYA-11 / Denso K16R-U11",
-          "tier": "manufacturer_catalog",
-          "sourceUrl": "https://www.ngkntk.com/part-finder/",
-          "notes": "Cross-family link: exact same spark plug used on Geely NA engines!"
-        },
-        {
           "brand": "Toyota",
           "model": "Corolla E120 / Yaris XP90",
           "years": "2001–2013",
@@ -1811,6 +2091,28 @@
           "tier": "manufacturer_catalog",
           "sourceUrl": "https://www.denso-am.eu/",
           "notes": "Direct OE fit"
+        },
+        {
+          "brand": "Geely",
+          "model": "CK / CK2 / MK / MK2 / Pandino / LC / GX2 / Emgrand 7 (+3)",
+          "years": "2006–2026",
+          "engine": "MR479Q, MR479QA",
+          "region": "Chinese",
+          "sharedNumber": "NGK BKR5EYA-11",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.ngkntk.com/part-finder/",
+          "notes": "Bidirectional verified match via NGK BKR5EYA-11"
+        },
+        {
+          "brand": "Geely",
+          "model": "Emgrand 7 (EC7) / CK / MK / GX3 Pro",
+          "years": "2006–2026",
+          "engine": "JL4G15 / JLY-4G15 / MR479Q",
+          "region": "Chinese",
+          "sharedNumber": "NGK BKR5EYA-11 / Denso K16R-U11",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ngkntk.com/part-finder/",
+          "notes": "Cross-family link: exact same spark plug used on Geely NA engines!"
         }
       ]
     },
@@ -2260,17 +2562,6 @@
       ],
       "donors": [
         {
-          "brand": "Lexus",
-          "model": "ES / NX / UX / RX",
-          "years": "2007–2026",
-          "engine": "All trims",
-          "region": "Japanese_Korean",
-          "sharedNumber": "Toyota ATF WS / Pink Coolant",
-          "tier": "manufacturer_catalog",
-          "sourceUrl": "https://toyota.com.eg/",
-          "notes": "Exact factory fluids"
-        },
-        {
           "brand": "Geely",
           "model": "Emgrand 7 / GX3 Pro / CK",
           "years": "2006–2026",
@@ -2280,6 +2571,17 @@
           "tier": "manufacturer_catalog",
           "sourceUrl": "https://toyota.com.eg/",
           "notes": "Cross-family link with Geely"
+        },
+        {
+          "brand": "Lexus",
+          "model": "ES / NX / UX / RX",
+          "years": "2007–2026",
+          "engine": "All trims",
+          "region": "Japanese_Korean",
+          "sharedNumber": "Toyota ATF WS / Pink Coolant",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://toyota.com.eg/",
+          "notes": "Exact factory fluids"
         }
       ]
     },
@@ -2322,6 +2624,17 @@
         }
       ],
       "donors": [
+        {
+          "brand": "VGV",
+          "model": "U70 Plus / U75 / U75 Plus",
+          "years": "2021–2026",
+          "engine": "JL473ZQ7",
+          "region": "Chinese",
+          "sharedNumber": "MANN-FILTER W 610/1",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.jsfilter.jp/",
+          "notes": "Bidirectional verified match via MANN-FILTER W 610/1"
+        },
         {
           "brand": "Suzuki",
           "model": "Ciaz / Ertiga / Vitara / Swift",
@@ -2403,6 +2716,3496 @@
           "tier": "manufacturer_catalog",
           "sourceUrl": "https://www.varta-automotive.com/",
           "notes": "Cross-family JIS/DIN battery"
+        }
+      ]
+    },
+    {
+      "id": "toyota-lexus:denso-oxygen_sensor-dox0109",
+      "system": "fuel_exhaust",
+      "category": "oxygen_sensor",
+      "photoCategory": "oxygen_sensor",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Oxygen / Lambda Sensor (DENSO OE) — DOX-0109",
+      "nameAr": "حساس شكمان / أكسجين (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "lexus-es",
+        "toyota-camry",
+        "toyota-corolla-e120",
+        "toyota-corolla-e140-e150",
+        "toyota-corolla-e170",
+        "toyota-corolla-e210",
+        "toyota-prado",
+        "toyota-yaris-xp90"
+      ],
+      "engineCodes": [
+        "1GR-FE",
+        "1MZ-FE",
+        "1NR-FE",
+        "1NZ-FE",
+        "1NZ-FE, 1NZ-FE (T)",
+        "1SZ-FE"
+      ],
+      "oemNumbers": [
+        "MD136308",
+        "MD183145",
+        "MD183399",
+        "MD185334",
+        "MD186991",
+        "MD186992",
+        "89465-20280",
+        "89465-20450"
+      ],
+      "specs": "Official DENSO Europe part DOX-0109 · OE: MD136308, MD183145, MD183399",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DOX-0109",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (18 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "VISTA / CAMRY Saloon (_V3_, _V4_)",
+          "years": "1994–1998",
+          "engine": "4S-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0109",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0109)"
+        },
+        {
+          "brand": "Lexus",
+          "model": "ES (_V4_)",
+          "years": "2006–2012",
+          "engine": "2GR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0109",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0109)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "CAMRY (_V2_)",
+          "years": "1997–2002",
+          "engine": "5S-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0109",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0109)"
+        },
+        {
+          "brand": "Lexus",
+          "model": "ES (_V6_)",
+          "years": "2012–2018",
+          "engine": "2GR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0109",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0109)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "CAMRY Saloon (_V3_)",
+          "years": "2001–2006",
+          "engine": "1MZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0109",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0109)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "CAMRY Saloon (_V4_)",
+          "years": "2006–2014",
+          "engine": "2GR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0109",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0109)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "CAMRY Saloon (_V5_)",
+          "years": "2012–2018",
+          "engine": "2GR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0109",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0109)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA (_E11_)",
+          "years": "1999–2001",
+          "engine": "3ZZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0109",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0109)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA (_E12_)",
+          "years": "2002–2006",
+          "engine": "3ZZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0109",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0109)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Compact (_E11_)",
+          "years": "1999–2001",
+          "engine": "3ZZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0109",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0109)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Estate (_E11_)",
+          "years": "2000–2001",
+          "engine": "3ZZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0109",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0109)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Estate (_E12_)",
+          "years": "2002–2007",
+          "engine": "3ZZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0109",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0109)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Liftback (_E11_)",
+          "years": "2000–2002",
+          "engine": "3ZZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0109",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0109)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Saloon (_E12_)",
+          "years": "2001–2008",
+          "engine": "3ZZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0109",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0109)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Saloon (_E15_)",
+          "years": "2007–2010",
+          "engine": "1ZR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0109",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0109)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Saloon (_E18_, ZRE1_)",
+          "years": "2013–2018",
+          "engine": "1ZR-FAE, 1ZR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0109",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0109)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Verso (_E12_)",
+          "years": "2001–2004",
+          "engine": "3ZZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0109",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0109)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Verso (ZER_, ZZE12_, R1_)",
+          "years": "2004–2009",
+          "engine": "3ZZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0109",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0109)"
+        }
+      ]
+    },
+    {
+      "id": "toyota-lexus:denso-oxygen_sensor-dox0649",
+      "system": "fuel_exhaust",
+      "category": "oxygen_sensor",
+      "photoCategory": "oxygen_sensor",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Oxygen / Lambda Sensor (DENSO OE) — DOX-0649",
+      "nameAr": "حساس شكمان / أكسجين (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "lexus-es",
+        "lexus-nx-ux",
+        "toyota-camry",
+        "toyota-chr",
+        "toyota-corolla-e170",
+        "toyota-corolla-e210",
+        "toyota-yaris-xp150"
+      ],
+      "engineCodes": [
+        "8NR-FTS",
+        "A25A-FKS",
+        "A25A-FXS",
+        "M15A-FKS",
+        "M15A-FXE",
+        "M20A-FXS"
+      ],
+      "oemNumbers": [
+        "89467-02140",
+        "89467-02150",
+        "89467-02190",
+        "89467-02240",
+        "89467-02260",
+        "89467-07060",
+        "89467-0E260",
+        "89467-0R100"
+      ],
+      "specs": "Official DENSO Europe part DOX-0649 · OE: 89467-02140, 89467-02150, 89467-02190",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DOX-0649",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (8 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "CAMRY (_V7_, _VA7_, _VH7_)",
+          "years": "2017–2025",
+          "engine": "A25A-FXS",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0649",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0649)"
+        },
+        {
+          "brand": "Lexus",
+          "model": "ES (_Z10_, _A10_, _H10_)",
+          "years": "2018–2025",
+          "engine": "A25A-FKS",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0649",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0649)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Estate (_E21_)",
+          "years": "2019–2025",
+          "engine": "M20A-FXS",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0649",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0649)"
+        },
+        {
+          "brand": "Lexus",
+          "model": "NX II (_A2_, _H2_)",
+          "years": "2021–2025",
+          "engine": "A25A-FXS",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0649",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0649)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Hatchback (_E21_, _EA1_, _EH1_)",
+          "years": "2019–2025",
+          "engine": "M20A-FXS",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0649",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0649)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "YARIS (_P21_, _PA1_, _PH1_)",
+          "years": "2020–2025",
+          "engine": "M15A-FKS",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0649",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0649)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "C-HR (_X1_)",
+          "years": "2016–2025",
+          "engine": "8NR-FTS",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0649",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0649)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "HIGHLANDER (GSU7_, AXUH7_, TXUA7_)",
+          "years": "2019–2025",
+          "engine": "A25A-FXS",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0649",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0649)"
+        }
+      ]
+    },
+    {
+      "id": "toyota-lexus:denso-oxygen_sensor-dox0110",
+      "system": "fuel_exhaust",
+      "category": "oxygen_sensor",
+      "photoCategory": "oxygen_sensor",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Oxygen / Lambda Sensor (DENSO OE) — DOX-0110",
+      "nameAr": "حساس شكمان / أكسجين (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "toyota-corolla-e120",
+        "toyota-hiace",
+        "toyota-hilux",
+        "toyota-prado"
+      ],
+      "engineCodes": [
+        "2RZ-E",
+        "2RZ-FE",
+        "2UZ-FE",
+        "3RZ-FE",
+        "5VZ-FE",
+        "7A-FE"
+      ],
+      "oemNumbers": [
+        "89465-22170",
+        "89465-22190",
+        "89465-35300",
+        "89465-40030",
+        "89465-19595",
+        "89465-19605",
+        "89465-19755",
+        "89465-29675"
+      ],
+      "specs": "Official DENSO Europe part DOX-0110 · OE: 89465-22170, 89465-22190, 89465-35300",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DOX-0110",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (9 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "HIGHLANDER / KLUGER (_U2_)",
+          "years": "2000–2007",
+          "engine": "1MZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0110",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0110)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Estate (_E11_)",
+          "years": "1997–2001",
+          "engine": "7A-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0110",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0110)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "HILUX VI Pickup (_N1_)",
+          "years": "1997–2005",
+          "engine": "2RZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0110",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0110)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "HIACE IV Bus (__H1_, __H2_)",
+          "years": "1995–1998",
+          "engine": "2RZ-E",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0110",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0110)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "HIACE IV Bus (_H1_)",
+          "years": "1995–2004",
+          "engine": "2RZ-E",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0110",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0110)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "HIACE IV Van (__H1_, __H2_)",
+          "years": "1995–2003",
+          "engine": "2RZ-E",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0110",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0110)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "LAND CRUISER 100 (_J1_)",
+          "years": "2002–2007",
+          "engine": "2UZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0110",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0110)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "LAND CRUISER 80 (_J8_)",
+          "years": "1992–1997",
+          "engine": "1FZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0110",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0110)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "LAND CRUISER 90 (_J9_)",
+          "years": "1996–2002",
+          "engine": "5VZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0110",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0110)"
+        }
+      ]
+    },
+    {
+      "id": "toyota-lexus:denso-thermostat-dtm82281",
+      "system": "cooling_ac",
+      "category": "thermostat",
+      "photoCategory": "thermostat",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Coolant Thermostat (DENSO OE) — DTM82281",
+      "nameAr": "ثرموستات مياه (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "toyota-camry",
+        "toyota-corolla-e120",
+        "toyota-corolla-e140-e150",
+        "toyota-corolla-e170",
+        "toyota-prado",
+        "toyota-yaris-xp90"
+      ],
+      "engineCodes": [
+        "1AD-FTV",
+        "1AZ-FE",
+        "1MZ-FE",
+        "1ZR-FE",
+        "1ZZ-FE",
+        "2AD-FHV"
+      ],
+      "oemNumbers": [
+        "1305A190",
+        "MD158570",
+        "MD175746",
+        "MD315301",
+        "MD335170",
+        "MD337408",
+        "MD338234",
+        "2120000QAB"
+      ],
+      "specs": "Official DENSO Europe part DTM82281 · OE: 1305A190, MD158570, MD175746",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DTM82281",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (18 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "CAMRY (_V1_)",
+          "years": "1991–1996",
+          "engine": "3VZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82281",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82281)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "SUNNY III (N14, B13)",
+          "years": "1990–1995",
+          "engine": "CD20",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82281",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82281)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "CAMRY (_V2_)",
+          "years": "1996–2001",
+          "engine": "1MZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82281",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82281)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "SUNNY III Hatchback (N14)",
+          "years": "1990–1995",
+          "engine": "CD20",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82281",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82281)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "CAMRY Estate (_V1_)",
+          "years": "1991–1996",
+          "engine": "3VZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82281",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82281)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "SUNNY III Liftback (N14)",
+          "years": "1990–1995",
+          "engine": "CD20",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82281",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82281)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "CAMRY Estate (_V2_)",
+          "years": "1986–1991",
+          "engine": "2VZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82281",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82281)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "SUNNY III Traveller (Y10)",
+          "years": "1991–2000",
+          "engine": "CD20",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82281",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82281)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "CAMRY Saloon (_V3_)",
+          "years": "2001–2006",
+          "engine": "2AZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82281",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82281)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA (_E11_)",
+          "years": "2000–2001",
+          "engine": "4ZZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82281",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82281)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA (_E12_)",
+          "years": "2001–2007",
+          "engine": "4ZZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82281",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82281)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Compact (_E11_)",
+          "years": "1999–2002",
+          "engine": "4ZZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82281",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82281)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Estate (_E11_)",
+          "years": "2000–2001",
+          "engine": "4ZZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82281",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82281)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Estate (_E12_)",
+          "years": "2002–2007",
+          "engine": "4ZZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82281",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82281)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Liftback (_E11_)",
+          "years": "1999–2002",
+          "engine": "4ZZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82281",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82281)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Saloon (_E12_)",
+          "years": "2001–2006",
+          "engine": "4ZZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82281",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82281)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Saloon (_E15_)",
+          "years": "2006–2013",
+          "engine": "4ZZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82281",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82281)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Verso (_E12_)",
+          "years": "2001–2004",
+          "engine": "3ZZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82281",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82281)"
+        }
+      ]
+    },
+    {
+      "id": "toyota-lexus:denso-thermostat-dtm82298",
+      "system": "cooling_ac",
+      "category": "thermostat",
+      "photoCategory": "thermostat",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Coolant Thermostat (DENSO OE) — DTM82298",
+      "nameAr": "ثرموستات مياه (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "toyota-corolla-e120",
+        "toyota-corolla-e140-e150",
+        "toyota-corolla-e170",
+        "toyota-yaris-xp150",
+        "toyota-yaris-xp90"
+      ],
+      "engineCodes": [
+        "1CD-FTV",
+        "1ND-TV",
+        "1NZ-FE",
+        "1NZ-FE, 1NZ-FE (T)",
+        "2NZ-FE"
+      ],
+      "oemNumbers": [
+        "1305A048",
+        "MN187250",
+        "9091603088",
+        "9091603093",
+        "9091603101",
+        "9091603120",
+        "9091603123",
+        "9091603143"
+      ],
+      "specs": "Official DENSO Europe part DTM82298 · OE: 1305A048, MN187250, 9091603088",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DTM82298",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (14 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "YARIS / VIOS Saloon (_P9_)",
+          "years": "2006–2013",
+          "engine": "2NZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82298",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82298)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA (_E11_)",
+          "years": "2000–2001",
+          "engine": "1CD-FTV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82298",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82298)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA (_E12_)",
+          "years": "2002–2006",
+          "engine": "1CD-FTV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82298",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82298)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Compact (_E11_)",
+          "years": "2000–2002",
+          "engine": "1CD-FTV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82298",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82298)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Estate (_E11_)",
+          "years": "2000–2001",
+          "engine": "1CD-FTV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82298",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82298)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Estate (_E12_)",
+          "years": "2002–2007",
+          "engine": "1CD-FTV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82298",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82298)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Liftback (_E11_)",
+          "years": "2000–2002",
+          "engine": "1CD-FTV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82298",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82298)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Saloon (_E12_)",
+          "years": "2002–2006",
+          "engine": "1CD-FTV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82298",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82298)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Saloon (_E15_)",
+          "years": "2006–2014",
+          "engine": "1ND-TV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82298",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82298)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Verso (_E12_)",
+          "years": "2002–2004",
+          "engine": "1CD-FTV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82298",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82298)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Verso (ZER_, ZZE12_, R1_)",
+          "years": "2004–2009",
+          "engine": "1CD-FTV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82298",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82298)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "YARIS (_P1_)",
+          "years": "1999–2005",
+          "engine": "2NZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82298",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82298)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "YARIS (_P9_)",
+          "years": "2005–2012",
+          "engine": "1ND-TV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82298",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82298)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "YARIS VERSO (_P2_)",
+          "years": "2000–2005",
+          "engine": "1NZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82298",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82298)"
+        }
+      ]
+    },
+    {
+      "id": "toyota-lexus:denso-thermostat-dtm82410",
+      "system": "cooling_ac",
+      "category": "thermostat",
+      "photoCategory": "thermostat",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Coolant Thermostat (DENSO OE) — DTM82410",
+      "nameAr": "ثرموستات مياه (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "toyota-hiace",
+        "toyota-hilux",
+        "toyota-prado"
+      ],
+      "engineCodes": [
+        "1GD-FTV",
+        "1KD-FTV",
+        "1KZ-TE",
+        "2GD-FTV",
+        "2KD-FTV"
+      ],
+      "oemNumbers": [
+        "90916-03097",
+        "90916-03118",
+        "25500-3C100",
+        "25500-3C130"
+      ],
+      "specs": "Official DENSO Europe part DTM82410 · OE: 90916-03097, 90916-03118, 25500-3C100",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DTM82410",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (13 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "SONATA V (NF)",
+          "years": "2005–2010",
+          "engine": "G6DB",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82410",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82410)"
+        },
+        {
+          "brand": "Kia",
+          "model": "SORENTO I (JC)",
+          "years": "2007–2011",
+          "engine": "G6DB",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82410",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82410)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "HILUX VI Pickup (_N1_)",
+          "years": "2001–2005",
+          "engine": "2KD-FTV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82410",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82410)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "HILUX VII Pickup (_N1_, _N2_, _N3_)",
+          "years": "2008–2012",
+          "engine": "1KD-FTV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82410",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82410)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "HILUX VIII Pickup (_N1_)",
+          "years": "2015–2025",
+          "engine": "2GD-FTV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82410",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82410)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "HIACE IV Bus (__H1_, __H2_)",
+          "years": "2001–2006",
+          "engine": "2KD-FTV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82410",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82410)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "HIACE IV Van (__H1_, __H2_)",
+          "years": "2001–2006",
+          "engine": "2KD-FTV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82410",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82410)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "HIACE V Van (TRH2__, KDH2__, LH2__, GDH2__)",
+          "years": "2004–2025",
+          "engine": "2KD-FTV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82410",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82410)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "LAND CRUISER (_J7_, _JL7_)",
+          "years": "1993–1996",
+          "engine": "1KZ-T, 1KZ-TE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82410",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82410)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "LAND CRUISER 90 (_J9_)",
+          "years": "2000–2002",
+          "engine": "1KD-FTV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82410",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82410)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "LAND CRUISER Hardtop (_J7_)",
+          "years": "1993–1996",
+          "engine": "1KZ-T",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82410",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82410)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "LAND CRUISER PRADO (_J12_)",
+          "years": "2002–2009",
+          "engine": "1KD-FTV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82410",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82410)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "LAND CRUISER PRADO (_J15_)",
+          "years": "2015–2025",
+          "engine": "1GD-FTV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82410",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82410)"
+        }
+      ]
+    },
+    {
+      "id": "toyota-lexus:denso-ac_compressor-dcp50304",
+      "system": "cooling_ac",
+      "category": "ac_compressor",
+      "photoCategory": "ac_compressor",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "A/C Compressor (DENSO OE) — DCP50304",
+      "nameAr": "كمبروسر تكييف (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "toyota-corolla-e120",
+        "toyota-corolla-e140-e150",
+        "toyota-corolla-e170",
+        "toyota-yaris-xp90"
+      ],
+      "engineCodes": [
+        "1NR-FE"
+      ],
+      "oemNumbers": [
+        "8831002630",
+        "88310-0D320",
+        "88310-1A800"
+      ],
+      "specs": "Official DENSO Europe part DCP50304 · OE: 8831002630, 88310-0D320, 88310-1A800",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DCP50304",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (2 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Saloon (_E15_)",
+          "years": "2008–2014",
+          "engine": "1NR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DCP50304",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCP50304)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "YARIS (_P9_)",
+          "years": "2008–2011",
+          "engine": "1NR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DCP50304",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCP50304)"
+        }
+      ]
+    },
+    {
+      "id": "toyota-lexus:denso-ac_compressor-dcp50310",
+      "system": "cooling_ac",
+      "category": "ac_compressor",
+      "photoCategory": "ac_compressor",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "A/C Compressor (DENSO OE) — DCP50310",
+      "nameAr": "كمبروسر تكييف (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "toyota-corolla-e140-e150",
+        "toyota-corolla-e170",
+        "toyota-corolla-e210"
+      ],
+      "engineCodes": [
+        "1ZR-FAE, 1ZR-FE",
+        "2ZR-FE"
+      ],
+      "oemNumbers": [
+        "88310-02780",
+        "8831002790"
+      ],
+      "specs": "Official DENSO Europe part DCP50310 · OE: 88310-02780, 8831002790",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DCP50310",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (2 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Saloon (_E18_, ZRE1_)",
+          "years": "2013–2018",
+          "engine": "1ZR-FAE, 1ZR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DCP50310",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCP50310)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Saloon (_E21_)",
+          "years": "2019–2025",
+          "engine": "1ZR-FAE, 1ZR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DCP50310",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCP50310)"
+        }
+      ]
+    },
+    {
+      "id": "toyota-lexus:denso-ac_compressor-dcp50095",
+      "system": "cooling_ac",
+      "category": "ac_compressor",
+      "photoCategory": "ac_compressor",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "A/C Compressor (DENSO OE) — DCP50095",
+      "nameAr": "كمبروسر تكييف (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "toyota-hiace",
+        "toyota-hilux"
+      ],
+      "engineCodes": [
+        "1KD-FTV",
+        "2KD-FTV"
+      ],
+      "oemNumbers": [
+        "88310-25220",
+        "88320-25110",
+        "883202F020",
+        "88410-28200"
+      ],
+      "specs": "Official DENSO Europe part DCP50095 · OE: 88310-25220, 88320-25110, 883202F020",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DCP50095",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (5 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "HIACE / COMMUTER V Bus (TRH2__, KDH2__, LH2__, GDH2__)",
+          "years": "2010–2025",
+          "engine": "1KD-FTV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DCP50095",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCP50095)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "HILUX VII Pickup (_N1_, _N2_, _N3_)",
+          "years": "2004–2005",
+          "engine": "2KD-FTV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DCP50095",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCP50095)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "HIACE IV Bus (__H1_, __H2_)",
+          "years": "2001–2006",
+          "engine": "2KD-FTV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DCP50095",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCP50095)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "HIACE IV Van (__H1_, __H2_)",
+          "years": "2001–2006",
+          "engine": "2KD-FTV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DCP50095",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCP50095)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "HIACE V Van (TRH2__, KDH2__, LH2__, GDH2__)",
+          "years": "2010–2025",
+          "engine": "1KD-FTV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DCP50095",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCP50095)"
+        }
+      ]
+    },
+    {
+      "id": "toyota-lexus:denso-ignition_coil-dic0103",
+      "system": "ignition",
+      "category": "ignition_coil",
+      "photoCategory": "ignition_coil",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Ignition Coil (DENSO OE) — DIC-0103",
+      "nameAr": "موبينة إشعال (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "lexus-nx-ux",
+        "toyota-corolla-e120",
+        "toyota-corolla-e140-e150",
+        "toyota-corolla-e170",
+        "toyota-corolla-e210",
+        "toyota-yaris-xp90"
+      ],
+      "engineCodes": [
+        "1ZR-FAE",
+        "1ZR-FAE, 1ZR-FE",
+        "1ZR-FE",
+        "2ZR-FE",
+        "3ZR-FAE"
+      ],
+      "oemNumbers": [
+        "90919-02252",
+        "90919-02258"
+      ],
+      "specs": "Official DENSO Europe part DIC-0103 · OE: 90919-02252, 90919-02258",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DIC-0103",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (5 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Saloon (_E15_)",
+          "years": "2007–2014",
+          "engine": "1ZR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0103",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0103)"
+        },
+        {
+          "brand": "Lexus",
+          "model": "NX (_Z1_)",
+          "years": "2014–2025",
+          "engine": "3ZR-FAE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0103",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0103)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Saloon (_E18_, ZRE1_)",
+          "years": "2013–2018",
+          "engine": "1ZR-FAE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0103",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0103)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Saloon (_E21_)",
+          "years": "2019–2025",
+          "engine": "1ZR-FAE, 1ZR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0103",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0103)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "YARIS (_P9_)",
+          "years": "2007–2011",
+          "engine": "2ZR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0103",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0103)"
+        }
+      ]
+    },
+    {
+      "id": "toyota-lexus:denso-ignition_coil-dic0147",
+      "system": "ignition",
+      "category": "ignition_coil",
+      "photoCategory": "ignition_coil",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Ignition Coil (DENSO OE) — DIC-0147",
+      "nameAr": "موبينة إشعال (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "toyota-corolla-e120",
+        "toyota-corolla-e140-e150",
+        "toyota-corolla-e170",
+        "toyota-corolla-e210",
+        "toyota-yaris-xp150",
+        "toyota-yaris-xp90"
+      ],
+      "engineCodes": [
+        "1NR-FE",
+        "2NR-FKE"
+      ],
+      "oemNumbers": [
+        "099700-1560",
+        "90919-02257",
+        "90919-02257"
+      ],
+      "specs": "Official DENSO Europe part DIC-0147 · OE: 099700-1560, 90919-02257, 90919-02257",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DIC-0147",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (5 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Saloon (_E15_)",
+          "years": "2008–2014",
+          "engine": "1NR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0147",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0147)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Saloon (_E18_, ZRE1_)",
+          "years": "2013–2018",
+          "engine": "1NR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0147",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0147)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "YARIS (_P13_)",
+          "years": "2011–2017",
+          "engine": "1NR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0147",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0147)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "YARIS (_P9_)",
+          "years": "2008–2011",
+          "engine": "1NR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0147",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0147)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "YARIS Hatchback Van (_P13_)",
+          "years": "2012–2017",
+          "engine": "1NR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0147",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0147)"
+        }
+      ]
+    },
+    {
+      "id": "toyota-lexus:denso-ignition_coil-dic0132",
+      "system": "ignition",
+      "category": "ignition_coil",
+      "photoCategory": "ignition_coil",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Ignition Coil (DENSO OE) — DIC-0132",
+      "nameAr": "موبينة إشعال (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "lexus-es",
+        "lexus-nx-ux",
+        "toyota-camry",
+        "toyota-prado"
+      ],
+      "engineCodes": [
+        "1GR-FE",
+        "1UR-FE",
+        "2AR-FE",
+        "2AR-FXE",
+        "2GR-FE",
+        "6AR-FSE"
+      ],
+      "oemNumbers": [
+        "90919-02256"
+      ],
+      "specs": "Official DENSO Europe part DIC-0132 · OE: 90919-02256",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DIC-0132",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (7 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "HIGHLANDER / KLUGER (_U4_)",
+          "years": "2007–2014",
+          "engine": "2GR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0132",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0132)"
+        },
+        {
+          "brand": "Lexus",
+          "model": "ES (_V4_)",
+          "years": "2006–2012",
+          "engine": "2GR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0132",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0132)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "CAMRY Saloon (_V5_)",
+          "years": "2012–2018",
+          "engine": "2GR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0132",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0132)"
+        },
+        {
+          "brand": "Lexus",
+          "model": "ES (_V6_)",
+          "years": "2015–2018",
+          "engine": "6AR-FSE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0132",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0132)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "LAND CRUISER 200 (_J2_)",
+          "years": "2012–2025",
+          "engine": "1UR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0132",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0132)"
+        },
+        {
+          "brand": "Lexus",
+          "model": "NX (_Z1_)",
+          "years": "2014–2025",
+          "engine": "2AR-FXE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0132",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0132)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "LAND CRUISER PRADO (_J15_)",
+          "years": "2012–2025",
+          "engine": "1GR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0132",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0132)"
+        }
+      ]
+    },
+    {
+      "id": "toyota-lexus:denso-alternator-dan1093",
+      "system": "electrical",
+      "category": "alternator",
+      "photoCategory": "alternator",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Alternator (DENSO OE) — DAN1093",
+      "nameAr": "دينامو شحن (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "toyota-corolla-e140-e150",
+        "toyota-corolla-e170",
+        "toyota-corolla-e210",
+        "toyota-yaris-xp150",
+        "toyota-yaris-xp90"
+      ],
+      "engineCodes": [
+        "1NR-FE"
+      ],
+      "oemNumbers": [
+        "27060-0Y130",
+        "27060-0Y160",
+        "27060-47150",
+        "27060-47260"
+      ],
+      "specs": "Official DENSO Europe part DAN1093 · OE: 27060-0Y130, 27060-0Y160, 27060-47150",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DAN1093",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (3 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Saloon (_E18_, ZRE1_)",
+          "years": "2013–2018",
+          "engine": "1NR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DAN1093",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DAN1093)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "YARIS (_P13_)",
+          "years": "2011–2017",
+          "engine": "1NR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DAN1093",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DAN1093)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "YARIS Hatchback Van (_P13_)",
+          "years": "2012–2017",
+          "engine": "1NR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DAN1093",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DAN1093)"
+        }
+      ]
+    },
+    {
+      "id": "toyota-lexus:denso-alternator-dan1011",
+      "system": "electrical",
+      "category": "alternator",
+      "photoCategory": "alternator",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Alternator (DENSO OE) — DAN1011",
+      "nameAr": "دينامو شحن (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "toyota-corolla-e120",
+        "toyota-corolla-e140-e150",
+        "toyota-corolla-e170",
+        "toyota-yaris-xp150"
+      ],
+      "engineCodes": [
+        "1ZR-FAE, 1ZR-FE",
+        "2ZR-FE (SC)"
+      ],
+      "oemNumbers": [
+        "27060-0T050",
+        "27060-0T051",
+        "27060-0T090",
+        "27060-0T091",
+        "27060-37050",
+        "27060-37051"
+      ],
+      "specs": "Official DENSO Europe part DAN1011 · OE: 27060-0T050, 27060-0T051, 27060-0T090",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DAN1011",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (2 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Saloon (_E15_)",
+          "years": "2006–2013",
+          "engine": "1ZR-FAE, 1ZR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DAN1011",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DAN1011)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "YARIS (_P13_)",
+          "years": "2017–2020",
+          "engine": "2ZR-FE (SC)",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DAN1011",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DAN1011)"
+        }
+      ]
+    },
+    {
+      "id": "toyota-lexus:denso-alternator-dan1347",
+      "system": "electrical",
+      "category": "alternator",
+      "photoCategory": "alternator",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Alternator (DENSO OE) — DAN1347",
+      "nameAr": "دينامو شحن (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "toyota-hiace",
+        "toyota-hilux",
+        "toyota-prado"
+      ],
+      "engineCodes": [
+        "1KD-FTV",
+        "1KZ-TE",
+        "2KD-FTV"
+      ],
+      "oemNumbers": [
+        "27060-0L020",
+        "27060-0L021",
+        "27060-0L022",
+        "27060-0L030",
+        "27060-0L040",
+        "27060-0L050",
+        "27060-0L060",
+        "27060-0L080"
+      ],
+      "specs": "Official DENSO Europe part DAN1347 · OE: 27060-0L020, 27060-0L021, 27060-0L022",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DAN1347",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (7 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "HIACE / COMMUTER V Bus (TRH2__, KDH2__, LH2__, GDH2__)",
+          "years": "2006–2025",
+          "engine": "2KD-FTV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DAN1347",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DAN1347)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "HILUX VII Pickup (_N1_, _N2_, _N3_)",
+          "years": "2004–2005",
+          "engine": "2KD-FTV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DAN1347",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DAN1347)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "HIACE IV Bus (__H1_, __H2_)",
+          "years": "2001–2006",
+          "engine": "2KD-FTV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DAN1347",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DAN1347)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "HIACE IV Van (__H1_, __H2_)",
+          "years": "2001–2006",
+          "engine": "2KD-FTV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DAN1347",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DAN1347)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "HIACE V Van (TRH2__, KDH2__, LH2__, GDH2__)",
+          "years": "2004–2025",
+          "engine": "2KD-FTV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DAN1347",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DAN1347)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "LAND CRUISER 90 (_J9_)",
+          "years": "2000–2002",
+          "engine": "1KD-FTV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DAN1347",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DAN1347)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "LAND CRUISER PRADO (_J12_)",
+          "years": "2006–2009",
+          "engine": "1KD-FTV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DAN1347",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DAN1347)"
+        }
+      ]
+    },
+    {
+      "id": "toyota-lexus:denso-starter-dsn1009",
+      "system": "electrical",
+      "category": "starter",
+      "photoCategory": "starter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Starter Motor (DENSO OE) — DSN1009",
+      "nameAr": "مارش تشغيل (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "toyota-corolla-e140-e150",
+        "toyota-corolla-e170",
+        "toyota-corolla-e210",
+        "toyota-yaris-xp150",
+        "toyota-yaris-xp90"
+      ],
+      "engineCodes": [
+        "1NR-FE",
+        "2NR-FKE"
+      ],
+      "oemNumbers": [
+        "28100-0Y090",
+        "28100-0Y091",
+        "28100-0Y100",
+        "28100-0Y101",
+        "28100-0Y130",
+        "28100-47170",
+        "28100-47171",
+        "28100-47180"
+      ],
+      "specs": "Official DENSO Europe part DSN1009 · OE: 28100-0Y090, 28100-0Y091, 28100-0Y100",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DSN1009",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (4 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Saloon (_E18_, ZRE1_)",
+          "years": "2013–2018",
+          "engine": "1NR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DSN1009",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN1009)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "YARIS (_P13_)",
+          "years": "2011–2017",
+          "engine": "1NR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DSN1009",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN1009)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "YARIS (_P15_)",
+          "years": "2016–2025",
+          "engine": "1NR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DSN1009",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN1009)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "YARIS Hatchback Van (_P13_)",
+          "years": "2012–2017",
+          "engine": "1NR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DSN1009",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN1009)"
+        }
+      ]
+    },
+    {
+      "id": "toyota-lexus:denso-starter-dsn926",
+      "system": "electrical",
+      "category": "starter",
+      "photoCategory": "starter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Starter Motor (DENSO OE) — DSN926",
+      "nameAr": "مارش تشغيل (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "toyota-corolla-e120",
+        "toyota-corolla-e140-e150",
+        "toyota-corolla-e170",
+        "toyota-yaris-xp90"
+      ],
+      "engineCodes": [
+        "1ND-TV"
+      ],
+      "oemNumbers": [
+        "28100-0N030",
+        "28100-33070",
+        "28100-33071",
+        "28100-33080"
+      ],
+      "specs": "Official DENSO Europe part DSN926 · OE: 28100-0N030, 28100-33070, 28100-33071",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DSN926",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (5 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "COROLLA (_E12_)",
+          "years": "2004–2007",
+          "engine": "1ND-TV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DSN926",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN926)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Estate (_E12_)",
+          "years": "2004–2007",
+          "engine": "1ND-TV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DSN926",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN926)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Saloon (_E12_)",
+          "years": "2004–2006",
+          "engine": "1ND-TV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DSN926",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN926)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Saloon (_E15_)",
+          "years": "2006–2014",
+          "engine": "1ND-TV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DSN926",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN926)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "YARIS (_P9_)",
+          "years": "2005–2012",
+          "engine": "1ND-TV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DSN926",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN926)"
+        }
+      ]
+    },
+    {
+      "id": "toyota-lexus:denso-starter-dsn1229",
+      "system": "electrical",
+      "category": "starter",
+      "photoCategory": "starter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Starter Motor (DENSO OE) — DSN1229",
+      "nameAr": "مارش تشغيل (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "toyota-hiace",
+        "toyota-hilux",
+        "toyota-prado"
+      ],
+      "engineCodes": [
+        "1GD-FTV",
+        "1KD-FTV",
+        "1KZ-TE",
+        "2KD-FTV"
+      ],
+      "oemNumbers": [
+        "28100-30050",
+        "28100-30051",
+        "28100-30080",
+        "28100-30081",
+        "28100-67070"
+      ],
+      "specs": "Official DENSO Europe part DSN1229 · OE: 28100-30050, 28100-30051, 28100-30080",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DSN1229",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (8 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "HIACE / COMMUTER V Bus (TRH2__, KDH2__, LH2__, GDH2__)",
+          "years": "2010–2025",
+          "engine": "1KD-FTV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DSN1229",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN1229)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "HILUX VI Pickup (_N1_)",
+          "years": "2001–2005",
+          "engine": "2KD-FTV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DSN1229",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN1229)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "HIACE IV Bus (__H1_, __H2_)",
+          "years": "2001–2006",
+          "engine": "2KD-FTV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DSN1229",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN1229)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "HIACE IV Van (__H1_, __H2_)",
+          "years": "2001–2006",
+          "engine": "2KD-FTV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DSN1229",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN1229)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "HIACE V Van (TRH2__, KDH2__, LH2__, GDH2__)",
+          "years": "2004–2025",
+          "engine": "2KD-FTV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DSN1229",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN1229)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "LAND CRUISER 90 (_J9_)",
+          "years": "2000–2002",
+          "engine": "1KD-FTV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DSN1229",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN1229)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "LAND CRUISER PRADO (_J12_)",
+          "years": "2006–2009",
+          "engine": "1KD-FTV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DSN1229",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN1229)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "LAND CRUISER PRADO (_J15_)",
+          "years": "2015–2025",
+          "engine": "1GD-FTV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DSN1229",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN1229)"
+        }
+      ]
+    },
+    {
+      "id": "toyota-lexus:denso-condenser-dcn50041",
+      "system": "cooling_ac",
+      "category": "condenser",
+      "photoCategory": "condenser",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "A/C Condenser (DENSO OE) — DCN50041",
+      "nameAr": "مكثف / سربنتينة تكييف (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "toyota-corolla-e120",
+        "toyota-corolla-e140-e150",
+        "toyota-corolla-e170",
+        "toyota-corolla-e210"
+      ],
+      "engineCodes": [
+        "1ND-TV",
+        "1NR-FE",
+        "1ZR-FAE",
+        "1ZR-FAE, 1ZR-FE",
+        "1ZR-FE",
+        "2ZR-FE"
+      ],
+      "oemNumbers": [
+        "8845002280",
+        "8845012280",
+        "8846002390",
+        "88460AZ002"
+      ],
+      "specs": "Official DENSO Europe part DCN50041 · OE: 8845002280, 8845012280, 8846002390",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DCN50041",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (3 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Saloon (_E12_)",
+          "years": "2001–2006",
+          "engine": "4ZZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DCN50041",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCN50041)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Saloon (_E15_)",
+          "years": "2006–2013",
+          "engine": "4ZZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DCN50041",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCN50041)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Saloon (_E18_, ZRE1_)",
+          "years": "2013–2018",
+          "engine": "1ZR-FAE, 1ZR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DCN50041",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCN50041)"
+        }
+      ]
+    },
+    {
+      "id": "toyota-lexus:denso-condenser-dcn50025",
+      "system": "cooling_ac",
+      "category": "condenser",
+      "photoCategory": "condenser",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "A/C Condenser (DENSO OE) — DCN50025",
+      "nameAr": "مكثف / سربنتينة تكييف (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "toyota-yaris-xp150",
+        "toyota-yaris-xp90"
+      ],
+      "engineCodes": [
+        "1KR-FE",
+        "1NR-FE",
+        "1NZ-FE",
+        "2NZ-FE",
+        "2NZ-FE, 2SZ-FE",
+        "2SZ-FE"
+      ],
+      "oemNumbers": [
+        "8846052110",
+        "8846052130"
+      ],
+      "specs": "Official DENSO Europe part DCN50025 · OE: 8846052110, 8846052130",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DCN50025",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (2 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "YARIS / VIOS Saloon (_P9_)",
+          "years": "2005–2013",
+          "engine": "2NZ-FE, 2SZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DCN50025",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCN50025)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "YARIS (_P9_)",
+          "years": "2005–2010",
+          "engine": "1KR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DCN50025",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCN50025)"
+        }
+      ]
+    },
+    {
+      "id": "toyota-lexus:denso-condenser-dcn51004",
+      "system": "cooling_ac",
+      "category": "condenser",
+      "photoCategory": "condenser",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "A/C Condenser (DENSO OE) — DCN51004",
+      "nameAr": "مكثف / سربنتينة تكييف (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "lexus-es",
+        "toyota-camry"
+      ],
+      "engineCodes": [
+        "2AZ-FE",
+        "2GR-FE"
+      ],
+      "oemNumbers": [
+        "8846033100",
+        "8846006210",
+        "8846007060",
+        "8846007070"
+      ],
+      "specs": "Official DENSO Europe part DCN51004 · OE: 8846033100, 8846006210, 8846007060",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DCN51004",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (2 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "CAMRY Saloon (_V4_)",
+          "years": "2006–2014",
+          "engine": "2GR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DCN51004",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCN51004)"
+        },
+        {
+          "brand": "Lexus",
+          "model": "ES (_V4_)",
+          "years": "2006–2012",
+          "engine": "2GR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DCN51004",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCN51004)"
+        }
+      ]
+    },
+    {
+      "id": "toyota-lexus:denso-cooling_fan-der50003",
+      "system": "cooling_ac",
+      "category": "cooling_fan",
+      "photoCategory": "cooling_fan",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Radiator Cooling Fan (DENSO OE) — DER50003",
+      "nameAr": "مروحة ردياتير (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "toyota-chr",
+        "toyota-corolla-e170",
+        "toyota-corolla-e210"
+      ],
+      "engineCodes": [
+        "1ZR-FAE, 1ZR-FE",
+        "3ZR-FAE"
+      ],
+      "oemNumbers": [
+        "163610T170",
+        "1636137130",
+        "163630T210",
+        "1636337220",
+        "167110T160",
+        "1671137190",
+        "8925712010"
+      ],
+      "specs": "Official DENSO Europe part DER50003 · OE: 163610T170, 1636137130, 163630T210",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DER50003",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (2 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Saloon (_E21_)",
+          "years": "2019–2025",
+          "engine": "1ZR-FAE, 1ZR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DER50003",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DER50003)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "C-HR (_X1_)",
+          "years": "2016–2025",
+          "engine": "3ZR-FAE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DER50003",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DER50003)"
+        }
+      ]
+    },
+    {
+      "id": "toyota-lexus:denso-cooling_fan-der50001",
+      "system": "cooling_ac",
+      "category": "cooling_fan",
+      "photoCategory": "cooling_fan",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Radiator Cooling Fan (DENSO OE) — DER50001",
+      "nameAr": "مروحة ردياتير (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "toyota-yaris-xp90"
+      ],
+      "engineCodes": [
+        "1SZ-FE",
+        "2NZ-FE"
+      ],
+      "oemNumbers": [
+        "1636121080",
+        "1636123030",
+        "1636123040",
+        "1636128100",
+        "1636323020",
+        "1671123060"
+      ],
+      "specs": "Official DENSO Europe part DER50001 · OE: 1636121080, 1636123030, 1636123040",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DER50001",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (1 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "YARIS (_P1_)",
+          "years": "1999–2005",
+          "engine": "1SZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DER50001",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DER50001)"
+        }
+      ]
+    },
+    {
+      "id": "toyota-lexus:denso-radiator-drm50123",
+      "system": "cooling_ac",
+      "category": "radiator",
+      "photoCategory": "radiator",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Cooling Radiator (DENSO OE) — DRM50123",
+      "nameAr": "ردياتير تبريد (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "toyota-corolla-e120",
+        "toyota-corolla-e140-e150",
+        "toyota-corolla-e170",
+        "toyota-corolla-e210"
+      ],
+      "engineCodes": [
+        "1ND-TV"
+      ],
+      "oemNumbers": [
+        "164000N060"
+      ],
+      "specs": "Official DENSO Europe part DRM50123 · OE: 164000N060",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DRM50123",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (3 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Saloon (_E12_)",
+          "years": "2004–2006",
+          "engine": "1ND-TV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DRM50123",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DRM50123)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Saloon (_E15_)",
+          "years": "2006–2014",
+          "engine": "1ND-TV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DRM50123",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DRM50123)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Saloon (_E18_, ZRE1_)",
+          "years": "2013–2018",
+          "engine": "1ND-TV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DRM50123",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DRM50123)"
+        }
+      ]
+    },
+    {
+      "id": "toyota-lexus:denso-radiator-drm50103",
+      "system": "cooling_ac",
+      "category": "radiator",
+      "photoCategory": "radiator",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Cooling Radiator (DENSO OE) — DRM50103",
+      "nameAr": "ردياتير تبريد (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "toyota-yaris-xp150",
+        "toyota-yaris-xp90"
+      ],
+      "engineCodes": [
+        "1KR-FE",
+        "1NR-FE",
+        "2NZ-FE",
+        "2NZ-FE, 2SZ-FE",
+        "2SZ-FE"
+      ],
+      "oemNumbers": [
+        "164000Q040",
+        "1640023160",
+        "1640023170"
+      ],
+      "specs": "Official DENSO Europe part DRM50103 · OE: 164000Q040, 1640023160, 1640023170",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DRM50103",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (5 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "YARIS / VIOS Saloon (_P9_)",
+          "years": "2005–2013",
+          "engine": "1KR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DRM50103",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DRM50103)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "YARIS (_P13_)",
+          "years": "2018–2020",
+          "engine": "1KR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DRM50103",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DRM50103)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "YARIS (_P1_)",
+          "years": "2002–2005",
+          "engine": "2SZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DRM50103",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DRM50103)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "YARIS (_P9_)",
+          "years": "2005–2010",
+          "engine": "1KR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DRM50103",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DRM50103)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "YARIS Hatchback Van (_P13_)",
+          "years": "2014–2020",
+          "engine": "1KR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DRM50103",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DRM50103)"
+        }
+      ]
+    },
+    {
+      "id": "toyota-lexus:denso-radiator-drm50129",
+      "system": "cooling_ac",
+      "category": "radiator",
+      "photoCategory": "radiator",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Cooling Radiator (DENSO OE) — DRM50129",
+      "nameAr": "ردياتير تبريد (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "toyota-fortuner",
+        "toyota-hilux"
+      ],
+      "engineCodes": [
+        "1GD-FTV",
+        "2GD-FTV"
+      ],
+      "oemNumbers": [
+        "164000L431",
+        "164000L450",
+        "164000L460"
+      ],
+      "specs": "Official DENSO Europe part DRM50129 · OE: 164000L431, 164000L450, 164000L460",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DRM50129",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (2 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "FORTUNER (_N15_, _N16_)",
+          "years": "2015–2025",
+          "engine": "1GD-FTV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DRM50129",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DRM50129)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "HILUX VIII Pickup (_N1_)",
+          "years": "2015–2025",
+          "engine": "2GD-FTV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DRM50129",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DRM50129)"
+        }
+      ]
+    },
+    {
+      "id": "toyota-lexus:denso-fuel_pump-dfp0102",
+      "system": "fuel_exhaust",
+      "category": "fuel_pump",
+      "photoCategory": "fuel_pump",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Electric Fuel Pump (DENSO OE) — DFP-0102",
+      "nameAr": "طرمبة بنزين (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "toyota-camry",
+        "toyota-corolla-e120",
+        "toyota-corolla-e140-e150",
+        "toyota-hiace",
+        "toyota-prado"
+      ],
+      "engineCodes": [
+        "1AZ-FE",
+        "1MZ-FE",
+        "1ZZ-FE",
+        "2AZ-FE",
+        "2RZ-E",
+        "3RZ-FE"
+      ],
+      "oemNumbers": [
+        "23221-0D070",
+        "23221-21020",
+        "23221-46010",
+        "23221-21020"
+      ],
+      "specs": "Official DENSO Europe part DFP-0102 · OE: 23221-0D070, 23221-21020, 23221-46010",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DFP-0102",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (11 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "CAMRY Saloon (_V3_)",
+          "years": "2001–2006",
+          "engine": "2AZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DFP-0102",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DFP-0102)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA (_E11_)",
+          "years": "1999–2002",
+          "engine": "1ZZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DFP-0102",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DFP-0102)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA (_E12_)",
+          "years": "2001–2007",
+          "engine": "1ZZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DFP-0102",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DFP-0102)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Saloon (_E12_)",
+          "years": "2002–2004",
+          "engine": "1ZZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DFP-0102",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DFP-0102)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Verso (_E12_)",
+          "years": "2001–2004",
+          "engine": "1ZZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DFP-0102",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DFP-0102)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Verso (ZER_, ZZE12_, R1_)",
+          "years": "2004–2009",
+          "engine": "1ZZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DFP-0102",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DFP-0102)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "HILUX V Pickup (_N8_, _N9_, _N10_, _N11_)",
+          "years": "1989–1997",
+          "engine": "22RE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DFP-0102",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DFP-0102)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "HIACE IV Bus (__H1_, __H2_)",
+          "years": "1995–1998",
+          "engine": "2RZ-E",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DFP-0102",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DFP-0102)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "HIACE IV Bus (_H1_)",
+          "years": "1995–2004",
+          "engine": "2RZ-E",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DFP-0102",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DFP-0102)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "HIACE IV Van (__H1_, __H2_)",
+          "years": "1995–2003",
+          "engine": "2RZ-E",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DFP-0102",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DFP-0102)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "LAND CRUISER 90 (_J9_)",
+          "years": "1996–2002",
+          "engine": "5VZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DFP-0102",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DFP-0102)"
+        }
+      ]
+    },
+    {
+      "id": "toyota-lexus:denso-fuel_pump-dfp0100",
+      "system": "fuel_exhaust",
+      "category": "fuel_pump",
+      "photoCategory": "fuel_pump",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Electric Fuel Pump (DENSO OE) — DFP-0100",
+      "nameAr": "طرمبة بنزين (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "toyota-corolla-e120",
+        "toyota-corolla-e140-e150",
+        "toyota-corolla-e170"
+      ],
+      "engineCodes": [
+        "1ZR-FAE, 1ZR-FE",
+        "1ZR-FE"
+      ],
+      "oemNumbers": [
+        "23220-37050",
+        "23220-37170"
+      ],
+      "specs": "Official DENSO Europe part DFP-0100 · OE: 23220-37050, 23220-37170",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DFP-0100",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (1 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Saloon (_E15_)",
+          "years": "2007–2014",
+          "engine": "1ZR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DFP-0100",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DFP-0100)"
+        }
+      ]
+    },
+    {
+      "id": "toyota-lexus:denso-fuel_pump-dfp0118",
+      "system": "fuel_exhaust",
+      "category": "fuel_pump",
+      "photoCategory": "fuel_pump",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Electric Fuel Pump (DENSO OE) — DFP-0118",
+      "nameAr": "طرمبة بنزين (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "lexus-es",
+        "toyota-camry"
+      ],
+      "engineCodes": [
+        "2AZ-FE",
+        "2GR-FE",
+        "3MZ-FE"
+      ],
+      "oemNumbers": [
+        "23220-33010",
+        "23221-33010",
+        "23220-33010",
+        "23221-33010"
+      ],
+      "specs": "Official DENSO Europe part DFP-0118 · OE: 23220-33010, 23221-33010, 23220-33010",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DFP-0118",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (6 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "CAMRY Saloon (_V3_)",
+          "years": "2003–2006",
+          "engine": "3MZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DFP-0118",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DFP-0118)"
+        },
+        {
+          "brand": "Lexus",
+          "model": "ES (_V4_)",
+          "years": "2006–2012",
+          "engine": "2GR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DFP-0118",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DFP-0118)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "CAMRY Saloon (_V4_)",
+          "years": "2006–2014",
+          "engine": "2GR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DFP-0118",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DFP-0118)"
+        },
+        {
+          "brand": "Lexus",
+          "model": "ES (_V6_)",
+          "years": "2012–2018",
+          "engine": "2GR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DFP-0118",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DFP-0118)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "CAMRY Saloon (_V5_)",
+          "years": "2012–2018",
+          "engine": "2GR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DFP-0118",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DFP-0118)"
+        },
+        {
+          "brand": "Lexus",
+          "model": "ES (MCV_, VZV_)",
+          "years": "1996–2001",
+          "engine": "1MZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DFP-0118",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DFP-0118)"
+        }
+      ]
+    },
+    {
+      "id": "toyota-lexus:kyb-rear-341821",
+      "system": "suspension_steering",
+      "category": "shock_absorber",
+      "photoCategory": "shock_absorber",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Rear Gas Shock Absorber (KYB 341821)",
+      "nameAr": "مساعد خلفي (KYB 341821)",
+      "position": "Rear Axle",
+      "vgvModels": [
+        "toyota-corolla-e120",
+        "toyota-corolla-e140-e150",
+        "toyota-corolla-e170",
+        "toyota-corolla-e210"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [],
+      "specs": "Official KYB 2022 Catalog · Rear shock absorber 341821",
+      "warnings": "Always replace shock absorbers in pairs (left + right) and check strut mounts.",
+      "replacements": [
+        {
+          "brand": "KYB",
+          "mpn": "341821",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Corolla Verso D 1.4 VVTi, 1.4 D 1.4 D4D",
+          "years": "2004–2026",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 341821",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        }
+      ]
+    },
+    {
+      "id": "toyota-lexus:kyb-rear-343809",
+      "system": "suspension_steering",
+      "category": "shock_absorber",
+      "photoCategory": "shock_absorber",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Rear Gas Shock Absorber (KYB 343809)",
+      "nameAr": "مساعد خلفي (KYB 343809)",
+      "position": "Rear Axle",
+      "vgvModels": [
+        "toyota-yaris-xp150",
+        "toyota-yaris-xp90"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [],
+      "specs": "Official KYB 2022 Catalog · Rear shock absorber 343809",
+      "warnings": "Always replace shock absorbers in pairs (left + right) and check strut mounts.",
+      "replacements": [
+        {
+          "brand": "KYB",
+          "mpn": "343809",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Yaris II A J L",
+          "years": "2005–2026",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 343809",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        },
+        {
+          "brand": "Toyota",
+          "model": "Yaris III A 1.0, 1.3, 1.5, 1.4 D-4D",
+          "years": "2010–2026",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 343809",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        }
+      ]
+    },
+    {
+      "id": "toyota-lexus:kyb-rear-343300",
+      "system": "suspension_steering",
+      "category": "shock_absorber",
+      "photoCategory": "shock_absorber",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Rear Gas Shock Absorber (KYB 343300)",
+      "nameAr": "مساعد خلفي (KYB 343300)",
+      "position": "Rear Axle",
+      "vgvModels": [
+        "toyota-hilux"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [],
+      "specs": "Official KYB 2022 Catalog · Rear shock absorber 343300",
+      "warnings": "Always replace shock absorbers in pairs (left + right) and check strut mounts.",
+      "replacements": [
+        {
+          "brand": "KYB",
+          "mpn": "343300",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Hilux H N YN/LN 60, YN/LN 65 Exc. VAN",
+          "years": "1983–1988",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 343300",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        },
+        {
+          "brand": "Toyota",
+          "model": "Hilux H KDN165 P O KDN170, KDN190",
+          "years": "2001–2026",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 343300",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        },
+        {
+          "brand": "Toyota",
+          "model": "Hilux H KDN165 Q",
+          "years": "2001–2026",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 343300",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        },
+        {
+          "brand": "Toyota",
+          "model": "Hilux H LN165, LN170 RZN168, RZN173",
+          "years": "1997–2001",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 343300",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        }
+      ]
+    },
+    {
+      "id": "toyota-lexus:kyb-front-334832",
+      "system": "suspension_steering",
+      "category": "shock_absorber",
+      "photoCategory": "shock_absorber",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Gas Shock Absorber (KYB 334832)",
+      "nameAr": "مساعد أمامي (KYB 334832)",
+      "position": "Front Axle",
+      "vgvModels": [
+        "toyota-corolla-e120",
+        "toyota-corolla-e140-e150",
+        "toyota-corolla-e170",
+        "toyota-corolla-e210"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [],
+      "specs": "Official KYB 2022 Catalog · Front shock absorber 334832",
+      "warnings": "Always replace shock absorbers in pairs (left + right) and check strut mounts.",
+      "replacements": [
+        {
+          "brand": "KYB",
+          "mpn": "334832",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Front Shock Absorber Catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Corolla Verso D 1.4 VVTi, 1.4 D 1.4 D4D",
+          "years": "2004–2026",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 334832",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Front Shock Absorber Catalog"
+        }
+      ]
+    },
+    {
+      "id": "toyota-lexus:kyb-front-333745",
+      "system": "suspension_steering",
+      "category": "shock_absorber",
+      "photoCategory": "shock_absorber",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Gas Shock Absorber (KYB 333745)",
+      "nameAr": "مساعد أمامي (KYB 333745)",
+      "position": "Front Axle",
+      "vgvModels": [
+        "toyota-yaris-xp150",
+        "toyota-yaris-xp90"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [],
+      "specs": "Official KYB 2022 Catalog · Front shock absorber 333745",
+      "warnings": "Always replace shock absorbers in pairs (left + right) and check strut mounts.",
+      "replacements": [
+        {
+          "brand": "KYB",
+          "mpn": "333745",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Front Shock Absorber Catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Yaris II A J L",
+          "years": "2005–2026",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 333745",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Front Shock Absorber Catalog"
+        },
+        {
+          "brand": "Toyota",
+          "model": "Yaris III A 1.0, 1.3, 1.5, 1.4 D-4D",
+          "years": "2010–2026",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 333745",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Front Shock Absorber Catalog"
+        }
+      ]
+    },
+    {
+      "id": "toyota-lexus:kyb-front-443214",
+      "system": "suspension_steering",
+      "category": "shock_absorber",
+      "photoCategory": "shock_absorber",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Gas Shock Absorber (KYB 443214)",
+      "nameAr": "مساعد أمامي (KYB 443214)",
+      "position": "Front Axle",
+      "vgvModels": [
+        "toyota-hilux"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [],
+      "specs": "Official KYB 2022 Catalog · Front shock absorber 443214",
+      "warnings": "Always replace shock absorbers in pairs (left + right) and check strut mounts.",
+      "replacements": [
+        {
+          "brand": "KYB",
+          "mpn": "443214",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Front Shock Absorber Catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Hilux H M LN/YN 85 LN 85 Q",
+          "years": "1988–1997",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 443214",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Front Shock Absorber Catalog"
+        },
+        {
+          "brand": "Toyota",
+          "model": "Hilux H M LN/YN 85 P O",
+          "years": "1988–1997",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 443214",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Front Shock Absorber Catalog"
+        },
+        {
+          "brand": "Toyota",
+          "model": "Hilux H M LN/YN 90",
+          "years": "1988–1991",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 443214",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Front Shock Absorber Catalog"
+        },
+        {
+          "brand": "Toyota",
+          "model": "Hilux H M YN/LN 50 series",
+          "years": "1983–1988",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 443214",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Front Shock Absorber Catalog"
+        },
+        {
+          "brand": "Toyota",
+          "model": "Hilux H KDN145, KDN150",
+          "years": "2001–2026",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 443214",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Front Shock Absorber Catalog"
+        },
+        {
+          "brand": "Toyota",
+          "model": "Hilux H LN145 P O LN150 7",
+          "years": "1997–2001",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 443214",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Front Shock Absorber Catalog"
+        },
+        {
+          "brand": "Toyota",
+          "model": "Hilux H LN145 Q",
+          "years": "1997–2001",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 443214",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Front Shock Absorber Catalog"
         }
       ]
     }

@@ -14,16 +14,16 @@
     "parentCompany": "Chery Holding Group (GB Auto & Kasrawy Egypt)",
     "descriptionEn": "Complete Egypt master database covering 19 models from Speranza A113/A516/Tiggo (2006) through Chery Arrizo 5/6/8, Tiggo 3/4/7/8 Pro Max, Jetour X70/X90/Dashing/T2 & OMODA C5 (2026), directly linked to Toyota (CUK 1919 & RAV4), VGV (NGK BKR6E) & VAG.",
     "descriptionAr": "قاعدة البيانات الشاملة لمجموعة شيري وجيتور وأومودا في مصر (19 موديل من اسبيرانزا 2006 حتى أريزو 5/6/8 وتيجو 3/4/7/8 برو ماكس وجيتور X70/داشينج/T2 وأومودا C5 حتى 2026) متصلة مباشرة بعائلة تويوتا و VGV وفولكس فاجن.",
-    "updatedAt": "2026-12-19",
+    "updatedAt": "2026-12-22",
     "stats": {
       "models": 19,
       "partGroups": 19,
       "replacements": 45,
-      "uniqueDonors": 35,
+      "uniqueDonors": 52,
       "donorsByRegion": {
-        "Chinese": 27,
-        "Japanese_Korean": 5,
-        "European": 3
+        "Japanese_Korean": 13,
+        "Chinese": 30,
+        "European": 9
       },
       "systems": 10,
       "vehiclePhotos": 11,
@@ -130,7 +130,7 @@
       "stats": {
         "parts": 6,
         "replacements": 16,
-        "donors": 14
+        "donors": 27
       }
     },
     {
@@ -180,7 +180,7 @@
       "stats": {
         "parts": 6,
         "replacements": 14,
-        "donors": 12
+        "donors": 24
       }
     },
     {
@@ -230,7 +230,7 @@
       "stats": {
         "parts": 6,
         "replacements": 14,
-        "donors": 12
+        "donors": 24
       }
     },
     {
@@ -280,7 +280,7 @@
       "stats": {
         "parts": 9,
         "replacements": 21,
-        "donors": 17
+        "donors": 31
       }
     },
     {
@@ -330,7 +330,7 @@
       "stats": {
         "parts": 7,
         "replacements": 18,
-        "donors": 15
+        "donors": 28
       }
     },
     {
@@ -387,7 +387,7 @@
       "stats": {
         "parts": 9,
         "replacements": 22,
-        "donors": 19
+        "donors": 32
       }
     },
     {
@@ -457,7 +457,7 @@
       "stats": {
         "parts": 9,
         "replacements": 22,
-        "donors": 19
+        "donors": 32
       }
     },
     {
@@ -507,7 +507,7 @@
       "stats": {
         "parts": 6,
         "replacements": 14,
-        "donors": 14
+        "donors": 26
       }
     },
     {
@@ -564,7 +564,7 @@
       "stats": {
         "parts": 9,
         "replacements": 23,
-        "donors": 19
+        "donors": 34
       }
     },
     {
@@ -634,7 +634,7 @@
       "stats": {
         "parts": 8,
         "replacements": 20,
-        "donors": 16
+        "donors": 29
       }
     },
     {
@@ -691,7 +691,7 @@
       "stats": {
         "parts": 13,
         "replacements": 31,
-        "donors": 24
+        "donors": 39
       }
     },
     {
@@ -761,7 +761,7 @@
       "stats": {
         "parts": 14,
         "replacements": 33,
-        "donors": 27
+        "donors": 42
       }
     },
     {
@@ -831,7 +831,7 @@
       "stats": {
         "parts": 13,
         "replacements": 31,
-        "donors": 25
+        "donors": 40
       }
     },
     {
@@ -888,7 +888,7 @@
       "stats": {
         "parts": 13,
         "replacements": 32,
-        "donors": 25
+        "donors": 42
       }
     },
     {
@@ -958,7 +958,7 @@
       "stats": {
         "parts": 13,
         "replacements": 32,
-        "donors": 26
+        "donors": 43
       }
     },
     {
@@ -1015,7 +1015,7 @@
       "stats": {
         "parts": 10,
         "replacements": 23,
-        "donors": 20
+        "donors": 34
       }
     },
     {
@@ -1085,7 +1085,7 @@
       "stats": {
         "parts": 13,
         "replacements": 32,
-        "donors": 26
+        "donors": 43
       }
     },
     {
@@ -1148,7 +1148,7 @@
       "stats": {
         "parts": 7,
         "replacements": 18,
-        "donors": 17
+        "donors": 30
       }
     },
     {
@@ -1211,7 +1211,7 @@
       "stats": {
         "parts": 13,
         "replacements": 31,
-        "donors": 25
+        "donors": 40
       }
     }
   ],
@@ -1288,6 +1288,17 @@
         }
       ],
       "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Fortuner / Hilux / HiAce / Land Cruiser Prado",
+          "years": "2003–2026",
+          "engine": "2TR-FE, 1GR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER W 712/83",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://toyota.com.eg/",
+          "notes": "Bidirectional verified match via MANN-FILTER W 712/83"
+        },
         {
           "brand": "Chery",
           "model": "Arrizo 5 / Tiggo 3 / Tiggo 4 Pro / Tiggo 7 / Tiggo 8",
@@ -1618,14 +1629,25 @@
       "donors": [
         {
           "brand": "Toyota",
-          "model": "Corolla E140 / E150 / E170 / RAV4 / Yaris / Camry",
-          "years": "2007–2019",
-          "engine": "All trims",
+          "model": "Corolla / Yaris / Camry / RAV4 (+3)",
+          "years": "2001–2026",
+          "engine": "All",
           "region": "Japanese_Korean",
           "sharedNumber": "87139-02020 / MANN CUK 1919",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Symmetric cross-family link with Toyota"
+        },
+        {
+          "brand": "Jetour",
+          "model": "X70 / X70 Plus / Dashing",
+          "years": "2020–2026",
+          "engine": "All trims",
+          "region": "Chinese",
+          "sharedNumber": "F01-8107911 / CU 1919",
           "tier": "manufacturer_catalog",
           "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
-          "notes": "Cross-family link: exact same 215x193x29mm cabin filter as Toyota!"
+          "notes": "Verified in CarzBot published catalog"
         },
         {
           "brand": "Lexus",
@@ -1639,15 +1661,26 @@
           "notes": "Cross-family link with Toyota-Lexus"
         },
         {
-          "brand": "Jetour",
-          "model": "X70 / X70 Plus / Dashing",
-          "years": "2020–2026",
+          "brand": "Toyota",
+          "model": "Corolla E140 / E150 / E170 / RAV4 / Yaris / Camry",
+          "years": "2007–2019",
           "engine": "All trims",
-          "region": "Chinese",
-          "sharedNumber": "F01-8107911 / CU 1919",
+          "region": "Japanese_Korean",
+          "sharedNumber": "87139-02020 / MANN CUK 1919",
           "tier": "manufacturer_catalog",
           "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
-          "notes": "Verified in CarzBot published catalog"
+          "notes": "Cross-family link: exact same 215x193x29mm cabin filter as Toyota!"
+        },
+        {
+          "brand": "Lexus",
+          "model": "ES",
+          "years": "2013–2026",
+          "engine": "All",
+          "region": "Japanese_Korean",
+          "sharedNumber": "87139-02020 / MANN CUK 1919",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Symmetric cross-family link with Lexus"
         }
       ]
     },
@@ -2093,6 +2126,28 @@
       ],
       "donors": [
         {
+          "brand": "Hyundai",
+          "model": "Elantra MD / Elantra AD",
+          "years": "2011–2026",
+          "engine": "G4FG, G4NH",
+          "region": "Japanese_Korean",
+          "sharedNumber": "SANGSIN Hi-Q SP1720",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.e-sangsin.com/",
+          "notes": "Bidirectional verified match via SANGSIN Hi-Q SP1720"
+        },
+        {
+          "brand": "Kia",
+          "model": "Cerato K3 / Grand Cerato",
+          "years": "2013–2025",
+          "engine": "G4FG, G4NH",
+          "region": "Japanese_Korean",
+          "sharedNumber": "SANGSIN Hi-Q SP1720",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.e-sangsin.com/",
+          "notes": "Bidirectional verified match via SANGSIN Hi-Q SP1720"
+        },
+        {
           "brand": "Chery",
           "model": "Tiggo 7 / Tiggo 7 Pro / Tiggo 8",
           "years": "2019–2026",
@@ -2318,17 +2373,6 @@
       ],
       "donors": [
         {
-          "brand": "Jetour",
-          "model": "Dashing / X70 Plus",
-          "years": "2022–2026",
-          "engine": "1.5T / 1.6T",
-          "region": "Chinese",
-          "sharedNumber": "F20-1301110",
-          "tier": "manufacturer_catalog",
-          "sourceUrl": "https://jetouregypt.com/",
-          "notes": "Verified in CarzBot master catalog"
-        },
-        {
           "brand": "Chery",
           "model": "Tiggo 7 Pro / Tiggo 8",
           "years": "2021–2026",
@@ -2338,6 +2382,17 @@
           "tier": "manufacturer_catalog",
           "sourceUrl": "https://chery-eg.com/",
           "notes": "Shared T1X front cooling module"
+        },
+        {
+          "brand": "Jetour",
+          "model": "Dashing / X70 Plus",
+          "years": "2022–2026",
+          "engine": "1.5T / 1.6T",
+          "region": "Chinese",
+          "sharedNumber": "F20-1301110",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://jetouregypt.com/",
+          "notes": "Verified in CarzBot master catalog"
         }
       ]
     },
@@ -2461,17 +2516,6 @@
       ],
       "donors": [
         {
-          "brand": "Jetour",
-          "model": "Dashing / X70 / X70 Plus",
-          "years": "2020–2026",
-          "engine": "1.5T / 1.6T",
-          "region": "Chinese",
-          "sharedNumber": "J60-3611061 AB",
-          "tier": "manufacturer_catalog",
-          "sourceUrl": "https://jetouregypt.com/",
-          "notes": "Verified in CarzBot master DB"
-        },
-        {
           "brand": "Chery",
           "model": "Tiggo 7 Pro / Tiggo 8 / Arrizo 5",
           "years": "2019–2026",
@@ -2481,6 +2525,17 @@
           "tier": "manufacturer_catalog",
           "sourceUrl": "https://www.boschaftermarket.com/",
           "notes": "Shared Bosch EMS sensor"
+        },
+        {
+          "brand": "Jetour",
+          "model": "Dashing / X70 / X70 Plus",
+          "years": "2020–2026",
+          "engine": "1.5T / 1.6T",
+          "region": "Chinese",
+          "sharedNumber": "J60-3611061 AB",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://jetouregypt.com/",
+          "notes": "Verified in CarzBot master DB"
         }
       ]
     },
@@ -2565,6 +2620,17 @@
           "tier": "manufacturer_catalog",
           "sourceUrl": "https://partsfinder.bilsteingroup.com/",
           "notes": "Cross-family wet DCT fluid spec"
+        },
+        {
+          "brand": "MG",
+          "model": "350 / MG 360 / 3 / 5 / 6 (+6)",
+          "years": "2012–2026",
+          "engine": "CVT, TST7",
+          "region": "Chinese",
+          "sharedNumber": "FEBI BILSTEIN 39070 (Wet DCTF)",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.shell.com/",
+          "notes": "Bidirectional verified match via FEBI BILSTEIN 39070 (Wet DCTF)"
         }
       ]
     },
@@ -2636,6 +2702,17 @@
           "notes": "Cross-family DIN60 battery"
         },
         {
+          "brand": "Kia",
+          "model": "Cerato / Cerato K3 / Grand Cerato / Sportage (+6)",
+          "years": "2004–2026",
+          "engine": "All",
+          "region": "Japanese_Korean",
+          "sharedNumber": "VARTA Silver Dynamic EFB N60 (60Ah)",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Bidirectional verified match via VARTA Silver Dynamic EFB N60 (60Ah)"
+        },
+        {
           "brand": "Volkswagen",
           "model": "Golf / Tiguan / Octavia",
           "years": "2013–2026",
@@ -2645,6 +2722,105 @@
           "tier": "manufacturer_catalog",
           "sourceUrl": "https://www.varta-automotive.com/",
           "notes": "Cross-family DIN60 battery"
+        },
+        {
+          "brand": "Skoda",
+          "model": "Octavia / Superb / Karoq / Kodiaq (+1)",
+          "years": "2005–2026",
+          "engine": "All",
+          "region": "European",
+          "sharedNumber": "VARTA Silver Dynamic EFB N60 (60Ah)",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Bidirectional verified match via VARTA Silver Dynamic EFB N60 (60Ah)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "Sunny / Sentra / Tiida / Qashqai (+2)",
+          "years": "2000–2026",
+          "engine": "All",
+          "region": "Japanese_Korean",
+          "sharedNumber": "VARTA Blue Dynamic D24 (60Ah)",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Bidirectional verified match via VARTA Blue Dynamic D24 (60Ah)"
+        },
+        {
+          "brand": "Renault",
+          "model": "Logan / Sandero & Stepway / Duster / Fluence (+3)",
+          "years": "2009–2026",
+          "engine": "All",
+          "region": "European",
+          "sharedNumber": "VARTA Blue Dynamic D24 (60Ah)",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Bidirectional verified match via VARTA Blue Dynamic D24 (60Ah)"
+        },
+        {
+          "brand": "Geely",
+          "model": "CK / CK2 / MK / MK2 / Pandino / LC / GX2 / Emgrand 7 (+9)",
+          "years": "2006–2026",
+          "engine": "All",
+          "region": "Chinese",
+          "sharedNumber": "VARTA Silver Dynamic EFB N60 (60Ah)",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Bidirectional verified match via VARTA Silver Dynamic EFB N60 (60Ah)"
+        },
+        {
+          "brand": "MG",
+          "model": "350 / MG 360 / 3 / 5 / 6 (+7)",
+          "years": "2012–2026",
+          "engine": "All",
+          "region": "Chinese",
+          "sharedNumber": "VARTA Blue Dynamic D24 (60Ah)",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Bidirectional verified match via VARTA Blue Dynamic D24 (60Ah)"
+        },
+        {
+          "brand": "Audi",
+          "model": "A3 / A4 & Q5 / Q2 / Q3 & CUPRA Formentor",
+          "years": "2005–2026",
+          "engine": "All",
+          "region": "European",
+          "sharedNumber": "VARTA Silver Dynamic EFB N60 (60Ah)",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Bidirectional verified match via VARTA Silver Dynamic EFB N60 (60Ah)"
+        },
+        {
+          "brand": "SEAT",
+          "model": "Ibiza / Leon / Arona / Ateca & Tarraco",
+          "years": "2009–2026",
+          "engine": "All",
+          "region": "European",
+          "sharedNumber": "VARTA Silver Dynamic EFB N60 (60Ah)",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Bidirectional verified match via VARTA Silver Dynamic EFB N60 (60Ah)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "Verna / Accent RB / Accent HCI / Elantra HD (+14)",
+          "years": "2000–2026",
+          "engine": "All",
+          "region": "Japanese_Korean",
+          "sharedNumber": "VARTA Silver Dynamic EFB N60 (60Ah)",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Bidirectional verified match via VARTA Silver Dynamic EFB N60 (60Ah)"
+        },
+        {
+          "brand": "Volkswagen",
+          "model": "Golf V / VI / Golf VII / Golf VIII / Jetta (+4)",
+          "years": "2005–2026",
+          "engine": "All",
+          "region": "European",
+          "sharedNumber": "VARTA Silver Dynamic EFB N60 (60Ah)",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Bidirectional verified match via VARTA Silver Dynamic EFB N60 (60Ah)"
         }
       ]
     },
@@ -2716,6 +2892,28 @@
           "notes": "Cross-family Chinese turbo oil spec"
         },
         {
+          "brand": "Volkswagen",
+          "model": "Golf V / VI / Golf VII / Golf VIII / Jetta (+3)",
+          "years": "2005–2026",
+          "engine": "All",
+          "region": "European",
+          "sharedNumber": "MOBIL Mobil 1 ESP 5W-30",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.liqui-moly.com/",
+          "notes": "Bidirectional verified match via MOBIL Mobil 1 ESP 5W-30"
+        },
+        {
+          "brand": "Skoda",
+          "model": "Octavia / Superb / Karoq / Kodiaq (+1)",
+          "years": "2005–2026",
+          "engine": "All",
+          "region": "European",
+          "sharedNumber": "MOBIL Mobil 1 ESP 5W-30",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.liqui-moly.com/",
+          "notes": "Bidirectional verified match via MOBIL Mobil 1 ESP 5W-30"
+        },
+        {
           "brand": "MG",
           "model": "MG 6 / RX5 / HS / One",
           "years": "2019–2026",
@@ -2725,6 +2923,28 @@
           "tier": "manufacturer_catalog",
           "sourceUrl": "https://www.mobil.com/",
           "notes": "Cross-family Chinese turbo oil spec"
+        },
+        {
+          "brand": "Audi",
+          "model": "A3 / A4 & Q5 / Q2 / Q3 & CUPRA Formentor",
+          "years": "2005–2026",
+          "engine": "All",
+          "region": "European",
+          "sharedNumber": "MOBIL Mobil 1 ESP 5W-30",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.liqui-moly.com/",
+          "notes": "Bidirectional verified match via MOBIL Mobil 1 ESP 5W-30"
+        },
+        {
+          "brand": "SEAT",
+          "model": "Ibiza / Leon / Arona / Ateca & Tarraco",
+          "years": "2009–2026",
+          "engine": "All",
+          "region": "European",
+          "sharedNumber": "MOBIL Mobil 1 ESP 5W-30",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.liqui-moly.com/",
+          "notes": "Bidirectional verified match via MOBIL Mobil 1 ESP 5W-30"
         }
       ]
     }

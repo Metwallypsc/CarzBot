@@ -14,17 +14,18 @@
     "parentCompany": "Renault-Nissan-Mitsubishi Alliance (Nissan Egypt & EIM)",
     "descriptionEn": "Complete Egypt master database covering 16 Nissan & Renault models from 2000 to 2026 (Sunny N16/N17, Sentra B17, Tiida, Qashqai J10/J11/J12, Juke, X-Trail, Logan, Sandero, Duster, Fluence, Megane, Kadjar, Austral) directly connected to Hyundai/Kia (W 67/1), Mitsubishi & Mercedes (1.3T M282).",
     "descriptionAr": "قاعدة البيانات الشاملة لتحالف نيسان ورينو في مصر (16 موديل من 2000 حتى 2026: صني N16/N17، سنترا، تيدا، قشقاي، جوك، لوجان، سانديرو، داستر، ميجان، كادجار، أوسترال) متصلة مباشرة بعائلة هيونداي وكيا وميتسوبيشي ومرسيدس.",
-    "updatedAt": "2026-12-19",
+    "updatedAt": "2026-12-22",
     "stats": {
       "models": 16,
-      "partGroups": 18,
-      "replacements": 47,
-      "uniqueDonors": 28,
+      "partGroups": 47,
+      "replacements": 76,
+      "uniqueDonors": 181,
       "donorsByRegion": {
-        "Japanese_Korean": 14,
-        "European": 14
+        "Japanese_Korean": 56,
+        "European": 106,
+        "Chinese": 19
       },
-      "systems": 8,
+      "systems": 9,
       "vehiclePhotos": 6,
       "partCategoryPhotos": 11
     }
@@ -69,6 +70,11 @@
       "id": "electrical",
       "nameEn": "Electrical & Sensors",
       "nameAr": "الكهرباء والحساسات"
+    },
+    {
+      "id": "fuel_exhaust",
+      "nameEn": "Fuel & Exhaust",
+      "nameAr": "الوقود والشكمان"
     }
   ],
   "models": [
@@ -124,9 +130,9 @@
         }
       ],
       "stats": {
-        "parts": 4,
-        "replacements": 10,
-        "donors": 9
+        "parts": 6,
+        "replacements": 12,
+        "donors": 23
       }
     },
     {
@@ -181,9 +187,9 @@
         }
       ],
       "stats": {
-        "parts": 9,
-        "replacements": 25,
-        "donors": 15
+        "parts": 11,
+        "replacements": 27,
+        "donors": 29
       }
     },
     {
@@ -238,9 +244,9 @@
         }
       ],
       "stats": {
-        "parts": 6,
-        "replacements": 17,
-        "donors": 13
+        "parts": 8,
+        "replacements": 19,
+        "donors": 40
       }
     },
     {
@@ -288,9 +294,9 @@
         }
       ],
       "stats": {
-        "parts": 6,
-        "replacements": 17,
-        "donors": 13
+        "parts": 9,
+        "replacements": 20,
+        "donors": 38
       }
     },
     {
@@ -338,9 +344,9 @@
         }
       ],
       "stats": {
-        "parts": 6,
-        "replacements": 17,
-        "donors": 13
+        "parts": 22,
+        "replacements": 33,
+        "donors": 99
       }
     },
     {
@@ -388,9 +394,9 @@
         }
       ],
       "stats": {
-        "parts": 6,
-        "replacements": 14,
-        "donors": 10
+        "parts": 22,
+        "replacements": 30,
+        "donors": 138
       }
     },
     {
@@ -438,9 +444,9 @@
         }
       ],
       "stats": {
-        "parts": 4,
-        "replacements": 9,
-        "donors": 10
+        "parts": 9,
+        "replacements": 14,
+        "donors": 73
       }
     },
     {
@@ -488,9 +494,9 @@
         }
       ],
       "stats": {
-        "parts": 6,
-        "replacements": 17,
-        "donors": 13
+        "parts": 11,
+        "replacements": 22,
+        "donors": 70
       }
     },
     {
@@ -538,9 +544,9 @@
         }
       ],
       "stats": {
-        "parts": 6,
-        "replacements": 15,
-        "donors": 11
+        "parts": 15,
+        "replacements": 24,
+        "donors": 69
       }
     },
     {
@@ -595,9 +601,9 @@
         }
       ],
       "stats": {
-        "parts": 6,
-        "replacements": 15,
-        "donors": 9
+        "parts": 18,
+        "replacements": 27,
+        "donors": 99
       }
     },
     {
@@ -652,9 +658,9 @@
         }
       ],
       "stats": {
-        "parts": 6,
-        "replacements": 15,
-        "donors": 9
+        "parts": 17,
+        "replacements": 26,
+        "donors": 80
       }
     },
     {
@@ -735,9 +741,9 @@
         }
       ],
       "stats": {
-        "parts": 12,
-        "replacements": 33,
-        "donors": 22
+        "parts": 20,
+        "replacements": 41,
+        "donors": 130
       }
     },
     {
@@ -785,9 +791,9 @@
         }
       ],
       "stats": {
-        "parts": 8,
-        "replacements": 22,
-        "donors": 15
+        "parts": 16,
+        "replacements": 30,
+        "donors": 82
       }
     },
     {
@@ -848,9 +854,9 @@
         }
       ],
       "stats": {
-        "parts": 8,
-        "replacements": 22,
-        "donors": 19
+        "parts": 20,
+        "replacements": 34,
+        "donors": 134
       }
     },
     {
@@ -898,9 +904,9 @@
         }
       ],
       "stats": {
-        "parts": 6,
-        "replacements": 14,
-        "donors": 10
+        "parts": 14,
+        "replacements": 22,
+        "donors": 108
       }
     },
     {
@@ -950,7 +956,7 @@
       "stats": {
         "parts": 4,
         "replacements": 9,
-        "donors": 10
+        "donors": 64
       }
     }
   ],
@@ -1024,6 +1030,28 @@
       ],
       "donors": [
         {
+          "brand": "Hyundai",
+          "model": "i10 / Grand i10",
+          "years": "2008–2025",
+          "engine": "G4HG, G4LA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "15208-65F0A / W 67/1",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Symmetric cross-family link with Hyundai"
+        },
+        {
+          "brand": "Kia",
+          "model": "Picanto",
+          "years": "2004–2025",
+          "engine": "G4HG, G4LA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "15208-65F0A / W 67/1",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Symmetric cross-family link with Kia"
+        },
+        {
           "brand": "Nissan",
           "model": "Sunny N16 & N17 · Sentra B17 · Tiida · Qashqai · Juke · X-Trail",
           "years": "2000–2026",
@@ -1046,17 +1074,6 @@
           "notes": "Exact Nissan HR16DE = Renault H4M"
         },
         {
-          "brand": "Hyundai",
-          "model": "i10 / Grand i10 & Kia Picanto (Kappa)",
-          "years": "2008–2025",
-          "engine": "G4LA / G4HG",
-          "region": "Japanese_Korean",
-          "sharedNumber": "MANN W 67/1",
-          "tier": "manufacturer_catalog",
-          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
-          "notes": "Cross-family link: exact MANN W 67/1 shared with Hyundai-Kia Kappa!"
-        },
-        {
           "brand": "Mitsubishi",
           "model": "Lancer / Colt / Mazda 3",
           "years": "2004–2022",
@@ -1066,6 +1083,17 @@
           "tier": "manufacturer_catalog",
           "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
           "notes": "Cross-brand compact M20x1.5 spin-on"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "i10 / Grand i10 & Kia Picanto (Kappa)",
+          "years": "2008–2025",
+          "engine": "G4LA / G4HG",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN W 67/1",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Cross-family link: exact MANN W 67/1 shared with Hyundai-Kia Kappa!"
         }
       ]
     },
@@ -1190,14 +1218,14 @@
       "donors": [
         {
           "brand": "Nissan",
-          "model": "Qashqai J11 (1.2T) & J12 (1.3T)",
-          "years": "2014–2026",
-          "engine": "HRA2DDT / HR13DDT",
+          "model": "Juke (F15, F15E)",
+          "years": "2014–present",
+          "engine": "HR12DDT",
           "region": "Japanese_Korean",
-          "sharedNumber": "15209-5084R / HU 10 002 z",
+          "sharedNumber": "MANN-FILTER HU 10 002 z",
           "tier": "manufacturer_catalog",
-          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
-          "notes": "Exact alliance cartridge"
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu10002z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
         },
         {
           "brand": "Renault",
@@ -1220,6 +1248,501 @@
           "tier": "manufacturer_catalog",
           "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
           "notes": "Co-developed Renault-Nissan-Mercedes 1.3T engine!"
+        },
+        {
+          "brand": "Dacia (Renault Group)",
+          "model": "Logan II / MCV II",
+          "years": "2013–present",
+          "engine": "H4B",
+          "region": "Chinese",
+          "sharedNumber": "MANN-FILTER HU 10 002 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu10002z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Nissan",
+          "model": "Juke (F16E)",
+          "years": "2019–present",
+          "engine": "HR10DDT",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 10 002 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu10002z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Renault",
+          "model": "Kangoo II / Grand Kangoo / Kangoo Be Bop",
+          "years": "2013–present",
+          "engine": "H5F",
+          "region": "European",
+          "sharedNumber": "MANN-FILTER HU 10 002 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu10002z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Dacia (Renault Group)",
+          "model": "Duster I",
+          "years": "2013–2018",
+          "engine": "H5F",
+          "region": "Chinese",
+          "sharedNumber": "MANN-FILTER HU 10 002 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu10002z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Nissan",
+          "model": "Qashqai II",
+          "years": "2014–present",
+          "engine": "H5FT, HRA2DDT",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 10 002 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu10002z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Renault",
+          "model": "Kangoo III / Grand Kangoo III",
+          "years": "2021–present",
+          "engine": "H5H 490",
+          "region": "European",
+          "sharedNumber": "MANN-FILTER HU 10 002 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu10002z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Dacia (Renault Group)",
+          "model": "Duster II",
+          "years": "2019–present",
+          "engine": "H4D",
+          "region": "Chinese",
+          "sharedNumber": "MANN-FILTER HU 10 002 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu10002z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Nissan",
+          "model": "Qashqai III (J12)",
+          "years": "2021–present",
+          "engine": "HR13DDT",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 10 002 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu10002z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Renault",
+          "model": "Scénic III / Grand Scénic",
+          "years": "2013–present",
+          "engine": "H5F 404",
+          "region": "European",
+          "sharedNumber": "MANN-FILTER HU 10 002 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu10002z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Dacia (Renault Group)",
+          "model": "Duster III",
+          "years": "2023–present",
+          "engine": "H4D",
+          "region": "Chinese",
+          "sharedNumber": "MANN-FILTER HU 10 002 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu10002z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Nissan",
+          "model": "Qashqai J11 (1.2T) & J12 (1.3T)",
+          "years": "2014–2026",
+          "engine": "HRA2DDT / HR13DDT",
+          "region": "Japanese_Korean",
+          "sharedNumber": "15209-5084R / HU 10 002 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Exact alliance cartridge"
+        },
+        {
+          "brand": "Renault",
+          "model": "Scénic IV / Grand Scénic IV",
+          "years": "2016–present",
+          "engine": "H5F 408",
+          "region": "European",
+          "sharedNumber": "MANN-FILTER HU 10 002 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu10002z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Dacia (Renault Group)",
+          "model": "Logan III",
+          "years": "2021–present",
+          "engine": "H4D",
+          "region": "Chinese",
+          "sharedNumber": "MANN-FILTER HU 10 002 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu10002z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Nissan",
+          "model": "Micra V (K14F)",
+          "years": "2019–present",
+          "engine": "HR09DET",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 10 002 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu10002z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Renault",
+          "model": "Duster I",
+          "years": "2013–2018",
+          "engine": "H5F",
+          "region": "European",
+          "sharedNumber": "MANN-FILTER HU 10 002 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu10002z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Dacia (Renault Group)",
+          "model": "Sandero II",
+          "years": "2013–present",
+          "engine": "H4B",
+          "region": "Chinese",
+          "sharedNumber": "MANN-FILTER HU 10 002 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu10002z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Nissan",
+          "model": "Pulsar",
+          "years": "2014–present",
+          "engine": "HRA2DDT",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 10 002 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu10002z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Renault",
+          "model": "Duster II",
+          "years": "2019–present",
+          "engine": "H4D",
+          "region": "European",
+          "sharedNumber": "MANN-FILTER HU 10 002 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu10002z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Dacia (Renault Group)",
+          "model": "Sandero III",
+          "years": "2021–present",
+          "engine": "H4D",
+          "region": "Chinese",
+          "sharedNumber": "MANN-FILTER HU 10 002 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu10002z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Nissan",
+          "model": "Townstar (XFK)",
+          "years": "2022–present",
+          "engine": "H5H (HR13)",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 10 002 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu10002z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Renault",
+          "model": "Duster III",
+          "years": "2023–present",
+          "engine": "H5H",
+          "region": "European",
+          "sharedNumber": "MANN-FILTER HU 10 002 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu10002z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Dacia (Renault Group)",
+          "model": "Bigster",
+          "years": "2025–present",
+          "engine": "H5F",
+          "region": "Chinese",
+          "sharedNumber": "MANN-FILTER HU 10 002 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu10002z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Nissan",
+          "model": "X-Trail III (T32)",
+          "years": "2019–present",
+          "engine": "HR13DDT",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 10 002 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu10002z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Renault",
+          "model": "Logan II",
+          "years": "2013–present",
+          "engine": "H4B",
+          "region": "European",
+          "sharedNumber": "MANN-FILTER HU 10 002 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu10002z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Dacia (Renault Group)",
+          "model": "Dokker",
+          "years": "2012–present",
+          "engine": "H5F",
+          "region": "Chinese",
+          "sharedNumber": "MANN-FILTER HU 10 002 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu10002z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Renault",
+          "model": "Logan III",
+          "years": "2021–present",
+          "engine": "H4D",
+          "region": "European",
+          "sharedNumber": "MANN-FILTER HU 10 002 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu10002z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Dacia (Renault Group)",
+          "model": "Jogger",
+          "years": "2022–present",
+          "engine": "H4D",
+          "region": "Chinese",
+          "sharedNumber": "MANN-FILTER HU 10 002 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu10002z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Renault",
+          "model": "Sandero II",
+          "years": "2013–present",
+          "engine": "H4B",
+          "region": "European",
+          "sharedNumber": "MANN-FILTER HU 10 002 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu10002z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Dacia (Renault Group)",
+          "model": "Lodgy",
+          "years": "2012–present",
+          "engine": "H5F",
+          "region": "Chinese",
+          "sharedNumber": "MANN-FILTER HU 10 002 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu10002z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Renault",
+          "model": "Sandero III",
+          "years": "2021–present",
+          "engine": "H4D",
+          "region": "European",
+          "sharedNumber": "MANN-FILTER HU 10 002 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu10002z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Renault",
+          "model": "Arkana",
+          "years": "2020–present",
+          "engine": "H5H 490",
+          "region": "European",
+          "sharedNumber": "MANN-FILTER HU 10 002 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu10002z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Renault",
+          "model": "Austral",
+          "years": "2022–present",
+          "engine": "H5F 601",
+          "region": "European",
+          "sharedNumber": "MANN-FILTER HU 10 002 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu10002z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Renault",
+          "model": "Bigster",
+          "years": "2025–present",
+          "engine": "H5F",
+          "region": "European",
+          "sharedNumber": "MANN-FILTER HU 10 002 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu10002z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Renault",
+          "model": "Captur (J5, H5)",
+          "years": "2013–present",
+          "engine": "H4B400",
+          "region": "European",
+          "sharedNumber": "MANN-FILTER HU 10 002 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu10002z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Renault",
+          "model": "Captur II (HF)",
+          "years": "2025–present",
+          "engine": "H4D",
+          "region": "European",
+          "sharedNumber": "MANN-FILTER HU 10 002 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu10002z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Renault",
+          "model": "Clio IV",
+          "years": "2012–present",
+          "engine": "H4B400",
+          "region": "European",
+          "sharedNumber": "MANN-FILTER HU 10 002 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu10002z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Renault",
+          "model": "Clio V",
+          "years": "2021–present",
+          "engine": "H4D",
+          "region": "European",
+          "sharedNumber": "MANN-FILTER HU 10 002 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu10002z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Renault",
+          "model": "Clio VI",
+          "years": "2026–present",
+          "engine": "H5F",
+          "region": "European",
+          "sharedNumber": "MANN-FILTER HU 10 002 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu10002z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Renault",
+          "model": "Dokker",
+          "years": "2012–present",
+          "engine": "H5F",
+          "region": "European",
+          "sharedNumber": "MANN-FILTER HU 10 002 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu10002z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Renault",
+          "model": "Espace VI",
+          "years": "2023–present",
+          "engine": "H5F",
+          "region": "European",
+          "sharedNumber": "MANN-FILTER HU 10 002 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu10002z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Renault",
+          "model": "Express",
+          "years": "2021–present",
+          "engine": "H5H",
+          "region": "European",
+          "sharedNumber": "MANN-FILTER HU 10 002 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu10002z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Renault",
+          "model": "Jogger",
+          "years": "2022–present",
+          "engine": "H4D",
+          "region": "European",
+          "sharedNumber": "MANN-FILTER HU 10 002 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu10002z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Renault",
+          "model": "Kadjar",
+          "years": "2015–present",
+          "engine": "H5F",
+          "region": "European",
+          "sharedNumber": "MANN-FILTER HU 10 002 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu10002z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Renault",
+          "model": "Koleos II (HZG)",
+          "years": "2020–present",
+          "engine": "H5H 490",
+          "region": "European",
+          "sharedNumber": "MANN-FILTER HU 10 002 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu10002z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Renault",
+          "model": "Lodgy",
+          "years": "2012–present",
+          "engine": "",
+          "region": "European",
+          "sharedNumber": "MANN-FILTER HU 10 002 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu10002z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
         }
       ]
     },
@@ -2248,6 +2771,3991 @@
           "tier": "manufacturer_catalog",
           "sourceUrl": "https://www.varta-automotive.com/",
           "notes": "Cross-family EFB battery"
+        },
+        {
+          "brand": "Skoda",
+          "model": "Octavia / Superb / Karoq / Kodiaq (+1)",
+          "years": "2005–2026",
+          "engine": "All",
+          "region": "European",
+          "sharedNumber": "VARTA Silver Dynamic EFB N70 (70Ah)",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Bidirectional verified match via VARTA Silver Dynamic EFB N70 (70Ah)"
+        },
+        {
+          "brand": "Chery",
+          "model": "Speranza A113 / Speranza A516 / Speranza A620 / Speranza Tiggo (+9)",
+          "years": "2006–2026",
+          "engine": "All",
+          "region": "Chinese",
+          "sharedNumber": "VARTA Blue Dynamic D24 (60Ah)",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Bidirectional verified match via VARTA Blue Dynamic D24 (60Ah)"
+        },
+        {
+          "brand": "Jetour",
+          "model": "X70 / X70 Plus / X90 Plus / Dashing (+1)",
+          "years": "2020–2026",
+          "engine": "All",
+          "region": "Chinese",
+          "sharedNumber": "VARTA Blue Dynamic D24 (60Ah)",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Bidirectional verified match via VARTA Blue Dynamic D24 (60Ah)"
+        },
+        {
+          "brand": "Geely",
+          "model": "CK / CK2 / MK / MK2 / Pandino / LC / GX2 / Emgrand 7 (+9)",
+          "years": "2006–2026",
+          "engine": "All",
+          "region": "Chinese",
+          "sharedNumber": "VARTA Blue Dynamic D24 (60Ah)",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Bidirectional verified match via VARTA Blue Dynamic D24 (60Ah)"
+        },
+        {
+          "brand": "MG",
+          "model": "350 / MG 360 / 3 / 5 / 6 (+7)",
+          "years": "2012–2026",
+          "engine": "All",
+          "region": "Chinese",
+          "sharedNumber": "VARTA Blue Dynamic D24 (60Ah)",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Bidirectional verified match via VARTA Blue Dynamic D24 (60Ah)"
+        },
+        {
+          "brand": "Audi",
+          "model": "A3 / A4 & Q5 / Q2 / Q3 & CUPRA Formentor",
+          "years": "2005–2026",
+          "engine": "All",
+          "region": "European",
+          "sharedNumber": "VARTA Silver Dynamic EFB N70 (70Ah)",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Bidirectional verified match via VARTA Silver Dynamic EFB N70 (70Ah)"
+        },
+        {
+          "brand": "SEAT",
+          "model": "Ibiza / Leon / Arona / Ateca & Tarraco",
+          "years": "2009–2026",
+          "engine": "All",
+          "region": "European",
+          "sharedNumber": "VARTA Silver Dynamic EFB N70 (70Ah)",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Bidirectional verified match via VARTA Silver Dynamic EFB N70 (70Ah)"
+        },
+        {
+          "brand": "OMODA",
+          "model": "C5",
+          "years": "2024–2026",
+          "engine": "All",
+          "region": "Chinese",
+          "sharedNumber": "VARTA Blue Dynamic D24 (60Ah)",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Bidirectional verified match via VARTA Blue Dynamic D24 (60Ah)"
+        },
+        {
+          "brand": "Volkswagen",
+          "model": "Golf V / VI / Golf VII / Golf VIII / Jetta (+4)",
+          "years": "2005–2026",
+          "engine": "All",
+          "region": "European",
+          "sharedNumber": "VARTA Silver Dynamic EFB N70 (70Ah)",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Bidirectional verified match via VARTA Silver Dynamic EFB N70 (70Ah)"
+        }
+      ]
+    },
+    {
+      "id": "nissan-renault:denso-oxygen_sensor-dox0150",
+      "system": "fuel_exhaust",
+      "category": "oxygen_sensor",
+      "photoCategory": "oxygen_sensor",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Oxygen / Lambda Sensor (DENSO OE) — DOX-0150",
+      "nameAr": "حساس شكمان / أكسجين (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "nissan-juke",
+        "nissan-qashqai-j10",
+        "nissan-qashqai-j11",
+        "renault-duster",
+        "renault-fluence",
+        "renault-kadjar",
+        "renault-logan",
+        "renault-megane-mk4",
+        "renault-sandero-stepway"
+      ],
+      "engineCodes": [
+        "F4R 400, F4R 402, F4R 41",
+        "F4R 402, F4R 403",
+        "F4R 403, F4R 405",
+        "F4R 770",
+        "F4R 770, F4R 771",
+        "F4R 774, F4Rt 774"
+      ],
+      "oemNumbers": [
+        "46760863",
+        "46764207",
+        "46786048",
+        "46805749",
+        "55203922",
+        "55224324",
+        "021906262C",
+        "022906262AB"
+      ],
+      "specs": "Official DENSO Europe part DOX-0150 · OE: 46760863, 46764207, 46786048",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (18 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "Accent HCI / Accent RB / Elantra HD / Elantra MD (+5)",
+          "years": "2000–2026",
+          "engine": "B3LA, G3LA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Bidirectional verified match via DENSO DOX-0150"
+        },
+        {
+          "brand": "Kia",
+          "model": "Carens / Cerato / Cerato K3 / Picanto (+2)",
+          "years": "2004–2025",
+          "engine": "B3LA, G3LA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Bidirectional verified match via DENSO DOX-0150"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA (_E12_)",
+          "years": "2001–2007",
+          "engine": "4ZZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0150)"
+        },
+        {
+          "brand": "Volkswagen",
+          "model": "GOLF IV (1J1)",
+          "years": "1999–2005",
+          "engine": "AQP, AUE, BDE",
+          "region": "European",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0150)"
+        },
+        {
+          "brand": "Skoda",
+          "model": "OCTAVIA I (1U2)",
+          "years": "1997–2010",
+          "engine": "AGU, ARX, ARZ, AUM",
+          "region": "European",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0150)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "JUKE (F15)",
+          "years": "2014–2019",
+          "engine": "HRA2DDT",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0150)"
+        },
+        {
+          "brand": "Renault",
+          "model": "LOGAN/STEPWAY II (L8_)",
+          "years": "2014–2025",
+          "engine": "K7M 812",
+          "region": "European",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0150)"
+        },
+        {
+          "brand": "Geely",
+          "model": "CK / CK2",
+          "years": "2006–2014",
+          "engine": "5A-FE, MR479QA, MR481QA",
+          "region": "Chinese",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Bidirectional verified match via DENSO DOX-0150"
+        },
+        {
+          "brand": "MG",
+          "model": "ZS",
+          "years": "2001–2005",
+          "engine": "25 K4F",
+          "region": "Chinese",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0150)"
+        },
+        {
+          "brand": "Audi",
+          "model": "A3 (8L1)",
+          "years": "1998–2003",
+          "engine": "AJQ, ARY",
+          "region": "European",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0150)"
+        },
+        {
+          "brand": "SEAT",
+          "model": "IBIZA II (6K1)",
+          "years": "2000–2002",
+          "engine": "AQX, AYP",
+          "region": "European",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0150)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "ACCENT II (LC)",
+          "years": "2000–2005",
+          "engine": "G4EA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0150)"
+        },
+        {
+          "brand": "Kia",
+          "model": "CERATO I Hatchback (LD)",
+          "years": "2004–2007",
+          "engine": "G4ED",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0150)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Estate (_E12_)",
+          "years": "2002–2007",
+          "engine": "4ZZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0150)"
+        },
+        {
+          "brand": "Volkswagen",
+          "model": "GOLF IV Cabriolet (1E7)",
+          "years": "1998–2002",
+          "engine": "ABA, AGG, AKR, ATU, AWF, AWG",
+          "region": "European",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0150)"
+        },
+        {
+          "brand": "Skoda",
+          "model": "OCTAVIA I Combi (1U5)",
+          "years": "1998–2010",
+          "engine": "AGU, ARX, ARZ, AUM",
+          "region": "European",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0150)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "QASHQAI II (J11, J11_)",
+          "years": "2013–2018",
+          "engine": "HRA2DDT",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0150)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE CC (EZ0/1_)",
+          "years": "2010–2015",
+          "engine": "K4M 858",
+          "region": "European",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0150)"
+        },
+        {
+          "brand": "Geely",
+          "model": "CK",
+          "years": "2005–2025",
+          "engine": "5A-FE, MR479QA",
+          "region": "Chinese",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0150)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "ACCENT II Saloon (LC)",
+          "years": "2000–2005",
+          "engine": "G4EB",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0150)"
+        },
+        {
+          "brand": "Kia",
+          "model": "CERATO I Saloon (LD)",
+          "years": "2004–2009",
+          "engine": "G4ED",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0150)"
+        }
+      ]
+    },
+    {
+      "id": "nissan-renault:denso-oxygen_sensor-dox0121",
+      "system": "fuel_exhaust",
+      "category": "oxygen_sensor",
+      "photoCategory": "oxygen_sensor",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Oxygen / Lambda Sensor (DENSO OE) — DOX-0121",
+      "nameAr": "حساس شكمان / أكسجين (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "nissan-qashqai-j10",
+        "nissan-qashqai-j11",
+        "nissan-x-trail",
+        "renault-logan"
+      ],
+      "engineCodes": [
+        "HR16DE",
+        "K7J 710",
+        "QR20DE",
+        "QR25DE"
+      ],
+      "oemNumbers": [
+        "03D906265",
+        "03D906265C",
+        "03E906262B",
+        "06B906265B",
+        "11780872674",
+        "46552313",
+        "46760867",
+        "46774531"
+      ],
+      "specs": "Official DENSO Europe part DOX-0121 · OE: 03D906265, 03D906265C, 03E906262B",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DOX-0121",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (18 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Kia",
+          "model": "RIO I Hatchback (DC)",
+          "years": "2000–2005",
+          "engine": "A3E",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0121",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0121)"
+        },
+        {
+          "brand": "Volkswagen",
+          "model": "Golf V / VI / Golf VII / Golf VIII / T-Roc",
+          "years": "2005–2026",
+          "engine": "BXV, BZG, CGPA",
+          "region": "European",
+          "sharedNumber": "03E 906 262 B",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Symmetric cross-family link with Volkswagen"
+        },
+        {
+          "brand": "Skoda",
+          "model": "Karoq / Octavia",
+          "years": "2005–2026",
+          "engine": "BXV, BZG, CGPA",
+          "region": "European",
+          "sharedNumber": "03E 906 262 B",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Symmetric cross-family link with Skoda"
+        },
+        {
+          "brand": "Nissan",
+          "model": "QASHQAI I (J10, NJ10)",
+          "years": "2010–2013",
+          "engine": "HR16DE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0121",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0121)"
+        },
+        {
+          "brand": "Renault",
+          "model": "LOGAN I (LS_)",
+          "years": "2004–2025",
+          "engine": "K7J 710",
+          "region": "European",
+          "sharedNumber": "DENSO DOX-0121",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0121)"
+        },
+        {
+          "brand": "Audi",
+          "model": "A3 / Q2 / Q3 & CUPRA Formentor",
+          "years": "2005–2026",
+          "engine": "BXV, BZG, CGPA",
+          "region": "European",
+          "sharedNumber": "03E 906 262 B",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Symmetric cross-family link with Audi"
+        },
+        {
+          "brand": "SEAT",
+          "model": "Arona / Ateca & Tarraco / Ibiza / Leon",
+          "years": "2009–2026",
+          "engine": "BXV, BZG, CGPA",
+          "region": "European",
+          "sharedNumber": "03E 906 262 B",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Symmetric cross-family link with SEAT"
+        },
+        {
+          "brand": "Kia",
+          "model": "RIO I Saloon (DC_)",
+          "years": "2000–2005",
+          "engine": "A5D",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0121",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0121)"
+        },
+        {
+          "brand": "Volkswagen",
+          "model": "GOLF SPORTSVAN VII (AM1, AN1)",
+          "years": "2014–2018",
+          "engine": "CZDA",
+          "region": "European",
+          "sharedNumber": "DENSO DOX-0121",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0121)"
+        },
+        {
+          "brand": "Skoda",
+          "model": "OCTAVIA III (5E3, NL3, NR3)",
+          "years": "2014–2020",
+          "engine": "CHPB, CZDA",
+          "region": "European",
+          "sharedNumber": "DENSO DOX-0121",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0121)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "QASHQAI I VAN (J10)",
+          "years": "2013–2014",
+          "engine": "HR16DE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0121",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0121)"
+        },
+        {
+          "brand": "Audi",
+          "model": "A3 (8V1, 8VK)",
+          "years": "2014–2016",
+          "engine": "CXSB, CZCA",
+          "region": "European",
+          "sharedNumber": "DENSO DOX-0121",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0121)"
+        },
+        {
+          "brand": "SEAT",
+          "model": "IBIZA III (6L1)",
+          "years": "2002–2006",
+          "engine": "AZQ, BME",
+          "region": "European",
+          "sharedNumber": "DENSO DOX-0121",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0121)"
+        },
+        {
+          "brand": "Volkswagen",
+          "model": "GOLF VII (5G1, BQ1, BE1, BE2)",
+          "years": "2014–2020",
+          "engine": "CZCA",
+          "region": "European",
+          "sharedNumber": "DENSO DOX-0121",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0121)"
+        },
+        {
+          "brand": "Skoda",
+          "model": "OCTAVIA III Combi (5E5, 5E6)",
+          "years": "2014–2020",
+          "engine": "CHPB, CZDA",
+          "region": "European",
+          "sharedNumber": "DENSO DOX-0121",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0121)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "X-TRAIL I (T30)",
+          "years": "2001–2013",
+          "engine": "QR20DE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0121",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0121)"
+        },
+        {
+          "brand": "Audi",
+          "model": "A3 Convertible (8V7, 8VE)",
+          "years": "2014–2016",
+          "engine": "CXSB, CZCA",
+          "region": "European",
+          "sharedNumber": "DENSO DOX-0121",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0121)"
+        },
+        {
+          "brand": "SEAT",
+          "model": "IBIZA IV (6J5, 6P1)",
+          "years": "2008–2015",
+          "engine": "BZG, CGPA, CJLB",
+          "region": "European",
+          "sharedNumber": "DENSO DOX-0121",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0121)"
+        },
+        {
+          "brand": "Volkswagen",
+          "model": "GOLF VII Variant (BA5, BV5)",
+          "years": "2014–2020",
+          "engine": "CZCA, CZDD",
+          "region": "European",
+          "sharedNumber": "DENSO DOX-0121",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0121)"
+        },
+        {
+          "brand": "Audi",
+          "model": "A3 Limousine (8VS, 8VM)",
+          "years": "2014–2020",
+          "engine": "CZEA",
+          "region": "European",
+          "sharedNumber": "DENSO DOX-0121",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0121)"
+        },
+        {
+          "brand": "SEAT",
+          "model": "IBIZA IV SC (6J1, 6P5)",
+          "years": "2008–2015",
+          "engine": "BZG, CGPA",
+          "region": "European",
+          "sharedNumber": "DENSO DOX-0121",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0121)"
+        },
+        {
+          "brand": "Volkswagen",
+          "model": "PASSAT B5 (3B2)",
+          "years": "1996–2000",
+          "engine": "ADP, AHL, ANA, ARM",
+          "region": "European",
+          "sharedNumber": "DENSO DOX-0121",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0121)"
+        }
+      ]
+    },
+    {
+      "id": "nissan-renault:denso-oxygen_sensor-dox1732",
+      "system": "fuel_exhaust",
+      "category": "oxygen_sensor",
+      "photoCategory": "oxygen_sensor",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Oxygen / Lambda Sensor (DENSO OE) — DOX-1732",
+      "nameAr": "حساس شكمان / أكسجين (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "nissan-qashqai-j10",
+        "nissan-qashqai-j11",
+        "nissan-tiida-c11",
+        "nissan-x-trail"
+      ],
+      "engineCodes": [
+        "HR16DE",
+        "MR18DE",
+        "MR20DE",
+        "QR25DE"
+      ],
+      "oemNumbers": [
+        "22690-EN200",
+        "226A0-ET000",
+        "226A0-JA10C"
+      ],
+      "specs": "Official DENSO Europe part DOX-1732 · OE: 22690-EN200, 226A0-ET000, 226A0-JA10C",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DOX-1732",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (5 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Nissan",
+          "model": "QASHQAI I (J10, NJ10)",
+          "years": "2007–2013",
+          "engine": "MR20DE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-1732",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-1732)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "QASHQAI I VAN (J10)",
+          "years": "2013–2014",
+          "engine": "HR16DE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-1732",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-1732)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "TIIDA Hatchback (C11)",
+          "years": "2007–2011",
+          "engine": "HR16DE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-1732",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-1732)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "TIIDA Saloon (SC11)",
+          "years": "2007–2012",
+          "engine": "HR16DE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-1732",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-1732)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "X-TRAIL II (T31)",
+          "years": "2007–2014",
+          "engine": "QR25DE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-1732",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-1732)"
+        }
+      ]
+    },
+    {
+      "id": "nissan-renault:denso-alternator-dan1525",
+      "system": "electrical",
+      "category": "alternator",
+      "photoCategory": "alternator",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Alternator (DENSO OE) — DAN1525",
+      "nameAr": "دينامو شحن (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "nissan-qashqai-j10",
+        "nissan-qashqai-j11",
+        "renault-duster",
+        "renault-fluence",
+        "renault-kadjar",
+        "renault-logan",
+        "renault-megane-mk4",
+        "renault-sandero-stepway"
+      ],
+      "engineCodes": [
+        "H4B 400, H4B 408, H4B 41",
+        "H4B 408",
+        "H4M 429, H4M 438",
+        "H4M 429, H4M 438, H4M 72",
+        "H4M 430",
+        "H4M 438"
+      ],
+      "oemNumbers": [
+        "A 453 906 33 02",
+        "A 453 906 41 00",
+        "23100-4ED0A",
+        "2310 015 68R",
+        "2310 019 10R",
+        "2310 031 01R",
+        "2310 032 40R",
+        "2310 066 77R"
+      ],
+      "specs": "Official DENSO Europe part DAN1525 · OE: A 453 906 33 02, A 453 906 41 00, 23100-4ED0A",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DAN1525",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (11 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Nissan",
+          "model": "QASHQAI II (J11, J11_)",
+          "years": "2013–2018",
+          "engine": "HRA2DDT",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DAN1525",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DAN1525)"
+        },
+        {
+          "brand": "Renault",
+          "model": "LOGAN/STEPWAY II (L8_)",
+          "years": "2016–2025",
+          "engine": "H4M 438",
+          "region": "European",
+          "sharedNumber": "DENSO DAN1525",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DAN1525)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE IV Grandtour (K9A/M/N_)",
+          "years": "2016–2025",
+          "engine": "H4M 738",
+          "region": "European",
+          "sharedNumber": "DENSO DAN1525",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DAN1525)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE IV Hatchback (B9A/M/N_)",
+          "years": "2015–2025",
+          "engine": "H4M 738, H4M 748, H4M 749, H4M 7",
+          "region": "European",
+          "sharedNumber": "DENSO DAN1525",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DAN1525)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE IV Saloon (LVA/M/N)",
+          "years": "2016–2025",
+          "engine": "H4M 738, H4M 750, H4M 751",
+          "region": "European",
+          "sharedNumber": "DENSO DAN1525",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DAN1525)"
+        },
+        {
+          "brand": "Renault",
+          "model": "SANDERO/STEPWAY II (B8_)",
+          "years": "2015–2025",
+          "engine": "H4B 400, H4B 408, H4B 410, H4B41",
+          "region": "European",
+          "sharedNumber": "DENSO DAN1525",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DAN1525)"
+        },
+        {
+          "brand": "Renault",
+          "model": "DUSTER (HM_)",
+          "years": "2018–2024",
+          "engine": "H4M 730, H4M 736, H4M 738",
+          "region": "European",
+          "sharedNumber": "DENSO DAN1525",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DAN1525)"
+        },
+        {
+          "brand": "Renault",
+          "model": "DUSTER (HS_)",
+          "years": "2015–2018",
+          "engine": "H4M 438",
+          "region": "European",
+          "sharedNumber": "DENSO DAN1525",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DAN1525)"
+        },
+        {
+          "brand": "Renault",
+          "model": "FLUENCE (L3_)",
+          "years": "2013–2025",
+          "engine": "H4M 429, H4M 438, H4M 729, H4M 7",
+          "region": "European",
+          "sharedNumber": "DENSO DAN1525",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DAN1525)"
+        },
+        {
+          "brand": "Renault",
+          "model": "LOGAN II Estate (K8_)",
+          "years": "2017–2020",
+          "engine": "H4B 408",
+          "region": "European",
+          "sharedNumber": "DENSO DAN1525",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DAN1525)"
+        },
+        {
+          "brand": "Renault",
+          "model": "KADJAR (HA_, HL_)",
+          "years": "2015–2025",
+          "engine": "H5F 408",
+          "region": "European",
+          "sharedNumber": "DENSO DAN1525",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DAN1525)"
+        }
+      ]
+    },
+    {
+      "id": "nissan-renault:denso-condenser-dcn46026",
+      "system": "cooling_ac",
+      "category": "condenser",
+      "photoCategory": "condenser",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "A/C Condenser (DENSO OE) — DCN46026",
+      "nameAr": "مكثف / سربنتينة تكييف (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "nissan-qashqai-j10",
+        "nissan-qashqai-j11",
+        "nissan-qashqai-j12",
+        "nissan-x-trail",
+        "renault-kadjar"
+      ],
+      "engineCodes": [
+        "H5F 408",
+        "HR13DDT",
+        "HRA2DDT",
+        "K9K 636, K9K 646",
+        "K9K 646",
+        "K9K 646, K9K 647, K9K 64"
+      ],
+      "oemNumbers": [
+        "921004BE0A",
+        "921004EA0A",
+        "921006951R",
+        "921009251R",
+        "9211000Q0A"
+      ],
+      "specs": "Official DENSO Europe part DCN46026 · OE: 921004BE0A, 921004EA0A, 921006951R",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DCN46026",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (5 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Nissan",
+          "model": "QASHQAI II (J11, J11_)",
+          "years": "2013–2018",
+          "engine": "HRA2DDT",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DCN46026",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCN46026)"
+        },
+        {
+          "brand": "Renault",
+          "model": "KADJAR (HA_, HL_)",
+          "years": "2015–2025",
+          "engine": "K9K 646, K9K 647, K9K 648, K9K 6",
+          "region": "European",
+          "sharedNumber": "DENSO DCN46026",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCN46026)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "QASHQAI II VAN (J11_)",
+          "years": "2015–2018",
+          "engine": "K9K 646",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DCN46026",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCN46026)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "X-TRAIL III (T32_, T32R, T32RR)",
+          "years": "2014–2025",
+          "engine": "R9M",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DCN46026",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCN46026)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "X-TRAIL VAN (T32)",
+          "years": "2014–2025",
+          "engine": "R9M",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DCN46026",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCN46026)"
+        }
+      ]
+    },
+    {
+      "id": "nissan-renault:denso-condenser-dcn37004",
+      "system": "cooling_ac",
+      "category": "condenser",
+      "photoCategory": "condenser",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "A/C Condenser (DENSO OE) — DCN37004",
+      "nameAr": "مكثف / سربنتينة تكييف (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "renault-duster",
+        "renault-logan",
+        "renault-sandero-stepway"
+      ],
+      "engineCodes": [
+        "D4F 732",
+        "D4F 732, D4F 734",
+        "D4F 734",
+        "F4R 402, F4R 403",
+        "F4R 410",
+        "H4B 400, H4B 408, H4B 41"
+      ],
+      "oemNumbers": [
+        "921006454R",
+        "8660003626",
+        "8660003630",
+        "921001908R",
+        "921006454R",
+        "921006843R"
+      ],
+      "specs": "Official DENSO Europe part DCN37004 · OE: 921006454R, 8660003626, 8660003630",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DCN37004",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (7 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Renault",
+          "model": "LOGAN/STEPWAY II (L8_)",
+          "years": "2013–2025",
+          "engine": "D4F 732",
+          "region": "European",
+          "sharedNumber": "DENSO DCN37004",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCN37004)"
+        },
+        {
+          "brand": "Renault",
+          "model": "SANDERO/STEPWAY II (B8_)",
+          "years": "2013–2025",
+          "engine": "D4F 734",
+          "region": "European",
+          "sharedNumber": "DENSO DCN37004",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCN37004)"
+        },
+        {
+          "brand": "Renault",
+          "model": "DUSTER (HM_)",
+          "years": "2018–2024",
+          "engine": "K9K 658, K9K 858",
+          "region": "European",
+          "sharedNumber": "DENSO DCN37004",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCN37004)"
+        },
+        {
+          "brand": "Renault",
+          "model": "DUSTER (HS_)",
+          "years": "2011–2018",
+          "engine": "F4R 402, F4R 403",
+          "region": "European",
+          "sharedNumber": "DENSO DCN37004",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCN37004)"
+        },
+        {
+          "brand": "Renault",
+          "model": "LOGAN I (LS_)",
+          "years": "2008–2015",
+          "engine": "K9K 796",
+          "region": "European",
+          "sharedNumber": "DENSO DCN37004",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCN37004)"
+        },
+        {
+          "brand": "Renault",
+          "model": "LOGAN I Estate (KS_)",
+          "years": "2008–2015",
+          "engine": "K9K 796",
+          "region": "European",
+          "sharedNumber": "DENSO DCN37004",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCN37004)"
+        },
+        {
+          "brand": "Renault",
+          "model": "LOGAN II Estate (K8_)",
+          "years": "2013–2025",
+          "engine": "D4F 732, D4F 734",
+          "region": "European",
+          "sharedNumber": "DENSO DCN37004",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCN37004)"
+        }
+      ]
+    },
+    {
+      "id": "nissan-renault:denso-condenser-dcn23038",
+      "system": "cooling_ac",
+      "category": "condenser",
+      "photoCategory": "condenser",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "A/C Condenser (DENSO OE) — DCN23038",
+      "nameAr": "مكثف / سربنتينة تكييف (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "renault-fluence",
+        "renault-megane-mk4"
+      ],
+      "engineCodes": [
+        "F4R 870",
+        "F4R 870, F4R 872",
+        "F4R 872",
+        "F4R 874",
+        "F9Q 870",
+        "F9Q 870, F9Q 872"
+      ],
+      "oemNumbers": [
+        "921000294R",
+        "921003293R",
+        "921009956R"
+      ],
+      "specs": "Official DENSO Europe part DCN23038 · OE: 921000294R, 921003293R, 921009956R",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DCN23038",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (8 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Renault",
+          "model": "MEGANE CC (EZ0/1_)",
+          "years": "2010–2015",
+          "engine": "K4M 866",
+          "region": "European",
+          "sharedNumber": "DENSO DCN23038",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCN23038)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE III Combi Van (KZ0/1)",
+          "years": "2009–2015",
+          "engine": "K9K 836, K9K 837",
+          "region": "European",
+          "sharedNumber": "DENSO DCN23038",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCN23038)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE III Coupe (DZ0/1_)",
+          "years": "2013–2015",
+          "engine": "F4R 874",
+          "region": "European",
+          "sharedNumber": "DENSO DCN23038",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCN23038)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE III Grandtour (KZ0/1)",
+          "years": "2013–2015",
+          "engine": "K9K 846",
+          "region": "European",
+          "sharedNumber": "DENSO DCN23038",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCN23038)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE III Hatchback (BZ0/1_, B3_)",
+          "years": "2013–2016",
+          "engine": "F4R 874",
+          "region": "European",
+          "sharedNumber": "DENSO DCN23038",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCN23038)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE IV Hatchback (B9A/M/N_)",
+          "years": "2015–2025",
+          "engine": "K9K 646, K9K 648, K9K 656, K9K 6",
+          "region": "European",
+          "sharedNumber": "DENSO DCN23038",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCN23038)"
+        },
+        {
+          "brand": "Renault",
+          "model": "FLUENCE (L3_)",
+          "years": "2014–2025",
+          "engine": "K9K 826",
+          "region": "European",
+          "sharedNumber": "DENSO DCN23038",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCN23038)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE III Hatchback Van (BZ_)",
+          "years": "2009–2015",
+          "engine": "K9K 836, K9K 846",
+          "region": "European",
+          "sharedNumber": "DENSO DCN23038",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCN23038)"
+        }
+      ]
+    },
+    {
+      "id": "nissan-renault:denso-ac_compressor-dcp46022",
+      "system": "cooling_ac",
+      "category": "ac_compressor",
+      "photoCategory": "ac_compressor",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "A/C Compressor (DENSO OE) — DCP46022",
+      "nameAr": "كمبروسر تكييف (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "nissan-qashqai-j10",
+        "nissan-qashqai-j11",
+        "renault-kadjar",
+        "renault-megane-mk4"
+      ],
+      "engineCodes": [
+        "K9K 636, K9K 646",
+        "K9K 636, K9K 656, K9K 65",
+        "K9K 636, K9K 656, K9K 83",
+        "K9K 646",
+        "K9K 646, K9K 647, K9K 64",
+        "K9K 646, K9K 648, K9K 65"
+      ],
+      "oemNumbers": [
+        "92600 4EA0A",
+        "926008991R"
+      ],
+      "specs": "Official DENSO Europe part DCP46022 · OE: 92600 4EA0A, 926008991R",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DCP46022",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (7 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Nissan",
+          "model": "QASHQAI II (J11, J11_)",
+          "years": "2013–2018",
+          "engine": "K9K 636, K9K 646",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DCP46022",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCP46022)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE III Coupe (DZ0/1_)",
+          "years": "2009–2015",
+          "engine": "K9K 636, K9K 656, K9K 836, K9K 8",
+          "region": "European",
+          "sharedNumber": "DENSO DCP46022",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCP46022)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "QASHQAI II VAN (J11_)",
+          "years": "2015–2018",
+          "engine": "K9K 646",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DCP46022",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCP46022)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE III Grandtour (KZ0/1)",
+          "years": "2009–2015",
+          "engine": "K9K 636, K9K 656, K9K 657, K9K 8",
+          "region": "European",
+          "sharedNumber": "DENSO DCP46022",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCP46022)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE III Hatchback (BZ0/1_, B3_)",
+          "years": "2009–2015",
+          "engine": "K9K 636, K9K 656, K9K 657, K9K 8",
+          "region": "European",
+          "sharedNumber": "DENSO DCP46022",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCP46022)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE IV Hatchback (B9A/M/N_)",
+          "years": "2015–2025",
+          "engine": "K9K 646, K9K 648, K9K 656, K9K 6",
+          "region": "European",
+          "sharedNumber": "DENSO DCP46022",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCP46022)"
+        },
+        {
+          "brand": "Renault",
+          "model": "KADJAR (HA_, HL_)",
+          "years": "2015–2025",
+          "engine": "K9K 646, K9K 647, K9K 648, K9K 6",
+          "region": "European",
+          "sharedNumber": "DENSO DCP46022",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCP46022)"
+        }
+      ]
+    },
+    {
+      "id": "nissan-renault:denso-ac_compressor-dcp46021",
+      "system": "cooling_ac",
+      "category": "ac_compressor",
+      "photoCategory": "ac_compressor",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "A/C Compressor (DENSO OE) — DCP46021",
+      "nameAr": "كمبروسر تكييف (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "nissan-qashqai-j10",
+        "nissan-qashqai-j11",
+        "nissan-qashqai-j12",
+        "nissan-x-trail"
+      ],
+      "engineCodes": [
+        "MR20DD"
+      ],
+      "oemNumbers": [
+        "92600 4EF0A"
+      ],
+      "specs": "Official DENSO Europe part DCP46021 · OE: 92600 4EF0A",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DCP46021",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (2 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Nissan",
+          "model": "QASHQAI II (J11, J11_)",
+          "years": "2014–2021",
+          "engine": "MR20DD",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DCP46021",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCP46021)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "X-TRAIL III (T32_, T32R, T32RR)",
+          "years": "2014–2025",
+          "engine": "MR20DD",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DCP46021",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCP46021)"
+        }
+      ]
+    },
+    {
+      "id": "nissan-renault:denso-ac_compressor-dcp37002",
+      "system": "cooling_ac",
+      "category": "ac_compressor",
+      "photoCategory": "ac_compressor",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "A/C Compressor (DENSO OE) — DCP37002",
+      "nameAr": "كمبروسر تكييف (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "renault-duster",
+        "renault-logan",
+        "renault-sandero-stepway"
+      ],
+      "engineCodes": [
+        "K4M 490, K4M 606, K4M 64",
+        "K4M 616",
+        "K4M 690",
+        "K4M 690, K4M 694, K4M 69",
+        "K4M 690, K4M 696, K4M 69",
+        "K4M 697"
+      ],
+      "oemNumbers": [
+        "926000097R",
+        "6001549991"
+      ],
+      "specs": "Official DENSO Europe part DCP37002 · OE: 926000097R, 6001549991",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DCP37002",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (5 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Renault",
+          "model": "SANDERO/STEPWAY I (BS_)",
+          "years": "2007–2013",
+          "engine": "K7M 710",
+          "region": "European",
+          "sharedNumber": "DENSO DCP37002",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCP37002)"
+        },
+        {
+          "brand": "Renault",
+          "model": "DUSTER (HS_)",
+          "years": "2011–2018",
+          "engine": "K9K 884",
+          "region": "European",
+          "sharedNumber": "DENSO DCP37002",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCP37002)"
+        },
+        {
+          "brand": "Renault",
+          "model": "LOGAN EXPRESS (US_)",
+          "years": "2007–2025",
+          "engine": "K7M 710",
+          "region": "European",
+          "sharedNumber": "DENSO DCP37002",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCP37002)"
+        },
+        {
+          "brand": "Renault",
+          "model": "LOGAN I (LS_)",
+          "years": "2006–2013",
+          "engine": "K9K 700, K9K 790, K9K 794",
+          "region": "European",
+          "sharedNumber": "DENSO DCP37002",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCP37002)"
+        },
+        {
+          "brand": "Renault",
+          "model": "LOGAN I Estate (KS_)",
+          "years": "2007–2025",
+          "engine": "K9K 792",
+          "region": "European",
+          "sharedNumber": "DENSO DCP37002",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCP37002)"
+        }
+      ]
+    },
+    {
+      "id": "nissan-renault:denso-cooling_fan-der23005",
+      "system": "cooling_ac",
+      "category": "cooling_fan",
+      "photoCategory": "cooling_fan",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Radiator Cooling Fan (DENSO OE) — DER23005",
+      "nameAr": "مروحة ردياتير (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "renault-fluence",
+        "renault-megane-mk4"
+      ],
+      "engineCodes": [
+        "F4R 870",
+        "F4R 870, F4R 872",
+        "F4R 872",
+        "F4R 874",
+        "F9Q 870",
+        "F9Q 870, F9Q 872"
+      ],
+      "oemNumbers": [
+        "214810011R",
+        "214810028R",
+        "214810898R",
+        "214812415R"
+      ],
+      "specs": "Official DENSO Europe part DER23005 · OE: 214810011R, 214810028R, 214810898R",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DER23005",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (7 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Renault",
+          "model": "MEGANE CC (EZ0/1_)",
+          "years": "2010–2015",
+          "engine": "K4M 866",
+          "region": "European",
+          "sharedNumber": "DENSO DER23005",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DER23005)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE III Combi Van (KZ0/1)",
+          "years": "2009–2015",
+          "engine": "K9K 836, K9K 837",
+          "region": "European",
+          "sharedNumber": "DENSO DER23005",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DER23005)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE III Coupe (DZ0/1_)",
+          "years": "2013–2015",
+          "engine": "F4R 874",
+          "region": "European",
+          "sharedNumber": "DENSO DER23005",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DER23005)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE III Grandtour (KZ0/1)",
+          "years": "2013–2015",
+          "engine": "K9K 846",
+          "region": "European",
+          "sharedNumber": "DENSO DER23005",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DER23005)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE III Hatchback (BZ0/1_, B3_)",
+          "years": "2013–2016",
+          "engine": "F4R 874",
+          "region": "European",
+          "sharedNumber": "DENSO DER23005",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DER23005)"
+        },
+        {
+          "brand": "Renault",
+          "model": "FLUENCE (L3_)",
+          "years": "2013–2025",
+          "engine": "R9M 402",
+          "region": "European",
+          "sharedNumber": "DENSO DER23005",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DER23005)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE III Hatchback Van (BZ_)",
+          "years": "2009–2015",
+          "engine": "K9K 836, K9K 846",
+          "region": "European",
+          "sharedNumber": "DENSO DER23005",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DER23005)"
+        }
+      ]
+    },
+    {
+      "id": "nissan-renault:denso-cooling_fan-der37003",
+      "system": "cooling_ac",
+      "category": "cooling_fan",
+      "photoCategory": "cooling_fan",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Radiator Cooling Fan (DENSO OE) — DER37003",
+      "nameAr": "مروحة ردياتير (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "renault-logan",
+        "renault-sandero-stepway"
+      ],
+      "engineCodes": [
+        "K4M 690",
+        "K4M 690, K4M 694, K4M 69",
+        "K4M 690, K4M 696, K4M 69",
+        "K7J 710",
+        "K7J 714",
+        "K7M 710"
+      ],
+      "oemNumbers": [
+        "214815057R",
+        "6001548527",
+        "6001550562",
+        "8200765566",
+        "214815057R",
+        "6001548527",
+        "6001550562",
+        "8200765566"
+      ],
+      "specs": "Official DENSO Europe part DER37003 · OE: 214815057R, 6001548527, 6001550562",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DER37003",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (4 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Renault",
+          "model": "SANDERO/STEPWAY I (BS_)",
+          "years": "2007–2013",
+          "engine": "K7M 710",
+          "region": "European",
+          "sharedNumber": "DENSO DER37003",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DER37003)"
+        },
+        {
+          "brand": "Renault",
+          "model": "LOGAN EXPRESS (US_)",
+          "years": "2007–2025",
+          "engine": "K9K 792",
+          "region": "European",
+          "sharedNumber": "DENSO DER37003",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DER37003)"
+        },
+        {
+          "brand": "Renault",
+          "model": "LOGAN I (LS_)",
+          "years": "2006–2013",
+          "engine": "K9K 700, K9K 790, K9K 794",
+          "region": "European",
+          "sharedNumber": "DENSO DER37003",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DER37003)"
+        },
+        {
+          "brand": "Renault",
+          "model": "LOGAN I Estate (KS_)",
+          "years": "2007–2025",
+          "engine": "K9K 792",
+          "region": "European",
+          "sharedNumber": "DENSO DER37003",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DER37003)"
+        }
+      ]
+    },
+    {
+      "id": "nissan-renault:denso-ignition_coil-dic0213",
+      "system": "ignition",
+      "category": "ignition_coil",
+      "photoCategory": "ignition_coil",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Ignition Coil (DENSO OE) — DIC-0213",
+      "nameAr": "موبينة إشعال (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "renault-duster",
+        "renault-fluence",
+        "renault-logan",
+        "renault-megane-mk4",
+        "renault-sandero-stepway"
+      ],
+      "engineCodes": [
+        "F4R 400, F4R 402, F4R 41",
+        "F4R 410",
+        "K4J 730, K4J 740",
+        "K4J 732",
+        "K4M 490, K4M 606, K4M 64",
+        "K4M 616"
+      ],
+      "oemNumbers": [
+        "224333529R",
+        "224333529R"
+      ],
+      "specs": "Official DENSO Europe part DIC-0213 · OE: 224333529R, 224333529R",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DIC-0213",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (18 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Renault",
+          "model": "LOGAN/STEPWAY II (L8_)",
+          "years": "2014–2025",
+          "engine": "K4M 842, K4M 845",
+          "region": "European",
+          "sharedNumber": "DENSO DIC-0213",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0213)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE CC (EZ0/1_)",
+          "years": "2010–2015",
+          "engine": "K4M 866",
+          "region": "European",
+          "sharedNumber": "DENSO DIC-0213",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0213)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE I (BA0/1_)",
+          "years": "1999–2002",
+          "engine": "K4M 700, K4M 701, K4M 704, K4M 7",
+          "region": "European",
+          "sharedNumber": "DENSO DIC-0213",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0213)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE I Cabriolet (EA0/1_)",
+          "years": "1999–2003",
+          "engine": "K4M 700, K4M 701, K4M 708, K4M 7",
+          "region": "European",
+          "sharedNumber": "DENSO DIC-0213",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0213)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE I Classic (LA0/1_)",
+          "years": "1999–2003",
+          "engine": "K4J 714, K4J 750",
+          "region": "European",
+          "sharedNumber": "DENSO DIC-0213",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0213)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE I Coach (DA0/1_)",
+          "years": "1999–2003",
+          "engine": "K4M 700, K4M 701, K4M 708, K4M 7",
+          "region": "European",
+          "sharedNumber": "DENSO DIC-0213",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0213)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE I Grandtour (KA0/1_)",
+          "years": "1999–2003",
+          "engine": "K4J 714, K4J 750",
+          "region": "European",
+          "sharedNumber": "DENSO DIC-0213",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0213)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE II (BM0/1_, CM0/1_)",
+          "years": "2002–2008",
+          "engine": "K4J 730, K4J 740",
+          "region": "European",
+          "sharedNumber": "DENSO DIC-0213",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0213)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE II Coupé-Cabriolet (EM0/1_)",
+          "years": "2003–2009",
+          "engine": "K4M 760, K4M 761",
+          "region": "European",
+          "sharedNumber": "DENSO DIC-0213",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0213)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE II Estate (KM0/1_)",
+          "years": "2006–2011",
+          "engine": "K4M 762",
+          "region": "European",
+          "sharedNumber": "DENSO DIC-0213",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0213)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE II Saloon (LM0/1_)",
+          "years": "2003–2025",
+          "engine": "K4J 732",
+          "region": "European",
+          "sharedNumber": "DENSO DIC-0213",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0213)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE III Coupe (DZ0/1_)",
+          "years": "2008–2015",
+          "engine": "K4M 848",
+          "region": "European",
+          "sharedNumber": "DENSO DIC-0213",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0213)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE III Grandtour (KZ0/1)",
+          "years": "2009–2015",
+          "engine": "K4M 848",
+          "region": "European",
+          "sharedNumber": "DENSO DIC-0213",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0213)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE III Hatchback (BZ0/1_, B3_)",
+          "years": "2013–2015",
+          "engine": "K4M 848, K4M 858",
+          "region": "European",
+          "sharedNumber": "DENSO DIC-0213",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0213)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE Scénic (JA0/1_)",
+          "years": "1998–1999",
+          "engine": "K4M 700, K4M 701, K4M 704, K4M 7",
+          "region": "European",
+          "sharedNumber": "DENSO DIC-0213",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0213)"
+        },
+        {
+          "brand": "Renault",
+          "model": "SANDERO/STEPWAY I (BS_)",
+          "years": "2007–2013",
+          "engine": "K4M 697",
+          "region": "European",
+          "sharedNumber": "DENSO DIC-0213",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0213)"
+        },
+        {
+          "brand": "Renault",
+          "model": "SANDERO/STEPWAY II (B8_)",
+          "years": "2014–2025",
+          "engine": "",
+          "region": "European",
+          "sharedNumber": "DENSO DIC-0213",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0213)"
+        },
+        {
+          "brand": "Renault",
+          "model": "DUSTER (HM_)",
+          "years": "2021–2024",
+          "engine": "F4R 410",
+          "region": "European",
+          "sharedNumber": "DENSO DIC-0213",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0213)"
+        }
+      ]
+    },
+    {
+      "id": "nissan-renault:denso-ignition_coil-dic0224",
+      "system": "ignition",
+      "category": "ignition_coil",
+      "photoCategory": "ignition_coil",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Ignition Coil (DENSO OE) — DIC-0224",
+      "nameAr": "موبينة إشعال (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "nissan-juke",
+        "nissan-qashqai-j10",
+        "nissan-qashqai-j11",
+        "nissan-sentra-b17",
+        "nissan-x-trail"
+      ],
+      "engineCodes": [
+        "HR16DE",
+        "MR20DE",
+        "QR25DE"
+      ],
+      "oemNumbers": [
+        "224481KT0A",
+        "22448ED000",
+        "22448EN200",
+        "22448JA00A",
+        "22448-JA00C"
+      ],
+      "specs": "Official DENSO Europe part DIC-0224 · OE: 224481KT0A, 22448ED000, 22448EN200",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DIC-0224",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (9 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Nissan",
+          "model": "JUKE (F15)",
+          "years": "2012–2019",
+          "engine": "HR16DE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0224",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0224)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "JUKE Van (F15)",
+          "years": "2013–2019",
+          "engine": "HR16DE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0224",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0224)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "QASHQAI +2 (JJ10E)",
+          "years": "2010–2013",
+          "engine": "HR16DE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0224",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0224)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "QASHQAI +2 VAN (JJ10E)",
+          "years": "2013–2013",
+          "engine": "HR16DE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0224",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0224)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "QASHQAI I (J10, NJ10)",
+          "years": "2007–2013",
+          "engine": "MR20DE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0224",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0224)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "QASHQAI I VAN (J10)",
+          "years": "2013–2014",
+          "engine": "HR16DE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0224",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0224)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "SENTRA VII (B17)",
+          "years": "2014–2025",
+          "engine": "HR16DE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0224",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0224)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "X-TRAIL II (T31)",
+          "years": "2007–2014",
+          "engine": "QR25DE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0224",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0224)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "X-TRAIL III (T32_, T32R, T32RR)",
+          "years": "2013–2025",
+          "engine": "QR25DE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0224",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0224)"
+        }
+      ]
+    },
+    {
+      "id": "nissan-renault:denso-ignition_coil-dic0220",
+      "system": "ignition",
+      "category": "ignition_coil",
+      "photoCategory": "ignition_coil",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Ignition Coil (DENSO OE) — DIC-0220",
+      "nameAr": "موبينة إشعال (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "nissan-qashqai-j10",
+        "nissan-qashqai-j11",
+        "nissan-tiida-c11",
+        "nissan-x-trail"
+      ],
+      "engineCodes": [
+        "HR16DE",
+        "MR18DE",
+        "MR20DE"
+      ],
+      "oemNumbers": [
+        "22448ED800",
+        "22448ED80A"
+      ],
+      "specs": "Official DENSO Europe part DIC-0220 · OE: 22448ED800, 22448ED80A",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DIC-0220",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (6 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Nissan",
+          "model": "QASHQAI +2 (JJ10E)",
+          "years": "2007–2013",
+          "engine": "HR16DE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0220",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0220)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "QASHQAI I (J10, NJ10)",
+          "years": "2010–2013",
+          "engine": "HR16DE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0220",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0220)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "QASHQAI I VAN (J10)",
+          "years": "2013–2014",
+          "engine": "HR16DE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0220",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0220)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "TIIDA Hatchback (C11)",
+          "years": "2007–2011",
+          "engine": "HR16DE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0220",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0220)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "TIIDA Saloon (SC11)",
+          "years": "2007–2012",
+          "engine": "HR16DE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0220",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0220)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "X-TRAIL II (T31)",
+          "years": "2007–2013",
+          "engine": "MR20DE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0220",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0220)"
+        }
+      ]
+    },
+    {
+      "id": "nissan-renault:denso-starter-dsn3021",
+      "system": "electrical",
+      "category": "starter",
+      "photoCategory": "starter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Starter Motor (DENSO OE) — DSN3021",
+      "nameAr": "مارش تشغيل (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "nissan-juke",
+        "nissan-qashqai-j10",
+        "nissan-qashqai-j11",
+        "renault-duster",
+        "renault-fluence",
+        "renault-kadjar",
+        "renault-logan",
+        "renault-megane-mk4",
+        "renault-sandero-stepway"
+      ],
+      "engineCodes": [
+        "K9K",
+        "K9K 410, K9K 636, K9K 64",
+        "K9K 430",
+        "K9K 612",
+        "K9K 636",
+        "K9K 636, K9K 656, K9K 65"
+      ],
+      "oemNumbers": [
+        "415 906 4000",
+        "415 906 6300",
+        "A 415 906 4000",
+        "A 415 906 6300",
+        "23300-00Q1H",
+        "23300-00Q1M",
+        "233003152R",
+        "233003329R"
+      ],
+      "specs": "Official DENSO Europe part DSN3021 · OE: 415 906 4000, 415 906 6300, A 415 906 4000",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DSN3021",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (18 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Nissan",
+          "model": "JUKE (F15)",
+          "years": "2010–2019",
+          "engine": "K9K 410, K9K 636, K9K 646, K9K 8",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DSN3021",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN3021)"
+        },
+        {
+          "brand": "Renault",
+          "model": "LOGAN/STEPWAY II (L8_)",
+          "years": "2013–2025",
+          "engine": "K9K 838",
+          "region": "European",
+          "sharedNumber": "DENSO DSN3021",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN3021)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "JUKE Van (F15)",
+          "years": "2010–2019",
+          "engine": "K9K 636",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DSN3021",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN3021)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE CC (EZ0/1_)",
+          "years": "2010–2015",
+          "engine": "K9K 636, K9K 836, K9K 837",
+          "region": "European",
+          "sharedNumber": "DENSO DSN3021",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN3021)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "QASHQAI I (J10, NJ10)",
+          "years": "2010–2013",
+          "engine": "K9K 430",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DSN3021",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN3021)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE II (BM0/1_, CM0/1_)",
+          "years": "2002–2008",
+          "engine": "K9K 722",
+          "region": "European",
+          "sharedNumber": "DENSO DSN3021",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN3021)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "QASHQAI I VAN (J10)",
+          "years": "2013–2014",
+          "engine": "K9K",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DSN3021",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN3021)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE II Coupé-Cabriolet (EM0/1_)",
+          "years": "2006–2009",
+          "engine": "K9K 732",
+          "region": "European",
+          "sharedNumber": "DENSO DSN3021",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN3021)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE II Estate (KM0/1_)",
+          "years": "2003–2006",
+          "engine": "K9K 722",
+          "region": "European",
+          "sharedNumber": "DENSO DSN3021",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN3021)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE II Hatchback Van (KM0/2_)",
+          "years": "2005–2008",
+          "engine": "K9K 724",
+          "region": "European",
+          "sharedNumber": "DENSO DSN3021",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN3021)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE II Saloon (LM0/1_)",
+          "years": "2003–2010",
+          "engine": "K9K 722",
+          "region": "European",
+          "sharedNumber": "DENSO DSN3021",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN3021)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE III Combi Van (KZ0/1)",
+          "years": "2009–2015",
+          "engine": "K9K 836, K9K 837",
+          "region": "European",
+          "sharedNumber": "DENSO DSN3021",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN3021)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE III Coupe (DZ0/1_)",
+          "years": "2014–2015",
+          "engine": "K9K 846",
+          "region": "European",
+          "sharedNumber": "DENSO DSN3021",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN3021)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE III Grandtour (KZ0/1)",
+          "years": "2013–2015",
+          "engine": "K9K 846",
+          "region": "European",
+          "sharedNumber": "DENSO DSN3021",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN3021)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE III Hatchback (BZ0/1_, B3_)",
+          "years": "2013–2015",
+          "engine": "K9K 846",
+          "region": "European",
+          "sharedNumber": "DENSO DSN3021",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN3021)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE IV Grandtour (K9A/M/N_)",
+          "years": "2016–2025",
+          "engine": "K9K 656",
+          "region": "European",
+          "sharedNumber": "DENSO DSN3021",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN3021)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE IV Hatchback (B9A/M/N_)",
+          "years": "2015–2025",
+          "engine": "K9K 656",
+          "region": "European",
+          "sharedNumber": "DENSO DSN3021",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN3021)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE IV Saloon (LVA/M/N)",
+          "years": "2016–2025",
+          "engine": "K9K 656",
+          "region": "European",
+          "sharedNumber": "DENSO DSN3021",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN3021)"
+        }
+      ]
+    },
+    {
+      "id": "nissan-renault:denso-starter-dsn1539",
+      "system": "electrical",
+      "category": "starter",
+      "photoCategory": "starter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Starter Motor (DENSO OE) — DSN1539",
+      "nameAr": "مارش تشغيل (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "nissan-qashqai-j10",
+        "nissan-qashqai-j11",
+        "nissan-x-trail",
+        "renault-fluence",
+        "renault-kadjar",
+        "renault-megane-mk4"
+      ],
+      "engineCodes": [
+        "R9M",
+        "R9M 402",
+        "R9M 402, R9M 404, R9M 41",
+        "R9M 409",
+        "R9M 414",
+        "R9M 452"
+      ],
+      "oemNumbers": [
+        "M000T39371",
+        "M000T39372",
+        "M000T39373",
+        "23300-00Q2E",
+        "23300-00Q2K",
+        "23300-00Q2KRE",
+        "23300-00Q3A",
+        "23300-00Q4L"
+      ],
+      "specs": "Official DENSO Europe part DSN1539 · OE: M000T39371, M000T39372, M000T39373",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DSN1539",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (12 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Nissan",
+          "model": "QASHQAI II (J11, J11_)",
+          "years": "2013–2018",
+          "engine": "R9M",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DSN1539",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN1539)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE CC (EZ0/1_)",
+          "years": "2011–2015",
+          "engine": "R9M 402",
+          "region": "European",
+          "sharedNumber": "DENSO DSN1539",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN1539)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "X-TRAIL III (T32_, T32R, T32RR)",
+          "years": "2014–2025",
+          "engine": "R9M",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DSN1539",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN1539)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE III Coupe (DZ0/1_)",
+          "years": "2011–2015",
+          "engine": "R9M 402, R9M 404, R9M 414",
+          "region": "European",
+          "sharedNumber": "DENSO DSN1539",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN1539)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "X-TRAIL VAN (T32)",
+          "years": "2014–2025",
+          "engine": "R9M",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DSN1539",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN1539)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE III Grandtour (KZ0/1)",
+          "years": "2011–2015",
+          "engine": "R9M 402, R9M 404, R9M 414",
+          "region": "European",
+          "sharedNumber": "DENSO DSN1539",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN1539)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE III Hatchback (BZ0/1_, B3_)",
+          "years": "2011–2015",
+          "engine": "R9M 402, R9M 404, R9M 414",
+          "region": "European",
+          "sharedNumber": "DENSO DSN1539",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN1539)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE IV Grandtour (K9A/M/N_)",
+          "years": "2016–2025",
+          "engine": "R9M 409",
+          "region": "European",
+          "sharedNumber": "DENSO DSN1539",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN1539)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE IV Hatchback (B9A/M/N_)",
+          "years": "2015–2025",
+          "engine": "R9M 409",
+          "region": "European",
+          "sharedNumber": "DENSO DSN1539",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN1539)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE IV Saloon (LVA/M/N)",
+          "years": "2016–2025",
+          "engine": "R9M 409",
+          "region": "European",
+          "sharedNumber": "DENSO DSN1539",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN1539)"
+        },
+        {
+          "brand": "Renault",
+          "model": "FLUENCE (L3_)",
+          "years": "2013–2025",
+          "engine": "R9M 402",
+          "region": "European",
+          "sharedNumber": "DENSO DSN1539",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN1539)"
+        },
+        {
+          "brand": "Renault",
+          "model": "KADJAR (HA_, HL_)",
+          "years": "2015–2025",
+          "engine": "R9M 414",
+          "region": "European",
+          "sharedNumber": "DENSO DSN1539",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN1539)"
+        }
+      ]
+    },
+    {
+      "id": "nissan-renault:denso-thermostat-dtm82647",
+      "system": "cooling_ac",
+      "category": "thermostat",
+      "photoCategory": "thermostat",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Coolant Thermostat (DENSO OE) — DTM82647",
+      "nameAr": "ثرموستات مياه (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "nissan-juke",
+        "nissan-qashqai-j10",
+        "nissan-qashqai-j11",
+        "nissan-sentra-b17",
+        "nissan-tiida-c11",
+        "nissan-x-trail",
+        "renault-fluence",
+        "renault-megane-mk4"
+      ],
+      "engineCodes": [
+        "H4J 700",
+        "H4M 429, H4M 438, H4M 72",
+        "HR15DE",
+        "HR16DE",
+        "M4R 710, M4R 714",
+        "M4R 711"
+      ],
+      "oemNumbers": [
+        "1N18-15-171",
+        "1N19-15-171",
+        "21200ED000",
+        "21200-ED00A",
+        "21200ET000",
+        "21200ET01A",
+        "7701065352",
+        "77 01 068 770"
+      ],
+      "specs": "Official DENSO Europe part DTM82647 · OE: 1N18-15-171, 1N19-15-171, 21200ED000",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DTM82647",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (12 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Nissan",
+          "model": "JUKE (F15)",
+          "years": "2014–2019",
+          "engine": "MR16DDT",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82647",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82647)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE CC (EZ0/1_)",
+          "years": "2010–2015",
+          "engine": "H4J 700",
+          "region": "European",
+          "sharedNumber": "DENSO DTM82647",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82647)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "QASHQAI I (J10, NJ10)",
+          "years": "2010–2013",
+          "engine": "HR16DE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82647",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82647)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE III Coupe (DZ0/1_)",
+          "years": "2009–2015",
+          "engine": "H4J 700",
+          "region": "European",
+          "sharedNumber": "DENSO DTM82647",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82647)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "SENTRA VII (B17)",
+          "years": "2014–2025",
+          "engine": "HR16DE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82647",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82647)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE III Grandtour (KZ0/1)",
+          "years": "2009–2015",
+          "engine": "M4R 711, M4R 713",
+          "region": "European",
+          "sharedNumber": "DENSO DTM82647",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82647)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "TIIDA Hatchback (C11)",
+          "years": "2007–2011",
+          "engine": "HR16DE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82647",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82647)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE III Hatchback (BZ0/1_, B3_)",
+          "years": "2009–2015",
+          "engine": "M4R 711, M4R 713",
+          "region": "European",
+          "sharedNumber": "DENSO DTM82647",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82647)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "TIIDA Saloon (SC11)",
+          "years": "2007–2012",
+          "engine": "HR16DE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82647",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82647)"
+        },
+        {
+          "brand": "Renault",
+          "model": "FLUENCE (L3_)",
+          "years": "2013–2025",
+          "engine": "H4M 429, H4M 438, H4M 729, H4M 7",
+          "region": "European",
+          "sharedNumber": "DENSO DTM82647",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82647)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "X-TRAIL II (T31)",
+          "years": "2007–2013",
+          "engine": "MR20DE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82647",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82647)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "X-TRAIL III (T32_, T32R, T32RR)",
+          "years": "2014–2025",
+          "engine": "MR20DD",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82647",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82647)"
+        }
+      ]
+    },
+    {
+      "id": "nissan-renault:denso-thermostat-dtm831056",
+      "system": "cooling_ac",
+      "category": "thermostat",
+      "photoCategory": "thermostat",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Coolant Thermostat (DENSO OE) — DTM831056",
+      "nameAr": "ثرموستات مياه (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "nissan-juke",
+        "nissan-qashqai-j10",
+        "nissan-qashqai-j11",
+        "renault-duster",
+        "renault-kadjar",
+        "renault-megane-mk4"
+      ],
+      "engineCodes": [
+        "K9K 410, K9K 636, K9K 64",
+        "K9K 636",
+        "K9K 636, K9K 646",
+        "K9K 636, K9K 656, K9K 65",
+        "K9K 636, K9K 656, K9K 83",
+        "K9K 636, K9K 836, K9K 83"
+      ],
+      "oemNumbers": [
+        "6072000215",
+        "6072000315",
+        "6072000415",
+        "1106000Q01",
+        "1106000Q02",
+        "1106000Q0Y",
+        "110602770R",
+        "110608431R"
+      ],
+      "specs": "Official DENSO Europe part DTM831056 · OE: 6072000215, 6072000315, 6072000415",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DTM831056",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (13 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Nissan",
+          "model": "JUKE (F15)",
+          "years": "2010–2019",
+          "engine": "K9K 410, K9K 636, K9K 646, K9K 8",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM831056",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM831056)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE CC (EZ0/1_)",
+          "years": "2010–2015",
+          "engine": "K9K 636, K9K 836, K9K 837",
+          "region": "European",
+          "sharedNumber": "DENSO DTM831056",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM831056)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "JUKE Van (F15)",
+          "years": "2010–2019",
+          "engine": "K9K 636",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM831056",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM831056)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE III Combi Van (KZ0/1)",
+          "years": "2009–2015",
+          "engine": "K9K 836, K9K 837",
+          "region": "European",
+          "sharedNumber": "DENSO DTM831056",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM831056)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "QASHQAI II (J11, J11_)",
+          "years": "2013–2018",
+          "engine": "K9K 636, K9K 646",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM831056",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM831056)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE III Coupe (DZ0/1_)",
+          "years": "2009–2015",
+          "engine": "K9K 636, K9K 656, K9K 836, K9K 8",
+          "region": "European",
+          "sharedNumber": "DENSO DTM831056",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM831056)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE III Grandtour (KZ0/1)",
+          "years": "2009–2015",
+          "engine": "K9K 636, K9K 656, K9K 657, K9K 8",
+          "region": "European",
+          "sharedNumber": "DENSO DTM831056",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM831056)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE III Hatchback (BZ0/1_, B3_)",
+          "years": "2009–2015",
+          "engine": "K9K 636, K9K 656, K9K 657, K9K 8",
+          "region": "European",
+          "sharedNumber": "DENSO DTM831056",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM831056)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE IV Grandtour (K9A/M/N_)",
+          "years": "2016–2025",
+          "engine": "K9K 656",
+          "region": "European",
+          "sharedNumber": "DENSO DTM831056",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM831056)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE IV Hatchback (B9A/M/N_)",
+          "years": "2015–2025",
+          "engine": "K9K 656",
+          "region": "European",
+          "sharedNumber": "DENSO DTM831056",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM831056)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE IV Saloon (LVA/M/N)",
+          "years": "2016–2025",
+          "engine": "K9K 656",
+          "region": "European",
+          "sharedNumber": "DENSO DTM831056",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM831056)"
+        },
+        {
+          "brand": "Renault",
+          "model": "DUSTER (HM_)",
+          "years": "2018–2024",
+          "engine": "K9K 656, K9K 658, K9K 667, K9K 6",
+          "region": "European",
+          "sharedNumber": "DENSO DTM831056",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM831056)"
+        },
+        {
+          "brand": "Renault",
+          "model": "KADJAR (HA_, HL_)",
+          "years": "2015–2025",
+          "engine": "K9K 646, K9K 647, K9K 648, K9K 6",
+          "region": "European",
+          "sharedNumber": "DENSO DTM831056",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM831056)"
+        }
+      ]
+    },
+    {
+      "id": "nissan-renault:denso-thermostat-dtm88305",
+      "system": "cooling_ac",
+      "category": "thermostat",
+      "photoCategory": "thermostat",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Coolant Thermostat (DENSO OE) — DTM88305",
+      "nameAr": "ثرموستات مياه (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "renault-logan",
+        "renault-megane-mk4",
+        "renault-sandero-stepway"
+      ],
+      "engineCodes": [
+        "F4R 770, F4R 771",
+        "F4R 774, F4Rt 774",
+        "F4R 776",
+        "F4R 870",
+        "F4R 870, F4R 872",
+        "F4R 872"
+      ],
+      "oemNumbers": [
+        "2120000Q0B",
+        "2120000QAA",
+        "4408334",
+        "4434460",
+        "7700272554",
+        "7700872554",
+        "7700872635",
+        "8200479402"
+      ],
+      "specs": "Official DENSO Europe part DTM88305 · OE: 2120000Q0B, 2120000QAA, 4408334",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DTM88305",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (17 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Renault",
+          "model": "MEGANE CC (EZ0/1_)",
+          "years": "2010–2015",
+          "engine": "F4R 870, F4R 872",
+          "region": "European",
+          "sharedNumber": "DENSO DTM88305",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM88305)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE I (BA0/1_)",
+          "years": "1999–2002",
+          "engine": "K4M 700, K4M 701, K4M 704, K4M 7",
+          "region": "European",
+          "sharedNumber": "DENSO DTM88305",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM88305)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE I Cabriolet (EA0/1_)",
+          "years": "1999–2003",
+          "engine": "K4M 700, K4M 701, K4M 708, K4M 7",
+          "region": "European",
+          "sharedNumber": "DENSO DTM88305",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM88305)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE I Classic (LA0/1_)",
+          "years": "1999–2003",
+          "engine": "K4J 714, K4J 750",
+          "region": "European",
+          "sharedNumber": "DENSO DTM88305",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM88305)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE I Coach (DA0/1_)",
+          "years": "1999–2003",
+          "engine": "K4M 700, K4M 701, K4M 708, K4M 7",
+          "region": "European",
+          "sharedNumber": "DENSO DTM88305",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM88305)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE I Grandtour (KA0/1_)",
+          "years": "1999–2003",
+          "engine": "E7J 626",
+          "region": "European",
+          "sharedNumber": "DENSO DTM88305",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM88305)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE II (BM0/1_, CM0/1_)",
+          "years": "2002–2008",
+          "engine": "K4J 730, K4J 740",
+          "region": "European",
+          "sharedNumber": "DENSO DTM88305",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM88305)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE II Coupé-Cabriolet (EM0/1_)",
+          "years": "2003–2009",
+          "engine": "K4M 760, K4M 761",
+          "region": "European",
+          "sharedNumber": "DENSO DTM88305",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM88305)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE II Estate (KM0/1_)",
+          "years": "2003–2009",
+          "engine": "K4J 730, K4J 740",
+          "region": "European",
+          "sharedNumber": "DENSO DTM88305",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM88305)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE II Saloon (LM0/1_)",
+          "years": "2003–2025",
+          "engine": "K4J 732",
+          "region": "European",
+          "sharedNumber": "DENSO DTM88305",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM88305)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE III Coupe (DZ0/1_)",
+          "years": "2014–2016",
+          "engine": "F4R 874",
+          "region": "European",
+          "sharedNumber": "DENSO DTM88305",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM88305)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE III Grandtour (KZ0/1)",
+          "years": "2008–2015",
+          "engine": "F4R 870, F4R 872",
+          "region": "European",
+          "sharedNumber": "DENSO DTM88305",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM88305)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE III Hatchback (BZ0/1_, B3_)",
+          "years": "2008–2015",
+          "engine": "F4R 870",
+          "region": "European",
+          "sharedNumber": "DENSO DTM88305",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM88305)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE Scénic (JA0/1_)",
+          "years": "1998–1999",
+          "engine": "K4M 700, K4M 701, K4M 704, K4M 7",
+          "region": "European",
+          "sharedNumber": "DENSO DTM88305",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM88305)"
+        },
+        {
+          "brand": "Renault",
+          "model": "SANDERO/STEPWAY I (BS_)",
+          "years": "2009–2013",
+          "engine": "K7J 710",
+          "region": "European",
+          "sharedNumber": "DENSO DTM88305",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM88305)"
+        },
+        {
+          "brand": "Renault",
+          "model": "LOGAN I (LS_)",
+          "years": "2004–2025",
+          "engine": "K7J 710",
+          "region": "European",
+          "sharedNumber": "DENSO DTM88305",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM88305)"
+        },
+        {
+          "brand": "Renault",
+          "model": "LOGAN I Estate (KS_)",
+          "years": "2007–2025",
+          "engine": "K7M 710",
+          "region": "European",
+          "sharedNumber": "DENSO DTM88305",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM88305)"
+        }
+      ]
+    },
+    {
+      "id": "nissan-renault:denso-radiator-drm46062",
+      "system": "cooling_ac",
+      "category": "radiator",
+      "photoCategory": "radiator",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Cooling Radiator (DENSO OE) — DRM46062",
+      "nameAr": "ردياتير تبريد (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "nissan-qashqai-j10",
+        "nissan-qashqai-j11",
+        "nissan-qashqai-j12",
+        "renault-kadjar"
+      ],
+      "engineCodes": [
+        "K9K 636, K9K 646",
+        "K9K 646",
+        "K9K 646, K9K 647, K9K 64",
+        "K9K 872, K9K 873",
+        "MR20DD"
+      ],
+      "oemNumbers": [
+        "214104EA0A",
+        "214104EA1A",
+        "214107399R"
+      ],
+      "specs": "Official DENSO Europe part DRM46062 · OE: 214104EA0A, 214104EA1A, 214107399R",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DRM46062",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (3 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Nissan",
+          "model": "QASHQAI II (J11, J11_)",
+          "years": "2013–2018",
+          "engine": "K9K 636, K9K 646",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DRM46062",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DRM46062)"
+        },
+        {
+          "brand": "Renault",
+          "model": "KADJAR (HA_, HL_)",
+          "years": "2015–2025",
+          "engine": "K9K 646, K9K 647, K9K 648, K9K 6",
+          "region": "European",
+          "sharedNumber": "DENSO DRM46062",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DRM46062)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "QASHQAI II VAN (J11_)",
+          "years": "2015–2018",
+          "engine": "K9K 646",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DRM46062",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DRM46062)"
+        }
+      ]
+    },
+    {
+      "id": "nissan-renault:denso-radiator-drm23109",
+      "system": "cooling_ac",
+      "category": "radiator",
+      "photoCategory": "radiator",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Cooling Radiator (DENSO OE) — DRM23109",
+      "nameAr": "ردياتير تبريد (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "renault-duster",
+        "renault-logan",
+        "renault-sandero-stepway"
+      ],
+      "engineCodes": [
+        "F4R 402, F4R 403",
+        "F4R 410",
+        "H4M 730",
+        "H4M 730, H4M 736, H4M 73",
+        "H5H 460",
+        "K4M 490, K4M 606, K4M 64"
+      ],
+      "oemNumbers": [
+        "214100078R",
+        "214102590R",
+        "8660003460"
+      ],
+      "specs": "Official DENSO Europe part DRM23109 · OE: 214100078R, 214102590R, 8660003460",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DRM23109",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (7 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Renault",
+          "model": "LOGAN/STEPWAY II (L8_)",
+          "years": "2014–2025",
+          "engine": "K7M 812",
+          "region": "European",
+          "sharedNumber": "DENSO DRM23109",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DRM23109)"
+        },
+        {
+          "brand": "Renault",
+          "model": "SANDERO/STEPWAY II (B8_)",
+          "years": "2013–2025",
+          "engine": "K7M 812",
+          "region": "European",
+          "sharedNumber": "DENSO DRM23109",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DRM23109)"
+        },
+        {
+          "brand": "Renault",
+          "model": "DUSTER (HM_)",
+          "years": "2018–2024",
+          "engine": "K9K 658, K9K 858",
+          "region": "European",
+          "sharedNumber": "DENSO DRM23109",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DRM23109)"
+        },
+        {
+          "brand": "Renault",
+          "model": "DUSTER (HS_)",
+          "years": "2011–2018",
+          "engine": "F4R 402, F4R 403",
+          "region": "European",
+          "sharedNumber": "DENSO DRM23109",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DRM23109)"
+        },
+        {
+          "brand": "Renault",
+          "model": "LOGAN I (LS_)",
+          "years": "2008–2015",
+          "engine": "K9K 796",
+          "region": "European",
+          "sharedNumber": "DENSO DRM23109",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DRM23109)"
+        },
+        {
+          "brand": "Renault",
+          "model": "LOGAN I Estate (KS_)",
+          "years": "2008–2015",
+          "engine": "K9K 796",
+          "region": "European",
+          "sharedNumber": "DENSO DRM23109",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DRM23109)"
+        },
+        {
+          "brand": "Renault",
+          "model": "LOGAN II Estate (K8_)",
+          "years": "2013–2025",
+          "engine": "K9K 838",
+          "region": "European",
+          "sharedNumber": "DENSO DRM23109",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DRM23109)"
+        }
+      ]
+    },
+    {
+      "id": "nissan-renault:denso-radiator-drm23114",
+      "system": "cooling_ac",
+      "category": "radiator",
+      "photoCategory": "radiator",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Cooling Radiator (DENSO OE) — DRM23114",
+      "nameAr": "ردياتير تبريد (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "renault-megane-mk4"
+      ],
+      "engineCodes": [
+        "H5F 408",
+        "H5H 450, H5H 470",
+        "H5H 450, H5H 470, H5H 49",
+        "H5H 470",
+        "H5H 470, H5H 490",
+        "K9K 656"
+      ],
+      "oemNumbers": [
+        "214105169R"
+      ],
+      "specs": "Official DENSO Europe part DRM23114 · OE: 214105169R",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DRM23114",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (3 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Renault",
+          "model": "MEGANE IV Grandtour (K9A/M/N_)",
+          "years": "2016–2025",
+          "engine": "H5F 408",
+          "region": "European",
+          "sharedNumber": "DENSO DRM23114",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DRM23114)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE IV Hatchback (B9A/M/N_)",
+          "years": "2015–2025",
+          "engine": "H5F 408",
+          "region": "European",
+          "sharedNumber": "DENSO DRM23114",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DRM23114)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE IV Saloon (LVA/M/N)",
+          "years": "2016–2025",
+          "engine": "H5F 408",
+          "region": "European",
+          "sharedNumber": "DENSO DRM23114",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DRM23114)"
+        }
+      ]
+    },
+    {
+      "id": "nissan-renault:kyb-front-3340172",
+      "system": "suspension_steering",
+      "category": "shock_absorber",
+      "photoCategory": "shock_absorber",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Gas Shock Absorber (KYB 3340172)",
+      "nameAr": "مساعد أمامي (KYB 3340172)",
+      "position": "Front Axle",
+      "vgvModels": [
+        "nissan-qashqai-j10",
+        "nissan-qashqai-j11",
+        "nissan-qashqai-j12"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [],
+      "specs": "Official KYB 2022 Catalog · Front shock absorber 3340172",
+      "warnings": "Always replace shock absorbers in pairs (left + right) and check strut mounts.",
+      "replacements": [
+        {
+          "brand": "KYB",
+          "mpn": "3340172",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Front Shock Absorber Catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Nissan",
+          "model": "Qashqai II G M",
+          "years": "2013–2026",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 3340172",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Front Shock Absorber Catalog"
+        },
+        {
+          "brand": "Nissan",
+          "model": "Qashqai II G N",
+          "years": "2013–2026",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 3340172",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Front Shock Absorber Catalog"
+        }
+      ]
+    },
+    {
+      "id": "nissan-renault:kyb-front-338713",
+      "system": "suspension_steering",
+      "category": "shock_absorber",
+      "photoCategory": "shock_absorber",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Gas Shock Absorber (KYB 338713)",
+      "nameAr": "مساعد أمامي (KYB 338713)",
+      "position": "Front Axle",
+      "vgvModels": [
+        "renault-logan",
+        "renault-sandero-stepway"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [],
+      "specs": "Official KYB 2022 Catalog · Front shock absorber 338713",
+      "warnings": "Always replace shock absorbers in pairs (left + right) and check strut mounts.",
+      "replacements": [
+        {
+          "brand": "KYB",
+          "mpn": "338713",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Front Shock Absorber Catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Renault",
+          "model": "Logan MCV D 1.2, 1.4, 1.5 dCi, 1.6",
+          "years": "2007–2026",
+          "engine": "",
+          "region": "European",
+          "sharedNumber": "KYB 338713",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Front Shock Absorber Catalog"
+        },
+        {
+          "brand": "Dacia",
+          "model": "Logan MCV I D H J 1.6",
+          "years": "2007–2026",
+          "engine": "",
+          "region": "European",
+          "sharedNumber": "KYB 338713",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Front Shock Absorber Catalog"
+        },
+        {
+          "brand": "Renault",
+          "model": "Sandero A 1.2, 1.2 LPG, 1.6, 1.6 Bifuel",
+          "years": "2007–2026",
+          "engine": "",
+          "region": "European",
+          "sharedNumber": "KYB 338713",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Front Shock Absorber Catalog"
+        },
+        {
+          "brand": "Dacia",
+          "model": "Sandero A 1.2 16V, 1.2 16V LPG, 1.4, 1.4",
+          "years": "2008–2026",
+          "engine": "",
+          "region": "European",
+          "sharedNumber": "KYB 338713",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Front Shock Absorber Catalog"
+        }
+      ]
+    },
+    {
+      "id": "nissan-renault:kyb-front-333089",
+      "system": "suspension_steering",
+      "category": "shock_absorber",
+      "photoCategory": "shock_absorber",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Gas Shock Absorber (KYB 333089)",
+      "nameAr": "مساعد أمامي (KYB 333089)",
+      "position": "Front Axle",
+      "vgvModels": [
+        "nissan-sunny-n16",
+        "nissan-sunny-n17"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [],
+      "specs": "Official KYB 2022 Catalog · Front shock absorber 333089",
+      "warnings": "Always replace shock absorbers in pairs (left + right) and check strut mounts.",
+      "replacements": [
+        {
+          "brand": "KYB",
+          "mpn": "333089",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Front Shock Absorber Catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Nissan",
+          "model": "Sunny, Sunny Traveller / Q-bic D J H M 1",
+          "years": "1990–2026",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 333089",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Front Shock Absorber Catalog"
+        },
+        {
+          "brand": "Nissan",
+          "model": "Sunny C A E M",
+          "years": "1990–1990",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 333089",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Front Shock Absorber Catalog"
+        }
+      ]
+    },
+    {
+      "id": "nissan-renault:kyb-rear-349078",
+      "system": "suspension_steering",
+      "category": "shock_absorber",
+      "photoCategory": "shock_absorber",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Rear Gas Shock Absorber (KYB 349078)",
+      "nameAr": "مساعد خلفي (KYB 349078)",
+      "position": "Rear Axle",
+      "vgvModels": [
+        "nissan-qashqai-j10",
+        "nissan-qashqai-j11",
+        "nissan-qashqai-j12",
+        "nissan-x-trail"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [],
+      "specs": "Official KYB 2022 Catalog · Rear shock absorber 349078",
+      "warnings": "Always replace shock absorbers in pairs (left + right) and check strut mounts.",
+      "replacements": [
+        {
+          "brand": "KYB",
+          "mpn": "349078",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Nissan",
+          "model": "Qashqai + 2 G 7",
+          "years": "2008–2026",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 349078",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        },
+        {
+          "brand": "Nissan",
+          "model": "Qashqai II G M",
+          "years": "2014–2026",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 349078",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        },
+        {
+          "brand": "Nissan",
+          "model": "Qashqai II G N",
+          "years": "2013–2026",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 349078",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        },
+        {
+          "brand": "Nissan",
+          "model": "X-Trail",
+          "years": "2007–2013",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 349078",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        }
+      ]
+    },
+    {
+      "id": "nissan-renault:kyb-rear-343418",
+      "system": "suspension_steering",
+      "category": "shock_absorber",
+      "photoCategory": "shock_absorber",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Rear Gas Shock Absorber (KYB 343418)",
+      "nameAr": "مساعد خلفي (KYB 343418)",
+      "position": "Rear Axle",
+      "vgvModels": [
+        "renault-logan",
+        "renault-sandero-stepway"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [],
+      "specs": "Official KYB 2022 Catalog · Rear shock absorber 343418",
+      "warnings": "Always replace shock absorbers in pairs (left + right) and check strut mounts.",
+      "replacements": [
+        {
+          "brand": "KYB",
+          "mpn": "343418",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Renault",
+          "model": "Logan C 1.2, 1.4, 1.5 dCi, 1.6",
+          "years": "2004–2026",
+          "engine": "",
+          "region": "European",
+          "sharedNumber": "KYB 343418",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        },
+        {
+          "brand": "Dacia",
+          "model": "Logan C 1.2, 1.4, 1.4 MPI LPG",
+          "years": "2004–2026",
+          "engine": "",
+          "region": "European",
+          "sharedNumber": "KYB 343418",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        },
+        {
+          "brand": "Renault",
+          "model": "Logan MCV II D 1.2 LPG Exc. p, 4",
+          "years": "2013–2026",
+          "engine": "",
+          "region": "European",
+          "sharedNumber": "KYB 343418",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        },
+        {
+          "brand": "Dacia",
+          "model": "Logan MCV II D 0.9 V p 1.5 dCi V p 1.2 V",
+          "years": "2013–2026",
+          "engine": "",
+          "region": "European",
+          "sharedNumber": "KYB 343418",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        },
+        {
+          "brand": "Renault",
+          "model": "Logan MCV II D 1.2, 1.5 dCi, 1.6 V p, 4",
+          "years": "2013–2026",
+          "engine": "",
+          "region": "European",
+          "sharedNumber": "KYB 343418",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        },
+        {
+          "brand": "Dacia",
+          "model": "Logan MCV II D 1.2 LPG Exc. p, 4",
+          "years": "2013–2026",
+          "engine": "",
+          "region": "European",
+          "sharedNumber": "KYB 343418",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        },
+        {
+          "brand": "Renault",
+          "model": "Sandero A 1.2, 1.2 LPG, 1.6, 1.6 Bifuel",
+          "years": "2007–2026",
+          "engine": "",
+          "region": "European",
+          "sharedNumber": "KYB 343418",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        },
+        {
+          "brand": "Dacia",
+          "model": "Sandero A 1.2 16V, 1.2 16V LPG, 1.4, 1.4",
+          "years": "2008–2026",
+          "engine": "",
+          "region": "European",
+          "sharedNumber": "KYB 343418",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        }
+      ]
+    },
+    {
+      "id": "nissan-renault:kyb-rear-341282",
+      "system": "suspension_steering",
+      "category": "shock_absorber",
+      "photoCategory": "shock_absorber",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Rear Gas Shock Absorber (KYB 341282)",
+      "nameAr": "مساعد خلفي (KYB 341282)",
+      "position": "Rear Axle",
+      "vgvModels": [
+        "nissan-sunny-n16",
+        "nissan-sunny-n17"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [],
+      "specs": "Official KYB 2022 Catalog · Rear shock absorber 341282",
+      "warnings": "Always replace shock absorbers in pairs (left + right) and check strut mounts.",
+      "replacements": [
+        {
+          "brand": "KYB",
+          "mpn": "341282",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Nissan",
+          "model": "Almera",
+          "years": "2001–2026",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 341282",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
         }
       ]
     }

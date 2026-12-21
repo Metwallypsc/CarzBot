@@ -9,6 +9,7 @@ import {attachOffers} from './offers';
 import {registry,enrichVehicle,identityKey} from './registry';
 import { catalogNames, CATEGORY, knownBrands, knownModels, norm, numberKey, parseIntent, parseSearch, type Intent, type RegionalReference, type VehicleName } from './intent';
 import { detectPlainSymptom, extractIsoVin, fuzzyCorrectQuery } from './fuzzy';
+import { diagnoseSymptom } from './diagnostics';
 import { lookupVin } from './automotive-dataset';
 import { evVehicleNames, searchEvGuide, type EvSearchMatch } from './ev';
 import {activeCatalog,catalogYears,publishedHits,type ActiveCatalog} from './release-search';
@@ -142,7 +143,22 @@ export async function smartSearch(q:string, modelId:number|null, context?:Search
    }
  }
 
- // Non-technical plain-language symptom detection (e.g. "الفرامل بتصفر" -> brake_pad, "التكييف مش بيسقع" -> cabin_filter).
+ // Smart Diagnostic Symptom Layer: explains WHY a symptom happens (e.g. "في صوت خشخشة فالعربية") with 1-click part suggestions.
+ if (!exact && !intent.exactNumber && !intent.compareWith) {
+   const diagnostic = diagnoseSymptom(effectiveQuery);
+   if (diagnostic && (!intent.category || intent.mode === 'unknown' || intent.unresolvedVehicle)) {
+     const primary = diagnostic.causes[0];
+     const symptomHint = { labelAr: primary.titleAr, labelEn: primary.titleEn, category: primary.category };
+     if (intent.brand && intent.model) {
+       intent = { ...intent, mode: 'part', category: primary.category, unresolvedVehicle: false, clarification: null, symptomHint, diagnostic };
+     } else {
+       intent = { ...intent, mode: 'part', category: primary.category, unresolvedVehicle: false, needsVehicle: false, clarification: null, symptomHint, diagnostic };
+       return { intent, hits: [], externalEvidence: [], community: [], familyParts: [], ownerReports: [], evMatches: [] };
+     }
+   }
+ }
+
+ // Non-technical plain-language symptom detection (e.g. "شاحن منزلي", "أدابتور شحن سريع", or single-part symptoms).
  if (!exact && !intent.category && !intent.exactNumber && !intent.compareWith) {
    const symptom = detectPlainSymptom(effectiveQuery);
    if (symptom) {

@@ -13,16 +13,17 @@
     "parentCompany": "SAIC Motor Corporation (Mansour Automotive Egypt)",
     "descriptionEn": "Complete Egypt master database covering 11 MG models from 2012 to 2026 (MG 350/360, MG 3, MG 5, MG 6, MG ZS & ZS EV, MG HS, MG RX5 & Plus, MG One, MG GT, MG4 EV, MG RX9) with verified cross-family links to VAG (Brembo P 85 020), GM/Chevrolet (MANN W 7030 / 12667389) & Chery.",
     "descriptionAr": "قاعدة البيانات الشاملة لسيارات إم جي في مصر (11 موديل من 2012 حتى 2026: MG 5، MG 6، ZS، HS، RX5، وان، MG4 كهرباء، RX9) متصلة مباشرة بعائلة فولكس وسكودا وشيفروليه (GM) وشيري.",
-    "updatedAt": "2026-12-19",
+    "updatedAt": "2026-12-22",
     "stats": {
       "models": 11,
       "partGroups": 16,
       "replacements": 35,
-      "uniqueDonors": 27,
+      "uniqueDonors": 38,
       "donorsByRegion": {
-        "Chinese": 20,
+        "Chinese": 25,
         "American": 4,
-        "European": 3
+        "European": 8,
+        "Japanese_Korean": 1
       },
       "systems": 9,
       "vehiclePhotos": 7,
@@ -124,7 +125,7 @@
       "stats": {
         "parts": 8,
         "replacements": 17,
-        "donors": 14
+        "donors": 21
       }
     },
     {
@@ -174,7 +175,7 @@
       "stats": {
         "parts": 8,
         "replacements": 17,
-        "donors": 14
+        "donors": 21
       }
     },
     {
@@ -231,7 +232,7 @@
       "stats": {
         "parts": 11,
         "replacements": 24,
-        "donors": 19
+        "donors": 30
       }
     },
     {
@@ -288,7 +289,7 @@
       "stats": {
         "parts": 10,
         "replacements": 23,
-        "donors": 17
+        "donors": 24
       }
     },
     {
@@ -345,7 +346,7 @@
       "stats": {
         "parts": 11,
         "replacements": 24,
-        "donors": 19
+        "donors": 30
       }
     },
     {
@@ -402,7 +403,7 @@
       "stats": {
         "parts": 11,
         "replacements": 25,
-        "donors": 19
+        "donors": 26
       }
     },
     {
@@ -459,7 +460,7 @@
       "stats": {
         "parts": 13,
         "replacements": 28,
-        "donors": 21
+        "donors": 28
       }
     },
     {
@@ -516,7 +517,7 @@
       "stats": {
         "parts": 9,
         "replacements": 20,
-        "donors": 16
+        "donors": 23
       }
     },
     {
@@ -573,7 +574,7 @@
       "stats": {
         "parts": 9,
         "replacements": 20,
-        "donors": 16
+        "donors": 23
       }
     },
     {
@@ -623,7 +624,7 @@
       "stats": {
         "parts": 4,
         "replacements": 6,
-        "donors": 6
+        "donors": 12
       }
     },
     {
@@ -673,7 +674,7 @@
       "stats": {
         "parts": 9,
         "replacements": 20,
-        "donors": 16
+        "donors": 23
       }
     }
   ],
@@ -837,6 +838,17 @@
         }
       ],
       "donors": [
+        {
+          "brand": "VGV",
+          "model": "U75 Plus / VX7",
+          "years": "2021–2026",
+          "engine": "HY4C20B, JL473ZQ7",
+          "region": "Chinese",
+          "sharedNumber": "MANN-FILTER C 26 064",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.highfil.com/UpLoadFile/IntroductionFolder/highfil/8a40c08d67b24f388df7efdde90a41e6.pdf#page=517",
+          "notes": "Bidirectional verified match via MANN-FILTER C 26 064"
+        },
         {
           "brand": "MG",
           "model": "MG 5 · MG ZS · MG HS · MG RX5 · MG One",
@@ -1181,14 +1193,14 @@
         },
         {
           "brand": "Skoda",
-          "model": "Octavia A4 / A5 · Fabia · Rapid",
-          "years": "2000–2018",
-          "engine": "Rear disc models",
+          "model": "Octavia / Superb / Karoq / Kodiaq",
+          "years": "2009–2026",
+          "engine": "All",
           "region": "European",
-          "sharedNumber": "Brembo P 85 020",
-          "tier": "manufacturer_catalog",
-          "sourceUrl": "https://www.bremboparts.com/",
-          "notes": "Cross-family link with VAG family!"
+          "sharedNumber": "BREMBO P 85 020",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.trwaftermarket.com/",
+          "notes": "Bidirectional verified match via BREMBO P 85 020"
         },
         {
           "brand": "MG",
@@ -1200,6 +1212,50 @@
           "tier": "manufacturer_catalog",
           "sourceUrl": "https://mgmotor.com.eg/",
           "notes": "Direct OEM fit"
+        },
+        {
+          "brand": "Audi",
+          "model": "A3 / Q2 / Q3 & CUPRA Formentor",
+          "years": "2005–2026",
+          "engine": "All",
+          "region": "European",
+          "sharedNumber": "BREMBO P 85 020",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.trwaftermarket.com/",
+          "notes": "Bidirectional verified match via BREMBO P 85 020"
+        },
+        {
+          "brand": "SEAT",
+          "model": "Leon / Ateca & Tarraco",
+          "years": "2014–2026",
+          "engine": "All",
+          "region": "European",
+          "sharedNumber": "BREMBO P 85 020",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.trwaftermarket.com/",
+          "notes": "Bidirectional verified match via BREMBO P 85 020"
+        },
+        {
+          "brand": "Volkswagen",
+          "model": "Golf VII / Golf VIII / Passat / Tiguan (+1)",
+          "years": "2013–2026",
+          "engine": "All",
+          "region": "European",
+          "sharedNumber": "BREMBO P 85 020",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.trwaftermarket.com/",
+          "notes": "Bidirectional verified match via BREMBO P 85 020"
+        },
+        {
+          "brand": "Skoda",
+          "model": "Octavia A4 / A5 · Fabia · Rapid",
+          "years": "2000–2018",
+          "engine": "Rear disc models",
+          "region": "European",
+          "sharedNumber": "Brembo P 85 020",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.bremboparts.com/",
+          "notes": "Cross-family link with VAG family!"
         }
       ]
     },
@@ -1241,17 +1297,6 @@
       ],
       "donors": [
         {
-          "brand": "Chevrolet",
-          "model": "Cruze / Malibu / Equinox (1.4T / 1.5T)",
-          "years": "2016–2024",
-          "engine": "LE2 / LFV SGE",
-          "region": "American",
-          "sharedNumber": "GM 12667389",
-          "tier": "manufacturer_catalog",
-          "sourceUrl": "https://mgmotor.com.eg/",
-          "notes": "Direct SAIC-GM co-developed engine water pump!"
-        },
-        {
           "brand": "MG",
           "model": "MG 6 · MG RX5 · MG HS",
           "years": "2019–2026",
@@ -1261,6 +1306,17 @@
           "tier": "manufacturer_catalog",
           "sourceUrl": "https://mgmotor.com.eg/",
           "notes": "Verified in CarzBot master DB"
+        },
+        {
+          "brand": "Chevrolet",
+          "model": "Cruze / Malibu / Equinox (1.4T / 1.5T)",
+          "years": "2016–2024",
+          "engine": "LE2 / LFV SGE",
+          "region": "American",
+          "sharedNumber": "GM 12667389",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://mgmotor.com.eg/",
+          "notes": "Direct SAIC-GM co-developed engine water pump!"
         }
       ]
     },
@@ -1370,17 +1426,6 @@
       ],
       "donors": [
         {
-          "brand": "Chevrolet",
-          "model": "Cruze / Malibu / Captiva (1.4T/1.5T)",
-          "years": "2016–2026",
-          "engine": "GM SGE",
-          "region": "American",
-          "sharedNumber": "Dexos1 Gen3 5W-30",
-          "tier": "manufacturer_catalog",
-          "sourceUrl": "https://www.liqui-moly.com/",
-          "notes": "Shared SAIC-GM oil standard"
-        },
-        {
           "brand": "Chery",
           "model": "Tiggo 7 Pro / Jetour Dashing (1.5T/1.6T)",
           "years": "2020–2026",
@@ -1390,6 +1435,17 @@
           "tier": "manufacturer_catalog",
           "sourceUrl": "https://www.liqui-moly.com/",
           "notes": "Cross-family Chinese turbo oil standard"
+        },
+        {
+          "brand": "Chevrolet",
+          "model": "Cruze / Malibu / Captiva (1.4T/1.5T)",
+          "years": "2016–2026",
+          "engine": "GM SGE",
+          "region": "American",
+          "sharedNumber": "Dexos1 Gen3 5W-30",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.liqui-moly.com/",
+          "notes": "Shared SAIC-GM oil standard"
         }
       ]
     },
@@ -1677,6 +1733,39 @@
       "donors": [
         {
           "brand": "Chery",
+          "model": "Speranza A113 / Speranza A516 / Speranza A620 / Speranza Tiggo (+9)",
+          "years": "2006–2026",
+          "engine": "CVT18, CVT25",
+          "region": "Chinese",
+          "sharedNumber": "FEBI BILSTEIN 39070 (Wet DCTF)",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.liqui-moly.com/",
+          "notes": "Bidirectional verified match via FEBI BILSTEIN 39070 (Wet DCTF)"
+        },
+        {
+          "brand": "Jetour",
+          "model": "X70 / X70 Plus / X90 Plus / Dashing (+1)",
+          "years": "2020–2026",
+          "engine": "CVT18, CVT25",
+          "region": "Chinese",
+          "sharedNumber": "FEBI BILSTEIN 39070 (Wet DCTF)",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.liqui-moly.com/",
+          "notes": "Bidirectional verified match via FEBI BILSTEIN 39070 (Wet DCTF)"
+        },
+        {
+          "brand": "OMODA",
+          "model": "C5",
+          "years": "2024–2026",
+          "engine": "CVT18, CVT25",
+          "region": "Chinese",
+          "sharedNumber": "FEBI BILSTEIN 39070 (Wet DCTF)",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.liqui-moly.com/",
+          "notes": "Bidirectional verified match via FEBI BILSTEIN 39070 (Wet DCTF)"
+        },
+        {
+          "brand": "Chery",
           "model": "Tiggo 7 Pro Max / Jetour Dashing (Wet 7-DCT)",
           "years": "2021–2026",
           "engine": "7-DCT",
@@ -1730,9 +1819,31 @@
       ],
       "donors": [
         {
-          "brand": "Geely",
-          "model": "Emgrand 7 / Coolray / GX3 Pro",
-          "years": "2014–2026",
+          "brand": "Nissan",
+          "model": "Sunny / Sentra / Tiida / Qashqai (+2)",
+          "years": "2000–2026",
+          "engine": "All",
+          "region": "Japanese_Korean",
+          "sharedNumber": "VARTA Blue Dynamic D24 (60Ah)",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Bidirectional verified match via VARTA Blue Dynamic D24 (60Ah)"
+        },
+        {
+          "brand": "Renault",
+          "model": "Logan / Sandero & Stepway / Duster / Fluence (+3)",
+          "years": "2009–2026",
+          "engine": "All",
+          "region": "European",
+          "sharedNumber": "VARTA Blue Dynamic D24 (60Ah)",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Bidirectional verified match via VARTA Blue Dynamic D24 (60Ah)"
+        },
+        {
+          "brand": "Chery",
+          "model": "Arrizo 5 / Tiggo 7 / Jetour X70",
+          "years": "2019–2026",
           "engine": "All trims",
           "region": "Chinese",
           "sharedNumber": "VARTA D24 (60Ah)",
@@ -1741,9 +1852,53 @@
           "notes": "Cross-family DIN60 battery"
         },
         {
+          "brand": "Jetour",
+          "model": "X70 / X70 Plus / X90 Plus / Dashing (+1)",
+          "years": "2020–2026",
+          "engine": "All",
+          "region": "Chinese",
+          "sharedNumber": "VARTA Blue Dynamic D24 (60Ah)",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Bidirectional verified match via VARTA Blue Dynamic D24 (60Ah)"
+        },
+        {
+          "brand": "Geely",
+          "model": "CK / CK2 / MK / MK2 / Pandino / LC / GX2 / Emgrand 7 (+9)",
+          "years": "2006–2026",
+          "engine": "All",
+          "region": "Chinese",
+          "sharedNumber": "VARTA Blue Dynamic D24 (60Ah)",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Bidirectional verified match via VARTA Blue Dynamic D24 (60Ah)"
+        },
+        {
+          "brand": "OMODA",
+          "model": "C5",
+          "years": "2024–2026",
+          "engine": "All",
+          "region": "Chinese",
+          "sharedNumber": "VARTA Blue Dynamic D24 (60Ah)",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Bidirectional verified match via VARTA Blue Dynamic D24 (60Ah)"
+        },
+        {
           "brand": "Chery",
-          "model": "Arrizo 5 / Tiggo 7 / Jetour X70",
-          "years": "2019–2026",
+          "model": "Speranza A113 / Speranza A516 / Speranza A620 / Speranza Tiggo (+9)",
+          "years": "2006–2026",
+          "engine": "All",
+          "region": "Chinese",
+          "sharedNumber": "VARTA Blue Dynamic D24 (60Ah)",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Bidirectional verified match via VARTA Blue Dynamic D24 (60Ah)"
+        },
+        {
+          "brand": "Geely",
+          "model": "Emgrand 7 / Coolray / GX3 Pro",
+          "years": "2014–2026",
           "engine": "All trims",
           "region": "Chinese",
           "sharedNumber": "VARTA D24 (60Ah)",

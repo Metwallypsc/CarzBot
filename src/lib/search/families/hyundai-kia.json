@@ -13,18 +13,18 @@
     "parentCompany": "Hyundai Motor Group (GB Auto & EIT Egypt)",
     "descriptionEn": "Complete Egypt master parts database covering 30 Hyundai & Kia models from 2000 to 2026 (Verna, Accent RB, Elantra HD/MD/AD/CN7, Tucson TL/NX4, Cerato TD/YD/BD, Sportage SL/QL/NQ5) with verified OEM, MANN, NGK, Sangsin & cross-family links to VGV, Nissan & Mitsubishi.",
     "descriptionAr": "قاعدة البيانات الشاملة لعائلة هيونداي وكيا في مصر (30 موديل من 2000 حتى 2026: فيرنا، أكسنت RB، النترا HD/MD/AD/CN7، توسان TL/NX4، سيراتو، سبورتاج، ريو، بيكانتو) مع بدائل أصلية ومعتمدة وروابط مباشرة مع عائلات VGV ونيسان وميتسوبيشي.",
-    "updatedAt": "2026-12-19",
+    "updatedAt": "2026-12-22",
     "stats": {
       "models": 30,
-      "partGroups": 35,
-      "replacements": 104,
-      "uniqueDonors": 71,
+      "partGroups": 65,
+      "replacements": 134,
+      "uniqueDonors": 221,
       "donorsByRegion": {
-        "Chinese": 3,
-        "Japanese_Korean": 66,
-        "European": 2
+        "Chinese": 13,
+        "Japanese_Korean": 176,
+        "European": 32
       },
-      "systems": 10,
+      "systems": 11,
       "vehiclePhotos": 9,
       "partCategoryPhotos": 20
     }
@@ -79,6 +79,11 @@
       "id": "body_wheels_fluids",
       "nameEn": "Fluids & Service Specs",
       "nameAr": "الزيوت ومواصفات الصيانة"
+    },
+    {
+      "id": "fuel_exhaust",
+      "nameEn": "Fuel & Exhaust",
+      "nameAr": "الوقود والشكمان"
     }
   ],
   "models": [
@@ -140,9 +145,9 @@
         }
       ],
       "stats": {
-        "parts": 8,
-        "replacements": 23,
-        "donors": 18
+        "parts": 18,
+        "replacements": 33,
+        "donors": 105
       }
     },
     {
@@ -203,9 +208,9 @@
         }
       ],
       "stats": {
-        "parts": 19,
-        "replacements": 57,
-        "donors": 38
+        "parts": 29,
+        "replacements": 67,
+        "donors": 125
       }
     },
     {
@@ -266,9 +271,9 @@
         }
       ],
       "stats": {
-        "parts": 13,
-        "replacements": 39,
-        "donors": 28
+        "parts": 22,
+        "replacements": 48,
+        "donors": 105
       }
     },
     {
@@ -323,9 +328,9 @@
         }
       ],
       "stats": {
-        "parts": 18,
-        "replacements": 53,
-        "donors": 37
+        "parts": 31,
+        "replacements": 66,
+        "donors": 130
       }
     },
     {
@@ -380,9 +385,9 @@
         }
       ],
       "stats": {
-        "parts": 21,
-        "replacements": 62,
-        "donors": 43
+        "parts": 31,
+        "replacements": 72,
+        "donors": 124
       }
     },
     {
@@ -437,9 +442,9 @@
         }
       ],
       "stats": {
-        "parts": 21,
-        "replacements": 62,
-        "donors": 43
+        "parts": 27,
+        "replacements": 68,
+        "donors": 93
       }
     },
     {
@@ -494,9 +499,9 @@
         }
       ],
       "stats": {
-        "parts": 14,
-        "replacements": 39,
-        "donors": 30
+        "parts": 19,
+        "replacements": 44,
+        "donors": 73
       }
     },
     {
@@ -577,9 +582,9 @@
         }
       ],
       "stats": {
-        "parts": 14,
-        "replacements": 41,
-        "donors": 30
+        "parts": 20,
+        "replacements": 47,
+        "donors": 74
       }
     },
     {
@@ -634,9 +639,9 @@
         }
       ],
       "stats": {
-        "parts": 10,
-        "replacements": 27,
-        "donors": 21
+        "parts": 16,
+        "replacements": 33,
+        "donors": 78
       }
     },
     {
@@ -684,9 +689,9 @@
         }
       ],
       "stats": {
-        "parts": 6,
-        "replacements": 16,
-        "donors": 14
+        "parts": 11,
+        "replacements": 21,
+        "donors": 69
       }
     },
     {
@@ -734,9 +739,9 @@
         }
       ],
       "stats": {
-        "parts": 7,
-        "replacements": 21,
-        "donors": 16
+        "parts": 16,
+        "replacements": 30,
+        "donors": 95
       }
     },
     {
@@ -784,9 +789,9 @@
         }
       ],
       "stats": {
-        "parts": 15,
-        "replacements": 44,
-        "donors": 32
+        "parts": 25,
+        "replacements": 54,
+        "donors": 120
       }
     },
     {
@@ -836,7 +841,7 @@
       "stats": {
         "parts": 6,
         "replacements": 17,
-        "donors": 14
+        "donors": 20
       }
     },
     {
@@ -886,7 +891,7 @@
       "stats": {
         "parts": 12,
         "replacements": 35,
-        "donors": 26
+        "donors": 32
       }
     },
     {
@@ -934,9 +939,9 @@
         }
       ],
       "stats": {
-        "parts": 12,
-        "replacements": 35,
-        "donors": 26
+        "parts": 15,
+        "replacements": 38,
+        "donors": 63
       }
     },
     {
@@ -984,9 +989,9 @@
         }
       ],
       "stats": {
-        "parts": 8,
-        "replacements": 23,
-        "donors": 18
+        "parts": 13,
+        "replacements": 28,
+        "donors": 74
       }
     },
     {
@@ -1034,9 +1039,9 @@
         }
       ],
       "stats": {
-        "parts": 6,
-        "replacements": 17,
-        "donors": 14
+        "parts": 11,
+        "replacements": 22,
+        "donors": 68
       }
     },
     {
@@ -1084,9 +1089,9 @@
         }
       ],
       "stats": {
-        "parts": 6,
-        "replacements": 17,
-        "donors": 14
+        "parts": 9,
+        "replacements": 20,
+        "donors": 48
       }
     },
     {
@@ -1134,9 +1139,9 @@
         }
       ],
       "stats": {
-        "parts": 17,
-        "replacements": 50,
-        "donors": 35
+        "parts": 23,
+        "replacements": 56,
+        "donors": 109
       }
     },
     {
@@ -1184,9 +1189,9 @@
         }
       ],
       "stats": {
-        "parts": 21,
-        "replacements": 62,
-        "donors": 43
+        "parts": 25,
+        "replacements": 66,
+        "donors": 101
       }
     },
     {
@@ -1234,9 +1239,9 @@
         }
       ],
       "stats": {
-        "parts": 21,
-        "replacements": 62,
-        "donors": 43
+        "parts": 24,
+        "replacements": 65,
+        "donors": 82
       }
     },
     {
@@ -1291,9 +1296,9 @@
         }
       ],
       "stats": {
-        "parts": 9,
-        "replacements": 27,
-        "donors": 20
+        "parts": 25,
+        "replacements": 43,
+        "donors": 128
       }
     },
     {
@@ -1361,9 +1366,9 @@
         }
       ],
       "stats": {
-        "parts": 14,
-        "replacements": 41,
-        "donors": 30
+        "parts": 29,
+        "replacements": 56,
+        "donors": 136
       }
     },
     {
@@ -1418,9 +1423,9 @@
         }
       ],
       "stats": {
-        "parts": 10,
-        "replacements": 27,
-        "donors": 21
+        "parts": 19,
+        "replacements": 36,
+        "donors": 94
       }
     },
     {
@@ -1468,9 +1473,9 @@
         }
       ],
       "stats": {
-        "parts": 19,
-        "replacements": 57,
-        "donors": 38
+        "parts": 30,
+        "replacements": 68,
+        "donors": 129
       }
     },
     {
@@ -1518,9 +1523,9 @@
         }
       ],
       "stats": {
-        "parts": 6,
-        "replacements": 16,
-        "donors": 14
+        "parts": 12,
+        "replacements": 22,
+        "donors": 72
       }
     },
     {
@@ -1568,9 +1573,9 @@
         }
       ],
       "stats": {
-        "parts": 12,
-        "replacements": 35,
-        "donors": 26
+        "parts": 21,
+        "replacements": 44,
+        "donors": 114
       }
     },
     {
@@ -1618,9 +1623,9 @@
         }
       ],
       "stats": {
-        "parts": 12,
-        "replacements": 35,
-        "donors": 26
+        "parts": 13,
+        "replacements": 36,
+        "donors": 50
       }
     },
     {
@@ -1668,9 +1673,9 @@
         }
       ],
       "stats": {
-        "parts": 6,
-        "replacements": 17,
-        "donors": 14
+        "parts": 11,
+        "replacements": 22,
+        "donors": 71
       }
     },
     {
@@ -1718,9 +1723,9 @@
         }
       ],
       "stats": {
-        "parts": 7,
-        "replacements": 19,
-        "donors": 15
+        "parts": 10,
+        "replacements": 22,
+        "donors": 69
       }
     }
   ],
@@ -1817,12 +1822,12 @@
           "brand": "VGV",
           "model": "U70 / U70 Pro / U70 Pro Plus",
           "years": "2019–2026",
-          "engine": "TLE4G15D 1.5T",
+          "engine": "TLE4G15D, 4J15T",
           "region": "Chinese",
-          "sharedNumber": "MANN W 811/80",
-          "tier": "manufacturer_catalog",
-          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
-          "notes": "Cross-family link: exact oil filter shared with Sinotruk VGV 1.5T!"
+          "sharedNumber": "MANN-FILTER W 811/80",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://bigfilter.com/filters/gb-1072/",
+          "notes": "Bidirectional verified match via MANN-FILTER W 811/80"
         },
         {
           "brand": "Mitsubishi",
@@ -1918,6 +1923,149 @@
           "tier": "manufacturer_catalog",
           "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
           "notes": "Sister platform Smartstream"
+        },
+        {
+          "brand": "Audi",
+          "model": "A6 (4A_/C8)",
+          "years": "2018–present",
+          "engine": "DLZA",
+          "region": "European",
+          "sharedNumber": "MANN-FILTER HU 7049 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu7049z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Vw (Volkswagen)",
+          "model": "Touareg III (CR)",
+          "years": "2020–present",
+          "engine": "DCBE",
+          "region": "Chinese",
+          "sharedNumber": "MANN-FILTER HU 7049 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu7049z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Audi",
+          "model": "A6 (FN_/C9)",
+          "years": "2025–present",
+          "engine": "DYYA, ECRA",
+          "region": "European",
+          "sharedNumber": "MANN-FILTER HU 7049 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu7049z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Audi",
+          "model": "A5   A5 Cabriolet   Sportback (F5)",
+          "years": "2016–present",
+          "engine": "CWGD",
+          "region": "European",
+          "sharedNumber": "MANN-FILTER HU 7049 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu7049z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Audi",
+          "model": "Q5 II (FY)",
+          "years": "2016–present",
+          "engine": "CWGD",
+          "region": "European",
+          "sharedNumber": "MANN-FILTER HU 7049 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu7049z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Audi",
+          "model": "Q5 III (GUB, GUN)",
+          "years": "2025–present",
+          "engine": "DWVA, ECRA",
+          "region": "European",
+          "sharedNumber": "MANN-FILTER HU 7049 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu7049z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Audi",
+          "model": "A4 (8W, B9)",
+          "years": "2016–2019",
+          "engine": "CWGD",
+          "region": "European",
+          "sharedNumber": "MANN-FILTER HU 7049 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu7049z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Audi",
+          "model": "A5 (FU_)",
+          "years": "2026–present",
+          "engine": "DYAA, ECTA",
+          "region": "European",
+          "sharedNumber": "MANN-FILTER HU 7049 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu7049z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Audi",
+          "model": "A7 (4K)",
+          "years": "2018–present",
+          "engine": "DLZA",
+          "region": "European",
+          "sharedNumber": "MANN-FILTER HU 7049 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu7049z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Audi",
+          "model": "A8 (4N)",
+          "years": "2018–present",
+          "engine": "CZSA",
+          "region": "European",
+          "sharedNumber": "MANN-FILTER HU 7049 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu7049z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Audi",
+          "model": "Q7 (4M)",
+          "years": "2019–present",
+          "engine": "DCBD",
+          "region": "European",
+          "sharedNumber": "MANN-FILTER HU 7049 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu7049z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Audi",
+          "model": "Q7 (G8B)",
+          "years": "2026–present",
+          "engine": "FAED",
+          "region": "European",
+          "sharedNumber": "MANN-FILTER HU 7049 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu7049z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Audi",
+          "model": "Q8 (4M)",
+          "years": "2018–present",
+          "engine": "DCBD",
+          "region": "European",
+          "sharedNumber": "MANN-FILTER HU 7049 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu7049z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
         }
       ]
     },
@@ -1971,6 +2119,39 @@
       "donors": [
         {
           "brand": "Nissan",
+          "model": "Sunny / Sentra / Tiida / Qashqai (+2)",
+          "years": "2000–2026",
+          "engine": "QG16DE, HR15DE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "15208-65F0A / W 67/1",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Symmetric cross-family link with Nissan"
+        },
+        {
+          "brand": "Renault",
+          "model": "Duster / Fluence / Megane",
+          "years": "2010–2026",
+          "engine": "QG16DE, HR15DE",
+          "region": "European",
+          "sharedNumber": "15208-65F0A / W 67/1",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Symmetric cross-family link with Renault"
+        },
+        {
+          "brand": "Mitsubishi",
+          "model": "Lancer / Colt / Mirage",
+          "years": "2004–2022",
+          "engine": "4A91 / 3A92",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN W 67/1",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Cross-brand compact filter"
+        },
+        {
+          "brand": "Nissan",
           "model": "Sunny N16 / N17 / Sentra B17 / Qashqai",
           "years": "2000–2026",
           "engine": "HR15DE / HR16DE",
@@ -1990,17 +2171,6 @@
           "tier": "manufacturer_catalog",
           "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
           "notes": "Cross-family link with Renault H4M engines"
-        },
-        {
-          "brand": "Mitsubishi",
-          "model": "Lancer / Colt / Mirage",
-          "years": "2004–2022",
-          "engine": "4A91 / 3A92",
-          "region": "Japanese_Korean",
-          "sharedNumber": "MANN W 67/1",
-          "tier": "manufacturer_catalog",
-          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
-          "notes": "Cross-brand compact filter"
         }
       ]
     },
@@ -3206,6 +3376,39 @@
           "tier": "manufacturer_catalog",
           "sourceUrl": "https://www.e-sangsin.com/",
           "notes": "Shared front brake caliper"
+        },
+        {
+          "brand": "Chery",
+          "model": "Tiggo 7 / Tiggo 7 Pro / Pro Max / Tiggo 8 / 8 Pro / Pro Max",
+          "years": "2019–2026",
+          "engine": "SQRE4T15B, SQRE4T15C",
+          "region": "Chinese",
+          "sharedNumber": "SANGSIN Hi-Q SP1720",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://chery-eg.com/",
+          "notes": "Bidirectional verified match via SANGSIN Hi-Q SP1720"
+        },
+        {
+          "brand": "Jetour",
+          "model": "X70 / X70 Plus / X90 Plus / Dashing",
+          "years": "2020–2026",
+          "engine": "SQRE4T15B, SQRE4T15C",
+          "region": "Chinese",
+          "sharedNumber": "SANGSIN Hi-Q SP1720",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://chery-eg.com/",
+          "notes": "Bidirectional verified match via SANGSIN Hi-Q SP1720"
+        },
+        {
+          "brand": "OMODA",
+          "model": "C5",
+          "years": "2024–2026",
+          "engine": "SQRE4T15B, SQRE4T15C",
+          "region": "Chinese",
+          "sharedNumber": "SANGSIN Hi-Q SP1720",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://chery-eg.com/",
+          "notes": "Bidirectional verified match via SANGSIN Hi-Q SP1720"
         }
       ]
     },
@@ -3684,28 +3887,6 @@
         }
       ],
       "donors": [
-        {
-          "brand": "Hyundai",
-          "model": "All Egypt Hyundai Models",
-          "years": "2000–2026",
-          "engine": "All petrol engines",
-          "region": "Japanese_Korean",
-          "sharedNumber": "21513-23001",
-          "tier": "manufacturer_catalog",
-          "sourceUrl": "https://hyundai-egypt.com/",
-          "notes": "Universal HMG drain washer"
-        },
-        {
-          "brand": "Kia",
-          "model": "All Egypt Kia Models",
-          "years": "2004–2026",
-          "engine": "All petrol engines",
-          "region": "Japanese_Korean",
-          "sharedNumber": "21513-23001",
-          "tier": "manufacturer_catalog",
-          "sourceUrl": "https://kia.com.eg/",
-          "notes": "Universal HMG drain washer"
-        },
         {
           "brand": "Mitsubishi",
           "model": "Lancer / Outlander",
@@ -4304,6 +4485,17 @@
           "notes": "Cross-family DIN L2 battery box"
         },
         {
+          "brand": "Skoda",
+          "model": "Octavia / Superb / Karoq / Kodiaq (+1)",
+          "years": "2005–2026",
+          "engine": "All",
+          "region": "European",
+          "sharedNumber": "VARTA Silver Dynamic EFB N60 (60Ah)",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Bidirectional verified match via VARTA Silver Dynamic EFB N60 (60Ah)"
+        },
+        {
           "brand": "Chery",
           "model": "Arrizo 5 / Tiggo 7 / Jetour X70",
           "years": "2019–2026",
@@ -4313,6 +4505,83 @@
           "tier": "manufacturer_catalog",
           "sourceUrl": "https://www.varta-automotive.com/",
           "notes": "Cross-family DIN L2 battery box"
+        },
+        {
+          "brand": "Jetour",
+          "model": "X70 / X70 Plus / X90 Plus / Dashing (+1)",
+          "years": "2020–2026",
+          "engine": "All",
+          "region": "Chinese",
+          "sharedNumber": "VARTA Silver Dynamic EFB N60 (60Ah)",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Bidirectional verified match via VARTA Silver Dynamic EFB N60 (60Ah)"
+        },
+        {
+          "brand": "Geely",
+          "model": "CK / CK2 / MK / MK2 / Pandino / LC / GX2 / Emgrand 7 (+9)",
+          "years": "2006–2026",
+          "engine": "All",
+          "region": "Chinese",
+          "sharedNumber": "VARTA Silver Dynamic EFB N60 (60Ah)",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Bidirectional verified match via VARTA Silver Dynamic EFB N60 (60Ah)"
+        },
+        {
+          "brand": "Audi",
+          "model": "A3 / A4 & Q5 / Q2 / Q3 & CUPRA Formentor",
+          "years": "2005–2026",
+          "engine": "All",
+          "region": "European",
+          "sharedNumber": "VARTA Silver Dynamic EFB N60 (60Ah)",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Bidirectional verified match via VARTA Silver Dynamic EFB N60 (60Ah)"
+        },
+        {
+          "brand": "SEAT",
+          "model": "Ibiza / Leon / Arona / Ateca & Tarraco",
+          "years": "2009–2026",
+          "engine": "All",
+          "region": "European",
+          "sharedNumber": "VARTA Silver Dynamic EFB N60 (60Ah)",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Bidirectional verified match via VARTA Silver Dynamic EFB N60 (60Ah)"
+        },
+        {
+          "brand": "OMODA",
+          "model": "C5",
+          "years": "2024–2026",
+          "engine": "All",
+          "region": "Chinese",
+          "sharedNumber": "VARTA Silver Dynamic EFB N60 (60Ah)",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Bidirectional verified match via VARTA Silver Dynamic EFB N60 (60Ah)"
+        },
+        {
+          "brand": "Volkswagen",
+          "model": "Golf V / VI / Golf VII / Golf VIII / Jetta (+4)",
+          "years": "2005–2026",
+          "engine": "All",
+          "region": "European",
+          "sharedNumber": "VARTA Silver Dynamic EFB N60 (60Ah)",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Bidirectional verified match via VARTA Silver Dynamic EFB N60 (60Ah)"
+        },
+        {
+          "brand": "Chery",
+          "model": "Speranza A113 / Speranza A516 / Speranza A620 / Speranza Tiggo (+9)",
+          "years": "2006–2026",
+          "engine": "All",
+          "region": "Chinese",
+          "sharedNumber": "VARTA Silver Dynamic EFB N60 (60Ah)",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Bidirectional verified match via VARTA Silver Dynamic EFB N60 (60Ah)"
         }
       ]
     },
@@ -4606,6 +4875,3923 @@
           "tier": "manufacturer_catalog",
           "sourceUrl": "https://www.liqui-moly.com/",
           "notes": "Same Asian ILSAC GF-6A spec"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:denso-alternator-dan1517",
+      "system": "electrical",
+      "category": "alternator",
+      "photoCategory": "alternator",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Alternator (DENSO OE) — DAN1517",
+      "nameAr": "دينامو شحن (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "hyundai-accent-hci",
+        "hyundai-accent-rb",
+        "hyundai-elantra-hd",
+        "hyundai-elantra-md",
+        "hyundai-i20",
+        "hyundai-i30",
+        "hyundai-matrix",
+        "hyundai-verna",
+        "kia-carens",
+        "kia-cerato-td",
+        "kia-picanto",
+        "kia-rio"
+      ],
+      "engineCodes": [
+        "D3EA",
+        "D3FA",
+        "D4FA",
+        "D4FB"
+      ],
+      "oemNumbers": [
+        "37300-2A100",
+        "37300-2A110",
+        "37300-2A150",
+        "37300-2A500",
+        "37300-2A100",
+        "37300-2A110",
+        "37300-2A150",
+        "37300-2A500"
+      ],
+      "specs": "Official DENSO Europe part DAN1517 · OE: 37300-2A100, 37300-2A110, 37300-2A150",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DAN1517",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (14 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "ACCENT III (MC)",
+          "years": "2005–2010",
+          "engine": "D4FA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DAN1517",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DAN1517)"
+        },
+        {
+          "brand": "Kia",
+          "model": "CERATO I Hatchback (LD)",
+          "years": "2005–2006",
+          "engine": "D4FA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DAN1517",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DAN1517)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "ACCENT III Saloon (MC)",
+          "years": "2005–2010",
+          "engine": "D4FA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DAN1517",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DAN1517)"
+        },
+        {
+          "brand": "Kia",
+          "model": "CERATO I Saloon (LD)",
+          "years": "2005–2009",
+          "engine": "D4FA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DAN1517",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DAN1517)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "ACCENT IV Saloon (RB)",
+          "years": "2010–2017",
+          "engine": "D4FB",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DAN1517",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DAN1517)"
+        },
+        {
+          "brand": "Kia",
+          "model": "PICANTO I (SA)",
+          "years": "2005–2011",
+          "engine": "D3FA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DAN1517",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DAN1517)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "ELANTRA IV Saloon (HD)",
+          "years": "2005–2011",
+          "engine": "D4FB",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DAN1517",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DAN1517)"
+        },
+        {
+          "brand": "Kia",
+          "model": "RIO II (JB)",
+          "years": "2005–2011",
+          "engine": "D4FA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DAN1517",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DAN1517)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "I20 I (PB, PBT)",
+          "years": "2008–2012",
+          "engine": "D4FB",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DAN1517",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DAN1517)"
+        },
+        {
+          "brand": "Kia",
+          "model": "RIO II Saloon (JB)",
+          "years": "2008–2011",
+          "engine": "D4FA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DAN1517",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DAN1517)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "I30 (FD)",
+          "years": "2010–2011",
+          "engine": "D4FB",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DAN1517",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DAN1517)"
+        },
+        {
+          "brand": "Kia",
+          "model": "CARENS III MPV (UN)",
+          "years": "2010–2013",
+          "engine": "D4FB",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DAN1517",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DAN1517)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "I30 Estate (FD)",
+          "years": "2010–2012",
+          "engine": "D4FB",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DAN1517",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DAN1517)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "MATRIX (FC)",
+          "years": "2001–2010",
+          "engine": "D3EA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DAN1517",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DAN1517)"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:denso-alternator-dan1102",
+      "system": "electrical",
+      "category": "alternator",
+      "photoCategory": "alternator",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Alternator (DENSO OE) — DAN1102",
+      "nameAr": "دينامو شحن (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "hyundai-i10",
+        "hyundai-santa-fe",
+        "kia-sorento",
+        "kia-sportage-ql",
+        "kia-sportage-sl"
+      ],
+      "engineCodes": [
+        "D4HA",
+        "D4HB"
+      ],
+      "oemNumbers": [
+        "37300-2F200",
+        "37300-2F200"
+      ],
+      "specs": "Official DENSO Europe part DAN1102 · OE: 37300-2F200, 37300-2F200",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DAN1102",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (6 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "GRAND SANTA FÉ",
+          "years": "2013–2018",
+          "engine": "D4HB",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DAN1102",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DAN1102)"
+        },
+        {
+          "brand": "Kia",
+          "model": "CARNIVAL / GRAND CARNIVAL III (VQ)",
+          "years": "2010–2015",
+          "engine": "D4HB",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DAN1102",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DAN1102)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "SANTA FÉ II (CM)",
+          "years": "2009–2012",
+          "engine": "D4HB",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DAN1102",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DAN1102)"
+        },
+        {
+          "brand": "Kia",
+          "model": "SPORTAGE III (SL)",
+          "years": "2010–2015",
+          "engine": "D4HA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DAN1102",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DAN1102)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "SANTA FÉ III (DM, DMA)",
+          "years": "2012–2018",
+          "engine": "D4HA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DAN1102",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DAN1102)"
+        },
+        {
+          "brand": "Kia",
+          "model": "SORENTO II (XM)",
+          "years": "2009–2015",
+          "engine": "D4HB",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DAN1102",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DAN1102)"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:denso-alternator-dan1515",
+      "system": "electrical",
+      "category": "alternator",
+      "photoCategory": "alternator",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Alternator (DENSO OE) — DAN1515",
+      "nameAr": "دينامو شحن (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "hyundai-sonata",
+        "kia-sportage-ql",
+        "kia-sportage-sl"
+      ],
+      "engineCodes": [
+        "G4KD",
+        "G4KE"
+      ],
+      "oemNumbers": [
+        "37300-2G150",
+        "37300-2G400"
+      ],
+      "specs": "Official DENSO Europe part DAN1515 · OE: 37300-2G150, 37300-2G400",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DAN1515",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (2 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "SONATA VI (YF)",
+          "years": "2010–2015",
+          "engine": "G4KE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DAN1515",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DAN1515)"
+        },
+        {
+          "brand": "Kia",
+          "model": "SPORTAGE III (SL)",
+          "years": "2010–2015",
+          "engine": "G4KD",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DAN1515",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DAN1515)"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:denso-radiator-drm43023",
+      "system": "cooling_ac",
+      "category": "radiator",
+      "photoCategory": "radiator",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Cooling Radiator (DENSO OE) — DRM43023",
+      "nameAr": "ردياتير تبريد (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "hyundai-elantra-ad",
+        "hyundai-elantra-cn7",
+        "hyundai-elantra-hd",
+        "hyundai-elantra-md",
+        "hyundai-i30"
+      ],
+      "engineCodes": [
+        "G3LC",
+        "G3LC, G3LE",
+        "G4FJ"
+      ],
+      "oemNumbers": [
+        "25310F3300",
+        "25310G4300"
+      ],
+      "specs": "Official DENSO Europe part DRM43023 · OE: 25310F3300, 25310G4300",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DRM43023",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (6 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "ELANTRA VI Saloon (AD, ADA)",
+          "years": "2016–2020",
+          "engine": "G4FJ",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DRM43023",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DRM43023)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "I30 (PDE, PD, PDEN)",
+          "years": "2016–2025",
+          "engine": "G3LC, G3LE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DRM43023",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DRM43023)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "I30 Estate (PDE)",
+          "years": "2017–2025",
+          "engine": "G3LC, G3LE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DRM43023",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DRM43023)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "I30 FASTBACK (PDE, PDEN)",
+          "years": "2017–2025",
+          "engine": "G3LC, G3LE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DRM43023",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DRM43023)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "I30 Hatchback Van (PDE)",
+          "years": "2016–2025",
+          "engine": "G3LC",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DRM43023",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DRM43023)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "I30 Kombi Van (PDE)",
+          "years": "2017–2025",
+          "engine": "G3LC",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DRM43023",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DRM43023)"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:denso-radiator-drm41017",
+      "system": "cooling_ac",
+      "category": "radiator",
+      "photoCategory": "radiator",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Cooling Radiator (DENSO OE) — DRM41017",
+      "nameAr": "ردياتير تبريد (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "hyundai-accent-hci",
+        "hyundai-accent-rb",
+        "hyundai-i20",
+        "hyundai-verna",
+        "kia-rio"
+      ],
+      "engineCodes": [
+        "G4AG",
+        "G4FA",
+        "G4FC",
+        "G4LA",
+        "G4LC"
+      ],
+      "oemNumbers": [
+        "253101R000",
+        "253101R010",
+        "253104L000"
+      ],
+      "specs": "Official DENSO Europe part DRM41017 · OE: 253101R000, 253101R010, 253104L000",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DRM41017",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (4 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "ACCENT IV (RB)",
+          "years": "2010–2018",
+          "engine": "G4FA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DRM41017",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DRM41017)"
+        },
+        {
+          "brand": "Kia",
+          "model": "RIO III (UB)",
+          "years": "2011–2017",
+          "engine": "G4LA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DRM41017",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DRM41017)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "ACCENT IV Saloon (RB)",
+          "years": "2010–2025",
+          "engine": "G4LC",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DRM41017",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DRM41017)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "I20 I (PB, PBT)",
+          "years": "2008–2014",
+          "engine": "G4AG",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DRM41017",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DRM41017)"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:denso-radiator-drm41031",
+      "system": "cooling_ac",
+      "category": "radiator",
+      "photoCategory": "radiator",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Cooling Radiator (DENSO OE) — DRM41031",
+      "nameAr": "ردياتير تبريد (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "hyundai-tucson-nx4",
+        "hyundai-tucson-tl",
+        "kia-sportage-nq5",
+        "kia-sportage-ql",
+        "kia-sportage-sl"
+      ],
+      "engineCodes": [
+        "D4FD",
+        "D4FE",
+        "D4HA",
+        "G4FJ"
+      ],
+      "oemNumbers": [
+        "25310D7000",
+        "25310D7050"
+      ],
+      "specs": "Official DENSO Europe part DRM41031 · OE: 25310D7000, 25310D7050",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DRM41031",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (3 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "TUCSON (TL, TLE)",
+          "years": "2015–2020",
+          "engine": "D4HA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DRM41031",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DRM41031)"
+        },
+        {
+          "brand": "Kia",
+          "model": "SPORTAGE IV (QL, QLE)",
+          "years": "2015–2022",
+          "engine": "G4FJ",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DRM41031",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DRM41031)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "TUCSON SUV Van (TLE)",
+          "years": "2018–2020",
+          "engine": "D4FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DRM41031",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DRM41031)"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:denso-oxygen_sensor-dox0150",
+      "system": "fuel_exhaust",
+      "category": "oxygen_sensor",
+      "photoCategory": "oxygen_sensor",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Oxygen / Lambda Sensor (DENSO OE) — DOX-0150",
+      "nameAr": "حساس شكمان / أكسجين (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "hyundai-accent-hci",
+        "hyundai-accent-rb",
+        "hyundai-elantra-hd",
+        "hyundai-elantra-md",
+        "hyundai-i10",
+        "hyundai-i20",
+        "hyundai-i30",
+        "hyundai-matrix",
+        "hyundai-verna",
+        "kia-carens",
+        "kia-cerato-td",
+        "kia-cerato-yd",
+        "kia-picanto",
+        "kia-rio",
+        "kia-sportage-ql",
+        "kia-sportage-sl"
+      ],
+      "engineCodes": [
+        "B3LA",
+        "G3LA",
+        "G3LC, G3LE",
+        "G4BB, G4GB",
+        "G4EA",
+        "G4EB"
+      ],
+      "oemNumbers": [
+        "46760863",
+        "46764207",
+        "46786048",
+        "46805749",
+        "55203922",
+        "55224324",
+        "021906262C",
+        "022906262AB"
+      ],
+      "specs": "Official DENSO Europe part DOX-0150 · OE: 46760863, 46764207, 46786048",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (18 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "ACCENT II (LC)",
+          "years": "2000–2005",
+          "engine": "G4EA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0150)"
+        },
+        {
+          "brand": "Kia",
+          "model": "CERATO I Hatchback (LD)",
+          "years": "2004–2007",
+          "engine": "G4ED",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0150)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA (_E12_)",
+          "years": "2001–2007",
+          "engine": "4ZZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0150)"
+        },
+        {
+          "brand": "Volkswagen",
+          "model": "GOLF IV (1J1)",
+          "years": "1999–2005",
+          "engine": "AQP, AUE, BDE",
+          "region": "European",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0150)"
+        },
+        {
+          "brand": "Skoda",
+          "model": "OCTAVIA I (1U2)",
+          "years": "1997–2010",
+          "engine": "AGU, ARX, ARZ, AUM",
+          "region": "European",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0150)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "Juke / Qashqai",
+          "years": "2008–2026",
+          "engine": "F4R 400, F4R 402, F4R 41, F4R 402, F4R 403",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Bidirectional verified match via DENSO DOX-0150"
+        },
+        {
+          "brand": "Renault",
+          "model": "Duster / Fluence / Kadjar / Logan (+2)",
+          "years": "2009–2026",
+          "engine": "F4R 400, F4R 402, F4R 41, F4R 402, F4R 403",
+          "region": "European",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Bidirectional verified match via DENSO DOX-0150"
+        },
+        {
+          "brand": "Geely",
+          "model": "CK / CK2",
+          "years": "2006–2014",
+          "engine": "5A-FE, MR479QA, MR481QA",
+          "region": "Chinese",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Bidirectional verified match via DENSO DOX-0150"
+        },
+        {
+          "brand": "MG",
+          "model": "ZS",
+          "years": "2001–2005",
+          "engine": "25 K4F",
+          "region": "Chinese",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0150)"
+        },
+        {
+          "brand": "Audi",
+          "model": "A3 (8L1)",
+          "years": "1998–2003",
+          "engine": "AJQ, ARY",
+          "region": "European",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0150)"
+        },
+        {
+          "brand": "SEAT",
+          "model": "IBIZA II (6K1)",
+          "years": "2000–2002",
+          "engine": "AQX, AYP",
+          "region": "European",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0150)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "ACCENT II Saloon (LC)",
+          "years": "2000–2005",
+          "engine": "G4EB",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0150)"
+        },
+        {
+          "brand": "Kia",
+          "model": "CERATO I Saloon (LD)",
+          "years": "2004–2009",
+          "engine": "G4ED",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0150)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Estate (_E12_)",
+          "years": "2002–2007",
+          "engine": "4ZZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0150)"
+        },
+        {
+          "brand": "Volkswagen",
+          "model": "GOLF IV Cabriolet (1E7)",
+          "years": "1998–2002",
+          "engine": "ABA, AGG, AKR, ATU, AWF, AWG",
+          "region": "European",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0150)"
+        },
+        {
+          "brand": "Skoda",
+          "model": "OCTAVIA I Combi (1U5)",
+          "years": "1998–2010",
+          "engine": "AGU, ARX, ARZ, AUM",
+          "region": "European",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0150)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "JUKE (F15)",
+          "years": "2014–2019",
+          "engine": "HRA2DDT",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0150)"
+        },
+        {
+          "brand": "Renault",
+          "model": "LOGAN/STEPWAY II (L8_)",
+          "years": "2014–2025",
+          "engine": "K7M 812",
+          "region": "European",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0150)"
+        },
+        {
+          "brand": "Geely",
+          "model": "CK",
+          "years": "2005–2025",
+          "engine": "5A-FE, MR479QA",
+          "region": "Chinese",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0150)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "QASHQAI II (J11, J11_)",
+          "years": "2013–2018",
+          "engine": "HRA2DDT",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0150)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE CC (EZ0/1_)",
+          "years": "2010–2015",
+          "engine": "K4M 858",
+          "region": "European",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0150)"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:denso-oxygen_sensor-dox2064",
+      "system": "fuel_exhaust",
+      "category": "oxygen_sensor",
+      "photoCategory": "oxygen_sensor",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Oxygen / Lambda Sensor (DENSO OE) — DOX-2064",
+      "nameAr": "حساس شكمان / أكسجين (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "hyundai-i10",
+        "hyundai-santa-fe",
+        "hyundai-sonata",
+        "kia-picanto"
+      ],
+      "engineCodes": [
+        "G4BP",
+        "G4HE",
+        "G4HG",
+        "G4JP",
+        "G4JS"
+      ],
+      "oemNumbers": [
+        "3921002610",
+        "3921002620",
+        "3921002640",
+        "3921002910",
+        "3921033340",
+        "3921038015",
+        "3921038225",
+        "3921002610"
+      ],
+      "specs": "Official DENSO Europe part DOX-2064 · OE: 3921002610, 3921002620, 3921002640",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DOX-2064",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (4 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "I10 I (PA)",
+          "years": "2008–2013",
+          "engine": "G4HG",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-2064",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-2064)"
+        },
+        {
+          "brand": "Kia",
+          "model": "PICANTO I (SA)",
+          "years": "2004–2011",
+          "engine": "G4HG",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-2064",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-2064)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "SANTA FÉ I (SM)",
+          "years": "2001–2006",
+          "engine": "G4JS",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-2064",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-2064)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "SONATA IV (EF)",
+          "years": "1998–2001",
+          "engine": "G4BS",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-2064",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-2064)"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:denso-condenser-dcn41024",
+      "system": "cooling_ac",
+      "category": "condenser",
+      "photoCategory": "condenser",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "A/C Condenser (DENSO OE) — DCN41024",
+      "nameAr": "مكثف / سربنتينة تكييف (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "hyundai-elantra-ad",
+        "hyundai-elantra-cn7",
+        "hyundai-elantra-hd",
+        "hyundai-elantra-md",
+        "hyundai-i30"
+      ],
+      "engineCodes": [
+        "D4FB",
+        "G4FJ",
+        "G4LD"
+      ],
+      "oemNumbers": [
+        "97606F2200"
+      ],
+      "specs": "Official DENSO Europe part DCN41024 · OE: 97606F2200",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DCN41024",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (6 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "ELANTRA VI Saloon (AD, ADA)",
+          "years": "2016–2020",
+          "engine": "G4FJ",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DCN41024",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCN41024)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "I30 (PDE, PD, PDEN)",
+          "years": "2016–2025",
+          "engine": "D4FB",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DCN41024",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCN41024)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "I30 Estate (PDE)",
+          "years": "2017–2020",
+          "engine": "G4LD",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DCN41024",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCN41024)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "I30 FASTBACK (PDE, PDEN)",
+          "years": "2017–2025",
+          "engine": "G4LD",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DCN41024",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCN41024)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "I30 Hatchback Van (PDE)",
+          "years": "2016–2020",
+          "engine": "G4LD",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DCN41024",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCN41024)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "I30 Kombi Van (PDE)",
+          "years": "2017–2020",
+          "engine": "G4LD",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DCN41024",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCN41024)"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:denso-condenser-dcn41011",
+      "system": "cooling_ac",
+      "category": "condenser",
+      "photoCategory": "condenser",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "A/C Condenser (DENSO OE) — DCN41011",
+      "nameAr": "مكثف / سربنتينة تكييف (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "hyundai-accent-hci",
+        "hyundai-accent-rb",
+        "hyundai-i20",
+        "hyundai-verna",
+        "kia-rio"
+      ],
+      "engineCodes": [
+        "G4FA",
+        "G4FC",
+        "G4LA",
+        "G4LC"
+      ],
+      "oemNumbers": [
+        "976061R000"
+      ],
+      "specs": "Official DENSO Europe part DCN41011 · OE: 976061R000",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DCN41011",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (4 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "ACCENT IV (RB)",
+          "years": "2010–2017",
+          "engine": "G4FC",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DCN41011",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCN41011)"
+        },
+        {
+          "brand": "Kia",
+          "model": "RIO III (UB)",
+          "years": "2011–2017",
+          "engine": "G4LA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DCN41011",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCN41011)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "ACCENT IV Saloon (RB)",
+          "years": "2010–2025",
+          "engine": "G4LC",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DCN41011",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCN41011)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "I20 I (PB, PBT)",
+          "years": "2008–2015",
+          "engine": "G4FA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DCN41011",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCN41011)"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:denso-condenser-dcn41018",
+      "system": "cooling_ac",
+      "category": "condenser",
+      "photoCategory": "condenser",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "A/C Condenser (DENSO OE) — DCN41018",
+      "nameAr": "مكثف / سربنتينة تكييف (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "hyundai-tucson-nx4",
+        "hyundai-tucson-tl",
+        "kia-sportage-nq5",
+        "kia-sportage-ql",
+        "kia-sportage-sl"
+      ],
+      "engineCodes": [
+        "D4FD",
+        "D4FE",
+        "D4HA",
+        "G4FD",
+        "G4FJ"
+      ],
+      "oemNumbers": [
+        "97606D3710",
+        "97606D7000",
+        "97606D7050"
+      ],
+      "specs": "Official DENSO Europe part DCN41018 · OE: 97606D3710, 97606D7000, 97606D7050",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DCN41018",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (3 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "TUCSON (TL, TLE)",
+          "years": "2015–2020",
+          "engine": "D4HA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DCN41018",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCN41018)"
+        },
+        {
+          "brand": "Kia",
+          "model": "SPORTAGE IV (QL, QLE)",
+          "years": "2015–2022",
+          "engine": "G4FJ",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DCN41018",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCN41018)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "TUCSON SUV Van (TLE)",
+          "years": "2018–2020",
+          "engine": "D4FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DCN41018",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCN41018)"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:denso-ignition_coil-dic0211",
+      "system": "ignition",
+      "category": "ignition_coil",
+      "photoCategory": "ignition_coil",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Ignition Coil (DENSO OE) — DIC-0211",
+      "nameAr": "موبينة إشعال (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "hyundai-accent-hci",
+        "hyundai-accent-rb",
+        "hyundai-creta",
+        "hyundai-elantra-ad",
+        "hyundai-elantra-cn7",
+        "hyundai-elantra-hd",
+        "hyundai-elantra-md",
+        "hyundai-i20",
+        "hyundai-i30",
+        "hyundai-verna",
+        "kia-carens",
+        "kia-cerato-bd",
+        "kia-cerato-td",
+        "kia-cerato-yd",
+        "kia-rio",
+        "kia-seltos",
+        "kia-xceed"
+      ],
+      "engineCodes": [
+        "G4ED",
+        "G4FA",
+        "G4FC",
+        "G4FC, G4FG",
+        "G4FD",
+        "G4FG"
+      ],
+      "oemNumbers": [
+        "27301-2B010",
+        "27301-2B010"
+      ],
+      "specs": "Official DENSO Europe part DIC-0211 · OE: 27301-2B010, 27301-2B010",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DIC-0211",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (18 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "ACCENT IV (RB)",
+          "years": "2010–2017",
+          "engine": "G4FC",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0211",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0211)"
+        },
+        {
+          "brand": "Kia",
+          "model": "CERATO I Hatchback (LD)",
+          "years": "2006–2009",
+          "engine": "G4FC",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0211",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0211)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "ACCENT IV Saloon (RB)",
+          "years": "2010–2017",
+          "engine": "G4FA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0211",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0211)"
+        },
+        {
+          "brand": "Kia",
+          "model": "CERATO I Saloon (LD)",
+          "years": "2004–2009",
+          "engine": "G4ED",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0211",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0211)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "ELANTRA V Saloon (MD, UD)",
+          "years": "2011–2015",
+          "engine": "G4FG",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0211",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0211)"
+        },
+        {
+          "brand": "Kia",
+          "model": "CERATO II Saloon (TD)",
+          "years": "2009–2013",
+          "engine": "G4FC",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0211",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0211)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "ELANTRA VI Saloon (AD, ADA)",
+          "years": "2016–2020",
+          "engine": "G4FG",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0211",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0211)"
+        },
+        {
+          "brand": "Kia",
+          "model": "CERATO III Saloon (YD)",
+          "years": "2016–2018",
+          "engine": "G4FC",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0211",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0211)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "CRETA",
+          "years": "2016–2021",
+          "engine": "G4FG",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0211",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0211)"
+        },
+        {
+          "brand": "Kia",
+          "model": "CERATO IV Saloon (BD, BDM)",
+          "years": "2018–2025",
+          "engine": "G4FG",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0211",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0211)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "CRETA (SU2_)",
+          "years": "2021–2025",
+          "engine": "G4FG",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0211",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0211)"
+        },
+        {
+          "brand": "Kia",
+          "model": "CERATO KOUP II (TD)",
+          "years": "2010–2013",
+          "engine": "G4FC",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0211",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0211)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "I20 I (PB, PBT)",
+          "years": "2008–2012",
+          "engine": "G4FA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0211",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0211)"
+        },
+        {
+          "brand": "Kia",
+          "model": "RIO III (UB)",
+          "years": "2011–2017",
+          "engine": "G4FA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0211",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0211)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "I30 (FD)",
+          "years": "2009–2011",
+          "engine": "G4FA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0211",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0211)"
+        },
+        {
+          "brand": "Kia",
+          "model": "RIO III Hatchback Van (UB)",
+          "years": "2015–2025",
+          "engine": "G4FA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0211",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0211)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "I30 (GD)",
+          "years": "2014–2025",
+          "engine": "G4FC",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0211",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0211)"
+        },
+        {
+          "brand": "Kia",
+          "model": "RIO III Saloon (UB)",
+          "years": "2012–2017",
+          "engine": "G4FC",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0211",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0211)"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:denso-ignition_coil-dic0208",
+      "system": "ignition",
+      "category": "ignition_coil",
+      "photoCategory": "ignition_coil",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Ignition Coil (DENSO OE) — DIC-0208",
+      "nameAr": "موبينة إشعال (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "hyundai-creta",
+        "hyundai-elantra-ad",
+        "hyundai-elantra-cn7",
+        "hyundai-elantra-hd",
+        "hyundai-elantra-md",
+        "hyundai-sonata",
+        "hyundai-tucson-nx4",
+        "hyundai-tucson-tl",
+        "kia-carens",
+        "kia-cerato-bd",
+        "kia-cerato-td",
+        "kia-cerato-yd",
+        "kia-sportage-nq5",
+        "kia-sportage-ql",
+        "kia-sportage-sl"
+      ],
+      "engineCodes": [
+        "G4KD",
+        "G4NA",
+        "G4NA, G4NH",
+        "G4NB",
+        "G4NC"
+      ],
+      "oemNumbers": [
+        "27300-2E000",
+        "27300-2E000"
+      ],
+      "specs": "Official DENSO Europe part DIC-0208 · OE: 27300-2E000, 27300-2E000",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DIC-0208",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (11 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "ELANTRA V Saloon (MD, UD)",
+          "years": "2010–2016",
+          "engine": "G4NB",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0208",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0208)"
+        },
+        {
+          "brand": "Kia",
+          "model": "CERATO III Saloon (YD)",
+          "years": "2016–2018",
+          "engine": "G4NA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0208",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0208)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "ELANTRA VI Saloon (AD, ADA)",
+          "years": "2015–2020",
+          "engine": "G4NA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0208",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0208)"
+        },
+        {
+          "brand": "Kia",
+          "model": "CERATO IV Saloon (BD, BDM)",
+          "years": "2018–2025",
+          "engine": "G4NA, G4NH",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0208",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0208)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "TUCSON (TL, TLE)",
+          "years": "2015–2020",
+          "engine": "G4NA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0208",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0208)"
+        },
+        {
+          "brand": "Kia",
+          "model": "CERATO KOUP III (YD)",
+          "years": "2014–2025",
+          "engine": "G4NC",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0208",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0208)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "CRETA",
+          "years": "2016–2021",
+          "engine": "G4NA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0208",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0208)"
+        },
+        {
+          "brand": "Kia",
+          "model": "SPORTAGE III (SL)",
+          "years": "2014–2015",
+          "engine": "G4NC",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0208",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0208)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "SONATA VII (LF)",
+          "years": "2014–2019",
+          "engine": "G4NA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0208",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0208)"
+        },
+        {
+          "brand": "Kia",
+          "model": "SPORTAGE IV (QL, QLE)",
+          "years": "2015–2022",
+          "engine": "G4NA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0208",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0208)"
+        },
+        {
+          "brand": "Kia",
+          "model": "CARENS IV",
+          "years": "2013–2016",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0208",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0208)"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:denso-ignition_coil-dic0209",
+      "system": "ignition",
+      "category": "ignition_coil",
+      "photoCategory": "ignition_coil",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Ignition Coil (DENSO OE) — DIC-0209",
+      "nameAr": "موبينة إشعال (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "hyundai-i10",
+        "kia-picanto"
+      ],
+      "engineCodes": [
+        "B3LA",
+        "G3LA",
+        "G3LA, G3LD"
+      ],
+      "oemNumbers": [
+        "27301-04000",
+        "27301-04000"
+      ],
+      "specs": "Official DENSO Europe part DIC-0209 · OE: 27301-04000, 27301-04000",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DIC-0209",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (4 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "I10 I (PA)",
+          "years": "2011–2013",
+          "engine": "G3LA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0209",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0209)"
+        },
+        {
+          "brand": "Kia",
+          "model": "PICANTO II (TA)",
+          "years": "2011–2017",
+          "engine": "G3LA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0209",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0209)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "I10 II (BA, IA)",
+          "years": "2013–2019",
+          "engine": "G3LA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0209",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0209)"
+        },
+        {
+          "brand": "Kia",
+          "model": "PICANTO III (JA)",
+          "years": "2017–2025",
+          "engine": "G3LA, G3LD",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0209",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DIC-0209)"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:denso-thermostat-dtm82726",
+      "system": "cooling_ac",
+      "category": "thermostat",
+      "photoCategory": "thermostat",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Coolant Thermostat (DENSO OE) — DTM82726",
+      "nameAr": "ثرموستات مياه (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "hyundai-accent-hci",
+        "hyundai-accent-rb",
+        "hyundai-creta",
+        "hyundai-elantra-ad",
+        "hyundai-elantra-hd",
+        "hyundai-elantra-md",
+        "hyundai-i10",
+        "hyundai-i20",
+        "hyundai-i30",
+        "hyundai-tucson-nx4",
+        "hyundai-tucson-tl",
+        "hyundai-verna",
+        "kia-carens",
+        "kia-cerato-bd",
+        "kia-cerato-td",
+        "kia-cerato-yd",
+        "kia-picanto",
+        "kia-rio",
+        "kia-sorento",
+        "kia-sportage-nq5",
+        "kia-sportage-ql",
+        "kia-sportage-sl",
+        "kia-xceed"
+      ],
+      "engineCodes": [
+        "B3LA",
+        "G3LA",
+        "G3LA, G3LD",
+        "G3LC",
+        "G3LC, G3LE",
+        "G4FA"
+      ],
+      "oemNumbers": [
+        "212007668R",
+        "255002B000",
+        "255002B001",
+        "255002B400",
+        "2550038400"
+      ],
+      "specs": "Official DENSO Europe part DTM82726 · OE: 212007668R, 255002B000, 255002B001",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DTM82726",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (18 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "ACCENT IV (RB)",
+          "years": "2010–2018",
+          "engine": "G4FA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82726",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82726)"
+        },
+        {
+          "brand": "Kia",
+          "model": "CERATO I Saloon (LD)",
+          "years": "2006–2009",
+          "engine": "G4FC",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82726",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82726)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "ACCENT IV Saloon (RB)",
+          "years": "2010–2025",
+          "engine": "G4LC",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82726",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82726)"
+        },
+        {
+          "brand": "Kia",
+          "model": "CERATO II Saloon (TD)",
+          "years": "2009–2013",
+          "engine": "G4FC",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82726",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82726)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "ELANTRA IV Saloon (HD)",
+          "years": "2006–2011",
+          "engine": "G4FC",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82726",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82726)"
+        },
+        {
+          "brand": "Kia",
+          "model": "CERATO III Saloon (YD)",
+          "years": "2013–2017",
+          "engine": "G4FG",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82726",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82726)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "ELANTRA V Saloon (MD, UD)",
+          "years": "2011–2015",
+          "engine": "G4FG",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82726",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82726)"
+        },
+        {
+          "brand": "Kia",
+          "model": "CERATO KOUP II (TD)",
+          "years": "2013–2014",
+          "engine": "G4FJ",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82726",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82726)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "I10 I (PA)",
+          "years": "2008–2011",
+          "engine": "G4LA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82726",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82726)"
+        },
+        {
+          "brand": "Kia",
+          "model": "PICANTO II (TA)",
+          "years": "2011–2017",
+          "engine": "G3LA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82726",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82726)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "I10 II (BA, IA)",
+          "years": "2013–2019",
+          "engine": "G3LA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82726",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82726)"
+        },
+        {
+          "brand": "Kia",
+          "model": "PICANTO III (JA)",
+          "years": "2017–2025",
+          "engine": "G3LA, G3LD",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82726",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82726)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "TUCSON (TL, TLE)",
+          "years": "2015–2020",
+          "engine": "G4FJ",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82726",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82726)"
+        },
+        {
+          "brand": "Kia",
+          "model": "RIO III (UB)",
+          "years": "2011–2017",
+          "engine": "G4LA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82726",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82726)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "CRETA",
+          "years": "2016–2021",
+          "engine": "G4FG",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82726",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82726)"
+        },
+        {
+          "brand": "Kia",
+          "model": "RIO III Saloon (UB)",
+          "years": "2012–2017",
+          "engine": "G4FC",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82726",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82726)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "I20 ACTIVE (IB, GB)",
+          "years": "2015–2018",
+          "engine": "G3LC",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82726",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82726)"
+        },
+        {
+          "brand": "Kia",
+          "model": "RIO IV (YB, SC, FB)",
+          "years": "2017–2025",
+          "engine": "G4LA, G4LB",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82726",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82726)"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:denso-thermostat-dtm91702",
+      "system": "cooling_ac",
+      "category": "thermostat",
+      "photoCategory": "thermostat",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Coolant Thermostat (DENSO OE) — DTM91702",
+      "nameAr": "ثرموستات مياه (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "hyundai-accent-hci",
+        "hyundai-accent-rb",
+        "hyundai-elantra-ad",
+        "hyundai-elantra-cn7",
+        "hyundai-elantra-hd",
+        "hyundai-elantra-md",
+        "hyundai-i20",
+        "hyundai-i30",
+        "hyundai-tucson-nx4",
+        "hyundai-tucson-tl",
+        "hyundai-verna",
+        "kia-carens",
+        "kia-rio",
+        "kia-sportage-nq5",
+        "kia-sportage-ql",
+        "kia-sportage-sl",
+        "kia-xceed"
+      ],
+      "engineCodes": [
+        "D3FA",
+        "D4FB",
+        "D4FC",
+        "D4FD",
+        "D4FE"
+      ],
+      "oemNumbers": [
+        "255002A100",
+        "256102A720",
+        "256102A760",
+        "52028186AC"
+      ],
+      "specs": "Official DENSO Europe part DTM91702 · OE: 255002A100, 256102A720, 256102A760",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DTM91702",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (18 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "ACCENT IV Saloon (RB)",
+          "years": "2011–2017",
+          "engine": "D4FB",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM91702",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM91702)"
+        },
+        {
+          "brand": "Kia",
+          "model": "RIO III (UB)",
+          "years": "2011–2017",
+          "engine": "D3FA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM91702",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM91702)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "ELANTRA V Saloon (MD, UD)",
+          "years": "2011–2015",
+          "engine": "D4FB",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM91702",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM91702)"
+        },
+        {
+          "brand": "Kia",
+          "model": "RIO III Hatchback Van (UB)",
+          "years": "2011–2025",
+          "engine": "D3FA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM91702",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM91702)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "ELANTRA VI Saloon (AD, ADA)",
+          "years": "2016–2020",
+          "engine": "D4FB",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM91702",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM91702)"
+        },
+        {
+          "brand": "Kia",
+          "model": "RIO IV (YB, SC, FB)",
+          "years": "2017–2025",
+          "engine": "D4FC",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM91702",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM91702)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "TUCSON (NX4E, NX4A)",
+          "years": "2020–2025",
+          "engine": "D4FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM91702",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM91702)"
+        },
+        {
+          "brand": "Kia",
+          "model": "SPORTAGE III (SL)",
+          "years": "2010–2015",
+          "engine": "D4FD",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM91702",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM91702)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "TUCSON (TL, TLE)",
+          "years": "2015–2020",
+          "engine": "D4FD",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM91702",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM91702)"
+        },
+        {
+          "brand": "Kia",
+          "model": "SPORTAGE IV (QL, QLE)",
+          "years": "2015–2022",
+          "engine": "D4FD",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM91702",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM91702)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "TUCSON SUV Van (TLE)",
+          "years": "2018–2020",
+          "engine": "D4FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM91702",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM91702)"
+        },
+        {
+          "brand": "Kia",
+          "model": "SPORTAGE IV VAN (QL, QLE)",
+          "years": "2019–2025",
+          "engine": "D4FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM91702",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM91702)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "I20 ACTIVE (IB, GB)",
+          "years": "2015–2018",
+          "engine": "D4FC",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM91702",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM91702)"
+        },
+        {
+          "brand": "Kia",
+          "model": "CARENS III MPV (UN)",
+          "years": "2010–2013",
+          "engine": "D4FB",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM91702",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM91702)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "I20 I (PB, PBT)",
+          "years": "2008–2012",
+          "engine": "D4FB",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM91702",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM91702)"
+        },
+        {
+          "brand": "Kia",
+          "model": "CARENS IV",
+          "years": "2015–2018",
+          "engine": "D4FD",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM91702",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM91702)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "I20 II (GB, IB)",
+          "years": "2014–2018",
+          "engine": "D3FA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM91702",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM91702)"
+        },
+        {
+          "brand": "Kia",
+          "model": "CARENS IV Van (A4)",
+          "years": "2015–2016",
+          "engine": "D4FD",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM91702",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM91702)"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:denso-thermostat-dtm82373",
+      "system": "cooling_ac",
+      "category": "thermostat",
+      "photoCategory": "thermostat",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Coolant Thermostat (DENSO OE) — DTM82373",
+      "nameAr": "ثرموستات مياه (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "hyundai-accent-rb",
+        "hyundai-elantra-hd",
+        "hyundai-i30",
+        "hyundai-matrix",
+        "hyundai-santa-fe",
+        "hyundai-sonata",
+        "hyundai-verna",
+        "kia-carens",
+        "kia-cerato-td",
+        "kia-rio",
+        "kia-sorento",
+        "kia-sportage-ql",
+        "kia-sportage-sl"
+      ],
+      "engineCodes": [
+        "D4CB",
+        "D4EA",
+        "D4EB",
+        "D4FA",
+        "D4FB",
+        "D4HB"
+      ],
+      "oemNumbers": [
+        "1953232",
+        "1956976",
+        "125915171",
+        "125999152",
+        "1N0015171",
+        "3164602401",
+        "3164602402",
+        "MD997223"
+      ],
+      "specs": "Official DENSO Europe part DTM82373 · OE: 1953232, 1956976, 125915171",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DTM82373",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (18 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "ACCENT II (LC)",
+          "years": "2000–2003",
+          "engine": "G4EC-G",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82373",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82373)"
+        },
+        {
+          "brand": "Kia",
+          "model": "CERATO I Hatchback (LD)",
+          "years": "2004–2007",
+          "engine": "G4ED",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82373",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82373)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "CAMRY Saloon (_V1_)",
+          "years": "1983–1986",
+          "engine": "2S-EL",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82373",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82373)"
+        },
+        {
+          "brand": "Volkswagen",
+          "model": "GOLF II (19E, 1G1)",
+          "years": "1986–1992",
+          "engine": "PN",
+          "region": "European",
+          "sharedNumber": "DENSO DTM82373",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82373)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "SUNNY (140Y, 150Y)",
+          "years": "1970–1982",
+          "engine": "A14",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82373",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82373)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "ACCENT II Saloon (LC)",
+          "years": "2002–2005",
+          "engine": "G4ED",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82373",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82373)"
+        },
+        {
+          "brand": "Kia",
+          "model": "CERATO I Saloon (LD)",
+          "years": "2004–2009",
+          "engine": "G4ED",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82373",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82373)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA (_E9_)",
+          "years": "1987–1992",
+          "engine": "4A-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82373",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82373)"
+        },
+        {
+          "brand": "Volkswagen",
+          "model": "JETTA II (19E, 1G2, 165)",
+          "years": "1986–1991",
+          "engine": "PN",
+          "region": "European",
+          "sharedNumber": "DENSO DTM82373",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82373)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "SUNNY I (B11)",
+          "years": "1982–1986",
+          "engine": "E15S",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82373",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82373)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "ACCENT III (MC)",
+          "years": "2005–2010",
+          "engine": "G4EE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82373",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82373)"
+        },
+        {
+          "brand": "Kia",
+          "model": "RIO II (JB)",
+          "years": "2005–2011",
+          "engine": "G4EE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82373",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82373)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Compact (_E9_)",
+          "years": "1989–1992",
+          "engine": "4A-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82373",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82373)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "SUNNY I Coupe (B11)",
+          "years": "1982–1986",
+          "engine": "E15S",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82373",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82373)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "ACCENT III Saloon (MC)",
+          "years": "2005–2010",
+          "engine": "G4EE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82373",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82373)"
+        },
+        {
+          "brand": "Kia",
+          "model": "RIO II Saloon (JB)",
+          "years": "2005–2011",
+          "engine": "G4EE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82373",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82373)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA FX Compact (E8B)",
+          "years": "1985–1987",
+          "engine": "1C-L",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82373",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82373)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "SUNNY I Traveller (B11)",
+          "years": "1982–1986",
+          "engine": "E15S",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DTM82373",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DTM82373)"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:denso-ac_compressor-dcp41009",
+      "system": "cooling_ac",
+      "category": "ac_compressor",
+      "photoCategory": "ac_compressor",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "A/C Compressor (DENSO OE) — DCP41009",
+      "nameAr": "كمبروسر تكييف (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "hyundai-elantra-hd",
+        "hyundai-matrix",
+        "kia-sportage-ql",
+        "kia-sportage-sl"
+      ],
+      "engineCodes": [
+        "D4EA",
+        "D4HA",
+        "G4BB, G4GB",
+        "G4GB",
+        "G4GC",
+        "G4GC-G"
+      ],
+      "oemNumbers": [
+        "9770120100",
+        "977012C100",
+        "977012D100"
+      ],
+      "specs": "Official DENSO Europe part DCP41009 · OE: 9770120100, 977012C100, 977012D100",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DCP41009",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (7 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "ELANTRA III (XD)",
+          "years": "2000–2006",
+          "engine": "G4GC",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DCP41009",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCP41009)"
+        },
+        {
+          "brand": "Kia",
+          "model": "SPORTAGE II (JE_, KM_)",
+          "years": "2004–2010",
+          "engine": "G4GC",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DCP41009",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCP41009)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "ELANTRA III Saloon (XD)",
+          "years": "2000–2006",
+          "engine": "G4GC",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DCP41009",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCP41009)"
+        },
+        {
+          "brand": "Kia",
+          "model": "SPORTAGE III (SL)",
+          "years": "2010–2015",
+          "engine": "G4KD",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DCP41009",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCP41009)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "TUCSON (JM)",
+          "years": "2004–2010",
+          "engine": "G4GC",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DCP41009",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCP41009)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "TUCSON SUV Van (JM)",
+          "years": "2004–2010",
+          "engine": "G4GC",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DCP41009",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCP41009)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "MATRIX (FC)",
+          "years": "2001–2010",
+          "engine": "G4GB",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DCP41009",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCP41009)"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:denso-ac_compressor-dcp41002",
+      "system": "cooling_ac",
+      "category": "ac_compressor",
+      "photoCategory": "ac_compressor",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "A/C Compressor (DENSO OE) — DCP41002",
+      "nameAr": "كمبروسر تكييف (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "hyundai-elantra-hd",
+        "hyundai-elantra-md",
+        "hyundai-i30"
+      ],
+      "engineCodes": [
+        "G4ED",
+        "G4FA",
+        "G4FC",
+        "G4GC",
+        "G4GR"
+      ],
+      "oemNumbers": [
+        "977012H000",
+        "977012H002",
+        "977012H000"
+      ],
+      "specs": "Official DENSO Europe part DCP41002 · OE: 977012H000, 977012H002, 977012H000",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DCP41002",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (5 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "ELANTRA III (XD)",
+          "years": "2000–2006",
+          "engine": "G4ED",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DCP41002",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCP41002)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "ELANTRA III Saloon (XD)",
+          "years": "2000–2006",
+          "engine": "G4ED",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DCP41002",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCP41002)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "ELANTRA IV Saloon (HD)",
+          "years": "2006–2010",
+          "engine": "G4GC",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DCP41002",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCP41002)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "I30 (FD)",
+          "years": "2007–2011",
+          "engine": "G4FA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DCP41002",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCP41002)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "I30 Estate (FD)",
+          "years": "2007–2012",
+          "engine": "G4FA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DCP41002",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCP41002)"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:denso-ac_compressor-dcp43003",
+      "system": "cooling_ac",
+      "category": "ac_compressor",
+      "photoCategory": "ac_compressor",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "A/C Compressor (DENSO OE) — DCP43003",
+      "nameAr": "كمبروسر تكييف (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "kia-sorento",
+        "kia-sportage-sl"
+      ],
+      "engineCodes": [
+        "D4CB",
+        "D4EA"
+      ],
+      "oemNumbers": [
+        "977012E500",
+        "977012E550",
+        "977012E551",
+        "977013E300"
+      ],
+      "specs": "Official DENSO Europe part DCP43003 · OE: 977012E500, 977012E550, 977012E551",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DCP43003",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (5 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "TUCSON (JM)",
+          "years": "2006–2010",
+          "engine": "D4EA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DCP43003",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCP43003)"
+        },
+        {
+          "brand": "Kia",
+          "model": "SPORTAGE II (JE_, KM_)",
+          "years": "2004–2006",
+          "engine": "D4EA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DCP43003",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCP43003)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "TUCSON SUV Van (JM)",
+          "years": "2006–2010",
+          "engine": "D4EA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DCP43003",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCP43003)"
+        },
+        {
+          "brand": "Kia",
+          "model": "SPORTAGE II VAN (KM_)",
+          "years": "2008–2010",
+          "engine": "D4EA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DCP43003",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCP43003)"
+        },
+        {
+          "brand": "Kia",
+          "model": "SORENTO I (JC)",
+          "years": "2002–2011",
+          "engine": "D4CB",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DCP43003",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DCP43003)"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:denso-cooling_fan-der43000",
+      "system": "cooling_ac",
+      "category": "cooling_fan",
+      "photoCategory": "cooling_fan",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Radiator Cooling Fan (DENSO OE) — DER43000",
+      "nameAr": "مروحة ردياتير (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "kia-sportage-ql",
+        "kia-sportage-sl"
+      ],
+      "engineCodes": [
+        "D4HA"
+      ],
+      "oemNumbers": [
+        "253802S000"
+      ],
+      "specs": "Official DENSO Europe part DER43000 · OE: 253802S000",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DER43000",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (1 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Kia",
+          "model": "SPORTAGE III (SL)",
+          "years": "2010–2015",
+          "engine": "D4HA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DER43000",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DER43000)"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:denso-starter-dsn1517",
+      "system": "electrical",
+      "category": "starter",
+      "photoCategory": "starter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Starter Motor (DENSO OE) — DSN1517",
+      "nameAr": "مارش تشغيل (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "hyundai-i20",
+        "hyundai-i30",
+        "hyundai-tucson-nx4",
+        "hyundai-tucson-tl",
+        "kia-carens",
+        "kia-rio",
+        "kia-sportage-nq5",
+        "kia-sportage-ql",
+        "kia-sportage-sl"
+      ],
+      "engineCodes": [
+        "G4FA",
+        "G4FC",
+        "G4FC, G4FG",
+        "G4FD"
+      ],
+      "oemNumbers": [
+        "36100-28301",
+        "36100-2B302",
+        "36100-28301",
+        "36100-2B302"
+      ],
+      "specs": "Official DENSO Europe part DSN1517 · OE: 36100-28301, 36100-2B302, 36100-28301",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DSN1517",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (12 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "TUCSON (TL, TLE)",
+          "years": "2015–2020",
+          "engine": "G4FD",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DSN1517",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN1517)"
+        },
+        {
+          "brand": "Kia",
+          "model": "RIO III (UB)",
+          "years": "2011–2017",
+          "engine": "G4FA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DSN1517",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN1517)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "I20 I (PB, PBT)",
+          "years": "2008–2015",
+          "engine": "G4FA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DSN1517",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN1517)"
+        },
+        {
+          "brand": "Kia",
+          "model": "RIO III Hatchback Van (UB)",
+          "years": "2015–2025",
+          "engine": "G4FA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DSN1517",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN1517)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "I30 (GD)",
+          "years": "2013–2014",
+          "engine": "G4FA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DSN1517",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN1517)"
+        },
+        {
+          "brand": "Kia",
+          "model": "SPORTAGE III (SL)",
+          "years": "2014–2015",
+          "engine": "G4FD",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DSN1517",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN1517)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "I30 Coupe",
+          "years": "2013–2025",
+          "engine": "G4FC",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DSN1517",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN1517)"
+        },
+        {
+          "brand": "Kia",
+          "model": "SPORTAGE IV (QL, QLE)",
+          "years": "2015–2022",
+          "engine": "G4FD",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DSN1517",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN1517)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "I30 Estate (GD)",
+          "years": "2012–2015",
+          "engine": "G4FA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DSN1517",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN1517)"
+        },
+        {
+          "brand": "Kia",
+          "model": "CARENS IV",
+          "years": "2013–2016",
+          "engine": "G4FD",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DSN1517",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN1517)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "I30 Hatchback Van (GDE)",
+          "years": "2015–2025",
+          "engine": "G4FD",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DSN1517",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN1517)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "I30 Kombi Van (GDE, GD)",
+          "years": "2015–2025",
+          "engine": "G4FD",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DSN1517",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN1517)"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:denso-starter-dsn3030",
+      "system": "electrical",
+      "category": "starter",
+      "photoCategory": "starter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Starter Motor (DENSO OE) — DSN3030",
+      "nameAr": "مارش تشغيل (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "hyundai-elantra-hd",
+        "hyundai-matrix",
+        "kia-carens"
+      ],
+      "engineCodes": [
+        "G4BB, G4GB",
+        "G4GB",
+        "G4GC",
+        "G4GC-G"
+      ],
+      "oemNumbers": [
+        "TM000A08401",
+        "36100-23100",
+        "36100-23150",
+        "36100-23160",
+        "36100-23161",
+        "36100-23100",
+        "36100-23150",
+        "36100-23160"
+      ],
+      "specs": "Official DENSO Europe part DSN3030 · OE: TM000A08401, 36100-23100, 36100-23150",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DSN3030",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (8 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "ELANTRA III (XD)",
+          "years": "2000–2006",
+          "engine": "G4GC",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DSN3030",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN3030)"
+        },
+        {
+          "brand": "Kia",
+          "model": "CERATO I Hatchback (LD)",
+          "years": "2004–2007",
+          "engine": "G4GC",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DSN3030",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN3030)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "ELANTRA III Saloon (XD)",
+          "years": "2000–2006",
+          "engine": "G4GC",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DSN3030",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN3030)"
+        },
+        {
+          "brand": "Kia",
+          "model": "CERATO I Saloon (LD)",
+          "years": "2004–2007",
+          "engine": "G4GC",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DSN3030",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN3030)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "TUCSON (JM)",
+          "years": "2004–2010",
+          "engine": "G4GC",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DSN3030",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN3030)"
+        },
+        {
+          "brand": "Kia",
+          "model": "CARENS I MPV (FC, FJ)",
+          "years": "2004–2007",
+          "engine": "G4GC",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DSN3030",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN3030)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "TUCSON SUV Van (JM)",
+          "years": "2004–2010",
+          "engine": "G4GC",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DSN3030",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN3030)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "MATRIX (FC)",
+          "years": "2001–2010",
+          "engine": "G4GB",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DSN3030",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DSN3030)"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:denso-fuel_pump-dfp0106",
+      "system": "fuel_exhaust",
+      "category": "fuel_pump",
+      "photoCategory": "fuel_pump",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Electric Fuel Pump (DENSO OE) — DFP-0106",
+      "nameAr": "طرمبة بنزين (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "kia-picanto"
+      ],
+      "engineCodes": [
+        "G4HG"
+      ],
+      "oemNumbers": [
+        "09 740 659 405",
+        "96447442",
+        "3111107000"
+      ],
+      "specs": "Official DENSO Europe part DFP-0106 · OE: 09 740 659 405, 96447442, 3111107000",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DFP-0106",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (1 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Kia",
+          "model": "PICANTO I (SA)",
+          "years": "2004–2011",
+          "engine": "G4HG",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DFP-0106",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DFP-0106)"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:kyb-front-338106",
+      "system": "suspension_steering",
+      "category": "shock_absorber",
+      "photoCategory": "shock_absorber",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Gas Shock Absorber (KYB 338106)",
+      "nameAr": "مساعد أمامي (KYB 338106)",
+      "position": "Front Axle",
+      "vgvModels": [
+        "hyundai-accent-hci",
+        "hyundai-accent-rb",
+        "hyundai-verna",
+        "kia-rio"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [],
+      "specs": "Official KYB 2022 Catalog · Front shock absorber 338106",
+      "warnings": "Always replace shock absorbers in pairs (left + right) and check strut mounts.",
+      "replacements": [
+        {
+          "brand": "KYB",
+          "mpn": "338106",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Front Shock Absorber Catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "Accent C A B E Accent IV",
+          "years": "2010–2026",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 338106",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Front Shock Absorber Catalog"
+        },
+        {
+          "brand": "Kia",
+          "model": "Rio III A 1.2, 1.2 CVVT, 1.25 CVVT",
+          "years": "2011–2026",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 338106",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Front Shock Absorber Catalog"
+        },
+        {
+          "brand": "Kia",
+          "model": "Rio III C 1.25 CVVT, 1.4 CVVT",
+          "years": "2011–2026",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 338106",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Front Shock Absorber Catalog"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:kyb-front-339402",
+      "system": "suspension_steering",
+      "category": "shock_absorber",
+      "photoCategory": "shock_absorber",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Gas Shock Absorber (KYB 339402)",
+      "nameAr": "مساعد أمامي (KYB 339402)",
+      "position": "Front Axle",
+      "vgvModels": [
+        "kia-sportage-nq5",
+        "kia-sportage-ql",
+        "kia-sportage-sl"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [],
+      "specs": "Official KYB 2022 Catalog · Front shock absorber 339402",
+      "warnings": "Always replace shock absorbers in pairs (left + right) and check strut mounts.",
+      "replacements": [
+        {
+          "brand": "KYB",
+          "mpn": "339402",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Front Shock Absorber Catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "ix35 u G M",
+          "years": "2009–2010",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 339402",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Front Shock Absorber Catalog"
+        },
+        {
+          "brand": "Kia",
+          "model": "Sportage u G",
+          "years": "2014–2026",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 339402",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Front Shock Absorber Catalog"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "ix35 u G N",
+          "years": "2009–2010",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 339402",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Front Shock Absorber Catalog"
+        },
+        {
+          "brand": "Kia",
+          "model": "Sportage W G",
+          "years": "2010–2026",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 339402",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Front Shock Absorber Catalog"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "ix35 W G M",
+          "years": "2009–2026",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 339402",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Front Shock Absorber Catalog"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "ix35 W G N",
+          "years": "2009–2026",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 339402",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Front Shock Absorber Catalog"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "ix35 X G M",
+          "years": "2009–2026",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 339402",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Front Shock Absorber Catalog"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "ix35 X G N",
+          "years": "2009–2026",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 339402",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Front Shock Absorber Catalog"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:kyb-front-338022",
+      "system": "suspension_steering",
+      "category": "shock_absorber",
+      "photoCategory": "shock_absorber",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Gas Shock Absorber (KYB 338022)",
+      "nameAr": "مساعد أمامي (KYB 338022)",
+      "position": "Front Axle",
+      "vgvModels": [
+        "hyundai-elantra-hd",
+        "hyundai-elantra-md"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [],
+      "specs": "Official KYB 2022 Catalog · Front shock absorber 338022",
+      "warnings": "Always replace shock absorbers in pairs (left + right) and check strut mounts.",
+      "replacements": [
+        {
+          "brand": "KYB",
+          "mpn": "338022",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Front Shock Absorber Catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "Elantra C B 7",
+          "years": "2005–2006",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 338022",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Front Shock Absorber Catalog"
+        },
+        {
+          "brand": "Skoda",
+          "model": "Fortwo Coupé E, Fortwo Cabrio F Fortwo I",
+          "years": "2014–2026",
+          "engine": "",
+          "region": "European",
+          "sharedNumber": "KYB 338022",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Front Shock Absorber Catalog"
+        },
+        {
+          "brand": "Renault",
+          "model": "Twingo A Twingo III",
+          "years": "2014–2026",
+          "engine": "",
+          "region": "European",
+          "sharedNumber": "KYB 338022",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Front Shock Absorber Catalog"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:kyb-rear-349098",
+      "system": "suspension_steering",
+      "category": "shock_absorber",
+      "photoCategory": "shock_absorber",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Rear Gas Shock Absorber (KYB 349098)",
+      "nameAr": "مساعد خلفي (KYB 349098)",
+      "position": "Rear Axle",
+      "vgvModels": [
+        "hyundai-accent-hci",
+        "hyundai-accent-rb",
+        "hyundai-i20",
+        "hyundai-verna",
+        "kia-rio"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [],
+      "specs": "Official KYB 2022 Catalog · Rear shock absorber 349098",
+      "warnings": "Always replace shock absorbers in pairs (left + right) and check strut mounts.",
+      "replacements": [
+        {
+          "brand": "KYB",
+          "mpn": "349098",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "Accent C A B E Accent IV",
+          "years": "2010–2026",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 349098",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        },
+        {
+          "brand": "Kia",
+          "model": "Rio III A 1.6 CVVT",
+          "years": "2012–2026",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 349098",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "i20 A 7",
+          "years": "2008–2026",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 349098",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        },
+        {
+          "brand": "Kia",
+          "model": "Rio III C 1.4 CVVT",
+          "years": "2011–2026",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 349098",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "ix20 A 1.4, 1.4 LPG, 1.6",
+          "years": "2010–2015",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 349098",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        },
+        {
+          "brand": "Kia",
+          "model": "Venga A 1.4 CRDi 75, 1.4 CRDi 90",
+          "years": "2010–2011",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 349098",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        },
+        {
+          "brand": "Kia",
+          "model": "Venga A 1.4 CVVT, 1.4 LPG, 1.6 CVVT",
+          "years": "2010–2015",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 349098",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        },
+        {
+          "brand": "Kia",
+          "model": "Venga A 7",
+          "years": "2016–2026",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 349098",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:kyb-rear-349243",
+      "system": "suspension_steering",
+      "category": "shock_absorber",
+      "photoCategory": "shock_absorber",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Rear Gas Shock Absorber (KYB 349243)",
+      "nameAr": "مساعد خلفي (KYB 349243)",
+      "position": "Rear Axle",
+      "vgvModels": [
+        "hyundai-sonata",
+        "kia-sportage-nq5",
+        "kia-sportage-ql",
+        "kia-sportage-sl"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [],
+      "specs": "Official KYB 2022 Catalog · Rear shock absorber 349243",
+      "warnings": "Always replace shock absorbers in pairs (left + right) and check strut mounts.",
+      "replacements": [
+        {
+          "brand": "KYB",
+          "mpn": "349243",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "i40 C 1.6 GDi",
+          "years": "2012–2015",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 349243",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        },
+        {
+          "brand": "Kia",
+          "model": "Sportage u G",
+          "years": "2014–2026",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 349243",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "i40 C 2.0 CVVT, 2.0 GDi",
+          "years": "2012–2015",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 349243",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        },
+        {
+          "brand": "Kia",
+          "model": "Sportage W G",
+          "years": "2010–2026",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 349243",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "i40 CW D 1.6 GDi",
+          "years": "2011–2012",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 349243",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        },
+        {
+          "brand": "Kia",
+          "model": "Optima C 1.7 CRDi, 2.0 CVVL",
+          "years": "2012–2026",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 349243",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "i40 CW D 1.6 GDi, 2.0 CVVT, 2.0 GDi",
+          "years": "2011–2014",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 349243",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        },
+        {
+          "brand": "Kia",
+          "model": "Optima C 2.0, 2.0 CVVT",
+          "years": "2010–2026",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 349243",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "ix35 u G M",
+          "years": "2009–2010",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 349243",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "ix35 W G M",
+          "years": "2009–2026",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 349243",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "ix35 W G N",
+          "years": "2013–2015",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 349243",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "ix35 X G M",
+          "years": "2013–2026",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 349243",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "ix35 X G N",
+          "years": "2014–2015",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 349243",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "Sonata IV",
+          "years": "2009–2011",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 349243",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-kia:kyb-rear-349187",
+      "system": "suspension_steering",
+      "category": "shock_absorber",
+      "photoCategory": "shock_absorber",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Rear Gas Shock Absorber (KYB 349187)",
+      "nameAr": "مساعد خلفي (KYB 349187)",
+      "position": "Rear Axle",
+      "vgvModels": [
+        "kia-sorento",
+        "kia-sportage-nq5",
+        "kia-sportage-ql",
+        "kia-sportage-sl"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [],
+      "specs": "Official KYB 2022 Catalog · Rear shock absorber 349187",
+      "warnings": "Always replace shock absorbers in pairs (left + right) and check strut mounts.",
+      "replacements": [
+        {
+          "brand": "KYB",
+          "mpn": "349187",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "ix35 u G N",
+          "years": "2009–2010",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 349187",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        },
+        {
+          "brand": "Kia",
+          "model": "Sportage W G",
+          "years": "2010–2026",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 349187",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "ix35 W G M",
+          "years": "2013–2015",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 349187",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        },
+        {
+          "brand": "Kia",
+          "model": "Sorento III G N",
+          "years": "2018–2026",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 349187",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "ix35 W G N",
+          "years": "2009–2026",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KYB 349187",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://kyb-europe.com/catalogue/",
+          "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
         }
       ]
     }

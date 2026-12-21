@@ -158,7 +158,9 @@ for (const rep of ownerList) {
 const runOwner = q => searchOwnerReports(parseSearch(q, names), q);
 assert.ok(runOwner('مساعدين VGV U70 Pro').some(r => r.category === 'shock_absorber'), 'مساعدين VGV U70 Pro returns Egypt owner shock report');
 assert.ok(runOwner('تربو VGV U70 Pro').some(r => r.category === 'turbocharger'), 'تربو VGV U70 Pro returns Egypt owner turbo report');
-assert.equal(run('تربو VGV U70 Pro').length, 0, 'تربو VGV U70 Pro must NOT return unrelated drive belts');
+const turboOfficial = run('تربو VGV U70 Pro');
+assert.ok(turboOfficial.length >= 1 && turboOfficial.every(p => p.category === 'turbocharger'), 'تربو VGV U70 Pro must ONLY return turbocharger (never unrelated drive belts)');
+assert.ok(turboOfficial.some(p => p.oemNumbers.includes('80300556')), 'تربو VGV U70 Pro resolves official VGV factory turbocharger 80300556');
 assert.ok(runOwner('طنابير VGV U70 Pro').some(r => r.category === 'brake_disc'), 'طنابير VGV U70 Pro returns Tucson 2017 disc report');
 assert.ok(runOwner('موبينة VGV U70 Pro').some(r => r.category === 'ignition_coil'), 'موبينة VGV U70 Pro returns Zotye/Lancer coil report');
 assert.ok(runOwner('كبالن VGV U70 Pro').some(r => r.category === 'cv_joint'), 'كبالن VGV U70 Pro returns CV joint spline report');

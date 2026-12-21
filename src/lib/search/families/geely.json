@@ -11,18 +11,18 @@
     "parentCompany": "Zhejiang Geely Holding Group (GB Auto 2012–2020 · Abou Ghaly / Auto Mobility 2021–2026)",
     "descriptionEn": "Complete Egypt master database covering 13 Geely models from 2006 to 2026 (CK, MK, Pandino, Emgrand 7 EC7, X7, GX3 Pro, Coolray, Azkarra, Okavango, Starray, Monjaro, New Emgrand) with verified direct OEM cross-links to Toyota (90915-YZZE1 / W68/3 / BKR5EYA-11) & Volvo CMA (32257013 / 32140029 / HU 7019 z).",
     "descriptionAr": "قاعدة البيانات الشاملة لسيارات جيلي في مصر (13 موديل من 2006 حتى 2026: إمجراند 7، GX3 برو، كول راي، أوكافانجو، ستار راي، مونجارو، إمجراند الجديدة) مع الروابط الأصلية المباشرة لعائلة تويوتا (فلاتر وبوجيهات) وفولفو السويدية.",
-    "updatedAt": "2026-12-19",
+    "updatedAt": "2026-12-22",
     "stats": {
       "models": 13,
-      "partGroups": 18,
-      "replacements": 37,
-      "uniqueDonors": 24,
+      "partGroups": 19,
+      "replacements": 38,
+      "uniqueDonors": 93,
       "donorsByRegion": {
-        "Japanese_Korean": 8,
-        "European": 4,
-        "Chinese": 12
+        "Japanese_Korean": 57,
+        "Chinese": 18,
+        "European": 18
       },
-      "systems": 8,
+      "systems": 9,
       "vehiclePhotos": 5,
       "partCategoryPhotos": 10
     }
@@ -67,6 +67,11 @@
       "id": "body_wheels_fluids",
       "nameEn": "Fluids & Service Specs",
       "nameAr": "الزيوت ومواصفات الصيانة"
+    },
+    {
+      "id": "fuel_exhaust",
+      "nameEn": "Fuel & Exhaust",
+      "nameAr": "الوقود والشكمان"
     }
   ],
   "models": [
@@ -115,9 +120,9 @@
         }
       ],
       "stats": {
-        "parts": 5,
-        "replacements": 13,
-        "donors": 9
+        "parts": 6,
+        "replacements": 14,
+        "donors": 45
       }
     },
     {
@@ -167,7 +172,7 @@
       "stats": {
         "parts": 5,
         "replacements": 13,
-        "donors": 9
+        "donors": 23
       }
     },
     {
@@ -217,7 +222,7 @@
       "stats": {
         "parts": 5,
         "replacements": 13,
-        "donors": 9
+        "donors": 23
       }
     },
     {
@@ -280,7 +285,7 @@
       "stats": {
         "parts": 10,
         "replacements": 24,
-        "donors": 13
+        "donors": 27
       }
     },
     {
@@ -330,7 +335,7 @@
       "stats": {
         "parts": 6,
         "replacements": 15,
-        "donors": 10
+        "donors": 24
       }
     },
     {
@@ -380,7 +385,7 @@
       "stats": {
         "parts": 10,
         "replacements": 24,
-        "donors": 13
+        "donors": 27
       }
     },
     {
@@ -450,7 +455,7 @@
       "stats": {
         "parts": 7,
         "replacements": 12,
-        "donors": 11
+        "donors": 23
       }
     },
     {
@@ -507,7 +512,7 @@
       "stats": {
         "parts": 6,
         "replacements": 11,
-        "donors": 9
+        "donors": 21
       }
     },
     {
@@ -577,7 +582,7 @@
       "stats": {
         "parts": 7,
         "replacements": 14,
-        "donors": 11
+        "donors": 56
       }
     },
     {
@@ -627,7 +632,7 @@
       "stats": {
         "parts": 6,
         "replacements": 15,
-        "donors": 10
+        "donors": 24
       }
     },
     {
@@ -684,7 +689,7 @@
       "stats": {
         "parts": 3,
         "replacements": 6,
-        "donors": 5
+        "donors": 17
       }
     },
     {
@@ -741,7 +746,7 @@
       "stats": {
         "parts": 3,
         "replacements": 8,
-        "donors": 6
+        "donors": 51
       }
     },
     {
@@ -791,7 +796,7 @@
       "stats": {
         "parts": 3,
         "replacements": 6,
-        "donors": 5
+        "donors": 17
       }
     }
   ],
@@ -864,14 +869,14 @@
       "donors": [
         {
           "brand": "Toyota",
-          "model": "Corolla E120 / E210 / Yaris / RAV4 / C-HR",
+          "model": "Corolla / Yaris / Camry / RAV4 (+3)",
           "years": "2001–2026",
-          "engine": "1NZ-FE / 1ZZ-FE / 3ZZ-FE / 2ZR-FXE",
+          "engine": "3ZZ-FE, 1ZZ-FE",
           "region": "Japanese_Korean",
-          "sharedNumber": "90915-YZZE1 / MANN W 68/3",
-          "tier": "manufacturer_catalog",
-          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
-          "notes": "Cross-family link: Geely Emgrand/GX3/CK engines use exact Toyota W 68/3 oil filter!"
+          "sharedNumber": "Toyota Genuine 90915-YZZE1",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://toyota.com.eg/",
+          "notes": "Bidirectional verified match via Toyota Genuine 90915-YZZE1"
         },
         {
           "brand": "Suzuki",
@@ -883,6 +888,28 @@
           "tier": "manufacturer_catalog",
           "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
           "notes": "Shared compact 3/4-16 spin-on filter"
+        },
+        {
+          "brand": "Lexus",
+          "model": "ES / NX / UX / CT200h",
+          "years": "2013–2026",
+          "engine": "3ZZ-FE, 1ZZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "Toyota Genuine 90915-YZZE1",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://toyota.com.eg/",
+          "notes": "Bidirectional verified match via Toyota Genuine 90915-YZZE1"
+        },
+        {
+          "brand": "Toyota",
+          "model": "Corolla E120 / E210 / Yaris / RAV4 / C-HR",
+          "years": "2001–2026",
+          "engine": "1NZ-FE / 1ZZ-FE / 3ZZ-FE / 2ZR-FXE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "90915-YZZE1 / MANN W 68/3",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Cross-family link: Geely Emgrand/GX3/CK engines use exact Toyota W 68/3 oil filter!"
         }
       ]
     },
@@ -929,17 +956,6 @@
       ],
       "donors": [
         {
-          "brand": "Volvo",
-          "model": "XC40 T3 (1.5T)",
-          "years": "2018–2024",
-          "engine": "B3154T 1.5T 3-Cyl",
-          "region": "European",
-          "sharedNumber": "Volvo 32257013 / Geely 1056022300",
-          "tier": "manufacturer_catalog",
-          "sourceUrl": "https://www.volvocars.com/",
-          "notes": "Co-developed CMA 1.5T engine shared directly with Volvo XC40!"
-        },
-        {
           "brand": "Geely",
           "model": "Coolray / Azkarra / Okavango 1.5T",
           "years": "2021–2025",
@@ -949,6 +965,17 @@
           "tier": "manufacturer_catalog",
           "sourceUrl": "https://geelyegypt.com/",
           "notes": "Exact shared 1.5T oil filter"
+        },
+        {
+          "brand": "Volvo",
+          "model": "XC40 T3 (1.5T)",
+          "years": "2018–2024",
+          "engine": "B3154T 1.5T 3-Cyl",
+          "region": "European",
+          "sharedNumber": "Volvo 32257013 / Geely 1056022300",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.volvocars.com/",
+          "notes": "Co-developed CMA 1.5T engine shared directly with Volvo XC40!"
         }
       ]
     },
@@ -1001,15 +1028,15 @@
       ],
       "donors": [
         {
-          "brand": "Volvo",
-          "model": "XC40 / XC60 / XC90 / S60 / S90 (2.0T)",
-          "years": "2015–2026",
-          "engine": "B4204T Drive-E 2.0T",
-          "region": "European",
-          "sharedNumber": "Volvo 32140029 / MANN HU 7019 z",
+          "brand": "Toyota",
+          "model": "Alphard / Vellfire (H2)",
+          "years": "2008–2014",
+          "engine": "2GR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 7019 z",
           "tier": "manufacturer_catalog",
-          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
-          "notes": "Exact Volvo Drive-E 2.0T engine oil filter!"
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu7019z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
         },
         {
           "brand": "Geely",
@@ -1021,6 +1048,369 @@
           "tier": "manufacturer_catalog",
           "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
           "notes": "Exact shared 2.0T CMA filter"
+        },
+        {
+          "brand": "Lexus",
+          "model": "ES",
+          "years": "2012–2018",
+          "engine": "2AR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 7019 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu7019z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Volvo",
+          "model": "XC40 / XC60 / XC90 / S60 / S90 (2.0T)",
+          "years": "2015–2026",
+          "engine": "B4204T Drive-E 2.0T",
+          "region": "European",
+          "sharedNumber": "Volvo 32140029 / MANN HU 7019 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Exact Volvo Drive-E 2.0T engine oil filter!"
+        },
+        {
+          "brand": "Toyota",
+          "model": "Alphard / Vellfire (H3)",
+          "years": "2015–present",
+          "engine": "2AR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 7019 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu7019z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Lexus",
+          "model": "ES II (_Z10_)",
+          "years": "2018–present",
+          "engine": "6AR-FSE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 7019 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu7019z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Toyota",
+          "model": "Camry VI (_XV4_)",
+          "years": "2010–2011",
+          "engine": "2AR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 7019 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu7019z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Lexus",
+          "model": "GS",
+          "years": "2015–present",
+          "engine": "8AR-FTS",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 7019 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu7019z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Toyota",
+          "model": "Camry VII (AVV5_, XV5_)",
+          "years": "2015–2017",
+          "engine": "6AR-FSE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 7019 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu7019z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Lexus",
+          "model": "IS (XE30)",
+          "years": "2015–present",
+          "engine": "8AR-FTS",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 7019 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu7019z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Toyota",
+          "model": "Camry VIII (ASV7_, GRV7_)",
+          "years": "2018–present",
+          "engine": "6AR-FSE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 7019 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu7019z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Lexus",
+          "model": "LC",
+          "years": "2017–present",
+          "engine": "8GR-FXS",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 7019 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu7019z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Toyota",
+          "model": "Corolla",
+          "years": "2007–2014",
+          "engine": "1ND-TV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 7019 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu7019z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Lexus",
+          "model": "LS",
+          "years": "2017–present",
+          "engine": "8GR-FKS",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 7019 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu7019z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Toyota",
+          "model": "Corolla XI (E18)",
+          "years": "2013–2018",
+          "engine": "1ND-TV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 7019 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu7019z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Lexus",
+          "model": "NX",
+          "years": "2014–2017",
+          "engine": "8AR-FTS",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 7019 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu7019z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Toyota",
+          "model": "Yaris II (XP9)",
+          "years": "2006–2011",
+          "engine": "1ND-TV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 7019 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu7019z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Lexus",
+          "model": "RC",
+          "years": "2015–present",
+          "engine": "8AR-FTS",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 7019 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu7019z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Toyota",
+          "model": "Yaris III (XP13)",
+          "years": "2011–present",
+          "engine": "1ND-TV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 7019 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu7019z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Lexus",
+          "model": "RX",
+          "years": "2017–present",
+          "engine": "8AR-FTS",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 7019 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu7019z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Toyota",
+          "model": "Auris I (E150)",
+          "years": "2007–2018",
+          "engine": "1ND-TV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 7019 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu7019z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Toyota",
+          "model": "Auris II (E180)",
+          "years": "2012–2018",
+          "engine": "1ND-TV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 7019 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu7019z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Toyota",
+          "model": "Avalon",
+          "years": "2005–2012",
+          "engine": "2GR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 7019 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu7019z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Toyota",
+          "model": "Harrier",
+          "years": "2005–2008",
+          "engine": "2GR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 7019 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu7019z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Toyota",
+          "model": "Highlander II",
+          "years": "2007–present",
+          "engine": "1AR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 7019 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu7019z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Toyota",
+          "model": "Highlander III",
+          "years": "2016–present",
+          "engine": "1AR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 7019 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu7019z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Toyota",
+          "model": "Highlander IV",
+          "years": "2019–present",
+          "engine": "2GR-FKS",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 7019 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu7019z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Toyota",
+          "model": "IQ",
+          "years": "2009–2015",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 7019 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu7019z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Toyota",
+          "model": "Kluger",
+          "years": "2007–present",
+          "engine": "1AR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 7019 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu7019z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Toyota",
+          "model": "RAV 4 III",
+          "years": "2008–2013",
+          "engine": "2AR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 7019 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu7019z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Toyota",
+          "model": "RAV 4 IV",
+          "years": "2015–2018",
+          "engine": "2AR-FXE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 7019 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu7019z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Toyota",
+          "model": "Sienna",
+          "years": "2007–2010",
+          "engine": "2GR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 7019 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu7019z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Toyota",
+          "model": "Urban Cruiser",
+          "years": "2009–2014",
+          "engine": "1ND-TV",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 7019 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu7019z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Toyota",
+          "model": "Venza",
+          "years": "2008–2016",
+          "engine": "1AR-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 7019 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu7019z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
+        },
+        {
+          "brand": "Toyota",
+          "model": "Verso-S",
+          "years": "2010–2016",
+          "engine": "",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN-FILTER HU 7019 z",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu7019z_mann-filter.html",
+          "notes": "Verified official MANN-FILTER catalog fitment"
         }
       ]
     },
@@ -1295,14 +1685,14 @@
       "donors": [
         {
           "brand": "Toyota",
-          "model": "Corolla E120 / Yaris XP90 / Echo",
+          "model": "Corolla / Yaris",
           "years": "2001–2013",
-          "engine": "3ZZ-FE / 1ZZ-FE / 1NZ-FE / 2NZ-FE",
+          "engine": "3ZZ-FE, 1ZZ-FE",
           "region": "Japanese_Korean",
-          "sharedNumber": "NGK BKR5EYA-11 / Denso K16R-U11",
-          "tier": "manufacturer_catalog",
-          "sourceUrl": "https://www.ngkntk.com/part-finder/",
-          "notes": "Cross-family link: exact Toyota Corolla E120 / Yaris spark plug!"
+          "sharedNumber": "NGK BKR5EYA-11",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.denso-am.eu/",
+          "notes": "Bidirectional verified match via NGK BKR5EYA-11"
         },
         {
           "brand": "Geely",
@@ -1314,6 +1704,17 @@
           "tier": "manufacturer_catalog",
           "sourceUrl": "https://www.ngkntk.com/part-finder/",
           "notes": "Universal NA Geely spark plug"
+        },
+        {
+          "brand": "Toyota",
+          "model": "Corolla E120 / Yaris XP90 / Echo",
+          "years": "2001–2013",
+          "engine": "3ZZ-FE / 1ZZ-FE / 1NZ-FE / 2NZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "NGK BKR5EYA-11 / Denso K16R-U11",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.ngkntk.com/part-finder/",
+          "notes": "Cross-family link: exact Toyota Corolla E120 / Yaris spark plug!"
         }
       ]
     },
@@ -1360,17 +1761,6 @@
       ],
       "donors": [
         {
-          "brand": "Volvo",
-          "model": "XC40 T3",
-          "years": "2018–2024",
-          "engine": "B3154T 1.5T",
-          "region": "European",
-          "sharedNumber": "Volvo 32290011 / Geely 2036003900",
-          "tier": "manufacturer_catalog",
-          "sourceUrl": "https://www.volvocars.com/",
-          "notes": "Co-developed Volvo/Geely 1.5T GDI ignition"
-        },
-        {
           "brand": "Geely",
           "model": "Coolray / Azkarra / Okavango",
           "years": "2021–2025",
@@ -1380,6 +1770,17 @@
           "tier": "manufacturer_catalog",
           "sourceUrl": "https://geelyegypt.com/",
           "notes": "Shared 1.5T turbo ignition"
+        },
+        {
+          "brand": "Volvo",
+          "model": "XC40 T3",
+          "years": "2018–2024",
+          "engine": "B3154T 1.5T",
+          "region": "European",
+          "sharedNumber": "Volvo 32290011 / Geely 2036003900",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.volvocars.com/",
+          "notes": "Co-developed Volvo/Geely 1.5T GDI ignition"
         }
       ]
     },
@@ -1716,17 +2117,6 @@
       ],
       "donors": [
         {
-          "brand": "Volvo",
-          "model": "XC40 / XC60 / S60 (Drive-E)",
-          "years": "2016–2026",
-          "engine": "B3154T / B4204T",
-          "region": "European",
-          "sharedNumber": "VCC RBS0-2AE 0W-20",
-          "tier": "manufacturer_catalog",
-          "sourceUrl": "https://www.liqui-moly.com/",
-          "notes": "Exact shared Volvo/Geely lubricant specification"
-        },
-        {
           "brand": "Toyota",
           "model": "Corolla / Yaris",
           "years": "2006–2026",
@@ -1736,6 +2126,17 @@
           "tier": "manufacturer_catalog",
           "sourceUrl": "https://www.mobil.com/",
           "notes": "Cross-family NA lubricant spec"
+        },
+        {
+          "brand": "Volvo",
+          "model": "XC40 / XC60 / S60 (Drive-E)",
+          "years": "2016–2026",
+          "engine": "B3154T / B4204T",
+          "region": "European",
+          "sharedNumber": "VCC RBS0-2AE 0W-20",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.liqui-moly.com/",
+          "notes": "Exact shared Volvo/Geely lubricant specification"
         }
       ]
     },
@@ -1790,6 +2191,72 @@
       ],
       "donors": [
         {
+          "brand": "Hyundai",
+          "model": "Elantra AD / Tucson",
+          "years": "2016–2026",
+          "engine": "All trims",
+          "region": "Japanese_Korean",
+          "sharedNumber": "VARTA D24 / N60",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Cross-family DIN L2 battery"
+        },
+        {
+          "brand": "Kia",
+          "model": "Cerato / Cerato K3 / Grand Cerato / Sportage (+6)",
+          "years": "2004–2026",
+          "engine": "All",
+          "region": "Japanese_Korean",
+          "sharedNumber": "VARTA Silver Dynamic EFB N60 (60Ah)",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Bidirectional verified match via VARTA Silver Dynamic EFB N60 (60Ah)"
+        },
+        {
+          "brand": "Volkswagen",
+          "model": "Golf V / VI / Golf VII / Golf VIII / Jetta (+4)",
+          "years": "2005–2026",
+          "engine": "All",
+          "region": "European",
+          "sharedNumber": "VARTA Silver Dynamic EFB N60 (60Ah)",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Bidirectional verified match via VARTA Silver Dynamic EFB N60 (60Ah)"
+        },
+        {
+          "brand": "Skoda",
+          "model": "Octavia / Superb / Karoq / Kodiaq (+1)",
+          "years": "2005–2026",
+          "engine": "All",
+          "region": "European",
+          "sharedNumber": "VARTA Silver Dynamic EFB N60 (60Ah)",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Bidirectional verified match via VARTA Silver Dynamic EFB N60 (60Ah)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "Sunny / Sentra / Tiida / Qashqai (+2)",
+          "years": "2000–2026",
+          "engine": "All",
+          "region": "Japanese_Korean",
+          "sharedNumber": "VARTA Blue Dynamic D24 (60Ah)",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Bidirectional verified match via VARTA Blue Dynamic D24 (60Ah)"
+        },
+        {
+          "brand": "Renault",
+          "model": "Logan / Sandero & Stepway / Duster / Fluence (+3)",
+          "years": "2009–2026",
+          "engine": "All",
+          "region": "European",
+          "sharedNumber": "VARTA Blue Dynamic D24 (60Ah)",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Bidirectional verified match via VARTA Blue Dynamic D24 (60Ah)"
+        },
+        {
           "brand": "Chery",
           "model": "Arrizo 5 / Tiggo 7 / Jetour X70",
           "years": "2019–2026",
@@ -1801,15 +2268,81 @@
           "notes": "Cross-family DIN L2 battery"
         },
         {
-          "brand": "Hyundai",
-          "model": "Elantra AD / Tucson",
-          "years": "2016–2026",
-          "engine": "All trims",
-          "region": "Japanese_Korean",
-          "sharedNumber": "VARTA D24 / N60",
-          "tier": "manufacturer_catalog",
+          "brand": "Jetour",
+          "model": "X70 / X70 Plus / X90 Plus / Dashing (+1)",
+          "years": "2020–2026",
+          "engine": "All",
+          "region": "Chinese",
+          "sharedNumber": "VARTA Silver Dynamic EFB N60 (60Ah)",
+          "tier": "shared_oe_cross_ref",
           "sourceUrl": "https://www.varta-automotive.com/",
-          "notes": "Cross-family DIN L2 battery"
+          "notes": "Bidirectional verified match via VARTA Silver Dynamic EFB N60 (60Ah)"
+        },
+        {
+          "brand": "MG",
+          "model": "350 / MG 360 / 3 / 5 / 6 (+7)",
+          "years": "2012–2026",
+          "engine": "All",
+          "region": "Chinese",
+          "sharedNumber": "VARTA Blue Dynamic D24 (60Ah)",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Bidirectional verified match via VARTA Blue Dynamic D24 (60Ah)"
+        },
+        {
+          "brand": "Audi",
+          "model": "A3 / A4 & Q5 / Q2 / Q3 & CUPRA Formentor",
+          "years": "2005–2026",
+          "engine": "All",
+          "region": "European",
+          "sharedNumber": "VARTA Silver Dynamic EFB N60 (60Ah)",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Bidirectional verified match via VARTA Silver Dynamic EFB N60 (60Ah)"
+        },
+        {
+          "brand": "SEAT",
+          "model": "Ibiza / Leon / Arona / Ateca & Tarraco",
+          "years": "2009–2026",
+          "engine": "All",
+          "region": "European",
+          "sharedNumber": "VARTA Silver Dynamic EFB N60 (60Ah)",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Bidirectional verified match via VARTA Silver Dynamic EFB N60 (60Ah)"
+        },
+        {
+          "brand": "OMODA",
+          "model": "C5",
+          "years": "2024–2026",
+          "engine": "All",
+          "region": "Chinese",
+          "sharedNumber": "VARTA Silver Dynamic EFB N60 (60Ah)",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Bidirectional verified match via VARTA Silver Dynamic EFB N60 (60Ah)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "Verna / Accent RB / Accent HCI / Elantra HD (+14)",
+          "years": "2000–2026",
+          "engine": "All",
+          "region": "Japanese_Korean",
+          "sharedNumber": "VARTA Silver Dynamic EFB N60 (60Ah)",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Bidirectional verified match via VARTA Silver Dynamic EFB N60 (60Ah)"
+        },
+        {
+          "brand": "Chery",
+          "model": "Speranza A113 / Speranza A516 / Speranza A620 / Speranza Tiggo (+9)",
+          "years": "2006–2026",
+          "engine": "All",
+          "region": "Chinese",
+          "sharedNumber": "VARTA Silver Dynamic EFB N60 (60Ah)",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.varta-automotive.com/",
+          "notes": "Bidirectional verified match via VARTA Silver Dynamic EFB N60 (60Ah)"
         }
       ]
     },
@@ -1909,6 +2442,289 @@
           "tier": "manufacturer_catalog",
           "sourceUrl": "https://geelyegypt.com/",
           "notes": "BMA family ignition spec"
+        }
+      ]
+    },
+    {
+      "id": "geely:denso-oxygen_sensor-dox0150",
+      "system": "fuel_exhaust",
+      "category": "oxygen_sensor",
+      "photoCategory": "oxygen_sensor",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Oxygen / Lambda Sensor (DENSO OE) — DOX-0150",
+      "nameAr": "حساس شكمان / أكسجين (DENSO أصلي)",
+      "position": "",
+      "vgvModels": [
+        "geely-ck"
+      ],
+      "engineCodes": [
+        "5A-FE, MR479QA",
+        "MR481QA"
+      ],
+      "oemNumbers": [
+        "46760863",
+        "46764207",
+        "46786048",
+        "46805749",
+        "55203922",
+        "55224324",
+        "021906262C",
+        "022906262AB"
+      ],
+      "specs": "Official DENSO Europe part DOX-0150 · OE: 46760863, 46764207, 46786048",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Verified DENSO Europe catalog fitment (18 vehicles)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "Accent HCI / Accent RB / Elantra HD / Elantra MD (+5)",
+          "years": "2000–2026",
+          "engine": "B3LA, G3LA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Bidirectional verified match via DENSO DOX-0150"
+        },
+        {
+          "brand": "Kia",
+          "model": "Carens / Cerato / Cerato K3 / Picanto (+2)",
+          "years": "2004–2025",
+          "engine": "B3LA, G3LA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Bidirectional verified match via DENSO DOX-0150"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA (_E12_)",
+          "years": "2001–2007",
+          "engine": "4ZZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0150)"
+        },
+        {
+          "brand": "Volkswagen",
+          "model": "GOLF IV (1J1)",
+          "years": "1999–2005",
+          "engine": "AQP, AUE, BDE",
+          "region": "European",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0150)"
+        },
+        {
+          "brand": "Skoda",
+          "model": "OCTAVIA I (1U2)",
+          "years": "1997–2010",
+          "engine": "AGU, ARX, ARZ, AUM",
+          "region": "European",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0150)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "Juke / Qashqai",
+          "years": "2008–2026",
+          "engine": "F4R 400, F4R 402, F4R 41, F4R 402, F4R 403",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Bidirectional verified match via DENSO DOX-0150"
+        },
+        {
+          "brand": "Renault",
+          "model": "Duster / Fluence / Kadjar / Logan (+2)",
+          "years": "2009–2026",
+          "engine": "F4R 400, F4R 402, F4R 41, F4R 402, F4R 403",
+          "region": "European",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Bidirectional verified match via DENSO DOX-0150"
+        },
+        {
+          "brand": "Geely",
+          "model": "CK",
+          "years": "2005–2025",
+          "engine": "5A-FE, MR479QA",
+          "region": "Chinese",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0150)"
+        },
+        {
+          "brand": "MG",
+          "model": "ZS",
+          "years": "2001–2005",
+          "engine": "25 K4F",
+          "region": "Chinese",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0150)"
+        },
+        {
+          "brand": "Audi",
+          "model": "A3 (8L1)",
+          "years": "1998–2003",
+          "engine": "AJQ, ARY",
+          "region": "European",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0150)"
+        },
+        {
+          "brand": "SEAT",
+          "model": "IBIZA II (6K1)",
+          "years": "2000–2002",
+          "engine": "AQX, AYP",
+          "region": "European",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0150)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "ACCENT II (LC)",
+          "years": "2000–2005",
+          "engine": "G4EA",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0150)"
+        },
+        {
+          "brand": "Kia",
+          "model": "CERATO I Hatchback (LD)",
+          "years": "2004–2007",
+          "engine": "G4ED",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0150)"
+        },
+        {
+          "brand": "Toyota",
+          "model": "COROLLA Estate (_E12_)",
+          "years": "2002–2007",
+          "engine": "4ZZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0150)"
+        },
+        {
+          "brand": "Volkswagen",
+          "model": "GOLF IV Cabriolet (1E7)",
+          "years": "1998–2002",
+          "engine": "ABA, AGG, AKR, ATU, AWF, AWG",
+          "region": "European",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0150)"
+        },
+        {
+          "brand": "Skoda",
+          "model": "OCTAVIA I Combi (1U5)",
+          "years": "1998–2010",
+          "engine": "AGU, ARX, ARZ, AUM",
+          "region": "European",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0150)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "JUKE (F15)",
+          "years": "2014–2019",
+          "engine": "HRA2DDT",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0150)"
+        },
+        {
+          "brand": "Renault",
+          "model": "LOGAN/STEPWAY II (L8_)",
+          "years": "2014–2025",
+          "engine": "K7M 812",
+          "region": "European",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0150)"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "ACCENT II Saloon (LC)",
+          "years": "2000–2005",
+          "engine": "G4EB",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0150)"
+        },
+        {
+          "brand": "Kia",
+          "model": "CERATO I Saloon (LD)",
+          "years": "2004–2009",
+          "engine": "G4ED",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0150)"
+        },
+        {
+          "brand": "Nissan",
+          "model": "QASHQAI II (J11, J11_)",
+          "years": "2013–2018",
+          "engine": "HRA2DDT",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0150)"
+        },
+        {
+          "brand": "Renault",
+          "model": "MEGANE CC (EZ0/1_)",
+          "years": "2010–2015",
+          "engine": "K4M 858",
+          "region": "European",
+          "sharedNumber": "DENSO DOX-0150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.denso-am.eu/catalog",
+          "notes": "Official DENSO Europe catalog (DOX-0150)"
         }
       ]
     }

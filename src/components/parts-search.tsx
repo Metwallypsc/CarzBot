@@ -17,9 +17,10 @@ import { PartVehiclePicker } from './part-vehicle-picker';
 import { AlternativesTable, type AlternativeCarRow } from './alternatives-table';
 import { ModelPhoto, VehicleContext, VehicleChoices } from './vehicle-context';
 import Link from 'next/link';
-import { useMemo, useRef, useState } from 'react';
-import {AlertTriangle, ChevronDown, ChevronUp, PlugZap, Sparkles, Wrench, Zap} from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import {AlertTriangle, ArrowUpLeft, ChevronDown, ChevronUp, PlugZap, Sparkles, Stethoscope, Wrench, Zap} from 'lucide-react';
 import { CATEGORY, applicationPower, parseSearch, type Intent } from '@/lib/search/intent';
+import type { DiagnosticAdvice } from '@/lib/search/diagnostics';
 import { familyVehicleNames } from '@/lib/search/families';
 import type { SearchHit } from '@/lib/search/research-preview';
 import type { ExternalEvidence } from '@/lib/search/external-parts';
@@ -36,21 +37,88 @@ type CachedSearch = { votes?: Record<string, Vote>; query: string; hits: SearchH
 
 const EV_GUIDE_CATEGORIES = new Set(['ev_dc_adapter', 'ev_ac_cable', 'ev_home_charger', 'hv_battery_filter']);
 
+function DiagnosticCard({
+  advice,
+  vehicleLabelText,
+  onPickCause,
+}: {
+  advice: DiagnosticAdvice;
+  vehicleLabelText: string | null;
+  onPickCause: (searchLabel: string, category: string) => void;
+}) {
+  const en = useEnglish();
+  return (
+    <section
+      aria-label={en ? 'Diagnostic guidance' : 'مساعد تشخيص الأعطال'}
+      className="cb-fade-up rounded-3xl border border-teal-200/90 bg-gradient-to-b from-teal-50/70 to-white p-5 shadow-xs sm:p-6"
+    >
+      <div className="flex items-start gap-3">
+        <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-[#103f39] text-white">
+          <Stethoscope size={20} aria-hidden />
+        </span>
+        <div className="min-w-0 flex-1">
+          <h2 className="text-lg font-black text-slate-950 sm:text-xl">
+            {en ? advice.symptomEn : advice.symptomAr}
+          </h2>
+          <p className="mt-0.5 text-xs font-semibold text-slate-600">
+            {en ? advice.summaryEn : advice.summaryAr}
+          </p>
+        </div>
+      </div>
+
+      <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
+        {advice.causes.map(cause => (
+          <div
+            key={cause.category + cause.titleEn}
+            className="flex flex-col justify-between gap-2.5 rounded-2xl border border-slate-200/90 bg-white p-3.5 transition hover:border-teal-500/60"
+          >
+            <div>
+              <p className="text-sm font-black text-slate-950">
+                {en ? cause.titleEn : cause.titleAr}
+              </p>
+              <p className="mt-1 text-xs leading-5 text-slate-600">
+                {en ? cause.whyEn : cause.whyAr}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => onPickCause(en ? cause.searchEn : cause.searchAr, cause.category)}
+              className="cb-pill inline-flex w-fit items-center gap-1.5 rounded-xl bg-teal-50 px-3 py-1.5 text-xs font-extrabold text-teal-950 hover:bg-[#103f39] hover:text-white"
+            >
+              <span>
+                {vehicleLabelText
+                  ? en
+                    ? `Find ${cause.searchEn} for ${vehicleLabelText}`
+                    : `شوف ${cause.searchAr} لـ ${vehicleLabelText}`
+                  : en
+                    ? `Find ${cause.searchEn}`
+                    : `شوف بديل ${cause.searchAr}`}
+              </span>
+              <ArrowUpLeft size={13} aria-hidden />
+            </button>
+          </div>
+        ))}
+      </div>
+
+      <p className="mt-3.5 rounded-xl bg-amber-50/80 px-3.5 py-2 text-xs font-medium text-amber-950">
+        {en ? advice.tipEn : advice.tipAr}
+      </p>
+    </section>
+  );
+}
+
 function EvMatchCard({ item, exactMode = false }: { item: EvSearchMatch; exactMode?: boolean }) {
   const en = useEnglish();
   const [showMechanic, setShowMechanic] = useState(exactMode);
-  const hasTechDetails = item.specs.length > 0 || item.brands.length > 0 || Boolean(item.safetyNoteAr);
+  const hasTechDetails = item.specs.length > 0 || item.brands.length > 0 || Boolean(item.safetyNoteAr) || Boolean(item.subtitleAr);
 
   return (
     <article className="cb-card cb-fade-up min-w-0 rounded-3xl border border-slate-200/90 bg-white p-5 shadow-xs sm:p-6">
-      <div className="flex flex-wrap items-start justify-between gap-2">
-        <div>
-          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-900">
-            <Zap size={12} aria-hidden />
-            {en ? 'Electric & Hybrid' : 'كهرباء وهايبرد'}
-          </span>
-          <h3 className="mt-2 text-lg font-black text-slate-950 sm:text-xl">{en ? item.titleEn : item.titleAr}</h3>
-        </div>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h3 className="flex items-center gap-2 text-lg font-black text-slate-950 sm:text-xl">
+          <Zap size={16} className="shrink-0 text-emerald-700" aria-hidden />
+          <span>{en ? item.titleEn : item.titleAr}</span>
+        </h3>
         {item.portBadgeAr && (
           <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-3 py-1 text-xs font-extrabold text-teal-950">
             <PlugZap size={13} aria-hidden />
@@ -59,17 +127,16 @@ function EvMatchCard({ item, exactMode = false }: { item: EvSearchMatch; exactMo
         )}
       </div>
 
-      <p className="mt-2 text-sm leading-6 text-slate-700">{en ? item.subtitleEn : item.subtitleAr}</p>
-
-      {item.compatibleCars.length > 0 && (
+      {item.compatibleCars.length > 0 ? (
         <div className="mt-3">
           <AlternativesTable rows={item.compatibleCars} initialLimit={5} />
         </div>
+      ) : (
+        <p className="mt-2 text-sm leading-6 text-slate-700">{en ? item.subtitleEn : item.subtitleAr}</p>
       )}
 
-      {/* Technical specs & OEM part numbers tucked neatly for mechanics */}
       {hasTechDetails && (
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
+        <div className="mt-3.5 border-t border-slate-100 pt-3">
           <button
             type="button"
             aria-expanded={showMechanic}
@@ -78,18 +145,18 @@ function EvMatchCard({ item, exactMode = false }: { item: EvSearchMatch; exactMo
           >
             <Wrench size={13} aria-hidden />
             {showMechanic
-              ? en ? 'Hide technical specs & numbers' : 'إخفاء الأرقام والتفاصيل الفنية'
-              : en ? 'Show specs & OEM numbers (for mechanics)' : 'عرض الأرقام والتفاصيل الفنية (للفنيين)'}
+              ? en ? 'Hide details' : 'إخفاء التفاصيل'
+              : en ? 'More info & technical details' : 'معلومات أكتر وتفاصيل فنية'}
             {showMechanic ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
           </button>
-          <Link href="/ev" className="text-xs font-bold text-teal-800 underline-offset-4 hover:underline">
-            {en ? 'EV helper ↗' : 'دليل الكهرباء ↗'}
-          </Link>
         </div>
       )}
 
       {showMechanic && (
         <div className="cb-fade-up mt-3 space-y-3 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 text-xs">
+          {item.compatibleCars.length > 0 && (
+            <p className="leading-5 text-slate-700">{en ? item.subtitleEn : item.subtitleAr}</p>
+          )}
           {item.specs.length > 0 && (
             <dl className="grid grid-cols-2 gap-2 sm:grid-cols-4">
               {item.specs.map(s => (
@@ -115,6 +182,9 @@ function EvMatchCard({ item, exactMode = false }: { item: EvSearchMatch; exactMo
               <span>{en ? item.safetyNoteEn : item.safetyNoteAr}</span>
             </p>
           )}
+          <Link href="/ev" className="inline-block font-bold text-teal-800 underline-offset-4 hover:underline">
+            {en ? 'Open full EV guide ↗' : 'فتح دليل الكهرباء الكامل ↗'}
+          </Link>
         </div>
       )}
     </article>
@@ -323,32 +393,41 @@ function CatalogCard({
       tabIndex={-1}
       className="cb-card cb-fade-up min-w-0 scroll-mt-6 rounded-3xl border border-slate-200/90 bg-white p-5 shadow-xs sm:p-6"
     >
-      {/* 1. CLEAN PART PHOTO + PART NAME (ZERO NUMBERS OR TECHNICAL JARGON UPFRONT!) */}
-      <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:text-start">
+      {/* 1. CLEAN PART PHOTO + PART NAME (ZERO CLUTTER UPFRONT) */}
+      <div className="flex items-center gap-3.5 text-start">
         {hit.manufacturer === 'NGK' && hit.mpn === 'BKR6E' ? (
           <PartPhoto maker={hit.manufacturer} mpn={hit.mpn} />
         ) : (
-          <PartVisual category={hit.category} label={t(hit.name)} size="md" />
+          <PartVisual category={hit.category} label={t(hit.name)} size="sm" />
         )}
         <div className="min-w-0 flex-1">
-          <h3 className="text-xl font-black text-slate-950">
+          <h3 className="text-lg font-black text-slate-950 sm:text-xl">
             <Link href={`/parts/${encodeURIComponent(hit.id)}`} className="transition hover:text-teal-800">
               {t(hit.name)}
             </Link>
           </h3>
           {comparison && (
-            <p className="mt-1.5 text-xs font-bold text-teal-800">
-              {en ? 'Shared part matched between both vehicles' : 'قطعة مشتركة بين العربيتين'}
+            <p className="mt-0.5 text-xs font-bold text-teal-800">
+              {en ? 'Shared part between both cars' : 'قطعة مشتركة بين العربيتين'}
             </p>
           )}
         </div>
       </div>
 
-      {/* 2. SIMPLE 3-COLUMN ALTERNATIVES TABLE: Brand | Model | Model Year */}
-      <AlternativesTable rows={alternativeRows} initialLimit={6} />
+      {/* 2. DIRECT REPLACEMENT TABLE OR DIRECT PART NUMBER */}
+      {alternativeRows.length > 0 ? (
+        <AlternativesTable rows={alternativeRows} initialLimit={5} />
+      ) : hit.manufacturer && hit.mpn ? (
+        <div className="mt-3.5 flex flex-wrap items-center gap-2 rounded-2xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-sm">
+          <span className="font-extrabold text-slate-900" dir="ltr">{hit.manufacturer}</span>
+          <span dir="ltr" className="rounded-lg bg-teal-900 px-2.5 py-0.5 font-mono text-xs font-bold text-white">{hit.mpn}</span>
+        </div>
+      ) : (
+        <AlternativesTable rows={[]} initialLimit={5} />
+      )}
 
-      {/* 3. COLLAPSED MECHANIC & PART NUMBERS DRAWER */}
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
+      {/* 3. ONE CLEAN DROPDOWN FOR ALL EXTRA INFO */}
+      <div className="mt-3.5 border-t border-slate-100 pt-3">
         <button
           type="button"
           aria-expanded={showMechanic}
@@ -357,17 +436,14 @@ function CatalogCard({
         >
           <Wrench size={13} aria-hidden />
           {showMechanic
-            ? en ? 'Hide part numbers & technical details' : 'إخفاء أرقام القطعة والتفاصيل الفنية'
-            : en ? 'Show part numbers & technical details (for mechanics)' : 'عرض أرقام القطعة والتفاصيل الفنية (للفنيين)'}
+            ? en ? 'Hide details' : 'إخفاء التفاصيل'
+            : en ? 'More info & technical details' : 'معلومات أكتر وتفاصيل فنية'}
           {showMechanic ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
         </button>
-        <Link href={`/parts/${encodeURIComponent(hit.id)}`} className="text-xs font-bold text-teal-800 underline-offset-4 hover:underline">
-          {en ? 'Open full page ↗' : 'صفحة القطعة ↗'}
-        </Link>
       </div>
 
       {showMechanic && (
-        <div className="cb-fade-up mt-4 space-y-3 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 text-xs">
+        <div className="cb-fade-up mt-3.5 space-y-3 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 text-xs">
           <div className="flex flex-wrap items-center gap-2 rounded-xl bg-white p-3">
             {hit.manufacturer && <span className="font-bold text-slate-600" dir="ltr">{hit.manufacturer}</span>}
             {hit.mpn && <span dir="ltr" className="rounded-lg bg-teal-900 px-2.5 py-1 font-mono font-bold text-white">{hit.mpn}</span>}
@@ -402,10 +478,15 @@ function CatalogCard({
 
           {hit.scopeWarning && <p className="rounded-xl bg-amber-50 p-3 leading-5 text-amber-900" role="note">{t(hit.scopeWarning)}</p>}
           {!!hit.offers?.length && <LocalOffers offers={hit.offers} />}
+
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <Link href={`/parts/${encodeURIComponent(hit.id)}`} className="font-bold text-teal-800 underline-offset-4 hover:underline">
+              {en ? 'Open full part page ↗' : 'فتح صفحة القطعة الكاملة ↗'}
+            </Link>
+            {eventId && <ResultFeedback initialVote={initialVote} key={`${eventId}:${hit.id}`} eventId={eventId} resultId={hit.id} />}
+          </div>
         </div>
       )}
-
-      {eventId && <ResultFeedback initialVote={initialVote} key={`${eventId}:${hit.id}`} eventId={eventId} resultId={hit.id} />}
     </article>
   );
 }
@@ -465,6 +546,38 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
   // Layer 2 (pendingPart): "Which car brand & model?" -> NEVER dumps all filters in the system!
   const [guidedFilter, setGuidedFilter] = useState(false);
   const [pendingPart, setPendingPart] = useState<{ label: string; category: string | null } | null>(null);
+
+  // Clicking the CarzBot logo resets search state immediately back to the clean Home screen
+  useEffect(() => {
+    if (!home) return;
+    const onReset = (ev: Event) => {
+      const custom = ev as CustomEvent<{ handled?: boolean }>;
+      if (custom.detail) custom.detail.handled = true;
+      setQ('');
+      setTerm('');
+      setHits([]);
+      setFamilyParts([]);
+      setOwnerReports([]);
+      setEvMatches([]);
+      setFamilySystem('');
+      setCommunity([]);
+      setExternalEvidence([]);
+      setIntent(null);
+      setEventId(null);
+      setError('');
+      setClarification('');
+      setSelectedPart('');
+      setEngineChoice('');
+      setGuidedFilter(false);
+      setPendingPart(null);
+      setCacheDismissed(true);
+      if (typeof window !== 'undefined' && window.location.pathname !== '/') {
+        window.history.replaceState(null, '', '/');
+      }
+    };
+    window.addEventListener('carzbot:reset-home', onReset);
+    return () => window.removeEventListener('carzbot:reset-home', onReset);
+  }, [home]);
 
   const showCached = !!cached && !cacheDismissed && !term && cached.query === initialQuery && q === initialQuery;
   const allHits = showCached ? cached.hits : hits;
@@ -584,7 +697,7 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
   const specs=engineChoice||selectedPart?[]:displayIntent?.serviceSpecs??[];
   const leads=engineChoice?[]:(displayIntent?.supplierReferences??[]).filter(r=>!selectedPart||r.category===selectedPart);
   const engines=selectedPart?[]:(displayIntent?.engineRecords??[]).filter(r=>!chosenCode||r.code===chosenCode&&(!chosenPower||r.kw===Number(chosenPower)));
-  const noResults = !engines.length && !leads.length && !specs.length && !regional.length && !displayFamilyParts.length && !displayOwnerReports.length && !displayEvMatches.length && !displayIntent?.vinDecoded && !displayIntent?.chooseFilter && !activePendingPart && (displayIntent?.requestedYears?.length??0)<2 && !displayHits.length && !displayCommunity.length && !displayEvidence.length && !isLocked && !displayIntent?.clarification;
+  const noResults = !engines.length && !leads.length && !specs.length && !regional.length && !displayFamilyParts.length && !displayOwnerReports.length && !displayEvMatches.length && !displayIntent?.diagnostic && !displayIntent?.vinDecoded && !displayIntent?.chooseFilter && !activePendingPart && (displayIntent?.requestedYears?.length??0)<2 && !displayHits.length && !displayCommunity.length && !displayEvidence.length && !isLocked && !displayIntent?.clarification;
 
   const refinement=[!displayIntent?.engineCode&&chosenCode,!displayIntent?.powerKw&&chosenPower&&chosenPower+' kW'].filter(Boolean).join(' ');
   const yearTerm=[displayTerm,refinement,selectedPart&&CATEGORY[selectedPart]?.label].filter(Boolean).join(' ');
@@ -673,8 +786,8 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
 
       {displayTerm && !activePendingPart && (
         <section className="mt-6 space-y-5" aria-live="polite">
-          {/* Smart Typo Recovery / Plain-Language Symptom Understanding Pill */}
-          {(displayIntent?.correctedTo || displayIntent?.symptomHint) && (
+          {/* Smart Typo Recovery Pill (skip redundant symptom pill when full DiagnosticCard is shown) */}
+          {(displayIntent?.correctedTo || (displayIntent?.symptomHint && !displayIntent?.diagnostic)) && (
             <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-teal-200 bg-teal-50/70 px-4 py-2.5 text-xs font-bold text-teal-950">
               <Sparkles size={14} className="shrink-0 text-teal-700" aria-hidden />
               {displayIntent.correctedTo && (
@@ -684,7 +797,7 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
                     : `فهمنا قصدك تلقائياً: «${displayIntent.correctedTo}»`}
                 </span>
               )}
-              {displayIntent.symptomHint && (
+              {displayIntent.symptomHint && !displayIntent.diagnostic && (
                 <span>
                   {en
                     ? `Matched symptom to: ${displayIntent.symptomHint.labelEn}`
@@ -692,6 +805,25 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
                 </span>
               )}
             </div>
+          )}
+
+          {/* Smart Diagnostic Symptom Helper Card (e.g. "في صوت خشخشة فالعربية") */}
+          {displayIntent?.diagnostic && (
+            <DiagnosticCard
+              advice={displayIntent.diagnostic}
+              vehicleLabelText={
+                displayIntent.brand && displayIntent.model
+                  ? [displayIntent.brand, displayIntent.model.toUpperCase()].join(' ')
+                  : null
+              }
+              onPickCause={(searchLabel, cat) => {
+                if (displayIntent.brand && displayIntent.model) {
+                  void run(`${searchLabel} ${displayIntent.brand} ${displayIntent.model}`);
+                } else {
+                  openLayer2(searchLabel, cat);
+                }
+              }}
+            />
           )}
 
           {/* Inline Decoded VIN Card (when a mechanic or driver pastes a 17-char VIN into main search!) */}
@@ -851,7 +983,7 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
               )}
               <div className="mt-4 flex flex-wrap gap-2 border-t border-slate-100 pt-4 text-xs">
                 <Link href="/families" className="rounded-xl bg-teal-50 px-3.5 py-2 font-extrabold text-teal-950 hover:bg-teal-100">
-                  {en ? 'Browse 10 Car Families →' : 'تصفح ١٠ عائلات سيارات ←'}
+                  {en ? 'Browse Car Families →' : 'تصفح عائلات السيارات ←'}
                 </Link>
                 <Link href="/ev" className="rounded-xl bg-emerald-50 px-3.5 py-2 font-extrabold text-emerald-950 hover:bg-emerald-100">
                   {en ? 'Egypt EV & Hybrid Hub →' : 'دليل الكهرباء والهايبرد في مصر ←'}
@@ -927,34 +1059,25 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
             />
           ))}
 
-          {/* 4. EGYPT VGV OWNERS GROUP REPORTS (Clearly separated & badged from official catalog!) */}
+          {/* 4. EGYPT OWNERS GROUP REPORTS (Compact heading — details tucked inside each card's dropdown) */}
           {displayOwnerReports.length > 0 && (
-            <section className="space-y-4" aria-label={en ? 'Egypt Owners Group Reports' : 'تجارب ملاك جروب VGV مصر'}>
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-amber-200 bg-amber-50/70 px-4 py-3">
-                <div>
-                  <h3 className="text-sm font-black text-amber-950">
-                    {en
-                      ? `Egypt VGV Owners Group Reports (${displayOwnerReports.length})`
-                      : `من تجارب ملاك جروب VGV مصر (${displayOwnerReports.length})`}
-                  </h3>
-                  <p className="mt-0.5 text-xs text-amber-900">
-                    {en
-                      ? 'Separate community layer distilled from real Egypt owner threads — always compare dimensions physically before installing.'
-                      : 'طبقة منفصلة من تجارب ملاك السوق المصري وليست اعتماداً رسمياً من الوكيل — طابق المقاس قبل التركيب دائماً.'}
-                  </p>
-                </div>
-              </div>
+            <section className="space-y-3" aria-label={en ? 'Egypt Owners Group Reports' : 'تجارب ملاك جروب VGV مصر'}>
+              <h3 className="px-1 text-xs font-extrabold text-amber-900">
+                {en
+                  ? `Owner-reported alternatives (${displayOwnerReports.length})`
+                  : `بدائل من تجارب الملاك (${displayOwnerReports.length})`}
+              </h3>
               {displayOwnerReports.slice(0, displayIntent?.mode === 'vehicle' ? 6 : 20).map(report => (
                 <OwnerReportCard key={report.id} report={report} />
               ))}
               {displayIntent?.mode === 'vehicle' && displayOwnerReports.length > 6 && (
                 <Link
                   href="/families/vgv?tab=owners"
-                  className="inline-flex items-center gap-2 rounded-xl border border-amber-300 bg-amber-50 px-4 py-2.5 text-xs font-extrabold text-amber-950 transition hover:bg-amber-100"
+                  className="inline-flex items-center gap-2 rounded-xl border border-amber-300 bg-amber-50 px-4 py-2 text-xs font-extrabold text-amber-950 transition hover:bg-amber-100"
                 >
                   {en
-                    ? `Browse all ${displayOwnerReports.length} Egypt owner reports on the VGV Family page →`
-                    : `تصفح كل تجارب ملاك مصر (${displayOwnerReports.length} قطعة) في صفحة عائلة VGV ←`}
+                    ? `All owner reports (${displayOwnerReports.length}) →`
+                    : `كل تجارب الملاك (${displayOwnerReports.length}) ←`}
                 </Link>
               )}
             </section>

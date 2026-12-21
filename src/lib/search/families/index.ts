@@ -7,6 +7,7 @@ import vagData from './vag.json';
 import nissanRenaultData from './nissan-renault.json';
 import mgSaicData from './mg-saic.json';
 import vgvOwnerReportsData from './vgv-owner-reports.json';
+import vgvOfficialIndexData from './vgv-official-index.json';
 import partPhotosData from '../part-photos.json';
 import { canonicalBrand, norm, numberKey, type Intent } from '../intent';
 import type {
@@ -33,6 +34,97 @@ const FAMILIES: Record<string, FamilyDatabase> = {
 const OWNER_REPORTS: Record<string, OwnerReport[]> = {
   vgv: vgvOwnerReportsData as unknown as OwnerReport[],
 };
+
+type VgvOfficialEntry = { pn: string; k: string; models: string[]; nameEn: string; block: string };
+let vgvOfficialMap: Map<string, VgvOfficialEntry> | null = null;
+function getVgvOfficialMap(): Map<string, VgvOfficialEntry> {
+  if (!vgvOfficialMap) {
+    vgvOfficialMap = new Map<string, VgvOfficialEntry>();
+    for (const row of vgvOfficialIndexData as VgvOfficialEntry[]) {
+      vgvOfficialMap.set(row.k, row);
+    }
+  }
+  return vgvOfficialMap;
+}
+
+function inferOfficialCategory(nameEn: string, block: string): { system: string; category: string } {
+  const text = `${nameEn} ${block}`.toLowerCase();
+  if (text.includes('oil filter')) return { system: 'filters', category: 'oil_filter' };
+  if (text.includes('air filter')) return { system: 'filters', category: 'air_filter' };
+  if (text.includes('cabin') || text.includes('pollen')) return { system: 'filters', category: 'cabin_filter' };
+  if (text.includes('fuel filter')) return { system: 'filters', category: 'fuel_filter' };
+  if (text.includes('fuel pump')) return { system: 'fuel_exhaust', category: 'fuel_pump' };
+  if (text.includes('water pump')) return { system: 'cooling_ac', category: 'water_pump' };
+  if (text.includes('thermostat')) return { system: 'cooling_ac', category: 'thermostat' };
+  if (text.includes('radiator')) return { system: 'cooling_ac', category: 'radiator' };
+  if (text.includes('condenser')) return { system: 'cooling_ac', category: 'condenser' };
+  if (text.includes('compressor')) return { system: 'cooling_ac', category: 'ac_compressor' };
+  if (text.includes('alternator') || text.includes('generator')) return { system: 'electrical', category: 'alternator' };
+  if (text.includes('starter')) return { system: 'electrical', category: 'starter' };
+  if (text.includes('spark plug')) return { system: 'ignition', category: 'spark_plug' };
+  if (text.includes('ignition coil')) return { system: 'ignition', category: 'ignition_coil' };
+  if (text.includes('brake pad') || text.includes('brake lining')) return { system: 'brakes', category: 'brake_pad' };
+  if (text.includes('brake disc') || text.includes('brake rotor')) return { system: 'brakes', category: 'brake_disc' };
+  if (text.includes('shock') || text.includes('strut')) return { system: 'suspension_steering', category: 'shock_absorber' };
+  if (text.includes('stabilizer') || text.includes('sway')) return { system: 'suspension_steering', category: 'stabilizer_link' };
+  if (text.includes('control arm') || text.includes('swing arm')) return { system: 'suspension_steering', category: 'control_arm' };
+  if (text.includes('wheel hub') || text.includes('bearing')) return { system: 'suspension_steering', category: 'wheel_bearing' };
+  if (text.includes('steering')) return { system: 'suspension_steering', category: 'steering_rack' };
+  if (text.includes('drive shaft') || text.includes('axle')) return { system: 'drivetrain', category: 'cv_joint' };
+  if (text.includes('clutch')) return { system: 'drivetrain', category: 'clutch_kit' };
+  if (text.includes('turbo')) return { system: 'engine', category: 'turbocharger' };
+  if (text.includes('oxygen') || text.includes('lambda')) return { system: 'fuel_exhaust', category: 'oxygen_sensor' };
+  if (text.includes('headlamp') || text.includes('headlight') || text.includes('lamp')) return { system: 'wipers_lighting', category: 'headlamp' };
+  if (text.includes('wiper')) return { system: 'wipers_lighting', category: 'wiper' };
+  if (text.includes('belt')) return { system: 'engine', category: 'belt' };
+  if (text.includes('bumper')) return { system: 'body', category: 'bumper' };
+  return { system: 'engine', category: 'engine_assembly' };
+}
+
+function officialEntryToPart(entry: VgvOfficialEntry): FamilyPart {
+  const { system, category } = inferOfficialCategory(entry.nameEn, entry.block);
+  const sharedBoth = entry.models.includes('u70-pro') && entry.models.includes('u75-plus');
+  return {
+    id: `vgv:catalog-${entry.k}`,
+    system,
+    category,
+    photoCategory: category,
+    safetySensitive: ['brake_pad', 'brake_disc', 'shock_absorber', 'control_arm', 'wheel_bearing', 'steering_rack', 'cv_joint'].includes(category),
+    bestTier: 'vgv_regional_oem',
+    nameEn: entry.nameEn || `VGV Genuine Part ${entry.pn}`,
+    nameAr: `${entry.nameEn || 'قطعة VGV أصلية'} (رقم ${entry.pn})`,
+    position: entry.block || '',
+    vgvModels: entry.models,
+    engineCodes: [],
+    oemNumbers: [entry.pn],
+    specs: `Official VGV factory catalog · Diagram: ${entry.block || 'Factory Assembly'}`,
+    warnings: '',
+    replacements: [
+      {
+        brand: 'VGV / Sinotruk Genuine',
+        mpn: entry.pn,
+        tier: 'vgv_regional_oem',
+        sourceUrl: 'https://vgvmotor.ru/parts/catalog/',
+        notes: 'Official VGV U70 PRO / U75 PLUS Factory Parts Catalog',
+      },
+    ],
+    donors: sharedBoth
+      ? [
+          {
+            brand: 'VGV',
+            model: 'U70 Pro & U75 Plus (Shared Factory Part)',
+            years: '2021–2026',
+            engine: '1.5T / 2.0T',
+            region: 'Chinese',
+            sharedNumber: entry.pn,
+            tier: 'vgv_regional_oem',
+            sourceUrl: 'https://vgvmotor.ru/parts/catalog/',
+            notes: 'Identical factory part number in both U70 PRO & U75 PLUS catalogs',
+          },
+        ]
+      : [],
+  };
+}
 
 export const BRAND_TO_FAMILY_SLUG: Record<string, string> = {
   vgv: 'vgv',
@@ -242,6 +334,10 @@ export function getFamilyPartById(id: string): { family: FamilyDatabase; part: F
   for (const fam of Object.values(FAMILIES)) {
     const found = fam.parts.find(p => p.id === id);
     if (found) return { family: fam, part: found };
+  }
+  if (id.startsWith('vgv:catalog-')) {
+    const entry = getVgvOfficialMap().get(id.slice('vgv:catalog-'.length));
+    if (entry) return { family: FAMILIES.vgv, part: officialEntryToPart(entry) };
   }
   return null;
 }
@@ -668,6 +764,14 @@ export function searchFamilies(intent: Intent, rawQuery: string): FamilyPart[] {
           results.push({ score: 55 + matchedDonors.length, part, isNative: false });
         }
       }
+    }
+  }
+
+  // Fallback: exact OEM lookup across all 2,310 official VGV U70 PRO & U75 PLUS factory catalog numbers!
+  if (exact && !results.length) {
+    const official = getVgvOfficialMap().get(exact);
+    if (official) {
+      results.push({ score: 95, part: officialEntryToPart(official), isNative: true });
     }
   }
 

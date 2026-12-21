@@ -192,4 +192,65 @@ check('Pre-production years still return zero hits across families', () => {
   assert.equal(searchFamilies(intent, q).length, 0);
 });
 
+check('Bidirectional symmetry: VGV U70 Pro oil filter shows Hyundai & Kia in top 6 (NO false Toyota Belta W 610/1 leak!)', () => {
+  const qVgv = 'فلتر زيت VGV U70 Pro';
+  const iVgv = parseSearch(qVgv, vehicles);
+  const hVgv = searchFamilies(iVgv, qVgv);
+  const oil = hVgv.find(p => p.id === 'vgv:filters-oil-filter-tle4g15d-15t');
+  assert.ok(oil, 'Expected VGV U70 Pro TLE4G15D oil filter');
+  const top6 = oil.donors.slice(0, 6).map(d => d.brand);
+  assert.ok(top6.includes('Hyundai'), `Expected Hyundai in VGV top 6 donors, got ${JSON.stringify(top6)}`);
+  assert.ok(top6.includes('Kia'), `Expected Kia in VGV top 6 donors, got ${JSON.stringify(top6)}`);
+  assert.ok(
+    !oil.donors.some(d => d.brand === 'Toyota' && d.model.includes('Belta')),
+    'Toyota Belta (W 610/1, 3/4-16 thread) must NOT appear on VGV TLE4G15D (M20x1.5 thread)!',
+  );
+
+  // Reverse direction: Hyundai Elantra AD oil filter must surface VGV in top 6!
+  const qHy = 'فلتر زيت هيونداي النترا AD';
+  const iHy = parseSearch(qHy, vehicles);
+  const hHy = searchFamilies(iHy, qHy);
+  const hyOil = hHy.find(p => p.oemNumbers.includes('26300-35504'));
+  assert.ok(hyOil, 'Expected Hyundai 26300-35504 oil filter');
+  const hyTop6 = hyOil.donors.slice(0, 6).map(d => d.brand);
+  assert.ok(hyTop6.includes('VGV'), `Expected VGV in Hyundai top 6 donors, got ${JSON.stringify(hyTop6)}`);
+});
+
+check('Bidirectional symmetry: VGV U75 Plus oil filter shows Volkswagen/Skoda/Audi in top 6', () => {
+  const q = 'فلتر زيت VGV U75 Plus';
+  const intent = parseSearch(q, vehicles);
+  const hits = searchFamilies(intent, q);
+  const oil = hits.find(p => p.id === 'vgv:filters-oil-filter-hy4c20b-20t');
+  assert.ok(oil, 'Expected VGV U75 Plus 2.0T oil filter');
+  const top6 = oil.donors.slice(0, 6).map(d => d.brand);
+  assert.ok(
+    top6.includes('Volkswagen') || top6.includes('Skoda') || top6.includes('Audi'),
+    `Expected VAG brand in VGV U75 Plus top 6 donors, got ${JSON.stringify(top6)}`,
+  );
+});
+
+check('Official VGV Factory Catalog parts & 2,310-OEM index resolve cleanly', () => {
+  const wp = searchFamilies(parseSearch('طرمبة مياه VGV U70 Pro', vehicles), 'طرمبة مياه VGV U70 Pro');
+  assert.ok(wp.some(p => p.oemNumbers.includes('80300563')), 'Expected official VGV water pump 80300563');
+
+  const arm = searchFamilies(parseSearch('مقصات VGV U70 Pro', vehicles), 'مقصات VGV U70 Pro');
+  assert.ok(arm.some(p => p.oemNumbers.includes('20010901')), 'Expected official VGV control arm 20010901');
+
+  const disc = searchFamilies(parseSearch('طنابير VGV U70 Pro', vehicles), 'طنابير VGV U70 Pro');
+  assert.ok(disc.some(p => p.oemNumbers.includes('20011967')), 'Expected official VGV brake disc 20011967');
+
+  // Exact raw OEM lookup from the 2,310-part official VGV catalog index (not in curated 20)
+  const rawOem = '20010951';
+  const rawHits = searchFamilies(parseSearch(rawOem, vehicles), rawOem);
+  assert.ok(rawHits.length >= 1 && rawHits.some(p => p.oemNumbers.includes('20010951')), 'Expected 20010951 shared strut bearing');
+});
+
+check('Ingested DENSO Europe & KYB 2022 parts resolve across Egypt families', () => {
+  const densoAlt = searchFamilies(parseSearch('دينامو تويوتا كورولا', vehicles), 'دينامو تويوتا كورولا');
+  assert.ok(densoAlt.some(p => p.replacements.some(r => r.brand === 'DENSO')), 'Expected DENSO alternator for Toyota Corolla');
+
+  const kybShock = searchFamilies(parseSearch('مساعدين كيا سبورتاج', vehicles), 'مساعدين كيا سبورتاج');
+  assert.ok(kybShock.some(p => p.replacements.some(r => r.brand === 'KYB')), 'Expected KYB shock absorbers for Kia Sportage');
+});
+
 console.log(`\nALL ${passed} MASTER FAMILY ACCURACY CHECKS PASSED!`);
