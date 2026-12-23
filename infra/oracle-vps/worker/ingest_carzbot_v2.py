@@ -419,9 +419,10 @@ def infer_category(text: str) -> tuple[str, str]:
         return ("ignition", "spark_plug")
     rules = [
         ("oil filter", ("filters", "oil_filter")),
-        ("air filter", ("filters", "air_filter")),
         ("cabin", ("filters", "cabin_filter")),
         ("pollen", ("filters", "cabin_filter")),
+        ("interior air", ("filters", "cabin_filter")),
+        ("air filter", ("filters", "air_filter")),
         ("fuel filter", ("filters", "fuel_filter")),
         ("spark plug", ("ignition", "spark_plug")),
         ("glow plug", ("ignition", "spark_plug")),

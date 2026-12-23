@@ -66,6 +66,15 @@ function safeTier(raw: string | undefined): ConfidenceTier {
     : 'manufacturer_catalog';
 }
 
+function parseYearBounds(years: string): [number, number] | null {
+  const nums = years.match(/(?:19|20)\d{2}/g)?.map(Number) ?? [];
+  if (!nums.length) return null;
+  const start = Math.min(...nums);
+  const openEnded = /present|\+/i.test(years);
+  const end = openEnded ? 2030 : nums.length >= 2 ? Math.max(...nums) : start + 2;
+  return [start, end];
+}
+
 function safeRegion(raw: string | undefined): DonorRegion {
   return raw && VALID_REGIONS.has(raw as DonorRegion)
     ? (raw as DonorRegion)
@@ -207,9 +216,12 @@ export async function searchTypesenseV2(
     params.set('per_page', String(maxResults + 6));
     if (intent.category) {
       filters.push(`category:=${intent.category}`);
+      // Master Family docs are already resolved with exact year/generation/trim scoping by searchFamilies();
+      // only enrich with supplemental Bronze/OEM/approved catalogs from Typesense to avoid cross-generation leaks!
+      filters.push('source_kind:!=master_family');
     } else {
-      // For vehicle-only queries, prioritize curated + top aftermarket over raw engine bolts
-      filters.push('source_kind:=[master_family,mann_catalog,denso_catalog,ngk_catalog,bosch_catalog,kyb_catalog,llm_approved]');
+      // For vehicle-only queries, prioritize top aftermarket/approved catalogs over raw engine bolts
+      filters.push('source_kind:=[mann_catalog,denso_catalog,ngk_catalog,bosch_catalog,kyb_catalog,llm_approved]');
     }
   } else {
     return [];
@@ -239,10 +251,32 @@ export async function searchTypesenseV2(
       const doc = hit.document;
       if (!doc?.id || seen.has(doc.id)) continue;
       // Extra strict guard on non-exact searches: ensure the searched model actually appears in the part's Egypt vehicles
+      // AND strictly honor intent.year when specified!
       if (!intent.exactNumber && intent.model) {
         const needle = intent.model.toLowerCase().split(/\s+/)[0] ?? '';
+        const brandNeedle = (intent.brand ?? '').toLowerCase();
         const vehText = `${(doc.vehicles ?? []).join(' ')} ${doc.name_en} ${doc.name_ar}`.toLowerCase();
         if (needle.length >= 2 && !vehText.includes(needle)) continue;
+        if (intent.year && doc.top_donors_json) {
+          try {
+            const parsedDonors = JSON.parse(doc.top_donors_json) as Array<{ brand?: string; model?: string; years?: string }>;
+            const matchedDonors = parsedDonors.filter((d) => {
+              const b = String(d.brand ?? '').toLowerCase();
+              const m = String(d.model ?? '').toLowerCase();
+              return (!brandNeedle || b.includes(brandNeedle) || brandNeedle.includes(b)) && (needle.length < 2 || m.includes(needle));
+            });
+            if (matchedDonors.length > 0) {
+              const yearOk = matchedDonors.some((d) => {
+                const bounds = parseYearBounds(String(d.years ?? ''));
+                if (!bounds) return true;
+                return intent.year! >= bounds[0] && intent.year! <= bounds[1];
+              });
+              if (!yearOk) continue;
+            }
+          } catch {
+            // ignore malformed JSON
+          }
+        }
       }
       seen.add(doc.id);
       out.push(docToFamilyPart(doc));

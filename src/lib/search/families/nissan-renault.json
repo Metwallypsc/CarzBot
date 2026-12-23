@@ -17,8 +17,8 @@
     "updatedAt": "2026-12-22",
     "stats": {
       "models": 16,
-      "partGroups": 47,
-      "replacements": 76,
+      "partGroups": 48,
+      "replacements": 79,
       "uniqueDonors": 181,
       "donorsByRegion": {
         "Japanese_Korean": 56,
@@ -6756,6 +6756,80 @@
           "tier": "manufacturer_catalog",
           "sourceUrl": "https://kyb-europe.com/catalogue/",
           "notes": "Official KYB 2022 Rear Shock Absorber Catalog"
+        }
+      ]
+    },
+    {
+      "id": "nissan-renault:air-filter-duster-logan-sandero",
+      "system": "filters",
+      "category": "air_filter",
+      "photoCategory": "air_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Air Filter (Renault Duster / Logan / Sandero Stepway 1.6L H4M & K4M)",
+      "nameAr": "فلتر هواء موتور (رينو داستر ولوجان وسانديرو ستيب واي 1.6)",
+      "position": "",
+      "vgvModels": [
+        "renault-duster",
+        "renault-logan",
+        "renault-sandero-stepway"
+      ],
+      "engineCodes": [
+        "H4M 1.6L",
+        "K4M 1.6L"
+      ],
+      "oemNumbers": [
+        "16546-7674R",
+        "8200431051",
+        "16546-0509R"
+      ],
+      "specs": "Exact panel air filter for Renault Duster (H4M/K4M), Logan & Sandero Stepway in Egypt.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "C 27 030",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Renault Duster II / Logan / Sandero H4M 1.6L exact OE air filter"
+        },
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "C 1858/2",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Renault Duster I / Logan / Sandero K4M 1.6L air filter"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "F 026 400 494",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.boschaftermarket.com",
+          "notes": "High dust-capacity paper media for Egypt roads"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Dacia",
+          "model": "Duster / Logan / Sandero II",
+          "years": "2013–2026",
+          "engine": "1.6L SCe H4M",
+          "region": "European",
+          "sharedNumber": "MANN C 27 030",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Identical Dacia/Renault air box"
+        },
+        {
+          "brand": "Nissan",
+          "model": "Terrano / Captur / Kicks (H4M/HR16DE)",
+          "years": "2014–2025",
+          "engine": "HR16DE 1.6L",
+          "region": "Japanese_Korean",
+          "sharedNumber": "16546-7674R",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Shared Renault-Nissan Alliance 1.6L intake"
         }
       ]
     }

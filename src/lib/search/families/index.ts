@@ -505,6 +505,23 @@ function matchingModelSlugs(
 }
 
 /**
+ * Returns true if the queried brand+model belongs to a registered Master Family
+ * and the requested model year falls strictly OUTSIDE all known production windows for that model
+ * (e.g. "Jetour Dashing 2015", "VGV Bolden S6 2020"). Used to keep live Typesense fail-closed.
+ */
+export function isOutsideMasterFamilyProductionYear(intent: Intent): boolean {
+  if (!intent.brand || !intent.model || !intent.year) return false;
+  for (const fam of Object.values(FAMILIES)) {
+    if (!brandBelongsToFamily(intent.brand, fam)) continue;
+    const anyYearSlugs = matchingModelSlugs(fam, { brand: intent.brand, model: intent.model, generation: intent.generation, year: null });
+    if (!anyYearSlugs.length) continue;
+    const scopedSlugs = matchingModelSlugs(fam, intent);
+    if (scopedSlugs.length === 0) return true;
+  }
+  return false;
+}
+
+/**
  * Compute live bidirectional Cross-Family Connections for any Master Family slug.
  * Every connection is grounded directly in verified shared OEM/aftermarket donor links.
  */

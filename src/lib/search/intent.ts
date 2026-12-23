@@ -248,9 +248,10 @@ export function parseIntent(raw:string,vehicles:VehicleName[]):Intent {
     .map(group=>best(text,group.map(phrase=>({key:group[0],phrase})))).filter(x=>!!x):[];
  const side=sides[0]?.key as 'left'|'right'|undefined;
  const brandMatch=best(text,brandHints);
+ const modelText=cat?` ${text} `.replace(` ${cat.phrase} `,' ').trim().replace(/\s+/g,' '):text;
  const options=vehicles.filter(v=>(!brandMatch||canonicalBrand(v.brand)===brandMatch.key)&&
    (!mitsubishiLancer||canonicalBrand(v.brand)==='Mitsubishi'));
- const matches=options.flatMap(v=>{const key=modelForMake(v.brand,v.model);return [v.model,key,...(modelAliases[key]??[])].map(a=>({key,phrase:norm(a),brand:canonicalBrand(v.brand)}));}).filter(x=>(x.phrase.length>=2||brandMatch&&/^[a-z0-9]$/.test(x.phrase)&&has(text,brandMatch.phrase+' '+x.phrase))&&(brandMatch||!/^\d+$/.test(x.phrase))&&has(text,x.phrase)).sort((a,b)=>b.phrase.length-a.phrase.length);
+ const matches=options.flatMap(v=>{const key=modelForMake(v.brand,v.model);return [v.model,key,...(modelAliases[key]??[])].map(a=>({key,phrase:norm(a),brand:canonicalBrand(v.brand)}));}).filter(x=>(x.phrase.length>=2||brandMatch&&/^[a-z0-9]$/.test(x.phrase)&&has(modelText,brandMatch.phrase+' '+x.phrase))&&(brandMatch||!/^\d+$/.test(x.phrase))&&has(modelText,x.phrase)).sort((a,b)=>b.phrase.length-a.phrase.length);
  const winner=matches[0];
  const ambiguous=multipleBrands||!!winner&&matches.some(x=>x.brand!==winner.brand || (x.key!==winner.key&&!has(winner.phrase,x.phrase)));
  const unclearG2=winner?.brand==='Jetour'&&has(text,'g2');
