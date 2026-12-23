@@ -54,7 +54,7 @@ def sync_demand_backlog() -> dict[str, int]:
         # 2. Suspected mismatch feedback flags
         fb_rows = conn.execute(
             """
-            SELECT result_id, count(*)::int AS cnt, max(created_at) AS last_seen
+            SELECT result_id, count(*)::int AS cnt, max(updated_at) AS last_seen
             FROM public.search_result_feedback
             WHERE vote = 'suspected_mismatch'
             GROUP BY result_id
