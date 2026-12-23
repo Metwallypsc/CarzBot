@@ -248,9 +248,12 @@ export async function smartSearch(q:string, modelId:number|null, context?:Search
  const community=intent.mode==='unknown'||!/^VGV$/i.test(intent.brand??'')?[]:communityGroups(intent);  // separate private layer, VGV searches only
  if((intent.unresolvedVehicle||intent.mode==='unknown')&&!evMatches.length)return {intent,hits:[],externalEvidence:[],community,familyParts:[],ownerReports:[],evMatches:[]};
  const localFamilyParts=searchFamilies(intent,effectiveQuery);
- const existingFamilyIds=new Set(localFamilyParts.map(p=>p.id));
+ const existingFamilyIds=new Set(localFamilyParts.filter(p=>!p.id.startsWith('vgv:catalog-')).map(p=>p.id));
  const liveV2Parts=useLocal?[]:await searchTypesenseV2(intent,effectiveQuery,existingFamilyIds,6);
- const familyParts=[...localFamilyParts,...liveV2Parts];
+ const liveById=new Map(liveV2Parts.map(p=>[p.id,p]));
+ const enrichedLocal=localFamilyParts.map(p=>p.id.startsWith('vgv:catalog-')&&liveById.has(p.id)?{...p,nameAr:liveById.get(p.id)!.nameAr}:p);
+ const enrichedIds=new Set(enrichedLocal.map(p=>p.id));
+ const familyParts=[...enrichedLocal,...liveV2Parts.filter(p=>!enrichedIds.has(p.id))];
  const ownerReports=searchOwnerReports(intent,effectiveQuery);
  if(familyParts.length||ownerReports.length)intent.catalogEmpty=false;
  const suppliers=supplierReferences(intent);

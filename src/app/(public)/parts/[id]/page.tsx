@@ -22,7 +22,14 @@ export default async function PartPage({params}:{params:Promise<{id:string}>}){
  const familyFound=getFamilyPartById(id);
  if(familyFound){
    const en=await getEnglish();
-   const {family,part}=familyFound;
+   const {family}=familyFound;
+   let part=familyFound.part;
+   if(id.startsWith('vgv:catalog-')){
+     const liveV2=await getV2PartById(id);
+     if(liveV2?.part.nameAr){
+       part={...part,nameAr:liveV2.part.nameAr};
+     }
+   }
    const primaryModel=family.models.find(m=>part.vgvModels.includes(m.slug)&&m.photo)??family.models.find(m=>part.vgvModels.includes(m.slug))??null;
    const modelLabels=Object.fromEntries(family.models.map(m=>[m.slug,m.name.replace(/^Sinotruk\s+/i,'')]));
    return <section className="mx-auto w-full max-w-4xl space-y-5 px-5 py-8">
