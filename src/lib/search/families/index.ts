@@ -10,6 +10,8 @@ import stellantisData from './stellantis.json';
 import changanGwmData from './changan-gwm.json';
 import mitsubishiSuzukiData from './mitsubishi-suzuki.json';
 import hondaData from './honda.json';
+import chevroletData from './chevrolet.json';
+import fiatData from './fiat.json';
 import vgvOwnerReportsData from './vgv-owner-reports.json';
 import vgvOfficialIndexData from './vgv-official-index.json';
 import { getPartCategoryPhoto } from '../part-photos';
@@ -22,7 +24,7 @@ import type {
   OwnerReport,
 } from './types';
 
-// CarzBot Interconnected Master Family Registry (12 Egypt Master Families · 196 Models · 273 Verified Part Groups).
+// CarzBot Interconnected Master Family Registry (14 Egypt Master Families · 219 Models · 345+ Verified Part Groups).
 const FAMILIES: Record<string, FamilyDatabase> = {
   'hyundai-kia': hyundaiKiaData as unknown as FamilyDatabase,
   'chery-jetour': cheryJetourData as unknown as FamilyDatabase,
@@ -36,6 +38,8 @@ const FAMILIES: Record<string, FamilyDatabase> = {
   'changan-gwm': changanGwmData as unknown as FamilyDatabase,
   'mitsubishi-suzuki': mitsubishiSuzukiData as unknown as FamilyDatabase,
   honda: hondaData as unknown as FamilyDatabase,
+  chevrolet: chevroletData as unknown as FamilyDatabase,
+  fiat: fiatData as unknown as FamilyDatabase,
 };
 
 const OWNER_REPORTS: Record<string, OwnerReport[]> = {
@@ -175,6 +179,10 @@ export const BRAND_TO_FAMILY_SLUG: Record<string, string> = {
   suzuki: 'mitsubishi-suzuki',
   honda: 'honda',
   acura: 'honda',
+  chevrolet: 'chevrolet',
+  daewoo: 'chevrolet',
+  fiat: 'fiat',
+  'alfa romeo': 'fiat',
 };
 
 export function getFamilyOwnerReports(slug: string): OwnerReport[] {
@@ -234,7 +242,7 @@ export function familyVehicleNames(): { brand: string; model: string }[] {
     for (const m of fam.models) {
       const brand = m.brand ?? fam.family.brand;
       const stripped = m.name
-        .replace(/^(?:Sinotruk\s+)?(?:Volkswagen|VW|Skoda|SEAT|Audi|CUPRA|Hyundai|Kia|Genesis|Chery|Speranza|Jetour|OMODA|EXEED|Geely|Toyota|Lexus|Nissan|Renault|MG|VGV|Peugeot|Citroën|Citroen|Opel|BYD|Changan|Haval|BAIC|Mitsubishi|Suzuki|Honda|Acura)\s+/i, '')
+        .replace(/^(?:Sinotruk\s+)?(?:Volkswagen|VW|Skoda|SEAT|Audi|CUPRA|Hyundai|Kia|Genesis|Chery|Speranza|Jetour|OMODA|EXEED|Geely|Toyota|Lexus|Nissan|Renault|MG|VGV|Peugeot|Citroën|Citroen|Opel|BYD|Changan|Haval|BAIC|Mitsubishi|Suzuki|Honda|Acura|Chevrolet|Daewoo|Fiat|Alfa\s+Romeo)\s+/i, '')
         .replace(/\s*\([^)]*\)\s*/g, ' ')
         .trim();
 
@@ -249,7 +257,7 @@ export function familyVehicleNames(): { brand: string; model: string }[] {
         const firstPrefix = parts[0]?.split(/\s+/)[0] ?? '';
         for (let i = 0; i < parts.length; i++) {
           const seg = parts[i];
-          const explicitBrand = seg.match(/^(CUPRA|Kia|Hyundai|Toyota|Lexus|Renault|Nissan|Skoda|SEAT|Audi|Chery|Jetour|OMODA|Peugeot|Citroën|Citroen|Opel|BYD|Changan|Haval|BAIC|Mitsubishi|Suzuki|Honda|Acura)\s+(.+)$/i);
+          const explicitBrand = seg.match(/^(CUPRA|Kia|Hyundai|Toyota|Lexus|Renault|Nissan|Skoda|SEAT|Audi|Chery|Jetour|OMODA|Peugeot|Citroën|Citroen|Opel|BYD|Changan|Haval|BAIC|Mitsubishi|Suzuki|Honda|Acura|Chevrolet|Daewoo|Fiat)\s+(.+)$/i);
           if (explicitBrand) {
             add(explicitBrand[1], explicitBrand[2]);
           } else if (i > 0 && /^(?:VI|VII|VIII|MK\d+|E\d+|A\d+|B\d+|C\d+|J\d+|T\d+|N\d+|PRO|PLUS|MAX)$/i.test(seg) && firstPrefix) {
@@ -355,6 +363,10 @@ const GENERATION_SYNONYMS: Record<string, string[]> = {
   'cr v': ['honda-crv'],
   'hr v': ['honda-hrv'],
   'zr v': ['honda-hrv'],
+  'new optra': ['chevrolet-new-optra'],
+  'optra': ['chevrolet-optra-classic', 'chevrolet-new-optra'],
+  'grande punto': ['fiat-punto'],
+  '500x': ['fiat-500x'],
 };
 
 function modelMatchesRecord(
@@ -382,7 +394,7 @@ function modelMatchesRecord(
   const nameArNorm = norm(m.nameAr);
   const brandStripped = norm(
     m.name
-      .replace(/^(?:Sinotruk\s+)?(?:Volkswagen|VW|Skoda|SEAT|Audi|CUPRA|Hyundai|Kia|Genesis|Chery|Speranza|Jetour|OMODA|EXEED|Geely|Toyota|Lexus|Nissan|Renault|MG|VGV|Peugeot|Citroën|Citroen|Opel|BYD|Changan|Haval|BAIC|Mitsubishi|Suzuki|Honda|Acura)\s+/i, '')
+      .replace(/^(?:Sinotruk\s+)?(?:Volkswagen|VW|Skoda|SEAT|Audi|CUPRA|Hyundai|Kia|Genesis|Chery|Speranza|Jetour|OMODA|EXEED|Geely|Toyota|Lexus|Nissan|Renault|MG|VGV|Peugeot|Citroën|Citroen|Opel|BYD|Changan|Haval|BAIC|Mitsubishi|Suzuki|Honda|Acura|Chevrolet|Daewoo|Fiat|Alfa\s+Romeo)\s+/i, '')
       .replace(/\s*\([^)]*\)\s*/g, ' '),
   );
 
@@ -448,7 +460,7 @@ function matchingModelSlugs(
   const exactStripped = candidates.filter(m => {
     const stripped = norm(
       m.name
-        .replace(/^(?:Volkswagen|VW|Skoda|SEAT|Audi|CUPRA|Hyundai|Kia|Genesis|Chery|Speranza|Jetour|OMODA|EXEED|Geely|Toyota|Lexus|Nissan|Renault|MG|Peugeot|Citroën|Citroen|Opel|BYD|Changan|Haval|BAIC|Mitsubishi|Suzuki|Honda|Acura)\s+/i, '')
+        .replace(/^(?:Volkswagen|VW|Skoda|SEAT|Audi|CUPRA|Hyundai|Kia|Genesis|Chery|Speranza|Jetour|OMODA|EXEED|Geely|Toyota|Lexus|Nissan|Renault|MG|Peugeot|Citroën|Citroen|Opel|BYD|Changan|Haval|BAIC|Mitsubishi|Suzuki|Honda|Acura|Chevrolet|Daewoo|Fiat|Alfa\s+Romeo)\s+/i, '')
         .replace(/\s*\([^)]*\)\s*/g, ' '),
     );
     return stripped === intentModelNorm || norm(m.slug) === intentModelNorm || norm(m.slug) === norm(`${side.brand ?? ''} ${intentModelNorm}`);

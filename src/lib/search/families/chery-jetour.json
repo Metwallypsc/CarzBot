@@ -14,20 +14,20 @@
     "parentCompany": "Chery Holding Group (GB Auto & Kasrawy Egypt)",
     "descriptionEn": "Complete Egypt master database covering 19 models from Speranza A113/A516/Tiggo (2006) through Chery Arrizo 5/6/8, Tiggo 3/4/7/8 Pro Max, Jetour X70/X90/Dashing/T2 & OMODA C5 (2026), directly linked to Toyota (CUK 1919 & RAV4), VGV (NGK BKR6E) & VAG.",
     "descriptionAr": "قاعدة البيانات الشاملة لمجموعة شيري وجيتور وأومودا في مصر (19 موديل من اسبيرانزا 2006 حتى أريزو 5/6/8 وتيجو 3/4/7/8 برو ماكس وجيتور X70/داشينج/T2 وأومودا C5 حتى 2026) متصلة مباشرة بعائلة تويوتا و VGV وفولكس فاجن.",
-    "updatedAt": "2026-12-22",
+    "updatedAt": "2026-12-23",
     "stats": {
       "models": 19,
-      "partGroups": 19,
-      "replacements": 45,
-      "uniqueDonors": 52,
+      "partGroups": 29,
+      "replacements": 75,
+      "uniqueDonors": 65,
       "donorsByRegion": {
-        "Japanese_Korean": 13,
-        "Chinese": 30,
+        "Japanese_Korean": 18,
+        "Chinese": 38,
         "European": 9
       },
       "systems": 10,
       "vehiclePhotos": 11,
-      "partCategoryPhotos": 14
+      "partCategoryPhotos": 21
     }
   },
   "systems": [
@@ -63,13 +63,13 @@
     },
     {
       "id": "fuel_exhaust",
-      "nameEn": "Fuel & Exhaust",
-      "nameAr": "الوقود والشكمان"
+      "nameEn": "Fuel_Exhaust",
+      "nameAr": "fuel_exhaust"
     },
     {
       "id": "drivetrain",
-      "nameEn": "Drivetrain & Gearbox",
-      "nameAr": "الفتيس والدبرياج"
+      "nameEn": "Drivetrain",
+      "nameAr": "drivetrain"
     },
     {
       "id": "electrical",
@@ -128,9 +128,9 @@
         }
       ],
       "stats": {
-        "parts": 6,
-        "replacements": 16,
-        "donors": 27
+        "parts": 15,
+        "replacements": 43,
+        "donors": 38
       }
     },
     {
@@ -178,9 +178,9 @@
         }
       ],
       "stats": {
-        "parts": 6,
-        "replacements": 14,
-        "donors": 24
+        "parts": 15,
+        "replacements": 41,
+        "donors": 35
       }
     },
     {
@@ -228,9 +228,9 @@
         }
       ],
       "stats": {
-        "parts": 6,
-        "replacements": 14,
-        "donors": 24
+        "parts": 15,
+        "replacements": 41,
+        "donors": 35
       }
     },
     {
@@ -278,9 +278,9 @@
         }
       ],
       "stats": {
-        "parts": 9,
-        "replacements": 21,
-        "donors": 31
+        "parts": 18,
+        "replacements": 48,
+        "donors": 42
       }
     },
     {
@@ -328,9 +328,9 @@
         }
       ],
       "stats": {
-        "parts": 7,
-        "replacements": 18,
-        "donors": 28
+        "parts": 16,
+        "replacements": 45,
+        "donors": 39
       }
     },
     {
@@ -385,9 +385,9 @@
         }
       ],
       "stats": {
-        "parts": 9,
-        "replacements": 22,
-        "donors": 32
+        "parts": 19,
+        "replacements": 52,
+        "donors": 45
       }
     },
     {
@@ -455,9 +455,9 @@
         }
       ],
       "stats": {
-        "parts": 9,
-        "replacements": 22,
-        "donors": 32
+        "parts": 19,
+        "replacements": 52,
+        "donors": 45
       }
     },
     {
@@ -505,9 +505,9 @@
         }
       ],
       "stats": {
-        "parts": 6,
-        "replacements": 14,
-        "donors": 26
+        "parts": 16,
+        "replacements": 44,
+        "donors": 39
       }
     },
     {
@@ -562,9 +562,9 @@
         }
       ],
       "stats": {
-        "parts": 9,
-        "replacements": 23,
-        "donors": 34
+        "parts": 19,
+        "replacements": 53,
+        "donors": 47
       }
     },
     {
@@ -632,9 +632,9 @@
         }
       ],
       "stats": {
-        "parts": 8,
-        "replacements": 20,
-        "donors": 29
+        "parts": 18,
+        "replacements": 50,
+        "donors": 42
       }
     },
     {
@@ -689,9 +689,9 @@
         }
       ],
       "stats": {
-        "parts": 13,
-        "replacements": 31,
-        "donors": 39
+        "parts": 23,
+        "replacements": 61,
+        "donors": 52
       }
     },
     {
@@ -759,9 +759,9 @@
         }
       ],
       "stats": {
-        "parts": 14,
-        "replacements": 33,
-        "donors": 42
+        "parts": 24,
+        "replacements": 63,
+        "donors": 55
       }
     },
     {
@@ -829,9 +829,9 @@
         }
       ],
       "stats": {
-        "parts": 13,
-        "replacements": 31,
-        "donors": 40
+        "parts": 22,
+        "replacements": 58,
+        "donors": 51
       }
     },
     {
@@ -886,9 +886,9 @@
         }
       ],
       "stats": {
-        "parts": 13,
-        "replacements": 32,
-        "donors": 42
+        "parts": 23,
+        "replacements": 62,
+        "donors": 55
       }
     },
     {
@@ -956,9 +956,9 @@
         }
       ],
       "stats": {
-        "parts": 13,
-        "replacements": 32,
-        "donors": 43
+        "parts": 23,
+        "replacements": 62,
+        "donors": 56
       }
     },
     {
@@ -1013,9 +1013,9 @@
         }
       ],
       "stats": {
-        "parts": 10,
-        "replacements": 23,
-        "donors": 34
+        "parts": 19,
+        "replacements": 50,
+        "donors": 45
       }
     },
     {
@@ -1083,9 +1083,9 @@
         }
       ],
       "stats": {
-        "parts": 13,
-        "replacements": 32,
-        "donors": 43
+        "parts": 23,
+        "replacements": 62,
+        "donors": 56
       }
     },
     {
@@ -1146,9 +1146,9 @@
         }
       ],
       "stats": {
-        "parts": 7,
-        "replacements": 18,
-        "donors": 30
+        "parts": 16,
+        "replacements": 45,
+        "donors": 41
       }
     },
     {
@@ -1209,9 +1209,9 @@
         }
       ],
       "stats": {
-        "parts": 13,
-        "replacements": 31,
-        "donors": 40
+        "parts": 22,
+        "replacements": 58,
+        "donors": 51
       }
     }
   ],
@@ -2945,6 +2945,834 @@
           "tier": "shared_oe_cross_ref",
           "sourceUrl": "https://www.liqui-moly.com/",
           "notes": "Bidirectional verified match via MOBIL Mobil 1 ESP 5W-30"
+        }
+      ]
+    },
+    {
+      "id": "chery-jetour:cooling-water-pump",
+      "system": "cooling_ac",
+      "category": "water_pump",
+      "photoCategory": "water_pump",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Water Pump (Chery Arrizo 5 / Tiggo 3 & 7 / Jetour X70 & Dashing)",
+      "nameAr": "طرمبة مية (شيري أريزو 5 وتيجو 3 و7 وجيتور X70 وداشينج)",
+      "position": "",
+      "vgvModels": [
+        "chery-arrizo-5",
+        "chery-arrizo-6-pro",
+        "chery-arrizo-8",
+        "chery-tiggo-3",
+        "chery-tiggo-4-pro",
+        "chery-tiggo-7",
+        "chery-tiggo-7-pro",
+        "jetour-x70",
+        "jetour-x70-plus",
+        "jetour-dashing"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "481H-1307010",
+        "E4G16-1307010",
+        "F4J16-1307010"
+      ],
+      "specs": "Shared across Chery ACTECO 4G15/4G16/E4T15C engines in Arrizo 5, Tiggo & Jetour.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "GMB",
+          "mpn": "GWCH-04A",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Chery ACTECO 1.5L / 1.5T / 1.6L OE water pump"
+        },
+        {
+          "brand": "AISIN",
+          "mpn": "WPCH-002",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Japanese precision bearing water pump"
+        },
+        {
+          "brand": "Chery Genuine",
+          "mpn": "E4G16-1307010",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Arrizo 5 / Tiggo 3 / Tiggo 7 / Jetour X70"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Jetour",
+          "model": "X70 / X70 Plus / Dashing (ACTECO 1.5T)",
+          "years": "2020–2026",
+          "engine": "E4T15C 1.5T",
+          "region": "Chinese",
+          "sharedNumber": "E4G16-1307010",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        },
+        {
+          "brand": "Chery",
+          "model": "Tiggo 7 Pro / Arrizo 5 / Tiggo 4 Pro",
+          "years": "2018–2026",
+          "engine": "1.5L / 1.5T",
+          "region": "Chinese",
+          "sharedNumber": "481H-1307010",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "chery-jetour:cooling-thermostat-radiator",
+      "system": "cooling_ac",
+      "category": "thermostat",
+      "photoCategory": "thermostat",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Thermostat & Radiator (Chery Arrizo 5 / Tiggo 7 / Jetour X70 & Dashing)",
+      "nameAr": "ثرموستات كوعة وردياتير (شيري أريزو 5 وتيجو 7 وجيتور X70 وداشينج)",
+      "position": "",
+      "vgvModels": [
+        "speranza-a113",
+        "speranza-a516",
+        "speranza-a620",
+        "speranza-tiggo-t11",
+        "chery-envy",
+        "chery-arrizo-5",
+        "chery-arrizo-6-pro",
+        "chery-arrizo-8",
+        "chery-tiggo-3",
+        "chery-tiggo-4-pro",
+        "chery-tiggo-7",
+        "chery-tiggo-7-pro",
+        "chery-tiggo-8",
+        "jetour-x70",
+        "jetour-x70-plus",
+        "jetour-x90-plus",
+        "jetour-dashing",
+        "jetour-t2",
+        "omoda-c5"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "481H-1306020",
+        "T15-1301110",
+        "F01-1301110"
+      ],
+      "specs": "Prevents overheating in summer Cairo traffic.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "TAMA",
+          "mpn": "WV52CH-82",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "82°C Japanese wax thermostat for ACTECO 1.5/1.6"
+        },
+        {
+          "brand": "Nissens",
+          "mpn": "606812",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Aluminum radiator core — Tiggo 7 / Jetour X70"
+        },
+        {
+          "brand": "Chery Genuine",
+          "mpn": "481H-1306020",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Factory thermostat assembly"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Jetour",
+          "model": "X70 / X70 Plus / Dashing",
+          "years": "2020–2026",
+          "engine": "1.5T / 1.6T",
+          "region": "Chinese",
+          "sharedNumber": "481H-1306020",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        },
+        {
+          "brand": "Toyota",
+          "model": "Corolla / RAV4 (82°C thermostat class)",
+          "years": "2014–2024",
+          "engine": "1.6L / 2.0L",
+          "region": "Japanese_Korean",
+          "sharedNumber": "TAMA WV52CH-82",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "chery-jetour:ignition-coil",
+      "system": "ignition",
+      "category": "ignition_coil",
+      "photoCategory": "ignition_coil",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Ignition Coil (Chery Arrizo 5 / Tiggo 7 / Tiggo 8 / Jetour X70 & Dashing)",
+      "nameAr": "موبينة إشعال (شيري أريزو 5 وتيجو 7 و8 وجيتور X70 وداشينج)",
+      "position": "",
+      "vgvModels": [
+        "speranza-a113",
+        "speranza-a516",
+        "speranza-a620",
+        "speranza-tiggo-t11",
+        "chery-envy",
+        "chery-arrizo-5",
+        "chery-arrizo-6-pro",
+        "chery-arrizo-8",
+        "chery-tiggo-3",
+        "chery-tiggo-4-pro",
+        "chery-tiggo-7",
+        "chery-tiggo-7-pro",
+        "chery-tiggo-8",
+        "jetour-x70",
+        "jetour-x70-plus",
+        "jetour-x90-plus",
+        "jetour-dashing",
+        "jetour-t2",
+        "omoda-c5"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "A11-3705110EA",
+        "E4G16-3705110",
+        "F4J16-3705110"
+      ],
+      "specs": "Direct fit for Bosch-managed ACTECO turbo & naturally aspirated engines.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "BOSCH",
+          "mpn": "0 221 504 473",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "OE coil for Chery/Jetour 1.5T E4T15C & 1.6T F4J16"
+        },
+        {
+          "brand": "DELPHI",
+          "mpn": "GN10762-12B1",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Arrizo 5 / Tiggo 3 / Tiggo 7 direct pencil coil"
+        },
+        {
+          "brand": "NGK",
+          "mpn": "48921",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "High-energy turbo coil"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Jetour",
+          "model": "X70 / X70 Plus / Dashing",
+          "years": "2020–2026",
+          "engine": "1.5T / 1.6T",
+          "region": "Chinese",
+          "sharedNumber": "BOSCH 0 221 504 473",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        },
+        {
+          "brand": "OMODA",
+          "model": "Omoda C5 / Exeed TXL",
+          "years": "2022–2026",
+          "engine": "1.5T / 1.6T",
+          "region": "Chinese",
+          "sharedNumber": "F4J16-3705110",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "chery-jetour:electrical-alternator-o2",
+      "system": "electrical",
+      "category": "alternator",
+      "photoCategory": "alternator",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Alternator & Oxygen Sensor (Chery Arrizo 5 / Tiggo / Jetour X70 & Dashing)",
+      "nameAr": "دينامو شحن وحساس شكمان (شيري أريزو 5 وتيجو وجيتور X70 وداشينج)",
+      "position": "",
+      "vgvModels": [
+        "speranza-a113",
+        "speranza-a516",
+        "speranza-a620",
+        "speranza-tiggo-t11",
+        "chery-envy",
+        "chery-arrizo-5",
+        "chery-arrizo-6-pro",
+        "chery-arrizo-8",
+        "chery-tiggo-3",
+        "chery-tiggo-4-pro",
+        "chery-tiggo-7",
+        "chery-tiggo-7-pro",
+        "chery-tiggo-8",
+        "jetour-x70",
+        "jetour-x70-plus",
+        "jetour-x90-plus",
+        "jetour-dashing",
+        "jetour-t2",
+        "omoda-c5"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "A21-3701110",
+        "F01R00C005",
+        "0258010051"
+      ],
+      "specs": "Chery & Jetour use Bosch ME17 / MED17 engine management — genuine Bosch O2 sensors eliminate fuel trim faults.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "BOSCH",
+          "mpn": "0 258 010 051",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Original Bosch factory O2 lambda sensor for Chery/Jetour/Speranza"
+        },
+        {
+          "brand": "Valeo",
+          "mpn": "TG12C155",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "120A alternator for Tiggo 7 / Jetour X70"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "0 986 AN0 621",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Arrizo 5 / Tiggo 3 110A alternator"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Geely",
+          "model": "Emgrand 7 / GX3 Pro (Bosch 4-wire O2)",
+          "years": "2012–2024",
+          "engine": "1.5L",
+          "region": "Chinese",
+          "sharedNumber": "BOSCH 0 258 010 051",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        },
+        {
+          "brand": "VGV",
+          "model": "U70 Pro (Bosch EMS lambda class)",
+          "years": "2021–2026",
+          "engine": "1.5T",
+          "region": "Chinese",
+          "sharedNumber": "BOSCH 0 258 010 051",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "chery-jetour:suspension-control-arm-links",
+      "system": "suspension_steering",
+      "category": "control_arm",
+      "photoCategory": "control_arm",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Lower Control Arm & Stabilizer Links (Arrizo 5 / Tiggo 7 / Jetour X70 & Dashing)",
+      "nameAr": "مقصات أمامية وتياش ميزان (شيري أريزو 5 وتيجو 7 وجيتور X70 وداشينج)",
+      "position": "Front",
+      "vgvModels": [
+        "speranza-a113",
+        "speranza-a516",
+        "speranza-a620",
+        "speranza-tiggo-t11",
+        "chery-envy",
+        "chery-arrizo-5",
+        "chery-arrizo-6-pro",
+        "chery-arrizo-8",
+        "chery-tiggo-3",
+        "chery-tiggo-4-pro",
+        "chery-tiggo-7",
+        "chery-tiggo-7-pro",
+        "chery-tiggo-8",
+        "jetour-x70",
+        "jetour-x70-plus",
+        "jetour-x90-plus",
+        "jetour-dashing",
+        "jetour-t2",
+        "omoda-c5"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "J60-2909010",
+        "T15-2909010",
+        "T15-2906023"
+      ],
+      "specs": "T1X platform SUVs (Tiggo 7, Tiggo 8, Jetour X70/Dashing, Omoda C5) share exact stabilizer link & subframe geometry.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "CTR",
+          "mpn": "CLCH-1",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Heavy-duty stabilizer link — Tiggo 7 / Jetour X70 / Dashing T1X platform"
+        },
+        {
+          "brand": "TRW",
+          "mpn": "JTC7890",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Forged lower control arm assembly with ball joint"
+        },
+        {
+          "brand": "Febest",
+          "mpn": "CHAB-T15B",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Reinforced control arm rear bushing"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Jetour",
+          "model": "X70 / X70 Plus / Dashing (Chery T1X chassis)",
+          "years": "2020–2026",
+          "engine": "T1X",
+          "region": "Chinese",
+          "sharedNumber": "T15-2906023",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        },
+        {
+          "brand": "Toyota",
+          "model": "RAV4 XA30 (Tiggo 3 rear/front chassis heritage)",
+          "years": "2006–2018",
+          "engine": "Tiggo 3",
+          "region": "Japanese_Korean",
+          "sharedNumber": "48820-42030",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "chery-jetour:suspension-wheel-bearing",
+      "system": "suspension_steering",
+      "category": "wheel_bearing",
+      "photoCategory": "wheel_bearing",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front & Rear Wheel Bearing Hub (Arrizo 5 / Tiggo 3 & 7 / Jetour X70)",
+      "nameAr": "رمان بلي عجل وصرة (شيري أريزو 5 وتيجو 3 و7 وجيتور X70)",
+      "position": "",
+      "vgvModels": [
+        "speranza-a113",
+        "speranza-a516",
+        "speranza-a620",
+        "speranza-tiggo-t11",
+        "chery-envy",
+        "chery-arrizo-5",
+        "chery-arrizo-6-pro",
+        "chery-arrizo-8",
+        "chery-tiggo-3",
+        "chery-tiggo-4-pro",
+        "chery-tiggo-7",
+        "chery-tiggo-7-pro",
+        "chery-tiggo-8",
+        "jetour-x70",
+        "jetour-x70-plus",
+        "jetour-x90-plus",
+        "jetour-dashing",
+        "jetour-t2",
+        "omoda-c5"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "J60-3001015",
+        "T15-3001015",
+        "T11-3001015"
+      ],
+      "specs": "Precision sealed bearing with integrated ABS tone ring.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "SKF",
+          "mpn": "VKBA 7561",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Sealed hub bearing for Tiggo 7 / Jetour X70"
+        },
+        {
+          "brand": "KOYO",
+          "mpn": "DAC42800045",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Tiggo 3 / Toyota RAV4 shared front wheel bearing"
+        },
+        {
+          "brand": "NSK",
+          "mpn": "42BWD11",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Arrizo 5 quiet low-friction bearing"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "RAV4 ACA30 (Tiggo 3 twin)",
+          "years": "2006–2015",
+          "engine": "All trims",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KOYO DAC42800045",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        },
+        {
+          "brand": "Jetour",
+          "model": "X70 / X70 Plus / Dashing",
+          "years": "2020–2026",
+          "engine": "T1X",
+          "region": "Chinese",
+          "sharedNumber": "T15-3001015",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "chery-jetour:brakes-discs-rear-pads",
+      "system": "brakes",
+      "category": "brake_disc",
+      "photoCategory": "brake_disc",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Brake Discs & Rear Brake Pads (Arrizo 5 / Tiggo 7 & 8 / Jetour X70 & Dashing)",
+      "nameAr": "طنابير فرامل وتيل خلفي (شيري أريزو 5 وتيجو 7 و8 وجيتور X70 وداشينج)",
+      "position": "",
+      "vgvModels": [
+        "speranza-a113",
+        "speranza-a516",
+        "speranza-a620",
+        "speranza-tiggo-t11",
+        "chery-envy",
+        "chery-arrizo-5",
+        "chery-arrizo-6-pro",
+        "chery-arrizo-8",
+        "chery-tiggo-3",
+        "chery-tiggo-4-pro",
+        "chery-tiggo-7",
+        "chery-tiggo-7-pro",
+        "chery-tiggo-8",
+        "jetour-x70",
+        "jetour-x70-plus",
+        "jetour-x90-plus",
+        "jetour-dashing",
+        "jetour-t2",
+        "omoda-c5"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "J60-3501075",
+        "T15-3501075",
+        "T15-3502080"
+      ],
+      "specs": "EPB rear caliper models require diagnostic retraction before installing new rear pads.",
+      "warnings": "قطعة أمان: الفرامل الخلفية الكهرباء (EPB) تحتاج جهاز كشف لفتح البستم قبل التركيب.",
+      "replacements": [
+        {
+          "brand": "Sangsin Hi-Q",
+          "mpn": "SP4348",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Tiggo 7 / Jetour X70 / Dashing rear brake pads (EPB)"
+        },
+        {
+          "brand": "Brembo",
+          "mpn": "P 11 032",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Arrizo 5 / Tiggo 4 Pro rear ceramic pads"
+        },
+        {
+          "brand": "TRW",
+          "mpn": "DF8245",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "T1X 300mm vented front brake rotor"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Jetour",
+          "model": "X70 / X70 Plus / Dashing",
+          "years": "2020–2026",
+          "engine": "T1X",
+          "region": "Chinese",
+          "sharedNumber": "Sangsin SP4348",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        },
+        {
+          "brand": "Chery",
+          "model": "Tiggo 7 Pro / Tiggo 8 Pro / Omoda C5",
+          "years": "2020–2026",
+          "engine": "T1X",
+          "region": "Chinese",
+          "sharedNumber": "T15-3501075",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "chery-jetour:engine-belts-timing",
+      "system": "engine",
+      "category": "belt",
+      "photoCategory": "belt",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Serpentine Drive Belt & Timing Kit (Arrizo 5 / Tiggo 3, 7, 8 / Jetour X70)",
+      "nameAr": "سير مجموعة وطقم كاتينة (شيري أريزو 5 وتيجو وجيتور X70 وداشينج)",
+      "position": "",
+      "vgvModels": [
+        "speranza-a113",
+        "speranza-a516",
+        "speranza-a620",
+        "speranza-tiggo-t11",
+        "chery-envy",
+        "chery-arrizo-5",
+        "chery-arrizo-6-pro",
+        "chery-arrizo-8",
+        "chery-tiggo-3",
+        "chery-tiggo-4-pro",
+        "chery-tiggo-7",
+        "chery-tiggo-7-pro",
+        "chery-tiggo-8",
+        "jetour-x70",
+        "jetour-x70-plus",
+        "jetour-x90-plus",
+        "jetour-dashing",
+        "jetour-t2",
+        "omoda-c5"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "481H-1007073",
+        "E4G16-3701315",
+        "F4J16-1021010"
+      ],
+      "specs": "Note: 1.5L/1.5T E4G15/E4T15C & 1.6T F4J16 use internal timing chains; replace serpentine belt every 60,000 km.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "Gates",
+          "mpn": "6PK1270",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Arrizo 5 / Tiggo 7 / Jetour X70 1.5T serpentine belt"
+        },
+        {
+          "brand": "Gates",
+          "mpn": "T339 / 5618XS",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Tiggo 3 / Speranza A516 ACTECO 1.6L timing belt"
+        },
+        {
+          "brand": "Bando",
+          "mpn": "6PK1270",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Japanese EPDM drive belt"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Jetour",
+          "model": "X70 / X70 Plus / Dashing 1.5T",
+          "years": "2020–2026",
+          "engine": "E4T15C",
+          "region": "Chinese",
+          "sharedNumber": "Gates 6PK1270",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "chery-jetour:fuel-pump-clutch",
+      "system": "fuel_exhaust",
+      "category": "fuel_pump",
+      "photoCategory": "fuel_pump",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Fuel Pump Module & CVT/DCT Service Fluid (Arrizo 5 / Tiggo / Jetour)",
+      "nameAr": "طرمبة بنزين وزيت فتيس (شيري أريزو 5 وتيجو 7 و8 وجيتور)",
+      "position": "",
+      "vgvModels": [
+        "speranza-a113",
+        "speranza-a516",
+        "speranza-a620",
+        "speranza-tiggo-t11",
+        "chery-envy",
+        "chery-arrizo-5",
+        "chery-arrizo-6-pro",
+        "chery-arrizo-8",
+        "chery-tiggo-3",
+        "chery-tiggo-4-pro",
+        "chery-tiggo-7",
+        "chery-tiggo-7-pro",
+        "chery-tiggo-8",
+        "jetour-x70",
+        "jetour-x70-plus",
+        "jetour-x90-plus",
+        "jetour-dashing",
+        "jetour-t2",
+        "omoda-c5"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "J60-1106610",
+        "T15-1106610",
+        "CVTF-025"
+      ],
+      "specs": "Change CVT/DCT fluid strictly every 40,000–50,000 km in Egyptian stop-and-go heat.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "BOSCH",
+          "mpn": "0 580 314 550",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "OE in-tank fuel pump core for Chery/Jetour"
+        },
+        {
+          "brand": "LIQUI MOLY",
+          "mpn": "Top Tec ATF 1400",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Chery CVT18 / CVT25 approved fluid (Arrizo 5 / Tiggo 7)"
+        },
+        {
+          "brand": "MOTUL",
+          "mpn": "Multi DCTF",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Jetour Dashing / Tiggo 8 Pro 7DCT wet clutch fluid"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "Elantra / Accent (Bosch fuel pump core)",
+          "years": "2012–2022",
+          "engine": "1.6L",
+          "region": "Japanese_Korean",
+          "sharedNumber": "BOSCH 0 580 314 550",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "chery-jetour:wipers-ac-compressor",
+      "system": "cooling_ac",
+      "category": "ac_compressor",
+      "photoCategory": "ac_compressor",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "A/C Condenser, Compressor & Wiper Blades (Arrizo 5 / Tiggo 7 / Jetour X70 & Dashing)",
+      "nameAr": "كمبريسور وسربنتينة تكييف ومساحات (أريزو 5 وتيجو 7 وجيتور X70 وداشينج)",
+      "position": "",
+      "vgvModels": [
+        "speranza-a113",
+        "speranza-a516",
+        "speranza-a620",
+        "speranza-tiggo-t11",
+        "chery-envy",
+        "chery-arrizo-5",
+        "chery-arrizo-6-pro",
+        "chery-arrizo-8",
+        "chery-tiggo-3",
+        "chery-tiggo-4-pro",
+        "chery-tiggo-7",
+        "chery-tiggo-7-pro",
+        "chery-tiggo-8",
+        "jetour-x70",
+        "jetour-x70-plus",
+        "jetour-x90-plus",
+        "jetour-dashing",
+        "jetour-t2",
+        "omoda-c5"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "J60-8103010",
+        "T15-8105010",
+        "T15-5205113"
+      ],
+      "specs": "Ensure R134a / PAG46 charge weight matches under-hood sticker.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DCP99515",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "High-cooling A/C compressor class for Egyptian summer"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "AR 24 U + AR 18 U",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Tiggo 7 / Jetour X70 / Dashing wiper blades (24\" / 18\")"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "AR 22 U + AR 16 U",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Arrizo 5 wiper blades (22\" / 16\")"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Corolla / RAV4 (Wiper & cabin spec)",
+          "years": "2015–2025",
+          "engine": "J-Hook",
+          "region": "Japanese_Korean",
+          "sharedNumber": "BOSCH AR 24 U",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
         }
       ]
     }

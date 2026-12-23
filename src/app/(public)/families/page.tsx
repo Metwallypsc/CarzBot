@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic';
 export const metadata = {
   title: 'Car Families & Platform Replacement Hub | CarzBot',
   description:
-    'Explore all 12 complete Egypt Master Car Families — Hyundai & Kia, VW/Skoda/SEAT/Audi, Chery & Jetour, Geely, Sinotruk VGV, Nissan & Renault, MG/SAIC, Toyota & Lexus, BYD/Changan/Haval/BAIC, Peugeot/Citroën/Opel, Mitsubishi & Suzuki, and Honda.',
+    'Explore all 14 complete Egypt Master Car Families — Hyundai & Kia, VW/Skoda/SEAT/Audi, Chevrolet, Fiat & Alfa Romeo, Peugeot/Citroën/Opel, Toyota & Lexus, Nissan & Renault, Chery & Jetour, Geely, MG/SAIC, BYD/Changan/Haval/BAIC, Mitsubishi & Suzuki, Honda, and Sinotruk VGV.',
 };
 
 export default async function FamiliesHubPage() {

@@ -24,6 +24,8 @@ const EXPECTED_SLUGS = [
   'changan-gwm',
   'mitsubishi-suzuki',
   'honda',
+  'chevrolet',
+  'fiat',
 ];
 
 const PUBLIC_DIR = path.resolve(process.cwd(), 'public');
@@ -36,9 +38,9 @@ function check(name, fn) {
   console.log(`  [PASS] ${name}`);
 }
 
-console.log('Running 12-Master-Family Accuracy & Cross-Link Suite...');
+console.log('Running 14-Master-Family Accuracy & Cross-Link Suite...');
 
-check('All 12 Master Families are registered and non-empty', () => {
+check('All 14 Master Families are registered and non-empty', () => {
   const fams = listFamilies();
   const slugs = fams.map(f => f.slug);
   for (const s of EXPECTED_SLUGS) {
@@ -269,6 +271,12 @@ check('New Priority 2 Families resolve cleanly (Stellantis, BYD/Changan/Haval, M
 
   const civic = searchFamilies(parseSearch('فلتر زيت هوندا سيفيك', vehicles), 'فلتر زيت هوندا سيفيك');
   assert.ok(civic.some(p => p.id.startsWith('honda:') && p.oemNumbers.includes('15400-RTA-003')), 'Expected Honda universal 15400-RTA-003 oil filter');
+
+  const cruze = searchFamilies(parseSearch('فلتر زيت شيفروليه كروز', vehicles), 'فلتر زيت شيفروليه كروز');
+  assert.ok(cruze.some(p => p.id.startsWith('chevrolet:') && p.replacements.some(r => r.mpn === 'HU 612/2 x')), 'Expected Chevrolet Cruze Opel Ecotec oil filter');
+
+  const tipo = searchFamilies(parseSearch('فلتر زيت فيات تيبو', vehicles), 'فلتر زيت فيات تيبو');
+  assert.ok(tipo.some(p => p.id.startsWith('fiat:') && p.replacements.some(r => r.mpn === 'HU 710/1 x')), 'Expected Fiat Tipo 1.6 E.torQ oil filter');
 });
 
 console.log(`\nALL ${passed} MASTER FAMILY ACCURACY CHECKS PASSED!`);

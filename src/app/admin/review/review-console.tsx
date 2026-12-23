@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { CheckCircle2, ExternalLink, Pin, ShieldAlert, Sparkles, TrendingUp, XCircle } from "lucide-react";
+import { CheckCircle2, ExternalLink, Pin, RefreshCw, ShieldAlert, Sparkles, TrendingUp, XCircle } from "lucide-react";
 
 export type ExtractionRow = {
   id: number;
@@ -64,6 +64,7 @@ export function ReviewConsole({
   const [demand, setDemand] = useState(initialDemand);
   const [stats, setStats] = useState(initialStats);
   const [busyId, setBusyId] = useState<number | null>(null);
+  const [syncingSearch, setSyncingSearch] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
 
   // New curated override form state
@@ -143,6 +144,22 @@ export function ReviewConsole({
     await refreshAll();
   }
 
+  async function handleSyncSearchNow() {
+    setSyncingSearch(true);
+    setNotice(null);
+    try {
+      const res = await fetch("/api/admin/sync-search", { method: "POST" });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setNotice(data.error || "تعذر تشغيل المزامنة الفورية.");
+      } else {
+        setNotice(data.message || "تم بدء مزامنة Typesense — ستتحدث النتائج خلال ~15 ثانية.");
+      }
+    } finally {
+      setSyncingSearch(false);
+    }
+  }
+
   async function handleDemandStatus(id: number, status: "open" | "resolved") {
     await fetch("/api/admin/review", {
       method: "POST",
@@ -161,15 +178,26 @@ export function ReviewConsole({
             مراجعة مخرجات AWS Bedrock Nova Lite قبل نشرها، وإدارة قواعد التثبيت والحجب المحمية عبر المزامنة الليلية.
           </p>
         </div>
-        <a
-          href="https://ops.207-211-186-51.sslip.io"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 rounded-xl border border-teal-700 bg-teal-900 px-3.5 py-2 text-xs font-bold text-white hover:bg-teal-800"
-        >
-          <span>لوحة Prefect 3 للتشغيل والجدولة</span>
-          <ExternalLink size={13} />
-        </a>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            disabled={syncingSearch}
+            onClick={() => void handleSyncSearchNow()}
+            className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-3.5 py-2 text-xs font-bold text-white shadow-xs hover:bg-emerald-800 disabled:opacity-60"
+          >
+            <RefreshCw size={13} className={syncingSearch ? "animate-spin" : ""} />
+            <span>{syncingSearch ? "جاري المزامنة..." : "مزامنة البحث الآن (Typesense)"}</span>
+          </button>
+          <a
+            href="https://ops.207-211-186-51.sslip.io"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-teal-700 bg-teal-900 px-3.5 py-2 text-xs font-bold text-white hover:bg-teal-800"
+          >
+            <span>لوحة Prefect 3 للتشغيل والجدولة</span>
+            <ExternalLink size={13} />
+          </a>
+        </div>
       </div>
 
       {notice && (

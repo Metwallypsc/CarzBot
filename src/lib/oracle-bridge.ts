@@ -213,3 +213,47 @@ export async function bridgeExtractCommunityTip(input: {
     clearTimeout(timer);
   }
 }
+
+export async function bridgeTriggerTypesenseSync(): Promise<{
+  ok: boolean;
+  status?: string;
+  flowRunId?: string;
+  flowRunName?: string;
+  message?: string;
+} | null> {
+  const cfg = bridgeConfig();
+  if (!cfg) return null;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8_000);
+  try {
+    const res = await fetch(`${cfg.baseUrl}/sync-typesense`, {
+      method: 'POST',
+      headers: {
+        'X-CarzBot-Key': cfg.apiKey,
+        'Content-Type': 'application/json',
+      },
+      body: '{}',
+      signal: controller.signal,
+      cache: 'no-store',
+    });
+    if (!res.ok) return null;
+    const data = (await res.json()) as {
+      ok?: boolean;
+      status?: string;
+      flow_run_id?: string;
+      flow_run_name?: string;
+      message?: string;
+    };
+    return {
+      ok: Boolean(data.ok),
+      status: data.status,
+      flowRunId: data.flow_run_id,
+      flowRunName: data.flow_run_name,
+      message: data.message,
+    };
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}

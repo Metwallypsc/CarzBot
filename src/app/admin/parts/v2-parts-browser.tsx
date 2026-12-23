@@ -20,19 +20,21 @@ export type V2PartRow = {
 };
 
 const FAMILY_OPTIONS = [
-  { value: 'all', label: 'كل العائلات (12)' },
-  { value: 'vgv', label: 'Sinotruk VGV' },
+  { value: 'all', label: 'كل العائلات (14)' },
   { value: 'hyundai-kia', label: 'هيونداي وكيا' },
   { value: 'toyota-lexus', label: 'تويوتا ولكزس' },
+  { value: 'chevrolet', label: 'شيفروليه (المنصور)' },
+  { value: 'fiat', label: 'فيات وألفا روميو' },
+  { value: 'stellantis', label: 'بيجو وسيتروين وأوبل' },
+  { value: 'nissan-renault', label: 'نيسان ورينو' },
   { value: 'chery-jetour', label: 'شيري وجيتور' },
   { value: 'vag', label: 'فولكس وأودي وسكودا' },
-  { value: 'nissan-renault', label: 'نيسان ورينو' },
   { value: 'mg-saic', label: 'إم جي (SAIC)' },
   { value: 'geely', label: 'جيلي' },
-  { value: 'stellantis', label: 'بيجو وسيتروين وأوبل' },
   { value: 'changan-gwm', label: 'BYD وشانجان وهافال وبايك' },
   { value: 'mitsubishi-suzuki', label: 'ميتسوبيشي وسوزوكي' },
   { value: 'honda', label: 'هوندا' },
+  { value: 'vgv', label: 'Sinotruk VGV' },
 ];
 
 const SOURCE_OPTIONS = [
@@ -62,6 +64,7 @@ export function V2PartsBrowser({
   const [busyId, setBusyId] = useState<string | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editArabicVal, setEditArabicVal] = useState('');
+  const [syncingSearch, setSyncingSearch] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
 
   const load = useCallback(
@@ -156,6 +159,22 @@ export function V2PartsBrowser({
     }
   }
 
+  async function triggerSyncSearch() {
+    setSyncingSearch(true);
+    setNotice(null);
+    try {
+      const res = await fetch('/api/admin/sync-search', { method: 'POST' });
+      const data = await res.json().catch(() => ({}));
+      setNotice(
+        res.ok
+          ? data.message || 'تم إرسال أمر مزامنة Typesense — ستظهر التعديلات في البحث خلال ~15 ثانية!'
+          : data.error || 'تعذر تشغيل المزامنة الفورية.',
+      );
+    } finally {
+      setSyncingSearch(false);
+    }
+  }
+
   const totalPages = Math.max(1, Math.ceil(total / 40));
 
   return (
@@ -168,10 +187,19 @@ export function V2PartsBrowser({
           </span>
           <h1 className="mt-1.5 text-2xl font-black text-slate-900">إدارة قطع الغيار الحية ({total.toLocaleString('ar-EG')})</h1>
           <p className="text-sm text-slate-600">
-            ابحث في كل مجموعات القطع المنشورة (12 عائلة مصرية + كتالوج VGV + DENSO + KYB + MANN)، عدّل الاسم العربي، أو ثبّت/أخفِ أي قطعة بضغطة واحدة.
+            ابحث في كل مجموعات القطع المنشورة (14 عائلة مصرية + كتالوجات المصانع وDENSO وKYB وMANN)، عدّل الاسم العربي، أو ثبّت/أخفِ أي قطعة وانشرها فوراً للبحث.
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => void triggerSyncSearch()}
+            disabled={syncingSearch}
+            className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-3.5 py-2 text-xs font-bold text-white hover:bg-emerald-800 disabled:opacity-60"
+          >
+            <RefreshCw size={14} className={syncingSearch ? 'animate-spin' : ''} />
+            {syncingSearch ? 'جاري المزامنة...' : 'مزامنة البحث الآن'}
+          </button>
           <Link
             href="/admin/review"
             className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-bold text-slate-800 hover:bg-slate-100"

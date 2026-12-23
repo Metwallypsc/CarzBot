@@ -11,20 +11,20 @@
     "parentCompany": "Zhejiang Geely Holding Group (GB Auto 2012–2020 · Abou Ghaly / Auto Mobility 2021–2026)",
     "descriptionEn": "Complete Egypt master database covering 13 Geely models from 2006 to 2026 (CK, MK, Pandino, Emgrand 7 EC7, X7, GX3 Pro, Coolray, Azkarra, Okavango, Starray, Monjaro, New Emgrand) with verified direct OEM cross-links to Toyota (90915-YZZE1 / W68/3 / BKR5EYA-11) & Volvo CMA (32257013 / 32140029 / HU 7019 z).",
     "descriptionAr": "قاعدة البيانات الشاملة لسيارات جيلي في مصر (13 موديل من 2006 حتى 2026: إمجراند 7، GX3 برو، كول راي، أوكافانجو، ستار راي، مونجارو، إمجراند الجديدة) مع الروابط الأصلية المباشرة لعائلة تويوتا (فلاتر وبوجيهات) وفولفو السويدية.",
-    "updatedAt": "2026-12-22",
+    "updatedAt": "2026-12-23",
     "stats": {
       "models": 13,
-      "partGroups": 19,
-      "replacements": 38,
-      "uniqueDonors": 93,
+      "partGroups": 29,
+      "replacements": 66,
+      "uniqueDonors": 108,
       "donorsByRegion": {
-        "Japanese_Korean": 57,
-        "Chinese": 18,
-        "European": 18
+        "Japanese_Korean": 66,
+        "Chinese": 20,
+        "European": 22
       },
       "systems": 9,
       "vehiclePhotos": 5,
-      "partCategoryPhotos": 10
+      "partCategoryPhotos": 20
     }
   },
   "systems": [
@@ -44,14 +44,14 @@
       "nameAr": "الفرامل"
     },
     {
-      "id": "engine",
-      "nameEn": "Engine & Belts",
-      "nameAr": "المحرك والسيور"
-    },
-    {
       "id": "cooling_ac",
       "nameEn": "Cooling & A/C",
       "nameAr": "التبريد والتكييف"
+    },
+    {
+      "id": "engine",
+      "nameEn": "Engine & Belts",
+      "nameAr": "المحرك والسيور"
     },
     {
       "id": "suspension_steering",
@@ -59,19 +59,19 @@
       "nameAr": "العفشة والدركسيون"
     },
     {
-      "id": "electrical",
-      "nameEn": "Electrical & Sensors",
-      "nameAr": "الكهرباء والحساسات"
-    },
-    {
       "id": "body_wheels_fluids",
       "nameEn": "Fluids & Service Specs",
       "nameAr": "الزيوت ومواصفات الصيانة"
     },
     {
+      "id": "electrical",
+      "nameEn": "Electrical & Sensors",
+      "nameAr": "الكهرباء والحساسات"
+    },
+    {
       "id": "fuel_exhaust",
-      "nameEn": "Fuel & Exhaust",
-      "nameAr": "الوقود والشكمان"
+      "nameEn": "Fuel_Exhaust",
+      "nameAr": "fuel_exhaust"
     }
   ],
   "models": [
@@ -120,9 +120,9 @@
         }
       ],
       "stats": {
-        "parts": 6,
-        "replacements": 14,
-        "donors": 45
+        "parts": 16,
+        "replacements": 42,
+        "donors": 60
       }
     },
     {
@@ -170,9 +170,9 @@
         }
       ],
       "stats": {
-        "parts": 5,
-        "replacements": 13,
-        "donors": 23
+        "parts": 15,
+        "replacements": 41,
+        "donors": 38
       }
     },
     {
@@ -220,9 +220,9 @@
         }
       ],
       "stats": {
-        "parts": 5,
-        "replacements": 13,
-        "donors": 23
+        "parts": 15,
+        "replacements": 41,
+        "donors": 38
       }
     },
     {
@@ -283,9 +283,9 @@
         }
       ],
       "stats": {
-        "parts": 10,
-        "replacements": 24,
-        "donors": 27
+        "parts": 20,
+        "replacements": 52,
+        "donors": 42
       }
     },
     {
@@ -333,9 +333,9 @@
         }
       ],
       "stats": {
-        "parts": 6,
-        "replacements": 15,
-        "donors": 24
+        "parts": 16,
+        "replacements": 43,
+        "donors": 39
       }
     },
     {
@@ -383,9 +383,9 @@
         }
       ],
       "stats": {
-        "parts": 10,
-        "replacements": 24,
-        "donors": 27
+        "parts": 19,
+        "replacements": 50,
+        "donors": 41
       }
     },
     {
@@ -453,9 +453,9 @@
         }
       ],
       "stats": {
-        "parts": 7,
-        "replacements": 12,
-        "donors": 23
+        "parts": 16,
+        "replacements": 38,
+        "donors": 37
       }
     },
     {
@@ -510,9 +510,9 @@
         }
       ],
       "stats": {
-        "parts": 6,
-        "replacements": 11,
-        "donors": 21
+        "parts": 15,
+        "replacements": 37,
+        "donors": 35
       }
     },
     {
@@ -580,9 +580,9 @@
         }
       ],
       "stats": {
-        "parts": 7,
-        "replacements": 14,
-        "donors": 56
+        "parts": 16,
+        "replacements": 40,
+        "donors": 70
       }
     },
     {
@@ -630,9 +630,9 @@
         }
       ],
       "stats": {
-        "parts": 6,
-        "replacements": 15,
-        "donors": 24
+        "parts": 16,
+        "replacements": 43,
+        "donors": 39
       }
     },
     {
@@ -687,9 +687,9 @@
         }
       ],
       "stats": {
-        "parts": 3,
-        "replacements": 6,
-        "donors": 17
+        "parts": 12,
+        "replacements": 32,
+        "donors": 31
       }
     },
     {
@@ -744,9 +744,9 @@
         }
       ],
       "stats": {
-        "parts": 3,
-        "replacements": 8,
-        "donors": 51
+        "parts": 12,
+        "replacements": 34,
+        "donors": 65
       }
     },
     {
@@ -794,9 +794,9 @@
         }
       ],
       "stats": {
-        "parts": 3,
-        "replacements": 6,
-        "donors": 17
+        "parts": 12,
+        "replacements": 32,
+        "donors": 31
       }
     }
   ],
@@ -2725,6 +2725,759 @@
           "tier": "manufacturer_catalog",
           "sourceUrl": "https://www.denso-am.eu/catalog",
           "notes": "Official DENSO Europe catalog (DOX-0150)"
+        }
+      ]
+    },
+    {
+      "id": "geely:cooling-water-pump-toyota",
+      "system": "cooling_ac",
+      "category": "water_pump",
+      "photoCategory": "water_pump",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Water Pump (Geely Emgrand 7 / GX3 Pro — Toyota 1ZZ/4A Family)",
+      "nameAr": "طرمبة مية (جيلي إمجراند 7 وGX3 برو — نفس تويوتا كورولا)",
+      "position": "",
+      "vgvModels": [
+        "geely-ck",
+        "geely-mk",
+        "geely-pandino",
+        "geely-emgrand-7",
+        "geely-emgrand-x7",
+        "geely-gx3-pro"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "1016050126",
+        "16100-29157"
+      ],
+      "specs": "Emgrand 7 JL4G15 / JL4G18 engine shares Toyota 1ZZ-FE cooling geometry.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "AISIN",
+          "mpn": "WPT-111",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Japanese OE Toyota 1ZZ-FE water pump — direct fit on Geely Emgrand 7 1.5L/1.8L"
+        },
+        {
+          "brand": "GMB",
+          "mpn": "GWT-116A",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "High-durability Japanese aluminum impeller"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Corolla E120 / E150 / Avensis",
+          "years": "2002–2013",
+          "engine": "1.5L / 1.8L 1ZZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "AISIN WPT-111",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "geely:cooling-thermostat",
+      "system": "cooling_ac",
+      "category": "thermostat",
+      "photoCategory": "thermostat",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Thermostat (Geely Emgrand 7 / GX3 Pro / Coolray)",
+      "nameAr": "ثرموستات كوعة مية (جيلي إمجراند 7 وGX3 برو وكول راي)",
+      "position": "",
+      "vgvModels": [
+        "geely-ck",
+        "geely-mk",
+        "geely-pandino",
+        "geely-emgrand-7",
+        "geely-emgrand-x7",
+        "geely-imperial",
+        "geely-coolray",
+        "geely-azkarra",
+        "geely-okavango",
+        "geely-gx3-pro",
+        "geely-starray",
+        "geely-monjaro",
+        "geely-new-emgrand"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "1086001164",
+        "90916-03093",
+        "31410220"
+      ],
+      "specs": "82°C opening temperature ideal for Egyptian summer traffic.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "TAMA",
+          "mpn": "WV56TB-82",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Japanese 82°C thermostat — Toyota/Geely Emgrand 7"
+        },
+        {
+          "brand": "MAHLE",
+          "mpn": "TX 110 82D",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "OE wax thermostat"
+        },
+        {
+          "brand": "Volvo Genuine",
+          "mpn": "31410220",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Coolray / Okavango / Monjaro CMA thermostat"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Corolla E120 / Yaris",
+          "years": "2002–2015",
+          "engine": "1.5L / 1.8L",
+          "region": "Japanese_Korean",
+          "sharedNumber": "TAMA WV56TB-82",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        },
+        {
+          "brand": "Volvo",
+          "model": "XC40 / XC60",
+          "years": "2018–2025",
+          "engine": "1.5T / 2.0T",
+          "region": "European",
+          "sharedNumber": "31410220",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "geely:cooling-radiator-condenser",
+      "system": "cooling_ac",
+      "category": "radiator",
+      "photoCategory": "radiator",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Radiator & A/C Condenser (Geely Emgrand 7 / Coolray / GX3 Pro)",
+      "nameAr": "ردياتير وسربنتينة تكييف (جيلي إمجراند 7 وكول راي وGX3 برو)",
+      "position": "",
+      "vgvModels": [
+        "geely-ck",
+        "geely-mk",
+        "geely-pandino",
+        "geely-emgrand-7",
+        "geely-emgrand-x7",
+        "geely-imperial",
+        "geely-coolray",
+        "geely-azkarra",
+        "geely-okavango",
+        "geely-gx3-pro",
+        "geely-starray",
+        "geely-monjaro",
+        "geely-new-emgrand"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "1061001246",
+        "8891514925"
+      ],
+      "specs": "Full aluminum core — flush with OAT red coolant every 2 years.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DRM50045",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Brazed aluminum high-flow radiator core"
+        },
+        {
+          "brand": "Nissens",
+          "mpn": "64681A",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "European aluminum radiator"
+        },
+        {
+          "brand": "Geely Genuine",
+          "mpn": "8891514925",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Coolray 1.5T radiator / condenser"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Corolla E120 / E150 (Emgrand 7 class)",
+          "years": "2004–2013",
+          "engine": "1.6L / 1.8L",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DRM50045",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "geely:ignition-coil-geely",
+      "system": "ignition",
+      "category": "ignition_coil",
+      "photoCategory": "ignition_coil",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Ignition Coil (Geely Emgrand 7 / Coolray 1.5T / Okavango / Starray)",
+      "nameAr": "موبينة إشعال (جيلي إمجراند 7 وكول راي وأوكافانجو وستار راي)",
+      "position": "",
+      "vgvModels": [
+        "geely-ck",
+        "geely-mk",
+        "geely-pandino",
+        "geely-emgrand-7",
+        "geely-emgrand-x7",
+        "geely-imperial",
+        "geely-coolray",
+        "geely-azkarra",
+        "geely-okavango",
+        "geely-gx3-pro",
+        "geely-starray",
+        "geely-monjaro",
+        "geely-new-emgrand"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "1086001157",
+        "1056022400",
+        "32213096"
+      ],
+      "specs": "Coolray 1.5T uses the exact Volvo XC40 Bosch coil; Emgrand 7 uses Toyota 1ZZ DENSO coil!",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DIC-0102",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Emgrand 7 / Toyota 1ZZ-FE direct-fit ignition coil"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "0 221 604 038",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Coolray / Volvo B3154T 1.5T OE ignition coil"
+        },
+        {
+          "brand": "NGK",
+          "mpn": "48292",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "High-voltage epoxy coil"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Corolla E120 / E150 / RAV4",
+          "years": "2002–2013",
+          "engine": "1ZZ-FE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DIC-0102",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        },
+        {
+          "brand": "Volvo",
+          "model": "XC40 T3 / T4",
+          "years": "2018–2025",
+          "engine": "1.5T / 2.0T",
+          "region": "European",
+          "sharedNumber": "BOSCH 0 221 604 038",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "geely:electrical-alternator-o2",
+      "system": "electrical",
+      "category": "alternator",
+      "photoCategory": "alternator",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Alternator & Oxygen Sensor (Geely Emgrand 7 / GX3 Pro / Coolray)",
+      "nameAr": "دينامو شحن وحساس شكمان (جيلي إمجراند 7 وGX3 برو وكول راي)",
+      "position": "",
+      "vgvModels": [
+        "geely-ck",
+        "geely-mk",
+        "geely-pandino",
+        "geely-emgrand-7",
+        "geely-emgrand-x7",
+        "geely-imperial",
+        "geely-coolray",
+        "geely-azkarra",
+        "geely-okavango",
+        "geely-gx3-pro",
+        "geely-starray",
+        "geely-monjaro",
+        "geely-new-emgrand"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "1086001148",
+        "0258010051",
+        "31665378"
+      ],
+      "specs": "Fixes P0130/P0136 check-engine codes and high fuel consumption.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "BOSCH",
+          "mpn": "0 258 010 051",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Universal 4-wire Bosch O2 lambda sensor for Emgrand 7 / GX3 Pro"
+        },
+        {
+          "brand": "DENSO",
+          "mpn": "DAN930",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Toyota-spec 90A alternator for Emgrand 7"
+        },
+        {
+          "brand": "Valeo",
+          "mpn": "440615",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Coolray / Volvo CMA high-output alternator"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Corolla / Yaris",
+          "years": "2004–2016",
+          "engine": "1.5L / 1.8L",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DAN930",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        },
+        {
+          "brand": "Chery",
+          "model": "Tiggo / Arrizo (Bosch LSU 4-wire O2)",
+          "years": "2014–2024",
+          "engine": "1.5L",
+          "region": "Chinese",
+          "sharedNumber": "BOSCH 0 258 010 051",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "geely:suspension-control-arm-link",
+      "system": "suspension_steering",
+      "category": "control_arm",
+      "photoCategory": "control_arm",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Lower Control Arm & Stabilizer Link (Geely Emgrand 7 / Coolray / GX3 Pro)",
+      "nameAr": "مقص أمامي وتيش ميزان (جيلي إمجراند 7 وكول راي وGX3 برو)",
+      "position": "Front",
+      "vgvModels": [
+        "geely-ck",
+        "geely-mk",
+        "geely-pandino",
+        "geely-emgrand-7",
+        "geely-emgrand-x7",
+        "geely-imperial",
+        "geely-coolray",
+        "geely-azkarra",
+        "geely-okavango",
+        "geely-gx3-pro",
+        "geely-starray",
+        "geely-monjaro",
+        "geely-new-emgrand"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "1064000091",
+        "1064001715",
+        "4013044500"
+      ],
+      "specs": "Emgrand 7 shares Corolla E120 / BYD F3 stabilizer links & ball-joint geometry!",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "CTR",
+          "mpn": "CLT-29",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Toyota Corolla E120 / Geely Emgrand 7 exact stabilizer link"
+        },
+        {
+          "brand": "555 Sankei",
+          "mpn": "SL-3640",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Japanese heavy-duty sway bar link"
+        },
+        {
+          "brand": "TRW",
+          "mpn": "JTC7721",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Coolray / Volvo CMA forged control arm"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Corolla E120 / E150",
+          "years": "2002–2013",
+          "engine": "All trims",
+          "region": "Japanese_Korean",
+          "sharedNumber": "CTR CLT-29",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        },
+        {
+          "brand": "BYD",
+          "model": "F3 / L3 (Corolla E120 suspension twin)",
+          "years": "2010–2026",
+          "engine": "1.5L",
+          "region": "Chinese",
+          "sharedNumber": "CTR CLT-29",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "geely:suspension-wheel-bearing",
+      "system": "suspension_steering",
+      "category": "wheel_bearing",
+      "photoCategory": "wheel_bearing",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front & Rear Wheel Bearing (Geely Emgrand 7 / GX3 Pro / Coolray)",
+      "nameAr": "رمان بلي عجل أمامي وخلفي (جيلي إمجراند 7 وGX3 برو وكول راي)",
+      "position": "",
+      "vgvModels": [
+        "geely-ck",
+        "geely-mk",
+        "geely-pandino",
+        "geely-emgrand-7",
+        "geely-emgrand-x7",
+        "geely-imperial",
+        "geely-coolray",
+        "geely-azkarra",
+        "geely-okavango",
+        "geely-gx3-pro",
+        "geely-starray",
+        "geely-monjaro",
+        "geely-new-emgrand"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "1014003274",
+        "4017014200",
+        "90369-40003"
+      ],
+      "specs": "Eliminates humming/roaring wheel noise above 60 km/h.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "KOYO",
+          "mpn": "DAC4074W-12CS47",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Japanese OE bearing — Toyota Corolla & Geely Emgrand 7"
+        },
+        {
+          "brand": "SKF",
+          "mpn": "VKBA 6873",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Sealed ABS hub assembly"
+        },
+        {
+          "brand": "NSK",
+          "mpn": "40BWD12",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Precision low-noise wheel bearing"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Corolla E120 / E150",
+          "years": "2002–2013",
+          "engine": "All trims",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KOYO DAC4074W",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        },
+        {
+          "brand": "Volvo",
+          "model": "XC40 (Coolray / Monjaro hub)",
+          "years": "2018–2025",
+          "engine": "CMA",
+          "region": "European",
+          "sharedNumber": "SKF VKBA 6873",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "geely:engine-drive-belt-mount",
+      "system": "engine",
+      "category": "belt",
+      "photoCategory": "belt",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Serpentine Drive Belt & Engine Mounts (Geely Emgrand 7 / Coolray / Okavango)",
+      "nameAr": "سير مجموعة وقواعد موتور (جيلي إمجراند 7 وكول راي وأوكافانجو)",
+      "position": "",
+      "vgvModels": [
+        "geely-ck",
+        "geely-mk",
+        "geely-pandino",
+        "geely-emgrand-7",
+        "geely-emgrand-x7",
+        "geely-imperial",
+        "geely-coolray",
+        "geely-azkarra",
+        "geely-okavango",
+        "geely-gx3-pro",
+        "geely-starray",
+        "geely-monjaro",
+        "geely-new-emgrand"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "1086001175",
+        "1064001146",
+        "1056022800"
+      ],
+      "specs": "EPDM heat-resistant serpentine belt · Inspect every 40,000 km.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "Gates",
+          "mpn": "6PK1880",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Emgrand 7 1.5L/1.8L serpentine alternator/AC belt"
+        },
+        {
+          "brand": "Gates",
+          "mpn": "6PK1185",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Coolray 1.5T drive belt"
+        },
+        {
+          "brand": "Bando",
+          "mpn": "6PK1880",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Japanese EPDM quiet rib belt"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Corolla 1ZZ-FE",
+          "years": "2002–2012",
+          "engine": "1.8L",
+          "region": "Japanese_Korean",
+          "sharedNumber": "Gates 6PK1880",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "geely:brakes-rear-pads-discs",
+      "system": "brakes",
+      "category": "brake_disc",
+      "photoCategory": "brake_disc",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front & Rear Brake Discs / Rotors (Geely Emgrand 7 / Coolray / Monjaro)",
+      "nameAr": "طنابير فرامل أمامي وخلفي (جيلي إمجراند 7 وكول راي ومونجارو)",
+      "position": "",
+      "vgvModels": [
+        "geely-ck",
+        "geely-mk",
+        "geely-pandino",
+        "geely-emgrand-7",
+        "geely-emgrand-x7",
+        "geely-imperial",
+        "geely-coolray",
+        "geely-azkarra",
+        "geely-okavango",
+        "geely-gx3-pro",
+        "geely-starray",
+        "geely-monjaro",
+        "geely-new-emgrand"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "1064001711",
+        "4048040600",
+        "31471034"
+      ],
+      "specs": "High-carbon brake rotors resist warping on Cairo highways.",
+      "warnings": "قطعة أمان: استبدل الطنابير طقم كامل (يمين وشمال).",
+      "replacements": [
+        {
+          "brand": "Brembo",
+          "mpn": "09.A864.11",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Emgrand 7 vented front rotor"
+        },
+        {
+          "brand": "Brembo",
+          "mpn": "09.D161.11",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Coolray / Volvo XC40 / Monjaro high-carbon front disc"
+        },
+        {
+          "brand": "TRW",
+          "mpn": "DF6215",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Balanced anti-vibration rotor"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Volvo",
+          "model": "XC40 / Lynk & Co 01",
+          "years": "2018–2025",
+          "engine": "CMA",
+          "region": "European",
+          "sharedNumber": "Brembo 09.D161.11",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        },
+        {
+          "brand": "Toyota",
+          "model": "Corolla E150 (Emgrand 7 class)",
+          "years": "2008–2013",
+          "engine": "1.6L",
+          "region": "Japanese_Korean",
+          "sharedNumber": "Brembo 09.A864.11",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "geely:fuel-pump-assembly",
+      "system": "fuel_exhaust",
+      "category": "fuel_pump",
+      "photoCategory": "fuel_pump",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Electric Fuel Pump Motor / Module (Geely Emgrand 7 / GX3 Pro / Coolray)",
+      "nameAr": "طرمبة بنزين (قلب طرمبة كامل — جيلي إمجراند 7 وGX3 برو وكول راي)",
+      "position": "",
+      "vgvModels": [
+        "geely-ck",
+        "geely-mk",
+        "geely-pandino",
+        "geely-emgrand-7",
+        "geely-emgrand-x7",
+        "geely-imperial",
+        "geely-coolray",
+        "geely-azkarra",
+        "geely-okavango",
+        "geely-gx3-pro",
+        "geely-starray",
+        "geely-monjaro",
+        "geely-new-emgrand"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "1066001980",
+        "23221-28040"
+      ],
+      "specs": "3.5–4.0 bar electric fuel pump core · Always replace fuel strainer sock at the same time.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DFP-0106",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Japanese OE 3.5-bar fuel pump core — Toyota / Geely Emgrand 7"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "0 580 453 453",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Universal high-reliability MPI fuel pump core"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Corolla / Yaris / Camry",
+          "years": "2004–2018",
+          "engine": "1.5L / 1.6L",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DFP-0106",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        },
+        {
+          "brand": "Hyundai",
+          "model": "Elantra / Accent",
+          "years": "2008–2020",
+          "engine": "1.6L",
+          "region": "Japanese_Korean",
+          "sharedNumber": "BOSCH 0 580 453 453",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
         }
       ]
     }

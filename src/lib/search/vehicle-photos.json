@@ -222,5 +222,53 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:2026_Renault_Duster_1.3_Turbo_(India).png",
     "sha1": "5abae048c1cbbf3227f6274040cae5a28ec0c084"
+  },
+  "honda-civic": {
+    "src": "/cars/honda-civic.jpg",
+    "author": "Elise240SX",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2022_Honda_Civic_Touring_in_Lunar_Silver_Metallic,_Front_Left,_05-10-2022.jpg",
+    "sha1": "dc65af89da63eaea1d4ee3643193fd0faae0b175"
+  },
+  "peugeot-301": {
+    "src": "/cars/peugeot-301.jpg",
+    "author": "Alexander-93",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Peugeot_301_(2012)_IMG_8110.jpg",
+    "sha1": "bad287148e7c6ba9bfea0999344c57eacf9538d7"
+  },
+  "peugeot-3008": {
+    "src": "/cars/peugeot-3008.jpg",
+    "author": "Alexander-93",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Peugeot_e-3008_Automesse_Ludwigsburg_2024_IMG_1360.jpg",
+    "sha1": "f1311740170c48b7586d2af2f7e30e51bd2f614c"
+  },
+  "fiat-tipo": {
+    "src": "/cars/fiat-tipo.jpg",
+    "author": "Alexander Migl",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fiat_Tipo_Sedan_Facelift_Leonberg_2022_1X7A0412.jpg",
+    "sha1": "77b78ba1266a18918b33a98c19b3289858e145a7"
+  },
+  "byd-f3": {
+    "src": "/cars/byd-f3.jpg",
+    "author": "Kevauto",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2009_BYD_F3_1.5L,_front_8.3.18.jpg",
+    "sha1": "e5aba7bc58edcf9f840ed40e35a5e8b5d970638f"
+  },
+  "suzuki-swift": {
+    "src": "/cars/suzuki-swift.jpg",
+    "author": "Alexander-93",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_(2024)_hybrid_DSC_6076.jpg",
+    "sha1": "e41429d8fc200e4fb5b4239cb5bf3aa021d74dc7"
   }
 }

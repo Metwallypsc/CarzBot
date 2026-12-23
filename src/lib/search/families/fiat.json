@@ -1,0 +1,1620 @@
+{
+  "family": {
+    "id": "fiat",
+    "slug": "fiat",
+    "brand": "Fiat",
+    "brands": [
+      "Fiat",
+      "Alfa Romeo"
+    ],
+    "nameEn": "Fiat & Alfa Romeo Egypt (Dynamics)",
+    "nameAr": "عائلة فيات وألفا روميو مصر",
+    "parentCompany": "Stellantis Italy / Dynamics Auto Egypt",
+    "descriptionEn": "Complete Egypt master database for Fiat (Tipo 1.6 E.torQ & 1.4 FIRE, Punto, Grande Punto, Linea, 500, 500X, Doblo, Fiorino, Panda, Bravo) and Alfa Romeo (Giulietta, Giulia) with direct Opel, Jeep, Mitsubishi & Suzuki cross-references.",
+    "descriptionAr": "الدليل الشامل لسيارات فيات وألفا روميو في مصر (تيبو 1.6 أوتوماتيك و1.4 مانيوال، بونتو، لينيا، 500، 500X، دوبلو، فيورينو، باندا، برافو، ألفا جولييتا وجوليا) مع الروابط المباشرة لأوبل وجيب وميتسوبيشي.",
+    "updatedAt": "2026-12-23",
+    "stats": {
+      "models": 11,
+      "partGroups": 16,
+      "replacements": 54,
+      "uniqueDonors": 22,
+      "donorsByRegion": {
+        "American": 7,
+        "European": 12,
+        "Japanese_Korean": 3
+      },
+      "systems": 8,
+      "vehiclePhotos": 1,
+      "partCategoryPhotos": 14
+    }
+  },
+  "systems": [
+    {
+      "id": "filters",
+      "nameEn": "Filters",
+      "nameAr": "الفلاتر"
+    },
+    {
+      "id": "ignition",
+      "nameEn": "Ignition & Spark",
+      "nameAr": "البوجيهات والإشعال"
+    },
+    {
+      "id": "brakes",
+      "nameEn": "Brakes",
+      "nameAr": "الفرامل"
+    },
+    {
+      "id": "suspension_steering",
+      "nameEn": "Suspension & Steering",
+      "nameAr": "العفشة والدركسيون"
+    },
+    {
+      "id": "cooling_ac",
+      "nameEn": "Cooling & A/C",
+      "nameAr": "التبريد والتكييف"
+    },
+    {
+      "id": "engine",
+      "nameEn": "Engine & Belts",
+      "nameAr": "المحرك والسيور"
+    },
+    {
+      "id": "electrical",
+      "nameEn": "Electrical & Sensors",
+      "nameAr": "الكهرباء والحساسات"
+    },
+    {
+      "id": "wipers_lighting",
+      "nameEn": "Wipers & Lighting",
+      "nameAr": "المساحات والإضاءة"
+    }
+  ],
+  "models": [
+    {
+      "slug": "fiat-tipo",
+      "brand": "Fiat",
+      "name": "Fiat Tipo (356 — Sedan & Hatchback)",
+      "nameAr": "فيات تيبو",
+      "bodyType": "Sedan / Hatchback",
+      "bodyTypeAr": "سيدان / هاتشباك",
+      "years": "2016–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "205/55R16 · 5x98",
+      "photo": {
+        "src": "/cars/fiat-tipo.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Fiat_Tipo_Sedan_Facelift_Leonberg_2022_1X7A0412.jpg",
+        "author": "Alexander Migl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "kind": "real_photo"
+      },
+      "status": "active",
+      "notesEn": "Egypt's #1 European family sedan for years — 1.6 E.torQ automatic (Aisin 6AT) & 1.4 FIRE manual.",
+      "notesAr": "أشهر سيدان أوروبي عائلي في مصر بمحرك 1.6 E.torQ أوتوماتيك (فتيس آيسين ياباني) و1.4 مانيوال.",
+      "engines": [
+        "1.6L E.torQ (110 hp)",
+        "1.4L FIRE 16V (95 hp)"
+      ],
+      "gearboxes": [
+        "6AT Aisin / 6MT"
+      ],
+      "stats": {
+        "parts": 15,
+        "replacements": 51,
+        "donors": 20
+      }
+    },
+    {
+      "slug": "fiat-punto",
+      "brand": "Fiat",
+      "name": "Fiat Punto / Grande Punto (199)",
+      "nameAr": "فيات بونتو / جراند بونتو",
+      "bodyType": "Hatchback",
+      "bodyTypeAr": "هاتشباك",
+      "years": "2006–2018",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "185/65R15 · 4x100",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Built on the GM-Fiat SCCS platform — mechanical twin of Opel Corsa D sharing suspension, wheel bearings & brakes.",
+      "notesAr": "مبنية على نفس شاسيه أوبل كورسا D — بتشاركها في العفشة والبلي والفرامل وقطع كتيرة.",
+      "engines": [
+        "1.4L FIRE 8V / 16V (77–95 hp)"
+      ],
+      "gearboxes": [
+        "5MT / Dualogic"
+      ],
+      "stats": {
+        "parts": 14,
+        "replacements": 47,
+        "donors": 19
+      }
+    },
+    {
+      "slug": "fiat-linea",
+      "brand": "Fiat",
+      "name": "Fiat Linea (323)",
+      "nameAr": "فيات لينيا",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2008–2016",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "195/55R16 · 4x98",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Predecessor to the Tipo sharing Grande Punto FIRE 1.4L engine, filters, spark plugs & front suspension.",
+      "notesAr": "سلف فيات تيبو في مصر وتشارك جراند بونتو في محرك 1.4 FIRE والفلاتر والعفشة.",
+      "engines": [
+        "1.4L FIRE 8V / 1.4L T-Jet (120 hp)"
+      ],
+      "gearboxes": [
+        "5MT"
+      ],
+      "stats": {
+        "parts": 14,
+        "replacements": 47,
+        "donors": 19
+      }
+    },
+    {
+      "slug": "fiat-500",
+      "brand": "Fiat",
+      "name": "Fiat 500 (312)",
+      "nameAr": "فيات 500",
+      "bodyType": "Hatchback",
+      "bodyTypeAr": "هاتشباك",
+      "years": "2010–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "185/55R15 · 4x98",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Iconic city car sharing Fiat FIRE oil filters (W 610/3), spark plugs, and timing belt with Tipo 1.4 & Punto.",
+      "notesAr": "تشارك محرك 1.4 FIRE وفلتر الزيت والبوجيهات وسير الكاتينة مع بونتو وتيبو 1.4.",
+      "engines": [
+        "1.4L FIRE 16V (100 hp)",
+        "1.2L FIRE (69 hp)"
+      ],
+      "gearboxes": [
+        "5MT / Dualogic"
+      ],
+      "stats": {
+        "parts": 11,
+        "replacements": 38,
+        "donors": 17
+      }
+    },
+    {
+      "slug": "fiat-500x",
+      "brand": "Fiat",
+      "name": "Fiat 500X (334)",
+      "nameAr": "فيات 500X",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV",
+      "years": "2015–2025",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "215/55R17 · 5x110",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Mechanical twin of Jeep Renegade sharing 1.4 MultiAir Turbo oil filter, brakes, and suspension.",
+      "notesAr": "توأم ميكانيكي لجيب رينيجيد في المحرك والفلاتر والعفشة والفرامل.",
+      "engines": [
+        "1.4L MultiAir Turbo (140 hp)",
+        "1.6L E.torQ"
+      ],
+      "gearboxes": [
+        "6DCT / 6MT"
+      ],
+      "stats": {
+        "parts": 14,
+        "replacements": 47,
+        "donors": 18
+      }
+    },
+    {
+      "slug": "fiat-doblo",
+      "brand": "Fiat",
+      "name": "Fiat Doblo (263)",
+      "nameAr": "فيات دوبلو",
+      "bodyType": "MPV / Van",
+      "bodyTypeAr": "فان عائلي / تجاري",
+      "years": "2006–2025",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "195/60R16 · 5x98",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Popular commercial & family MPV sharing Fiat FIRE petrol & Opel Combo D components.",
+      "notesAr": "تشارك محرك 1.4 FIRE وقطع الصيانة مع بونتو ولينيا وأوبل كومبو.",
+      "engines": [
+        "1.4L FIRE / 1.3L MultiJet"
+      ],
+      "gearboxes": [
+        "5MT"
+      ],
+      "stats": {
+        "parts": 10,
+        "replacements": 35,
+        "donors": 14
+      }
+    },
+    {
+      "slug": "fiat-fiorino",
+      "brand": "Fiat",
+      "name": "Fiat Fiorino / Qubo (225)",
+      "nameAr": "فيات فيورينو",
+      "bodyType": "Van",
+      "bodyTypeAr": "فان",
+      "years": "2009–2022",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "185/65R15 · 4x98",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Joint venture with PSA (Peugeot Bipper / Citroën Nemo) sharing Peugeot 301/C-Elysée class filters.",
+      "notesAr": "مشروع مشترك مع بيجو وسيتروين — تشترك مع بيجو بيبر وسيتروين نيمو.",
+      "engines": [
+        "1.4L TU3 / 1.3L MultiJet"
+      ],
+      "gearboxes": [
+        "5MT"
+      ],
+      "stats": {
+        "parts": 1,
+        "replacements": 3,
+        "donors": 2
+      }
+    },
+    {
+      "slug": "fiat-panda",
+      "brand": "Fiat",
+      "name": "Fiat Panda (169 / 319)",
+      "nameAr": "فيات باندا",
+      "bodyType": "Hatchback",
+      "bodyTypeAr": "هاتشباك",
+      "years": "2006–2016",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "175/65R14 · 4x98",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Shares Fiat 500 & Punto 1.2/1.4 FIRE filters, spark plugs, water pump & timing belt.",
+      "notesAr": "تشترك في كل قطع الصيانة والمحرك مع فيات 500 وبونتو.",
+      "engines": [
+        "1.2L FIRE (69 hp)"
+      ],
+      "gearboxes": [
+        "5MT"
+      ],
+      "stats": {
+        "parts": 2,
+        "replacements": 8,
+        "donors": 5
+      }
+    },
+    {
+      "slug": "fiat-bravo",
+      "brand": "Fiat",
+      "name": "Fiat Bravo (198)",
+      "nameAr": "فيات برافو",
+      "bodyType": "Hatchback",
+      "bodyTypeAr": "هاتشباك",
+      "years": "2008–2014",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "205/55R16 · 4x98",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Shares 1.4 T-Jet turbo engine, coils, filters & brake platform with Alfa Romeo Giulietta & Linea T-Jet.",
+      "notesAr": "تشترك في محرك 1.4 تيربو T-Jet والفلاتر والفرامل مع ألفا روميو جولييتا.",
+      "engines": [
+        "1.4L T-Jet (120–150 hp)"
+      ],
+      "gearboxes": [
+        "6MT / Dualogic"
+      ],
+      "stats": {
+        "parts": 7,
+        "replacements": 24,
+        "donors": 13
+      }
+    },
+    {
+      "slug": "alfa-giulietta",
+      "brand": "Alfa Romeo",
+      "name": "Alfa Romeo Giulietta (940)",
+      "nameAr": "ألفا روميو جولييتا",
+      "bodyType": "Hatchback",
+      "bodyTypeAr": "هاتشباك",
+      "years": "2012–2021",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "225/45R17 · 5x110",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Shares Fiat 500X & Bravo 1.4 MultiAir/T-Jet filters, iridium spark plugs & timing kit.",
+      "notesAr": "تشترك في محرك 1.4 MultiAir والفلاتر وطقم الكاتينة مع فيات 500X وبرافو.",
+      "engines": [
+        "1.4L MultiAir Turbo (170 hp)"
+      ],
+      "gearboxes": [
+        "6TCT"
+      ],
+      "stats": {
+        "parts": 6,
+        "replacements": 20,
+        "donors": 11
+      }
+    },
+    {
+      "slug": "alfa-giulia",
+      "brand": "Alfa Romeo",
+      "name": "Alfa Romeo Giulia (952)",
+      "nameAr": "ألفا روميو جوليا",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2017–2025",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "225/45R18 · 5x110",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Rear-wheel-drive Italian sports sedan with ZF 8HP gearbox and Brembo brakes.",
+      "notesAr": "سيدان إيطالية رياضية بفتيس ZF 8 سرعات وفرامل بريمبو.",
+      "engines": [
+        "2.0L GME Turbo (200–280 hp)"
+      ],
+      "gearboxes": [
+        "8AT ZF"
+      ],
+      "stats": {
+        "parts": 0,
+        "replacements": 0,
+        "donors": 0
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "fiat:filters-oil-tipo-etorq",
+      "system": "filters",
+      "category": "oil_filter",
+      "photoCategory": "oil_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Cartridge Oil Filter (Fiat Tipo 1.6 E.torQ Automatic / Jeep Renegade 1.6)",
+      "nameAr": "فلتر زيت كارتريدج (فيات تيبو 1.6 أوتوماتيك و500X)",
+      "position": "",
+      "vgvModels": [
+        "fiat-tipo",
+        "fiat-500x"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "55230822",
+        "71775177",
+        "46337528"
+      ],
+      "specs": "Cartridge element for Fiat Tipo 1.6L E.torQ 6AT · Do NOT confuse with 1.4 manual spin-on W 610/3!",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "HU 710/1 x",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Exact Fiat Tipo 1.6 E.torQ cartridge + seal"
+        },
+        {
+          "brand": "MAHLE",
+          "mpn": "OX 1076D",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "OE quality filter element"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "F 026 407 204",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "German OEM spec"
+        },
+        {
+          "brand": "UFI",
+          "mpn": "25.134.00",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Original Fiat Italy factory supplier"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Jeep",
+          "model": "Renegade 1.6 E.torQ",
+          "years": "2015–2023",
+          "engine": "1.6L E.torQ",
+          "region": "American",
+          "sharedNumber": "MANN HU 710/1 x",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        },
+        {
+          "brand": "Peugeot",
+          "model": "Stellantis cross-group warehouse part",
+          "years": "2016–2026",
+          "engine": "E.torQ",
+          "region": "European",
+          "sharedNumber": "55230822",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "fiat:filters-oil-fire-spinon",
+      "system": "filters",
+      "category": "oil_filter",
+      "photoCategory": "oil_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Spin-On Oil Filter (Fiat Tipo 1.4 Manual / Punto / Linea / 500 / Panda / Doblo)",
+      "nameAr": "فلتر زيت موتور (فيات تيبو 1.4 مانيوال وبونتو ولينيا و500 وباندا)",
+      "position": "",
+      "vgvModels": [
+        "fiat-tipo",
+        "fiat-punto",
+        "fiat-linea",
+        "fiat-500",
+        "fiat-doblo",
+        "fiat-panda",
+        "fiat-bravo"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "46544820",
+        "71736161",
+        "55230822-FIRE"
+      ],
+      "specs": "Thread: M20 x 1.5 · Identical MANN W 610/3 shared across Fiat FIRE engines & Japanese M20x1.5 engines!",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "W 610/3",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "M20x1.5 universal Fiat FIRE & Suzuki/Mitsubishi fit"
+        },
+        {
+          "brand": "UFI",
+          "mpn": "23.438.00",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Fiat genuine factory supplier"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "0 451 103 299",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "OE bypass valve spec"
+        },
+        {
+          "brand": "MAHLE",
+          "mpn": "OC 983",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Premium spin-on"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Mitsubishi",
+          "model": "Lancer Shark / Xpander / Attrage",
+          "years": "2008–2026",
+          "engine": "1.5L / 1.6L",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN W 610/3",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        },
+        {
+          "brand": "Suzuki",
+          "model": "Swift / Dzire / Ciaz (M20x1.5 family)",
+          "years": "2012–2026",
+          "engine": "1.2L / 1.4L",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MANN W 610/3",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        },
+        {
+          "brand": "Opel",
+          "model": "Corsa D / Combo (Fiat-GM era)",
+          "years": "2007–2018",
+          "engine": "1.3 / 1.4",
+          "region": "European",
+          "sharedNumber": "71736161",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "fiat:filters-oil-multiair-cartridge",
+      "system": "filters",
+      "category": "oil_filter",
+      "photoCategory": "oil_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Cartridge Oil Filter (Fiat 500X 1.4T / Bravo T-Jet / Alfa Giulietta 1.4T)",
+      "nameAr": "فلتر زيت كارتريدج (فيات 500X تيربو وألفا روميو جولييتا وبرافو)",
+      "position": "",
+      "vgvModels": [
+        "fiat-500x",
+        "fiat-bravo",
+        "alfa-giulietta"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "73500049",
+        "55223416"
+      ],
+      "specs": "Critical for MultiAir hydraulic actuator health — always use 5W-40 ACEA C3 oil with HU 712/7 x.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "HU 712/7 x",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "OE MultiAir / T-Jet cartridge"
+        },
+        {
+          "brand": "UFI",
+          "mpn": "25.060.00",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Factory Fiat/Alfa supplier"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "1 457 429 249",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Precision synthetic media"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Jeep",
+          "model": "Renegade 1.4 MultiAir Turbo",
+          "years": "2015–2023",
+          "engine": "1.4T",
+          "region": "American",
+          "sharedNumber": "MANN HU 712/7 x",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        },
+        {
+          "brand": "Opel",
+          "model": "Corsa D / Astra H 1.3 CDTi",
+          "years": "2006–2014",
+          "engine": "1.3 CDTi",
+          "region": "European",
+          "sharedNumber": "73500049",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "fiat:filters-air-tipo-punto",
+      "system": "filters",
+      "category": "air_filter",
+      "photoCategory": "air_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Air Filter (Fiat Tipo 1.6 & 1.4 / Punto / Linea / 500X)",
+      "nameAr": "فلتر هواء موتور (فيات تيبو وبونتو ولينيا و500X)",
+      "position": "",
+      "vgvModels": [
+        "fiat-tipo",
+        "fiat-punto",
+        "fiat-linea",
+        "fiat-500x",
+        "fiat-500",
+        "fiat-doblo"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "52022346",
+        "51854025",
+        "55192012",
+        "51977574"
+      ],
+      "specs": "Tipo 1.6 E.torQ = MANN C 25 017 · Tipo 1.4 FIRE = C 27 009.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "C 25 017",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Fiat Tipo 1.6 E.torQ exact air filter"
+        },
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "C 27 009",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Fiat Tipo 1.4 FIRE & Punto 1.4"
+        },
+        {
+          "brand": "UFI",
+          "mpn": "30.728.00",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "OE factory filter for Tipo 1.6"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "F 026 400 581",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "High-capacity Egypt dust media"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Jeep",
+          "model": "Renegade 1.6 E.torQ / 1.4T",
+          "years": "2015–2023",
+          "engine": "1.6L / 1.4T",
+          "region": "American",
+          "sharedNumber": "51977574",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        },
+        {
+          "brand": "Opel",
+          "model": "Corsa D 1.4",
+          "years": "2007–2014",
+          "engine": "1.4L",
+          "region": "European",
+          "sharedNumber": "55192012",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "fiat:filters-cabin-tipo-punto",
+      "system": "filters",
+      "category": "cabin_filter",
+      "photoCategory": "cabin_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Cabin A/C Filter (Fiat Tipo / Punto / Linea / 500X — Opel Corsa D)",
+      "nameAr": "فلتر تكييف صالون (فيات تيبو وبونتو ولينيا و500X — نفس أوبل كورسا)",
+      "position": "",
+      "vgvModels": [
+        "fiat-tipo",
+        "fiat-punto",
+        "fiat-linea",
+        "fiat-500x",
+        "fiat-doblo",
+        "fiat-fiorino"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "52022345",
+        "55702456",
+        "68212070AA"
+      ],
+      "specs": "Punto/Linea/Doblo share exact cabin filter CUK 2641 with Opel Corsa D/E.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "CUK 22 022",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Fiat Tipo 356 activated carbon cabin filter"
+        },
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "CUK 2641",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Punto / Linea / Doblo & Opel Corsa D shared cabin filter"
+        },
+        {
+          "brand": "DENSO",
+          "mpn": "DCF522K",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Premium anti-dust carbon"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Opel",
+          "model": "Corsa D & E / Adam",
+          "years": "2006–2019",
+          "engine": "All trims",
+          "region": "European",
+          "sharedNumber": "MANN CUK 2641",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        },
+        {
+          "brand": "Jeep",
+          "model": "Renegade",
+          "years": "2015–2024",
+          "engine": "All trims",
+          "region": "American",
+          "sharedNumber": "68212070AA",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "fiat:ignition-spark-plugs",
+      "system": "ignition",
+      "category": "spark_plug",
+      "photoCategory": "spark_plug",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Spark Plugs (Fiat Tipo 1.6 E.torQ / 1.4 FIRE / 500X / Punto / Alfa Giulietta)",
+      "nameAr": "بوجيهات (فيات تيبو 1.6 و1.4 وبونتو و500X وألفا جولييتا)",
+      "position": "",
+      "vgvModels": [
+        "fiat-tipo",
+        "fiat-punto",
+        "fiat-linea",
+        "fiat-500",
+        "fiat-500x",
+        "fiat-doblo",
+        "fiat-panda",
+        "fiat-bravo",
+        "alfa-giulietta"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "55249868",
+        "46821457",
+        "55210685"
+      ],
+      "specs": "Tipo 1.6 E.torQ & 1.4 16V use 12mm thread NGK ZKR7A-10 (gap 0.9–1.0mm).",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "NGK",
+          "mpn": "ZKR7A-10",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Exact OE plug for Fiat Tipo 1.6 E.torQ & 1.4 16V FIRE"
+        },
+        {
+          "brand": "NGK",
+          "mpn": "IKR9J8",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Laser Iridium for Fiat 500X / Bravo / Alfa Giulietta 1.4T MultiAir"
+        },
+        {
+          "brand": "DENSO",
+          "mpn": "XU22HDR9",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Exact Japanese equivalent for ZKR7A-10"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "0 242 135 515",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "YR7DC+ German OEM spec"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Jeep",
+          "model": "Renegade 1.6 E.torQ / 1.4T",
+          "years": "2015–2023",
+          "engine": "1.6L / 1.4T",
+          "region": "American",
+          "sharedNumber": "NGK ZKR7A-10",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        },
+        {
+          "brand": "Hyundai",
+          "model": "Elantra / i30 (12mm thread family)",
+          "years": "2012–2020",
+          "engine": "1.6L",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO XU22HDR9",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Verify reach & gap"
+        }
+      ]
+    },
+    {
+      "id": "fiat:ignition-coil",
+      "system": "ignition",
+      "category": "ignition_coil",
+      "photoCategory": "ignition_coil",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Ignition Coil (Fiat Tipo 1.6 E.torQ / 1.4 FIRE / 500X / Punto)",
+      "nameAr": "موبينة إشعال (فيات تيبو 1.6 و1.4 وبونتو و500X)",
+      "position": "",
+      "vgvModels": [
+        "fiat-tipo",
+        "fiat-punto",
+        "fiat-linea",
+        "fiat-500",
+        "fiat-500x",
+        "fiat-bravo",
+        "alfa-giulietta"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "55229950",
+        "55208723",
+        "55230507"
+      ],
+      "specs": "Direct plug-and-play pencil coils — replace spark plugs at the same time to protect coils.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "BOSCH",
+          "mpn": "0 221 504 034",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Fiat Tipo 1.6 E.torQ pencil coil"
+        },
+        {
+          "brand": "NGK",
+          "mpn": "48042",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Punto / Linea / 500 1.4 FIRE coil"
+        },
+        {
+          "brand": "DELPHI",
+          "mpn": "GN10494-12B1",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "OE MultiAir / T-Jet coil"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Jeep",
+          "model": "Renegade 1.6 E.torQ",
+          "years": "2015–2023",
+          "engine": "1.6L",
+          "region": "American",
+          "sharedNumber": "BOSCH 0 221 504 034",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        },
+        {
+          "brand": "Opel",
+          "model": "Corsa D / Combo 1.4",
+          "years": "2008–2016",
+          "engine": "1.4L",
+          "region": "European",
+          "sharedNumber": "NGK 48042",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "fiat:brakes-front-pads",
+      "system": "brakes",
+      "category": "brake_pad",
+      "photoCategory": "brake_pad",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Brake Pads (Fiat Tipo / Punto / Linea / 500 / 500X)",
+      "nameAr": "تيل فرامل أمامي (فيات تيبو وبونتو ولينيا و500 و500X)",
+      "position": "Front",
+      "vgvModels": [
+        "fiat-tipo",
+        "fiat-punto",
+        "fiat-linea",
+        "fiat-500",
+        "fiat-500x",
+        "fiat-doblo",
+        "fiat-bravo",
+        "alfa-giulietta"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "77367675",
+        "77363958",
+        "77366021"
+      ],
+      "specs": "Fiat Tipo 284mm vented disc uses Brembo P 23 175 · Punto shares P 23 105 with Opel Corsa D.",
+      "warnings": "قطعة أمان: تأكد من مقاس الطنبورة (257مم أو 284مم في تيبو) قبل التركيب.",
+      "replacements": [
+        {
+          "brand": "Brembo",
+          "mpn": "P 23 175",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Fiat Tipo 356 exact OE front brake pads"
+        },
+        {
+          "brand": "TRW",
+          "mpn": "GDB2118",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Tipo low-dust European front pads"
+        },
+        {
+          "brand": "Brembo",
+          "mpn": "P 23 105",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Grande Punto / Linea & Opel Corsa D shared front pads"
+        },
+        {
+          "brand": "TEXTAR",
+          "mpn": "2566301",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Silent OE compound for Tipo"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Opel",
+          "model": "Corsa D & E / Adam",
+          "years": "2006–2019",
+          "engine": "1.2L / 1.4L",
+          "region": "European",
+          "sharedNumber": "Brembo P 23 105",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        },
+        {
+          "brand": "Jeep",
+          "model": "Renegade",
+          "years": "2015–2024",
+          "engine": "1.4T / 1.6L",
+          "region": "American",
+          "sharedNumber": "77366021",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "fiat:brakes-front-discs",
+      "system": "brakes",
+      "category": "brake_disc",
+      "photoCategory": "brake_disc",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Brake Discs / Rotors (Fiat Tipo / Punto / Linea / 500X)",
+      "nameAr": "طنابير فرامل أمامي (فيات تيبو وبونتو ولينيا و500X)",
+      "position": "Front",
+      "vgvModels": [
+        "fiat-tipo",
+        "fiat-punto",
+        "fiat-linea",
+        "fiat-500x",
+        "fiat-doblo",
+        "fiat-bravo"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "51935455",
+        "51760622",
+        "51961209"
+      ],
+      "specs": "284mm vented front discs on Tipo 1.6 automatic; 5x98 PCD.",
+      "warnings": "قطعة أمان: استبدل الطنابير جوز كامل مع تيل جديد.",
+      "replacements": [
+        {
+          "brand": "Brembo",
+          "mpn": "09.9619.11",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Fiat Tipo 284mm UV-coated vented front rotor"
+        },
+        {
+          "brand": "TRW",
+          "mpn": "DF4440",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Grande Punto / Opel Corsa D 257mm rotor"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "0 986 479 422",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Anti-corrosion coated disc"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Opel",
+          "model": "Corsa D / Meriva",
+          "years": "2007–2016",
+          "engine": "1.4L",
+          "region": "European",
+          "sharedNumber": "TRW DF4440",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        },
+        {
+          "brand": "Jeep",
+          "model": "Renegade",
+          "years": "2015–2024",
+          "engine": "1.4T / 1.6L",
+          "region": "American",
+          "sharedNumber": "51961209",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "fiat:suspension-shocks",
+      "system": "suspension_steering",
+      "category": "shock_absorber",
+      "photoCategory": "shock_absorber",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front & Rear Shock Absorbers (Fiat Tipo / Punto / Linea / 500X)",
+      "nameAr": "مساعدين أمامي وخلفي (فيات تيبو وبونتو ولينيا و500X)",
+      "position": "",
+      "vgvModels": [
+        "fiat-tipo",
+        "fiat-punto",
+        "fiat-linea",
+        "fiat-500",
+        "fiat-500x",
+        "fiat-doblo"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "52059493",
+        "52059495",
+        "51857840",
+        "51985202"
+      ],
+      "specs": "KYB Excel-G & Bilstein B4 are the #1 recommended upgrade for Fiat Tipo in Egypt.",
+      "warnings": "قطعة أمان وعفشة: غيّر المساعدين جوز كامل وافحص البطاحات.",
+      "replacements": [
+        {
+          "brand": "KYB",
+          "mpn": "339784",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Fiat Tipo front gas strut (LH/RH matched pair)"
+        },
+        {
+          "brand": "KYB",
+          "mpn": "3440066",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Fiat Tipo rear Excel-G gas shock absorber"
+        },
+        {
+          "brand": "SACHS",
+          "mpn": "313 945",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Grande Punto / Opel Corsa D shared front strut"
+        },
+        {
+          "brand": "Bilstein",
+          "mpn": "22-270772",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "B4 OE replacement strut for Tipo"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Opel",
+          "model": "Corsa D & E",
+          "years": "2006–2019",
+          "engine": "1.2L / 1.4L",
+          "region": "European",
+          "sharedNumber": "SACHS 313 945",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        },
+        {
+          "brand": "Jeep",
+          "model": "Renegade",
+          "years": "2015–2024",
+          "engine": "1.4T / 1.6L",
+          "region": "American",
+          "sharedNumber": "51985202",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "fiat:suspension-control-arm-links",
+      "system": "suspension_steering",
+      "category": "control_arm",
+      "photoCategory": "control_arm",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Lower Control Arm & Stabilizer Links (Fiat Tipo / Punto / Linea / 500X)",
+      "nameAr": "مقصات أمامية وتياش ميزان (فيات تيبو وبونتو ولينيا و500X)",
+      "position": "Front",
+      "vgvModels": [
+        "fiat-tipo",
+        "fiat-punto",
+        "fiat-linea",
+        "fiat-500x",
+        "fiat-doblo"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "52063638",
+        "51856865",
+        "51939949"
+      ],
+      "specs": "Heavy-duty stabilizer links eliminate front rattling over Egyptian speed bumps.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "TRW",
+          "mpn": "JTC2455",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Fiat Tipo front lower control arm with ball joint"
+        },
+        {
+          "brand": "TRW",
+          "mpn": "JTS495",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Punto / Opel Corsa D / Tipo heavy-duty stabilizer link"
+        },
+        {
+          "brand": "Lemförder",
+          "mpn": "38829 01",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "German OE bushing durability for Cairo roads"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Opel",
+          "model": "Corsa D & E / Adam",
+          "years": "2006–2019",
+          "engine": "All trims",
+          "region": "European",
+          "sharedNumber": "TRW JTS495",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        },
+        {
+          "brand": "Peugeot",
+          "model": "Stellantis EU chassis family",
+          "years": "2016–2025",
+          "engine": "SCCS",
+          "region": "European",
+          "sharedNumber": "51939949",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "fiat:suspension-wheel-bearing",
+      "system": "suspension_steering",
+      "category": "wheel_bearing",
+      "photoCategory": "wheel_bearing",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front & Rear Wheel Bearing Hub (Fiat Tipo / Punto / Linea / 500)",
+      "nameAr": "رمان بلي عجل وصرة (فيات تيبو وبونتو ولينيا و500)",
+      "position": "",
+      "vgvModels": [
+        "fiat-tipo",
+        "fiat-punto",
+        "fiat-linea",
+        "fiat-500",
+        "fiat-doblo"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "51754192",
+        "51876268",
+        "51953240"
+      ],
+      "specs": "Sealed bearing with magnetic ABS encoder ring — install with press tool only.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "SKF",
+          "mpn": "VKBA 6540",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Grande Punto / Opel Corsa D / Tipo front wheel bearing with ABS encoder"
+        },
+        {
+          "brand": "FAG",
+          "mpn": "713 6442 00",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "German OE hub kit"
+        },
+        {
+          "brand": "SNR",
+          "mpn": "R158.47",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Integrated magnetic ABS ring"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Opel",
+          "model": "Corsa D & E",
+          "years": "2006–2019",
+          "engine": "All trims",
+          "region": "European",
+          "sharedNumber": "SKF VKBA 6540",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        },
+        {
+          "brand": "Chevrolet",
+          "model": "Cruze / Sonic (GM-Fiat hub family)",
+          "years": "2009–2017",
+          "engine": "ABS hub",
+          "region": "American",
+          "sharedNumber": "SKF VKBA 6540",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Verify bolt pattern"
+        }
+      ]
+    },
+    {
+      "id": "fiat:cooling-waterpump-thermostat",
+      "system": "cooling_ac",
+      "category": "water_pump",
+      "photoCategory": "water_pump",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Water Pump & Thermostat (Fiat Tipo 1.6 E.torQ / 1.4 FIRE / Punto)",
+      "nameAr": "طرمبة مية وثرموستات (فيات تيبو 1.6 و1.4 وبونتو ولينيا)",
+      "position": "",
+      "vgvModels": [
+        "fiat-tipo",
+        "fiat-punto",
+        "fiat-linea",
+        "fiat-500",
+        "fiat-500x",
+        "fiat-doblo"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "55230607",
+        "55205494",
+        "55202176"
+      ],
+      "specs": "Tipo 1.6 E.torQ uses a timing chain (no timing belt!), while 1.4 FIRE uses a timing belt + water pump.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "SKF",
+          "mpn": "VKPC 82256",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Fiat Tipo 1.6 E.torQ water pump"
+        },
+        {
+          "brand": "SKF",
+          "mpn": "VKPC 82250",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Fiat 1.4 FIRE water pump (Tipo 1.4 / Punto / 500)"
+        },
+        {
+          "brand": "MAHLE",
+          "mpn": "TI 228 88",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "88°C OE thermostat assembly"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Jeep",
+          "model": "Renegade 1.6 E.torQ",
+          "years": "2015–2023",
+          "engine": "1.6L",
+          "region": "American",
+          "sharedNumber": "SKF VKPC 82256",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        },
+        {
+          "brand": "Opel",
+          "model": "Corsa / Combo 1.4",
+          "years": "2008–2016",
+          "engine": "1.4L",
+          "region": "European",
+          "sharedNumber": "55205494",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "fiat:engine-timing-kit",
+      "system": "engine",
+      "category": "belt",
+      "photoCategory": "belt",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Timing Belt Kit (1.4 FIRE / MultiAir) & Serpentine Belt (1.6 E.torQ)",
+      "nameAr": "طقم سير كاتينة (1.4) وسير مجموعة (فيات تيبو 1.6 وبونتو و500X)",
+      "position": "",
+      "vgvModels": [
+        "fiat-tipo",
+        "fiat-punto",
+        "fiat-linea",
+        "fiat-500",
+        "fiat-500x",
+        "fiat-bravo",
+        "alfa-giulietta"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "71771575",
+        "55228197",
+        "55250934"
+      ],
+      "specs": "Note: Fiat Tipo 1.6 E.torQ uses an internal timing chain; replace serpentine belt 6PK1205 every 60,000 km.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "INA",
+          "mpn": "530 0467 10",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Fiat 1.4 FIRE / T-Jet / MultiAir complete timing belt + tensioner kit"
+        },
+        {
+          "brand": "Gates",
+          "mpn": "6PK1205",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Fiat Tipo 1.6 E.torQ serpentine / alternator drive belt"
+        },
+        {
+          "brand": "ContiTech",
+          "mpn": "CT1049K2",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "German timing belt kit"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Jeep",
+          "model": "Renegade 1.4T / 1.6 E.torQ",
+          "years": "2015–2023",
+          "engine": "1.4T / 1.6L",
+          "region": "American",
+          "sharedNumber": "Gates 6PK1205",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "fiat:electrical-alternator-battery",
+      "system": "electrical",
+      "category": "alternator",
+      "photoCategory": "alternator",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Alternator, Starter & Oxygen Sensor (Fiat Tipo / Punto / 500X)",
+      "nameAr": "دينامو ومارش وحساس شكمان (فيات تيبو وبونتو و500X)",
+      "position": "",
+      "vgvModels": [
+        "fiat-tipo",
+        "fiat-punto",
+        "fiat-linea",
+        "fiat-500",
+        "fiat-500x",
+        "alfa-giulietta"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "51984058",
+        "51876424",
+        "55249036"
+      ],
+      "specs": "DENSO Europe OE alternator & oxygen sensor verified for Egypt petrol.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DAN1347",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Fiat Tipo 1.6 / 1.4 high-efficiency alternator"
+        },
+        {
+          "brand": "DENSO",
+          "mpn": "DOX-2046",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Direct-fit planar oxygen / lambda sensor"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "0 258 017 316",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Wideband O2 sensor"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Jeep",
+          "model": "Renegade 1.6 / 1.4T",
+          "years": "2015–2023",
+          "engine": "1.6L / 1.4T",
+          "region": "American",
+          "sharedNumber": "DENSO DAN1347",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        },
+        {
+          "brand": "Opel",
+          "model": "Corsa D / Combo",
+          "years": "2008–2018",
+          "engine": "1.4L",
+          "region": "European",
+          "sharedNumber": "DENSO DOX-2046",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "fiat:wipers-blades",
+      "system": "wipers_lighting",
+      "category": "wiper",
+      "photoCategory": "wiper",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Flat Wiper Blades (Fiat Tipo / Punto / 500 / 500X)",
+      "nameAr": "مساحات زجاج أمامي (فيات تيبو وبونتو و500 و500X)",
+      "position": "",
+      "vgvModels": [
+        "fiat-tipo",
+        "fiat-punto",
+        "fiat-linea",
+        "fiat-500",
+        "fiat-500x"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "71807512",
+        "71805018"
+      ],
+      "specs": "Direct OE push-button flat blades — zero adapter wobble.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "BOSCH",
+          "mpn": "A 863 S",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Fiat Tipo AeroTwin flat wiper set (26\" / 15\")"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "A 298 S",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Grande Punto / Linea AeroTwin (26\" / 15\")"
+        },
+        {
+          "brand": "Valeo",
+          "mpn": "VF884",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Silencio flat blade set"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Volkswagen",
+          "model": "Golf VII / Skoda Octavia A7 (26\" / 18\" flat family)",
+          "years": "2014–2024",
+          "engine": "Push-button",
+          "region": "European",
+          "sharedNumber": "BOSCH A 863 S",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    }
+  ],
+  "discrepancies": []
+}

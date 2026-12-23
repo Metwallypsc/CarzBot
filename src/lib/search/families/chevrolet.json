@@ -1,0 +1,1666 @@
+{
+  "family": {
+    "id": "chevrolet",
+    "slug": "chevrolet",
+    "brand": "Chevrolet",
+    "brands": [
+      "Chevrolet",
+      "Daewoo"
+    ],
+    "nameEn": "Chevrolet Egypt (Mansour Automotive)",
+    "nameAr": "عائلة شيفروليه مصر (المنصور)",
+    "parentCompany": "General Motors / Mansour Automotive Egypt",
+    "descriptionEn": "Complete Egypt master database for Chevrolet (12 models: Lanos, Aveo, Optra Classic, New Optra, Cruze, Captiva, Malibu, Equinox, Sonic, Spark, N300 & Daewoo Nubira) with direct verified cross-links to Opel, MG/SAIC, Hyundai & Fiat.",
+    "descriptionAr": "الدليل الشامل لسيارات شيفروليه في مصر (12 موديل: لانوس، أفيو، أوبترا، نيو أوبترا، كروز، كابتيفا، ماليبو، إكوينوكس، سونيك، سبارك، N300 ودايو نوبيرا) مع الروابط المباشرة لأوبل وإم جي وهيونداي.",
+    "updatedAt": "2026-12-23",
+    "stats": {
+      "models": 12,
+      "partGroups": 16,
+      "replacements": 56,
+      "uniqueDonors": 29,
+      "donorsByRegion": {
+        "European": 20,
+        "Japanese_Korean": 5,
+        "Chinese": 4
+      },
+      "systems": 8,
+      "vehiclePhotos": 1,
+      "partCategoryPhotos": 14
+    }
+  },
+  "systems": [
+    {
+      "id": "filters",
+      "nameEn": "Filters",
+      "nameAr": "الفلاتر"
+    },
+    {
+      "id": "ignition",
+      "nameEn": "Ignition & Spark",
+      "nameAr": "البوجيهات والإشعال"
+    },
+    {
+      "id": "brakes",
+      "nameEn": "Brakes",
+      "nameAr": "الفرامل"
+    },
+    {
+      "id": "suspension_steering",
+      "nameEn": "Suspension & Steering",
+      "nameAr": "العفشة والدركسيون"
+    },
+    {
+      "id": "engine",
+      "nameEn": "Engine & Belts",
+      "nameAr": "المحرك والسيور"
+    },
+    {
+      "id": "cooling_ac",
+      "nameEn": "Cooling & A/C",
+      "nameAr": "التبريد والتكييف"
+    },
+    {
+      "id": "electrical",
+      "nameEn": "Electrical & Sensors",
+      "nameAr": "الكهرباء والحساسات"
+    },
+    {
+      "id": "wipers_lighting",
+      "nameEn": "Wipers & Lighting",
+      "nameAr": "المساحات والإضاءة"
+    }
+  ],
+  "models": [
+    {
+      "slug": "chevrolet-lanos",
+      "brand": "Chevrolet",
+      "name": "Chevrolet Lanos",
+      "nameAr": "شيفروليه لانوس",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "1999–2020",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "175/70R13 · 4x100",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Egypt's ubiquitous taxi and family sedan — built on GM/Daewoo T100 platform sharing Opel Corsa/Astra & Daewoo parts.",
+      "notesAr": "أشهر سيارة شعبية وتاكسي في مصر — تشترك في أغلب قطعها مع أوبل كورسا وأسترا ودايو نوبيرا وأفيو.",
+      "engines": [
+        "A15SMS 1.5L SOHC (86 hp)"
+      ],
+      "gearboxes": [
+        "5MT"
+      ],
+      "stats": {
+        "parts": 13,
+        "replacements": 44,
+        "donors": 23
+      }
+    },
+    {
+      "slug": "chevrolet-aveo",
+      "brand": "Chevrolet",
+      "name": "Chevrolet Aveo (T250)",
+      "nameAr": "شيفروليه أفيو",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2006–2020",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "185/60R14 · 4x100",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Mansour Egypt's best-selling sedan for over a decade — shares engine, filters, and ignition with Lanos & Opel.",
+      "notesAr": "من أكثر السيارات انتشاراً في مصر — تشترك مع لانوس وأوبترا وأوبل في أغلب قطع الصيانة الدورية.",
+      "engines": [
+        "F15S3 / A15SMS 1.5L (86 hp)"
+      ],
+      "gearboxes": [
+        "5MT / 4AT"
+      ],
+      "stats": {
+        "parts": 14,
+        "replacements": 48,
+        "donors": 25
+      }
+    },
+    {
+      "slug": "chevrolet-optra-classic",
+      "brand": "Chevrolet",
+      "name": "Chevrolet Optra (J200 Classic)",
+      "nameAr": "شيفروليه أوبترا (الشكل القديم)",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2004–2013",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "195/55R15 · 4x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Classic Daewoo Lacetti / Optra J200 sharing GM Family 1 1.6L DOHC components with Nubira & Aveo.",
+      "notesAr": "أوبترا الشكل القديم (J200) بمحرك 1.6 DOHC الاعتمادي ومشتركة مع نوبيرا وأفيو.",
+      "engines": [
+        "F16D3 1.6L DOHC (107 hp)"
+      ],
+      "gearboxes": [
+        "5MT / 4AT"
+      ],
+      "stats": {
+        "parts": 14,
+        "replacements": 48,
+        "donors": 25
+      }
+    },
+    {
+      "slug": "chevrolet-new-optra",
+      "brand": "Chevrolet",
+      "name": "Chevrolet New Optra (Baojun 630)",
+      "nameAr": "شيفروليه نيو أوبترا",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2014–2023",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "195/60R15 · 4x100",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Mansour locally-assembled New Optra powered by GM-SAIC L2B 1.5L sharing oil filters & parts with MG 5 / SAIC.",
+      "notesAr": "نيو أوبترا تجميع منصور بمحرك 1.5 L2B — تشترك في قطع كثيرة مع إم جي 5 وكابتيفا.",
+      "engines": [
+        "L2B 1.5L DVVT (110 hp)"
+      ],
+      "gearboxes": [
+        "6AT"
+      ],
+      "stats": {
+        "parts": 11,
+        "replacements": 39,
+        "donors": 20
+      }
+    },
+    {
+      "slug": "chevrolet-cruze",
+      "brand": "Chevrolet",
+      "name": "Chevrolet Cruze (J300)",
+      "nameAr": "شيفروليه كروز",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2009–2017",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "205/60R16 · 5x105",
+      "photo": null,
+      "status": "active",
+      "notesEn": "GM Delta II global compact sedan — mechanical twin of Opel Astra J sharing cartridge filters, coils, thermostats & brakes.",
+      "notesAr": "توأم ميكانيكي لأوبل أسترا J على منصة GM Delta II — نفس الفلاتر والموبينة والثرموستات والفرامل.",
+      "engines": [
+        "F16D4 / LDE 1.6L Ecotec (116 hp)"
+      ],
+      "gearboxes": [
+        "6AT"
+      ],
+      "stats": {
+        "parts": 13,
+        "replacements": 45,
+        "donors": 22
+      }
+    },
+    {
+      "slug": "chevrolet-captiva",
+      "brand": "Chevrolet",
+      "name": "Chevrolet Captiva (2nd Gen CN202S)",
+      "nameAr": "شيفروليه كابتيفا",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV",
+      "years": "2020–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "215/60R17 · 5x114.3",
+      "photo": {
+        "src": "/cars/chevrolet-captiva.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Chevrolet_Captiva_front.JPG",
+        "author": "M 93",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "kind": "real_photo"
+      },
+      "status": "active",
+      "notesEn": "7-seat family SUV in Egypt built by SAIC-GM-Wuling sharing 1.5T service parts with MG HS / RX5 & New Optra.",
+      "notesAr": "السيارة العائلية الـ 7 راكب من منصور — تشترك في قطع صيانة محرك 1.5T مع إم جي ونيو أوبترا.",
+      "engines": [
+        "LJO 1.5L Turbo (148 hp)"
+      ],
+      "gearboxes": [
+        "CVT"
+      ],
+      "stats": {
+        "parts": 7,
+        "replacements": 27,
+        "donors": 15
+      }
+    },
+    {
+      "slug": "chevrolet-malibu",
+      "brand": "Chevrolet",
+      "name": "Chevrolet Malibu",
+      "nameAr": "شيفروليه ماليبو",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2013–2022",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "225/55R17 · 5x115",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Mid-size GM sedan sharing Opel Insignia & Equinox turbo filters, spark plugs, and brake platforms.",
+      "notesAr": "سيدان متوسطة من شيفروليه تشترك في قطعها مع أوبل إنسجنيا وإكوينوكس.",
+      "engines": [
+        "LFV 1.5L Turbo (163 hp)",
+        "2.4L Ecotec"
+      ],
+      "gearboxes": [
+        "6AT"
+      ],
+      "stats": {
+        "parts": 5,
+        "replacements": 19,
+        "donors": 11
+      }
+    },
+    {
+      "slug": "chevrolet-equinox",
+      "brand": "Chevrolet",
+      "name": "Chevrolet Equinox",
+      "nameAr": "شيفروليه إكوينوكس",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV",
+      "years": "2018–2022",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "225/65R17 · 5x115",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Compact GM SUV sharing Malibu 1.5T oil filter (PF64) and iridium spark plugs.",
+      "notesAr": "SUV من شيفروليه تشترك في فلتر الزيت والبوجيهات الإيريديوم مع ماليبو 1.5 تيربو.",
+      "engines": [
+        "LYX 1.5L Turbo (170 hp)"
+      ],
+      "gearboxes": [
+        "6AT"
+      ],
+      "stats": {
+        "parts": 5,
+        "replacements": 19,
+        "donors": 11
+      }
+    },
+    {
+      "slug": "chevrolet-sonic",
+      "brand": "Chevrolet",
+      "name": "Chevrolet Sonic (Aveo T300)",
+      "nameAr": "شيفروليه سونيك",
+      "bodyType": "Sedan / Hatchback",
+      "bodyTypeAr": "سيدان / هاتشباك",
+      "years": "2012–2016",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "195/65R15 · 5x105",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Shares Cruze & Opel Corsa D/E / Astra J 1.6 Ecotec oil filter cartridge, thermostat, and coil pack.",
+      "notesAr": "تشترك في محرك 1.6 إيكوتيك وفلتر الزيت والموبينة مع شيفروليه كروز وأوبل أسترا وكورسا.",
+      "engines": [
+        "LDE 1.6L Ecotec (115 hp)"
+      ],
+      "gearboxes": [
+        "6AT"
+      ],
+      "stats": {
+        "parts": 12,
+        "replacements": 41,
+        "donors": 20
+      }
+    },
+    {
+      "slug": "chevrolet-spark",
+      "brand": "Chevrolet",
+      "name": "Chevrolet Spark (M200 / M300)",
+      "nameAr": "شيفروليه سبارك",
+      "bodyType": "Hatchback",
+      "bodyTypeAr": "هاتشباك",
+      "years": "2006–2016",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "155/70R13 · 4x100",
+      "photo": null,
+      "status": "active",
+      "notesEn": "City hatchback sharing Suzuki/Daewoo M20x1.5 compact oil filter & NGK spark plugs.",
+      "notesAr": "هاتشباك اقتصادية صغيرة تشترك في الفلاتر والبوجيهات مع سوزوكي ألتو وسويفت.",
+      "engines": [
+        "1.0L / 1.2L B12D1"
+      ],
+      "gearboxes": [
+        "5MT / 4AT"
+      ],
+      "stats": {
+        "parts": 2,
+        "replacements": 7,
+        "donors": 5
+      }
+    },
+    {
+      "slug": "chevrolet-n300",
+      "brand": "Chevrolet",
+      "name": "Chevrolet N300 (Move)",
+      "nameAr": "شيفروليه N300",
+      "bodyType": "MPV / Van",
+      "bodyTypeAr": "فان عائلي",
+      "years": "2012–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "175/70R14 · 4x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Egypt's #1 7/8-seat commercial & family minivan — shares SAIC-GM-Wuling filter & ignition parts.",
+      "notesAr": "أكثر فان عائلي وتجاري مبيعاً في مصر بقطع غيار متوفرة واقتصادية جداً.",
+      "engines": [
+        "LAQ / B12 1.2L DOHC (85 hp)"
+      ],
+      "gearboxes": [
+        "5MT"
+      ],
+      "stats": {
+        "parts": 7,
+        "replacements": 26,
+        "donors": 15
+      }
+    },
+    {
+      "slug": "daewoo-nubira",
+      "brand": "Chevrolet",
+      "name": "Daewoo Nubira (I & II)",
+      "nameAr": "دايو نوبيرا",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "1999–2008",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "185/65R14 · 4x100",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Classic Egypt favorite sharing exact GM/Daewoo Family-1 engine, filters, timing belt & suspension with Optra Classic & Lanos.",
+      "notesAr": "كلاسيكية السوق المصري ومشتركة في المحرك والفلاتر وسير الكاتينة مع أوبترا القديمة ولانوس.",
+      "engines": [
+        "A16DMS 1.6L DOHC (106 hp)"
+      ],
+      "gearboxes": [
+        "5MT / 4AT"
+      ],
+      "stats": {
+        "parts": 13,
+        "replacements": 44,
+        "donors": 23
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "chevrolet:filters-oil-gm-spinon",
+      "system": "filters",
+      "category": "oil_filter",
+      "photoCategory": "oil_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Spin-On Oil Filter (Chevrolet Lanos / Aveo / Optra Classic / Nubira — Opel M18x1.5)",
+      "nameAr": "فلتر زيت موتور (لانوس وأفيو وأوبترا القديمة ونوبيرا — نفس أوبل)",
+      "position": "",
+      "vgvModels": [
+        "chevrolet-lanos",
+        "chevrolet-aveo",
+        "chevrolet-optra-classic",
+        "daewoo-nubira"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "96399733",
+        "93156300",
+        "96458873",
+        "650401"
+      ],
+      "specs": "Thread: M18 x 1.5 · Height: 79mm · OD: 76mm · Identical to Opel OC 90 / MANN W 712/75.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "W 712/75",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "M18x1.5 GM/Opel/Daewoo universal spin-on"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "0 451 103 079",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "P3079 German OEM spec"
+        },
+        {
+          "brand": "MAHLE",
+          "mpn": "OC 90",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Original Opel/GM factory filter"
+        },
+        {
+          "brand": "ACDelco",
+          "mpn": "PF47E",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "GM Genuine service filter"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Opel",
+          "model": "Astra G / Corsa B & C / Vectra B",
+          "years": "1998–2012",
+          "engine": "1.4L / 1.6L",
+          "region": "European",
+          "sharedNumber": "MANN W 712/75",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        },
+        {
+          "brand": "Hyundai",
+          "model": "Verna / Accent (Check thread — Opel M18x1.5 only!)",
+          "years": "2000–2012",
+          "engine": "Ref check",
+          "region": "Japanese_Korean",
+          "sharedNumber": "MAHLE OC 90",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Direct fit on Opel/Daewoo M18x1.5 engines"
+        },
+        {
+          "brand": "Peugeot",
+          "model": "Cross-ref Opel Crossland/Corsa GM era",
+          "years": "2006–2018",
+          "engine": "1.4L GM",
+          "region": "European",
+          "sharedNumber": "93156300",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "chevrolet:filters-oil-ecotec-cartridge",
+      "system": "filters",
+      "category": "oil_filter",
+      "photoCategory": "oil_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Cartridge Oil Filter (Chevrolet Cruze / Sonic — Opel Astra J Ecotec)",
+      "nameAr": "فلتر زيت كارتريدج (شيفروليه كروز وسونيك — نفس أوبل أسترا J)",
+      "position": "",
+      "vgvModels": [
+        "chevrolet-cruze",
+        "chevrolet-sonic"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "55594651",
+        "93185674",
+        "5650359"
+      ],
+      "specs": "Cartridge element with housing O-ring · Identical across Cruze, Sonic & Opel Astra J.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "HU 612/2 x",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Exact Opel/GM Ecotec cartridge + O-ring"
+        },
+        {
+          "brand": "MAHLE",
+          "mpn": "OX 401D",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "OE factory supplier"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "F 026 407 006",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Premium media"
+        },
+        {
+          "brand": "Hengst",
+          "mpn": "E611H D256",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "German OEM"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Opel",
+          "model": "Astra J / Insignia A / Corsa D / Mokka",
+          "years": "2009–2019",
+          "engine": "1.6L / 1.4T Ecotec",
+          "region": "European",
+          "sharedNumber": "MANN HU 612/2 x",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        },
+        {
+          "brand": "Fiat",
+          "model": "Croma 1.8 (GM Ecotec)",
+          "years": "2006–2011",
+          "engine": "1.8L",
+          "region": "European",
+          "sharedNumber": "93185674",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "chevrolet:filters-oil-saic-gm",
+      "system": "filters",
+      "category": "oil_filter",
+      "photoCategory": "oil_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Spin-On Oil Filter (Chevrolet New Optra / Captiva 1.5T / N300 — MG SAIC)",
+      "nameAr": "فلتر زيت موتور (نيو أوبترا وكابتيفا 1.5T وN300 — نفس إم جي)",
+      "position": "",
+      "vgvModels": [
+        "chevrolet-new-optra",
+        "chevrolet-captiva",
+        "chevrolet-n300",
+        "chevrolet-malibu",
+        "chevrolet-equinox"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "24557795",
+        "90485456",
+        "12640445",
+        "PF64"
+      ],
+      "specs": "Thread: M22 x 1.5 (PF64 for 1.5T) / M18x1.5 (New Optra L2B). Always match engine code.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "ACDelco",
+          "mpn": "PF64",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "GM Genuine for 1.5T Malibu/Equinox/Captiva"
+        },
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "W 7056",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Precision bypass valve"
+        },
+        {
+          "brand": "WIX",
+          "mpn": "WL10290",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Heavy-duty synthetic blend"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "0 986 AF0 055",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Direct New Optra / N300 fit"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "MG",
+          "model": "MG 5 / MG ZS / MG HS (SAIC-GM)",
+          "years": "2019–2026",
+          "engine": "1.5L / 1.5T",
+          "region": "Chinese",
+          "sharedNumber": "MANN W 7056",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        },
+        {
+          "brand": "Opel",
+          "model": "Astra K / Insignia B 1.5T",
+          "years": "2016–2023",
+          "engine": "1.5T",
+          "region": "European",
+          "sharedNumber": "ACDelco PF64",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "chevrolet:filters-air-lanos-aveo-optra",
+      "system": "filters",
+      "category": "air_filter",
+      "photoCategory": "air_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Air Filter (Lanos / Aveo / Optra / Cruze / Captiva)",
+      "nameAr": "فلتر هواء موتور (لانوس وأفيو وأوبترا وكروز وكابتيفا)",
+      "position": "",
+      "vgvModels": [
+        "chevrolet-lanos",
+        "chevrolet-aveo",
+        "chevrolet-optra-classic",
+        "daewoo-nubira",
+        "chevrolet-cruze",
+        "chevrolet-sonic",
+        "chevrolet-new-optra",
+        "chevrolet-captiva",
+        "chevrolet-n300"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "96182220",
+        "96536696",
+        "13272717",
+        "23539881"
+      ],
+      "specs": "High-pleat paper filter engineered for dusty Cairo / Delta roads.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "C 2229",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Lanos / Nubira exact panel"
+        },
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "C 2324",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Aveo T250 exact panel"
+        },
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "C 26 108",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Cruze & Opel Astra J identical panel"
+        },
+        {
+          "brand": "FILTRON",
+          "mpn": "AP 051/7",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "High dust-holding Egypt media"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Opel",
+          "model": "Astra J / Zafira C",
+          "years": "2010–2018",
+          "engine": "1.6L / 1.4T",
+          "region": "European",
+          "sharedNumber": "MANN C 26 108",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        },
+        {
+          "brand": "MG",
+          "model": "MG HS / RX5 (Captiva sibling)",
+          "years": "2020–2026",
+          "engine": "1.5T",
+          "region": "Chinese",
+          "sharedNumber": "23539881",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "chevrolet:filters-cabin-gm",
+      "system": "filters",
+      "category": "cabin_filter",
+      "photoCategory": "cabin_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Cabin A/C Filter (Aveo / Optra / Cruze / Captiva / Malibu)",
+      "nameAr": "فلتر تكييف صالون (أفيو وأوبترا وكروز وكابتيفا وماليبو)",
+      "position": "",
+      "vgvModels": [
+        "chevrolet-aveo",
+        "chevrolet-optra-classic",
+        "chevrolet-new-optra",
+        "chevrolet-cruze",
+        "chevrolet-captiva",
+        "chevrolet-malibu",
+        "chevrolet-equinox"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "96539649",
+        "13271191",
+        "13356916",
+        "23506150"
+      ],
+      "specs": "Cruze, Malibu, Equinox & Opel Astra J/Mokka share exact MANN CUK 2442 dimensions (240x204x35mm).",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "CUK 2442",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Activated carbon — Cruze, Malibu, Equinox & Opel Astra J/Mokka"
+        },
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "CU 2225",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Aveo / Optra cabin panel"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "1 987 432 304",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Anti-odor carbon"
+        },
+        {
+          "brand": "DENSO",
+          "mpn": "DCF361K",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Carbon OE grade"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Opel",
+          "model": "Astra J / Corsa E / Mokka / Insignia",
+          "years": "2009–2022",
+          "engine": "All trims",
+          "region": "European",
+          "sharedNumber": "MANN CUK 2442",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        },
+        {
+          "brand": "VGV",
+          "model": "Cabin filter cross-class",
+          "years": "2021–2026",
+          "engine": "Cabin",
+          "region": "Chinese",
+          "sharedNumber": "CUK 2442",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Same activated carbon class"
+        }
+      ]
+    },
+    {
+      "id": "chevrolet:filters-fuel-gm",
+      "system": "filters",
+      "category": "fuel_filter",
+      "photoCategory": "fuel_filter",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Inline Fuel Filter (Lanos / Aveo / Optra / Nubira / N300)",
+      "nameAr": "فلتر بنزين خارجي (لانوس وأفيو وأوبترا ونوبيرا وN300)",
+      "position": "",
+      "vgvModels": [
+        "chevrolet-lanos",
+        "chevrolet-aveo",
+        "chevrolet-optra-classic",
+        "daewoo-nubira",
+        "chevrolet-new-optra",
+        "chevrolet-n300",
+        "chevrolet-spark"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "96335719",
+        "96537170",
+        "96444649"
+      ],
+      "specs": "8mm quick-release inline metal fuel filter · Replace every 20,000 km in Egypt.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "WK 55/3",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Quick-connect 8mm inline metal canister"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "0 450 905 316",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "High-pressure MPI filter"
+        },
+        {
+          "brand": "MAHLE",
+          "mpn": "KL 572",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "OE GM/Opel inline fuel filter"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Opel",
+          "model": "Corsa C / Astra G / Meriva",
+          "years": "2000–2014",
+          "engine": "1.4L / 1.6L",
+          "region": "European",
+          "sharedNumber": "MANN WK 55/3",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        },
+        {
+          "brand": "Chery",
+          "model": "Arrizo 5 / Tiggo 3 (Quick-connect 8mm)",
+          "years": "2014–2025",
+          "engine": "1.5L / 1.6L",
+          "region": "Chinese",
+          "sharedNumber": "WK 55/3",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "chevrolet:ignition-spark-plugs",
+      "system": "ignition",
+      "category": "spark_plug",
+      "photoCategory": "spark_plug",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Spark Plugs (Lanos / Aveo / Optra / Cruze / Captiva / Malibu)",
+      "nameAr": "بوجيهات (لانوس وأفيو وأوبترا وكروز وكابتيفا وماليبو)",
+      "position": "",
+      "vgvModels": [
+        "chevrolet-lanos",
+        "chevrolet-aveo",
+        "chevrolet-optra-classic",
+        "daewoo-nubira",
+        "chevrolet-cruze",
+        "chevrolet-sonic",
+        "chevrolet-new-optra",
+        "chevrolet-captiva",
+        "chevrolet-n300",
+        "chevrolet-malibu",
+        "chevrolet-equinox",
+        "chevrolet-spark"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "96130723",
+        "55565219",
+        "12683541"
+      ],
+      "specs": "Lanos/Aveo = BPR6ES · Optra/Nubira = BKR6E-11 · Cruze = ZFR6U-9 · 1.5T = Laser Iridium.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "NGK",
+          "mpn": "BPR6ES",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Lanos / Aveo 1.5L SOHC (1-prong copper)"
+        },
+        {
+          "brand": "NGK",
+          "mpn": "BKR6E-11",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Optra Classic / Nubira 1.6L DOHC (1.1mm gap)"
+        },
+        {
+          "brand": "NGK",
+          "mpn": "ZFR6U-9",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Cruze / Sonic / Opel Astra J 1.6 Ecotec"
+        },
+        {
+          "brand": "NGK",
+          "mpn": "ILNAR8B7G",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Laser Iridium for Captiva / Malibu / Equinox 1.5T"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Opel",
+          "model": "Astra J / Insignia / Corsa D",
+          "years": "2009–2019",
+          "engine": "1.6L Ecotec",
+          "region": "European",
+          "sharedNumber": "NGK ZFR6U-9",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        },
+        {
+          "brand": "Hyundai",
+          "model": "Verna / Accent / Elantra HD",
+          "years": "2004–2018",
+          "engine": "1.5L / 1.6L",
+          "region": "Japanese_Korean",
+          "sharedNumber": "NGK BKR6E-11",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        },
+        {
+          "brand": "Mitsubishi",
+          "model": "Lancer Puma / Shark",
+          "years": "2004–2018",
+          "engine": "1.6L",
+          "region": "Japanese_Korean",
+          "sharedNumber": "NGK BKR6E-11",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "chevrolet:ignition-coil-pack",
+      "system": "ignition",
+      "category": "ignition_coil",
+      "photoCategory": "ignition_coil",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Ignition Coil Pack (Cruze / Sonic / Aveo / Lanos / Optra)",
+      "nameAr": "موبينة إشعال (كروز وسونيك وأفيو ولانوس وأوبترا)",
+      "position": "",
+      "vgvModels": [
+        "chevrolet-lanos",
+        "chevrolet-aveo",
+        "chevrolet-optra-classic",
+        "daewoo-nubira",
+        "chevrolet-cruze",
+        "chevrolet-sonic"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "55561655",
+        "96476983",
+        "96253555"
+      ],
+      "specs": "Cruze/Sonic share exact 7-pin coil bridge with Opel Astra J & Insignia.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DELPHI",
+          "mpn": "GN10234-12B1",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "OE 1-piece coil rail for Cruze/Sonic/Opel Astra J"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "0 986 221 098",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Cruze/Astra J Ecotec coil rail"
+        },
+        {
+          "brand": "NGK",
+          "mpn": "48049",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "U2003 coil pack for Lanos/Aveo/Optra"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Opel",
+          "model": "Astra J / Insignia / Mokka / Corsa D",
+          "years": "2009–2019",
+          "engine": "1.6L / 1.8L Ecotec",
+          "region": "European",
+          "sharedNumber": "DELPHI GN10234",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        },
+        {
+          "brand": "Fiat",
+          "model": "Croma 1.8 Ecotec",
+          "years": "2006–2011",
+          "engine": "1.8L",
+          "region": "European",
+          "sharedNumber": "55561655",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "chevrolet:brakes-front-pads",
+      "system": "brakes",
+      "category": "brake_pad",
+      "photoCategory": "brake_pad",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Brake Pads (Lanos / Aveo / Optra / Cruze / Captiva)",
+      "nameAr": "تيل فرامل أمامي (لانوس وأفيو وأوبترا وكروز وكابتيفا)",
+      "position": "Front",
+      "vgvModels": [
+        "chevrolet-lanos",
+        "chevrolet-aveo",
+        "chevrolet-optra-classic",
+        "daewoo-nubira",
+        "chevrolet-cruze",
+        "chevrolet-sonic",
+        "chevrolet-new-optra",
+        "chevrolet-captiva",
+        "chevrolet-n300",
+        "chevrolet-malibu",
+        "chevrolet-equinox"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "96475176",
+        "13301207",
+        "23539885",
+        "96273708"
+      ],
+      "specs": "Matched to exact disc diameter (236mm Lanos/Aveo · 256mm Optra · 276mm Cruze).",
+      "warnings": "قطعة أمان: تأكد من مقاس الجنط (13 أو 14 أو 16 بوصة) قبل التركيب.",
+      "replacements": [
+        {
+          "brand": "Sangsin Hi-Q",
+          "mpn": "SP1057",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Lanos / Aveo front pads — Egypt #1 seller"
+        },
+        {
+          "brand": "Sangsin Hi-Q",
+          "mpn": "SP1156",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Optra Classic / Nubira front pads"
+        },
+        {
+          "brand": "Brembo",
+          "mpn": "P 59 077",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Cruze & Opel Astra J shared front pads"
+        },
+        {
+          "brand": "TRW",
+          "mpn": "GDB1843",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Low-dust OE European spec for Cruze/Astra"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Opel",
+          "model": "Astra J / Mokka / Zafira C",
+          "years": "2009–2020",
+          "engine": "1.6L / 1.4T",
+          "region": "European",
+          "sharedNumber": "Brembo P 59 077",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        },
+        {
+          "brand": "Opel",
+          "model": "Corsa B & C / Astra F",
+          "years": "1998–2009",
+          "engine": "1.4L / 1.6L",
+          "region": "European",
+          "sharedNumber": "Sangsin SP1057",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "chevrolet:brakes-front-discs",
+      "system": "brakes",
+      "category": "brake_disc",
+      "photoCategory": "brake_disc",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Brake Discs / Rotors (Lanos / Aveo / Optra / Cruze)",
+      "nameAr": "طنابير فرامل أمامي (لانوس وأفيو وأوبترا وكروز)",
+      "position": "Front",
+      "vgvModels": [
+        "chevrolet-lanos",
+        "chevrolet-aveo",
+        "chevrolet-optra-classic",
+        "daewoo-nubira",
+        "chevrolet-cruze",
+        "chevrolet-sonic",
+        "chevrolet-new-optra"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "96288629",
+        "13502044",
+        "96418871"
+      ],
+      "specs": "Always replace brake discs in axle pairs with fresh pads.",
+      "warnings": "قطعة أمان: تُستبدل الطنابير طقم كامل (يمين وشمال) مع تيل جديد.",
+      "replacements": [
+        {
+          "brand": "Brembo",
+          "mpn": "09.B355.11",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Cruze / Opel Astra J 276mm UV-coated vented rotor"
+        },
+        {
+          "brand": "TRW",
+          "mpn": "DF4191",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Aveo / Lanos 236mm/256mm front rotor"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "0 986 479 652",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "High-carbon anti-warp rotor"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Opel",
+          "model": "Astra J / Mokka",
+          "years": "2009–2019",
+          "engine": "1.6L / 1.4T",
+          "region": "European",
+          "sharedNumber": "Brembo 09.B355.11",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "chevrolet:suspension-shocks",
+      "system": "suspension_steering",
+      "category": "shock_absorber",
+      "photoCategory": "shock_absorber",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front & Rear Shock Absorbers (Lanos / Aveo / Optra / Cruze / Captiva)",
+      "nameAr": "مساعدين أمامي وخلفي (لانوس وأفيو وأوبترا وكروز وكابتيفا)",
+      "position": "",
+      "vgvModels": [
+        "chevrolet-lanos",
+        "chevrolet-aveo",
+        "chevrolet-optra-classic",
+        "daewoo-nubira",
+        "chevrolet-cruze",
+        "chevrolet-sonic",
+        "chevrolet-new-optra",
+        "chevrolet-captiva",
+        "chevrolet-n300"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "96226992",
+        "96408735",
+        "13319743",
+        "23540210"
+      ],
+      "specs": "Twin-tube gas-pressurized KYB Excel-G struts built for Egyptian bumps.",
+      "warnings": "قطعة أمان وعفشة: يُفضّل تغيير المساعدين جوز (يمين وشمال) وفحص البطاحات.",
+      "replacements": [
+        {
+          "brand": "KYB",
+          "mpn": "333258",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Excel-G gas strut — Aveo front"
+        },
+        {
+          "brand": "KYB",
+          "mpn": "365501",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Lanos / Nubira front gas cartridge"
+        },
+        {
+          "brand": "KYB",
+          "mpn": "339371",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Cruze & Opel Astra J front gas strut"
+        },
+        {
+          "brand": "SACHS",
+          "mpn": "315 473",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Heavy-duty European strut for Egypt roads"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Opel",
+          "model": "Astra J / Zafira",
+          "years": "2010–2018",
+          "engine": "1.6L / 1.4T",
+          "region": "European",
+          "sharedNumber": "KYB 339371",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        },
+        {
+          "brand": "Opel",
+          "model": "Kadett / Astra F",
+          "years": "1995–2005",
+          "engine": "1.5L / 1.6L",
+          "region": "European",
+          "sharedNumber": "KYB 365501",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "chevrolet:suspension-control-arm",
+      "system": "suspension_steering",
+      "category": "control_arm",
+      "photoCategory": "control_arm",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Lower Control Arm & Stabilizer Link (Lanos / Aveo / Optra / Cruze)",
+      "nameAr": "مقص أمامي وتيش ميزان (لانوس وأفيو وأوبترا وكروز)",
+      "position": "Front",
+      "vgvModels": [
+        "chevrolet-lanos",
+        "chevrolet-aveo",
+        "chevrolet-optra-classic",
+        "daewoo-nubira",
+        "chevrolet-cruze",
+        "chevrolet-sonic",
+        "chevrolet-new-optra"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "96535081",
+        "13272605",
+        "96391875"
+      ],
+      "specs": "Includes pressed ball joint and vulcanized rubber bushings.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "CTR",
+          "mpn": "CQKD-10L",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Korean OE Aveo/Lanos lower control arm"
+        },
+        {
+          "brand": "TRW",
+          "mpn": "JTC1514",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Cruze & Opel Astra J forged aluminum control arm"
+        },
+        {
+          "brand": "CTR",
+          "mpn": "CLGM-1",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Heavy-duty stabilizer link"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Opel",
+          "model": "Astra J / Cascada",
+          "years": "2010–2018",
+          "engine": "All trims",
+          "region": "European",
+          "sharedNumber": "TRW JTC1514",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "chevrolet:engine-timing-belt",
+      "system": "engine",
+      "category": "belt",
+      "photoCategory": "belt",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Timing Belt & Tensioner Kit (Lanos / Aveo / Optra / Cruze / Nubira)",
+      "nameAr": "طقم سير كاتينة وشداد (لانوس وأفيو وأوبترا وكروز ونوبيرا)",
+      "position": "",
+      "vgvModels": [
+        "chevrolet-lanos",
+        "chevrolet-aveo",
+        "chevrolet-optra-classic",
+        "daewoo-nubira",
+        "chevrolet-cruze",
+        "chevrolet-sonic"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "93744703",
+        "96183352",
+        "55574864"
+      ],
+      "specs": "Replace every 60,000 km with water pump to prevent valve bending.",
+      "warnings": "هام: تأخير تغيير سير الكاتينة عن 60,000 كم يعرض الصبابات للتلف.",
+      "replacements": [
+        {
+          "brand": "Gates",
+          "mpn": "K015419XS",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "PowerGrip kit — Lanos / Aveo 1.5L SOHC"
+        },
+        {
+          "brand": "Gates",
+          "mpn": "K015499XS",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Optra Classic / Nubira 1.6L DOHC"
+        },
+        {
+          "brand": "INA",
+          "mpn": "530 0450 10",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Cruze / Sonic / Opel Astra J 1.6 Ecotec kit"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Opel",
+          "model": "Astra J / Corsa D / Insignia",
+          "years": "2009–2019",
+          "engine": "1.6L / 1.8L Ecotec",
+          "region": "European",
+          "sharedNumber": "INA 530 0450 10",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "chevrolet:cooling-thermostat-waterpump",
+      "system": "cooling_ac",
+      "category": "thermostat",
+      "photoCategory": "thermostat",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Thermostat Housing & Water Pump (Cruze / Aveo / Optra / Lanos)",
+      "nameAr": "ثرموستات كوعة وطرمبة مية (كروز وأفيو وأوبترا ولانوس)",
+      "position": "",
+      "vgvModels": [
+        "chevrolet-lanos",
+        "chevrolet-aveo",
+        "chevrolet-optra-classic",
+        "daewoo-nubira",
+        "chevrolet-cruze",
+        "chevrolet-sonic",
+        "chevrolet-new-optra"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "96984104",
+        "55578419",
+        "96352650"
+      ],
+      "specs": "Cruze/Astra J famous plastic thermostat housing — aluminum upgrade housing strongly recommended for Egypt summer.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MAHLE",
+          "mpn": "TM 41 105",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Cruze / Sonic / Opel Astra J 105°C electric thermostat (upgrade to aluminum housing!)"
+        },
+        {
+          "brand": "GMB",
+          "mpn": "GWDW-40A",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Lanos / Aveo / Optra Japanese water pump"
+        },
+        {
+          "brand": "SKF",
+          "mpn": "VKPC 85312",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Cruze / Opel Astra J water pump"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Opel",
+          "model": "Astra J / Mokka / Insignia / Corsa D",
+          "years": "2009–2019",
+          "engine": "1.6L / 1.8L Ecotec",
+          "region": "European",
+          "sharedNumber": "MAHLE TM 41 105",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "chevrolet:electrical-alternator-starter",
+      "system": "electrical",
+      "category": "alternator",
+      "photoCategory": "alternator",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Alternator & Starter Motor (Lanos / Aveo / Optra / Cruze)",
+      "nameAr": "دينامو شحن ومارش (لانوس وأفيو وأوبترا وكروز)",
+      "position": "",
+      "vgvModels": [
+        "chevrolet-lanos",
+        "chevrolet-aveo",
+        "chevrolet-optra-classic",
+        "daewoo-nubira",
+        "chevrolet-cruze",
+        "chevrolet-sonic"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "96540542",
+        "13500577",
+        "96469963"
+      ],
+      "specs": "14V 85A (Lanos/Aveo) · 100A–120A (Cruze/Astra J).",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "Valeo",
+          "mpn": "439673",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Cruze / Opel Astra J 100A/120A alternator"
+        },
+        {
+          "brand": "DENSO",
+          "mpn": "DAN1088",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "OEM spec high-output alternator"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "0 986 022 760",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Lanos/Aveo/Optra starter motor"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Opel",
+          "model": "Astra J / Meriva B / Corsa D",
+          "years": "2009–2019",
+          "engine": "1.6L Ecotec",
+          "region": "European",
+          "sharedNumber": "Valeo 439673",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "chevrolet:wipers-blades",
+      "system": "wipers_lighting",
+      "category": "wiper",
+      "photoCategory": "wiper",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Wiper Blades (All Egypt Chevrolet Models)",
+      "nameAr": "مساحات زجاج أمامي (كل موديلات شيفروليه في مصر)",
+      "position": "",
+      "vgvModels": [
+        "chevrolet-lanos",
+        "chevrolet-aveo",
+        "chevrolet-optra-classic",
+        "daewoo-nubira",
+        "chevrolet-cruze",
+        "chevrolet-sonic",
+        "chevrolet-new-optra",
+        "chevrolet-captiva",
+        "chevrolet-n300",
+        "chevrolet-malibu",
+        "chevrolet-equinox"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "95915133",
+        "96535941"
+      ],
+      "specs": "Standard J-hook mount on Lanos/Aveo/Optra/Captiva; pinch-tab on Cruze.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "BOSCH",
+          "mpn": "AR 24 U + AR 18 U",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Cruze (24\" / 18\") & Captiva"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "AR 22 U + AR 16 U",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Aveo (22\" / 16\") & Optra"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "ECO 19C + 19C",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Lanos (19\" / 19\" J-hook)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "Verna / Accent / Elantra",
+          "years": "2006–2024",
+          "engine": "J-Hook",
+          "region": "Japanese_Korean",
+          "sharedNumber": "BOSCH AR 22 U",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        },
+        {
+          "brand": "Toyota",
+          "model": "Corolla / Yaris",
+          "years": "2008–2024",
+          "engine": "J-Hook",
+          "region": "Japanese_Korean",
+          "sharedNumber": "BOSCH AR 24 U",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    }
+  ],
+  "discrepancies": []
+}

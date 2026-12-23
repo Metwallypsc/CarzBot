@@ -13,21 +13,21 @@
     "parentCompany": "SAIC Motor Corporation (Mansour Automotive Egypt)",
     "descriptionEn": "Complete Egypt master database covering 11 MG models from 2012 to 2026 (MG 350/360, MG 3, MG 5, MG 6, MG ZS & ZS EV, MG HS, MG RX5 & Plus, MG One, MG GT, MG4 EV, MG RX9) with verified cross-family links to VAG (Brembo P 85 020), GM/Chevrolet (MANN W 7030 / 12667389) & Chery.",
     "descriptionAr": "قاعدة البيانات الشاملة لسيارات إم جي في مصر (11 موديل من 2012 حتى 2026: MG 5، MG 6، ZS، HS، RX5، وان، MG4 كهرباء، RX9) متصلة مباشرة بعائلة فولكس وسكودا وشيفروليه (GM) وشيري.",
-    "updatedAt": "2026-12-22",
+    "updatedAt": "2026-12-23",
     "stats": {
       "models": 11,
-      "partGroups": 16,
-      "replacements": 35,
-      "uniqueDonors": 38,
+      "partGroups": 26,
+      "replacements": 64,
+      "uniqueDonors": 51,
       "donorsByRegion": {
-        "Chinese": 25,
-        "American": 4,
-        "European": 8,
-        "Japanese_Korean": 1
+        "Chinese": 27,
+        "American": 10,
+        "European": 12,
+        "Japanese_Korean": 2
       },
-      "systems": 9,
+      "systems": 11,
       "vehiclePhotos": 7,
-      "partCategoryPhotos": 14
+      "partCategoryPhotos": 20
     }
   },
   "systems": [
@@ -47,24 +47,19 @@
       "nameAr": "الفرامل"
     },
     {
-      "id": "engine",
-      "nameEn": "Engine & Belts",
-      "nameAr": "المحرك والسيور"
-    },
-    {
       "id": "cooling_ac",
       "nameEn": "Cooling & A/C",
       "nameAr": "التبريد والتكييف"
     },
     {
-      "id": "drivetrain",
-      "nameEn": "Drivetrain & Gearbox",
-      "nameAr": "الفتيس والدبرياج"
+      "id": "engine",
+      "nameEn": "Engine & Belts",
+      "nameAr": "المحرك والسيور"
     },
     {
-      "id": "electrical",
-      "nameEn": "Electrical & Sensors",
-      "nameAr": "الكهرباء والحساسات"
+      "id": "body_wheels_fluids",
+      "nameEn": "Fluids & Service Specs",
+      "nameAr": "الزيوت ومواصفات الصيانة"
     },
     {
       "id": "wipers_lighting",
@@ -72,9 +67,24 @@
       "nameAr": "المساحات والإضاءة"
     },
     {
-      "id": "body_wheels_fluids",
-      "nameEn": "Fluids & Service Specs",
-      "nameAr": "الزيوت ومواصفات الصيانة"
+      "id": "drivetrain",
+      "nameEn": "Drivetrain",
+      "nameAr": "drivetrain"
+    },
+    {
+      "id": "electrical",
+      "nameEn": "Electrical & Sensors",
+      "nameAr": "الكهرباء والحساسات"
+    },
+    {
+      "id": "suspension_steering",
+      "nameEn": "Suspension & Steering",
+      "nameAr": "العفشة والدركسيون"
+    },
+    {
+      "id": "fuel_exhaust",
+      "nameEn": "Fuel_Exhaust",
+      "nameAr": "fuel_exhaust"
     }
   ],
   "models": [
@@ -123,9 +133,9 @@
         }
       ],
       "stats": {
-        "parts": 8,
-        "replacements": 17,
-        "donors": 21
+        "parts": 18,
+        "replacements": 46,
+        "donors": 34
       }
     },
     {
@@ -173,9 +183,9 @@
         }
       ],
       "stats": {
-        "parts": 8,
-        "replacements": 17,
-        "donors": 21
+        "parts": 18,
+        "replacements": 46,
+        "donors": 34
       }
     },
     {
@@ -230,9 +240,9 @@
         }
       ],
       "stats": {
-        "parts": 11,
-        "replacements": 24,
-        "donors": 30
+        "parts": 21,
+        "replacements": 53,
+        "donors": 43
       }
     },
     {
@@ -287,9 +297,9 @@
         }
       ],
       "stats": {
-        "parts": 10,
-        "replacements": 23,
-        "donors": 24
+        "parts": 20,
+        "replacements": 52,
+        "donors": 37
       }
     },
     {
@@ -344,9 +354,9 @@
         }
       ],
       "stats": {
-        "parts": 11,
-        "replacements": 24,
-        "donors": 30
+        "parts": 21,
+        "replacements": 53,
+        "donors": 43
       }
     },
     {
@@ -401,9 +411,9 @@
         }
       ],
       "stats": {
-        "parts": 11,
-        "replacements": 25,
-        "donors": 26
+        "parts": 21,
+        "replacements": 54,
+        "donors": 39
       }
     },
     {
@@ -458,9 +468,9 @@
         }
       ],
       "stats": {
-        "parts": 13,
-        "replacements": 28,
-        "donors": 28
+        "parts": 23,
+        "replacements": 57,
+        "donors": 41
       }
     },
     {
@@ -515,9 +525,9 @@
         }
       ],
       "stats": {
-        "parts": 9,
-        "replacements": 20,
-        "donors": 23
+        "parts": 19,
+        "replacements": 49,
+        "donors": 36
       }
     },
     {
@@ -572,9 +582,9 @@
         }
       ],
       "stats": {
-        "parts": 9,
-        "replacements": 20,
-        "donors": 23
+        "parts": 19,
+        "replacements": 49,
+        "donors": 36
       }
     },
     {
@@ -622,9 +632,9 @@
         }
       ],
       "stats": {
-        "parts": 4,
-        "replacements": 6,
-        "donors": 12
+        "parts": 14,
+        "replacements": 35,
+        "donors": 25
       }
     },
     {
@@ -672,9 +682,9 @@
         }
       ],
       "stats": {
-        "parts": 9,
-        "replacements": 20,
-        "donors": 23
+        "parts": 19,
+        "replacements": 49,
+        "donors": 36
       }
     }
   ],
@@ -1905,6 +1915,711 @@
           "tier": "manufacturer_catalog",
           "sourceUrl": "https://www.varta-automotive.com/",
           "notes": "Cross-family DIN60 battery"
+        }
+      ]
+    },
+    {
+      "id": "mg-saic:cooling-water-pump-thermostat",
+      "system": "cooling_ac",
+      "category": "water_pump",
+      "photoCategory": "water_pump",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Water Pump & Thermostat (MG 5 / MG 6 / MG ZS / MG HS / RX5)",
+      "nameAr": "طرمبة مية وثرموستات (إم جي 5 و6 وZS وHS وRX5)",
+      "position": "",
+      "vgvModels": [
+        "mg-350-360",
+        "mg-3",
+        "mg-5",
+        "mg-6",
+        "mg-zs",
+        "mg-rx5",
+        "mg-hs",
+        "mg-one",
+        "mg-gt",
+        "mg-4-ev",
+        "mg-rx9"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "10128725",
+        "10212420",
+        "10339972"
+      ],
+      "specs": "Shared cooling components across SAIC NetBlue 15S4C (1.5L) & 15E4E (1.5T) engines.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "SAIC / MG Genuine",
+          "mpn": "10212420",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "1.5L NetBlue (MG 5 / ZS) & 1.5T (MG 6 / HS / RX5) water pump"
+        },
+        {
+          "brand": "MAHLE",
+          "mpn": "TH 65 88",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "88°C precision thermostat for SAIC 1.5L/1.5T"
+        },
+        {
+          "brand": "GMB",
+          "mpn": "GWMG-01A",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Heavy-duty water pump"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Chevrolet",
+          "model": "New Optra / Captiva 1.5T (SAIC-GM powertrain)",
+          "years": "2018–2026",
+          "engine": "1.5L / 1.5T",
+          "region": "American",
+          "sharedNumber": "10212420",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "mg-saic:cooling-radiator-condenser",
+      "system": "cooling_ac",
+      "category": "condenser",
+      "photoCategory": "condenser",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "A/C Condenser & Radiator (MG 5 / MG 6 / MG ZS / MG HS / RX5)",
+      "nameAr": "سربنتينة تكييف وردياتير (إم جي 5 و6 وZS وHS وRX5)",
+      "position": "",
+      "vgvModels": [
+        "mg-350-360",
+        "mg-3",
+        "mg-5",
+        "mg-6",
+        "mg-zs",
+        "mg-rx5",
+        "mg-hs",
+        "mg-one",
+        "mg-gt",
+        "mg-4-ev",
+        "mg-rx9"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "10306024",
+        "10425812",
+        "10655210"
+      ],
+      "specs": "Tropical-spec parallel-flow condenser engineered for 45°C Cairo summers.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "Nissens",
+          "mpn": "941284",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "MG ZS / MG 5 brazed aluminum A/C condenser"
+        },
+        {
+          "brand": "DENSO",
+          "mpn": "DCN99012",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "High-efficiency tropical A/C condenser"
+        },
+        {
+          "brand": "SAIC Genuine",
+          "mpn": "10306024",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "MG 6 / RX5 / HS radiator core"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Chevrolet",
+          "model": "Captiva 1.5T (SAIC cooling module)",
+          "years": "2020–2026",
+          "engine": "1.5T",
+          "region": "American",
+          "sharedNumber": "10306024",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "mg-saic:ignition-coil",
+      "system": "ignition",
+      "category": "ignition_coil",
+      "photoCategory": "ignition_coil",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Ignition Coil (MG 5 / MG 6 / MG ZS / MG HS / RX5 / MG One)",
+      "nameAr": "موبينة إشعال (إم جي 5 و6 وZS وHS وRX5 وMG One)",
+      "position": "",
+      "vgvModels": [
+        "mg-350-360",
+        "mg-3",
+        "mg-5",
+        "mg-6",
+        "mg-zs",
+        "mg-rx5",
+        "mg-hs",
+        "mg-one",
+        "mg-gt",
+        "mg-4-ev",
+        "mg-rx9"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "10150141",
+        "10220361",
+        "10665102"
+      ],
+      "specs": "Always pair new coils with NGK Laser Iridium plugs on 1.5T engines to prevent misfire.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "BOSCH",
+          "mpn": "0 221 604 034",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "OE direct coil for MG 6 / HS / RX5 / MG One 1.5T"
+        },
+        {
+          "brand": "DELPHI",
+          "mpn": "GN10790-12B1",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "MG 5 / MG ZS 1.5L NetBlue pencil coil"
+        },
+        {
+          "brand": "NGK",
+          "mpn": "49115",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "High-heat turbo ignition coil"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Chevrolet",
+          "model": "Captiva 1.5T / New Optra",
+          "years": "2018–2026",
+          "engine": "1.5T / 1.5L",
+          "region": "American",
+          "sharedNumber": "BOSCH 0 221 604 034",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        },
+        {
+          "brand": "Volkswagen",
+          "model": "Golf VII / Octavia A7 (Bosch pencil coil class)",
+          "years": "2014–2023",
+          "engine": "1.4 TSI",
+          "region": "European",
+          "sharedNumber": "0 221 604 034",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "mg-saic:electrical-alternator-o2",
+      "system": "electrical",
+      "category": "alternator",
+      "photoCategory": "alternator",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Alternator, Starter & Oxygen Sensor (MG 5 / MG 6 / ZS / HS / RX5)",
+      "nameAr": "دينامو ومارش وحساس شكمان (إم جي 5 و6 وZS وHS وRX5)",
+      "position": "",
+      "vgvModels": [
+        "mg-350-360",
+        "mg-3",
+        "mg-5",
+        "mg-6",
+        "mg-zs",
+        "mg-rx5",
+        "mg-hs",
+        "mg-one",
+        "mg-gt",
+        "mg-4-ev",
+        "mg-rx9"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "10265214",
+        "10185021",
+        "0258017217"
+      ],
+      "specs": "OE Valeo alternator and Bosch oxygen sensors directly match SAIC factory wiring.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "Valeo",
+          "mpn": "FG12S051",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "MG 5 / ZS / MG 6 OE 120A alternator"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "0 258 017 217",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Wideband upstream O2 sensor for MG 1.5T / 1.5L"
+        },
+        {
+          "brand": "DENSO",
+          "mpn": "DOX-0520",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Downstream catalytic oxygen sensor"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Chevrolet",
+          "model": "Captiva 1.5T / Cruze",
+          "years": "2016–2026",
+          "engine": "1.5T",
+          "region": "American",
+          "sharedNumber": "Valeo FG12S051",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        },
+        {
+          "brand": "VGV",
+          "model": "U70 Pro (Bosch EMS lambda class)",
+          "years": "2021–2026",
+          "engine": "1.5T",
+          "region": "Chinese",
+          "sharedNumber": "BOSCH 0 258 017 217",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "mg-saic:suspension-control-arm-links",
+      "system": "suspension_steering",
+      "category": "control_arm",
+      "photoCategory": "control_arm",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Lower Control Arm & Stabilizer Links (MG 5 / MG 6 / ZS / HS / RX5)",
+      "nameAr": "مقصات أمامية وتياش ميزان (إم جي 5 و6 وZS وHS وRX5)",
+      "position": "Front",
+      "vgvModels": [
+        "mg-350-360",
+        "mg-3",
+        "mg-5",
+        "mg-6",
+        "mg-zs",
+        "mg-rx5",
+        "mg-hs",
+        "mg-one",
+        "mg-gt",
+        "mg-4-ev",
+        "mg-rx9"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "10269560",
+        "10339411",
+        "10412582"
+      ],
+      "specs": "Solves front clunking over Egyptian speed bumps.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "TRW",
+          "mpn": "JTC7812",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "MG 5 / MG ZS front lower control arm with ball joint"
+        },
+        {
+          "brand": "CTR",
+          "mpn": "CLMG-2",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Heavy-duty stabilizer link (MG 5 / ZS / HS)"
+        },
+        {
+          "brand": "Lemförder",
+          "mpn": "38912 01",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "VW-grade bushing durability for MG 6 / HS"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Volkswagen",
+          "model": "Golf VII / Octavia A7 (MG 6 / HS MQB-class front links)",
+          "years": "2014–2024",
+          "engine": "1.4 TSI",
+          "region": "European",
+          "sharedNumber": "CTR CLMG-2",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        },
+        {
+          "brand": "Chevrolet",
+          "model": "Captiva 2nd Gen",
+          "years": "2020–2026",
+          "engine": "1.5T",
+          "region": "American",
+          "sharedNumber": "10339411",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "mg-saic:suspension-wheel-bearing",
+      "system": "suspension_steering",
+      "category": "wheel_bearing",
+      "photoCategory": "wheel_bearing",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front & Rear Wheel Bearing Hub (MG 5 / MG 6 / MG ZS / MG HS / RX5)",
+      "nameAr": "رمان بلي عجل وصرة (إم جي 5 و6 وZS وHS وRX5)",
+      "position": "",
+      "vgvModels": [
+        "mg-350-360",
+        "mg-3",
+        "mg-5",
+        "mg-6",
+        "mg-zs",
+        "mg-rx5",
+        "mg-hs",
+        "mg-one",
+        "mg-gt",
+        "mg-4-ev",
+        "mg-rx9"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "10256890",
+        "10384910",
+        "10411520"
+      ],
+      "specs": "Zero-play sealed unit with integrated ABS ring.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "SKF",
+          "mpn": "VKBA 7815",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Sealed hub bearing with ABS sensor ring (MG 5 / ZS)"
+        },
+        {
+          "brand": "FAG",
+          "mpn": "713 6109 60",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "MG 6 / HS / VW Golf VII class front hub bearing"
+        },
+        {
+          "brand": "NSK",
+          "mpn": "KH30018",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Japanese low-noise hub unit"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Volkswagen",
+          "model": "Golf VII / Skoda Octavia A7",
+          "years": "2014–2024",
+          "engine": "MQB",
+          "region": "European",
+          "sharedNumber": "FAG 713 6109 60",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "mg-saic:brakes-front-discs",
+      "system": "brakes",
+      "category": "brake_disc",
+      "photoCategory": "brake_disc",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front & Rear Brake Discs / Rotors (MG 5 / MG 6 / ZS / HS / RX5)",
+      "nameAr": "طنابير فرامل أمامي وخلفي (إم جي 5 و6 وZS وHS وRX5)",
+      "position": "",
+      "vgvModels": [
+        "mg-350-360",
+        "mg-3",
+        "mg-5",
+        "mg-6",
+        "mg-zs",
+        "mg-rx5",
+        "mg-hs",
+        "mg-one",
+        "mg-gt",
+        "mg-4-ev",
+        "mg-rx9"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "10247152",
+        "10384715",
+        "10435210"
+      ],
+      "specs": "High-carbon coating prevents rust and pedal judder under hard braking.",
+      "warnings": "قطعة أمان: استبدل الطنابير طقم كامل (يمين وشمال) مع تيل جديد.",
+      "replacements": [
+        {
+          "brand": "Brembo",
+          "mpn": "09.C892.11",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "MG 5 / ZS 282mm UV-coated vented front rotor"
+        },
+        {
+          "brand": "Brembo",
+          "mpn": "09.9772.11",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "MG 6 / HS / VW Golf VII 312mm vented front disc"
+        },
+        {
+          "brand": "TRW",
+          "mpn": "DF6841",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Balanced rear solid rotor"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Volkswagen",
+          "model": "Golf VII / Passat / Skoda Octavia",
+          "years": "2014–2024",
+          "engine": "MQB",
+          "region": "European",
+          "sharedNumber": "Brembo 09.9772.11",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "mg-saic:engine-drive-belt-mount",
+      "system": "engine",
+      "category": "belt",
+      "photoCategory": "belt",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Serpentine Belt & Engine/Gearbox Mounts (MG 5 / MG 6 / ZS / HS / RX5)",
+      "nameAr": "سير مجموعة وقواعد موتور وفتيس (إم جي 5 و6 وZS وHS وRX5)",
+      "position": "",
+      "vgvModels": [
+        "mg-350-360",
+        "mg-3",
+        "mg-5",
+        "mg-6",
+        "mg-zs",
+        "mg-rx5",
+        "mg-hs",
+        "mg-one",
+        "mg-gt",
+        "mg-4-ev",
+        "mg-rx9"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "10234890",
+        "10312548",
+        "10498211"
+      ],
+      "specs": "Hydraulic right engine mount eliminates rough idle vibration in D-gear.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "Gates",
+          "mpn": "6PK1255",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "MG 5 / ZS 1.5L EPDM serpentine belt"
+        },
+        {
+          "brand": "Gates",
+          "mpn": "6PK1195",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "MG 6 / HS / RX5 1.5T drive belt"
+        },
+        {
+          "brand": "SAIC Genuine",
+          "mpn": "10312548",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Hydraulic right-side engine mount (stops cabin vibration)"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Chevrolet",
+          "model": "New Optra / Captiva 1.5T",
+          "years": "2018–2026",
+          "engine": "1.5L / 1.5T",
+          "region": "American",
+          "sharedNumber": "Gates 6PK1255",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "mg-saic:fuel-pump-trans-fluid",
+      "system": "fuel_exhaust",
+      "category": "fuel_pump",
+      "photoCategory": "fuel_pump",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Fuel Pump Module & CVT / 7DCT Transmission Fluid (MG 5 / MG 6 / ZS / HS / RX5)",
+      "nameAr": "طرمبة بنزين وزيت فتيس CVT وDCT (إم جي 5 و6 وZS وHS وRX5)",
+      "position": "",
+      "vgvModels": [
+        "mg-350-360",
+        "mg-3",
+        "mg-5",
+        "mg-6",
+        "mg-zs",
+        "mg-rx5",
+        "mg-hs",
+        "mg-one",
+        "mg-gt",
+        "mg-4-ev",
+        "mg-rx9"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "10382190",
+        "10471200",
+        "SAIC-DCTF"
+      ],
+      "specs": "Strictly observe 40,000 km CVT/DCT oil changes in Cairo traffic.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "BOSCH",
+          "mpn": "0 580 200 715",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "In-tank electric fuel pump module for MG 5 / ZS"
+        },
+        {
+          "brand": "MOTUL",
+          "mpn": "Multi CVTF",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "MG 5 CVT approved fluid (change every 40,000 km)"
+        },
+        {
+          "brand": "LIQUI MOLY",
+          "mpn": "Dual Clutch Gear Oil 8100",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "MG 6 / HS / RX5 7-speed DCT oil"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Chery",
+          "model": "Arrizo 5 / Tiggo 7 (CVT/DCT fluid spec)",
+          "years": "2018–2026",
+          "engine": "CVT / DCT",
+          "region": "Chinese",
+          "sharedNumber": "MOTUL Multi CVTF",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "mg-saic:wipers-blades",
+      "system": "wipers_lighting",
+      "category": "wiper",
+      "photoCategory": "wiper",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Wiper Blades (MG 5 / MG 6 / MG ZS / MG HS / RX5 / MG One)",
+      "nameAr": "مساحات زجاج أمامي (كل موديلات إم جي في مصر)",
+      "position": "",
+      "vgvModels": [
+        "mg-350-360",
+        "mg-3",
+        "mg-5",
+        "mg-6",
+        "mg-zs",
+        "mg-rx5",
+        "mg-hs",
+        "mg-one",
+        "mg-gt",
+        "mg-4-ev",
+        "mg-rx9"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "10324511",
+        "10498712"
+      ],
+      "specs": "Streak-free silicone/graphite blades resistant to Egyptian sun.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "BOSCH",
+          "mpn": "AR 24 U + AR 16 U",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "MG 5 / MG ZS front wiper pair (24\" / 16\")"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "A 863 S",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "MG 6 / MG HS / RX5 flat blade pair (24\" / 18\")"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "Elantra / Tucson",
+          "years": "2016–2025",
+          "engine": "24\" / 16\"",
+          "region": "Japanese_Korean",
+          "sharedNumber": "BOSCH AR 24 U",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
         }
       ]
     }

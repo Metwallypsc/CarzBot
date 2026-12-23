@@ -36,6 +36,8 @@ FAMILY_SLUGS = [
     "changan-gwm",
     "mitsubishi-suzuki",
     "honda",
+    "chevrolet",
+    "fiat",
 ]
 
 # Top Egypt market vehicle popularity boost (0-100)
@@ -71,6 +73,12 @@ EGYPT_MODEL_POPULARITY: list[tuple[str, int]] = [
     # Honda
     ("civic", 96), ("city", 93), ("cr-v", 92), ("crv", 92), ("hr-v", 90), ("hrv", 90),
     ("accord", 91), ("jazz", 89), ("odyssey", 87),
+    # Chevrolet Egypt
+    ("lanos", 98), ("aveo", 98), ("optra", 97), ("cruze", 95), ("captiva", 95),
+    ("malibu", 91), ("equinox", 89), ("sonic", 90), ("spark", 91), ("n300", 95), ("nubira", 93),
+    # Fiat / Alfa Romeo Egypt
+    ("tipo", 98), ("punto", 95), ("linea", 93), ("500x", 92), ("500", 92),
+    ("doblo", 92), ("fiorino", 89), ("panda", 89), ("bravo", 89), ("giulietta", 88), ("giulia", 88),
 ]
 
 # Arabic brand & model search aliases for fast, exact Egyptian Arabic matching in Typesense
@@ -101,7 +109,10 @@ ARABIC_BRAND_ALIASES: dict[str, list[str]] = {
     "citroën": ["سيتروين", "ستروين"],
     "opel": ["اوبل", "أوبل"],
     "mitsubishi": ["ميتسوبيشي", "متسوبيشي"],
-    "chevrolet": ["شيفروليه"],
+    "chevrolet": ["شيفروليه", "شفروليه"],
+    "daewoo": ["دايو"],
+    "fiat": ["فيات"],
+    "alfa romeo": ["الفا روميو", "ألفا روميو"],
     "suzuki": ["سوزوكي"],
     "honda": ["هوندا"],
     "acura": ["اكورا"],
@@ -211,6 +222,25 @@ ARABIC_MODEL_ALIASES: list[tuple[str, list[str]]] = [
     ("accord", ["اكورد", "أكورد"]),
     ("jazz", ["جاز"]),
     ("odyssey", ["اوديسي"]),
+    # Chevrolet
+    ("lanos", ["لانوس"]),
+    ("aveo", ["افيو", "أفيو"]),
+    ("optra", ["اوبترا", "أوبترا", "نيو اوبترا"]),
+    ("cruze", ["كروز"]),
+    ("captiva", ["كابتيفا"]),
+    ("malibu", ["ماليبو"]),
+    ("spark", ["سبارك"]),
+    ("n300", ["ان 300", "N300"]),
+    ("nubira", ["نوبيرا"]),
+    # Fiat / Alfa
+    ("tipo", ["تيبو"]),
+    ("punto", ["بونتو", "جراند بونتو"]),
+    ("linea", ["لينيا"]),
+    ("500x", ["500X", "فيات 500X"]),
+    ("doblo", ["دوبلو"]),
+    ("bravo", ["برافو"]),
+    ("giulietta", ["جولييتا"]),
+    ("giulia", ["جوليا"]),
 ]
 
 EGYPT_BRAND_SCORE: dict[str, int] = {
@@ -239,6 +269,8 @@ BRAND_TO_FAMILY: dict[str, str] = {
     "ora": "changan-gwm", "tank": "changan-gwm", "great wall": "changan-gwm",
     "mitsubishi": "mitsubishi-suzuki", "suzuki": "mitsubishi-suzuki",
     "honda": "honda", "acura": "honda",
+    "chevrolet": "chevrolet", "daewoo": "chevrolet",
+    "fiat": "fiat", "alfa romeo": "fiat",
 }
 
 KNOWN_AFTERMARKET_BRANDS: list[tuple[str, str, str, int]] = [
@@ -484,8 +516,10 @@ def download_s3_bronze() -> dict[str, Path]:
 def _family_region(slug: str) -> str:
     if slug in ("vgv", "chery-jetour", "geely", "mg-saic", "changan-gwm"):
         return "Chinese"
-    if slug in ("vag", "stellantis"):
+    if slug in ("vag", "stellantis", "fiat"):
         return "European"
+    if slug == "chevrolet":
+        return "American"
     return "Japanese_Korean"
 
 
@@ -532,7 +566,7 @@ def load_egypt_master_families(paths: dict[str, Path]) -> dict[str, Any]:
                 vid, slug, brand_en, m.get("brandAr", ""), model_en, m.get("nameAr", ""),
                 m_slug, "", m.get("years", ""), y1, y2, engines, powertrain, pop, photo, True, sold_eg,
             ))
-            clean_m = re.sub(r"^(?:Sinotruk|Volkswagen|VW|Skoda|SEAT|Audi|CUPRA|Hyundai|Kia|Genesis|Chery|Speranza|Jetour|OMODA|EXEED|Geely|Toyota|Lexus|Nissan|Renault|MG|VGV|Peugeot|Citroën|Citroen|Opel|BYD|Changan|Haval|BAIC|Mitsubishi|Suzuki|Honda|Acura)\s+", "", model_en, flags=re.I)
+            clean_m = re.sub(r"^(?:Sinotruk|Volkswagen|VW|Skoda|SEAT|Audi|CUPRA|Hyundai|Kia|Genesis|Chery|Speranza|Jetour|OMODA|EXEED|Geely|Toyota|Lexus|Nissan|Renault|MG|VGV|Peugeot|Citroën|Citroen|Opel|BYD|Changan|Haval|BAIC|Mitsubishi|Suzuki|Honda|Acura|Chevrolet|Daewoo|Fiat|Alfa\s+Romeo)\s+", "", model_en, flags=re.I)
             clean_m = re.sub(r"\([^)]*\)", "", clean_m).strip().lower()
             first_tok = clean_m.split()[0] if clean_m else ""
             b_norm = "volkswagen" if brand_en.lower().strip() == "vw" else ("citroen" if brand_en.lower().strip() == "citroën" else brand_en.lower().strip())
@@ -1059,6 +1093,63 @@ def sync_typesense_live_index() -> dict[str, Any]:
     r = httpx.post(f"{ts_url}/collections", headers=ts_headers, json=schema, timeout=15)
     r.raise_for_status()
 
+    # Register native Typesense multi-way Egyptian Arabic <-> English automotive & brand synonyms!
+    ts_synonyms: dict[str, list[str]] = {
+        "syn_oil_filter": ["فلتر زيت", "فلتر الزيت", "oil filter", "oil_filter"],
+        "syn_air_filter": ["فلتر هواء", "فلتر هوا", "air filter", "air_filter"],
+        "syn_cabin_filter": ["فلتر تكييف", "فلتر مكيف", "فلتر صالون", "cabin filter", "pollen filter"],
+        "syn_fuel_filter": ["فلتر بنزين", "فلتر وقود", "fuel filter"],
+        "syn_spark_plug": ["بوجيهات", "بوجيه", "بواجي", "spark plug", "spark plugs"],
+        "syn_ignition_coil": ["موبينة", "مباين", "بوبينة", "كويل", "ignition coil"],
+        "syn_brake_pad": ["تيل فرامل", "تيل", "brake pad", "brake pads"],
+        "syn_brake_disc": ["طنابير", "طنبورة", "brake disc", "brake rotor"],
+        "syn_shock": ["مساعدين", "مساعد", "بطاحات", "shock absorber", "strut"],
+        "syn_control_arm": ["مقصات", "مقص", "جلب مقصات", "control arm"],
+        "syn_stab_link": ["تيش ميزان", "تياش ميزان", "مسمار ميزان", "stabilizer link"],
+        "syn_bearing": ["رمان بلي", "بلي عجل", "صرة عجل", "wheel bearing"],
+        "syn_alternator": ["دينامو", "مولد شحن", "alternator"],
+        "syn_starter": ["مارش", "بادئ حركة", "starter", "starter motor"],
+        "syn_water_pump": ["طرمبة مية", "طرمبة مياه", "طلمبة مية", "water pump"],
+        "syn_thermostat": ["ثرموستات", "ترموستات", "كوعة مية", "thermostat"],
+        "syn_radiator": ["ردياتير", "رادياتير", "radiator"],
+        "syn_condenser": ["سربنتينة تكييف", "مكثف تكييف", "كوندنسر", "condenser"],
+        "syn_compressor": ["كمبريسور تكييف", "كمبروسر", "ac compressor"],
+        "syn_fuel_pump": ["طرمبة بنزين", "طلمبة بنزين", "fuel pump"],
+        "syn_o2_sensor": ["حساس شكمان", "حساس اكسجين", "oxygen sensor", "lambda"],
+        "syn_clutch": ["دبرياج", "طقم دبرياج", "clutch kit"],
+        "syn_wiper": ["مساحات", "مساحات زجاج", "wiper"],
+        "syn_belt": ["سير مجموعة", "سير كاتينة", "drive belt", "timing belt"],
+        "syn_chevrolet": ["شيفروليه", "شفروليه", "chevrolet"],
+        "syn_fiat": ["فيات", "fiat"],
+        "syn_peugeot": ["بيجو", "peugeot"],
+        "syn_citroen": ["سيتروين", "ستروين", "citroen"],
+        "syn_opel": ["اوبل", "أوبل", "opel"],
+        "syn_honda": ["هوندا", "honda"],
+        "syn_mitsubishi": ["ميتسوبيشي", "متسوبيشي", "mitsubishi"],
+        "syn_suzuki": ["سوزوكي", "suzuki"],
+        "syn_byd": ["بي واي دي", "byd"],
+        "syn_changan": ["شانجان", "changan"],
+        "syn_haval": ["هافال", "haval"],
+        "syn_hyundai": ["هيونداي", "هونداي", "hyundai"],
+        "syn_kia": ["كيا", "kia"],
+        "syn_toyota": ["تويوتا", "toyota"],
+        "syn_nissan": ["نيسان", "nissan"],
+        "syn_renault": ["رينو", "renault"],
+        "syn_geely": ["جيلي", "geely"],
+        "syn_chery": ["شيري", "chery"],
+        "syn_jetour": ["جيتور", "jetour"],
+        "syn_mg": ["ام جي", "إم جي", "mg"],
+        "syn_vw": ["فولكس", "فولكس فاجن", "volkswagen", "vw"],
+        "syn_skoda": ["سكودا", "skoda"],
+    }
+    for syn_id, words in ts_synonyms.items():
+        httpx.put(
+            f"{ts_url}/collections/{coll_name}/synonyms/{syn_id}",
+            headers=ts_headers,
+            json={"synonyms": words},
+            timeout=10,
+        ).raise_for_status()
+
     docs = []
     with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
         # Load active human curated_overrides so they ALWAYS win over automated ETL!
@@ -1254,10 +1345,10 @@ def run_quality_gate() -> dict[str, Any]:
         "distinct_families": counts[7],
         "vgv_hyundai_kia_links": vgv_hyundai,
     }
-    assert report["vehicles"] >= 190, f"Quality Gate FAIL: vehicles dropped ({report['vehicles']})"
-    assert report["distinct_families"] >= 12, f"Quality Gate FAIL: families dropped ({report['distinct_families']})"
-    assert report["part_groups"] >= 5500, f"Quality Gate FAIL: part_groups dropped ({report['part_groups']})"
-    assert report["egypt_fitments"] >= 50000, f"Quality Gate FAIL: fitments dropped ({report['egypt_fitments']})"
+    assert report["vehicles"] >= 215, f"Quality Gate FAIL: vehicles dropped ({report['vehicles']})"
+    assert report["distinct_families"] >= 14, f"Quality Gate FAIL: families dropped ({report['distinct_families']})"
+    assert report["part_groups"] >= 6200, f"Quality Gate FAIL: part_groups dropped ({report['part_groups']})"
+    assert report["egypt_fitments"] >= 52000, f"Quality Gate FAIL: fitments dropped ({report['egypt_fitments']})"
     assert report["pii_leaks"] == 0, f"Quality Gate FAIL: PII phone leak detected ({report['pii_leaks']})"
     assert report["unsafe_unflagged"] == 0, f"Quality Gate FAIL: unflagged safety parts ({report['unsafe_unflagged']})"
     assert report["vgv_hyundai_kia_links"] >= 2, "Quality Gate FAIL: VGV <-> Hyundai/Kia symmetry broken!"

@@ -12,6 +12,7 @@ import re
 from typing import Any, Optional
 
 import boto3
+import httpx
 import psycopg
 import redis
 from fastapi import FastAPI, Header, HTTPException
@@ -23,6 +24,7 @@ REDIS_PORT = int(os.environ.get("REDIS_PORT", "6379"))
 REDIS_PASSWORD = os.environ.get("REDIS_PASSWORD", "")
 AWS_REGION = os.environ.get("AWS_REGION", "us-east-1")
 BEDROCK_MODEL_ID = os.environ.get("BEDROCK_MODEL_ID", "amazon.nova-lite-v1:0")
+PREFECT_API_URL = os.environ.get("PREFECT_API_URL", "http://prefect-server:4200/api")
 
 r = redis.Redis(
     host=REDIS_HOST,
@@ -296,3 +298,37 @@ def extract_community_tip(payload: ExtractTipPayload, x_carzbot_key: Optional[st
         ).fetchone()
         conn.commit()
     return {"ok": True, "extraction_id": int(row[0]), "safety_sensitive": safety, "summary_ar": extracted.get("summary_ar", "")}
+
+
+@app.post("/sync-typesense")
+def trigger_typesense_sync(x_carzbot_key: Optional[str] = Header(default=None)):
+    """Trigger an immediate on-demand Prefect 3 run of carzbot-bronze-to-silver-sync (swaps Typesense in ~15s)."""
+    _check_auth(x_carzbot_key)
+    lock_key = "carzbot:sync:cooldown"
+    if r.get(lock_key):
+        return {"ok": True, "status": "already_running", "message": "Sync already triggered within the last 30 seconds"}
+
+    try:
+        dep_resp = httpx.get(
+            f"{PREFECT_API_URL}/deployments/name/carzbot-bronze-to-silver-sync/nightly-egypt-sync",
+            timeout=8,
+        )
+        dep_resp.raise_for_status()
+        dep_id = dep_resp.json()["id"]
+
+        run_resp = httpx.post(
+            f"{PREFECT_API_URL}/deployments/{dep_id}/create_flow_run",
+            json={"name": "admin-ondemand-sync", "tags": ["admin-triggered"]},
+            timeout=8,
+        )
+        run_resp.raise_for_status()
+        run_data = run_resp.json()
+        r.set(lock_key, run_data.get("id", "1"), ex=30)
+        return {
+            "ok": True,
+            "status": "scheduled",
+            "flow_run_id": run_data.get("id"),
+            "flow_run_name": run_data.get("name"),
+        }
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=f"Prefect trigger failed: {exc}")

@@ -24,7 +24,7 @@
         "European": 1
       },
       "systems": 7,
-      "vehiclePhotos": 1,
+      "vehiclePhotos": 2,
       "partCategoryPhotos": 9
     }
   },
@@ -262,7 +262,14 @@
         "Global"
       ],
       "wheelSpec": "185/65R15 · 4x100",
-      "photo": null,
+      "photo": {
+        "src": "/cars/suzuki-swift.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_(2024)_hybrid_DSC_6076.jpg",
+        "author": "Alexander-93",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "kind": "real_photo"
+      },
       "status": "active",
       "notesEn": "Egypt's favorite Japanese hatchback; shares K12M service items with Dzire & Baleno.",
       "notesAr": "أشهر هاتشباك ياباني في مصر وتشترك بالكامل في قطع المحرك مع ديزاير وبالينو.",

@@ -22,7 +22,7 @@
         "Japanese_Korean": 24
       },
       "systems": 7,
-      "vehiclePhotos": 0,
+      "vehiclePhotos": 1,
       "partCategoryPhotos": 10
     }
   },
@@ -165,7 +165,14 @@
         "Global"
       ],
       "wheelSpec": "215/50R17 · 5x114.3",
-      "photo": null,
+      "photo": {
+        "src": "/cars/honda-civic.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:2022_Honda_Civic_Touring_in_Lunar_Silver_Metallic,_Front_Left,_05-10-2022.jpg",
+        "author": "Elise240SX",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "kind": "real_photo"
+      },
       "status": "active",
       "notesEn": "Latest 11th-gen Civic sharing L15B7 turbo service items with CR-V & ZR-V.",
       "notesAr": "أحدث جيل من سيفيك بمحرك 1.5 تيربو مشترك مع CR-V وZR-V.",

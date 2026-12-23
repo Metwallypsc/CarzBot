@@ -277,6 +277,42 @@ export const FAMILY_SPECS: readonly FamilySpec[] = [
     accent: 'from-slate-700 to-slate-900',
     modelsPreview: 'Civic · City · CR-V · HR-V · Accord · Jazz · Odyssey',
   },
+  {
+    slug: 'chevrolet',
+    nameEn: 'Chevrolet Egypt (Mansour)',
+    nameAr: 'عائلة شيفروليه مصر (المنصور)',
+    parentCompany: 'General Motors / Mansour Automotive Egypt',
+    originEn: 'GM / Opel / SAIC Links',
+    originAr: 'منصة GM وأوبل في مصر',
+    platformEn: 'Lanos, Aveo, Optra, Cruze & Captiva share Opel, Daewoo & MG/SAIC service parts',
+    platformAr: 'لانوس وأفيو وأوبترا وكروز وكابتيفا بتشارك قطع أوبل ودايو وإم جي المعتمدة',
+    descriptionEn:
+      'Complete Egypt master database for Chevrolet (Lanos, Aveo, Optra, New Optra, Cruze, Captiva, Malibu, Equinox, Sonic, Spark, N300 & Daewoo Nubira) with verified Opel & MG cross-references.',
+    descriptionAr:
+      'الدليل الشامل لسيارات شيفروليه في مصر (لانوس · أفيو · أوبترا · نيو أوبترا · كروز · كابتيفا · ماليبو · سونيك · N300) مع الروابط المباشرة لأوبل وإم جي.',
+    brands: ['Chevrolet', 'Daewoo'],
+    photoSlug: 'chevrolet-captiva',
+    accent: 'from-amber-600 to-yellow-700',
+    modelsPreview: 'Lanos · Aveo · Optra · New Optra · Cruze · Captiva · Malibu · N300',
+  },
+  {
+    slug: 'fiat',
+    nameEn: 'Fiat & Alfa Romeo Egypt',
+    nameAr: 'عائلة فيات وألفا روميو مصر',
+    parentCompany: 'Stellantis Italy / Dynamics Auto Egypt',
+    originEn: 'Italian / Stellantis EU',
+    originAr: 'منصة فيات الإيطالية',
+    platformEn: 'Tipo 1.6 E.torQ & 1.4 FIRE, Punto, Linea, 500 & 500X share Opel & Jeep components',
+    platformAr: 'فيات تيبو وبونتو ولينيا و500 و500X وألفا جولييتا ببدائل أوبل وجيب وميتسوبيشي',
+    descriptionEn:
+      'Complete Egypt master database for Fiat (Tipo, Punto, Linea, 500, 500X, Doblo, Fiorino, Panda, Bravo) and Alfa Romeo (Giulietta, Giulia) with Opel Corsa & Jeep Renegade cross-links.',
+    descriptionAr:
+      'الدليل الشامل لفيات وألفا روميو في مصر (تيبو 1.6 و1.4 · بونتو · لينيا · 500 · 500X · دوبلو · ألفا جولييتا وجوليا) مع البدائل الأوروبية الموثقة.',
+    brands: ['Fiat', 'Alfa Romeo'],
+    photoSlug: 'fiat-tipo',
+    accent: 'from-rose-700 to-red-900',
+    modelsPreview: 'Tipo · Punto · Linea · 500 · 500X · Doblo · Giulietta · Giulia',
+  },
 ];
 
 const SYSTEM_DEF: Readonly<Record<string, FamilySystem>> = {

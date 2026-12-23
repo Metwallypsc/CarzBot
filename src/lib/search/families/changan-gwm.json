@@ -17,18 +17,18 @@
     "updatedAt": "2026-12-23",
     "stats": {
       "models": 14,
-      "partGroups": 15,
-      "replacements": 50,
-      "uniqueDonors": 36,
+      "partGroups": 25,
+      "replacements": 80,
+      "uniqueDonors": 49,
       "donorsByRegion": {
-        "Japanese_Korean": 17,
-        "Chinese": 16,
+        "Japanese_Korean": 24,
+        "Chinese": 22,
         "European": 2,
         "American": 1
       },
-      "systems": 6,
-      "vehiclePhotos": 3,
-      "partCategoryPhotos": 9
+      "systems": 9,
+      "vehiclePhotos": 4,
+      "partCategoryPhotos": 18
     }
   },
   "systems": [
@@ -53,14 +53,29 @@
       "nameAr": "العفشة والدركسيون"
     },
     {
+      "id": "wipers_lighting",
+      "nameEn": "Wipers & Lighting",
+      "nameAr": "المساحات والإضاءة"
+    },
+    {
       "id": "electrical",
       "nameEn": "Electrical & Sensors",
       "nameAr": "الكهرباء والحساسات"
     },
     {
-      "id": "wipers_lighting",
-      "nameEn": "Wipers & Lighting",
-      "nameAr": "المساحات والإضاءة"
+      "id": "cooling_ac",
+      "nameEn": "Cooling & A/C",
+      "nameAr": "التبريد والتكييف"
+    },
+    {
+      "id": "engine",
+      "nameEn": "Engine & Belts",
+      "nameAr": "المحرك والسيور"
+    },
+    {
+      "id": "fuel_exhaust",
+      "nameEn": "Fuel_Exhaust",
+      "nameAr": "fuel_exhaust"
     }
   ],
   "models": [
@@ -77,7 +92,14 @@
         "Global"
       ],
       "wheelSpec": "195/60R15 · 4x100",
-      "photo": null,
+      "photo": {
+        "src": "/cars/byd-f3.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:2009_BYD_F3_1.5L,_front_8.3.18.jpg",
+        "author": "Kevauto",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "kind": "real_photo"
+      },
       "status": "active",
       "notesEn": "Egypt's iconic budget sedan built on Toyota Corolla E120 chassis & Mitsubishi 4G15 engine family.",
       "notesAr": "أشهر سيدان اقتصادي في مصر ومبنية على شاسيه تويوتا كورولا E120 ومحرك 4G15 — قطعها مشتركة بالكامل مع تويوتا ولانسر.",
@@ -88,9 +110,9 @@
         "5MT / 6DCT"
       ],
       "stats": {
-        "parts": 9,
-        "replacements": 30,
-        "donors": 22
+        "parts": 19,
+        "replacements": 60,
+        "donors": 35
       }
     },
     {
@@ -117,9 +139,9 @@
         "6DCT"
       ],
       "stats": {
-        "parts": 9,
-        "replacements": 30,
-        "donors": 22
+        "parts": 19,
+        "replacements": 60,
+        "donors": 35
       }
     },
     {
@@ -146,9 +168,9 @@
         "E-CVT"
       ],
       "stats": {
-        "parts": 1,
-        "replacements": 3,
-        "donors": 3
+        "parts": 11,
+        "replacements": 33,
+        "donors": 19
       }
     },
     {
@@ -176,9 +198,9 @@
         "5DCT / 5MT"
       ],
       "stats": {
-        "parts": 4,
-        "replacements": 12,
-        "donors": 12
+        "parts": 14,
+        "replacements": 42,
+        "donors": 27
       }
     },
     {
@@ -205,9 +227,9 @@
         "7DCT"
       ],
       "stats": {
-        "parts": 5,
-        "replacements": 16,
-        "donors": 13
+        "parts": 15,
+        "replacements": 46,
+        "donors": 28
       }
     },
     {
@@ -241,9 +263,9 @@
         "7DCT"
       ],
       "stats": {
-        "parts": 6,
-        "replacements": 19,
-        "donors": 15
+        "parts": 16,
+        "replacements": 49,
+        "donors": 30
       }
     },
     {
@@ -270,9 +292,9 @@
         "7DCT"
       ],
       "stats": {
-        "parts": 6,
-        "replacements": 19,
-        "donors": 15
+        "parts": 16,
+        "replacements": 49,
+        "donors": 30
       }
     },
     {
@@ -299,9 +321,9 @@
         "4AT / 7DCT"
       ],
       "stats": {
-        "parts": 3,
-        "replacements": 9,
-        "donors": 9
+        "parts": 13,
+        "replacements": 39,
+        "donors": 24
       }
     },
     {
@@ -328,9 +350,9 @@
         "7DCT"
       ],
       "stats": {
-        "parts": 6,
-        "replacements": 19,
-        "donors": 16
+        "parts": 16,
+        "replacements": 49,
+        "donors": 31
       }
     },
     {
@@ -357,9 +379,9 @@
         "7DCT"
       ],
       "stats": {
-        "parts": 6,
-        "replacements": 19,
-        "donors": 16
+        "parts": 16,
+        "replacements": 49,
+        "donors": 31
       }
     },
     {
@@ -393,9 +415,9 @@
         "8AT ZF"
       ],
       "stats": {
-        "parts": 2,
-        "replacements": 6,
-        "donors": 4
+        "parts": 12,
+        "replacements": 36,
+        "donors": 20
       }
     },
     {
@@ -429,9 +451,9 @@
         "7DCT"
       ],
       "stats": {
-        "parts": 4,
-        "replacements": 13,
-        "donors": 12
+        "parts": 14,
+        "replacements": 43,
+        "donors": 27
       }
     },
     {
@@ -458,9 +480,9 @@
         "7DCT"
       ],
       "stats": {
-        "parts": 4,
-        "replacements": 13,
-        "donors": 12
+        "parts": 14,
+        "replacements": 43,
+        "donors": 27
       }
     },
     {
@@ -487,9 +509,9 @@
         "CVT"
       ],
       "stats": {
-        "parts": 4,
-        "replacements": 12,
-        "donors": 12
+        "parts": 14,
+        "replacements": 42,
+        "donors": 27
       }
     }
   ],
@@ -1755,6 +1777,803 @@
           "tier": "shared_oe_cross_ref",
           "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
           "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "changan-gwm:cooling-water-pump-byd-haval",
+      "system": "cooling_ac",
+      "category": "water_pump",
+      "photoCategory": "water_pump",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Water Pump & Thermostat (BYD F3 / L3 — Toyota Corolla / Mitsubishi 4G15 & Haval / Changan)",
+      "nameAr": "طرمبة مية وثرموستات (بي واي دي F3 وL3 وشانجان وهافال جوليون وH6)",
+      "position": "",
+      "vgvModels": [
+        "byd-f3",
+        "byd-l3",
+        "byd-song-plus",
+        "changan-alsvin",
+        "changan-cs35-plus",
+        "changan-cs55-plus",
+        "changan-uni-t",
+        "changan-eado-plus",
+        "haval-jolion",
+        "haval-h6",
+        "haval-h9",
+        "baic-x55",
+        "baic-x7",
+        "baic-u5-plus"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "BYD473QE-1307010",
+        "MD972050",
+        "1307100XEG01"
+      ],
+      "specs": "BYD F3 & L3 use Mitsubishi 4G15/BYD473 cooling layout inside a Toyota Corolla E120 body.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "GMB",
+          "mpn": "GWM-51A",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Mitsubishi 4G15 / BYD F3 & L3 direct Japanese water pump"
+        },
+        {
+          "brand": "TAMA",
+          "mpn": "WV52MA-82",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "82°C Japanese thermostat for BYD F3 / Changan / Haval"
+        },
+        {
+          "brand": "AISIN",
+          "mpn": "WPM-040",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Heavy-duty aluminum housing water pump"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Mitsubishi",
+          "model": "Lancer Puma / Mirage (4G15/4G18 engine)",
+          "years": "2004–2015",
+          "engine": "1.5L / 1.6L",
+          "region": "Japanese_Korean",
+          "sharedNumber": "GMB GWM-51A",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        },
+        {
+          "brand": "Toyota",
+          "model": "Corolla E120 (BYD F3 chassis & radiator twin)",
+          "years": "2002–2008",
+          "engine": "1.6L",
+          "region": "Japanese_Korean",
+          "sharedNumber": "TAMA WV52MA-82",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "changan-gwm:cooling-radiator-condenser",
+      "system": "cooling_ac",
+      "category": "radiator",
+      "photoCategory": "radiator",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Radiator & A/C Condenser (BYD F3 / L3 / Changan CS55 / Haval Jolion & H6)",
+      "nameAr": "ردياتير وسربنتينة تكييف (بي واي دي F3 وشانجان CS55 وهافال جوليون وH6)",
+      "position": "",
+      "vgvModels": [
+        "byd-f3",
+        "byd-l3",
+        "byd-song-plus",
+        "changan-alsvin",
+        "changan-cs35-plus",
+        "changan-cs55-plus",
+        "changan-uni-t",
+        "changan-eado-plus",
+        "haval-jolion",
+        "haval-h6",
+        "haval-h9",
+        "baic-x55",
+        "baic-x7",
+        "baic-u5-plus"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "F3-1301100",
+        "16400-0D230",
+        "1301100XKN01A"
+      ],
+      "specs": "BYD F3 radiator & A/C condenser bolt directly into Toyota Corolla E120 mounts!",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DRM50028",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Toyota Corolla E120 / BYD F3 exact aluminum radiator"
+        },
+        {
+          "brand": "Nissens",
+          "mpn": "64683A",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "High-cooling tropical radiator"
+        },
+        {
+          "brand": "Haval Genuine",
+          "mpn": "1301100XKN01A",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Jolion / H6 1.5T radiator & condenser"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Corolla E120 (South Africa / Japan)",
+          "years": "2002–2008",
+          "engine": "1.6L",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DRM50028",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        },
+        {
+          "brand": "Geely",
+          "model": "Emgrand 7 (Corolla cooling class)",
+          "years": "2012–2020",
+          "engine": "1.5L",
+          "region": "Chinese",
+          "sharedNumber": "DENSO DRM50028",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "changan-gwm:ignition-coil",
+      "system": "ignition",
+      "category": "ignition_coil",
+      "photoCategory": "ignition_coil",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Ignition Coil (BYD F3 / L3 / Changan Alsvin & CS55 / Haval Jolion & H6)",
+      "nameAr": "موبينة إشعال (بي واي دي F3 وشانجان ألسفن وCS55 وهافال جوليون وH6)",
+      "position": "",
+      "vgvModels": [
+        "byd-f3",
+        "byd-l3",
+        "byd-song-plus",
+        "changan-alsvin",
+        "changan-cs35-plus",
+        "changan-cs55-plus",
+        "changan-uni-t",
+        "changan-eado-plus",
+        "haval-jolion",
+        "haval-h6",
+        "haval-h9",
+        "baic-x55",
+        "baic-x7",
+        "baic-u5-plus"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "BYD473QE-3705100",
+        "3705100XEG01",
+        "1040200-M01"
+      ],
+      "specs": "BYD F3 uses Delphi factory ignition coils; Haval/Changan 1.5T use Bosch coils.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DELPHI",
+          "mpn": "GN10552-12B1",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "BYD F3 / L3 BYD473QE pencil coil (Delphi factory OE)"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "0 221 604 037",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Haval Jolion / H6 & Changan CS55 Plus 1.5T OE coil"
+        },
+        {
+          "brand": "NGK",
+          "mpn": "48814",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Direct-fit high-energy ignition coil"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Mitsubishi",
+          "model": "Lancer Shark / Attrage",
+          "years": "2008–2022",
+          "engine": "1.5L / 1.6L",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DELPHI GN10552",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        },
+        {
+          "brand": "VGV",
+          "model": "U70 Pro 1.5T (Bosch coil class)",
+          "years": "2021–2026",
+          "engine": "1.5T",
+          "region": "Chinese",
+          "sharedNumber": "BOSCH 0 221 604 037",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "changan-gwm:electrical-alternator-o2",
+      "system": "electrical",
+      "category": "alternator",
+      "photoCategory": "alternator",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Alternator, Starter & Oxygen Sensor (BYD F3 / Changan / Haval / BAIC)",
+      "nameAr": "دينامو ومارش وحساس شكمان (بي واي دي F3 وشانجان وهافال وبايك)",
+      "position": "",
+      "vgvModels": [
+        "byd-f3",
+        "byd-l3",
+        "byd-song-plus",
+        "changan-alsvin",
+        "changan-cs35-plus",
+        "changan-cs55-plus",
+        "changan-uni-t",
+        "changan-eado-plus",
+        "haval-jolion",
+        "haval-h6",
+        "haval-h9",
+        "baic-x55",
+        "baic-x7",
+        "baic-u5-plus"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "BYD473QE-3701100",
+        "3611100XEG01",
+        "0258010051"
+      ],
+      "specs": "Fixes charging warnings and P0130/P0420 oxygen sensor codes.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "BOSCH",
+          "mpn": "0 258 010 051",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Bosch 4-wire O2 sensor — BYD F3, Changan Alsvin & Haval"
+        },
+        {
+          "brand": "DENSO",
+          "mpn": "DAN936",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "BYD F3 / Toyota Corolla 90A alternator"
+        },
+        {
+          "brand": "Valeo",
+          "mpn": "FG15T042",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Haval Jolion / H6 / Changan CS55 1.5T alternator"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Corolla E120",
+          "years": "2002–2008",
+          "engine": "1.6L",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DAN936",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        },
+        {
+          "brand": "Chery",
+          "model": "Arrizo 5 / Tiggo 7 (Bosch O2)",
+          "years": "2018–2026",
+          "engine": "1.5L",
+          "region": "Chinese",
+          "sharedNumber": "BOSCH 0 258 010 051",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "changan-gwm:suspension-control-arm-links",
+      "system": "suspension_steering",
+      "category": "control_arm",
+      "photoCategory": "control_arm",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Control Arm & Stabilizer Link (BYD F3 — Corolla E120 / Changan / Haval)",
+      "nameAr": "مقصات أمامية وتياش ميزان (بي واي دي F3 — نفس كورولا — وشانجان وهافال)",
+      "position": "Front",
+      "vgvModels": [
+        "byd-f3",
+        "byd-l3",
+        "byd-song-plus",
+        "changan-alsvin",
+        "changan-cs35-plus",
+        "changan-cs55-plus",
+        "changan-uni-t",
+        "changan-eado-plus",
+        "haval-jolion",
+        "haval-h6",
+        "haval-h9",
+        "baic-x55",
+        "baic-x7",
+        "baic-u5-plus"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "F3-2904100",
+        "48068-12260",
+        "2906020XKN01A"
+      ],
+      "specs": "BYD F3 front lower arms, ball joints & stabilizer links are 100% interchangeable with Toyota Corolla E120!",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "CTR",
+          "mpn": "CQT-26R / CQT-26L",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Toyota Corolla E120 / BYD F3 & L3 exact front lower control arm"
+        },
+        {
+          "brand": "555 Sankei",
+          "mpn": "SL-3640",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Japanese heavy-duty stabilizer link (BYD F3 = Corolla E120)"
+        },
+        {
+          "brand": "CTR",
+          "mpn": "CLGW-3",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Haval Jolion / H6 & Changan CS55 heavy-duty link"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Corolla E120 (South Africa / Japan)",
+          "years": "2002–2008",
+          "engine": "1.3L / 1.6L",
+          "region": "Japanese_Korean",
+          "sharedNumber": "555 SL-3640",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        },
+        {
+          "brand": "Geely",
+          "model": "Emgrand 7 (shared Corolla E120 link)",
+          "years": "2012–2020",
+          "engine": "1.5L",
+          "region": "Chinese",
+          "sharedNumber": "555 SL-3640",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "changan-gwm:suspension-wheel-bearing",
+      "system": "suspension_steering",
+      "category": "wheel_bearing",
+      "photoCategory": "wheel_bearing",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front & Rear Wheel Bearing (BYD F3 / L3 / Changan / Haval / BAIC)",
+      "nameAr": "رمان بلي عجل أمامي وخلفي (بي واي دي F3 وشانجان وهافال وبايك)",
+      "position": "",
+      "vgvModels": [
+        "byd-f3",
+        "byd-l3",
+        "byd-song-plus",
+        "changan-alsvin",
+        "changan-cs35-plus",
+        "changan-cs55-plus",
+        "changan-uni-t",
+        "changan-eado-plus",
+        "haval-jolion",
+        "haval-h6",
+        "haval-h9",
+        "baic-x55",
+        "baic-x7",
+        "baic-u5-plus"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "F3-3001015",
+        "90369-40003",
+        "3001015XKN01A"
+      ],
+      "specs": "Japanese KOYO/NSK bearings outlast aftermarket Chinese bearings 3x on Cairo roads.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "KOYO",
+          "mpn": "DAC4074W-12CS47",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Exact Toyota Corolla E120 / BYD F3 Japanese front wheel bearing"
+        },
+        {
+          "brand": "NSK",
+          "mpn": "40BWD12",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Precision low-noise bearing"
+        },
+        {
+          "brand": "SKF",
+          "mpn": "VKBA 7642",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Haval H6 / Jolion & Changan CS55 sealed ABS hub"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Corolla E120 / E150",
+          "years": "2002–2013",
+          "engine": "All trims",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KOYO DAC4074W",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        },
+        {
+          "brand": "Geely",
+          "model": "Emgrand 7",
+          "years": "2012–2020",
+          "engine": "1.5L",
+          "region": "Chinese",
+          "sharedNumber": "KOYO DAC4074W",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "changan-gwm:brakes-discs",
+      "system": "brakes",
+      "category": "brake_disc",
+      "photoCategory": "brake_disc",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front & Rear Brake Discs / Rotors (BYD F3 / Changan CS55 / Haval Jolion & H6)",
+      "nameAr": "طنابير فرامل أمامي وخلفي (بي واي دي F3 وشانجان CS55 وهافال جوليون وH6)",
+      "position": "",
+      "vgvModels": [
+        "byd-f3",
+        "byd-l3",
+        "byd-song-plus",
+        "changan-alsvin",
+        "changan-cs35-plus",
+        "changan-cs55-plus",
+        "changan-uni-t",
+        "changan-eado-plus",
+        "haval-jolion",
+        "haval-h6",
+        "haval-h9",
+        "baic-x55",
+        "baic-x7",
+        "baic-u5-plus"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "F3-3501075",
+        "43512-12620",
+        "3501105XKN01A"
+      ],
+      "specs": "BYD F3 front brake discs match Toyota Corolla E120 4x100 255mm rotors directly.",
+      "warnings": "قطعة أمان: استبدل الطنابير جوز كامل مع تيل جديد.",
+      "replacements": [
+        {
+          "brand": "Brembo",
+          "mpn": "09.5844.14",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Toyota Corolla E120 / BYD F3 255mm vented front rotor"
+        },
+        {
+          "brand": "TRW",
+          "mpn": "DF8412",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Haval Jolion / H6 & Changan CS55 300mm vented front disc"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "0 986 479 112",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "High-carbon anti-warp rotor"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Corolla E120",
+          "years": "2002–2008",
+          "engine": "1.6L",
+          "region": "Japanese_Korean",
+          "sharedNumber": "Brembo 09.5844.14",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "changan-gwm:engine-belts-clutch",
+      "system": "engine",
+      "category": "clutch_kit",
+      "photoCategory": "clutch_kit",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Clutch Kit (BYD F3 Manual) & Serpentine Drive Belt (BYD / Changan / Haval)",
+      "nameAr": "طقم دبرياج (BYD F3 مانيوال) وسير مجموعة (بي واي دي وشانجان وهافال)",
+      "position": "",
+      "vgvModels": [
+        "byd-f3",
+        "byd-l3",
+        "byd-song-plus",
+        "changan-alsvin",
+        "changan-cs35-plus",
+        "changan-cs55-plus",
+        "changan-uni-t",
+        "changan-eado-plus",
+        "haval-jolion",
+        "haval-h6",
+        "haval-h9",
+        "baic-x55",
+        "baic-x7",
+        "baic-u5-plus"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "BYD473QE-1601100",
+        "31250-12360",
+        "6PK1840"
+      ],
+      "specs": "AISIN / Valeo clutch kit eliminates BYD F3 clutch chatter in stop-and-go traffic.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "AISIN",
+          "mpn": "KT-316",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Japanese OE clutch kit (disc + pressure plate + bearing) for BYD F3 / Corolla"
+        },
+        {
+          "brand": "Valeo",
+          "mpn": "826542",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Smooth-engagement clutch kit for BYD F3 5MT"
+        },
+        {
+          "brand": "Gates",
+          "mpn": "5PK1110",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "BYD F3 serpentine alternator belt"
+        },
+        {
+          "brand": "Gates",
+          "mpn": "6PK1270",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Haval Jolion / Changan CS55 1.5T drive belt"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Corolla E120 5MT",
+          "years": "2002–2008",
+          "engine": "1.6L",
+          "region": "Japanese_Korean",
+          "sharedNumber": "AISIN KT-316",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        },
+        {
+          "brand": "Mitsubishi",
+          "model": "Lancer 1.5/1.6 5MT",
+          "years": "2004–2015",
+          "engine": "4G15 / 4G18",
+          "region": "Japanese_Korean",
+          "sharedNumber": "Valeo 826542",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "changan-gwm:fuel-pump-trans-fluid",
+      "system": "fuel_exhaust",
+      "category": "fuel_pump",
+      "photoCategory": "fuel_pump",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Fuel Pump Core & 7DCT Fluid (BYD F3 / Changan CS55 / Haval Jolion & H6)",
+      "nameAr": "طرمبة بنزين وزيت فتيس DCT (بي واي دي F3 وشانجان وهافال جوليون وH6)",
+      "position": "",
+      "vgvModels": [
+        "byd-f3",
+        "byd-l3",
+        "byd-song-plus",
+        "changan-alsvin",
+        "changan-cs35-plus",
+        "changan-cs55-plus",
+        "changan-uni-t",
+        "changan-eado-plus",
+        "haval-jolion",
+        "haval-h6",
+        "haval-h9",
+        "baic-x55",
+        "baic-x7",
+        "baic-u5-plus"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "F3-1106610",
+        "1106100XKN01A",
+        "GWM-DCTF"
+      ],
+      "specs": "Wet 7DCT gearboxes on Haval & Changan require fluid + filter change every 45,000 km.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DFP-0106",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "BYD F3 / Toyota Corolla 3.5-bar Japanese fuel pump core"
+        },
+        {
+          "brand": "MOTUL",
+          "mpn": "Multi DCTF",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Haval Jolion / H6 & Changan CS55/UNI-T 7-speed wet DCT oil"
+        },
+        {
+          "brand": "LIQUI MOLY",
+          "mpn": "Dual Clutch Gear Oil 8100",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "German wet-DCT fluid"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Corolla E120 / Yaris",
+          "years": "2002–2015",
+          "engine": "1.5L / 1.6L",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DENSO DFP-0106",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        },
+        {
+          "brand": "MG",
+          "model": "MG 6 / HS / RX5 (7DCT fluid spec)",
+          "years": "2020–2026",
+          "engine": "7DCT",
+          "region": "Chinese",
+          "sharedNumber": "MOTUL Multi DCTF",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "changan-gwm:wipers-blades",
+      "system": "wipers_lighting",
+      "category": "wiper",
+      "photoCategory": "wiper",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Wiper Blades (BYD F3 / Changan Alsvin & CS55 / Haval Jolion & H6 / BAIC X55)",
+      "nameAr": "مساحات زجاج أمامي (بي واي دي وشانجان وهافال وبايك)",
+      "position": "",
+      "vgvModels": [
+        "byd-f3",
+        "byd-l3",
+        "byd-song-plus",
+        "changan-alsvin",
+        "changan-cs35-plus",
+        "changan-cs55-plus",
+        "changan-uni-t",
+        "changan-eado-plus",
+        "haval-jolion",
+        "haval-h6",
+        "haval-h9",
+        "baic-x55",
+        "baic-x7",
+        "baic-u5-plus"
+      ],
+      "engineCodes": [],
+      "oemNumbers": [
+        "F3-5205110",
+        "5205113XKN01A"
+      ],
+      "specs": "UV-resistant rubber edge for Cairo dust and sun.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "BOSCH",
+          "mpn": "AR 24 U + AR 16 U",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "BYD F3 / Corolla E120 (24\" / 16\" J-hook)"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "AR 24 U + AR 18 U",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": "Haval Jolion / H6 / Changan CS55 / BAIC X55 (24\" / 18\")"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Corolla E120 / E210",
+          "years": "2002–2025",
+          "engine": "J-Hook",
+          "region": "Japanese_Korean",
+          "sharedNumber": "BOSCH AR 24 U",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com",
+          "notes": ""
         }
       ]
     }

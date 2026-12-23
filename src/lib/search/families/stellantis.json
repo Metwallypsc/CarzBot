@@ -26,7 +26,7 @@
         "American": 1
       },
       "systems": 5,
-      "vehiclePhotos": 0,
+      "vehiclePhotos": 2,
       "partCategoryPhotos": 8
     }
   },
@@ -71,7 +71,14 @@
         "Global"
       ],
       "wheelSpec": "195/55R16 · 4x108",
-      "photo": null,
+      "photo": {
+        "src": "/cars/peugeot-301.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Peugeot_301_(2012)_IMG_8110.jpg",
+        "author": "Alexander-93",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "kind": "real_photo"
+      },
       "status": "active",
       "notesEn": "Egypt's top-selling European budget sedan; mechanically identical to Citroën C-Elysée.",
       "notesAr": "أشهر سيدان أوروبي اقتصادي في مصر وتوأم ميكانيكي لسيتروين سي إليزيه.",
@@ -129,7 +136,14 @@
         "Global"
       ],
       "wheelSpec": "225/55R18 · 5x108",
-      "photo": null,
+      "photo": {
+        "src": "/cars/peugeot-3008.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Peugeot_e-3008_Automesse_Ludwigsburg_2024_IMG_1360.jpg",
+        "author": "Alexander-93",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "kind": "real_photo"
+      },
       "status": "active",
       "notesEn": "Flagship EMP2 European SUV in Egypt; shares EP6 turbo parts with 5008, C5 Aircross & Grandland.",
       "notesAr": "أشهر SUV أوروبي في مصر وتشترك في محرك 1.6 تيربو مع 5008 وسيتروين C5 وأوبل جراند لاند.",

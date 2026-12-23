@@ -79,7 +79,7 @@ export const CATEGORY: Record<string, {label:string; aliases:string[]}> = {
   hv_battery_filter:{label:'فلتر تبريد بطارية الهايبرد',aliases:['فلتر بطارية الهايبرد','فلتر تبريد البطارية','فلتر تهوية البطارية','فلتر بطارية','hv battery filter','hybrid battery filter']},
 };
 const brands:Record<string,string[]>={
- Roewe:['رووي','روى','روي'],Dacia:['داسيا'],'Citroën':['citroen','ستروين','سيتروين'],Acura:['اكورا'],Genesis:['جينيسيس'],
+ Roewe:['رووي','روى','روي'],Dacia:['داسيا'],'Citroën':['citroen','ستروين','سيتروين'],Acura:['اكورا'],Genesis:['جينيسيس'],Daewoo:['دايو'],'Alfa Romeo':['الفا روميو','ألفا روميو','alfa'],
  Changan:['شانجان'],BAIC:['بايك'],JAC:['جاك'],GAC:['جي ايه سي','جي ايه سي ايون','gac aion'],DFSK:['دي اف اس كي'],
  'Great Wall':['جريت وول','جريت وال'],Hongqi:['هونشي'],Maxus:['ماكسوس'],Wuling:['وولينج'],
  ORA:['اورا'],Buick:['بويك'],BMW:['بي ام دبليو'],Lexus:['لكزس'],Opel:['اوبل'],'Mercedes-Benz':['مرسيدس','mercedes'],Mazda:['مازدا'],Mitsubishi:['ميتسوبيشي','متسوبيشي'],Suzuki:['سوزوكي'],Fiat:['فيات'],Jeep:['جيب'],Jetour:['جيتور','جيتور مصر','جي تور','jetour'],Chery:['شيري','شيري مصر','chery','sherry','اسبيرانزا','اسبرانزا','speranza'],VGV:['فيجي في','في جي في','ڤي جي ڤي','vgv'],Volkswagen:['فولكس فاجن','فولكس واجن','فولكس','volkswagen','vw'],Skoda:['سكودا','skoda','škoda'],Audi:['اودي','audi'],SEAT:['سيات','seat'],Ford:['فورد','ford'],MG:['ام جي','mg','امجي'],OMODA:['اومودا','omoda'],JAECOO:['جايكو','جيكو','jaecoo'],EXEED:['اكسيد','exeed'],CUPRA:['كوبرا','cupra'],Toyota:['تويوتا','toyota'],Hyundai:['هيونداي','hyundai'],Kia:['كيا','kia'],Nissan:['نيسان','nissan'],Renault:['رينو','renault'],Chevrolet:['شيفروليه','chevrolet'],BYD:['بي واي دي','byd'],Geely:['جيلي','geely'],Haval:['هافال','haval'],Peugeot:['بيجو','peugeot'],Honda:['هوندا','honda'],
@@ -98,6 +98,8 @@ const modelAliases:Record<string,string[]>={
  xpander:['اكسباندر','إكسباندر'],'eclipse cross':['اكليبس كروس','إكليبس كروس','اكليبس'],attrage:['اتراج','أتراج'],'outlander sport':['اوتلاندر سبورت'],
  dzire:['ديزاير','دزاير'],baleno:['بالينو'],ciaz:['سياز'],ertiga:['ارتيجا','إرتيجا'],fronx:['فرونكس'],'grand vitara':['جراند فيتارا'],jimny:['جيمني'],
  city:['سيتي'],'hr v':['اتش ار في','hrv'],'zr v':['زد ار في','zrv'],jazz:['جاز'],odyssey:['اوديسي'],
+ lanos:['لانوس'],aveo:['افيو','أفيو'],optra:['اوبترا','أوبترا'],'new optra':['نيو اوبترا','نيو أوبترا'],captiva:['كابتيفا'],equinox:['اكوينوكس','إكوينوكس'],sonic:['سونيك'],spark:['سبارك'],n300:['ان 300','n 300'],nubira:['نوبيرا'],
+ tipo:['تيبو'],punto:['بونتو','جراند بونتو','grande punto'],linea:['لينيا'],'500x':['500 x','فيات 500x'],doblo:['دوبلو'],fiorino:['فيورينو'],panda:['باندا'],bravo:['برافو'],giulietta:['جولييتا'],giulia:['جوليا'],
  'bolden s6':['بولدن اس 6','بولدن s6','بولدين s6','bolden s 6'],
  'bolden s7':['بولدن اس 7','بولدن s7','بولدين s7','bolden s 7'],
  'bolden s9':['بولدن اس 9','بولدن s9','بولدين s9','bolden s 9'],
@@ -201,7 +203,7 @@ export function queryText(raw:string){
  .replace(/(^| )(?:داشنج|داشينق|داشينجج|داشينح|dashign)(?= |$)/gu,'$1dashing')
  .replace(/(^| )(?:كرولا|كورلا|corola|corrolla)(?= |$)/gu,'$1corolla')
  .replace(/(^| )فلتر(?:الهوا|هوا)(?= |$)/gu,'$1فلتر هوا')
- .replace(/(^| )ل(?:ل)?(?=جيتور|شيري|سكودا|فولكس|داشينج|عربيه|vgv|jetour|chery|تويوتا|كورولا|هيونداي|كيا|فورد|هوندا|ام جي|نيسان|رينو|جيلي|سيات|اودي|توسان|النترا|جولف|صني|في جي في|ڤي جي ڤي|امجي|mg|بيجو|سيتروين|ستروين|اوبل|ميتسوبيشي|سوزوكي|شانجان|هافال|بايك|بي واي دي|سيفيك|لانسر|سويفت)/gu,'$1').trim().replace(/\s+/g,' ');
+ .replace(/(^| )ل(?:ل)?(?=جيتور|شيري|سكودا|فولكس|داشينج|عربيه|vgv|jetour|chery|تويوتا|كورولا|هيونداي|كيا|فورد|هوندا|ام جي|نيسان|رينو|جيلي|سيات|اودي|توسان|النترا|جولف|صني|في جي في|ڤي جي ڤي|امجي|mg|بيجو|سيتروين|ستروين|اوبل|ميتسوبيشي|سوزوكي|شانجان|هافال|بايك|بي واي دي|سيفيك|لانسر|سويفت|شيفروليه|فيات|لانوس|افيو|اوبترا|كروز|كابتيفا|تيبو|بونتو)/gu,'$1').trim().replace(/\s+/g,' ');
 }
 // Consume explicit displacements before identifying numeric model names.
 // A bare four-digit token remains a possible year or part number.
