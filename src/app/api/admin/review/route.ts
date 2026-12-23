@@ -34,6 +34,11 @@ const actionSchema = z.discriminatedUnion('action', [
     id: z.number().int().positive(),
     active: z.boolean(),
   }),
+  z.object({
+    action: z.literal('resolve_demand'),
+    id: z.number().int().positive(),
+    status: z.enum(['open', 'in_progress', 'resolved']),
+  }),
 ]);
 
 async function requireStaff() {
@@ -54,13 +59,14 @@ export async function GET() {
   }
 
   try {
-    const [counts, extractions, overrides, ts] = await Promise.all([
+    const [counts, extractions, overrides, demand, ts] = await Promise.all([
       sql`SELECT
         (SELECT count(*)::int FROM carzbot_v2.egypt_vehicles) AS vehicles,
         (SELECT count(*)::int FROM carzbot_v2.part_groups) AS part_groups,
         (SELECT count(*)::int FROM carzbot_v2.part_numbers) AS part_numbers,
         (SELECT count(*)::int FROM carzbot_v2.vehicle_fitments) AS fitments,
-        (SELECT count(*)::int FROM carzbot_v2.llm_extractions WHERE status = 'pending') AS pending_extractions`,
+        (SELECT count(*)::int FROM carzbot_v2.llm_extractions WHERE status = 'pending') AS pending_extractions,
+        (SELECT count(*)::int FROM carzbot_v2.demand_backlog WHERE status = 'open') AS open_demand`,
       sql`SELECT id, source_name, source_ref, raw_snippet, extracted_json, model_id,
                  confidence_score, safety_sensitive, status, reviewed_by, reviewed_at, created_at
           FROM carzbot_v2.llm_extractions
@@ -72,6 +78,10 @@ export async function GET() {
           LEFT JOIN carzbot_v2.part_groups pg ON pg.id = o.part_group_id
           ORDER BY o.created_at DESC
           LIMIT 50`,
+      sql`SELECT id, kind, query_or_part, hit_count, last_seen_at::text, status, notes
+          FROM carzbot_v2.demand_backlog
+          ORDER BY CASE status WHEN 'open' THEN 0 ELSE 1 END, hit_count DESC
+          LIMIT 40`,
       typesenseHealth(),
     ]);
 
@@ -81,6 +91,7 @@ export async function GET() {
         typesense: ts,
         extractions,
         overrides,
+        demand,
       },
       { headers: { 'Cache-Control': 'no-store' } },
     );
@@ -200,6 +211,15 @@ export async function POST(request: Request) {
       await sql`
         UPDATE carzbot_v2.curated_overrides
         SET active = ${d.active}
+        WHERE id = ${d.id}
+      `;
+      return NextResponse.json({ ok: true });
+    }
+
+    if (d.action === 'resolve_demand') {
+      await sql`
+        UPDATE carzbot_v2.demand_backlog
+        SET status = ${d.status}
         WHERE id = ${d.id}
       `;
       return NextResponse.json({ ok: true });

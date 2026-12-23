@@ -19,6 +19,9 @@ export async function SiteFooter(){
           <Link href="/vin" className="font-semibold text-slate-600 transition hover:text-teal-900 hover:underline">
             {en ? 'VIN Tool (Mechanics)' : 'فحص الشاسيه (للفنيين)'}
           </Link>
+          <Link href="/contribute" className="font-semibold text-teal-800 transition hover:text-teal-950 hover:underline">
+            {en ? 'Share a Tested Part' : 'شارك بديل مجرّب'}
+          </Link>
           <Link href="/privacy" className="transition hover:text-teal-900 hover:underline">
             {en ? 'Privacy' : 'الخصوصية'}
           </Link>

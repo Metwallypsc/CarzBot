@@ -19,6 +19,7 @@ import { externalPartsProviders, searchExternalParts, type ExternalEvidence } fr
 import { communityGroups, type CommunityGroup } from './community';
 import { familyVehicleNames, searchFamilies, searchOwnerReports } from './families';
 import { searchTypesenseV2 } from './typesense-v2';
+import { bridgeUnderstandSlang } from '@/lib/oracle-bridge';
 import type { FamilyPart, OwnerReport } from './families/types';
 export type SmartSearchResult={intent:Intent;hits:SearchHit[];externalEvidence:ExternalEvidence[];community:CommunityGroup[];familyParts:FamilyPart[];ownerReports:OwnerReport[];evMatches:EvSearchMatch[]};
 
@@ -155,6 +156,49 @@ export async function smartSearch(q:string, modelId:number|null, context?:Search
      } else {
        intent = { ...intent, mode: 'part', category: primary.category, unresolvedVehicle: false, needsVehicle: false, clarification: null, symptomHint, diagnostic };
        return { intent, hits: [], externalEvidence: [], community: [], familyParts: [], ownerReports: [], evMatches: [] };
+     }
+   } else if (
+     !useLocal &&
+     !diagnostic &&
+     !intent.category &&
+     (intent.mode === 'unknown' || intent.unresolvedVehicle) &&
+     effectiveQuery.trim().length >= 10 &&
+     /\s/.test(effectiveQuery.trim())
+   ) {
+     // Stage 4 Online AWS Bedrock Egyptian Slang Fallback (<10% of queries, 24h cached in Oracle Redis, NEVER invents part numbers!)
+     const ai = await bridgeUnderstandSlang(effectiveQuery).catch(() => null);
+     if (ai && ai.advice.causes.length) {
+       const primary = ai.advice.causes[0];
+       const symptomHint = { labelAr: primary.titleAr, labelEn: primary.titleEn, category: primary.category };
+       const aiBrand = intent.brand ?? ai.brand;
+       const aiModel = intent.model ?? ai.model;
+       const aiYear = intent.year ?? ai.year;
+       if (aiBrand && aiModel) {
+         intent = {
+           ...intent,
+           mode: 'part',
+           brand: aiBrand,
+           model: aiModel,
+           year: aiYear,
+           category: primary.category,
+           unresolvedVehicle: false,
+           clarification: null,
+           symptomHint,
+           diagnostic: ai.advice,
+         };
+       } else {
+         intent = {
+           ...intent,
+           mode: 'part',
+           category: primary.category,
+           unresolvedVehicle: false,
+           needsVehicle: false,
+           clarification: null,
+           symptomHint,
+           diagnostic: ai.advice,
+         };
+         return { intent, hits: [], externalEvidence: [], community: [], familyParts: [], ownerReports: [], evMatches: [] };
+       }
      }
    }
  }

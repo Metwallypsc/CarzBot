@@ -375,6 +375,7 @@ def download_s3_bronze() -> dict[str, Path]:
         "raw/registries/final_verified_registry.json.gz",
         "raw/sqlite/denso_parts.sqlite",
         "raw/sqlite/kyb_shock.sqlite",
+        "raw/sqlite/kyb_spring.sqlite",
     ]
     paths: dict[str, Path] = {}
     for key in keys:
@@ -410,9 +411,11 @@ def load_egypt_master_families(paths: dict[str, Path]) -> dict[str, Any]:
             powertrain = "ev" if "ev" in m_slug.lower() else ("hybrid" if "hybrid" in model_en.lower() else "ice")
             photo = (m.get("photo") or {}).get("src", "") if isinstance(m.get("photo"), dict) else ""
             engines = [str(e) for e in (m.get("engines") or []) if e]
+            # Strict Egypt-Only Gate: non-Egypt Russian VGV trims stay indexed for OEM lookup but sold_in_egypt=FALSE
+            sold_eg = m_slug not in {"u70-plus", "tx7", "f16", "bolden-s6", "bolden-s7", "bolden-s9"}
             vehicle_rows.append((
                 vid, slug, brand_en, m.get("brandAr", ""), model_en, m.get("nameAr", ""),
-                m_slug, "", m.get("years", ""), y1, y2, engines, powertrain, pop, photo, True,
+                m_slug, "", m.get("years", ""), y1, y2, engines, powertrain, pop, photo, True, sold_eg,
             ))
             clean_m = re.sub(r"^(?:Sinotruk|Volkswagen|VW|Skoda|SEAT|Audi|CUPRA|Hyundai|Kia|Genesis|Chery|Speranza|Jetour|OMODA|EXEED|Geely|Toyota|Lexus|Nissan|Renault|MG|VGV)\s+", "", model_en, flags=re.I)
             clean_m = re.sub(r"\([^)]*\)", "", clean_m).strip().lower()
@@ -514,12 +517,13 @@ def load_egypt_master_families(paths: dict[str, Path]) -> dict[str, Any]:
                 INSERT INTO carzbot_v2.egypt_vehicles
                   (id, family_slug, brand_en, brand_ar, model_en, model_ar, model_slug,
                    generation_code, years_label, year_from, year_to, engine_codes,
-                   powertrain, egypt_popularity, photo_url, active, updated_at)
-                VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s, now())
+                   powertrain, egypt_popularity, photo_url, active, sold_in_egypt, updated_at)
+                VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s, now())
                 ON CONFLICT (id) DO UPDATE SET
                   egypt_popularity = EXCLUDED.egypt_popularity,
                   photo_url = EXCLUDED.photo_url,
                   years_label = EXCLUDED.years_label,
+                  sold_in_egypt = EXCLUDED.sold_in_egypt,
                   updated_at = now()
                 """,
                 vehicle_rows,
@@ -632,7 +636,7 @@ def ingest_egypt_filtered_bronze_catalogs(paths: dict[str, Path], gatekeeper_lis
         ))
         reg_kept += 1
 
-    # 2. DENSO Europe Catalog (denso_parts.sqlite)
+    # 2. DENSO Europe Catalog (denso_parts.sqlite) — STRICTLY active parts (status = 'Normal'), drops discontinued!
     dcon = sqlite3.connect(str(paths["raw/sqlite/denso_parts.sqlite"]))
     d_rows = dcon.execute(
         """
@@ -640,6 +644,7 @@ def ingest_egypt_filtered_bronze_catalogs(paths: dict[str, Path], gatekeeper_lis
         FROM fitments f
         JOIN parts p ON p.tid = f.tid
         JOIN vehicles v ON v.ktype = f.ktype
+        WHERE COALESCE(p.status, 'Normal') = 'Normal'
         """
     ).fetchall()
     denso_kept = 0
@@ -731,6 +736,46 @@ def ingest_egypt_filtered_bronze_catalogs(paths: dict[str, Path], gatekeeper_lis
         kyb_kept += 1
     kcon.close()
 
+    # 4. KYB 2022 Coil Springs (kyb_spring.sqlite, 9,540 raw rows) — strictly Egypt-filtered, safety_sensitive=TRUE
+    scon = sqlite3.connect(str(paths["raw/sqlite/kyb_spring.sqlite"]))
+    s_rows = scon.execute("SELECT brand, model_raw, year_raw, position, part_number, url FROM fitments").fetchall()
+    kyb_spring_kept = 0
+    for brand, mraw, yraw, pos, mpn, url in s_rows:
+        y1, y2 = parse_years(yraw or "")
+        if y1 is None and y2 is None:
+            yy = [int(x) for x in re.findall(r"\.(\d{2})\b", yraw or "")]
+            if yy:
+                yrs_conv = [2000 + y if y <= 30 else 1900 + y for y in yy]
+                y1, y2 = min(yrs_conv), max(yrs_conv)
+        ok, fam_slug = passes_egypt_gate(brand or "", mraw or "", y2 or y1)
+        if not ok:
+            continue
+        mn = norm_mpn(mpn or "")
+        if not mn:
+            continue
+        pid = f"kyb-spring:{mn}"
+        pos_ar = "أمامي" if (pos or "").lower() == "front" else ("خلفي" if (pos or "").lower() == "rear" else "")
+        if pid not in pg_rows:
+            pg_rows[pid] = (
+                pid, fam_slug, "suspension_steering", "coil_spring", "shock_absorber",
+                f"KYB {mpn} Coil Spring ({(pos or '').title()})",
+                f"يايات (سوست) كايابا ياباني {pos_ar} KYB {mpn}".strip(),
+                (pos or "").title(), "Official KYB Europe 2022 Coil Spring Catalog",
+                "قطعة أمان وعفشة: تأكد من رقم الشاسيه أو طابق السوستة القديمة مع الفني قبل التركيب.",
+                True, "manufacturer_catalog", "kyb_catalog",
+            )
+            pn_rows.append((pid, "KYB", mpn, mn, "aftermarket", "manufacturer_catalog", 95, url or "", "KYB 2022 coil spring official catalog"))
+        short_model = re.split(r"[\(\/,]", mraw or "")[0].strip()[:60]
+        yrs = f"{y1 or ''}–{y2 or 'present'}" if y1 else (yraw or "")
+        fit_rows.append((
+            pid, None, (brand or "").title(), short_model, yrs, y1, y2, "",
+            "European" if fam_slug == "vag" else ("Chinese" if fam_slug in ("vgv", "chery-jetour", "geely", "mg-saic") else "Japanese_Korean"),
+            mpn, "manufacturer_catalog", True, "donor", model_popularity(brand or "", short_model),
+            url or "", f"KYB 2022 {(pos or '').title()} coil spring fitment",
+        ))
+        kyb_spring_kept += 1
+    scon.close()
+
     unique_pn = list({(r[0], r[1], r[3], r[4]): r for r in pn_rows}.values())
     unique_fit = list({(r[0], r[2], r[3], r[4], r[12]): r for r in fit_rows}.values())
 
@@ -782,7 +827,8 @@ def ingest_egypt_filtered_bronze_catalogs(paths: dict[str, Path], gatekeeper_lis
         "bronze_fitments": len(unique_fit),
         "registry_kept": reg_kept,
         "denso_kept": denso_kept,
-        "kyb_kept": kyb_kept,
+        "kyb_shock_kept": kyb_kept,
+        "kyb_spring_kept": kyb_spring_kept,
     }
     logger.info("Ingested Egypt-filtered Bronze catalogs: %s", res)
     return res
@@ -898,8 +944,8 @@ def sync_typesense_live_index() -> dict[str, Any]:
         ).fetchall():
             overrides.setdefault(pg_id, []).append((otype, payload or {}))
 
-        # Preload top 8 Egypt-ranked fitments & top 6 ranked part numbers per part_group
-        fit_map: dict[str, list[dict]] = {}
+        # Preload top 10 Egypt-ranked fitments with BRAND DIVERSITY CAP (first 5 rows = 5 distinct Egypt brands!)
+        raw_fits: dict[str, list[dict]] = {}
         for pg_id, b, m, yrs, reg, sh, tier, score, role in conn.execute(
             """
             SELECT part_group_id, brand_en, model_en, years_label, region, shared_number,
@@ -909,13 +955,27 @@ def sync_typesense_live_index() -> dict[str, Any]:
             ORDER BY part_group_id, egypt_rank_score DESC, fitment_role ASC
             """
         ).fetchall():
-            lst = fit_map.setdefault(pg_id, [])
-            if len(lst) < 10:
+            lst = raw_fits.setdefault(pg_id, [])
+            if len(lst) < 25:
                 lst.append({
                     "brand": b, "model": m, "years": yrs or "—",
                     "region": reg, "sharedNumber": sh, "tier": tier,
                     "score": int(score), "role": role,
                 })
+
+        fit_map: dict[str, list[dict]] = {}
+        for pg_id, items in raw_fits.items():
+            diverse: list[dict] = []
+            overflow: list[dict] = []
+            seen_brands: set[str] = set()
+            for item in items:
+                bk = item["brand"].lower().strip()
+                if len(diverse) < 5 and bk not in seen_brands:
+                    seen_brands.add(bk)
+                    diverse.append(item)
+                else:
+                    overflow.append(item)
+            fit_map[pg_id] = (diverse + overflow)[:10]
 
         rep_map: dict[str, list[dict]] = {}
         for pg_id, b, mpn, kind, tier, url, notes in conn.execute(
@@ -1033,18 +1093,65 @@ def sync_typesense_live_index() -> dict[str, Any]:
     return {"collection": coll_name, "indexed_docs": imported, "suppressed": suppressed_count, "dropped": dropped}
 
 
+@task(name="agent6-quality-gate-auditor")
+def run_quality_gate() -> dict[str, Any]:
+    """Agent 6: Automated Quality & Safety Gate — halts Typesense alias swap if any regression or PII leak is detected."""
+    logger = get_run_logger()
+    with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
+        counts = conn.execute(
+            """
+            SELECT
+              (SELECT count(*)::int FROM carzbot_v2.egypt_vehicles) AS vehicles,
+              (SELECT count(*)::int FROM carzbot_v2.egypt_vehicles WHERE sold_in_egypt = TRUE) AS egypt_sold,
+              (SELECT count(*)::int FROM carzbot_v2.part_groups) AS part_groups,
+              (SELECT count(*)::int FROM carzbot_v2.part_numbers) AS part_numbers,
+              (SELECT count(*)::int FROM carzbot_v2.vehicle_fitments WHERE is_egypt_market = TRUE) AS egypt_fitments,
+              (SELECT count(*)::int FROM carzbot_v2.part_groups WHERE name_ar ~ '01[0125][0-9]{8}' OR specs ~ '01[0125][0-9]{8}') AS pii_leaks,
+              (SELECT count(*)::int FROM carzbot_v2.part_groups WHERE category IN ('brake_pad','brake_disc','shock_absorber','coil_spring') AND safety_sensitive = FALSE) AS unsafe_unflagged
+            """
+        ).fetchone()
+        vgv_hyundai = conn.execute(
+            """
+            SELECT count(*)::int FROM carzbot_v2.vehicle_fitments
+            WHERE part_group_id = 'vgv:filters-oil-filter-tle4g15d-15t'
+              AND lower(brand_en) IN ('hyundai', 'kia')
+            """
+        ).fetchone()[0]
+
+    report = {
+        "vehicles": counts[0],
+        "egypt_sold_vehicles": counts[1],
+        "part_groups": counts[2],
+        "part_numbers": counts[3],
+        "egypt_fitments": counts[4],
+        "pii_leaks": counts[5],
+        "unsafe_unflagged": counts[6],
+        "vgv_hyundai_kia_links": vgv_hyundai,
+    }
+    assert report["vehicles"] >= 140, f"Quality Gate FAIL: vehicles dropped ({report['vehicles']})"
+    assert report["part_groups"] >= 5000, f"Quality Gate FAIL: part_groups dropped ({report['part_groups']})"
+    assert report["egypt_fitments"] >= 45000, f"Quality Gate FAIL: fitments dropped ({report['egypt_fitments']})"
+    assert report["pii_leaks"] == 0, f"Quality Gate FAIL: PII phone leak detected ({report['pii_leaks']})"
+    assert report["unsafe_unflagged"] == 0, f"Quality Gate FAIL: unflagged safety parts ({report['unsafe_unflagged']})"
+    assert report["vgv_hyundai_kia_links"] >= 2, "Quality Gate FAIL: VGV <-> Hyundai/Kia symmetry broken!"
+    logger.info("Agent 6 Quality Gate PASSED 6/6 assertions: %s", report)
+    return report
+
+
 @flow(name="carzbot-bronze-to-silver-sync")
 def carzbot_bronze_to_silver_sync() -> dict[str, Any]:
     paths = download_s3_bronze()
     master = load_egypt_master_families(paths)
     bronze = ingest_egypt_filtered_bronze_catalogs(paths, master["gatekeeper"])
     llm = run_bedrock_extractor(paths, limit=12)
+    gate = run_quality_gate()
     ts = sync_typesense_live_index()
     summary = {
         "completed_at_utc": datetime.now(timezone.utc).isoformat(),
         "master": master["stats"],
         "bronze_egypt_filtered": bronze,
         "bedrock_llm": llm,
+        "quality_gate": gate,
         "typesense": ts,
     }
     print("=== CARZBOT 2.0 PIPELINE SUMMARY ===")

@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { CheckCircle2, ExternalLink, Pin, ShieldAlert, Sparkles, XCircle } from "lucide-react";
+import { CheckCircle2, ExternalLink, Pin, ShieldAlert, Sparkles, TrendingUp, XCircle } from "lucide-react";
 
 export type ExtractionRow = {
   id: number;
@@ -28,6 +28,16 @@ export type OverrideRow = {
   name_en?: string | null;
 };
 
+export type DemandRow = {
+  id: number;
+  kind: "no_results" | "suspected_mismatch";
+  query_or_part: string;
+  hit_count: number;
+  last_seen_at: string;
+  status: "open" | "in_progress" | "resolved";
+  notes: string;
+};
+
 export type V2Stats = {
   vehicles: number;
   part_groups: number;
@@ -40,15 +50,18 @@ export function ReviewConsole({
   initialStats,
   initialExtractions,
   initialOverrides,
+  initialDemand = [],
   typesense,
 }: {
   initialStats: V2Stats;
   initialExtractions: ExtractionRow[];
   initialOverrides: OverrideRow[];
+  initialDemand?: DemandRow[];
   typesense: { ok: boolean; collection?: string; numDocuments?: number };
 }) {
   const [extractions, setExtractions] = useState(initialExtractions);
   const [overrides, setOverrides] = useState(initialOverrides);
+  const [demand, setDemand] = useState(initialDemand);
   const [stats, setStats] = useState(initialStats);
   const [busyId, setBusyId] = useState<number | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -67,6 +80,7 @@ export function ReviewConsole({
     setStats(data.stats);
     setExtractions(data.extractions ?? []);
     setOverrides(data.overrides ?? []);
+    setDemand(data.demand ?? []);
   }
 
   async function handleExtraction(id: number, action: "approve_extraction" | "reject_extraction") {
@@ -125,6 +139,15 @@ export function ReviewConsole({
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ action: "toggle_override", id, active }),
+    });
+    await refreshAll();
+  }
+
+  async function handleDemandStatus(id: number, status: "open" | "resolved") {
+    await fetch("/api/admin/review", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "resolve_demand", id, status }),
     });
     await refreshAll();
   }
@@ -323,6 +346,40 @@ export function ReviewConsole({
                   className={`rounded-lg px-2.5 py-1 font-bold ${ov.active ? "bg-emerald-100 text-emerald-900" : "bg-slate-200 text-slate-600"}`}
                 >
                   {ov.active ? "مفعّلة" : "معطّلة"}
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+
+      {/* Section 3: Demand & Feedback Flywheel (Agent 7) */}
+      <section className="rounded-2xl border bg-white p-5">
+        <div className="mb-4 flex items-center gap-2">
+          <TrendingUp size={18} className="text-teal-700" />
+          <h2 className="text-lg font-black text-slate-950">الطلبات المفقودة وتنبيهات المستخدمين (Demand Flywheel)</h2>
+        </div>
+        {demand.length === 0 ? (
+          <p className="text-sm text-slate-500">لا توجد عمليات بحث غير مجابة أو تنبيهات مطابقة حالياً.</p>
+        ) : (
+          <div className="space-y-2">
+            {demand.map((d) => (
+              <div key={d.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-xs">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className={`rounded-full px-2.5 py-0.5 font-bold ${d.kind === "suspected_mismatch" ? "bg-rose-100 text-rose-900" : "bg-amber-100 text-amber-900"}`}>
+                    {d.kind === "suspected_mismatch" ? "تنبيه عدم تطابق" : "بحث بلا نتائج"}
+                  </span>
+                  <span className="font-bold text-slate-900">{d.query_or_part}</span>
+                  <span className="rounded-full bg-slate-100 px-2 py-0.5 font-mono font-bold text-slate-700">
+                    ×{d.hit_count}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => handleDemandStatus(d.id, d.status === "resolved" ? "open" : "resolved")}
+                  className={`rounded-lg px-2.5 py-1 font-bold ${d.status === "resolved" ? "bg-emerald-100 text-emerald-900" : "bg-slate-900 text-white hover:bg-slate-700"}`}
+                >
+                  {d.status === "resolved" ? "تمت المعالجة ✓" : "تحديد كـ تمت المعالجة"}
                 </button>
               </div>
             ))}

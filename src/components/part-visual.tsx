@@ -3,6 +3,7 @@ import { useEnglish } from './language';
 import { ZoomPhoto } from './zoom-photo';
 import { FilterIllustration } from './filter-guide';
 import { getPartCategoryPhoto } from '@/lib/search/part-photos';
+import { cdnImageUrl } from '@/lib/media-cdn';
 import { Wrench } from 'lucide-react';
 
 export function PartVisual({
@@ -34,7 +35,7 @@ export function PartVisual({
       <figure className="shrink-0">
         <div className={`relative overflow-hidden rounded-xl border border-slate-200 bg-slate-50 ${box}`}>
           <ZoomPhoto
-            src={photo.src}
+            src={cdnImageUrl(photo.src)}
             alt={label}
             credit={credit}
             width={size === 'lg' ? 192 : size === 'sm' ? 80 : 144}

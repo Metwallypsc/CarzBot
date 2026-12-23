@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { useEnglish } from './language';
 import { PartVisual } from './part-visual';
+import { cdnImageUrl } from '@/lib/media-cdn';
 import { AlternativesTable, type AlternativeCarRow } from './alternatives-table';
 import { ResultFeedback, type Vote } from './result-feedback';
 import type { ConfidenceTier, DonorRegion, FamilyPart, FamilyReplacement, PhotoCredit } from '@/lib/search/families/types';
@@ -279,7 +280,7 @@ export function FamilyPartCard({
           <div className="h-32 w-full overflow-hidden rounded-xl border border-slate-200 bg-white sm:h-28 sm:w-48 sm:shrink-0">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={carPhoto.src}
+              src={cdnImageUrl(carPhoto.src)}
               alt={vehicleDisplay}
               className="h-full w-full object-cover"
             />

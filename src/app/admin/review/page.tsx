@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { getV2Sql } from "@/lib/v2-db";
 import { typesenseHealth } from "@/lib/search/typesense-v2";
-import { ReviewConsole, type ExtractionRow, type OverrideRow, type V2Stats } from "./review-console";
+import { ReviewConsole, type DemandRow, type ExtractionRow, type OverrideRow, type V2Stats } from "./review-console";
 
 export const dynamic = "force-dynamic";
 
@@ -24,10 +24,11 @@ export default async function AdminReviewPage() {
   };
   let extractions: ExtractionRow[] = [];
   let overrides: OverrideRow[] = [];
+  let demand: DemandRow[] = [];
 
   if (sql) {
     try {
-      const [cRows, eRows, oRows] = await Promise.all([
+      const [cRows, eRows, oRows, dRows] = await Promise.all([
         sql`SELECT
           (SELECT count(*)::int FROM carzbot_v2.egypt_vehicles) AS vehicles,
           (SELECT count(*)::int FROM carzbot_v2.part_groups) AS part_groups,
@@ -45,10 +46,15 @@ export default async function AdminReviewPage() {
             LEFT JOIN carzbot_v2.part_groups pg ON pg.id = o.part_group_id
             ORDER BY o.created_at DESC
             LIMIT 50`,
+        sql`SELECT id, kind, query_or_part, hit_count, last_seen_at::text, status, notes
+            FROM carzbot_v2.demand_backlog
+            ORDER BY CASE status WHEN 'open' THEN 0 ELSE 1 END, hit_count DESC
+            LIMIT 40`,
       ]);
       if (cRows[0]) stats = cRows[0] as unknown as V2Stats;
       extractions = eRows as unknown as ExtractionRow[];
       overrides = oRows as unknown as OverrideRow[];
+      demand = dRows as unknown as DemandRow[];
     } catch {
       // Render empty state gracefully if v2 schema hasn't been initialized yet
     }
@@ -59,6 +65,7 @@ export default async function AdminReviewPage() {
       initialStats={stats}
       initialExtractions={extractions}
       initialOverrides={overrides}
+      initialDemand={demand}
       typesense={ts}
     />
   );
