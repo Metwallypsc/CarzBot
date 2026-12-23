@@ -426,8 +426,17 @@ function CatalogCard({
         <AlternativesTable rows={[]} initialLimit={5} />
       )}
 
-      {/* 3. ONE CLEAN DROPDOWN FOR ALL EXTRA INFO */}
-      <div className="mt-3.5 border-t border-slate-100 pt-3">
+      {/* 3. VIBRANT FEEDBACK BAR (ALWAYS VISIBLE) + CLEAN TECHNICAL DETAILS DROPDOWN */}
+      {eventId && (
+        <ResultFeedback
+          initialVote={initialVote}
+          key={`${eventId}:${hit.id}`}
+          eventId={eventId}
+          resultId={hit.id}
+        />
+      )}
+
+      <div className="mt-3 border-t border-slate-100 pt-3">
         <button
           type="button"
           aria-expanded={showMechanic}
@@ -483,7 +492,6 @@ function CatalogCard({
             <Link href={`/parts/${encodeURIComponent(hit.id)}`} className="font-bold text-teal-800 underline-offset-4 hover:underline">
               {en ? 'Open full part page ↗' : 'فتح صفحة القطعة الكاملة ↗'}
             </Link>
-            {eventId && <ResultFeedback initialVote={initialVote} key={`${eventId}:${hit.id}`} eventId={eventId} resultId={hit.id} />}
           </div>
         </div>
       )}

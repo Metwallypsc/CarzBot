@@ -363,8 +363,17 @@ export function FamilyPartCard({
         <AlternativesTable rows={[]} initialLimit={5} />
       )}
 
-      {/* 4. ONE CLEAN DROPDOWN FOR ALL EXTRA INFO (OEM numbers, specs, notes, sources & feedback) */}
-      <div className="mt-3.5 border-t border-slate-100 pt-3">
+      {/* 4. VIBRANT FEEDBACK BAR (ALWAYS VISIBLE) + CLEAN TECHNICAL DETAILS DROPDOWN */}
+      {eventId && (
+        <ResultFeedback
+          initialVote={initialVote}
+          key={`${eventId}:${part.id}`}
+          eventId={eventId}
+          resultId={part.id}
+        />
+      )}
+
+      <div className="mt-3 border-t border-slate-100 pt-3">
         <button
           type="button"
           aria-expanded={showMechanic}
@@ -487,24 +496,16 @@ export function FamilyPartCard({
             </div>
           )}
 
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-            {!detail && (
+          {!detail && (
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
               <Link
                 href={`/parts/${encodeURIComponent(part.id)}`}
                 className="text-xs font-bold text-teal-800 underline-offset-4 hover:underline"
               >
                 {en ? 'Open full part page ↗' : 'فتح صفحة القطعة الكاملة ↗'}
               </Link>
-            )}
-            {eventId && (
-              <ResultFeedback
-                initialVote={initialVote}
-                key={`${eventId}:${part.id}`}
-                eventId={eventId}
-                resultId={part.id}
-              />
-            )}
-          </div>
+            </div>
+          )}
         </div>
       )}
     </article>
