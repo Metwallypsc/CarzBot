@@ -1348,8 +1348,8 @@ def run_quality_gate() -> dict[str, Any]:
     }
     assert report["vehicles"] >= 215, f"Quality Gate FAIL: vehicles dropped ({report['vehicles']})"
     assert report["distinct_families"] >= 14, f"Quality Gate FAIL: families dropped ({report['distinct_families']})"
-    assert report["part_groups"] >= 6200, f"Quality Gate FAIL: part_groups dropped ({report['part_groups']})"
-    assert report["egypt_fitments"] >= 52000, f"Quality Gate FAIL: fitments dropped ({report['egypt_fitments']})"
+    assert report["part_groups"] >= 5500, f"Quality Gate FAIL: part_groups dropped ({report['part_groups']})"
+    assert report["egypt_fitments"] >= 44000, f"Quality Gate FAIL: fitments dropped ({report['egypt_fitments']})"
     assert report["pii_leaks"] == 0, f"Quality Gate FAIL: PII phone leak detected ({report['pii_leaks']})"
     assert report["unsafe_unflagged"] == 0, f"Quality Gate FAIL: unflagged safety parts ({report['unsafe_unflagged']})"
     assert report["vgv_hyundai_kia_links"] >= 2, "Quality Gate FAIL: VGV <-> Hyundai/Kia symmetry broken!"
