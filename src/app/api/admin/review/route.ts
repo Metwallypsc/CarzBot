@@ -1,0 +1,213 @@
+import 'server-only';
+import { NextResponse } from 'next/server';
+import { z } from 'zod';
+import { auth } from '@/auth';
+import { boundedJson } from '@/lib/bounded-json';
+import { isSameOrigin } from '@/lib/guest-session';
+import { getV2Sql } from '@/lib/v2-db';
+import { typesenseHealth } from '@/lib/search/typesense-v2';
+
+export const dynamic = 'force-dynamic';
+
+const actionSchema = z.discriminatedUnion('action', [
+  z.object({
+    action: z.literal('approve_extraction'),
+    id: z.number().int().positive(),
+    nameAr: z.string().trim().min(2).max(200).optional(),
+    partNumber: z.string().trim().max(64).optional(),
+    donorBrand: z.string().trim().max(80).optional(),
+    donorModel: z.string().trim().max(100).optional(),
+  }),
+  z.object({
+    action: z.literal('reject_extraction'),
+    id: z.number().int().positive(),
+  }),
+  z.object({
+    action: z.literal('create_override'),
+    partGroupId: z.string().trim().min(2).max(160),
+    overrideType: z.enum(['pin_top', 'suppress', 'edit_arabic']),
+    nameAr: z.string().trim().max(200).optional(),
+    reason: z.string().trim().max(300).optional(),
+  }),
+  z.object({
+    action: z.literal('toggle_override'),
+    id: z.number().int().positive(),
+    active: z.boolean(),
+  }),
+]);
+
+async function requireStaff() {
+  const session = await auth();
+  if (!session?.user || !['admin', 'staff'].includes(session.user.role)) {
+    return null;
+  }
+  return session;
+}
+
+export async function GET() {
+  const session = await requireStaff();
+  if (!session) return new NextResponse(null, { status: 403 });
+
+  const sql = getV2Sql();
+  if (!sql) {
+    return NextResponse.json({ error: 'V2 database not configured' }, { status: 503 });
+  }
+
+  try {
+    const [counts, extractions, overrides, ts] = await Promise.all([
+      sql`SELECT
+        (SELECT count(*)::int FROM carzbot_v2.egypt_vehicles) AS vehicles,
+        (SELECT count(*)::int FROM carzbot_v2.part_groups) AS part_groups,
+        (SELECT count(*)::int FROM carzbot_v2.part_numbers) AS part_numbers,
+        (SELECT count(*)::int FROM carzbot_v2.vehicle_fitments) AS fitments,
+        (SELECT count(*)::int FROM carzbot_v2.llm_extractions WHERE status = 'pending') AS pending_extractions`,
+      sql`SELECT id, source_name, source_ref, raw_snippet, extracted_json, model_id,
+                 confidence_score, safety_sensitive, status, reviewed_by, reviewed_at, created_at
+          FROM carzbot_v2.llm_extractions
+          ORDER BY CASE status WHEN 'pending' THEN 0 ELSE 1 END, created_at DESC
+          LIMIT 50`,
+      sql`SELECT o.id, o.part_group_id, o.override_type, o.payload, o.reason, o.author_email, o.active, o.created_at,
+                 pg.name_ar, pg.name_en
+          FROM carzbot_v2.curated_overrides o
+          LEFT JOIN carzbot_v2.part_groups pg ON pg.id = o.part_group_id
+          ORDER BY o.created_at DESC
+          LIMIT 50`,
+      typesenseHealth(),
+    ]);
+
+    return NextResponse.json(
+      {
+        stats: counts[0] ?? {},
+        typesense: ts,
+        extractions,
+        overrides,
+      },
+      { headers: { 'Cache-Control': 'no-store' } },
+    );
+  } catch (e) {
+    console.error('Admin review GET failed', e instanceof Error ? e.message : 'unknown');
+    return NextResponse.json({ error: 'تعذر تحميل بيانات المراجعة' }, { status: 503 });
+  }
+}
+
+export async function POST(request: Request) {
+  if (!isSameOrigin(request) || !request.headers.get('content-type')?.startsWith('application/json')) {
+    return new NextResponse(null, { status: 403 });
+  }
+  const session = await requireStaff();
+  if (!session) return new NextResponse(null, { status: 403 });
+
+  const parsed = actionSchema.safeParse(await boundedJson(request));
+  if (!parsed.success) {
+    return NextResponse.json({ error: 'بيانات غير صالحة' }, { status: 400 });
+  }
+
+  const sql = getV2Sql();
+  if (!sql) {
+    return NextResponse.json({ error: 'V2 database not configured' }, { status: 503 });
+  }
+
+  const reviewer = session.user.email || session.user.name || 'admin';
+  const d = parsed.data;
+
+  try {
+    if (d.action === 'reject_extraction') {
+      await sql`
+        UPDATE carzbot_v2.llm_extractions
+        SET status = 'rejected', reviewed_by = ${reviewer}, reviewed_at = now()
+        WHERE id = ${d.id}
+      `;
+      return NextResponse.json({ ok: true });
+    }
+
+    if (d.action === 'approve_extraction') {
+      const rows = await sql`
+        SELECT id, source_ref, extracted_json, safety_sensitive
+        FROM carzbot_v2.llm_extractions
+        WHERE id = ${d.id}
+      `;
+      const rec = rows[0] as
+        | { id: number; source_ref: string; extracted_json: Record<string, unknown>; safety_sensitive: boolean }
+        | undefined;
+      if (!rec) return NextResponse.json({ error: 'السجل غير موجود' }, { status: 404 });
+
+      const ext = rec.extracted_json ?? {};
+      const cat = String(ext.part_category || 'engine_assembly');
+      const targetVeh = String(ext.target_vehicle || 'VGV U70 Pro');
+      const donorBrand = d.donorBrand || String(ext.replacement_brand || '').trim();
+      const donorModel = d.donorModel || String(ext.replacement_model || '').trim();
+      const partNo = d.partNumber || String(ext.part_number || '').trim();
+      const nameAr = d.nameAr || String(ext.summary_ar || `بديل معتمد (${targetVeh})`).slice(0, 180);
+      const pgId = `llm:approved-${rec.id}`;
+
+      await sql`
+        INSERT INTO carzbot_v2.part_groups
+          (id, family_slug, system_slug, category, photo_category, name_en, name_ar,
+           specs, warnings, safety_sensitive, best_tier, source_kind, updated_at)
+        VALUES
+          (${pgId}, 'vgv', 'engine', ${cat}, ${cat},
+           ${`Verified Community Replacement — ${targetVeh}`}, ${nameAr},
+           ${`Human-approved from AI extraction #${rec.id} (${rec.source_ref})`},
+           ${rec.safety_sensitive ? 'قطعة أمان: يرجى المطابقة مع الفني قبل التركيب.' : ''},
+           ${Boolean(rec.safety_sensitive)}, 'shared_oe_cross_ref', 'llm_approved', now())
+        ON CONFLICT (id) DO UPDATE SET
+          name_ar = EXCLUDED.name_ar,
+          updated_at = now()
+      `;
+
+      if (partNo) {
+        const norm = partNo.toUpperCase().replace(/[^A-Z0-9]/g, '');
+        if (norm) {
+          await sql`
+            INSERT INTO carzbot_v2.part_numbers
+              (part_group_id, brand, mpn, mpn_norm, kind, confidence_tier, brand_rank, notes)
+            VALUES (${pgId}, ${donorBrand || 'Verified'}, ${partNo}, ${norm}, 'aftermarket', 'shared_oe_cross_ref', 85, 'Admin approved from AI extraction')
+            ON CONFLICT (part_group_id, brand, mpn_norm, kind) DO NOTHING
+          `;
+        }
+      }
+
+      if (donorBrand) {
+        await sql`
+          INSERT INTO carzbot_v2.vehicle_fitments
+            (part_group_id, brand_en, model_en, years_label, region, shared_number,
+             confidence_tier, is_egypt_market, fitment_role, egypt_rank_score, notes)
+          VALUES (${pgId}, ${donorBrand}, ${donorModel || 'Shared Fitment'}, '2020–2026', 'Japanese_Korean',
+                  ${partNo}, 'shared_oe_cross_ref', TRUE, 'donor', 90, 'Admin approved from AI extraction')
+          ON CONFLICT (part_group_id, brand_en, model_en, years_label, fitment_role) DO NOTHING
+        `;
+      }
+
+      await sql`
+        UPDATE carzbot_v2.llm_extractions
+        SET status = 'approved', reviewed_by = ${reviewer}, reviewed_at = now()
+        WHERE id = ${d.id}
+      `;
+      return NextResponse.json({ ok: true, promotedPartId: pgId });
+    }
+
+    if (d.action === 'create_override') {
+      const payload = d.overrideType === 'edit_arabic' && d.nameAr ? { name_ar: d.nameAr } : {};
+      await sql`
+        INSERT INTO carzbot_v2.curated_overrides
+          (part_group_id, override_type, payload, reason, author_email, active)
+        VALUES (${d.partGroupId}, ${d.overrideType}, ${JSON.stringify(payload)}::jsonb, ${d.reason ?? ''}, ${reviewer}, TRUE)
+      `;
+      return NextResponse.json({ ok: true });
+    }
+
+    if (d.action === 'toggle_override') {
+      await sql`
+        UPDATE carzbot_v2.curated_overrides
+        SET active = ${d.active}
+        WHERE id = ${d.id}
+      `;
+      return NextResponse.json({ ok: true });
+    }
+
+    return NextResponse.json({ error: 'Unknown action' }, { status: 400 });
+  } catch (e) {
+    console.error('Admin review POST failed', e instanceof Error ? e.message : 'unknown');
+    return NextResponse.json({ error: 'تعذر حفظ التعديل' }, { status: 500 });
+  }
+}

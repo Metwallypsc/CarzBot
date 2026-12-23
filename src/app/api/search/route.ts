@@ -9,6 +9,7 @@ import { restoreSearch } from "@/lib/search/restore";
 import { smartSearch } from "@/lib/search/smart-search";
 import { GUEST_COOKIE, guestIdFromCookie, isSameOrigin, requestProtocol, signGuest } from "@/lib/guest-session";
 import { recordLocalGuestSearch, reserveRate, searchGate } from "@/lib/rate-limit";
+import { redactVinPii } from "@/lib/privacy";
 
 const body = z.object({ requestId: z.string().uuid().optional(), q: z.string().trim().min(1).max(500), modelId: z.number().int().positive().max(2147483647).optional() });
 const busy = () => NextResponse.json({ error: "حاول البحث مرة أخرى بعد قليل" }, { status: 429 });
@@ -76,12 +77,13 @@ export async function POST(request: Request) {
       }
       return NextResponse.json({ hits, intent, externalEvidence, community, familyParts, ownerReports, evMatches, remaining }, { headers: { "Cache-Control": "no-store" } });
     }
+    const safeQueryLog = redactVinPii(q);
     if (guestId && useful) {
       const rows = await sqlClient`WITH reserved AS (
         INSERT INTO guest_search_sessions(id,searches) VALUES (${guestId},1)
         ON CONFLICT(id) DO UPDATE SET searches=guest_search_sessions.searches+1 WHERE guest_search_sessions.searches<3 RETURNING id,searches
       ), recorded AS (
-        INSERT INTO search_events(id,guest_id,query,model_id,status,result_ids) SELECT ${id},id,${q},${modelId},'answered',${JSON.stringify(resultIds)}::jsonb FROM reserved RETURNING id
+        INSERT INTO search_events(id,guest_id,query,model_id,status,result_ids) SELECT ${id},id,${safeQueryLog},${modelId},'answered',${JSON.stringify(resultIds)}::jsonb FROM reserved RETURNING id
       ) SELECT searches FROM reserved CROSS JOIN recorded`;
       if (!rows.length) return (await replay?.()) ?? needLogin();
       remaining = 3 - Number(rows[0].searches);
@@ -91,11 +93,11 @@ export async function POST(request: Request) {
         ON CONFLICT(id) DO UPDATE SET searches=guest_search_sessions.searches RETURNING id,searches
       ), event AS (
         INSERT INTO search_events(id,guest_id,query,model_id,status,result_ids)
-        SELECT ${id},id,${q},${modelId},'no_results','[]'::jsonb FROM session RETURNING id
+        SELECT ${id},id,${safeQueryLog},${modelId},'no_results','[]'::jsonb FROM session RETURNING id
       ) SELECT searches FROM session CROSS JOIN event`;
       remaining=3-Number(record.searches);
     } else {
-      await sqlClient`INSERT INTO search_events(id,user_id,query,model_id,status,result_ids) VALUES (${id},${userId},${q},${modelId},${useful ? "answered" : "no_results"},${JSON.stringify(resultIds)}::jsonb)`;
+      await sqlClient`INSERT INTO search_events(id,user_id,query,model_id,status,result_ids) VALUES (${id},${userId},${safeQueryLog},${modelId},${useful ? "answered" : "no_results"},${JSON.stringify(resultIds)}::jsonb)`;
     }
     // eventId is returned only for a recorded, answered search so feedback can reference it.
     return NextResponse.json({ hits, intent, externalEvidence, community, familyParts, ownerReports, evMatches, remaining, ...(useful ? { eventId: id } : {}) }, { headers: {

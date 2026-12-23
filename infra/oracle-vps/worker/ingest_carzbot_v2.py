@@ -1,0 +1,1056 @@
+"""
+CarzBot 2.0 Medallion Pipeline (Prefect 3 Flow running on Oracle VPS).
+Flow: AWS S3 Bronze -> Egypt-Only Gatekeeper -> Neon Postgres (carzbot_v2) -> Typesense 27.1 (carzbot_parts_live)
+      + AWS Bedrock (amazon.nova-lite-v1:0) Egyptian Automotive Slang Extractor -> carzbot_v2.llm_extractions.
+Supports human curated_overrides (pin_top, suppress, edit_arabic) that survive every nightly run.
+"""
+import gzip
+import hashlib
+import json
+import os
+import re
+import sqlite3
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+import boto3
+import httpx
+import psycopg
+from prefect import flow, get_run_logger, task
+
+CACHE_DIR = Path("/cache/bronze")
+CACHE_DIR.mkdir(parents=True, exist_ok=True)
+
+FAMILY_SLUGS = [
+    "hyundai-kia",
+    "chery-jetour",
+    "geely",
+    "toyota-lexus",
+    "vag",
+    "nissan-renault",
+    "mg-saic",
+    "vgv",
+]
+
+# Top Egypt market vehicle popularity boost (0-100)
+EGYPT_MODEL_POPULARITY: list[tuple[str, int]] = [
+    ("elantra", 99), ("sunny", 99), ("corolla", 99), ("cerato", 98), ("tucson", 98),
+    ("sportage", 98), ("accent", 97), ("verna", 96), ("arrizo 5", 96), ("tiggo 7", 96),
+    ("tiggo 3", 95), ("tiggo 4", 94), ("tiggo 8", 94), ("mg 5", 96), ("mg zs", 96),
+    ("mg hs", 94), ("mg 6", 93), ("rx5", 93), ("octavia", 96), ("passat", 92),
+    ("golf", 92), ("tiguan", 92), ("jetta", 91), ("ibiza", 92), ("leon", 91),
+    ("qashqai", 95), ("sentra", 94), ("juke", 90), ("logan", 94), ("sandero", 93),
+    ("duster", 93), ("megane", 91), ("emgrand", 93), ("coolray", 94), ("gx3", 92),
+    ("x70", 95), ("dashing", 95), ("u70 pro", 96), ("u75 plus", 96), ("u70", 94),
+    ("vx7", 90), ("bolden", 88), ("yaris", 93), ("camry", 91), ("rav4", 90),
+    ("fortuner", 92), ("hilux", 92), ("chr", 89), ("c-hr", 89), ("rio", 93),
+    ("picanto", 93), ("ceed", 90), ("seltos", 91), ("xceed", 90), ("ix35", 95),
+    ("i10", 93), ("i20", 91), ("i30", 91), ("creta", 92), ("bayon", 89),
+    ("a3", 90), ("a4", 89), ("q3", 89), ("q5", 89), ("kodiaq", 92), ("karoq", 90),
+    ("superb", 90), ("rapid", 90), ("fabia", 89), ("ateca", 89), ("arona", 89),
+    ("tarraco", 88), ("formentor", 88), ("a516", 90), ("a113", 88), ("envy", 91),
+    ("omoda", 90), ("exeed", 88), ("monjaro", 88), ("starray", 88), ("okavango", 88),
+]
+
+# Arabic brand & model search aliases for fast, exact Egyptian Arabic matching in Typesense
+ARABIC_BRAND_ALIASES: dict[str, list[str]] = {
+    "hyundai": ["هيونداي", "هونداي"],
+    "kia": ["كيا"],
+    "toyota": ["تويوتا"],
+    "lexus": ["لكزس"],
+    "nissan": ["نيسان"],
+    "renault": ["رينو"],
+    "chery": ["شيري", "شيرى"],
+    "speranza": ["اسبرانزا", "سبيرانزا"],
+    "jetour": ["جيتور"],
+    "omoda": ["اومودا"],
+    "exeed": ["اكسيد"],
+    "geely": ["جيلي", "جيلى"],
+    "mg": ["ام جي", "إم جي", "MG"],
+    "vgv": ["في جي في", "فى جى فى", "VGV", "سينوتراك"],
+    "sinotruk": ["سينوتراك", "في جي في"],
+    "volkswagen": ["فولكس", "فولكس فاجن", "VW"],
+    "vw": ["فولكس", "فولكس فاجن"],
+    "skoda": ["سكودا"],
+    "seat": ["سيات"],
+    "audi": ["اودي", "أودي"],
+    "cupra": ["كوبرا"],
+    "mitsubishi": ["ميتسوبيشي"],
+    "chevrolet": ["شيفروليه"],
+    "suzuki": ["سوزوكي"],
+    "byd": ["بي واي دي"],
+    "changan": ["شانجان"],
+    "haval": ["هافال"],
+}
+
+ARABIC_MODEL_ALIASES: list[tuple[str, list[str]]] = [
+    ("elantra", ["النترا", "إلنترا"]),
+    ("tucson", ["توسان"]),
+    ("accent", ["اكسنت", "أكسنت"]),
+    ("verna", ["فيرنا"]),
+    ("ix35", ["اي اكس 35"]),
+    ("cerato", ["سيراتو", "سراتو"]),
+    ("sportage", ["سبورتاج"]),
+    ("rio", ["ريو"]),
+    ("picanto", ["بيكانتو"]),
+    ("corolla", ["كورولا", "كرولا"]),
+    ("yaris", ["يارس", "ياريس"]),
+    ("camry", ["كامري"]),
+    ("fortuner", ["فورتشنر"]),
+    ("hilux", ["هايلكس"]),
+    ("rav4", ["راف 4"]),
+    ("sunny", ["صني", "صنى"]),
+    ("qashqai", ["قشقاي", "قشقاى"]),
+    ("sentra", ["سنترا"]),
+    ("juke", ["جوك"]),
+    ("logan", ["لوجان"]),
+    ("sandero", ["سانديرو"]),
+    ("duster", ["داستر"]),
+    ("megane", ["ميجان"]),
+    ("arrizo", ["اريزو", "أريزو"]),
+    ("tiggo", ["تيجو", "تيغو"]),
+    ("dashing", ["داشينج", "داشنج"]),
+    ("x70", ["اكس 70", "X70"]),
+    ("emgrand", ["امجراند", "إمجراند"]),
+    ("coolray", ["كولراي", "كول راي"]),
+    ("gx3", ["جي اكس 3"]),
+    ("octavia", ["اوكتافيا", "أوكتافيا"]),
+    ("golf", ["جولف"]),
+    ("passat", ["باسات"]),
+    ("tiguan", ["تيجوان"]),
+    ("jetta", ["جيتا"]),
+    ("ibiza", ["ابيزا", "إبيزا"]),
+    ("leon", ["ليون"]),
+    ("kodiaq", ["كودياك"]),
+    ("superb", ["سوبيرب"]),
+    ("u70", ["يو 70", "U70"]),
+    ("u75", ["يو 75", "U75"]),
+    ("vx7", ["في اكس 7", "VX7"]),
+    ("zs", ["زد اس", "ZS"]),
+    ("hs", ["اتش اس", "HS"]),
+    ("rx5", ["ار اكس 5", "RX5"]),
+    ("mg 5", ["ام جي 5", "MG5"]),
+    ("mg 6", ["ام جي 6", "MG6"]),
+]
+
+EGYPT_BRAND_SCORE: dict[str, int] = {
+    "hyundai": 96, "kia": 95, "toyota": 96, "nissan": 95, "chery": 94,
+    "mg": 94, "vgv": 95, "jetour": 93, "skoda": 92, "volkswagen": 92,
+    "vw": 92, "renault": 92, "geely": 91, "seat": 89, "audi": 88,
+    "speranza": 89, "mitsubishi": 92, "chevrolet": 91, "suzuki": 91,
+    "honda": 88, "peugeot": 89, "opel": 88, "fiat": 89, "byd": 91,
+    "changan": 89, "haval": 89, "baic": 86, "omoda": 88, "exeed": 86,
+    "cupra": 86, "lexus": 85, "genesis": 84, "sinotruk": 90,
+}
+
+BRAND_TO_FAMILY: dict[str, str] = {
+    "vgv": "vgv", "sinotruk": "vgv",
+    "hyundai": "hyundai-kia", "kia": "hyundai-kia", "genesis": "hyundai-kia",
+    "chery": "chery-jetour", "speranza": "chery-jetour", "jetour": "chery-jetour",
+    "omoda": "chery-jetour", "exeed": "chery-jetour",
+    "geely": "geely",
+    "toyota": "toyota-lexus", "lexus": "toyota-lexus",
+    "volkswagen": "vag", "vw": "vag", "skoda": "vag", "seat": "vag", "audi": "vag", "cupra": "vag",
+    "nissan": "nissan-renault", "renault": "nissan-renault", "dacia": "nissan-renault", "infiniti": "nissan-renault",
+    "mg": "mg-saic", "roewe": "mg-saic", "maxus": "mg-saic",
+}
+
+KNOWN_AFTERMARKET_BRANDS: list[tuple[str, str, str, int]] = [
+    ("mann-filter", "MANN-FILTER", "مان ألماني", 98),
+    ("mann ", "MANN-FILTER", "مان ألماني", 98),
+    ("bosch", "BOSCH", "بوش ألماني", 97),
+    ("ngk", "NGK", "إن جي كيه ياباني", 96),
+    ("denso", "DENSO", "دينسو ياباني", 96),
+    ("mahle", "MAHLE", "ماهلي ألماني", 96),
+    ("knecht", "KNECHT", "كنيشت ألماني", 95),
+    ("brembo", "Brembo", "بريمبو إيطالي", 95),
+    ("kyb", "KYB", "كايابا ياباني", 95),
+    ("trw", "TRW", "تي آر دبليو", 94),
+    ("sangsin", "Sangsin Hi-Q", "سانجسين كوري", 94),
+    ("hi-q", "Sangsin Hi-Q", "سانجسين كوري", 94),
+    ("skf", "SKF", "إس كيه إف", 93),
+    ("gates", "Gates", "جيتس", 93),
+    ("valeo", "Valeo", "فاليو", 93),
+    ("filtron", "FILTRON", "فلترون", 91),
+    ("wix", "WIX", "ويكس", 91),
+    ("hengst", "Hengst", "هينجست", 91),
+    ("purflux", "Purflux", "بيرفلكس", 90),
+    ("sachs", "SACHS", "زاكس", 92),
+    ("osram", "OSRAM", "أوسرام", 91),
+    ("philips", "Philips", "فيليبس", 91),
+    ("varta", "VARTA", "فارتا", 91),
+    ("sakura", "Sakura", "ساكورا", 88),
+    ("masuma", "Masuma", "ماسوما", 86),
+]
+
+SAFETY_CATEGORIES = {
+    "brake_pad", "brake_disc", "brake_caliper", "shock_absorber", "coil_spring",
+    "control_arm", "wheel_bearing", "steering_rack", "tie_rod", "cv_joint",
+    "stabilizer_link", "abs_sensor",
+}
+
+EGYPTIAN_SLANG_GLOSSARY = """
+Egyptian Automotive Slang Glossary:
+- لفة / مع اللفة = when turning / steering lock
+- خشخشة / طقطقة = grinding / rattling / clicking noise
+- كبالن / كوبلن = CV joint / axle shaft (cv_joint)
+- بطاحات = strut mounts / shock top mounts (shock_absorber)
+- تيش / تيش ميزان = sway bar / stabilizer link (stabilizer_link)
+- مقصات / جلب مقصات = lower control arms / bushings (control_arm)
+- تيل / تيل فرامل = brake pads (brake_pad)
+- طنابير = brake discs / rotors (brake_disc)
+- مساعدين = shock absorbers / struts (shock_absorber)
+- يايات / سوست = coil springs (coil_spring)
+- بوجيهات = spark plugs (spark_plug)
+- موبينة / مباين = ignition coil (ignition_coil)
+- سير كاتينة / جنزير = timing belt / timing chain (timing_chain)
+- سير مجموعة / سير دينامو = serpentine / drive belt (drive_belt)
+- دينامو = alternator (alternator)
+- مارش = starter motor (starter_motor)
+- طرمبة بنزين = fuel pump (fuel_pump)
+- طرمبة مية = water pump (water_pump)
+- رولمان بلي / بلي عجل = wheel bearing (wheel_bearing)
+- فلتر زيت = oil filter (oil_filter)
+- فلتر هواء = air filter (air_filter)
+- فلتر تكييف / كابينة = cabin filter (cabin_filter)
+- فلتر بنزين = fuel filter (fuel_filter)
+"""
+
+AR_CAT_LABELS: dict[str, str] = {
+    "oil_filter": "فلتر زيت",
+    "air_filter": "فلتر هواء",
+    "cabin_filter": "فلتر تكييف",
+    "fuel_filter": "فلتر بنزين",
+    "spark_plug": "بوجيهات",
+    "ignition_coil": "موبينة إشعال",
+    "brake_pad": "تيل فرامل",
+    "brake_disc": "طنابير فرامل",
+    "shock_absorber": "مساعدين",
+    "coil_spring": "يايات (سوست)",
+    "stabilizer_link": "تيش ميزان",
+    "control_arm": "مقصات",
+    "wheel_bearing": "بلي عجل",
+    "alternator": "دينامو",
+    "starter_motor": "مارش",
+    "ac_compressor": "كمبريسور تكييف",
+    "condenser": "سربنتينة تكييف",
+    "radiator": "ردياتير",
+    "water_pump": "طرمبة مية",
+    "thermostat": "ثرموستات",
+    "oxygen_sensor": "حساس شكمان",
+    "fuel_pump": "طرمبة بنزين",
+    "wiper": "مساحات زجاج",
+    "headlamp_bulb": "لمبة فانوس",
+    "clutch_kit": "طقم دبرياج",
+    "cv_joint": "كوبلن",
+    "drive_belt": "سير مجموعة",
+    "turbocharger": "تيربو",
+    "engine_assembly": "قطعة موتور أصلية",
+}
+
+
+def norm_mpn(raw: str) -> str:
+    return re.sub(r"[^A-Z0-9]", "", (raw or "").upper())
+
+
+def parse_years(text: str) -> tuple[int | None, int | None]:
+    nums = [int(x) for x in re.findall(r"(?:19|20)\d{2}", text or "")]
+    if not nums:
+        return None, None
+    y1 = min(nums)
+    y2 = 2027 if re.search(r"present|\+|9999", text or "", re.I) else max(nums)
+    return y1, y2
+
+
+def model_popularity(brand: str, model: str) -> int:
+    m_low = (model or "").lower()
+    for token, score in EGYPT_MODEL_POPULARITY:
+        if token in m_low:
+            return score
+    b_low = (brand or "").lower().strip()
+    return EGYPT_BRAND_SCORE.get(b_low, 45)
+
+
+def part_brand_rank(brand: str, kind: str) -> int:
+    b_low = (brand or "").lower()
+    for needle, _label, _ar, sc in KNOWN_AFTERMARKET_BRANDS:
+        if needle.strip() in b_low:
+            return sc
+    return 88 if kind == "oem" else 65
+
+
+def detect_catalog_product_brand(prod: str) -> tuple[str, str, str, str, int]:
+    """Return (prefix, brand_en, brand_ar, mpn, rank) from a registry product string."""
+    p = (prod or "").strip()
+    p_low = p.lower()
+    for needle, brand_en, brand_ar, rank in KNOWN_AFTERMARKET_BRANDS:
+        if needle in p_low:
+            prefix = re.sub(r"[^a-z]", "", brand_en.lower().split()[0]) or "cat"
+            # Strip brand prefix + trailing category words to extract clean MPN
+            rest = re.sub(rf"^{re.escape(brand_en)}\s*", "", p, flags=re.I)
+            rest = re.sub(r"\b(Oil|Air|Cabin|Fuel|Spark|Ignition|Brake|Filter|Plug|Pad|Disc|Shock|Absorber|Coil|Wiper|Kit|Element|Spin-on)\b.*$", "", rest, flags=re.I).strip()
+            mpn = rest[:28].strip(" -—:") if rest else p[:28]
+            return prefix, brand_en, brand_ar, mpn, rank
+    return "cat", "Aftermarket", "بديل معتمد", p[:28], 75
+
+
+def infer_category(text: str) -> tuple[str, str]:
+    t = (text or "").lower()
+    # NGK / DENSO spark plug code heuristic
+    if re.search(r"\b(?:bkr\d|lzkr\d|lkr\d|ilzkr|ik\d{2}|kh\d{2}|k16|k20|fr7|zfr\d)\b", t):
+        return ("ignition", "spark_plug")
+    rules = [
+        ("oil filter", ("filters", "oil_filter")),
+        ("air filter", ("filters", "air_filter")),
+        ("cabin", ("filters", "cabin_filter")),
+        ("pollen", ("filters", "cabin_filter")),
+        ("fuel filter", ("filters", "fuel_filter")),
+        ("spark plug", ("ignition", "spark_plug")),
+        ("glow plug", ("ignition", "spark_plug")),
+        ("ignition coil", ("ignition", "ignition_coil")),
+        ("brake pad", ("brakes", "brake_pad")),
+        ("brake lining", ("brakes", "brake_pad")),
+        ("brake disc", ("brakes", "brake_disc")),
+        ("brake rotor", ("brakes", "brake_disc")),
+        ("shock", ("suspension_steering", "shock_absorber")),
+        ("strut", ("suspension_steering", "shock_absorber")),
+        ("coil spring", ("suspension_steering", "coil_spring")),
+        ("stabilizer", ("suspension_steering", "stabilizer_link")),
+        ("control arm", ("suspension_steering", "control_arm")),
+        ("bearing", ("suspension_steering", "wheel_bearing")),
+        ("alternator", ("electrical", "alternator")),
+        ("starter", ("electrical", "starter_motor")),
+        ("compressor", ("cooling_ac", "ac_compressor")),
+        ("condenser", ("cooling_ac", "condenser")),
+        ("radiator", ("cooling_ac", "radiator")),
+        ("water pump", ("cooling_ac", "water_pump")),
+        ("thermostat", ("cooling_ac", "thermostat")),
+        ("lambda", ("fuel_exhaust", "oxygen_sensor")),
+        ("oxygen", ("fuel_exhaust", "oxygen_sensor")),
+        ("fuel pump", ("fuel_exhaust", "fuel_pump")),
+        ("wiper", ("wipers_lighting", "wiper")),
+        ("headlamp", ("wipers_lighting", "headlamp_bulb")),
+        ("clutch", ("drivetrain", "clutch_kit")),
+        ("drive shaft", ("drivetrain", "cv_joint")),
+        ("belt", ("engine", "drive_belt")),
+        ("turbo", ("engine", "turbocharger")),
+    ]
+    for needle, pair in rules:
+        if needle in t:
+            return pair
+    return ("engine", "engine_assembly")
+
+
+def build_arabic_vehicle_aliases(vehicles_en: list[str], brands_en: list[str]) -> list[str]:
+    out: set[str] = set()
+    for b in brands_en:
+        for ar in ARABIC_BRAND_ALIASES.get(b.lower().strip(), []):
+            out.add(ar)
+    for v in vehicles_en:
+        v_low = v.lower()
+        for tok, ars in ARABIC_MODEL_ALIASES:
+            if tok in v_low:
+                for ar in ars:
+                    out.add(ar)
+        # Emit combined "brand_ar model_ar" pairs for high-precision Arabic queries
+        parts = v_low.split()
+        b_ars = ARABIC_BRAND_ALIASES.get(parts[0], []) if parts else []
+        for tok, m_ars in ARABIC_MODEL_ALIASES:
+            if tok in v_low and b_ars:
+                out.add(f"{b_ars[0]} {m_ars[0]}")
+    return sorted(out)[:45]
+
+
+@task(name="download-s3-bronze", retries=2)
+def download_s3_bronze() -> dict[str, Path]:
+    logger = get_run_logger()
+    bucket = os.environ["S3_BRONZE_BUCKET"]
+    s3 = boto3.client("s3", region_name=os.environ.get("AWS_REGION", "us-east-1"))
+
+    keys = [f"raw/master_families/{slug}.json" for slug in FAMILY_SLUGS] + [
+        "raw/master_families/vgv-official-index.json",
+        "raw/master_families/vgv-owner-reports.json",
+        "raw/registries/final_verified_registry.json.gz",
+        "raw/sqlite/denso_parts.sqlite",
+        "raw/sqlite/kyb_shock.sqlite",
+    ]
+    paths: dict[str, Path] = {}
+    for key in keys:
+        local = CACHE_DIR / key.replace("/", "__")
+        s3.download_file(bucket, key, str(local))
+        paths[key] = local
+    logger.info("Downloaded %d Bronze artifacts from s3://%s", len(paths), bucket)
+    return paths
+
+
+@task(name="load-egypt-master-families")
+def load_egypt_master_families(paths: dict[str, Path]) -> dict[str, Any]:
+    logger = get_run_logger()
+    vehicle_rows = []
+    part_group_rows = []
+    part_number_rows = []
+    fitment_rows = []
+    egypt_model_tokens: set[tuple[str, str]] = set()
+    vehicle_id_by_slug: dict[str, str] = {}
+
+    for slug in FAMILY_SLUGS:
+        fam = json.loads(paths[f"raw/master_families/{slug}.json"].read_text(encoding="utf-8"))
+        fam_brand = fam["family"].get("brand", slug.upper())
+
+        for m in fam.get("models", []):
+            brand_en = m.get("brand") or fam_brand
+            model_en = m["name"]
+            m_slug = m["slug"]
+            vid = f"{slug}:{m_slug}"
+            vehicle_id_by_slug[m_slug] = vid
+            y1, y2 = parse_years(m.get("years", ""))
+            pop = model_popularity(brand_en, model_en)
+            powertrain = "ev" if "ev" in m_slug.lower() else ("hybrid" if "hybrid" in model_en.lower() else "ice")
+            photo = (m.get("photo") or {}).get("src", "") if isinstance(m.get("photo"), dict) else ""
+            engines = [str(e) for e in (m.get("engines") or []) if e]
+            vehicle_rows.append((
+                vid, slug, brand_en, m.get("brandAr", ""), model_en, m.get("nameAr", ""),
+                m_slug, "", m.get("years", ""), y1, y2, engines, powertrain, pop, photo, True,
+            ))
+            clean_m = re.sub(r"^(?:Sinotruk|Volkswagen|VW|Skoda|SEAT|Audi|CUPRA|Hyundai|Kia|Genesis|Chery|Speranza|Jetour|OMODA|EXEED|Geely|Toyota|Lexus|Nissan|Renault|MG|VGV)\s+", "", model_en, flags=re.I)
+            clean_m = re.sub(r"\([^)]*\)", "", clean_m).strip().lower()
+            first_tok = clean_m.split()[0] if clean_m else ""
+            b_norm = "volkswagen" if brand_en.lower().strip() == "vw" else brand_en.lower().strip()
+            if len(first_tok) >= 2:
+                egypt_model_tokens.add((b_norm, first_tok))
+
+        for p in fam.get("parts", []):
+            pid = p["id"]
+            cat = p.get("category", "engine_assembly")
+            part_group_rows.append((
+                pid, slug, p.get("system", "engine"), cat,
+                p.get("photoCategory") or cat, p.get("nameEn", ""), p.get("nameAr", ""),
+                p.get("position", ""), p.get("specs", ""), p.get("warnings", ""),
+                bool(p.get("safetySensitive") or cat in SAFETY_CATEGORIES),
+                p.get("bestTier", "shared_oe_cross_ref"), "master_family",
+            ))
+
+            for oem in p.get("oemNumbers", []):
+                mn = norm_mpn(oem)
+                if mn:
+                    part_number_rows.append((
+                        pid, fam_brand, oem, mn, "oem", p.get("bestTier", "vgv_regional_oem"),
+                        95, "", "OEM factory reference",
+                    ))
+            for rep in p.get("replacements", []):
+                mn = norm_mpn(rep.get("mpn", ""))
+                if mn:
+                    rb = rep.get("brand", "Aftermarket")
+                    part_number_rows.append((
+                        pid, rb, rep.get("mpn", ""), mn, "aftermarket",
+                        rep.get("tier", "manufacturer_catalog"),
+                        part_brand_rank(rb, "aftermarket"),
+                        rep.get("sourceUrl", ""), rep.get("notes", ""),
+                    ))
+
+            for m_slug in p.get("vgvModels", []):
+                vid = vehicle_id_by_slug.get(m_slug)
+                m_obj = next((x for x in fam.get("models", []) if x["slug"] == m_slug), None)
+                b_en = (m_obj.get("brand") if m_obj else None) or fam_brand
+                m_en = m_obj["name"] if m_obj else m_slug
+                yrs = m_obj.get("years", "") if m_obj else ""
+                y1, y2 = parse_years(yrs)
+                fitment_rows.append((
+                    pid, vid, b_en, m_en, yrs, y1, y2,
+                    " / ".join(p.get("engineCodes") or []),
+                    "Chinese" if slug in ("vgv", "chery-jetour", "geely", "mg-saic") else ("European" if slug == "vag" else "Japanese_Korean"),
+                    (p.get("oemNumbers") or [""])[0], p.get("bestTier", "vgv_regional_oem"),
+                    True, "native", model_popularity(b_en, m_en), "", "Native Egypt family vehicle",
+                ))
+
+            for d in p.get("donors", []):
+                db = d.get("brand", "")
+                dm = d.get("model", "")
+                yrs = d.get("years", "")
+                y1, y2 = parse_years(yrs)
+                is_eg = db.lower().strip() in EGYPT_BRAND_SCORE
+                score = model_popularity(db, dm) if is_eg else 35
+                fitment_rows.append((
+                    pid, None, db, dm, yrs, y1, y2, d.get("engine", ""),
+                    d.get("region", "Japanese_Korean"), d.get("sharedNumber", ""),
+                    d.get("tier", "shared_oe_cross_ref"), is_eg, "donor", score,
+                    d.get("sourceUrl", ""), d.get("notes", ""),
+                ))
+
+    # Load all 2,310 official VGV factory OEM index entries
+    vgv_idx = json.loads(paths["raw/master_families/vgv-official-index.json"].read_text(encoding="utf-8"))
+    for entry in vgv_idx:
+        k = entry["k"]
+        pn = entry["pn"]
+        name_en = entry.get("nameEn") or f"VGV Genuine Part {pn}"
+        block = entry.get("block") or ""
+        sys_slug, cat = infer_category(f"{name_en} {block}")
+        ar_cat = AR_CAT_LABELS.get(cat, "قطعة VGV أصلية")
+        pid = f"vgv:catalog-{k}"
+        part_group_rows.append((
+            pid, "vgv", sys_slug, cat, cat, name_en, f"{ar_cat} — {name_en} ({pn})",
+            block, f"Official VGV Factory Catalog · Diagram: {block}", "",
+            cat in SAFETY_CATEGORIES, "vgv_regional_oem", "vgv_factory",
+        ))
+        part_number_rows.append((
+            pid, "VGV / Sinotruk Genuine", pn, k, "oem", "vgv_regional_oem", 94,
+            "https://vgvmotor.ru/parts/catalog/", "Official VGV U70 PRO / U75 PLUS Factory Catalog",
+        ))
+        for ms in entry.get("models", []):
+            vid = vehicle_id_by_slug.get(ms)
+            lbl = "VGV U70 Pro" if ms == "u70-pro" else ("VGV U75 Plus" if ms == "u75-plus" else ms)
+            fitment_rows.append((
+                pid, vid, "VGV", lbl, "2021–2026", 2021, 2026, "", "Chinese",
+                pn, "vgv_regional_oem", True, "native", 96,
+                "https://vgvmotor.ru/parts/catalog/", "Official VGV Factory Part",
+            ))
+
+    with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
+        with conn.cursor() as cur:
+            cur.executemany(
+                """
+                INSERT INTO carzbot_v2.egypt_vehicles
+                  (id, family_slug, brand_en, brand_ar, model_en, model_ar, model_slug,
+                   generation_code, years_label, year_from, year_to, engine_codes,
+                   powertrain, egypt_popularity, photo_url, active, updated_at)
+                VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s, now())
+                ON CONFLICT (id) DO UPDATE SET
+                  egypt_popularity = EXCLUDED.egypt_popularity,
+                  photo_url = EXCLUDED.photo_url,
+                  years_label = EXCLUDED.years_label,
+                  updated_at = now()
+                """,
+                vehicle_rows,
+            )
+            cur.executemany(
+                """
+                INSERT INTO carzbot_v2.part_groups
+                  (id, family_slug, system_slug, category, photo_category, name_en, name_ar,
+                   position, specs, warnings, safety_sensitive, best_tier, source_kind, updated_at)
+                VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s, now())
+                ON CONFLICT (id) DO UPDATE SET
+                  name_en = EXCLUDED.name_en,
+                  name_ar = EXCLUDED.name_ar,
+                  specs = EXCLUDED.specs,
+                  warnings = EXCLUDED.warnings,
+                  updated_at = now()
+                """,
+                part_group_rows,
+            )
+            cur.executemany(
+                """
+                INSERT INTO carzbot_v2.part_numbers
+                  (part_group_id, brand, mpn, mpn_norm, kind, confidence_tier, brand_rank, source_url, notes)
+                VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s)
+                ON CONFLICT (part_group_id, brand, mpn_norm, kind) DO NOTHING
+                """,
+                part_number_rows,
+            )
+            cur.executemany(
+                """
+                INSERT INTO carzbot_v2.vehicle_fitments
+                  (part_group_id, vehicle_id, brand_en, model_en, years_label, year_from, year_to,
+                   engine_spec, region, shared_number, confidence_tier, is_egypt_market,
+                   fitment_role, egypt_rank_score, source_url, notes)
+                VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
+                ON CONFLICT (part_group_id, brand_en, model_en, years_label, fitment_role) DO UPDATE SET
+                  egypt_rank_score = GREATEST(carzbot_v2.vehicle_fitments.egypt_rank_score, EXCLUDED.egypt_rank_score)
+                """,
+                fitment_rows,
+            )
+        conn.commit()
+
+    stats = {
+        "egypt_vehicles": len(vehicle_rows),
+        "master_and_vgv_groups": len(part_group_rows),
+        "part_numbers": len(part_number_rows),
+        "fitments": len(fitment_rows),
+        "gatekeeper_tokens": len(egypt_model_tokens),
+    }
+    logger.info("Loaded Master Families + VGV Official Index: %s", stats)
+    return {"stats": stats, "gatekeeper": list(egypt_model_tokens)}
+
+
+@task(name="ingest-egypt-filtered-bronze-catalogs")
+def ingest_egypt_filtered_bronze_catalogs(paths: dict[str, Path], gatekeeper_list: list[tuple[str, str]]) -> dict[str, int]:
+    logger = get_run_logger()
+    gatekeeper = set((b, m) for b, m in gatekeeper_list)
+
+    def passes_egypt_gate(make_raw: str, model_raw: str, year_end: int | None) -> tuple[bool, str]:
+        if year_end is not None and year_end < 2002:
+            return False, ""
+        b = "volkswagen" if (make_raw or "").strip().lower() == "vw" else (make_raw or "").strip().lower()
+        if b not in BRAND_TO_FAMILY:
+            return False, ""
+        m_low = (model_raw or "").strip().lower()
+        for gb, gm in gatekeeper:
+            if gb == b and gm in m_low:
+                return True, BRAND_TO_FAMILY[b]
+        return False, ""
+
+    pg_rows: dict[str, tuple] = {}
+    pn_rows: list[tuple] = []
+    fit_rows: list[tuple] = []
+
+    # 1. Verified Catalog Registry (final_verified_registry.json.gz) — accurate brand detection (MANN/NGK/BOSCH/etc.)
+    fvr = json.loads(gzip.decompress(paths["raw/registries/final_verified_registry.json.gz"].read_bytes()).decode("utf-8"))
+    reg_kept = 0
+    for row in fvr:
+        make = (row.get("make") or "").strip()
+        model = (row.get("model") or "").strip()
+        y1, y2 = parse_years(f"{row.get('start_year','')} {row.get('end_year','')}")
+        ok, fam_slug = passes_egypt_gate(make, model, y2 or y1)
+        if not ok:
+            continue
+        prod = (row.get("product") or "").strip()
+        prefix, brand_en, brand_ar, mpn, brank = detect_catalog_product_brand(prod)
+        mn = norm_mpn(mpn)
+        if not mn:
+            continue
+        sys_slug, cat = infer_category(prod)
+        pid = f"{prefix}:{mn}"
+        src_kind = f"{prefix}_catalog"
+        if pid not in pg_rows:
+            ar_cat = AR_CAT_LABELS.get(cat, "قطعة غيار")
+            pg_rows[pid] = (
+                pid, fam_slug, sys_slug, cat, cat,
+                f"{brand_en} {mpn} ({cat.replace('_', ' ').title()})",
+                f"{ar_cat} {brand_ar} {brand_en} {mpn}",
+                "", f"Verified {brand_en} Official Catalog · {prod}", "",
+                cat in SAFETY_CATEGORIES, "manufacturer_catalog", src_kind,
+            )
+            pn_rows.append((pid, brand_en, mpn, mn, "aftermarket", "manufacturer_catalog", brank, row.get("source_url", ""), f"{brand_en} official catalog"))
+        yrs = f"{y1 or ''}–{y2 if y2 and y2 < 2027 else 'present'}" if y1 else ""
+        fit_rows.append((
+            pid, None, make.title(), model.title(), yrs, y1, y2,
+            f"{row.get('variant','')} {row.get('engine_code','')}".strip(),
+            "European" if fam_slug == "vag" else ("Chinese" if fam_slug in ("vgv", "chery-jetour", "geely", "mg-saic") else "Japanese_Korean"),
+            mpn, "manufacturer_catalog", True, "donor", model_popularity(make, model),
+            row.get("source_url", ""), f"{brand_en} Egypt-filtered application",
+        ))
+        reg_kept += 1
+
+    # 2. DENSO Europe Catalog (denso_parts.sqlite)
+    dcon = sqlite3.connect(str(paths["raw/sqlite/denso_parts.sqlite"]))
+    d_rows = dcon.execute(
+        """
+        SELECT p.tid, p.name, p.title, v.maker, v.model, v.name, v.engine, v.start_year, v.end_year
+        FROM fitments f
+        JOIN parts p ON p.tid = f.tid
+        JOIN vehicles v ON v.ktype = f.ktype
+        """
+    ).fetchall()
+    denso_kept = 0
+    for tid, mpn, title, maker, model, vname, eng, y1, y2 in d_rows:
+        ok, fam_slug = passes_egypt_gate(maker or "", model or "", y2 or y1)
+        if not ok:
+            continue
+        mn = norm_mpn(mpn or "")
+        if not mn:
+            continue
+        sys_slug, cat = infer_category(f"{title or ''} {mpn or ''}")
+        pid = f"denso:{mn}"
+        if pid not in pg_rows:
+            ar_cat = AR_CAT_LABELS.get(cat, title or "قطعة دينسو")
+            pg_rows[pid] = (
+                pid, fam_slug, sys_slug, cat, cat,
+                f"DENSO {mpn} — {title}",
+                f"{ar_cat} دينسو DENSO {mpn}",
+                "", f"Verified DENSO Europe E-Catalog · {title}", "",
+                cat in SAFETY_CATEGORIES, "manufacturer_catalog", "denso_catalog",
+            )
+            pn_rows.append((pid, "DENSO", mpn, mn, "aftermarket", "manufacturer_catalog", 96, "https://www.denso-am.eu/catalog", f"DENSO {title}"))
+        yrs = f"{y1 or ''}–{y2 or 'present'}" if y1 else ""
+        fit_rows.append((
+            pid, None, (maker or "").title(), (model or "").title(), yrs, y1, y2,
+            f"{vname or ''} {eng or ''}".strip()[:80],
+            "European" if fam_slug == "vag" else ("Chinese" if fam_slug in ("vgv", "chery-jetour", "geely", "mg-saic") else "Japanese_Korean"),
+            mpn, "manufacturer_catalog", True, "donor", model_popularity(maker or "", model or ""),
+            "https://www.denso-am.eu/catalog", "DENSO Europe Egypt-filtered application",
+        ))
+        denso_kept += 1
+
+    kept_denso_mpns = {pid.split(":", 1)[1]: pid for pid in pg_rows if pid.startswith("denso:")}
+    if kept_denso_mpns:
+        ref_rows = dcon.execute(
+            "SELECT p.name, r.maker, r.number FROM refs r JOIN parts p ON p.tid = r.tid"
+        ).fetchall()
+        for d_mpn, oe_maker, oe_num in ref_rows:
+            if (oe_maker or "").strip().lower() not in EGYPT_BRAND_SCORE:
+                continue
+            d_norm = norm_mpn(d_mpn or "")
+            if d_norm in kept_denso_mpns:
+                oe_norm = norm_mpn(oe_num or "")
+                if oe_norm:
+                    pn_rows.append((
+                        kept_denso_mpns[d_norm], (oe_maker or "OEM").strip().title(), oe_num.strip(), oe_norm,
+                        "oem", "shared_oe_cross_ref", 92, "https://www.denso-am.eu/catalog",
+                        "DENSO verified Egypt-brand OEM cross-reference",
+                    ))
+    dcon.close()
+
+    # 3. KYB 2022 Shock Absorbers (kyb_shock.sqlite) — safety_sensitive=TRUE
+    kcon = sqlite3.connect(str(paths["raw/sqlite/kyb_shock.sqlite"]))
+    k_rows = kcon.execute("SELECT brand, model_raw, year_raw, position, part_number, url FROM fitments").fetchall()
+    kyb_kept = 0
+    for brand, mraw, yraw, pos, mpn, url in k_rows:
+        y1, y2 = parse_years(yraw or "")
+        if y1 is None and y2 is None:
+            yy = [int(x) for x in re.findall(r"\.(\d{2})\b", yraw or "")]
+            if yy:
+                yrs_conv = [2000 + y if y <= 30 else 1900 + y for y in yy]
+                y1, y2 = min(yrs_conv), max(yrs_conv)
+        ok, fam_slug = passes_egypt_gate(brand or "", mraw or "", y2 or y1)
+        if not ok:
+            continue
+        mn = norm_mpn(mpn or "")
+        if not mn:
+            continue
+        pid = f"kyb:{mn}"
+        pos_ar = "أمامي" if (pos or "").lower() == "front" else ("خلفي" if (pos or "").lower() == "rear" else "")
+        if pid not in pg_rows:
+            pg_rows[pid] = (
+                pid, fam_slug, "suspension_steering", "shock_absorber", "shock_absorber",
+                f"KYB {mpn} Shock Absorber ({(pos or '').title()})",
+                f"مساعدين كايابا ياباني {pos_ar} KYB {mpn}".strip(),
+                (pos or "").title(), "Official KYB Europe 2022 Shock Absorber Catalog",
+                "قطعة أمان وعفشة: تأكد من رقم الشاسيه أو طابق المساعد القديم مع الفني قبل التركيب.",
+                True, "manufacturer_catalog", "kyb_catalog",
+            )
+            pn_rows.append((pid, "KYB", mpn, mn, "aftermarket", "manufacturer_catalog", 95, url or "", "KYB 2022 official catalog"))
+        short_model = re.split(r"[\(\/,]", mraw or "")[0].strip()[:60]
+        yrs = f"{y1 or ''}–{y2 or 'present'}" if y1 else (yraw or "")
+        fit_rows.append((
+            pid, None, (brand or "").title(), short_model, yrs, y1, y2, "",
+            "European" if fam_slug == "vag" else ("Chinese" if fam_slug in ("vgv", "chery-jetour", "geely", "mg-saic") else "Japanese_Korean"),
+            mpn, "manufacturer_catalog", True, "donor", model_popularity(brand or "", short_model),
+            url or "", f"KYB 2022 {(pos or '').title()} shock fitment",
+        ))
+        kyb_kept += 1
+    kcon.close()
+
+    unique_pn = list({(r[0], r[1], r[3], r[4]): r for r in pn_rows}.values())
+    unique_fit = list({(r[0], r[2], r[3], r[4], r[12]): r for r in fit_rows}.values())
+
+    with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
+        with conn.cursor() as cur:
+            # Remove any mis-prefixed mann:NGK* rows from prior run before upserting clean brand prefixes
+            cur.execute("DELETE FROM carzbot_v2.part_groups WHERE id LIKE 'mann:NGK%' OR id LIKE 'mann:BOSCH%' OR id LIKE 'mann:DENSO%'")
+            cur.executemany(
+                """
+                INSERT INTO carzbot_v2.part_groups
+                  (id, family_slug, system_slug, category, photo_category, name_en, name_ar,
+                   position, specs, warnings, safety_sensitive, best_tier, source_kind, updated_at)
+                VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s, now())
+                ON CONFLICT (id) DO UPDATE SET
+                  name_en = EXCLUDED.name_en,
+                  name_ar = EXCLUDED.name_ar,
+                  category = EXCLUDED.category,
+                  system_slug = EXCLUDED.system_slug,
+                  source_kind = EXCLUDED.source_kind,
+                  updated_at = now()
+                """,
+                list(pg_rows.values()),
+            )
+            cur.executemany(
+                """
+                INSERT INTO carzbot_v2.part_numbers
+                  (part_group_id, brand, mpn, mpn_norm, kind, confidence_tier, brand_rank, source_url, notes)
+                VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s)
+                ON CONFLICT (part_group_id, brand, mpn_norm, kind) DO NOTHING
+                """,
+                unique_pn,
+            )
+            cur.executemany(
+                """
+                INSERT INTO carzbot_v2.vehicle_fitments
+                  (part_group_id, vehicle_id, brand_en, model_en, years_label, year_from, year_to,
+                   engine_spec, region, shared_number, confidence_tier, is_egypt_market,
+                   fitment_role, egypt_rank_score, source_url, notes)
+                VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
+                ON CONFLICT (part_group_id, brand_en, model_en, years_label, fitment_role) DO NOTHING
+                """,
+                unique_fit,
+            )
+        conn.commit()
+
+    res = {
+        "bronze_part_groups": len(pg_rows),
+        "bronze_part_numbers": len(unique_pn),
+        "bronze_fitments": len(unique_fit),
+        "registry_kept": reg_kept,
+        "denso_kept": denso_kept,
+        "kyb_kept": kyb_kept,
+    }
+    logger.info("Ingested Egypt-filtered Bronze catalogs: %s", res)
+    return res
+
+
+@task(name="bedrock-egyptian-slang-extractor")
+def run_bedrock_extractor(paths: dict[str, Path], limit: int = 12) -> dict[str, int]:
+    logger = get_run_logger()
+    reports = json.loads(paths["raw/master_families/vgv-owner-reports.json"].read_text(encoding="utf-8"))
+    bedrock = boto3.client("bedrock-runtime", region_name=os.environ.get("AWS_REGION", "us-east-1"))
+    model_id = os.environ.get("BEDROCK_MODEL_ID", "amazon.nova-lite-v1:0")
+
+    inserted = 0
+    skipped = 0
+    with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
+        for rep in reports[:limit]:
+            snippet = f"{rep.get('titleAr','')} | {rep.get('titleEn','')} | {rep.get('summaryAr','')} | {rep.get('donorCar','')}"
+            h = hashlib.sha256(snippet.encode("utf-8")).hexdigest()
+            exists = conn.execute("SELECT 1 FROM carzbot_v2.llm_extractions WHERE raw_text_hash = %s", (h,)).fetchone()
+            if exists:
+                skipped += 1
+                continue
+
+            prompt = (
+                f"{EGYPTIAN_SLANG_GLOSSARY}\n"
+                "Extract structured automotive replacement data from this Egyptian owner note.\n"
+                "Return ONLY compact valid JSON with keys:\n"
+                "{target_vehicle, part_category, replacement_brand, replacement_model, part_number, "
+                "safety_sensitive (bool), confidence (0.0-1.0), summary_ar, needs_mechanic_check (bool)}.\n"
+                f"NOTE: {snippet}"
+            )
+            resp = bedrock.converse(
+                modelId=model_id,
+                messages=[{"role": "user", "content": [{"text": prompt}]}],
+                inferenceConfig={"maxTokens": 260, "temperature": 0.0},
+            )
+            raw_out = resp["output"]["message"]["content"][0]["text"].strip()
+            m = re.search(r"\{.*\}", raw_out, re.S)
+            extracted = json.loads(m.group(0)) if m else {"raw": raw_out}
+            conf = float(extracted.get("confidence", 0.7)) if isinstance(extracted, dict) else 0.5
+            safety = bool(extracted.get("safety_sensitive", False)) or (
+                str(extracted.get("part_category", "")) in SAFETY_CATEGORIES
+            )
+            conn.execute(
+                """
+                INSERT INTO carzbot_v2.llm_extractions
+                  (source_name, source_ref, raw_text_hash, raw_snippet, extracted_json,
+                   model_id, confidence_score, safety_sensitive, status)
+                VALUES (%s, %s, %s, %s, %s::jsonb, %s, %s, %s, 'pending')
+                ON CONFLICT (raw_text_hash) DO NOTHING
+                """,
+                (
+                    "whatsapp_owner_group",
+                    rep.get("id", ""),
+                    h,
+                    snippet[:1000],
+                    json.dumps(extracted, ensure_ascii=False),
+                    model_id,
+                    max(0.0, min(1.0, conf)),
+                    safety,
+                ),
+            )
+            inserted += 1
+        conn.commit()
+    logger.info("Bedrock Nova Lite extraction complete: inserted=%d skipped=%d", inserted, skipped)
+    return {"inserted": inserted, "skipped": skipped}
+
+
+@task(name="sync-typesense-zero-downtime")
+def sync_typesense_live_index() -> dict[str, Any]:
+    logger = get_run_logger()
+    ts_url = "http://typesense:8108"
+    ts_headers = {"X-TYPESENSE-API-KEY": os.environ["TYPESENSE_API_KEY"]}
+    coll_name = f"carzbot_parts_{int(time.time())}"
+
+    schema = {
+        "name": coll_name,
+        "fields": [
+            {"name": "id", "type": "string"},
+            {"name": "family_slug", "type": "string", "facet": True},
+            {"name": "system_slug", "type": "string", "facet": True},
+            {"name": "category", "type": "string", "facet": True},
+            {"name": "photo_category", "type": "string"},
+            {"name": "source_kind", "type": "string", "facet": True},
+            {"name": "best_tier", "type": "string"},
+            {"name": "name_ar", "type": "string", "locale": "ar"},
+            {"name": "name_en", "type": "string"},
+            {"name": "specs", "type": "string"},
+            {"name": "warnings", "type": "string"},
+            {"name": "oem_numbers", "type": "string[]"},
+            {"name": "aftermarket_mpns", "type": "string[]"},
+            {"name": "part_brands", "type": "string[]", "facet": True},
+            {"name": "vehicles", "type": "string[]"},
+            {"name": "vehicles_ar", "type": "string[]", "locale": "ar"},
+            {"name": "vehicle_brands", "type": "string[]", "facet": True},
+            {"name": "top_donors_json", "type": "string", "index": False},
+            {"name": "top_reps_json", "type": "string", "index": False},
+            {"name": "safety_sensitive", "type": "bool", "facet": True},
+            {"name": "egypt_top_score", "type": "int32"},
+        ],
+        "default_sorting_field": "egypt_top_score",
+    }
+
+    r = httpx.post(f"{ts_url}/collections", headers=ts_headers, json=schema, timeout=15)
+    r.raise_for_status()
+
+    docs = []
+    with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
+        # Load active human curated_overrides so they ALWAYS win over automated ETL!
+        overrides: dict[str, list[tuple[str, dict]]] = {}
+        for pg_id, otype, payload in conn.execute(
+            "SELECT part_group_id, override_type, payload FROM carzbot_v2.curated_overrides WHERE active = TRUE"
+        ).fetchall():
+            overrides.setdefault(pg_id, []).append((otype, payload or {}))
+
+        # Preload top 8 Egypt-ranked fitments & top 6 ranked part numbers per part_group
+        fit_map: dict[str, list[dict]] = {}
+        for pg_id, b, m, yrs, reg, sh, tier, score, role in conn.execute(
+            """
+            SELECT part_group_id, brand_en, model_en, years_label, region, shared_number,
+                   confidence_tier, egypt_rank_score, fitment_role
+            FROM carzbot_v2.vehicle_fitments
+            WHERE is_egypt_market = TRUE
+            ORDER BY part_group_id, egypt_rank_score DESC, fitment_role ASC
+            """
+        ).fetchall():
+            lst = fit_map.setdefault(pg_id, [])
+            if len(lst) < 10:
+                lst.append({
+                    "brand": b, "model": m, "years": yrs or "—",
+                    "region": reg, "sharedNumber": sh, "tier": tier,
+                    "score": int(score), "role": role,
+                })
+
+        rep_map: dict[str, list[dict]] = {}
+        for pg_id, b, mpn, kind, tier, url, notes in conn.execute(
+            """
+            SELECT part_group_id, brand, mpn, kind, confidence_tier, source_url, notes
+            FROM carzbot_v2.part_numbers
+            ORDER BY part_group_id, brand_rank DESC, kind ASC
+            """
+        ).fetchall():
+            lst = rep_map.setdefault(pg_id, [])
+            if len(lst) < 8:
+                lst.append({
+                    "brand": b, "mpn": mpn, "kind": kind,
+                    "tier": tier, "sourceUrl": url, "notes": notes,
+                })
+
+        rows = conn.execute(
+            """
+            SELECT
+              pg.id, pg.family_slug, pg.system_slug, pg.category, pg.photo_category,
+              pg.source_kind, pg.best_tier, pg.name_ar, pg.name_en, pg.specs, pg.warnings,
+              pg.safety_sensitive,
+              COALESCE(array_agg(DISTINCT pn.mpn) FILTER (WHERE pn.kind = 'oem'), '{}') AS oems,
+              COALESCE(array_agg(DISTINCT pn.mpn) FILTER (WHERE pn.kind = 'aftermarket'), '{}') AS mpns,
+              COALESCE(array_agg(DISTINCT pn.brand), '{}') AS pbrands,
+              COALESCE(array_agg(DISTINCT (vf.brand_en || ' ' || vf.model_en)) FILTER (WHERE vf.is_egypt_market), '{}') AS vehs,
+              COALESCE(array_agg(DISTINCT vf.brand_en) FILTER (WHERE vf.is_egypt_market), '{}') AS vbrands,
+              COALESCE(MAX(vf.egypt_rank_score), 50) AS top_score
+            FROM carzbot_v2.part_groups pg
+            LEFT JOIN carzbot_v2.part_numbers pn ON pn.part_group_id = pg.id
+            LEFT JOIN carzbot_v2.vehicle_fitments vf ON vf.part_group_id = pg.id
+            GROUP BY pg.id
+            """
+        ).fetchall()
+
+        suppressed_count = 0
+        for row in rows:
+            (pid, fslug, sslug, cat, pcat, skind, btier, nar, nen, specs, warn, safety,
+             oems, mpns, pbrands, vehs, vbrands, top_score) = row
+
+            ovs = overrides.get(pid, [])
+            if any(ot == "suppress" for ot, _ in ovs):
+                suppressed_count += 1
+                continue
+
+            pin_boost = 0
+            for ot, pl in ovs:
+                if ot == "pin_top":
+                    pin_boost = 60
+                elif ot == "edit_arabic" and pl.get("name_ar"):
+                    nar = str(pl["name_ar"])
+
+            boost = 25 if skind == "master_family" else (8 if skind in ("mann_catalog", "ngk_catalog", "bosch_catalog") else 0)
+            vehs_clean = [x for x in (vehs or []) if x][:40]
+            vbrands_clean = [x for x in (vbrands or []) if x][:20]
+            vehs_ar = build_arabic_vehicle_aliases(vehs_clean, vbrands_clean)
+
+            docs.append({
+                "id": pid,
+                "family_slug": fslug,
+                "system_slug": sslug,
+                "category": cat,
+                "photo_category": pcat or cat,
+                "source_kind": skind,
+                "best_tier": btier or "shared_oe_cross_ref",
+                "name_ar": nar or "",
+                "name_en": nen or "",
+                "specs": specs or "",
+                "warnings": warn or "",
+                "oem_numbers": [x for x in (oems or []) if x][:30],
+                "aftermarket_mpns": [x for x in (mpns or []) if x][:30],
+                "part_brands": [x for x in (pbrands or []) if x][:20],
+                "vehicles": vehs_clean,
+                "vehicles_ar": vehs_ar,
+                "vehicle_brands": vbrands_clean,
+                "top_donors_json": json.dumps(fit_map.get(pid, []), ensure_ascii=False),
+                "top_reps_json": json.dumps(rep_map.get(pid, []), ensure_ascii=False),
+                "safety_sensitive": bool(safety),
+                "egypt_top_score": int(top_score) + boost + pin_boost,
+            })
+
+    chunk_size = 500
+    imported = 0
+    for i in range(0, len(docs), chunk_size):
+        payload = "\n".join(json.dumps(d, ensure_ascii=False) for d in docs[i:i + chunk_size])
+        imp = httpx.post(
+            f"{ts_url}/collections/{coll_name}/documents/import?action=upsert",
+            headers={**ts_headers, "Content-Type": "text/plain"},
+            content=payload.encode("utf-8"),
+            timeout=60,
+        )
+        imp.raise_for_status()
+        imported += len(docs[i:i + chunk_size])
+
+    alias = httpx.put(
+        f"{ts_url}/aliases/carzbot_parts_live",
+        headers=ts_headers,
+        json={"collection_name": coll_name},
+        timeout=15,
+    )
+    alias.raise_for_status()
+
+    all_colls = httpx.get(f"{ts_url}/collections", headers=ts_headers, timeout=15).json()
+    dropped = []
+    for c in all_colls:
+        cname = c.get("name", "")
+        if cname.startswith("carzbot_parts_") and cname != coll_name:
+            httpx.delete(f"{ts_url}/collections/{cname}", headers=ts_headers, timeout=15)
+            dropped.append(cname)
+
+    logger.info(
+        "Typesense live alias 'carzbot_parts_live' -> %s (%d docs, suppressed=%d, dropped=%s)",
+        coll_name, imported, suppressed_count, dropped,
+    )
+    return {"collection": coll_name, "indexed_docs": imported, "suppressed": suppressed_count, "dropped": dropped}
+
+
+@flow(name="carzbot-bronze-to-silver-sync")
+def carzbot_bronze_to_silver_sync() -> dict[str, Any]:
+    paths = download_s3_bronze()
+    master = load_egypt_master_families(paths)
+    bronze = ingest_egypt_filtered_bronze_catalogs(paths, master["gatekeeper"])
+    llm = run_bedrock_extractor(paths, limit=12)
+    ts = sync_typesense_live_index()
+    summary = {
+        "completed_at_utc": datetime.now(timezone.utc).isoformat(),
+        "master": master["stats"],
+        "bronze_egypt_filtered": bronze,
+        "bedrock_llm": llm,
+        "typesense": ts,
+    }
+    print("=== CARZBOT 2.0 PIPELINE SUMMARY ===")
+    print(json.dumps(summary, indent=2, ensure_ascii=False))
+    return summary
+
+
+if __name__ == "__main__":
+    carzbot_bronze_to_silver_sync()

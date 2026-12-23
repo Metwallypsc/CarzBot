@@ -21,7 +21,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import {AlertTriangle, ArrowUpLeft, ChevronDown, ChevronUp, PlugZap, Sparkles, Stethoscope, Wrench, Zap} from 'lucide-react';
 import { CATEGORY, applicationPower, parseSearch, type Intent } from '@/lib/search/intent';
 import type { DiagnosticAdvice } from '@/lib/search/diagnostics';
-import { familyVehicleNames } from '@/lib/search/families';
+import { clientVehicleNames } from '@/lib/search/families/client-vehicles';
 import type { SearchHit } from '@/lib/search/research-preview';
 import type { ExternalEvidence } from '@/lib/search/external-parts';
 import type { CommunityGroup } from '@/lib/search/community';
@@ -286,7 +286,7 @@ function VinResultCard({
   );
 }
 
-const CLIENT_VEHICLES = familyVehicleNames();
+const CLIENT_VEHICLES = clientVehicleNames();
 
 function ResultSkeleton() {
   const t=useText();

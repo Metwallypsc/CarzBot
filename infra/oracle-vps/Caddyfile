@@ -1,0 +1,31 @@
+# CarzBot Oracle VPS Reverse Proxy (Auto-HTTPS via Let's Encrypt)
+# VPS_DOMAIN is set to e.g. <PUBLIC_IP>.nip.io (or engine.carzbot.app later)
+
+{$VPS_DOMAIN} {
+  # 1. Authenticated Typesense API for Vercel Next.js Server
+  handle_path /search-engine/* {
+    reverse_proxy typesense:8108
+  }
+
+  # 2. Authenticated Redis HTTP Cache & Rate-Limit Bridge for Vercel Serverless
+  handle_path /internal/* {
+    reverse_proxy carzbot-bridge:8080
+  }
+
+  # 3. Public health check endpoint
+  handle /health {
+    respond "CarzBot Oracle Engine OK" 200
+  }
+
+  handle {
+    respond "Forbidden" 403
+  }
+}
+
+# 4. Password-protected Prefect 3 Agent & Scraper Control Plane UI (clean root path!)
+ops.{$VPS_DOMAIN} {
+  basic_auth {
+    import /etc/caddy/ops_auth.caddy
+  }
+  reverse_proxy prefect-server:4200
+}

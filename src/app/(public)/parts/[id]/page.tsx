@@ -8,6 +8,7 @@ import {PartPhoto} from "@/components/part-photo";
 import {PartVisual} from "@/components/part-visual";
 import {FamilyPartCard} from "@/components/family-part-card";
 import {getFamilyPartById} from "@/lib/search/families";
+import {getV2PartById} from "@/lib/search/typesense-v2";
 import {relatedReferences,hiddenResearchCategory,researchWarning} from "@/lib/search/research-preview";
 import {CATEGORY} from "@/lib/search/intent";
 import {savePart} from "@/lib/actions/bookmarks";
@@ -42,6 +43,21 @@ export default async function PartPage({params}:{params:Promise<{id:string}>}){
        carPhoto={primaryModel?.photo??null}
        carLabel={primaryModel?.name}
      />
+   </section>;
+ }
+ const v2Found=await getV2PartById(id);
+ if(v2Found){
+   return <section className="mx-auto w-full max-w-4xl space-y-5 px-5 py-8">
+     <div className="flex flex-wrap items-center justify-between gap-3">
+       <Link href={`/families/${v2Found.familySlug}`} className="text-sm font-bold text-teal-900 underline">
+         {t("العودة لعائلات السيارات →")}
+       </Link>
+       <div className="flex flex-wrap items-center gap-3">
+         <form action={savePart}><input type="hidden" name="productId" value={v2Found.part.id}/><button className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50">{t("حفظ القطعة في حسابي")}</button></form>
+         <Link href="/search" className="text-sm font-bold text-slate-600 underline">{t("بحث جديد")}</Link>
+       </div>
+     </div>
+     <FamilyPartCard part={v2Found.part} detail />
    </section>;
  }
  if(id.startsWith("research:")){

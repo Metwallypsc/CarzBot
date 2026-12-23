@@ -1,0 +1,65 @@
+import { redirect } from "next/navigation";
+import { auth } from "@/auth";
+import { getV2Sql } from "@/lib/v2-db";
+import { typesenseHealth } from "@/lib/search/typesense-v2";
+import { ReviewConsole, type ExtractionRow, type OverrideRow, type V2Stats } from "./review-console";
+
+export const dynamic = "force-dynamic";
+
+export default async function AdminReviewPage() {
+  const session = await auth();
+  if (!session?.user || !["admin", "staff"].includes(session.user.role)) {
+    redirect("/admin/login");
+  }
+
+  const sql = getV2Sql();
+  const ts = await typesenseHealth();
+
+  let stats: V2Stats = {
+    vehicles: 0,
+    part_groups: 0,
+    part_numbers: 0,
+    fitments: 0,
+    pending_extractions: 0,
+  };
+  let extractions: ExtractionRow[] = [];
+  let overrides: OverrideRow[] = [];
+
+  if (sql) {
+    try {
+      const [cRows, eRows, oRows] = await Promise.all([
+        sql`SELECT
+          (SELECT count(*)::int FROM carzbot_v2.egypt_vehicles) AS vehicles,
+          (SELECT count(*)::int FROM carzbot_v2.part_groups) AS part_groups,
+          (SELECT count(*)::int FROM carzbot_v2.part_numbers) AS part_numbers,
+          (SELECT count(*)::int FROM carzbot_v2.vehicle_fitments) AS fitments,
+          (SELECT count(*)::int FROM carzbot_v2.llm_extractions WHERE status = 'pending') AS pending_extractions`,
+        sql`SELECT id, source_name, source_ref, raw_snippet, extracted_json, model_id,
+                   confidence_score, safety_sensitive, status, reviewed_by, created_at::text
+            FROM carzbot_v2.llm_extractions
+            ORDER BY CASE status WHEN 'pending' THEN 0 ELSE 1 END, created_at DESC
+            LIMIT 50`,
+        sql`SELECT o.id, o.part_group_id, o.override_type, o.payload, o.reason, o.author_email, o.active,
+                   pg.name_ar, pg.name_en
+            FROM carzbot_v2.curated_overrides o
+            LEFT JOIN carzbot_v2.part_groups pg ON pg.id = o.part_group_id
+            ORDER BY o.created_at DESC
+            LIMIT 50`,
+      ]);
+      if (cRows[0]) stats = cRows[0] as unknown as V2Stats;
+      extractions = eRows as unknown as ExtractionRow[];
+      overrides = oRows as unknown as OverrideRow[];
+    } catch {
+      // Render empty state gracefully if v2 schema hasn't been initialized yet
+    }
+  }
+
+  return (
+    <ReviewConsole
+      initialStats={stats}
+      initialExtractions={extractions}
+      initialOverrides={overrides}
+      typesense={ts}
+    />
+  );
+}

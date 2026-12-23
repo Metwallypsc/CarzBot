@@ -1,6 +1,25 @@
 import { NextResponse } from "next/server";
 import { sqlClient } from "@/db";
+import { getV2Sql } from "@/lib/v2-db";
+import { typesenseHealth } from "@/lib/search/typesense-v2";
+
 export const dynamic="force-dynamic";
+
+async function oracleBridgeHealth(): Promise<boolean> {
+  const baseUrl = process.env.CARZBOT_BRIDGE_URL?.trim().replace(/\/+$/, "");
+  if (!baseUrl) return false;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 1500);
+  try {
+    const res = await fetch(`${baseUrl}/health`, { signal: controller.signal, cache: "no-store" });
+    return res.ok;
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export async function GET(){
  const started=Date.now();
  try{
@@ -27,7 +46,41 @@ export async function GET(){
       (SELECT count(*) FROM carzbot_catalog.model_photos WHERE false)`;
     modelDirectory=directory.populated?"ready":"empty";
   }
-  return NextResponse.json({status:"ok",modelDirectory,publishedCatalog:status.catalog_ready?"ready":"empty"},{headers:{"Cache-Control":"no-store","Server-Timing":"db;dur="+(Date.now()-started)}});
+
+  const [ts, bridgeOk, v2Counts] = await Promise.all([
+    typesenseHealth(),
+    oracleBridgeHealth(),
+    (async () => {
+      const v2 = getV2Sql();
+      if (!v2) return null;
+      try {
+        const rows = await v2`SELECT
+          (SELECT count(*)::int FROM carzbot_v2.egypt_vehicles) AS vehicles,
+          (SELECT count(*)::int FROM carzbot_v2.part_groups) AS part_groups,
+          (SELECT count(*)::int FROM carzbot_v2.vehicle_fitments) AS fitments,
+          (SELECT count(*)::int FROM carzbot_v2.llm_extractions WHERE status='pending') AS pending_extractions`;
+        return rows[0] ?? null;
+      } catch {
+        return null;
+      }
+    })(),
+  ]);
+
+  return NextResponse.json(
+    {
+      status: "ok",
+      modelDirectory,
+      publishedCatalog: status.catalog_ready ? "ready" : "empty",
+      engineV2: {
+        typesense: ts.ok ? "ready" : "unconfigured",
+        typesenseDocs: ts.numDocuments ?? 0,
+        oracleRedisBridge: bridgeOk ? "ready" : "unconfigured",
+        v2Catalog: v2Counts ? "ready" : "unconfigured",
+        v2Stats: v2Counts,
+      },
+    },
+    { headers: { "Cache-Control": "no-store", "Server-Timing": "db;dur=" + (Date.now() - started) } },
+  );
  }catch{
   return NextResponse.json({status:"unavailable"},{status:503,headers:{"Cache-Control":"no-store"}});
  }

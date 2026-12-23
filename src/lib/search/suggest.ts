@@ -11,6 +11,7 @@ import {previewProducts} from './local-preview';
 import {familyVehicleNames} from './families';
 import {evVehicleNames} from './ev';
 import {damerauDistance} from './fuzzy';
+import {typesenseSuggestV2} from './typesense-v2';
 type Entry={label:string;terms:string[];priority:number};
 type Registry=Awaited<ReturnType<typeof registry>>;
 let index:{catalog:ActiveCatalog;directory:Registry;items:Entry[]}|undefined;
@@ -132,7 +133,22 @@ export async function suggestions(raw:string,en=false){
   }
   if(out.size>=5)break;
  }
- const result = [...out].sort((a,b)=>a[1]-b[1]).slice(0,5).map(([label])=>label);
+ const baseResult = [...out].sort((a,b)=>a[1]-b[1]).slice(0,5).map(([label])=>label);
+ let result = baseResult;
+ if (baseResult.length < 5 && raw.trim().length >= 3) {
+   const extra = await typesenseSuggestV2(raw.trim(), en, 5 - baseResult.length).catch(() => []);
+   if (extra.length) {
+     const seenNorm = new Set(baseResult.map(norm));
+     result = [...baseResult];
+     for (const item of extra) {
+       if (!seenNorm.has(norm(item))) {
+         seenNorm.add(norm(item));
+         result.push(item);
+       }
+       if (result.length >= 5) break;
+     }
+   }
+ }
  if (SUGGEST_CACHE.size > 250) SUGGEST_CACHE.clear();
  SUGGEST_CACHE.set(cacheKey, { ts: Date.now(), items: result });
  return result;

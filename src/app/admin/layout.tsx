@@ -6,6 +6,7 @@ import { signOutAction } from "@/lib/actions/sign-out";
 
 const NAV_ITEMS = [
   { href: "/admin", label: "الرئيسية" },
+  { href: "/admin/review", label: "مراجعة الذكاء الاصطناعي والترتيب" },
   { href: "/admin/parts", label: "قطع الغيار" },
   { href: "/admin/alternatives", label: "بدائل قطع الغيار" },
   { href: "/admin/categories", label: "الفئات" },

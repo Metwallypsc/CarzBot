@@ -2,7 +2,7 @@
 import { useEnglish } from './language';
 import { ZoomPhoto } from './zoom-photo';
 import { FilterIllustration } from './filter-guide';
-import { getPartCategoryPhoto } from '@/lib/search/families';
+import { getPartCategoryPhoto } from '@/lib/search/part-photos';
 import { Wrench } from 'lucide-react';
 
 export function PartVisual({

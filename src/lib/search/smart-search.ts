@@ -18,6 +18,7 @@ import { previewEnabled, previewVehicleNames, previewProducts } from './local-pr
 import { externalPartsProviders, searchExternalParts, type ExternalEvidence } from './external-parts';
 import { communityGroups, type CommunityGroup } from './community';
 import { familyVehicleNames, searchFamilies, searchOwnerReports } from './families';
+import { searchTypesenseV2 } from './typesense-v2';
 import type { FamilyPart, OwnerReport } from './families/types';
 export type SmartSearchResult={intent:Intent;hits:SearchHit[];externalEvidence:ExternalEvidence[];community:CommunityGroup[];familyParts:FamilyPart[];ownerReports:OwnerReport[];evMatches:EvSearchMatch[]};
 
@@ -202,7 +203,10 @@ export async function smartSearch(q:string, modelId:number|null, context?:Search
  }
  const community=intent.mode==='unknown'||!/^VGV$/i.test(intent.brand??'')?[]:communityGroups(intent);  // separate private layer, VGV searches only
  if((intent.unresolvedVehicle||intent.mode==='unknown')&&!evMatches.length)return {intent,hits:[],externalEvidence:[],community,familyParts:[],ownerReports:[],evMatches:[]};
- const familyParts=searchFamilies(intent,effectiveQuery);
+ const localFamilyParts=searchFamilies(intent,effectiveQuery);
+ const existingFamilyIds=new Set(localFamilyParts.map(p=>p.id));
+ const liveV2Parts=useLocal?[]:await searchTypesenseV2(intent,effectiveQuery,existingFamilyIds,6);
+ const familyParts=[...localFamilyParts,...liveV2Parts];
  const ownerReports=searchOwnerReports(intent,effectiveQuery);
  if(familyParts.length||ownerReports.length)intent.catalogEmpty=false;
  const suppliers=supplierReferences(intent);
