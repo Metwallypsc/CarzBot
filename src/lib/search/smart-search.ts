@@ -161,6 +161,8 @@ export async function smartSearch(q:string, modelId:number|null, context?:Search
      !useLocal &&
      !diagnostic &&
      !intent.category &&
+     !intent.chooseFilter &&
+     !intent.clarification &&
      (intent.mode === 'unknown' || intent.unresolvedVehicle) &&
      effectiveQuery.trim().length >= 10 &&
      /\s/.test(effectiveQuery.trim())
