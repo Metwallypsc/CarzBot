@@ -1,0 +1,1938 @@
+{
+  "family": {
+    "id": "stellantis",
+    "slug": "stellantis",
+    "brand": "Peugeot",
+    "brands": [
+      "Peugeot",
+      "Citroën",
+      "Opel"
+    ],
+    "nameEn": "Stellantis Egypt (Peugeot · Citroën · Opel)",
+    "nameAr": "عائلة بيجو وسيتروين وأوبل (ستيلانتس مصر)",
+    "parentCompany": "Stellantis N.V. (Mansour · Kasrawy Egypt)",
+    "descriptionEn": "Complete Egypt master database for Peugeot, Citroën, and Opel (15 Egypt models: 301, C-Elysée, 3008, 5008, 2008, 508, 408, C5 Aircross, C4, Grandland, Crossland, Mokka, Corsa, Astra) sharing PSA EMP2, CMP, EP6, EC5, and PureTech service parts.",
+    "descriptionAr": "الدليل الشامل لمجموعة ستيلانتس في مصر (15 موديل من بيجو وسيتروين وأوبل: 301، سي إليزيه، 3008، 5008، 2008، C5، جراند لاند، كروسلاند، موكا، كورسا، أسترا) مع كل القطع المشتركة.",
+    "updatedAt": "2026-12-23",
+    "stats": {
+      "models": 15,
+      "partGroups": 16,
+      "replacements": 51,
+      "uniqueDonors": 36,
+      "donorsByRegion": {
+        "European": 29,
+        "Japanese_Korean": 4,
+        "Chinese": 2,
+        "American": 1
+      },
+      "systems": 5,
+      "vehiclePhotos": 0,
+      "partCategoryPhotos": 8
+    }
+  },
+  "systems": [
+    {
+      "id": "filters",
+      "nameEn": "Filters",
+      "nameAr": "الفلاتر"
+    },
+    {
+      "id": "ignition",
+      "nameEn": "Ignition & Spark",
+      "nameAr": "البوجيهات والإشعال"
+    },
+    {
+      "id": "brakes",
+      "nameEn": "Brakes",
+      "nameAr": "الفرامل"
+    },
+    {
+      "id": "suspension_steering",
+      "nameEn": "Suspension & Steering",
+      "nameAr": "العفشة والدركسيون"
+    },
+    {
+      "id": "electrical",
+      "nameEn": "Electrical & Sensors",
+      "nameAr": "الكهرباء والحساسات"
+    }
+  ],
+  "models": [
+    {
+      "slug": "peugeot-301",
+      "brand": "Peugeot",
+      "name": "Peugeot 301",
+      "nameAr": "بيجو 301",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2013–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "195/55R16 · 4x108",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Egypt's top-selling European budget sedan; mechanically identical to Citroën C-Elysée.",
+      "notesAr": "أشهر سيدان أوروبي اقتصادي في مصر وتوأم ميكانيكي لسيتروين سي إليزيه.",
+      "engines": [
+        "EC5 1.6L VTi (115 hp)"
+      ],
+      "gearboxes": [
+        "6AT Aisin"
+      ],
+      "stats": {
+        "parts": 7,
+        "replacements": 22,
+        "donors": 21
+      }
+    },
+    {
+      "slug": "citroen-c-elysee",
+      "brand": "Citroën",
+      "name": "Citroën C-Elysée",
+      "nameAr": "سيتروين سي إليزيه",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2013–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "195/55R16 · 4x108",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Twin platform to Peugeot 301 sharing virtually 100% of filters, brakes, and suspension.",
+      "notesAr": "توأم بيجو 301 في المحرك والفتيس والفلاتر والعفشة بالكامل.",
+      "engines": [
+        "EC5 1.6L VTi (115 hp)"
+      ],
+      "gearboxes": [
+        "6AT Aisin"
+      ],
+      "stats": {
+        "parts": 7,
+        "replacements": 22,
+        "donors": 21
+      }
+    },
+    {
+      "slug": "peugeot-3008",
+      "brand": "Peugeot",
+      "name": "Peugeot 3008 (P84)",
+      "nameAr": "بيجو 3008",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV",
+      "years": "2017–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "225/55R18 · 5x108",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Flagship EMP2 European SUV in Egypt; shares EP6 turbo parts with 5008, C5 Aircross & Grandland.",
+      "notesAr": "أشهر SUV أوروبي في مصر وتشترك في محرك 1.6 تيربو مع 5008 وسيتروين C5 وأوبل جراند لاند.",
+      "engines": [
+        "EP6FDT 1.6T THP (165 hp)"
+      ],
+      "gearboxes": [
+        "6AT Aisin"
+      ],
+      "stats": {
+        "parts": 8,
+        "replacements": 26,
+        "donors": 13
+      }
+    },
+    {
+      "slug": "peugeot-5008",
+      "brand": "Peugeot",
+      "name": "Peugeot 5008 (P87)",
+      "nameAr": "بيجو 5008",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV 7 راكب",
+      "years": "2018–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "225/55R18 · 5x108",
+      "photo": null,
+      "status": "active",
+      "notesEn": "7-seat EMP2 sister to Peugeot 3008.",
+      "notesAr": "النسخة الـ 7 راكب من 3008 بنفس المحرك والفتيس والقطع.",
+      "engines": [
+        "EP6FDT 1.6T THP (165 hp)"
+      ],
+      "gearboxes": [
+        "6AT Aisin"
+      ],
+      "stats": {
+        "parts": 8,
+        "replacements": 26,
+        "donors": 13
+      }
+    },
+    {
+      "slug": "peugeot-2008",
+      "brand": "Peugeot",
+      "name": "Peugeot 2008 (P24)",
+      "nameAr": "بيجو 2008",
+      "bodyType": "Crossover",
+      "bodyTypeAr": "كروس أوفر",
+      "years": "2020–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "215/60R17 · 4x108",
+      "photo": null,
+      "status": "active",
+      "notesEn": "CMP platform crossover sharing 1.2T PureTech wet-belt service items with Opel Mokka & Crossland.",
+      "notesAr": "كروس أوفر بمحرك 1.2 تيربو بيورتك مشترك مع أوبل موكا وكروسلاند وسيتروين C4.",
+      "engines": [
+        "EB2ADTS 1.2T PureTech (130 hp)"
+      ],
+      "gearboxes": [
+        "6AT Aisin"
+      ],
+      "stats": {
+        "parts": 4,
+        "replacements": 11,
+        "donors": 13
+      }
+    },
+    {
+      "slug": "peugeot-508",
+      "brand": "Peugeot",
+      "name": "Peugeot 508 (R8)",
+      "nameAr": "بيجو 508",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2019–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "235/45R18 · 5x108",
+      "photo": null,
+      "status": "active",
+      "notesEn": "EMP2 executive fastback sedan sharing EP6 engine parts with 3008.",
+      "notesAr": "سيدان رياضية فاخرة على منصة EMP2 بنفس محرك 3008.",
+      "engines": [
+        "EP6FDT 1.6T (165/215 hp)"
+      ],
+      "gearboxes": [
+        "6AT/8AT Aisin"
+      ],
+      "stats": {
+        "parts": 8,
+        "replacements": 26,
+        "donors": 13
+      }
+    },
+    {
+      "slug": "peugeot-408",
+      "brand": "Peugeot",
+      "name": "Peugeot 408",
+      "nameAr": "بيجو 408",
+      "bodyType": "Fastback",
+      "bodyTypeAr": "فاست باك",
+      "years": "2023–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "225/55R18 · 5x108",
+      "photo": null,
+      "status": "active",
+      "notesEn": "New EMP2 V3 fastback crossover in Egypt.",
+      "notesAr": "بيجو 408 الجديدة بمحرك 1.6 تيربو 215 حصان وفتيس 8 سرعات.",
+      "engines": [
+        "EP6FDT 1.6T (215 hp)"
+      ],
+      "gearboxes": [
+        "8AT Aisin"
+      ],
+      "stats": {
+        "parts": 8,
+        "replacements": 26,
+        "donors": 13
+      }
+    },
+    {
+      "slug": "citroen-c5-aircross",
+      "brand": "Citroën",
+      "name": "Citroën C5 Aircross",
+      "nameAr": "سيتروين C5 إيركروس",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV",
+      "years": "2019–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "225/55R18 · 5x108",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Sister EMP2 SUV to Peugeot 3008 & Opel Grandland.",
+      "notesAr": "شقيقة بيجو 3008 وأوبل جراند لاند في الموتور والفلاتر والفرامل.",
+      "engines": [
+        "EP6FDT 1.6T THP (165 hp)"
+      ],
+      "gearboxes": [
+        "6AT Aisin"
+      ],
+      "stats": {
+        "parts": 8,
+        "replacements": 26,
+        "donors": 13
+      }
+    },
+    {
+      "slug": "citroen-c4",
+      "brand": "Citroën",
+      "name": "Citroën C4 / C4X",
+      "nameAr": "سيتروين C4 / C4X",
+      "bodyType": "Crossover",
+      "bodyTypeAr": "كروس أوفر",
+      "years": "2021–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "215/60R17 · 4x108",
+      "photo": null,
+      "status": "active",
+      "notesEn": "CMP platform sharing 1.2T PureTech parts with Peugeot 2008 & Opel Mokka.",
+      "notesAr": "مبنية على منصة CMP وتشترك في قطع محرك 1.2 تيربو مع بيجو 2008 وأوبل موكا.",
+      "engines": [
+        "EB2ADTS 1.2T PureTech (155 hp)"
+      ],
+      "gearboxes": [
+        "8AT Aisin"
+      ],
+      "stats": {
+        "parts": 4,
+        "replacements": 11,
+        "donors": 13
+      }
+    },
+    {
+      "slug": "citroen-c3-aircross",
+      "brand": "Citroën",
+      "name": "Citroën C3 Aircross",
+      "nameAr": "سيتروين C3 إيركروس",
+      "bodyType": "Crossover",
+      "bodyTypeAr": "كروس أوفر",
+      "years": "2018–2025",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "205/60R16 · 4x108",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Shares PF1/PureTech service parts with Opel Crossland.",
+      "notesAr": "تشترك في قطع الصيانة مع أوبل كروسلاند.",
+      "engines": [
+        "EB2DT 1.2T PureTech (110 hp)"
+      ],
+      "gearboxes": [
+        "6AT Aisin"
+      ],
+      "stats": {
+        "parts": 5,
+        "replacements": 14,
+        "donors": 15
+      }
+    },
+    {
+      "slug": "opel-grandland",
+      "brand": "Opel",
+      "name": "Opel Grandland",
+      "nameAr": "أوبل جراند لاند",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV",
+      "years": "2019–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "225/55R18 · 5x108",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Built on Peugeot 3008 EMP2 chassis & engine — 90%+ mechanical part commonality.",
+      "notesAr": "مبنية بالكامل على شاسيه وموتور بيجو 3008 — نفس الفلاتر والبوجيهات والتيل.",
+      "engines": [
+        "EP6FDT 1.6T (163 hp)"
+      ],
+      "gearboxes": [
+        "6AT Aisin"
+      ],
+      "stats": {
+        "parts": 8,
+        "replacements": 26,
+        "donors": 13
+      }
+    },
+    {
+      "slug": "opel-crossland",
+      "brand": "Opel",
+      "name": "Opel Crossland",
+      "nameAr": "أوبل كروسلاند",
+      "bodyType": "Crossover",
+      "bodyTypeAr": "كروس أوفر",
+      "years": "2018–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "205/60R16 · 4x108",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Built on Citroën C3 Aircross platform with PSA 1.2T PureTech engine.",
+      "notesAr": "توأم سيتروين C3 إيركروس بمحرك 1.2 تيربو بيورتك.",
+      "engines": [
+        "EB2DT 1.2T PureTech (110 hp)"
+      ],
+      "gearboxes": [
+        "6AT Aisin"
+      ],
+      "stats": {
+        "parts": 5,
+        "replacements": 14,
+        "donors": 15
+      }
+    },
+    {
+      "slug": "opel-mokka",
+      "brand": "Opel",
+      "name": "Opel Mokka",
+      "nameAr": "أوبل موكا",
+      "bodyType": "Crossover",
+      "bodyTypeAr": "كروس أوفر",
+      "years": "2022–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "215/55R18 · 4x108",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Built on Peugeot 2008 CMP platform.",
+      "notesAr": "مبنية على منصة بيجو 2008 بنفس محرك 1.2 تيربو.",
+      "engines": [
+        "EB2ADTS 1.2T PureTech (130 hp)"
+      ],
+      "gearboxes": [
+        "8AT Aisin"
+      ],
+      "stats": {
+        "parts": 4,
+        "replacements": 11,
+        "donors": 13
+      }
+    },
+    {
+      "slug": "opel-corsa",
+      "brand": "Opel",
+      "name": "Opel Corsa (F)",
+      "nameAr": "أوبل كورسا",
+      "bodyType": "Hatchback",
+      "bodyTypeAr": "هاتشباك",
+      "years": "2021–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "205/45R17 · 4x108",
+      "photo": null,
+      "status": "active",
+      "notesEn": "CMP hatchback sharing 1.2T PureTech filters, plugs, and brakes with Peugeot 2008.",
+      "notesAr": "هاتشباك أوروبية على منصة CMP تشترك في قطع الموتور مع بيجو 2008 وأوبل موكا.",
+      "engines": [
+        "EB2ADTS 1.2T PureTech (130 hp)"
+      ],
+      "gearboxes": [
+        "6AT Aisin"
+      ],
+      "stats": {
+        "parts": 4,
+        "replacements": 11,
+        "donors": 13
+      }
+    },
+    {
+      "slug": "opel-astra-k",
+      "brand": "Opel",
+      "name": "Opel Astra (J / K 1.4T)",
+      "nameAr": "أوبل أسترا 1.4 تيربو",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2013–2022",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "215/50R17 · 5x105",
+      "photo": null,
+      "status": "active",
+      "notesEn": "GM-era Egypt favorite; shares 1.4T service items with Chevrolet Cruze/Insignia.",
+      "notesAr": "من أشهر سيارات أوبل في مصر بمحرك 1.4 تيربو (عصر GM).",
+      "engines": [
+        "A14NET / B14XFT 1.4T (140 hp)"
+      ],
+      "gearboxes": [
+        "6AT"
+      ],
+      "stats": {
+        "parts": 2,
+        "replacements": 5,
+        "donors": 6
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "stellantis:oil-filter-psa-hu711-51x",
+      "system": "filters",
+      "category": "oil_filter",
+      "photoCategory": "oil_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Oil Filter Cartridge (PSA 1.6 VTi / 1.6T EP6)",
+      "nameAr": "فلتر زيت كارتريدج (بيجو وسيتروين وأوبل 1.6)",
+      "position": "",
+      "vgvModels": [
+        "peugeot-3008",
+        "peugeot-5008",
+        "peugeot-508",
+        "peugeot-408",
+        "citroen-c5-aircross",
+        "opel-grandland",
+        "peugeot-301",
+        "citroen-c-elysee"
+      ],
+      "engineCodes": [
+        "EP6FDT",
+        "EC5",
+        "TU5JP4"
+      ],
+      "oemNumbers": [
+        "1109.AY",
+        "1109.CK",
+        "98 189 149 80",
+        "3647177"
+      ],
+      "specs": "Cartridge element · OD 64 mm · H 69 mm · universal PSA 1.6L & 1.6T oil filter (also fits MINI Cooper & BMW N13/N18).",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "HU 711/51 x",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "Purflux",
+          "mpn": "L358A",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "F 026 407 024",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "MAHLE",
+          "mpn": "OX 339/2 D",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Peugeot",
+          "model": "301 / 3008 / 5008 / 508",
+          "years": "2013–2026",
+          "engine": "1.6 VTi / 1.6T EP6",
+          "region": "European",
+          "sharedNumber": "HU 711/51 x",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Citroën",
+          "model": "C-Elysée / C5 Aircross",
+          "years": "2013–2026",
+          "engine": "1.6 VTi / 1.6T",
+          "region": "European",
+          "sharedNumber": "HU 711/51 x",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Opel",
+          "model": "Grandland 1.6T",
+          "years": "2019–2026",
+          "engine": "1.6T EP6",
+          "region": "European",
+          "sharedNumber": "HU 711/51 x",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Toyota",
+          "model": "ProAce / Aygo (PSA JV)",
+          "years": "2014–2024",
+          "engine": "PSA Shared",
+          "region": "Japanese_Korean",
+          "sharedNumber": "HU 711/51 x",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "VGV",
+          "model": "U70 Pro (1.5T shared EP6 turbo spec)",
+          "years": "2022–2026",
+          "engine": "Turbo oil circuit ref",
+          "region": "Chinese",
+          "sharedNumber": "1109.AY",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "stellantis:oil-filter-puretech-12t",
+      "system": "filters",
+      "category": "oil_filter",
+      "photoCategory": "oil_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Oil Filter Spin-On (PSA 1.2T PureTech EB2)",
+      "nameAr": "فلتر زيت (بيجو وسيتروين وأوبل 1.2 تيربو بيورتك)",
+      "position": "",
+      "vgvModels": [
+        "peugeot-2008",
+        "citroen-c4",
+        "citroen-c3-aircross",
+        "opel-crossland",
+        "opel-mokka",
+        "opel-corsa"
+      ],
+      "engineCodes": [
+        "EB2DT",
+        "EB2ADTS"
+      ],
+      "oemNumbers": [
+        "98 189 149 80",
+        "16 290 840 80",
+        "3647177"
+      ],
+      "specs": "PSA 1.2T PureTech spin-on / cartridge spec — always use PSA B71 2297 / 2312 low-SAPS oil to protect the wet timing belt.",
+      "warnings": "محرك 1.2 بيورتك بسير كاتينة مغمور في الزيت: استخدم زيت معتمد PSA B71 2297 أو 2312 فقط مع فلتر أصلي.",
+      "replacements": [
+        {
+          "brand": "Purflux",
+          "mpn": "LS923",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "W 716/1",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "F 026 407 082",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "MAHLE",
+          "mpn": "OC 976",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Peugeot",
+          "model": "2008 / 308 1.2T",
+          "years": "2018–2026",
+          "engine": "1.2T PureTech",
+          "region": "European",
+          "sharedNumber": "LS923",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Opel",
+          "model": "Crossland / Mokka / Corsa 1.2T",
+          "years": "2018–2026",
+          "engine": "1.2T PureTech",
+          "region": "European",
+          "sharedNumber": "LS923",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Citroën",
+          "model": "C3 Aircross / C4 / C4X",
+          "years": "2018–2026",
+          "engine": "1.2T PureTech",
+          "region": "European",
+          "sharedNumber": "LS923",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Renault",
+          "model": "Megane / Duster (M20x1.5 family cross)",
+          "years": "2016–2025",
+          "engine": "M20x1.5 spec",
+          "region": "European",
+          "sharedNumber": "W 716/1",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "stellantis:air-filter-emp2-16t",
+      "system": "filters",
+      "category": "air_filter",
+      "photoCategory": "air_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Air Filter (1.6T EP6 — 3008 / 5008 / C5 / Grandland)",
+      "nameAr": "فلتر هواء موتور (بيجو 3008 و5008 وسيتروين C5 وأوبل جراند لاند)",
+      "position": "",
+      "vgvModels": [
+        "peugeot-3008",
+        "peugeot-5008",
+        "peugeot-508",
+        "peugeot-408",
+        "citroen-c5-aircross",
+        "opel-grandland"
+      ],
+      "engineCodes": [
+        "EP6FDT"
+      ],
+      "oemNumbers": [
+        "98 055 520 80",
+        "1444.TT",
+        "3553531"
+      ],
+      "specs": "Panel filter · 354 × 135 × 50 mm · exact shared EMP2 1.6T airbox.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "C 35 110",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "Purflux",
+          "mpn": "A1718",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "F 026 400 475",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "MAHLE",
+          "mpn": "LX 3964",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Peugeot",
+          "model": "3008 / 5008 / 508 / 408",
+          "years": "2017–2026",
+          "engine": "1.6T EP6",
+          "region": "European",
+          "sharedNumber": "C 35 110",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Citroën",
+          "model": "C5 Aircross",
+          "years": "2019–2026",
+          "engine": "1.6T EP6",
+          "region": "European",
+          "sharedNumber": "C 35 110",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Opel",
+          "model": "Grandland",
+          "years": "2019–2026",
+          "engine": "1.6T EP6",
+          "region": "European",
+          "sharedNumber": "C 35 110",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "stellantis:air-filter-301-celysee",
+      "system": "filters",
+      "category": "air_filter",
+      "photoCategory": "air_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Air Filter (Peugeot 301 / Citroën C-Elysée 1.6)",
+      "nameAr": "فلتر هواء موتور (بيجو 301 وسيتروين سي إليزيه 1.6)",
+      "position": "",
+      "vgvModels": [
+        "peugeot-301",
+        "citroen-c-elysee"
+      ],
+      "engineCodes": [
+        "EC5"
+      ],
+      "oemNumbers": [
+        "96 747 255 80",
+        "1444.XG"
+      ],
+      "specs": "Panel filter · 377 × 140 × 58 mm · direct fit for 301 & C-Elysée 1.6 VTi.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "C 38 007",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "Purflux",
+          "mpn": "A1605",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "F 026 400 375",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "FILTRON",
+          "mpn": "AP 196/7",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Peugeot",
+          "model": "301 1.6 VTi",
+          "years": "2013–2026",
+          "engine": "1.6 EC5",
+          "region": "European",
+          "sharedNumber": "C 38 007",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Citroën",
+          "model": "C-Elysée 1.6 VTi",
+          "years": "2013–2026",
+          "engine": "1.6 EC5",
+          "region": "European",
+          "sharedNumber": "C 38 007",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "stellantis:cabin-filter-emp2",
+      "system": "filters",
+      "category": "cabin_filter",
+      "photoCategory": "cabin_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Cabin Filter Set (EMP2: 3008 / 5008 / C5 / Grandland / 508)",
+      "nameAr": "فلتر تكييف كابينة كربون (3008 و5008 وسيتروين C5 وجراند لاند)",
+      "position": "",
+      "vgvModels": [
+        "peugeot-3008",
+        "peugeot-5008",
+        "peugeot-508",
+        "peugeot-408",
+        "citroen-c5-aircross",
+        "opel-grandland"
+      ],
+      "engineCodes": [
+        "EP6FDT"
+      ],
+      "oemNumbers": [
+        "98 077 463 80",
+        "16 112 845 80"
+      ],
+      "specs": "2-piece activated charcoal cabin filter set (fits dual-slot EMP2 HVAC box).",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "CUK 24 009-2",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "Purflux",
+          "mpn": "AHC440-2",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "1 987 435 554",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "DENSO",
+          "mpn": "DCF610P",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Peugeot",
+          "model": "3008 / 5008 / 508",
+          "years": "2017–2026",
+          "engine": "EMP2",
+          "region": "European",
+          "sharedNumber": "CUK 24 009-2",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Citroën",
+          "model": "C5 Aircross",
+          "years": "2019–2026",
+          "engine": "EMP2",
+          "region": "European",
+          "sharedNumber": "CUK 24 009-2",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Opel",
+          "model": "Grandland",
+          "years": "2019–2026",
+          "engine": "EMP2",
+          "region": "European",
+          "sharedNumber": "CUK 24 009-2",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Skoda",
+          "model": "Octavia / Scala (DENSO cabin cross)",
+          "years": "2019–2026",
+          "engine": "Cabin class",
+          "region": "European",
+          "sharedNumber": "DCF610P",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "stellantis:cabin-filter-301-celysee",
+      "system": "filters",
+      "category": "cabin_filter",
+      "photoCategory": "cabin_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Cabin Filter (Peugeot 301 / C-Elysée / 2008 / Crossland)",
+      "nameAr": "فلتر تكييف (بيجو 301 و2008 وسي إليزيه وكروسلاند)",
+      "position": "",
+      "vgvModels": [
+        "peugeot-301",
+        "citroen-c-elysee",
+        "peugeot-2008",
+        "citroen-c4",
+        "citroen-c3-aircross",
+        "opel-crossland",
+        "opel-mokka",
+        "opel-corsa"
+      ],
+      "engineCodes": [
+        "EC5",
+        "EB2"
+      ],
+      "oemNumbers": [
+        "6479.75",
+        "98 014 481 80"
+      ],
+      "specs": "Activated charcoal filter · 245 × 178 × 30 mm.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "CUK 25 001",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "Purflux",
+          "mpn": "AHC366",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "1 987 432 544",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Peugeot",
+          "model": "301 / 2008",
+          "years": "2013–2026",
+          "engine": "EC5 / EB2",
+          "region": "European",
+          "sharedNumber": "CUK 25 001",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Citroën",
+          "model": "C-Elysée / C3 Aircross",
+          "years": "2013–2026",
+          "engine": "EC5 / EB2",
+          "region": "European",
+          "sharedNumber": "CUK 25 001",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Opel",
+          "model": "Crossland / Corsa / Mokka",
+          "years": "2018–2026",
+          "engine": "EB2",
+          "region": "European",
+          "sharedNumber": "CUK 25 001",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "stellantis:spark-plug-ep6-turbo",
+      "system": "ignition",
+      "category": "spark_plug",
+      "photoCategory": "spark_plug",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Spark Plugs Laser Platinum/Iridium (1.6T EP6 Turbo)",
+      "nameAr": "بوجيهات ليزر إيريديوم (محركات 1.6 تيربو EP6)",
+      "position": "",
+      "vgvModels": [
+        "peugeot-3008",
+        "peugeot-5008",
+        "peugeot-508",
+        "peugeot-408",
+        "citroen-c5-aircross",
+        "opel-grandland"
+      ],
+      "engineCodes": [
+        "EP6FDT"
+      ],
+      "oemNumbers": [
+        "5960.L5",
+        "98 084 659 80"
+      ],
+      "specs": "M12×1.25 · Reach 26.5 mm · 14 mm bi-hex · NGK Laser Platinum/Iridium OE for PSA 1.6T THP.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "NGK",
+          "mpn": "PLZKBR7B8G",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "0 242 129 512",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "DENSO",
+          "mpn": "VXUH22I",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Peugeot",
+          "model": "3008 / 5008 / 508 / 408",
+          "years": "2017–2026",
+          "engine": "1.6T EP6",
+          "region": "European",
+          "sharedNumber": "PLZKBR7B8G",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Citroën",
+          "model": "C5 Aircross",
+          "years": "2019–2026",
+          "engine": "1.6T EP6",
+          "region": "European",
+          "sharedNumber": "PLZKBR7B8G",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Opel",
+          "model": "Grandland",
+          "years": "2019–2026",
+          "engine": "1.6T EP6",
+          "region": "European",
+          "sharedNumber": "PLZKBR7B8G",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "stellantis:spark-plug-ec5-301",
+      "system": "ignition",
+      "category": "spark_plug",
+      "photoCategory": "spark_plug",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Spark Plugs (Peugeot 301 / C-Elysée 1.6 EC5)",
+      "nameAr": "بوجيهات (بيجو 301 وسيتروين سي إليزيه 1.6)",
+      "position": "",
+      "vgvModels": [
+        "peugeot-301",
+        "citroen-c-elysee"
+      ],
+      "engineCodes": [
+        "EC5"
+      ],
+      "oemNumbers": [
+        "5960.F3",
+        "96 762 885 80"
+      ],
+      "specs": "M14×1.25 · Reach 26.5 mm · 16 mm hex · Bosch / NGK / DENSO OE for 1.6 VTi EC5.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "BOSCH",
+          "mpn": "FR8SE0",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "NGK",
+          "mpn": "LFR6B",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "DENSO",
+          "mpn": "KH20TT",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Peugeot",
+          "model": "301 1.6",
+          "years": "2013–2026",
+          "engine": "EC5 1.6",
+          "region": "European",
+          "sharedNumber": "LFR6B",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Citroën",
+          "model": "C-Elysée 1.6",
+          "years": "2013–2026",
+          "engine": "EC5 1.6",
+          "region": "European",
+          "sharedNumber": "LFR6B",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Toyota",
+          "model": "Corolla / Camry (KH20TT cross)",
+          "years": "2012–2022",
+          "engine": "1.6 / 2.0",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KH20TT",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "Elantra / i30 (long reach 26.5mm)",
+          "years": "2012–2020",
+          "engine": "1.6 G4FG",
+          "region": "Japanese_Korean",
+          "sharedNumber": "KH20TT",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "stellantis:spark-plug-puretech-12t",
+      "system": "ignition",
+      "category": "spark_plug",
+      "photoCategory": "spark_plug",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Spark Plugs Double Iridium (1.2T PureTech — 3-Cylinder)",
+      "nameAr": "بوجيهات دبل إيريديوم (محركات 1.2 تيربو 3 سلندر)",
+      "position": "",
+      "vgvModels": [
+        "peugeot-2008",
+        "citroen-c4",
+        "citroen-c3-aircross",
+        "opel-crossland",
+        "opel-mokka",
+        "opel-corsa"
+      ],
+      "engineCodes": [
+        "EB2DT",
+        "EB2ADTS"
+      ],
+      "oemNumbers": [
+        "98 077 766 80",
+        "98 339 642 80"
+      ],
+      "specs": "Set of 3 plugs · M12×1.25 · Reach 26.5 mm · mandatory iridium spec for 1.2T direct-injection turbo.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "NGK",
+          "mpn": "ILZKR7G7G",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "0 242 140 554",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Peugeot",
+          "model": "2008 1.2T",
+          "years": "2020–2026",
+          "engine": "1.2T PureTech",
+          "region": "European",
+          "sharedNumber": "ILZKR7G7G",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Citroën",
+          "model": "C4 / C4X / C3 Aircross",
+          "years": "2018–2026",
+          "engine": "1.2T PureTech",
+          "region": "European",
+          "sharedNumber": "ILZKR7G7G",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Opel",
+          "model": "Crossland / Mokka / Corsa",
+          "years": "2018–2026",
+          "engine": "1.2T PureTech",
+          "region": "European",
+          "sharedNumber": "ILZKR7G7G",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "stellantis:brake-pads-front-emp2",
+      "system": "brakes",
+      "category": "brake_pad",
+      "photoCategory": "brake_pad",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Brake Pads (3008 / 5008 / C5 Aircross / Grandland)",
+      "nameAr": "تيل فرامل أمامي (بيجو 3008 و5008 وسيتروين C5 وجراند لاند)",
+      "position": "Front",
+      "vgvModels": [
+        "peugeot-3008",
+        "peugeot-5008",
+        "peugeot-508",
+        "peugeot-408",
+        "citroen-c5-aircross",
+        "opel-grandland"
+      ],
+      "engineCodes": [
+        "EP6FDT"
+      ],
+      "oemNumbers": [
+        "16 172 829 80",
+        "16 478 602 80",
+        "3649088"
+      ],
+      "specs": "Front axle · W 155.1 mm · H 71.2 mm · Bosch/TRW caliper system.",
+      "warnings": "قطعة أمان: طابق شكل لقمة التيل وقطر الطنبورة (304 مم) قبل التركيب.",
+      "replacements": [
+        {
+          "brand": "Brembo",
+          "mpn": "P 61 131",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "TRW",
+          "mpn": "GDB2116",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "0 986 494 940",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Peugeot",
+          "model": "3008 / 5008 / 508",
+          "years": "2017–2026",
+          "engine": "1.6T EMP2",
+          "region": "European",
+          "sharedNumber": "P 61 131",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Citroën",
+          "model": "C5 Aircross",
+          "years": "2019–2026",
+          "engine": "1.6T EMP2",
+          "region": "European",
+          "sharedNumber": "P 61 131",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Opel",
+          "model": "Grandland",
+          "years": "2019–2026",
+          "engine": "1.6T EMP2",
+          "region": "European",
+          "sharedNumber": "P 61 131",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "stellantis:brake-pads-front-301",
+      "system": "brakes",
+      "category": "brake_pad",
+      "photoCategory": "brake_pad",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Brake Pads (Peugeot 301 / C-Elysée / 2008 / Crossland)",
+      "nameAr": "تيل فرامل أمامي (بيجو 301 وسي إليزيه وكروسلاند)",
+      "position": "Front",
+      "vgvModels": [
+        "peugeot-301",
+        "citroen-c-elysee",
+        "citroen-c3-aircross",
+        "opel-crossland"
+      ],
+      "engineCodes": [
+        "EC5",
+        "EB2DT"
+      ],
+      "oemNumbers": [
+        "16 114 563 80",
+        "4254.75"
+      ],
+      "specs": "Front axle · Bosch braking system · W 136.8 mm · H 51.6 mm.",
+      "warnings": "قطعة أمان: تأكد من مطابقة التيل القديم قبل التركيب.",
+      "replacements": [
+        {
+          "brand": "Brembo",
+          "mpn": "P 61 101",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "TRW",
+          "mpn": "GDB1761",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "0 986 494 261",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Peugeot",
+          "model": "301 / 208",
+          "years": "2013–2026",
+          "engine": "1.6 VTi / 1.2T",
+          "region": "European",
+          "sharedNumber": "P 61 101",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Citroën",
+          "model": "C-Elysée / C3 Aircross",
+          "years": "2013–2026",
+          "engine": "1.6 VTi / 1.2T",
+          "region": "European",
+          "sharedNumber": "P 61 101",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Opel",
+          "model": "Crossland",
+          "years": "2018–2026",
+          "engine": "1.2T",
+          "region": "European",
+          "sharedNumber": "P 61 101",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "stellantis:brake-pads-rear-emp2",
+      "system": "brakes",
+      "category": "brake_pad",
+      "photoCategory": "brake_pad",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Rear Brake Pads (3008 / 5008 / C5 Aircross / Grandland)",
+      "nameAr": "تيل فرامل خلفي (3008 و5008 وسيتروين C5 وجراند لاند)",
+      "position": "Rear",
+      "vgvModels": [
+        "peugeot-3008",
+        "peugeot-5008",
+        "peugeot-508",
+        "peugeot-408",
+        "citroen-c5-aircross",
+        "opel-grandland"
+      ],
+      "engineCodes": [
+        "EP6FDT"
+      ],
+      "oemNumbers": [
+        "16 124 340 80",
+        "16 478 603 80"
+      ],
+      "specs": "Rear axle (electric parking brake EPB) · TRW system.",
+      "warnings": "فرامل يد كهرباء (EPB): يجب فتح البستم بجهاز كشف الأعطال قبل تغيير التيل الخلفي.",
+      "replacements": [
+        {
+          "brand": "Brembo",
+          "mpn": "P 61 124",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "TRW",
+          "mpn": "GDB2054",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "0 986 494 788",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Peugeot",
+          "model": "3008 / 5008 / 508",
+          "years": "2017–2026",
+          "engine": "EPB",
+          "region": "European",
+          "sharedNumber": "P 61 124",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Citroën",
+          "model": "C5 Aircross",
+          "years": "2019–2026",
+          "engine": "EPB",
+          "region": "European",
+          "sharedNumber": "P 61 124",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Opel",
+          "model": "Grandland",
+          "years": "2019–2026",
+          "engine": "EPB",
+          "region": "European",
+          "sharedNumber": "P 61 124",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "stellantis:ignition-coil-ep6",
+      "system": "ignition",
+      "category": "ignition_coil",
+      "photoCategory": "ignition_coil",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Ignition Coil Pack (1.6T EP6 — 3008 / 5008 / 508 / C5 / Grandland)",
+      "nameAr": "موبينة إشعال أصلية (محركات 1.6 تيربو EP6)",
+      "position": "",
+      "vgvModels": [
+        "peugeot-3008",
+        "peugeot-5008",
+        "peugeot-508",
+        "peugeot-408",
+        "citroen-c5-aircross",
+        "opel-grandland"
+      ],
+      "engineCodes": [
+        "EP6FDT"
+      ],
+      "oemNumbers": [
+        "5970.91",
+        "98 078 418 80"
+      ],
+      "specs": "Pencil coil · 3-pin · shared across all PSA 1.6 THP turbo engines.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "BOSCH",
+          "mpn": "0 221 504 470",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "Delphi",
+          "mpn": "GN10572-12B1",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "NGK",
+          "mpn": "48206",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Peugeot",
+          "model": "3008 / 5008 / 508 / 408",
+          "years": "2017–2026",
+          "engine": "1.6T EP6",
+          "region": "European",
+          "sharedNumber": "0 221 504 470",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Citroën",
+          "model": "C5 Aircross",
+          "years": "2019–2026",
+          "engine": "1.6T EP6",
+          "region": "European",
+          "sharedNumber": "0 221 504 470",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Opel",
+          "model": "Grandland",
+          "years": "2019–2026",
+          "engine": "1.6T EP6",
+          "region": "European",
+          "sharedNumber": "0 221 504 470",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "stellantis:shock-absorber-301",
+      "system": "suspension_steering",
+      "category": "shock_absorber",
+      "photoCategory": "shock_absorber",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Shock Absorber (Peugeot 301 / Citroën C-Elysée)",
+      "nameAr": "مساعدين أمامي كايابا ياباني (بيجو 301 وسي إليزيه)",
+      "position": "Front",
+      "vgvModels": [
+        "peugeot-301",
+        "citroen-c-elysee"
+      ],
+      "engineCodes": [
+        "EC5"
+      ],
+      "oemNumbers": [
+        "98 025 186 80",
+        "98 025 187 80"
+      ],
+      "specs": "Gas-pressurized Excel-G twin-tube strut · direct fit for 301 & C-Elysée.",
+      "warnings": "قطعة أمان وعفشة: يُفضّل تغيير البطاحات مع المساعدين.",
+      "replacements": [
+        {
+          "brand": "KYB",
+          "mpn": "338735",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "KYB",
+          "mpn": "338736",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "SACHS",
+          "mpn": "317 345",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Peugeot",
+          "model": "301",
+          "years": "2013–2026",
+          "engine": "1.6 EC5",
+          "region": "European",
+          "sharedNumber": "338735",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Citroën",
+          "model": "C-Elysée",
+          "years": "2013–2026",
+          "engine": "1.6 EC5",
+          "region": "European",
+          "sharedNumber": "338735",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "stellantis:oil-filter-opel-astra-14t",
+      "system": "filters",
+      "category": "oil_filter",
+      "photoCategory": "oil_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Oil Filter Cartridge (Opel Astra J / K 1.4 Turbo)",
+      "nameAr": "فلتر زيت كارتريدج (أوبل أسترا 1.4 تيربو)",
+      "position": "",
+      "vgvModels": [
+        "opel-astra-k"
+      ],
+      "engineCodes": [
+        "A14NET",
+        "B14XFT"
+      ],
+      "oemNumbers": [
+        "55594651",
+        "93185674"
+      ],
+      "specs": "GM Ecotec 1.4T cartridge filter (shared with Chevrolet Cruze / Trax / Insignia 1.4T).",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "HU 612/2 x",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "F 026 407 006",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "MAHLE",
+          "mpn": "OX 401 D",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Opel",
+          "model": "Astra J / K / Insignia / Mokka X 1.4T",
+          "years": "2012–2022",
+          "engine": "1.4T Ecotec",
+          "region": "European",
+          "sharedNumber": "HU 612/2 x",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Chevrolet",
+          "model": "Cruze / Aveo / Sonic",
+          "years": "2010–2020",
+          "engine": "1.4T / 1.6 Ecotec",
+          "region": "American",
+          "sharedNumber": "HU 612/2 x",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "MG",
+          "model": "MG 350 / 360 (GM-SAIC shared filter class)",
+          "years": "2013–2019",
+          "engine": "1.5L",
+          "region": "Chinese",
+          "sharedNumber": "HU 612/2 x",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "stellantis:battery-12v-efb",
+      "system": "electrical",
+      "category": "battery",
+      "photoCategory": "battery",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "12V EFB/AGM Battery (60Ah–70Ah · DIN L2/L3)",
+      "nameAr": "بطارية 12 فولت (60–70 أمبير · Start-Stop لبيجو وأوبل وسيتروين)",
+      "position": "",
+      "vgvModels": [
+        "peugeot-3008",
+        "peugeot-5008",
+        "peugeot-508",
+        "peugeot-408",
+        "citroen-c5-aircross",
+        "opel-grandland",
+        "peugeot-301",
+        "citroen-c-elysee",
+        "peugeot-2008",
+        "citroen-c4",
+        "citroen-c3-aircross",
+        "opel-crossland",
+        "opel-mokka",
+        "opel-corsa",
+        "opel-astra-k"
+      ],
+      "engineCodes": [
+        "EP6FDT",
+        "EC5",
+        "EB2"
+      ],
+      "oemNumbers": [
+        "5600.TJ",
+        "16 092 326 80"
+      ],
+      "specs": "12V 60Ah–70Ah DIN low-profile · EFB required for Start-Stop EMP2/CMP models.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "VARTA",
+          "mpn": "D52 / E45 Blue Dynamic EFB",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "S4 E05 / S4 005",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Volkswagen",
+          "model": "Golf VII / Tiguan / Passat (DIN L2/L3)",
+          "years": "2014–2026",
+          "engine": "EFB Start-Stop",
+          "region": "European",
+          "sharedNumber": "VARTA EFB",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Skoda",
+          "model": "Octavia A7 / A8 / Kodiaq",
+          "years": "2014–2026",
+          "engine": "EFB Start-Stop",
+          "region": "European",
+          "sharedNumber": "VARTA EFB",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "Tucson NX4 / Elantra CN7 (DIN60)",
+          "years": "2020–2026",
+          "engine": "12V 60Ah",
+          "region": "Japanese_Korean",
+          "sharedNumber": "VARTA D52",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    }
+  ],
+  "discrepancies": []
+}

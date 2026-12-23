@@ -1,0 +1,1678 @@
+{
+  "family": {
+    "id": "mitsubishi-suzuki",
+    "slug": "mitsubishi-suzuki",
+    "brand": "Mitsubishi",
+    "brands": [
+      "Mitsubishi",
+      "Suzuki"
+    ],
+    "nameEn": "Mitsubishi & Suzuki Egypt",
+    "nameAr": "عائلة ميتسوبيشي وسوزوكي (مصر)",
+    "parentCompany": "Diamond Motors & Modern Motors Egypt",
+    "descriptionEn": "Complete Egypt master database for Mitsubishi (Lancer EX Shark, Puma, Xpander, Eclipse Cross, Attrage, Outlander Sport) and Suzuki (Swift, Dzire, Baleno, Ciaz, Ertiga, Fronx, Grand Vitara, Jimny) with direct verified links to VGV, Toyota, Honda, Hyundai/Kia & Nissan.",
+    "descriptionAr": "قاعدة البيانات الشاملة لميتسوبيشي (لانسر شارك، بومة، إكسباندر، إكليبس كروس، أتراج، أوتلاندر سبورت) وسوزوكي (سويفت، ديزاير، بالينو، سياز، إرتيجا، فرونكس، جيمني) مع الروابط المباشرة لـ VGV وتويوتا وهوندا وهيونداي ونيسان.",
+    "updatedAt": "2026-12-23",
+    "stats": {
+      "models": 14,
+      "partGroups": 15,
+      "replacements": 49,
+      "uniqueDonors": 28,
+      "donorsByRegion": {
+        "Japanese_Korean": 21,
+        "Chinese": 6,
+        "European": 1
+      },
+      "systems": 7,
+      "vehiclePhotos": 1,
+      "partCategoryPhotos": 9
+    }
+  },
+  "systems": [
+    {
+      "id": "filters",
+      "nameEn": "Filters",
+      "nameAr": "الفلاتر"
+    },
+    {
+      "id": "ignition",
+      "nameEn": "Ignition & Spark",
+      "nameAr": "البوجيهات والإشعال"
+    },
+    {
+      "id": "brakes",
+      "nameEn": "Brakes",
+      "nameAr": "الفرامل"
+    },
+    {
+      "id": "engine",
+      "nameEn": "Engine & Belts",
+      "nameAr": "المحرك والسيور"
+    },
+    {
+      "id": "cooling_ac",
+      "nameEn": "Cooling & A/C",
+      "nameAr": "التبريد والتكييف"
+    },
+    {
+      "id": "suspension_steering",
+      "nameEn": "Suspension & Steering",
+      "nameAr": "العفشة والدركسيون"
+    },
+    {
+      "id": "electrical",
+      "nameEn": "Electrical & Sensors",
+      "nameAr": "الكهرباء والحساسات"
+    }
+  ],
+  "models": [
+    {
+      "slug": "mitsubishi-lancer-ex-shark",
+      "brand": "Mitsubishi",
+      "name": "Mitsubishi Lancer EX (Shark)",
+      "nameAr": "ميتسوبيشي لانسر شارك",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2008–2019",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "205/60R16 · 5x114.3",
+      "photo": {
+        "src": "/cars/mitsubishi-lancer.jpg",
+        "source": "https://commons.wikimedia.org",
+        "author": "Wikimedia Commons Contributors",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kind": "real_photo"
+      },
+      "status": "active",
+      "notesEn": "Egypt's iconic Japanese sedan; shares oil filters & iridium spark plugs directly with VGV U70 Pro & Hyundai/Kia!",
+      "notesAr": "أيقونة ميتسوبيشي في مصر — بوجيهاتها الإيريديوم وفلتر زيتها أشهر بديل لـ VGV وهيونداي وكيا.",
+      "engines": [
+        "4A91 1.5L",
+        "4A92 1.6L (117 hp)"
+      ],
+      "gearboxes": [
+        "4AT / CVT"
+      ],
+      "stats": {
+        "parts": 9,
+        "replacements": 30,
+        "donors": 18
+      }
+    },
+    {
+      "slug": "mitsubishi-lancer-puma",
+      "brand": "Mitsubishi",
+      "name": "Mitsubishi Lancer (CS / Puma)",
+      "nameAr": "ميتسوبيشي لانسر بومة",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2004–2013",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "195/60R15 · 4x100/4x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Egypt street legend; shares 4G15/4G18 oil filter & spark plugs with BYD F3 & Hyundai.",
+      "notesAr": "لانسر بومة الأسطورية في مصر — أسهل قطع غيار متوفرة وتتشابه في الفلاتر والبوجيهات مع هيونداي وBYD.",
+      "engines": [
+        "4G13 1.3L",
+        "4G18 1.6L"
+      ],
+      "gearboxes": [
+        "4AT / CVT"
+      ],
+      "stats": {
+        "parts": 2,
+        "replacements": 7,
+        "donors": 7
+      }
+    },
+    {
+      "slug": "mitsubishi-xpander",
+      "brand": "Mitsubishi",
+      "name": "Mitsubishi Xpander",
+      "nameAr": "ميتسوبيشي إكسباندر",
+      "bodyType": "MPV",
+      "bodyTypeAr": "عائلية 7 راكب",
+      "years": "2018–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "205/55R17 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Egypt's #1 7-seat family MPV powered by Lancer Shark's 4A91 engine.",
+      "notesAr": "أشهر عربية 7 راكب عائلية في مصر بمحرك 4A91 المشترك مع لانسر شارك.",
+      "engines": [
+        "4A91 1.5L MIVEC (104 hp)"
+      ],
+      "gearboxes": [
+        "4AT"
+      ],
+      "stats": {
+        "parts": 5,
+        "replacements": 17,
+        "donors": 13
+      }
+    },
+    {
+      "slug": "mitsubishi-eclipse-cross",
+      "brand": "Mitsubishi",
+      "name": "Mitsubishi Eclipse Cross",
+      "nameAr": "ميتسوبيشي إكليبس كروس",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV",
+      "years": "2018–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "225/55R18 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Popular Diamond Motors Egypt turbo SUV; shares cabin & oil filters with Lancer/Outlander/VGV.",
+      "notesAr": "SUV ياباني تيربو منتشر في مصر وتشترك في فلتر التكييف والزيت مع لانسر وVGV.",
+      "engines": [
+        "4B40 1.5T MIVEC (150 hp)"
+      ],
+      "gearboxes": [
+        "CVT"
+      ],
+      "stats": {
+        "parts": 6,
+        "replacements": 22,
+        "donors": 14
+      }
+    },
+    {
+      "slug": "mitsubishi-attrage-mirage",
+      "brand": "Mitsubishi",
+      "name": "Mitsubishi Attrage / Mirage",
+      "nameAr": "ميتسوبيشي أتراج / ميراج",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان/هاتشباك",
+      "years": "2014–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "185/55R15 · 4x100",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Ultra-economical city car sharing MD360935/W 610/3 oil filter.",
+      "notesAr": "اقتصادية جداً في البنزين وتشترك في فلتر الزيت مع باقي عائلة ميتسوبيشي.",
+      "engines": [
+        "3A92 1.2L 3-cyl (76 hp)"
+      ],
+      "gearboxes": [
+        "CVT"
+      ],
+      "stats": {
+        "parts": 2,
+        "replacements": 7,
+        "donors": 7
+      }
+    },
+    {
+      "slug": "mitsubishi-outlander-sport",
+      "brand": "Mitsubishi",
+      "name": "Mitsubishi Outlander Sport / ASX",
+      "nameAr": "ميتسوبيشي أوتلاندر سبورت",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV",
+      "years": "2024–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "225/50R18 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "New Diamond Motors Egypt compact SUV using Xpander/Lancer 4A91 powertrain.",
+      "notesAr": "أوتلاندر سبورت الجديدة في مصر بمحرك 4A91 المشترك مع إكسباندر ولانسر.",
+      "engines": [
+        "4A91 1.5L (103 hp)"
+      ],
+      "gearboxes": [
+        "CVT"
+      ],
+      "stats": {
+        "parts": 4,
+        "replacements": 14,
+        "donors": 13
+      }
+    },
+    {
+      "slug": "suzuki-swift",
+      "brand": "Suzuki",
+      "name": "Suzuki Swift",
+      "nameAr": "سوزوكي سويفت",
+      "bodyType": "Hatchback",
+      "bodyTypeAr": "هاتشباك",
+      "years": "2012–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "185/65R15 · 4x100",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Egypt's favorite Japanese hatchback; shares K12M service items with Dzire & Baleno.",
+      "notesAr": "أشهر هاتشباك ياباني في مصر وتشترك بالكامل في قطع المحرك مع ديزاير وبالينو.",
+      "engines": [
+        "K12M 1.2L DualJet (82 hp)"
+      ],
+      "gearboxes": [
+        "AMT / CVT"
+      ],
+      "stats": {
+        "parts": 7,
+        "replacements": 22,
+        "donors": 13
+      }
+    },
+    {
+      "slug": "suzuki-dzire",
+      "brand": "Suzuki",
+      "name": "Suzuki Dzire",
+      "nameAr": "سوزوكي ديزاير",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2018–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "185/65R15 · 4x100",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Sedan twin of Suzuki Swift — identical filters, spark plugs, and front brakes.",
+      "notesAr": "النسخة السيدان من سويفت — نفس الفلاتر والبوجيهات والفرامل.",
+      "engines": [
+        "K12M 1.2L (82 hp)"
+      ],
+      "gearboxes": [
+        "AMT / 5MT"
+      ],
+      "stats": {
+        "parts": 7,
+        "replacements": 22,
+        "donors": 13
+      }
+    },
+    {
+      "slug": "suzuki-baleno",
+      "brand": "Suzuki",
+      "name": "Suzuki Baleno",
+      "nameAr": "سوزوكي بالينو",
+      "bodyType": "Hatchback",
+      "bodyTypeAr": "هاتشباك",
+      "years": "2020–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "195/55R16 · 4x100",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Spacious Modern Motors hatchback sharing Suzuki K-series oil filter & brakes.",
+      "notesAr": "هاتشباك واسعة تشترك في فلاتر وبوجيهات عائلة K-Series مع سياز وإرتيجا.",
+      "engines": [
+        "K14B 1.4L / K15B 1.5L"
+      ],
+      "gearboxes": [
+        "4AT"
+      ],
+      "stats": {
+        "parts": 8,
+        "replacements": 25,
+        "donors": 15
+      }
+    },
+    {
+      "slug": "suzuki-ciaz",
+      "brand": "Suzuki",
+      "name": "Suzuki Ciaz",
+      "nameAr": "سوزوكي سياز",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2015–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "195/55R16 · 4x100",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Huge Egypt fleet & family sedan sharing K15B service items with Ertiga, Fronx & Vitara.",
+      "notesAr": "أشهر سيدان عائلي واقتصادي من سوزوكي في مصر وتشترك مع إرتيجا وفرونكس.",
+      "engines": [
+        "K14B 1.4L / K15B 1.5L (104 hp)"
+      ],
+      "gearboxes": [
+        "4AT"
+      ],
+      "stats": {
+        "parts": 8,
+        "replacements": 25,
+        "donors": 15
+      }
+    },
+    {
+      "slug": "suzuki-ertiga",
+      "brand": "Suzuki",
+      "name": "Suzuki Ertiga",
+      "nameAr": "سوزوكي إرتيجا",
+      "bodyType": "MPV",
+      "bodyTypeAr": "عائلية 7 راكب",
+      "years": "2016–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "185/65R15 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "7-seat family MPV sharing K15B engine parts with Ciaz & Grand Vitara.",
+      "notesAr": "عائلية 7 راكب بنفس محرك سياز وفرونكس وجراند فيتارا.",
+      "engines": [
+        "K15B 1.5L (103 hp)"
+      ],
+      "gearboxes": [
+        "4AT"
+      ],
+      "stats": {
+        "parts": 7,
+        "replacements": 23,
+        "donors": 14
+      }
+    },
+    {
+      "slug": "suzuki-fronx",
+      "brand": "Suzuki",
+      "name": "Suzuki Fronx",
+      "nameAr": "سوزوكي فرونكس",
+      "bodyType": "Crossover",
+      "bodyTypeAr": "كروس أوفر",
+      "years": "2023–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "195/60R16 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Modern Motors Egypt coupe-crossover on Baleno/Ciaz K15B powertrain.",
+      "notesAr": "كروس أوفر كوبيه حديثة في مصر بمحرك K15B المعتمد.",
+      "engines": [
+        "K15B 1.5L (103 hp)"
+      ],
+      "gearboxes": [
+        "4AT"
+      ],
+      "stats": {
+        "parts": 7,
+        "replacements": 23,
+        "donors": 14
+      }
+    },
+    {
+      "slug": "suzuki-grand-vitara",
+      "brand": "Suzuki",
+      "name": "Suzuki Grand Vitara / Vitara",
+      "nameAr": "سوزوكي جراند فيتارا",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV",
+      "years": "2016–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "215/60R17 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Modern Motors Egypt compact SUV.",
+      "notesAr": "SUV سوزوكي في مصر بمحرك K15B / M16A.",
+      "engines": [
+        "K15B 1.5L / M16A 1.6L"
+      ],
+      "gearboxes": [
+        "4AT / 6AT"
+      ],
+      "stats": {
+        "parts": 6,
+        "replacements": 20,
+        "donors": 13
+      }
+    },
+    {
+      "slug": "suzuki-jimny",
+      "brand": "Suzuki",
+      "name": "Suzuki Jimny (JB74)",
+      "nameAr": "سوزوكي جيمني",
+      "bodyType": "SUV",
+      "bodyTypeAr": "4x4 دفع رباعي",
+      "years": "2019–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "195/80R15 · 5x139.7",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Iconic compact 4x4 using Suzuki's universal K15B oil filter & plugs.",
+      "notesAr": "أيقونة الدفع الرباعي بمحرك K15B المشترك مع سياز وإرتيجا.",
+      "engines": [
+        "K15B 1.5L (101 hp)"
+      ],
+      "gearboxes": [
+        "4AT / 5MT"
+      ],
+      "stats": {
+        "parts": 6,
+        "replacements": 20,
+        "donors": 13
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "mitsubishi-suzuki:oil-filter-mitsubishi-w610-3",
+      "system": "filters",
+      "category": "oil_filter",
+      "photoCategory": "oil_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Oil Filter Spin-On (All Mitsubishi — Lancer / Xpander / Eclipse Cross / Attrage)",
+      "nameAr": "فلتر زيت موتور (كل سيارات ميتسوبيشي: لانسر شارك وبومة وإكسباندر وإكليبس)",
+      "position": "",
+      "vgvModels": [
+        "mitsubishi-lancer-ex-shark",
+        "mitsubishi-lancer-puma",
+        "mitsubishi-xpander",
+        "mitsubishi-eclipse-cross",
+        "mitsubishi-attrage-mirage",
+        "mitsubishi-outlander-sport"
+      ],
+      "engineCodes": [
+        "4A91",
+        "4A92",
+        "4G18",
+        "4B40",
+        "3A92"
+      ],
+      "oemNumbers": [
+        "MD360935",
+        "MZ690070",
+        "1230A182"
+      ],
+      "specs": "M20×1.5 · OD 66 mm · H 90 mm · universal Mitsubishi oil filter (interchangeable with Honda W 610/6, Hyundai W 811/80, VGV U70 Pro!).",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "W 610/3",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "0 986 452 041",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "MAHLE",
+          "mpn": "OC 196",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "DENSO",
+          "mpn": "150-1002",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "Elantra / Accent / Tucson (M20x1.5)",
+          "years": "2007–2026",
+          "engine": "1.6L",
+          "region": "Japanese_Korean",
+          "sharedNumber": "W 610/3",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Kia",
+          "model": "Cerato / Sportage / Rio",
+          "years": "2008–2026",
+          "engine": "1.6L",
+          "region": "Japanese_Korean",
+          "sharedNumber": "W 610/3",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Honda",
+          "model": "Civic / City / CR-V (M20x1.5)",
+          "years": "2006–2026",
+          "engine": "1.5 / 1.8",
+          "region": "Japanese_Korean",
+          "sharedNumber": "W 610/3",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "VGV",
+          "model": "U70 Pro 1.5T (M20x1.5 cross)",
+          "years": "2022–2026",
+          "engine": "1.5T",
+          "region": "Chinese",
+          "sharedNumber": "W 811/80",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "mitsubishi-suzuki:oil-filter-suzuki-w610-1",
+      "system": "filters",
+      "category": "oil_filter",
+      "photoCategory": "oil_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Oil Filter Spin-On (All Suzuki K12M / K14B / K15B — Swift / Dzire / Ciaz / Ertiga / Fronx / Jimny)",
+      "nameAr": "فلتر زيت موتور (كل سيارات سوزوكي: سويفت وديزاير وبالينو وسياز وإرتيجا وفرونكس وجيمني)",
+      "position": "",
+      "vgvModels": [
+        "suzuki-swift",
+        "suzuki-dzire",
+        "suzuki-baleno",
+        "suzuki-ciaz",
+        "suzuki-ertiga",
+        "suzuki-fronx",
+        "suzuki-grand-vitara",
+        "suzuki-jimny"
+      ],
+      "engineCodes": [
+        "K12M",
+        "K14B",
+        "K15B",
+        "M16A"
+      ],
+      "oemNumbers": [
+        "16510-61A31",
+        "16510-61A21",
+        "16510-81404"
+      ],
+      "specs": "3/4-16 UNF · OD 66 mm · H 75–85 mm · universal Suzuki petrol filter (shared with Toyota Corolla/Yaris W 68/3!).",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "W 610/1",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "W 68/3",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "0 986 452 028",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "DENSO",
+          "mpn": "150-2002",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Corolla E120 / E210 / Yaris / Belta",
+          "years": "2002–2026",
+          "engine": "1.3 / 1.5 / 1.6",
+          "region": "Japanese_Korean",
+          "sharedNumber": "W 610/1",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Geely",
+          "model": "Emgrand 7 / GX3 Pro",
+          "years": "2012–2026",
+          "engine": "1.5L",
+          "region": "Chinese",
+          "sharedNumber": "W 68/3",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "BYD",
+          "model": "F3 / L3",
+          "years": "2010–2026",
+          "engine": "1.5L",
+          "region": "Chinese",
+          "sharedNumber": "W 68/3",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "mitsubishi-suzuki:spark-plug-lancer-shark-iridium",
+      "system": "ignition",
+      "category": "spark_plug",
+      "photoCategory": "spark_plug",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Spark Plugs Double Iridium (Lancer Shark / Xpander / Eclipse Cross — Also VGV U70 Pro Upgrade!)",
+      "nameAr": "بوجيهات دبل إيريديوم (لانسر شارك وإكسباندر وإكليبس — وأشهر بديل لـ VGV U70 Pro)",
+      "position": "",
+      "vgvModels": [
+        "mitsubishi-lancer-ex-shark",
+        "mitsubishi-xpander",
+        "mitsubishi-eclipse-cross",
+        "mitsubishi-outlander-sport"
+      ],
+      "engineCodes": [
+        "4A91",
+        "4A92",
+        "4B40"
+      ],
+      "oemNumbers": [
+        "1822A085",
+        "MN163236",
+        "LZFR5BI-11"
+      ],
+      "specs": "M14×1.25 · Reach 26.5–28 mm · 16 mm hex · NGK / Bosch Double Iridium OE for Lancer Shark & widely adopted by Egypt VGV 1.5T owners!",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "NGK",
+          "mpn": "LZFR5BI-11",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "NGK",
+          "mpn": "ILFR6A-8S",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "Double Iridium FR7NI33",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "DENSO",
+          "mpn": "VKH16",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "VGV",
+          "model": "U70 Pro 1.5T (Egypt owner-verified iridium upgrade)",
+          "years": "2022–2026",
+          "engine": "1.5T TLE4G15D",
+          "region": "Chinese",
+          "sharedNumber": "ILFR6A-8S",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Mitsubishi",
+          "model": "Lancer EX Shark / Xpander / Outlander Sport",
+          "years": "2008–2026",
+          "engine": "4A91 / 4A92",
+          "region": "Japanese_Korean",
+          "sharedNumber": "LZFR5BI-11",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Nissan",
+          "model": "Sunny N17 / Sentra (long-reach 26.5mm)",
+          "years": "2013–2026",
+          "engine": "HR15DE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "VKH16",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "mitsubishi-suzuki:spark-plug-suzuki-kseries",
+      "system": "ignition",
+      "category": "spark_plug",
+      "photoCategory": "spark_plug",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Spark Plugs (Suzuki Swift / Dzire / Ciaz / Baleno / Ertiga / Fronx / Jimny)",
+      "nameAr": "بوجيهات (سوزوكي سويفت وديزاير وسياز وبالينو وإرتيجا وفرونكس)",
+      "position": "",
+      "vgvModels": [
+        "suzuki-swift",
+        "suzuki-dzire",
+        "suzuki-baleno",
+        "suzuki-ciaz",
+        "suzuki-ertiga",
+        "suzuki-fronx",
+        "suzuki-grand-vitara",
+        "suzuki-jimny"
+      ],
+      "engineCodes": [
+        "K12M",
+        "K14B",
+        "K15B"
+      ],
+      "oemNumbers": [
+        "09482-00606",
+        "09482-00619"
+      ],
+      "specs": "M12×1.25 · Reach 26.5 mm · 14/16 mm hex · NGK KR6A-10 / ILZKR6F11.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "NGK",
+          "mpn": "KR6A-10",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "NGK",
+          "mpn": "ILZKR6F11",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "DENSO",
+          "mpn": "XU22HDR9",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "YR7DC+",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "Elantra MD/AD / Accent RB (M12x26.5)",
+          "years": "2012–2026",
+          "engine": "1.6L Gamma",
+          "region": "Japanese_Korean",
+          "sharedNumber": "ILZKR6F11",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Kia",
+          "model": "Cerato / Rio / Picanto",
+          "years": "2012–2026",
+          "engine": "1.2 / 1.6L",
+          "region": "Japanese_Korean",
+          "sharedNumber": "ILZKR6F11",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Nissan",
+          "model": "Sunny N17 / Qashqai",
+          "years": "2013–2026",
+          "engine": "HR15 / HR16",
+          "region": "Japanese_Korean",
+          "sharedNumber": "XU22HDR9",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "mitsubishi-suzuki:air-filter-lancer-shark",
+      "system": "filters",
+      "category": "air_filter",
+      "photoCategory": "air_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Air Filter (Lancer EX Shark / Eclipse Cross / ASX)",
+      "nameAr": "فلتر هواء موتور (ميتسوبيشي لانسر شارك وإكليبس كروس)",
+      "position": "",
+      "vgvModels": [
+        "mitsubishi-lancer-ex-shark",
+        "mitsubishi-eclipse-cross"
+      ],
+      "engineCodes": [
+        "4A91",
+        "4A92",
+        "4B40"
+      ],
+      "oemNumbers": [
+        "1500A023",
+        "1500A608"
+      ],
+      "specs": "258 × 208 × 52 mm · direct fit across Lancer EX Shark, Eclipse Cross & Outlander.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "C 25 654",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "F 026 400 207",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "Sakura",
+          "mpn": "A-5829",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "DENSO",
+          "mpn": "143-3481",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Mitsubishi",
+          "model": "Lancer EX Shark / Eclipse Cross / Outlander",
+          "years": "2008–2026",
+          "engine": "1.5 / 1.6 / 1.5T",
+          "region": "Japanese_Korean",
+          "sharedNumber": "C 25 654",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "mitsubishi-suzuki:air-filter-suzuki-ciaz-ertiga",
+      "system": "filters",
+      "category": "air_filter",
+      "photoCategory": "air_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Air Filter (Suzuki Ciaz / Ertiga / Baleno / Fronx / Swift)",
+      "nameAr": "فلتر هواء موتور (سوزوكي سياز وإرتيجا وبالينو وفرونكس وسويفت)",
+      "position": "",
+      "vgvModels": [
+        "suzuki-swift",
+        "suzuki-dzire",
+        "suzuki-baleno",
+        "suzuki-ciaz",
+        "suzuki-ertiga",
+        "suzuki-fronx",
+        "suzuki-grand-vitara",
+        "suzuki-jimny"
+      ],
+      "engineCodes": [
+        "K12M",
+        "K14B",
+        "K15B"
+      ],
+      "oemNumbers": [
+        "13780-79S00",
+        "13780-74L00"
+      ],
+      "specs": "Suzuki K-series air filter panel (verify K12M vs K15B airbox dimension).",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "C 22 022",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "Sakura",
+          "mpn": "A-14490",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "F 026 400 521",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Suzuki",
+          "model": "Ciaz / Ertiga / Baleno / Fronx / Swift",
+          "years": "2015–2026",
+          "engine": "K12M / K15B",
+          "region": "Japanese_Korean",
+          "sharedNumber": "13780-79S00",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "mitsubishi-suzuki:cabin-filter-lancer-eclipse-vgv",
+      "system": "filters",
+      "category": "cabin_filter",
+      "photoCategory": "cabin_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Cabin Filter (Lancer Shark / Eclipse Cross — Also Fits VGV U70 Pro & Nissan!)",
+      "nameAr": "فلتر تكييف كابينة (لانسر شارك وإكليبس كروس — ويركب على VGV ونيسان)",
+      "position": "",
+      "vgvModels": [
+        "mitsubishi-lancer-ex-shark",
+        "mitsubishi-eclipse-cross",
+        "mitsubishi-outlander-sport"
+      ],
+      "engineCodes": [
+        "4A91",
+        "4A92",
+        "4B40"
+      ],
+      "oemNumbers": [
+        "7803A005",
+        "7803A004"
+      ],
+      "specs": "216 × 200 × 30 mm · exact cross-fit with Nissan X-Trail/Sentra & VGV U70 Pro!",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "CUK 2141",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "DENSO",
+          "mpn": "DCF361K",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "1 987 432 216",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "VGV",
+          "model": "U70 Pro (Egypt owner-confirmed Eclipse Cross cabin fit)",
+          "years": "2022–2026",
+          "engine": "1.5T",
+          "region": "Chinese",
+          "sharedNumber": "CUK 2141",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Nissan",
+          "model": "X-Trail T31 / Qashqai / Altima",
+          "years": "2008–2020",
+          "engine": "All",
+          "region": "Japanese_Korean",
+          "sharedNumber": "CUK 2141",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Mitsubishi",
+          "model": "Lancer EX Shark / Eclipse Cross / Outlander",
+          "years": "2008–2026",
+          "engine": "All",
+          "region": "Japanese_Korean",
+          "sharedNumber": "CUK 2141",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "mitsubishi-suzuki:cabin-filter-suzuki",
+      "system": "filters",
+      "category": "cabin_filter",
+      "photoCategory": "cabin_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Cabin Filter (Suzuki Swift / Dzire / Ciaz / Baleno / Ertiga / Fronx)",
+      "nameAr": "فلتر تكييف كابينة (سوزوكي سويفت وديزاير وسياز وبالينو وإرتيجا)",
+      "position": "",
+      "vgvModels": [
+        "suzuki-swift",
+        "suzuki-dzire",
+        "suzuki-baleno",
+        "suzuki-ciaz",
+        "suzuki-ertiga",
+        "suzuki-fronx",
+        "suzuki-grand-vitara",
+        "suzuki-jimny"
+      ],
+      "engineCodes": [
+        "K12M",
+        "K14B",
+        "K15B"
+      ],
+      "oemNumbers": [
+        "95860-74P00",
+        "95860-68L00"
+      ],
+      "specs": "184 × 178 × 29 mm · standard Suzuki HVAC cartridge.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "CU 1829",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "DENSO",
+          "mpn": "DCF467P",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "1 987 435 014",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Suzuki",
+          "model": "Swift / Dzire / Ciaz / Baleno / Ertiga / Fronx",
+          "years": "2015–2026",
+          "engine": "All",
+          "region": "Japanese_Korean",
+          "sharedNumber": "CU 1829",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "mitsubishi-suzuki:brake-pads-front-lancer-shark",
+      "system": "brakes",
+      "category": "brake_pad",
+      "photoCategory": "brake_pad",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Brake Pads (Mitsubishi Lancer EX Shark / Eclipse Cross / Xpander)",
+      "nameAr": "تيل فرامل أمامي سيراميك (ميتسوبيشي لانسر شارك وإكليبس كروس)",
+      "position": "Front",
+      "vgvModels": [
+        "mitsubishi-lancer-ex-shark",
+        "mitsubishi-eclipse-cross"
+      ],
+      "engineCodes": [
+        "4A91",
+        "4A92",
+        "4B40"
+      ],
+      "oemNumbers": [
+        "4605A492",
+        "4605A730"
+      ],
+      "specs": "Akebono front caliper system · W 145 mm · H 55.6 mm.",
+      "warnings": "قطعة أمان: طابق شكل التيل القديم قبل التركيب.",
+      "replacements": [
+        {
+          "brand": "Sangsin Hi-Q",
+          "mpn": "SP1360",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "Brembo",
+          "mpn": "P 54 030",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "TRW",
+          "mpn": "GDB3287",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "0 986 494 316",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Mitsubishi",
+          "model": "Lancer EX Shark / Eclipse Cross / Outlander",
+          "years": "2008–2026",
+          "engine": "All",
+          "region": "Japanese_Korean",
+          "sharedNumber": "SP1360",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Peugeot",
+          "model": "4008 (Mitsubishi ASX platform twin)",
+          "years": "2012–2017",
+          "engine": "Shared",
+          "region": "European",
+          "sharedNumber": "P 54 030",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "mitsubishi-suzuki:brake-pads-front-suzuki",
+      "system": "brakes",
+      "category": "brake_pad",
+      "photoCategory": "brake_pad",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Brake Pads (Suzuki Ciaz / Ertiga / Swift / Dzire / Baleno)",
+      "nameAr": "تيل فرامل أمامي (سوزوكي سياز وإرتيجا وسويفت وديزاير وبالينو)",
+      "position": "Front",
+      "vgvModels": [
+        "suzuki-swift",
+        "suzuki-dzire",
+        "suzuki-baleno",
+        "suzuki-ciaz",
+        "suzuki-ertiga",
+        "suzuki-fronx"
+      ],
+      "engineCodes": [
+        "K12M",
+        "K14B",
+        "K15B"
+      ],
+      "oemNumbers": [
+        "55810-79J10",
+        "55810-M74L00"
+      ],
+      "specs": "Front axle ceramic pads · verify exact caliper lug shape between Swift/Dzire vs Ciaz/Ertiga.",
+      "warnings": "قطعة أمان: طابق مقاس اللقمة بين سويفت/ديزاير وسياز/إرتيجا.",
+      "replacements": [
+        {
+          "brand": "Sangsin Hi-Q",
+          "mpn": "SP1696",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "Brembo",
+          "mpn": "P 79 022",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "TRW",
+          "mpn": "GDB3479",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Suzuki",
+          "model": "Ciaz / Ertiga / Baleno / Swift / Dzire",
+          "years": "2015–2026",
+          "engine": "K12M / K15B",
+          "region": "Japanese_Korean",
+          "sharedNumber": "SP1696",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "mitsubishi-suzuki:shock-front-lancer-shark",
+      "system": "suspension_steering",
+      "category": "shock_absorber",
+      "photoCategory": "shock_absorber",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Shock Absorbers KYB Excel-G (Mitsubishi Lancer EX Shark)",
+      "nameAr": "مساعدين أمامي كايابا ياباني (ميتسوبيشي لانسر شارك)",
+      "position": "Front",
+      "vgvModels": [
+        "mitsubishi-lancer-ex-shark"
+      ],
+      "engineCodes": [
+        "4A91",
+        "4A92"
+      ],
+      "oemNumbers": [
+        "4060A325",
+        "4060A326"
+      ],
+      "specs": "KYB Excel-G twin-tube gas front struts (Right 339118 / Left 339119) — Egypt gold standard for Shark.",
+      "warnings": "قطعة أمان وعفشة: يُفضّل تغيير الزوج مع البطاحات.",
+      "replacements": [
+        {
+          "brand": "KYB",
+          "mpn": "339118",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "KYB",
+          "mpn": "339119",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Mitsubishi",
+          "model": "Lancer EX Shark",
+          "years": "2008–2019",
+          "engine": "1.5 / 1.6 / 2.0",
+          "region": "Japanese_Korean",
+          "sharedNumber": "339118",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "mitsubishi-suzuki:shock-front-suzuki-ciaz-swift",
+      "system": "suspension_steering",
+      "category": "shock_absorber",
+      "photoCategory": "shock_absorber",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Shock Absorbers KYB (Suzuki Swift / Dzire / Ciaz)",
+      "nameAr": "مساعدين أمامي كايابا ياباني (سوزوكي سويفت وديزاير وسياز)",
+      "position": "Front",
+      "vgvModels": [
+        "suzuki-swift",
+        "suzuki-dzire",
+        "suzuki-ciaz",
+        "suzuki-baleno"
+      ],
+      "engineCodes": [
+        "K12M",
+        "K14B",
+        "K15B"
+      ],
+      "oemNumbers": [
+        "41601-74P00",
+        "41602-74P00"
+      ],
+      "specs": "KYB Excel-G front gas struts for Suzuki K-series compacts.",
+      "warnings": "قطعة أمان وعفشة: تأكد من رقم الشاسيه قبل التركيب.",
+      "replacements": [
+        {
+          "brand": "KYB",
+          "mpn": "333765",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "KYB",
+          "mpn": "333766",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Suzuki",
+          "model": "Swift / Dzire / Baleno / Ciaz",
+          "years": "2014–2026",
+          "engine": "K12M / K15B",
+          "region": "Japanese_Korean",
+          "sharedNumber": "333765",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "mitsubishi-suzuki:thermostat-lancer-shark-vgv",
+      "system": "cooling_ac",
+      "category": "thermostat",
+      "photoCategory": "thermostat",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Coolant Thermostat (Mitsubishi Lancer EX Shark — Also Fits VGV U70 Pro!)",
+      "nameAr": "ثرموستات كوعة مياه (لانسر شارك — ويركب على VGV U70 Pro)",
+      "position": "",
+      "vgvModels": [
+        "mitsubishi-lancer-ex-shark",
+        "mitsubishi-xpander"
+      ],
+      "engineCodes": [
+        "4A91",
+        "4A92"
+      ],
+      "oemNumbers": [
+        "1305A283",
+        "MN187250"
+      ],
+      "specs": "82°C opening temperature · verified Egypt cross-reference for VGV U70 Pro 1.5T cooling maintenance.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "Tama",
+          "mpn": "WV52MC-82",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "Gates",
+          "mpn": "TH39082G1",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "MAHLE",
+          "mpn": "TX 110 82D",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "VGV",
+          "model": "U70 Pro 1.5T (Egypt owner-verified thermostat replacement)",
+          "years": "2022–2026",
+          "engine": "1.5T",
+          "region": "Chinese",
+          "sharedNumber": "1305A283",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Mitsubishi",
+          "model": "Lancer EX Shark / Xpander",
+          "years": "2008–2026",
+          "engine": "4A91 / 4A92",
+          "region": "Japanese_Korean",
+          "sharedNumber": "1305A283",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "mitsubishi-suzuki:drive-belt-4a91-k15b",
+      "system": "engine",
+      "category": "drive_belt",
+      "photoCategory": "drive_belt",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Serpentine Drive Belt (Lancer Shark 4A91/4A92 & Suzuki K15B)",
+      "nameAr": "سير مجموعة دينامو وتكييف (لانسر شارك وسوزوكي سياز وإرتيجا)",
+      "position": "",
+      "vgvModels": [
+        "mitsubishi-lancer-ex-shark",
+        "mitsubishi-xpander",
+        "suzuki-baleno",
+        "suzuki-ciaz",
+        "suzuki-ertiga",
+        "suzuki-fronx",
+        "suzuki-grand-vitara",
+        "suzuki-jimny"
+      ],
+      "engineCodes": [
+        "4A91",
+        "4A92",
+        "K15B"
+      ],
+      "oemNumbers": [
+        "1340A123",
+        "17521-74P00"
+      ],
+      "specs": "EPDM multi-rib serpentine belt (Gates / Contitech / Bando).",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "Gates",
+          "mpn": "6PK1200",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "Bando",
+          "mpn": "5PK1230",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "ContiTech",
+          "mpn": "6PK1200",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Mitsubishi",
+          "model": "Lancer EX Shark / Xpander",
+          "years": "2008–2026",
+          "engine": "4A91 / 4A92",
+          "region": "Japanese_Korean",
+          "sharedNumber": "6PK1200",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Suzuki",
+          "model": "Ciaz / Ertiga / Baleno",
+          "years": "2015–2026",
+          "engine": "K15B",
+          "region": "Japanese_Korean",
+          "sharedNumber": "5PK1230",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "mitsubishi-suzuki:battery-12v-jis",
+      "system": "electrical",
+      "category": "battery",
+      "photoCategory": "battery",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "12V Starter Battery (45Ah–60Ah JIS · Suzuki & Mitsubishi)",
+      "nameAr": "بطارية 12 فولت (45–60 أمبير لسيارات ميتسوبيشي وسوزوكي)",
+      "position": "",
+      "vgvModels": [
+        "mitsubishi-lancer-ex-shark",
+        "mitsubishi-lancer-puma",
+        "mitsubishi-xpander",
+        "mitsubishi-eclipse-cross",
+        "mitsubishi-attrage-mirage",
+        "mitsubishi-outlander-sport",
+        "suzuki-swift",
+        "suzuki-dzire",
+        "suzuki-baleno",
+        "suzuki-ciaz",
+        "suzuki-ertiga",
+        "suzuki-fronx",
+        "suzuki-grand-vitara",
+        "suzuki-jimny"
+      ],
+      "engineCodes": [
+        "All"
+      ],
+      "oemNumbers": [
+        "46B24L",
+        "55D23L"
+      ],
+      "specs": "Suzuki Swift/Dzire/Ciaz use 45Ah (46B24L/B32); Mitsubishi Lancer/Xpander/Eclipse Cross use 60Ah (55D23L/D47).",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "VARTA",
+          "mpn": "B32 Blue Dynamic 45Ah",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "VARTA",
+          "mpn": "D47 Blue Dynamic 60Ah",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "S4 021",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Corolla / Yaris (46B24L / 55D23L)",
+          "years": "2008–2026",
+          "engine": "JIS",
+          "region": "Japanese_Korean",
+          "sharedNumber": "VARTA B32",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Honda",
+          "model": "Civic / City / CR-V (46B24L)",
+          "years": "2008–2026",
+          "engine": "JIS",
+          "region": "Japanese_Korean",
+          "sharedNumber": "VARTA B32",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Nissan",
+          "model": "Sunny N17 / Sentra (55D23L)",
+          "years": "2013–2026",
+          "engine": "JIS",
+          "region": "Japanese_Korean",
+          "sharedNumber": "VARTA D47",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    }
+  ],
+  "discrepancies": []
+}

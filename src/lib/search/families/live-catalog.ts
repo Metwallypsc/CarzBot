@@ -1,5 +1,6 @@
 import 'server-only';
 import { sqlClient } from '@/db';
+import { getV2Sql } from '@/lib/v2-db';
 import { CATEGORY, canonicalBrand, norm } from '../intent';
 import { localPhoto } from '../discovery';
 import { registry } from '../registry';
@@ -206,57 +207,75 @@ export const FAMILY_SPECS: readonly FamilySpec[] = [
   },
   {
     slug: 'changan-gwm',
-    nameEn: 'Changan, Haval & BAIC',
-    nameAr: 'شانجان وهافال وبايك',
-    parentCompany: 'Chinese SUV Cross-Platform',
-    originEn: 'Chinese SUVs',
-    originAr: 'SUV صينية',
-    platformEn: 'Changan, Haval, ORA, Tank & BAIC sharing turbo filters & cross-brand parts',
-    platformAr: 'شانجان وهافال وبايك وأورا — بدائل موثّقة مشتركة مع VGV وفلاتر عالمية',
+    nameEn: 'BYD, Changan, Haval & BAIC',
+    nameAr: 'عائلة بي واي دي وشانجان وهافال وبايك',
+    parentCompany: 'Al-Amal · GB Auto · Alkan Auto Egypt',
+    originEn: 'Chinese Egypt Best-Sellers',
+    originAr: 'أشهر السيارات الصينية في مصر',
+    platformEn: 'BYD F3/L3 share Toyota Corolla parts · Changan, Haval & BAIC share verified filters',
+    platformAr: 'BYD F3 وL3 بتشارك قطع تويوتا كورولا · وشانجان وهافال وبايك ببدائل موثّقة',
     descriptionEn:
-      'Changan CS55/CS75/UNI-T, Haval H9/F7, ORA, and BAIC SUVs with verified MANN, WIX, BIG Filter, and cross-brand donor fitments.',
+      'BYD F3/L3/Song Plus, Changan Alsvin/CS35/CS55/UNI-T, Haval Jolion/H6/H9, and BAIC X55/X7/U5 Plus with verified Toyota, Hyundai/Kia, Mitsubishi, and VGV cross-brand fitments.',
     descriptionAr:
-      'موديلات شانجان وهافال وأورا وبايك مع البدائل المعتمدة من MANN وWIX وBIG Filter والموديلات المشتركة.',
-    brands: ['Changan', 'Haval', 'ORA', 'Tank', 'Great Wall', 'BAIC'],
+      'الدليل الشامل لـ BYD (F3 · L3 · سونج بلس) وشانجان (ألسفن · CS35 · CS55 · UNI-T) وهافال (جوليون · H6 · H9) وبايك (X55 · X7 · U5 بلس) مع الروابط المباشرة لتويوتا وهيونداي وميتسوبيشي وVGV.',
+    brands: ['BYD', 'Changan', 'Haval', 'BAIC'],
     photoSlug: 'changan-cs55-plus',
     accent: 'from-cyan-700 to-teal-800',
-    modelsPreview: 'CS55 Plus · CS75 Plus · UNI-T · Haval H9 · BAIC BJ40',
+    modelsPreview: 'BYD F3 · L3 · Song Plus · CS55 Plus · Jolion · H6 · BAIC X55',
   },
   {
     slug: 'stellantis',
-    nameEn: 'Peugeot & Citroën',
-    nameAr: 'عائلة بيجو وسيتروين',
-    parentCompany: 'Stellantis (PSA)',
-    originEn: 'European EMP2',
+    nameEn: 'Peugeot, Citroën & Opel (Stellantis)',
+    nameAr: 'عائلة بيجو وسيتروين وأوبل',
+    parentCompany: 'Stellantis N.V. (Mansour · Kasrawy Egypt)',
+    originEn: 'European EMP2 / CMP',
     originAr: 'منصة PSA الأوروبية',
-    platformEn: 'Peugeot, Citroën & Opel share PureTech/EP6 engines & EMP2 components',
-    platformAr: 'بيجو وسيتروين وأوبل بتشارك نفس محركات PureTech وEP6 ومنصة EMP2',
+    platformEn: 'Peugeot, Citroën & Opel share PureTech, EC5 & EP6 engines and EMP2 components',
+    platformAr: 'بيجو وسيتروين وأوبل بتشارك نفس محركات PureTech وEC5 وEP6 ومنصة EMP2',
     descriptionEn:
-      'Peugeot, Citroën, and Opel vehicles built on PSA/EMP2 platforms — discover shared filters and cross-brand replacements.',
+      'Peugeot (301, 3008, 5008, 2008, 508, 408), Citroën (C-Elysée, C5 Aircross, C4, C3), and Opel (Grandland, Crossland, Mokka, Corsa, Astra) sharing PSA/EMP2 platforms.',
     descriptionAr:
-      'مجموعة ستيلانتس (بيجو · سيتروين · أوبل) — شوف القطع المشتركة بين 301 و3008 و508 وC-Elysée وC5 Aircross.',
+      'مجموعة ستيلانتس في مصر (بيجو · سيتروين · أوبل) — شوف القطع المشتركة بين 301 و3008 و5008 وC-Elysée وC5 Aircross وجراند لاند وكروسلاند وأسترا.',
     brands: ['Peugeot', 'Citroën', 'Opel'],
     photoSlug: 'peugeot-301',
     accent: 'from-blue-700 to-indigo-800',
-    modelsPreview: 'Peugeot 301 · 3008 · 2008 · 508 · Citroën C4 · C5',
+    modelsPreview: '301 · C-Elysée · 3008 · 5008 · 2008 · C5 Aircross · Grandland · Astra',
+  },
+  {
+    slug: 'mitsubishi-suzuki',
+    nameEn: 'Mitsubishi & Suzuki Egypt',
+    nameAr: 'عائلة ميتسوبيشي وسوزوكي',
+    parentCompany: 'Diamond Motors & Modern Motors Egypt',
+    originEn: 'Japanese Reliability',
+    originAr: 'عائلات يابانية في مصر',
+    platformEn: 'Lancer Shark/Puma, Xpander, Eclipse Cross & Suzuki Swift/Dzire/Ciaz/Ertiga',
+    platformAr: 'لانسر شارك وبومة وإكسباندر وإكليبس كروس مع سوزوكي سويفت وديزاير وسياز وإرتيجا',
+    descriptionEn:
+      'Complete Egypt master database for Mitsubishi (Lancer Shark, Puma, Xpander, Eclipse Cross, Attrage) and Suzuki (Swift, Dzire, Baleno, Ciaz, Ertiga, Fronx, Grand Vitara, Jimny) with direct VGV, Hyundai/Kia, Toyota & Honda cross-links.',
+    descriptionAr:
+      'الدليل الشامل لميتسوبيشي (لانسر شارك · بومة · إكسباندر · إكليبس كروس · أتراج) وسوزوكي (سويفت · ديزاير · بالينو · سياز · إرتيجا · فرونكس · جيمني) مع البدائل المشتركة لـ VGV وتويوتا وهيونداي وهوندا.',
+    brands: ['Mitsubishi', 'Suzuki'],
+    photoSlug: 'mitsubishi-lancer',
+    accent: 'from-red-700 to-amber-700',
+    modelsPreview: 'Lancer Shark · Puma · Xpander · Eclipse Cross · Swift · Dzire · Ciaz · Ertiga',
   },
   {
     slug: 'honda',
-    nameEn: 'Honda & Acura Group',
-    nameAr: 'عائلة هوندا وأكورا',
-    parentCompany: 'Honda Motor Co.',
-    originEn: 'Japanese',
-    originAr: 'ياباني',
-    platformEn: 'Honda & Acura share R18/L15B/K24 engines and genuine filter families',
-    platformAr: 'هوندا وأكورا بتشارك نفس المحركات وفلاتر الصيانة الأصلية',
+    nameEn: 'Honda Egypt (Al-Futtaim)',
+    nameAr: 'عائلة هوندا مصر',
+    parentCompany: 'Honda Motor Co. (Al-Futtaim Egypt)',
+    originEn: 'Japanese i-VTEC',
+    originAr: 'منصة هوندا اليابانية',
+    platformEn: 'Civic, City, CR-V, HR-V & Accord share universal 15400-RTA-003 oil filters & parts',
+    platformAr: 'سيفيك وسيتي وCR-V وHR-V وأكورد بتشارك نفس فلتر الزيت الموحد وقطع الصيانة الأصلية',
     descriptionEn:
-      'Honda Civic, Accord, CR-V, City, and Acura models with verified cross-brand filter and service part compatibility.',
+      'Honda Civic (8th–11th gen), City, CR-V, HR-V/ZR-V, Accord, Jazz, Odyssey & e:NS1 EV with universal filter cross-references across Mitsubishi, Suzuki, Nissan, Toyota & Hyundai.',
     descriptionAr:
-      'موديلات هوندا (سيفيك · أكورد · CR-V) وأكورا مع بدائل الفلاتر والقطع المعتمدة.',
+      'موديلات هوندا في مصر (سيفيك بكل أجيالها · سيتي · CR-V · HR-V · أكورد · جاز · أوديسي) مع بدائل الفلاتر والقطع المعتمدة.',
     brands: ['Honda', 'Acura'],
     photoSlug: 'honda-civic',
     accent: 'from-slate-700 to-slate-900',
-    modelsPreview: 'Civic · Accord · CR-V · HR-V · Jazz · Acura',
+    modelsPreview: 'Civic · City · CR-V · HR-V · Accord · Jazz · Odyssey',
   },
 ];
 
@@ -603,6 +622,134 @@ async function buildLiveFamily(spec: FamilySpec): Promise<FamilyDatabase> {
   };
 }
 
+/**
+ * Overlay live CarzBot 2.0 (`carzbot_v2`) curated_overrides + admin-approved AI extractions
+ * onto a Master Family database so changes made in `/admin/review` or `/admin/parts`
+ * appear immediately on `/families/[slug]` without redeploying.
+ */
+async function applyLiveV2Overlay(cleanSlug: string, base: FamilyDatabase): Promise<FamilyDatabase> {
+  const v2 = getV2Sql();
+  if (!v2) return base;
+
+  try {
+    const [overrides, approvedRows] = await Promise.all([
+      v2`
+        SELECT o.part_group_id, o.override_type, o.payload
+        FROM carzbot_v2.curated_overrides o
+        JOIN carzbot_v2.part_groups pg ON pg.id = o.part_group_id
+        WHERE o.active = TRUE AND pg.family_slug = ${cleanSlug}
+      ` as unknown as Promise<{ part_group_id: string; override_type: string; payload: Record<string, unknown> | null }[]>,
+      v2`
+        SELECT pg.id, pg.system_slug, pg.category, pg.photo_category, pg.name_en, pg.name_ar,
+               pg.position, pg.specs, pg.warnings, pg.safety_sensitive, pg.best_tier,
+               COALESCE(
+                 json_agg(DISTINCT jsonb_build_object(
+                   'brand', pn.brand, 'mpn', pn.mpn, 'tier', pn.confidence_tier,
+                   'sourceUrl', pn.source_url, 'notes', pn.notes
+                 )) FILTER (WHERE pn.id IS NOT NULL),
+                 '[]'::json
+               ) AS reps,
+               COALESCE(
+                 json_agg(DISTINCT jsonb_build_object(
+                   'brand', vf.brand_en, 'model', vf.model_en, 'years', vf.years_label,
+                   'engine', vf.engine_spec, 'region', vf.region, 'sharedNumber', vf.shared_number,
+                   'tier', vf.confidence_tier, 'sourceUrl', vf.source_url, 'notes', vf.notes
+                 )) FILTER (WHERE vf.id IS NOT NULL),
+                 '[]'::json
+               ) AS donors
+        FROM carzbot_v2.part_groups pg
+        LEFT JOIN carzbot_v2.part_numbers pn ON pn.part_group_id = pg.id
+        LEFT JOIN carzbot_v2.vehicle_fitments vf ON vf.part_group_id = pg.id
+        WHERE pg.family_slug = ${cleanSlug} AND pg.source_kind = 'llm_approved'
+        GROUP BY pg.id
+        ORDER BY pg.updated_at DESC
+        LIMIT 40
+      ` as unknown as Promise<
+        {
+          id: string;
+          system_slug: string;
+          category: string;
+          photo_category: string;
+          name_en: string;
+          name_ar: string;
+          position: string;
+          specs: string;
+          warnings: string;
+          safety_sensitive: boolean;
+          best_tier: string;
+          reps: FamilyPart['replacements'];
+          donors: FamilyDonor[];
+        }[]
+      >,
+    ]);
+
+    if (!overrides.length && !approvedRows.length) return base;
+
+    const suppressed = new Set<string>();
+    const pinned = new Set<string>();
+    const arEdits = new Map<string, string>();
+    for (const o of overrides) {
+      if (o.override_type === 'suppress') suppressed.add(o.part_group_id);
+      else if (o.override_type === 'pin_top') pinned.add(o.part_group_id);
+      else if (o.override_type === 'edit_arabic' && typeof o.payload?.name_ar === 'string' && o.payload.name_ar.trim()) {
+        arEdits.set(o.part_group_id, o.payload.name_ar.trim());
+      }
+    }
+
+    const allModelSlugs = base.models.map(m => m.slug);
+    const liveApprovedParts: FamilyPart[] = approvedRows
+      .filter(r => !suppressed.has(r.id))
+      .map(r => ({
+        id: r.id,
+        system: r.system_slug || categoryToSystem(r.category || 'engine_assembly'),
+        category: r.category || 'engine_assembly',
+        photoCategory: r.photo_category || r.category || 'engine_assembly',
+        safetySensitive: Boolean(r.safety_sensitive),
+        bestTier: (r.best_tier as FamilyPart['bestTier']) || 'shared_oe_cross_ref',
+        nameEn: r.name_en,
+        nameAr: arEdits.get(r.id) ?? r.name_ar,
+        position: r.position || '',
+        vgvModels: allModelSlugs.slice(0, 6),
+        engineCodes: [],
+        oemNumbers: [],
+        specs: r.specs || '',
+        warnings: r.warnings || '',
+        replacements: Array.isArray(r.reps) ? r.reps : [],
+        donors: Array.isArray(r.donors) ? r.donors : [],
+      }));
+
+    const baseIds = new Set(base.parts.map(p => p.id));
+    const merged: FamilyPart[] = [
+      ...liveApprovedParts.filter(p => !baseIds.has(p.id)),
+      ...base.parts
+        .filter(p => !suppressed.has(p.id))
+        .map(p => (arEdits.has(p.id) ? { ...p, nameAr: arEdits.get(p.id)! } : p)),
+    ];
+
+    if (pinned.size > 0) {
+      merged.sort((a, b) => (pinned.has(b.id) ? 1 : 0) - (pinned.has(a.id) ? 1 : 0));
+    }
+
+    return {
+      ...base,
+      family: {
+        ...base.family,
+        stats: {
+          ...base.family.stats,
+          partGroups: merged.length,
+        },
+      },
+      parts: merged,
+    };
+  } catch (err) {
+    console.warn('Live carzbot_v2 family overlay skipped', {
+      slug: cleanSlug,
+      err: err instanceof Error ? err.name : 'unknown',
+    });
+    return base;
+  }
+}
+
 export async function loadFamilyBySlug(slug: string): Promise<{
   family: FamilyDatabase;
   ownerReports: OwnerReport[];
@@ -614,10 +761,11 @@ export async function loadFamilyBySlug(slug: string): Promise<{
   const spec = FAMILY_SPECS.find(s => s.slug === cleanSlug);
   const connectedFamilies = getConnectedFamilies(cleanSlug);
   if (staticFamily) {
+    const liveFamily = await applyLiveV2Overlay(cleanSlug, staticFamily);
     return {
-      family: staticFamily,
+      family: liveFamily,
       ownerReports: getFamilyOwnerReports(cleanSlug),
-      brands: spec?.brands ?? staticFamily.family.brands ?? [staticFamily.family.brand],
+      brands: spec?.brands ?? liveFamily.family.brands ?? [liveFamily.family.brand],
       connectedFamilies,
     };
   }
@@ -677,10 +825,12 @@ export async function listAllFamiliesLive(): Promise<FamilyDirectoryItem[]> {
 
   const staticMap = new Map(listFamilies().map(f => [f.slug, f]));
   const liveBrandStats = new Map<string, { models: number; products: number }>();
+  const v2FamilyStats = new Map<string, { models: number; parts: number }>();
   let dir: Awaited<ReturnType<typeof registry>> | undefined;
 
   try {
-    const [reg, rows] = await Promise.all([
+    const v2 = getV2Sql();
+    const [reg, rows, v2Rows] = await Promise.all([
       registry(),
       sqlClient`
       SELECT lower(trim(c.claim->>'brand')) AS brand,
@@ -691,6 +841,22 @@ export async function listAllFamiliesLive(): Promise<FamilyDirectoryItem[]> {
       WHERE a.slot=1 AND c.kind='fitment'
       GROUP BY 1
     ` as unknown as Promise<{ brand: string; models: string | number; products: string | number }[]>,
+      v2
+        ? (v2`
+          SELECT
+            ev.family_slug,
+            count(DISTINCT ev.id)::int AS models,
+            COALESCE(pg.parts, 0)::int AS parts
+          FROM carzbot_v2.egypt_vehicles ev
+          LEFT JOIN (
+            SELECT family_slug, count(*)::int AS parts
+            FROM carzbot_v2.part_groups
+            GROUP BY family_slug
+          ) pg ON pg.family_slug = ev.family_slug
+          WHERE ev.active = TRUE
+          GROUP BY ev.family_slug, pg.parts
+        ` as unknown as Promise<{ family_slug: string; models: number; parts: number }[]>).catch(() => [])
+        : Promise.resolve([]),
     ]);
     dir = reg;
     for (const r of rows) {
@@ -699,20 +865,27 @@ export async function listAllFamiliesLive(): Promise<FamilyDirectoryItem[]> {
         products: Number(r.products),
       });
     }
+    for (const r of v2Rows) {
+      v2FamilyStats.set(String(r.family_slug), {
+        models: Number(r.models),
+        parts: Number(r.parts),
+      });
+    }
   } catch {
     // Offline fallback uses static family stats only.
   }
 
   const items: FamilyDirectoryItem[] = FAMILY_SPECS.map(spec => {
     const staticFam = staticMap.get(spec.slug);
+    const v2Stat = v2FamilyStats.get(spec.slug);
     const ownerReports = getFamilyOwnerReports(spec.slug);
     let models = 0;
     let partGroups = 0;
     let replacements = 0;
 
     if (staticFam) {
-      models = staticFam.stats.models;
-      partGroups = staticFam.stats.partGroups;
+      models = Math.max(staticFam.stats.models, v2Stat?.models ?? 0);
+      partGroups = Math.max(staticFam.stats.partGroups, v2Stat?.parts ?? 0);
       replacements = staticFam.stats.replacements;
     } else {
       for (const b of spec.brands) {

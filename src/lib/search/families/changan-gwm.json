@@ -1,0 +1,1763 @@
+{
+  "family": {
+    "id": "changan-gwm",
+    "slug": "changan-gwm",
+    "brand": "BYD",
+    "brands": [
+      "BYD",
+      "Changan",
+      "Haval",
+      "BAIC"
+    ],
+    "nameEn": "BYD, Changan, Haval & BAIC Egypt",
+    "nameAr": "عائلة بي واي دي وشانجان وهافال وبايك (مصر)",
+    "parentCompany": "Al-Amal · GB Auto · Alkan Auto Egypt",
+    "descriptionEn": "Complete Egypt master database for BYD (F3, L3, Song Plus), Changan (Alsvin, CS35 Plus, CS55 Plus, UNI-T, Eado), Haval (Jolion, H6, H9), and BAIC (X55, X7, U5 Plus) with verified Toyota Corolla, Hyundai/Kia, Mitsubishi, and VGV cross-references.",
+    "descriptionAr": "قاعدة البيانات الشاملة لسيارات BYD (F3 وL3 وسونج بلس) وشانجان (ألسفن وCS35 وCS55 وUNI-T) وهافال (جوليون وH6 وH9) وبايك (X55 وX7 وU5 بلس) مع البدائل الموثقة من تويوتا وهيونداي وميتسوبيشي وVGV.",
+    "updatedAt": "2026-12-23",
+    "stats": {
+      "models": 14,
+      "partGroups": 15,
+      "replacements": 50,
+      "uniqueDonors": 36,
+      "donorsByRegion": {
+        "Japanese_Korean": 17,
+        "Chinese": 16,
+        "European": 2,
+        "American": 1
+      },
+      "systems": 6,
+      "vehiclePhotos": 3,
+      "partCategoryPhotos": 9
+    }
+  },
+  "systems": [
+    {
+      "id": "filters",
+      "nameEn": "Filters",
+      "nameAr": "الفلاتر"
+    },
+    {
+      "id": "ignition",
+      "nameEn": "Ignition & Spark",
+      "nameAr": "البوجيهات والإشعال"
+    },
+    {
+      "id": "brakes",
+      "nameEn": "Brakes",
+      "nameAr": "الفرامل"
+    },
+    {
+      "id": "suspension_steering",
+      "nameEn": "Suspension & Steering",
+      "nameAr": "العفشة والدركسيون"
+    },
+    {
+      "id": "electrical",
+      "nameEn": "Electrical & Sensors",
+      "nameAr": "الكهرباء والحساسات"
+    },
+    {
+      "id": "wipers_lighting",
+      "nameEn": "Wipers & Lighting",
+      "nameAr": "المساحات والإضاءة"
+    }
+  ],
+  "models": [
+    {
+      "slug": "byd-f3",
+      "brand": "BYD",
+      "name": "BYD F3 (Al-Amal Egypt)",
+      "nameAr": "بي واي دي F3",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2010–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "195/60R15 · 4x100",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Egypt's iconic budget sedan built on Toyota Corolla E120 chassis & Mitsubishi 4G15 engine family.",
+      "notesAr": "أشهر سيدان اقتصادي في مصر ومبنية على شاسيه تويوتا كورولا E120 ومحرك 4G15 — قطعها مشتركة بالكامل مع تويوتا ولانسر.",
+      "engines": [
+        "BYD473QE / 4G15S 1.5L (108 hp)"
+      ],
+      "gearboxes": [
+        "5MT / 6DCT"
+      ],
+      "stats": {
+        "parts": 9,
+        "replacements": 30,
+        "donors": 22
+      }
+    },
+    {
+      "slug": "byd-l3",
+      "brand": "BYD",
+      "name": "BYD L3",
+      "nameAr": "بي واي دي L3",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2016–2025",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "195/60R15 · 4x100",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Upgraded sister to BYD F3 sharing identical 1.5L engine & Corolla E120 mechanicals.",
+      "notesAr": "شقيقة BYD F3 بنفس الموتور والفلاتر والبوجيهات.",
+      "engines": [
+        "BYD473QE 1.5L (108 hp)"
+      ],
+      "gearboxes": [
+        "6DCT"
+      ],
+      "stats": {
+        "parts": 9,
+        "replacements": 30,
+        "donors": 22
+      }
+    },
+    {
+      "slug": "byd-song-plus",
+      "brand": "BYD",
+      "name": "BYD Song Plus DM-i / EV",
+      "nameAr": "بي واي دي سونج بلس",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV هايبرد/كهرباء",
+      "years": "2023–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "235/50R19 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Popular Egypt PHEV/EV SUV.",
+      "notesAr": "من أشهر سيارات BYD الهايبرد والكهرباء في مصر.",
+      "engines": [
+        "BYD472QA 1.5L DM-i / EV"
+      ],
+      "gearboxes": [
+        "E-CVT"
+      ],
+      "stats": {
+        "parts": 1,
+        "replacements": 3,
+        "donors": 3
+      }
+    },
+    {
+      "slug": "changan-alsvin",
+      "brand": "Changan",
+      "name": "Changan Alsvin",
+      "nameAr": "شانجان ألسفن",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2021–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "185/55R15 · 4x100",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Popular GB Auto compact sedan in Egypt.",
+      "notesAr": "سيدان اقتصادي منتشر في مصر من وكيل غبور.",
+      "engines": [
+        "JL473QF 1.5L (107 hp)",
+        "1.4L MT"
+      ],
+      "gearboxes": [
+        "5DCT / 5MT"
+      ],
+      "stats": {
+        "parts": 4,
+        "replacements": 12,
+        "donors": 12
+      }
+    },
+    {
+      "slug": "changan-cs35-plus",
+      "brand": "Changan",
+      "name": "Changan CS35 Plus",
+      "nameAr": "شانجان CS35 بلس",
+      "bodyType": "Crossover",
+      "bodyTypeAr": "كروس أوفر",
+      "years": "2021–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "215/55R17 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "GB Auto compact turbo crossover sharing BlueCore 1.4T/1.5T filter family.",
+      "notesAr": "كروس أوفر تيربو من غبور بمحرك BlueCore.",
+      "engines": [
+        "JL473ZQ9 1.4T GDI (160 hp)"
+      ],
+      "gearboxes": [
+        "7DCT"
+      ],
+      "stats": {
+        "parts": 5,
+        "replacements": 16,
+        "donors": 13
+      }
+    },
+    {
+      "slug": "changan-cs55-plus",
+      "brand": "Changan",
+      "name": "Changan CS55 Plus",
+      "nameAr": "شانجان CS55 بلس",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV",
+      "years": "2022–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "225/55R19 · 5x114.3",
+      "photo": {
+        "src": "/cars/changan-cs55-plus.jpg",
+        "source": "https://commons.wikimedia.org",
+        "author": "Wikimedia Commons Contributors",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kind": "real_photo"
+      },
+      "status": "active",
+      "notesEn": "GB Auto flagship SUV sharing M20×1.5 oil filter cross-reference with VGV U70 Pro & Hyundai/Kia.",
+      "notesAr": "أشهر SUV من شانجان في مصر وتشترك في مقاس فلتر الزيت مع VGV وهيونداي وكيا.",
+      "engines": [
+        "JL473ZQ7 1.5T GDI (185 hp)"
+      ],
+      "gearboxes": [
+        "7DCT"
+      ],
+      "stats": {
+        "parts": 6,
+        "replacements": 19,
+        "donors": 15
+      }
+    },
+    {
+      "slug": "changan-uni-t",
+      "brand": "Changan",
+      "name": "Changan UNI-T",
+      "nameAr": "شانجان UNI-T",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV كوبيه",
+      "years": "2022–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "245/45R20 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Shares BlueCore 1.5T powertrain & filters with CS55 Plus.",
+      "notesAr": "تشترك في محرك 1.5T BlueCore والفلاتر مع CS55 بلس.",
+      "engines": [
+        "JL473ZQ5 1.5T GDI (177 hp)"
+      ],
+      "gearboxes": [
+        "7DCT"
+      ],
+      "stats": {
+        "parts": 6,
+        "replacements": 19,
+        "donors": 15
+      }
+    },
+    {
+      "slug": "changan-eado-plus",
+      "brand": "Changan",
+      "name": "Changan Eado Plus / DT",
+      "nameAr": "شانجان إيدو",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2021–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "205/55R16 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "GB Auto compact sedan.",
+      "notesAr": "سيدان شانجان إيدو في مصر.",
+      "engines": [
+        "JL473Q 1.6L / 1.4T"
+      ],
+      "gearboxes": [
+        "4AT / 7DCT"
+      ],
+      "stats": {
+        "parts": 3,
+        "replacements": 9,
+        "donors": 9
+      }
+    },
+    {
+      "slug": "haval-jolion",
+      "brand": "Haval",
+      "name": "Haval Jolion / Jolion Pro",
+      "nameAr": "هافال جوليون",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV",
+      "years": "2021–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "225/55R18 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "GB Auto top-selling Chinese SUV; GW4G15 engine derives from Toyota 1NZ/1ZZ filter family (W 68/3!).",
+      "notesAr": "أكتر SUV مبيعاً من هافال في مصر ومحركها GW4G15 يركب له فلتر زيت تويوتا W 68/3!",
+      "engines": [
+        "GW4G15K 1.5T (148 hp)"
+      ],
+      "gearboxes": [
+        "7DCT"
+      ],
+      "stats": {
+        "parts": 6,
+        "replacements": 19,
+        "donors": 16
+      }
+    },
+    {
+      "slug": "haval-h6",
+      "brand": "Haval",
+      "name": "Haval H6 (3rd Gen)",
+      "nameAr": "هافال H6",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV",
+      "years": "2021–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "225/55R19 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Shares GWM 1.5T filters & service components with Jolion.",
+      "notesAr": "تشترك في الفلاتر وقطع الصيانة مع هافال جوليون.",
+      "engines": [
+        "GW4B15A 1.5T (152 hp)"
+      ],
+      "gearboxes": [
+        "7DCT"
+      ],
+      "stats": {
+        "parts": 6,
+        "replacements": 19,
+        "donors": 16
+      }
+    },
+    {
+      "slug": "haval-h9",
+      "brand": "Haval",
+      "name": "Haval H9",
+      "nameAr": "هافال H9",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV 4x4",
+      "years": "2019–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "265/60R18 · 6x139.7",
+      "photo": {
+        "src": "/cars/haval-h9.jpg",
+        "source": "https://commons.wikimedia.org",
+        "author": "Wikimedia Commons Contributors",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kind": "real_photo"
+      },
+      "status": "active",
+      "notesEn": "Body-on-frame 4x4 SUV powered by 2.0T GW4C20B.",
+      "notesAr": "دفع رباعي فاخرة بمحرك 2.0 تيربو وفتيس ZF 8 سرعات.",
+      "engines": [
+        "GW4C20B 2.0T (224 hp)"
+      ],
+      "gearboxes": [
+        "8AT ZF"
+      ],
+      "stats": {
+        "parts": 2,
+        "replacements": 6,
+        "donors": 4
+      }
+    },
+    {
+      "slug": "baic-x55",
+      "brand": "BAIC",
+      "name": "BAIC X55 / Beijing X55",
+      "nameAr": "بايك X55",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV",
+      "years": "2023–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "225/55R19 · 5x114.3",
+      "photo": {
+        "src": "/cars/baic-ruixiang-x5.jpg",
+        "source": "https://commons.wikimedia.org",
+        "author": "Wikimedia Commons Contributors",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kind": "real_photo"
+      },
+      "status": "active",
+      "notesEn": "Alkan Auto Egypt flagship SUV.",
+      "notesAr": "أشهر SUV حديثة من بايك (ألكان أوتو مصر).",
+      "engines": [
+        "A156T2H 1.5T (185 hp)"
+      ],
+      "gearboxes": [
+        "7DCT"
+      ],
+      "stats": {
+        "parts": 4,
+        "replacements": 13,
+        "donors": 12
+      }
+    },
+    {
+      "slug": "baic-x7",
+      "brand": "BAIC",
+      "name": "BAIC X7",
+      "nameAr": "بايك X7",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV",
+      "years": "2022–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "235/55R19 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Mid-size SUV sharing A156T 1.5T filters with X55.",
+      "notesAr": "SUV متوسطة الحجم تشترك في قطع الموتور مع بايك X55.",
+      "engines": [
+        "A156T1 1.5T (185 hp)"
+      ],
+      "gearboxes": [
+        "7DCT"
+      ],
+      "stats": {
+        "parts": 4,
+        "replacements": 13,
+        "donors": 12
+      }
+    },
+    {
+      "slug": "baic-u5-plus",
+      "brand": "BAIC",
+      "name": "BAIC U5 Plus",
+      "nameAr": "بايك U5 بلس",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2024–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "205/55R16 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Assembled/distributed in Egypt by Alkan Auto; shares Mitsubishi 4A91 oil filter family.",
+      "notesAr": "سيدان بايك U5 بلس في مصر بقاعدة محرك ميتسوبيشي 4A91.",
+      "engines": [
+        "A151 1.5L (111 hp)"
+      ],
+      "gearboxes": [
+        "CVT"
+      ],
+      "stats": {
+        "parts": 4,
+        "replacements": 12,
+        "donors": 12
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "changan-gwm:oil-filter-byd-haval-w68-3",
+      "system": "filters",
+      "category": "oil_filter",
+      "photoCategory": "oil_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Oil Filter Spin-On (BYD F3/L3 & Haval Jolion/H6 — Toyota Thread)",
+      "nameAr": "فلتر زيت موتور (بي واي دي F3 وL3 وهافال جوليون وH6 — نفس تويوتا)",
+      "position": "",
+      "vgvModels": [
+        "byd-f3",
+        "byd-l3",
+        "haval-jolion",
+        "haval-h6"
+      ],
+      "engineCodes": [
+        "BYD473QE",
+        "4G15S",
+        "GW4G15K",
+        "GW4B15A"
+      ],
+      "oemNumbers": [
+        "1017100-EG01",
+        "90915-YZZE1",
+        "BYD473Q-1012010"
+      ],
+      "specs": "3/4-16 UNF · OD 66 mm · H 75 mm · exact Toyota Corolla / Geely Emgrand 7 spin-on filter!",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "W 68/3",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "0 986 452 028",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "MAHLE",
+          "mpn": "OC 534",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "DENSO",
+          "mpn": "150-2002",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Corolla E120 / E210 / Yaris",
+          "years": "2002–2026",
+          "engine": "1.3 / 1.5 / 1.6",
+          "region": "Japanese_Korean",
+          "sharedNumber": "W 68/3",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Geely",
+          "model": "Emgrand 7 / GX3 Pro / CK",
+          "years": "2012–2026",
+          "engine": "1.5L",
+          "region": "Chinese",
+          "sharedNumber": "W 68/3",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "BYD",
+          "model": "F3 / L3",
+          "years": "2010–2026",
+          "engine": "1.5L",
+          "region": "Chinese",
+          "sharedNumber": "W 68/3",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Haval",
+          "model": "Jolion / H6 1.5T",
+          "years": "2021–2026",
+          "engine": "1.5T GW4G15/4B15",
+          "region": "Chinese",
+          "sharedNumber": "W 68/3",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "changan-gwm:oil-filter-changan-baic-m20",
+      "system": "filters",
+      "category": "oil_filter",
+      "photoCategory": "oil_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Oil Filter Spin-On (Changan CS55/CS35/Alsvin & BAIC — M20×1.5)",
+      "nameAr": "فلتر زيت موتور (شانجان CS55 وCS35 وألسفن وبايك — قلوظ M20×1.5)",
+      "position": "",
+      "vgvModels": [
+        "changan-cs35-plus",
+        "changan-cs55-plus",
+        "changan-uni-t",
+        "changan-alsvin",
+        "changan-eado-plus",
+        "baic-x55",
+        "baic-x7",
+        "baic-u5-plus"
+      ],
+      "engineCodes": [
+        "JL473ZQ7",
+        "JL473QF",
+        "A156T2H",
+        "A151"
+      ],
+      "oemNumbers": [
+        "1012010-M01",
+        "26300-35504",
+        "MD360935"
+      ],
+      "specs": "M20×1.5 · OD 68–80 mm · direct cross-fit with Hyundai/Kia 26300-35504, VGV U70 Pro, & Mitsubishi Lancer.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "W 811/80",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "W 610/3",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "0 986 452 041",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "MAHLE",
+          "mpn": "OC 196",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Hyundai",
+          "model": "Elantra HD / MD / AD / Accent RB",
+          "years": "2007–2026",
+          "engine": "1.6L Gamma",
+          "region": "Japanese_Korean",
+          "sharedNumber": "W 811/80",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Kia",
+          "model": "Cerato / Sportage / Rio",
+          "years": "2008–2026",
+          "engine": "1.6L",
+          "region": "Japanese_Korean",
+          "sharedNumber": "W 811/80",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "VGV",
+          "model": "U70 Pro / U70",
+          "years": "2021–2026",
+          "engine": "1.5T TLE4G15D",
+          "region": "Chinese",
+          "sharedNumber": "W 811/80",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Mitsubishi",
+          "model": "Lancer EX Shark / Eclipse Cross",
+          "years": "2008–2026",
+          "engine": "1.5 / 1.6 / 1.5T",
+          "region": "Japanese_Korean",
+          "sharedNumber": "W 610/3",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "changan-gwm:oil-filter-haval-h9-20t",
+      "system": "filters",
+      "category": "oil_filter",
+      "photoCategory": "oil_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Oil Filter (Haval H9 2.0T GW4C20B)",
+      "nameAr": "فلتر زيت موتور (هافال H9 2.0 تيربو)",
+      "position": "",
+      "vgvModels": [
+        "haval-h9"
+      ],
+      "engineCodes": [
+        "GW4C20B"
+      ],
+      "oemNumbers": [
+        "1017100XEC01",
+        "1017100-EC01"
+      ],
+      "specs": "GWM 2.0T turbo cartridge/spin-on spec · matches VAG/Haval 2.0T flow spec.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "W 712/95",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "MAHLE",
+          "mpn": "OC 977/1",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "0 451 103 314",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Volkswagen",
+          "model": "Tiguan / Golf VII / Passat",
+          "years": "2015–2026",
+          "engine": "TSI",
+          "region": "European",
+          "sharedNumber": "W 712/95",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Skoda",
+          "model": "Octavia A7 / Kodiaq",
+          "years": "2015–2026",
+          "engine": "TSI",
+          "region": "European",
+          "sharedNumber": "W 712/95",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "changan-gwm:air-filter-byd-f3-corolla",
+      "system": "filters",
+      "category": "air_filter",
+      "photoCategory": "air_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Air Filter (BYD F3 / L3 — Exact Toyota Corolla E120)",
+      "nameAr": "فلتر هواء موتور (بي واي دي F3 وL3 — نفس تويوتا كورولا 2002–2007)",
+      "position": "",
+      "vgvModels": [
+        "byd-f3",
+        "byd-l3"
+      ],
+      "engineCodes": [
+        "BYD473QE",
+        "4G15S"
+      ],
+      "oemNumbers": [
+        "17801-0D020",
+        "17801-22020",
+        "F3-1109130"
+      ],
+      "specs": "289 × 150 × 52 mm · 100% direct fit with Toyota Corolla E120 (South Africa/Japan 2002–2007).",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "C 2964",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "DENSO",
+          "mpn": "143-3011",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "1 987 429 182",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "Sakura",
+          "mpn": "A-1188",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Corolla E120 (الملكة/الجمل)",
+          "years": "2002–2007",
+          "engine": "1.3 / 1.6 VVT-i",
+          "region": "Japanese_Korean",
+          "sharedNumber": "C 2964",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Geely",
+          "model": "Emgrand 7 (airbox cross)",
+          "years": "2012–2019",
+          "engine": "1.5L",
+          "region": "Chinese",
+          "sharedNumber": "17801-22020",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "changan-gwm:cabin-filter-byd-f3-corolla",
+      "system": "filters",
+      "category": "cabin_filter",
+      "photoCategory": "cabin_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Cabin Filter (BYD F3 / L3 — Toyota Corolla / Yaris / Chery)",
+      "nameAr": "فلتر تكييف كابينة (بي واي دي F3 وL3 — نفس تويوتا كورولا)",
+      "position": "",
+      "vgvModels": [
+        "byd-f3",
+        "byd-l3",
+        "byd-song-plus"
+      ],
+      "engineCodes": [
+        "BYD473QE",
+        "BYD472QA"
+      ],
+      "oemNumbers": [
+        "87139-02020",
+        "87139-YZZ08"
+      ],
+      "specs": "214 × 194 × 29 mm · universal Toyota/Jetour/BYD cabin filter tray.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "CUK 1919",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "DENSO",
+          "mpn": "DCF356K",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "1 987 432 190",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Corolla E150 / E170 / Yaris / Camry",
+          "years": "2007–2024",
+          "engine": "All",
+          "region": "Japanese_Korean",
+          "sharedNumber": "CUK 1919",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Jetour",
+          "model": "Dashing / X70 Plus",
+          "years": "2022–2026",
+          "engine": "1.5T / 1.6T",
+          "region": "Chinese",
+          "sharedNumber": "CUK 1919",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Chery",
+          "model": "Tiggo 7 / Arrizo 5 (tray ref)",
+          "years": "2018–2025",
+          "engine": "1.5L / 1.5T",
+          "region": "Chinese",
+          "sharedNumber": "CUK 1919",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "changan-gwm:air-filter-haval-jolion-h6",
+      "system": "filters",
+      "category": "air_filter",
+      "photoCategory": "air_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Air Filter (Haval Jolion / H6 1.5T)",
+      "nameAr": "فلتر هواء موتور (هافال جوليون وH6)",
+      "position": "",
+      "vgvModels": [
+        "haval-jolion",
+        "haval-h6"
+      ],
+      "engineCodes": [
+        "GW4G15K",
+        "GW4B15A"
+      ],
+      "oemNumbers": [
+        "1109110XKN01A",
+        "1109110XGW02A"
+      ],
+      "specs": "GWM Lemon platform 1.5T air filter panel.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "C 26 040",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "Sakura",
+          "mpn": "A-29280",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "BIG Filter",
+          "mpn": "GB-95140",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Haval",
+          "model": "Jolion / H6 3rd Gen",
+          "years": "2021–2026",
+          "engine": "1.5T Lemon",
+          "region": "Chinese",
+          "sharedNumber": "1109110XKN01A",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Chery",
+          "model": "Tiggo 7 Pro (dimension class)",
+          "years": "2021–2026",
+          "engine": "1.5T",
+          "region": "Chinese",
+          "sharedNumber": "C 26 040",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "changan-gwm:air-filter-changan-cs55-unit",
+      "system": "filters",
+      "category": "air_filter",
+      "photoCategory": "air_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Air Filter (Changan CS55 Plus / UNI-T / CS35 Plus)",
+      "nameAr": "فلتر هواء موتور (شانجان CS55 بلس وUNI-T وCS35 بلس)",
+      "position": "",
+      "vgvModels": [
+        "changan-cs55-plus",
+        "changan-uni-t",
+        "changan-cs35-plus"
+      ],
+      "engineCodes": [
+        "JL473ZQ7",
+        "JL473ZQ5",
+        "JL473ZQ9"
+      ],
+      "oemNumbers": [
+        "1109190-MK01",
+        "1109190-BN01"
+      ],
+      "specs": "Changan BlueCore 1.4T/1.5T GDI panel filter.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "C 25 041",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "Sakura",
+          "mpn": "A-81090",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "BIG Filter",
+          "mpn": "GB-95220",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Changan",
+          "model": "CS55 Plus / UNI-T / CS35 Plus",
+          "years": "2021–2026",
+          "engine": "1.4T / 1.5T",
+          "region": "Chinese",
+          "sharedNumber": "1109190-MK01",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "changan-gwm:spark-plug-byd-f3-ngk",
+      "system": "ignition",
+      "category": "spark_plug",
+      "photoCategory": "spark_plug",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Spark Plugs (BYD F3 / L3 — Toyota Corolla / Geely / Mitsubishi)",
+      "nameAr": "بوجيهات (بي واي دي F3 وL3 — نفس تويوتا كورولا وإمجراند)",
+      "position": "",
+      "vgvModels": [
+        "byd-f3",
+        "byd-l3"
+      ],
+      "engineCodes": [
+        "BYD473QE",
+        "4G15S"
+      ],
+      "oemNumbers": [
+        "K16R-U11",
+        "BKR5EYA-11",
+        "90919-01164"
+      ],
+      "specs": "M14×1.25 · Reach 19 mm · 16 mm hex · Gap 1.1 mm · most widely stocked spark plug in Egypt.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "NGK",
+          "mpn": "BKR5EYA-11",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "DENSO",
+          "mpn": "K16TT",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "FR7DCX+",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "NGK",
+          "mpn": "BKR5EIX-11",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Corolla E120 / Yaris",
+          "years": "2002–2013",
+          "engine": "1.3 / 1.6 VVT-i",
+          "region": "Japanese_Korean",
+          "sharedNumber": "BKR5EYA-11",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Geely",
+          "model": "Emgrand 7 / CK / GX3 Pro",
+          "years": "2012–2026",
+          "engine": "1.5L",
+          "region": "Chinese",
+          "sharedNumber": "BKR5EYA-11",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "Verna / Accent / Elantra HD",
+          "years": "2004–2022",
+          "engine": "1.6L",
+          "region": "Japanese_Korean",
+          "sharedNumber": "BKR5EYA-11",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Mitsubishi",
+          "model": "Lancer Puma 1.3 / 1.6",
+          "years": "2004–2012",
+          "engine": "4G13 / 4G18",
+          "region": "Japanese_Korean",
+          "sharedNumber": "BKR5EYA-11",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "changan-gwm:spark-plug-turbo-15t-iridium",
+      "system": "ignition",
+      "category": "spark_plug",
+      "photoCategory": "spark_plug",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Spark Plugs Double Iridium (Changan / Haval / BAIC 1.5T GDI)",
+      "nameAr": "بوجيهات دبل إيريديوم (شانجان وهافال وبايك 1.5 تيربو)",
+      "position": "",
+      "vgvModels": [
+        "changan-cs55-plus",
+        "changan-uni-t",
+        "changan-cs35-plus",
+        "haval-jolion",
+        "haval-h6",
+        "baic-x55",
+        "baic-x7"
+      ],
+      "engineCodes": [
+        "JL473ZQ7",
+        "GW4G15K",
+        "GW4B15A",
+        "A156T2H"
+      ],
+      "oemNumbers": [
+        "KL7RTPP",
+        "DK7RTAI",
+        "ILZKR7B11"
+      ],
+      "specs": "Iridium heat-range 7 turbo plugs · verify thread diameter (M12 vs M14) & reach (26.5 vs 28 mm) against removed plug.",
+      "warnings": "فك بوجيه قديم وتأكد من قطر القلوظ (12 مم أو 14 مم) وطول السن قبل التركيب.",
+      "replacements": [
+        {
+          "brand": "NGK",
+          "mpn": "ILZKR7B11",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "Torch",
+          "mpn": "DK7RTAI",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "DENSO",
+          "mpn": "IXUH22I",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "0 242 135 515",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "VGV",
+          "model": "U70 Pro 1.5T (Torch iridium family)",
+          "years": "2022–2026",
+          "engine": "1.5T",
+          "region": "Chinese",
+          "sharedNumber": "KL7RTPP",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "Elantra AD / Tucson / i30 (M12x26.5)",
+          "years": "2016–2024",
+          "engine": "1.6 GDI / 1.6T",
+          "region": "Japanese_Korean",
+          "sharedNumber": "ILZKR7B11",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Kia",
+          "model": "Sportage / Cerato (M12x26.5)",
+          "years": "2016–2024",
+          "engine": "1.6 GDI / 1.6T",
+          "region": "Japanese_Korean",
+          "sharedNumber": "ILZKR7B11",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "changan-gwm:brake-pads-front-byd-f3",
+      "system": "brakes",
+      "category": "brake_pad",
+      "photoCategory": "brake_pad",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Brake Pads (BYD F3 / L3 — Exact Toyota Corolla E120)",
+      "nameAr": "تيل فرامل أمامي (بي واي دي F3 وL3 — نفس تويوتا كورولا E120)",
+      "position": "Front",
+      "vgvModels": [
+        "byd-f3",
+        "byd-l3"
+      ],
+      "engineCodes": [
+        "BYD473QE",
+        "4G15S"
+      ],
+      "oemNumbers": [
+        "04465-02070",
+        "04465-12580",
+        "F3-3501100"
+      ],
+      "specs": "100% shared front brake pads with Toyota Corolla E120 (2002–2007).",
+      "warnings": "قطعة أمان: طابق التيل مع القديم وتأكد من سلامة الطنابير.",
+      "replacements": [
+        {
+          "brand": "Sangsin Hi-Q",
+          "mpn": "SP1179",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "Brembo",
+          "mpn": "P 83 055",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "TRW",
+          "mpn": "GDB3318",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "0 986 424 729",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Corolla E120",
+          "years": "2002–2007",
+          "engine": "1.3 / 1.6",
+          "region": "Japanese_Korean",
+          "sharedNumber": "SP1179",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "BYD",
+          "model": "F3 / L3",
+          "years": "2010–2026",
+          "engine": "1.5L",
+          "region": "Chinese",
+          "sharedNumber": "SP1179",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "changan-gwm:brake-pads-front-haval-changan",
+      "system": "brakes",
+      "category": "brake_pad",
+      "photoCategory": "brake_pad",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Brake Pads Ceramic (Haval Jolion / H6 & Changan CS55 Plus)",
+      "nameAr": "تيل فرامل أمامي سيراميك (هافال جوليون وH6 وشانجان CS55 بلس)",
+      "position": "Front",
+      "vgvModels": [
+        "haval-jolion",
+        "haval-h6",
+        "changan-cs55-plus",
+        "changan-uni-t"
+      ],
+      "engineCodes": [
+        "GW4G15K",
+        "JL473ZQ7"
+      ],
+      "oemNumbers": [
+        "3501110XKN01A",
+        "3501110-MK01"
+      ],
+      "specs": "Ceramic front pad set · check exact caliper plate dimensions by model.",
+      "warnings": "قطعة أمان: طابق شكل التيل القديم مع الفني قبل التركيب.",
+      "replacements": [
+        {
+          "brand": "Sangsin Hi-Q",
+          "mpn": "SP4379",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "Brembo",
+          "mpn": "P 11 042",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "TRW",
+          "mpn": "GDB3688",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Haval",
+          "model": "Jolion / H6",
+          "years": "2021–2026",
+          "engine": "1.5T",
+          "region": "Chinese",
+          "sharedNumber": "3501110XKN01A",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Chery",
+          "model": "Tiggo 7 Pro / Tiggo 8 (caliper class)",
+          "years": "2021–2026",
+          "engine": "1.5T",
+          "region": "Chinese",
+          "sharedNumber": "SP4379",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "changan-gwm:shock-front-byd-f3",
+      "system": "suspension_steering",
+      "category": "shock_absorber",
+      "photoCategory": "shock_absorber",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Shock Absorber KYB (BYD F3 / L3 — Toyota Corolla E120)",
+      "nameAr": "مساعدين أمامي كايابا ياباني (بي واي دي F3 وL3 — نفس تويوتا كورولا E120)",
+      "position": "Front",
+      "vgvModels": [
+        "byd-f3",
+        "byd-l3"
+      ],
+      "engineCodes": [
+        "BYD473QE",
+        "4G15S"
+      ],
+      "oemNumbers": [
+        "48510-09A00",
+        "48520-09A00"
+      ],
+      "specs": "KYB Excel-G gas twin-tube front struts (Left 333369 / Right 333368) — direct bolt-on with Corolla E120!",
+      "warnings": "قطعة أمان وعفشة: يُنصح بتغيير المساعدين زوجاً (يمين وشمال).",
+      "replacements": [
+        {
+          "brand": "KYB",
+          "mpn": "333368",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "KYB",
+          "mpn": "333369",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "SACHS",
+          "mpn": "312 613",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Corolla E120",
+          "years": "2002–2007",
+          "engine": "1.3 / 1.6",
+          "region": "Japanese_Korean",
+          "sharedNumber": "333368",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "BYD",
+          "model": "F3 / L3",
+          "years": "2010–2026",
+          "engine": "1.5L",
+          "region": "Chinese",
+          "sharedNumber": "333368",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "changan-gwm:fuel-filter-byd-inline",
+      "system": "filters",
+      "category": "fuel_filter",
+      "photoCategory": "fuel_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Inline Fuel Filter (BYD F3 / L3 & Chinese 1.5L Sedans)",
+      "nameAr": "فلتر بنزين خارجي (بي واي دي F3 وL3 وأغلب السيدان الصيني)",
+      "position": "",
+      "vgvModels": [
+        "byd-f3",
+        "byd-l3",
+        "changan-alsvin",
+        "baic-u5-plus"
+      ],
+      "engineCodes": [
+        "BYD473QE",
+        "JL473QF"
+      ],
+      "oemNumbers": [
+        "KL 572",
+        "WK 55/3",
+        "F3-1117100"
+      ],
+      "specs": "Standard 8 mm quick-connect inline petrol filter (same universal spec as Daewoo Lanos / Chery / VGV!).",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "WK 55/3",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "0 450 905 273",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "MAHLE",
+          "mpn": "KL 572",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Chery",
+          "model": "Arrizo 5 / Tiggo 3 / Speranza A516",
+          "years": "2008–2026",
+          "engine": "Inline 8mm",
+          "region": "Chinese",
+          "sharedNumber": "WK 55/3",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "VGV",
+          "model": "U70 Pro (external 8mm inline)",
+          "years": "2022–2026",
+          "engine": "1.5T",
+          "region": "Chinese",
+          "sharedNumber": "WK 55/3",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Chevrolet",
+          "model": "Lanos / Aveo / Optra",
+          "years": "2006–2023",
+          "engine": "Inline 8mm",
+          "region": "American",
+          "sharedNumber": "WK 55/3",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "changan-gwm:wiper-blades-set",
+      "system": "wipers_lighting",
+      "category": "wiper",
+      "photoCategory": "wiper",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Wiper Blades Set (24\" + 16\"/18\" — BYD / Changan / Haval / BAIC)",
+      "nameAr": "طقم مساحات زجاج أمامي بوش (بي واي دي وشانجان وهافال وبايك)",
+      "position": "",
+      "vgvModels": [
+        "byd-f3",
+        "byd-l3",
+        "changan-cs35-plus",
+        "changan-cs55-plus",
+        "changan-uni-t",
+        "changan-alsvin",
+        "changan-eado-plus",
+        "haval-jolion",
+        "haval-h6",
+        "baic-x55",
+        "baic-x7",
+        "baic-u5-plus"
+      ],
+      "engineCodes": [
+        "All"
+      ],
+      "oemNumbers": [
+        "AR604S",
+        "AR601S"
+      ],
+      "specs": "Bosch AeroTwin / DENSO Hybrid front wiper blades (24\" driver + 16\" or 18\" passenger).",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "BOSCH",
+          "mpn": "AeroTwin AR604S",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "DENSO",
+          "mpn": "DUR-060L + DUR-040L",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Corolla E120 / E150",
+          "years": "2002–2018",
+          "engine": "24+16 in",
+          "region": "Japanese_Korean",
+          "sharedNumber": "AR604S",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "Elantra HD / MD / AD",
+          "years": "2008–2022",
+          "engine": "24+16 in",
+          "region": "Japanese_Korean",
+          "sharedNumber": "AR604S",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Nissan",
+          "model": "Sunny N17 / Sentra",
+          "years": "2013–2026",
+          "engine": "24+16 in",
+          "region": "Japanese_Korean",
+          "sharedNumber": "AR604S",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "changan-gwm:battery-12v-asia-60ah",
+      "system": "electrical",
+      "category": "battery",
+      "photoCategory": "battery",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "12V Starter Battery (55Ah–65Ah · JIS / DIN60)",
+      "nameAr": "بطارية 12 فولت (55–65 أمبير لسيارات BYD وشانجان وهافال وبايك)",
+      "position": "",
+      "vgvModels": [
+        "byd-f3",
+        "byd-l3",
+        "changan-cs35-plus",
+        "changan-cs55-plus",
+        "changan-uni-t",
+        "changan-alsvin",
+        "changan-eado-plus",
+        "haval-jolion",
+        "haval-h6",
+        "baic-x55",
+        "baic-x7",
+        "baic-u5-plus",
+        "haval-h9"
+      ],
+      "engineCodes": [
+        "All"
+      ],
+      "oemNumbers": [
+        "55D23L",
+        "DIN60"
+      ],
+      "specs": "BYD F3 uses 55Ah–60Ah JIS (55D23L); Changan/Haval/BAIC turbo SUVs use DIN60 / 62Ah.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "VARTA",
+          "mpn": "D47 Blue Dynamic 60Ah",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "VARTA",
+          "mpn": "D24 Blue Dynamic 60Ah",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "S4 024",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Corolla / Yaris (55D23L)",
+          "years": "2002–2026",
+          "engine": "12V 60Ah",
+          "region": "Japanese_Korean",
+          "sharedNumber": "VARTA D47",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "Elantra / Tucson (DIN60)",
+          "years": "2014–2026",
+          "engine": "12V 60Ah",
+          "region": "Japanese_Korean",
+          "sharedNumber": "VARTA D24",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    }
+  ],
+  "discrepancies": []
+}

@@ -91,7 +91,13 @@ const modelAliases:Record<string,string[]>={
  'corolla hybrid':['كورولا هايبرد','corolla hybrid'],'corolla cross hybrid':['كورولا كروس هايبرد','corolla cross hybrid'],'rav4 hybrid':['راف 4 هايبرد','rav4 hybrid'],'camry hybrid':['كامري هايبرد','camry hybrid'],'tucson hybrid':['توسان هايبرد','tucson hybrid'],'sportage hybrid':['سبورتاج هايبرد','sportage hybrid'],
  'u70 plus':['يو 70 بلس','u70 بلس','u70plus'],'u70p plus':['يو 70 بي بلس','u70p بلس','u70pplus'],
  'bj40':['bj 40','بي جي 40'],'bj40l':['bj 40 l'],'bj40l plus':['bj 40 l plus'],
- 'cs55 plus':['cs 55 plus','سي اس 55 بلس','cs55 بلس'],'cs75 plus':['cs 75 plus','سي اس 75 بلس','cs75 بلس'],'uni t':['يوني تي'],'uni v':['يوني في'],
+ 'cs55 plus':['cs 55 plus','سي اس 55 بلس','cs55 بلس'],'cs75 plus':['cs 75 plus','سي اس 75 بلس','cs75 بلس'],'cs35 plus':['cs 35 plus','سي اس 35 بلس','cs35 بلس'],'uni t':['يوني تي'],'uni v':['يوني في'],
+ alsvin:['السفن','ألسفن'],eado:['ايدو','إيدو'],'eado plus':['ايدو بلس','إيدو بلس'],jolion:['جوليون'],h6:['اتش 6','هافال اتش 6'],h9:['اتش 9','هافال اتش 9'],x55:['اكس 55','بايك اكس 55'],x7:['اكس 7','بايك اكس 7'],'u5 plus':['يو 5 بلس','u5 بلس'],
+ f3:['اف 3','f 3'],l3:['ال 3','l 3'],
+ 'c elysee':['سي اليزيه','سي إليزيه','اليزيه','إليزيه','c-elysee','c elysee'],'c5 aircross':['سي 5 ايركروس','c5 aircross','سي 5 اير كروس'],c4:['سي 4'],c3:['سي 3'],grandland:['جراند لاند','جراندلاند'],crossland:['كروسلاند','كروس لاند'],mokka:['موكا'],corsa:['كورسا'],astra:['استرا','أسترا'],
+ xpander:['اكسباندر','إكسباندر'],'eclipse cross':['اكليبس كروس','إكليبس كروس','اكليبس'],attrage:['اتراج','أتراج'],'outlander sport':['اوتلاندر سبورت'],
+ dzire:['ديزاير','دزاير'],baleno:['بالينو'],ciaz:['سياز'],ertiga:['ارتيجا','إرتيجا'],fronx:['فرونكس'],'grand vitara':['جراند فيتارا'],jimny:['جيمني'],
+ city:['سيتي'],'hr v':['اتش ار في','hrv'],'zr v':['زد ار في','zrv'],jazz:['جاز'],odyssey:['اوديسي'],
  'bolden s6':['بولدن اس 6','بولدن s6','بولدين s6','bolden s 6'],
  'bolden s7':['بولدن اس 7','بولدن s7','بولدين s7','bolden s 7'],
  'bolden s9':['بولدن اس 9','بولدن s9','بولدين s9','bolden s 9'],
@@ -195,7 +201,7 @@ export function queryText(raw:string){
  .replace(/(^| )(?:داشنج|داشينق|داشينجج|داشينح|dashign)(?= |$)/gu,'$1dashing')
  .replace(/(^| )(?:كرولا|كورلا|corola|corrolla)(?= |$)/gu,'$1corolla')
  .replace(/(^| )فلتر(?:الهوا|هوا)(?= |$)/gu,'$1فلتر هوا')
- .replace(/(^| )ل(?:ل)?(?=جيتور|شيري|سكودا|فولكس|داشينج|عربيه|vgv|jetour|chery|تويوتا|كورولا|هيونداي|كيا|فورد|هوندا|ام جي|نيسان|رينو|جيلي|سيات|اودي|توسان|النترا|جولف|صني|في جي في|ڤي جي ڤي|امجي|mg)/gu,'$1').trim().replace(/\s+/g,' ');
+ .replace(/(^| )ل(?:ل)?(?=جيتور|شيري|سكودا|فولكس|داشينج|عربيه|vgv|jetour|chery|تويوتا|كورولا|هيونداي|كيا|فورد|هوندا|ام جي|نيسان|رينو|جيلي|سيات|اودي|توسان|النترا|جولف|صني|في جي في|ڤي جي ڤي|امجي|mg|بيجو|سيتروين|ستروين|اوبل|ميتسوبيشي|سوزوكي|شانجان|هافال|بايك|بي واي دي|سيفيك|لانسر|سويفت)/gu,'$1').trim().replace(/\s+/g,' ');
 }
 // Consume explicit displacements before identifying numeric model names.
 // A bare four-digit token remains a possible year or part number.

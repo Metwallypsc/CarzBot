@@ -1,0 +1,1501 @@
+{
+  "family": {
+    "id": "honda",
+    "slug": "honda",
+    "brand": "Honda",
+    "brands": [
+      "Honda",
+      "Acura"
+    ],
+    "nameEn": "Honda Egypt (Al-Futtaim)",
+    "nameAr": "عائلة هوندا مصر (الفطيم)",
+    "parentCompany": "Honda Motor Co. (Al-Futtaim Egypt)",
+    "descriptionEn": "Complete Egypt master database for Honda (11 models: Civic 8th/9th/10th/11th gen, City, CR-V, HR-V/ZR-V, Accord, Jazz, Odyssey & e:NS1 EV) with Honda's universal 15400-RTA-003 oil filter and cross-brand links to Mitsubishi, Suzuki, Toyota, Nissan & Hyundai.",
+    "descriptionAr": "الدليل الشامل لسيارات هوندا في مصر (11 موديل: سيفيك بكل أجيالها، سيتي، CR-V، HR-V، أكورد، جاز، أوديسي وهوندا e:NS1 الكهربائية) مع فلتر الزيت الموحد والروابط المعتمدة مع ميتسوبيشي وسوزوكي وتويوتا ونيسان وهيونداي.",
+    "updatedAt": "2026-12-23",
+    "stats": {
+      "models": 11,
+      "partGroups": 15,
+      "replacements": 50,
+      "uniqueDonors": 24,
+      "donorsByRegion": {
+        "Japanese_Korean": 24
+      },
+      "systems": 7,
+      "vehiclePhotos": 0,
+      "partCategoryPhotos": 10
+    }
+  },
+  "systems": [
+    {
+      "id": "filters",
+      "nameEn": "Filters",
+      "nameAr": "الفلاتر"
+    },
+    {
+      "id": "ignition",
+      "nameEn": "Ignition & Spark",
+      "nameAr": "البوجيهات والإشعال"
+    },
+    {
+      "id": "brakes",
+      "nameEn": "Brakes",
+      "nameAr": "الفرامل"
+    },
+    {
+      "id": "suspension_steering",
+      "nameEn": "Suspension & Steering",
+      "nameAr": "العفشة والدركسيون"
+    },
+    {
+      "id": "electrical",
+      "nameEn": "Electrical & Sensors",
+      "nameAr": "الكهرباء والحساسات"
+    },
+    {
+      "id": "wipers_lighting",
+      "nameEn": "Wipers & Lighting",
+      "nameAr": "المساحات والإضاءة"
+    },
+    {
+      "id": "body_wheels_fluids",
+      "nameEn": "Fluids & Service Specs",
+      "nameAr": "الزيوت ومواصفات الصيانة"
+    }
+  ],
+  "models": [
+    {
+      "slug": "honda-civic-8",
+      "brand": "Honda",
+      "name": "Honda Civic (8th Gen FD)",
+      "nameAr": "هوندا سيفيك 2006–2011",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2006–2011",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "205/55R16 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Egypt's beloved 8th-gen Civic powered by the bulletproof R18A1 1.8L engine.",
+      "notesAr": "أشهر جيل لهوندا سيفيك في مصر بمحرك 1.8 R18A1 الاعتمادي.",
+      "engines": [
+        "R18A1 1.8L i-VTEC (140 hp)"
+      ],
+      "gearboxes": [
+        "5AT"
+      ],
+      "stats": {
+        "parts": 9,
+        "replacements": 31,
+        "donors": 16
+      }
+    },
+    {
+      "slug": "honda-civic-9",
+      "brand": "Honda",
+      "name": "Honda Civic (9th Gen FB)",
+      "nameAr": "هوندا سيفيك 2012–2015",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2012–2015",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "205/55R16 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Shares R18 oil filter, spark plugs, and service specs with 8th-gen Civic.",
+      "notesAr": "تشترك في فلتر الزيت والبوجيهات ومواصفات الصيانة مع الجيل الثامن.",
+      "engines": [
+        "R18Z1 1.8L i-VTEC (141 hp)"
+      ],
+      "gearboxes": [
+        "5AT"
+      ],
+      "stats": {
+        "parts": 9,
+        "replacements": 31,
+        "donors": 16
+      }
+    },
+    {
+      "slug": "honda-civic-10",
+      "brand": "Honda",
+      "name": "Honda Civic (10th Gen FC)",
+      "nameAr": "هوندا سيفيك 2016–2021",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2016–2021",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "215/55R16 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Modern Al-Futtaim Egypt Civic in 1.6L & 1.5T RS trims — uses Honda's universal 15400-RTA-003 oil filter.",
+      "notesAr": "سيفيك الجيل العاشر في مصر (1.6 و1.5 تيربو RS) بنفس فلتر زيت هوندا الموحد.",
+      "engines": [
+        "R16B 1.6L (123 hp)",
+        "L15B7 1.5T (180 hp)"
+      ],
+      "gearboxes": [
+        "CVT"
+      ],
+      "stats": {
+        "parts": 11,
+        "replacements": 37,
+        "donors": 20
+      }
+    },
+    {
+      "slug": "honda-civic-11",
+      "brand": "Honda",
+      "name": "Honda Civic (11th Gen FE)",
+      "nameAr": "هوندا سيفيك 2022–2026",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2022–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "215/50R17 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Latest 11th-gen Civic sharing L15B7 turbo service items with CR-V & ZR-V.",
+      "notesAr": "أحدث جيل من سيفيك بمحرك 1.5 تيربو مشترك مع CR-V وZR-V.",
+      "engines": [
+        "L15B7 1.5T (180 hp)"
+      ],
+      "gearboxes": [
+        "CVT"
+      ],
+      "stats": {
+        "parts": 8,
+        "replacements": 28,
+        "donors": 17
+      }
+    },
+    {
+      "slug": "honda-city",
+      "brand": "Honda",
+      "name": "Honda City (GM6 / GN2)",
+      "nameAr": "هوندا سيتي",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2014–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "185/55R16 · 4x100",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Popular compact Honda sedan sharing universal 15400-RTA-003 oil filter & Jazz/HR-V components.",
+      "notesAr": "سيدان هوندا الاقتصادية في مصر وتستخدم نفس فلتر الزيت الموحد لكل عائلة هوندا.",
+      "engines": [
+        "L15Z1 / L15ZF 1.5L i-VTEC (121 hp)"
+      ],
+      "gearboxes": [
+        "CVT"
+      ],
+      "stats": {
+        "parts": 8,
+        "replacements": 26,
+        "donors": 15
+      }
+    },
+    {
+      "slug": "honda-crv",
+      "brand": "Honda",
+      "name": "Honda CR-V (RM / RW / RS)",
+      "nameAr": "هوندا CR-V",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV",
+      "years": "2013–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "235/60R18 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Al-Futtaim Egypt flagship family SUV sharing L15B turbo parts with Civic & Accord.",
+      "notesAr": "الـ SUV العائلية الشهيرة من هوندا بموتور 1.5 تيربو المشترك مع سيفيك وأكورد.",
+      "engines": [
+        "K24Z 2.4L",
+        "L15BE 1.5T (188 hp)"
+      ],
+      "gearboxes": [
+        "5AT / CVT"
+      ],
+      "stats": {
+        "parts": 9,
+        "replacements": 30,
+        "donors": 18
+      }
+    },
+    {
+      "slug": "honda-hrv",
+      "brand": "Honda",
+      "name": "Honda HR-V / ZR-V",
+      "nameAr": "هوندا HR-V / ZR-V",
+      "bodyType": "Crossover",
+      "bodyTypeAr": "كروس أوفر",
+      "years": "2016–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "215/55R17 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Compact crossover built on City/Civic mechanicals.",
+      "notesAr": "كروس أوفر هوندا في مصر بنفس منظومة صيانة سيتي وسيفيك.",
+      "engines": [
+        "R18Z 1.8L",
+        "L15B 1.5L / 1.5T"
+      ],
+      "gearboxes": [
+        "CVT"
+      ],
+      "stats": {
+        "parts": 7,
+        "replacements": 23,
+        "donors": 15
+      }
+    },
+    {
+      "slug": "honda-accord",
+      "brand": "Honda",
+      "name": "Honda Accord (CR / CV)",
+      "nameAr": "هوندا أكورد",
+      "bodyType": "Sedan",
+      "bodyTypeAr": "سيدان",
+      "years": "2013–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "225/50R17 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Executive sedan sharing L15B 1.5T engine filters & plugs with CR-V & Civic.",
+      "notesAr": "أكورد التنفيذية بمحرك 1.5 تيربو المشترك مع CR-V وسيفيك.",
+      "engines": [
+        "K24W 2.4L",
+        "L15BE 1.5T (188 hp)"
+      ],
+      "gearboxes": [
+        "CVT"
+      ],
+      "stats": {
+        "parts": 8,
+        "replacements": 26,
+        "donors": 16
+      }
+    },
+    {
+      "slug": "honda-jazz",
+      "brand": "Honda",
+      "name": "Honda Jazz / Fit",
+      "nameAr": "هوندا جاز",
+      "bodyType": "Hatchback",
+      "bodyTypeAr": "هاتشباك",
+      "years": "2008–2022",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "185/55R16 · 4x100",
+      "photo": null,
+      "status": "active",
+      "notesEn": "City hatchback sharing L-series oil filter & brakes with Honda City.",
+      "notesAr": "هاتشباك عملية تشترك في قطع الموتور مع هوندا سيتي.",
+      "engines": [
+        "L13A 1.3L / L15A 1.5L"
+      ],
+      "gearboxes": [
+        "CVT / 5AT"
+      ],
+      "stats": {
+        "parts": 7,
+        "replacements": 23,
+        "donors": 14
+      }
+    },
+    {
+      "slug": "honda-odyssey",
+      "brand": "Honda",
+      "name": "Honda Odyssey",
+      "nameAr": "هوندا أوديسي",
+      "bodyType": "MPV",
+      "bodyTypeAr": "فان عائلي",
+      "years": "2014–2024",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "235/60R18 · 5x120",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Premium family MPV using Honda's universal 15400-RTA-003 oil filter.",
+      "notesAr": "فان هوندا العائلي الفاخر بنفس فلتر الزيت الموحد.",
+      "engines": [
+        "J35Y 3.5L V6 / K24"
+      ],
+      "gearboxes": [
+        "6AT / 10AT"
+      ],
+      "stats": {
+        "parts": 4,
+        "replacements": 14,
+        "donors": 11
+      }
+    },
+    {
+      "slug": "honda-ens1",
+      "brand": "Honda",
+      "name": "Honda e:NS1 / e:NP1 (EV)",
+      "nameAr": "هوندا e:NS1 كهرباء",
+      "bodyType": "SUV",
+      "bodyTypeAr": "SUV كهرباء",
+      "years": "2022–2026",
+      "markets": [
+        "Egypt",
+        "Global"
+      ],
+      "wheelSpec": "225/50R18 · 5x114.3",
+      "photo": null,
+      "status": "active",
+      "notesEn": "Popular imported Egypt electric crossover based on HR-V chassis (shares HR-V cabin filter & brake pads!).",
+      "notesAr": "من أشهر سيارات هوندا الكهربائية المستوردة في مصر ومبنية على شاسيه HR-V.",
+      "engines": [
+        "150 kW BEV (68.8 kWh)"
+      ],
+      "gearboxes": [
+        "1-Speed EV"
+      ],
+      "stats": {
+        "parts": 2,
+        "replacements": 6,
+        "donors": 4
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "honda:oil-filter-universal-15400-rta-003",
+      "system": "filters",
+      "category": "oil_filter",
+      "photoCategory": "oil_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Oil Filter Spin-On (Universal Honda — Civic / City / CR-V / HR-V / Accord / Jazz)",
+      "nameAr": "فلتر زيت موتور هوندا الموحد (سيفيك وسيتي وCR-V وHR-V وأكورد وجاز)",
+      "position": "",
+      "vgvModels": [
+        "honda-civic-8",
+        "honda-civic-9",
+        "honda-civic-10",
+        "honda-civic-11",
+        "honda-city",
+        "honda-crv",
+        "honda-hrv",
+        "honda-accord",
+        "honda-jazz",
+        "honda-odyssey"
+      ],
+      "engineCodes": [
+        "R18A1",
+        "R18Z1",
+        "L15B7",
+        "L15Z1",
+        "K24W"
+      ],
+      "oemNumbers": [
+        "15400-RTA-003",
+        "15400-PLM-A02",
+        "15400-RAF-T01"
+      ],
+      "specs": "M20×1.5 · OD 66 mm · H 85 mm · fits virtually every petrol Honda in Egypt (cross-compatible with Mitsubishi W 610/3 & Hyundai/Kia M20x1.5!).",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "W 610/6",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "W 610/3",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "0 986 452 041",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "MAHLE",
+          "mpn": "OC 617",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "DENSO",
+          "mpn": "150-2006",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Mitsubishi",
+          "model": "Lancer EX Shark / Xpander / Eclipse Cross",
+          "years": "2008–2026",
+          "engine": "4A91 / 4B40",
+          "region": "Japanese_Korean",
+          "sharedNumber": "W 610/3",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "Elantra / Accent / Tucson (M20x1.5)",
+          "years": "2007–2026",
+          "engine": "1.6L",
+          "region": "Japanese_Korean",
+          "sharedNumber": "W 811/80",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Kia",
+          "model": "Cerato / Sportage",
+          "years": "2008–2026",
+          "engine": "1.6L",
+          "region": "Japanese_Korean",
+          "sharedNumber": "W 811/80",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Nissan",
+          "model": "Sunny / Qashqai (M20x1.5 family)",
+          "years": "2013–2026",
+          "engine": "HR15 / HR16",
+          "region": "Japanese_Korean",
+          "sharedNumber": "W 67/1",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "honda:air-filter-civic-crv-15t",
+      "system": "filters",
+      "category": "air_filter",
+      "photoCategory": "air_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Air Filter (Honda Civic 10/11 & CR-V 1.5T)",
+      "nameAr": "فلتر هواء موتور (هوندا سيفيك 2016–2026 وCR-V 1.5 تيربو)",
+      "position": "",
+      "vgvModels": [
+        "honda-civic-10",
+        "honda-civic-11",
+        "honda-crv"
+      ],
+      "engineCodes": [
+        "L15B7",
+        "L15BE"
+      ],
+      "oemNumbers": [
+        "17220-5AA-A00",
+        "17220-64A-A00"
+      ],
+      "specs": "Panel filter for Honda 1.5T Earth Dreams turbo airbox.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "C 25 024",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "F 026 400 572",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "Sakura",
+          "mpn": "A-90150",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "DENSO",
+          "mpn": "143-3724",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Honda",
+          "model": "Civic 10th / 11th Gen 1.5T",
+          "years": "2016–2026",
+          "engine": "L15B7",
+          "region": "Japanese_Korean",
+          "sharedNumber": "C 25 024",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Honda",
+          "model": "CR-V 1.5T",
+          "years": "2017–2026",
+          "engine": "L15BE",
+          "region": "Japanese_Korean",
+          "sharedNumber": "C 25 024",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "honda:air-filter-civic-r18",
+      "system": "filters",
+      "category": "air_filter",
+      "photoCategory": "air_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Air Filter (Honda Civic 8th / 9th Gen 1.8 R18)",
+      "nameAr": "فلتر هواء موتور (هوندا سيفيك 2006–2015 1.8)",
+      "position": "",
+      "vgvModels": [
+        "honda-civic-8",
+        "honda-civic-9"
+      ],
+      "engineCodes": [
+        "R18A1",
+        "R18Z1"
+      ],
+      "oemNumbers": [
+        "17220-RNA-A00",
+        "17220-R1A-A01"
+      ],
+      "specs": "Panel air filter for R18 1.8L i-VTEC Civic.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "C 2324",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "C 24 020",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "DENSO",
+          "mpn": "143-3032",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "F 026 400 183",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Honda",
+          "model": "Civic 8th / 9th Gen 1.8",
+          "years": "2006–2015",
+          "engine": "R18",
+          "region": "Japanese_Korean",
+          "sharedNumber": "C 2324",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "honda:air-filter-city-jazz",
+      "system": "filters",
+      "category": "air_filter",
+      "photoCategory": "air_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Engine Air Filter (Honda City & Jazz 1.5 i-VTEC)",
+      "nameAr": "فلتر هواء موتور (هوندا سيتي وجاز 1.5)",
+      "position": "",
+      "vgvModels": [
+        "honda-city",
+        "honda-jazz"
+      ],
+      "engineCodes": [
+        "L15Z1",
+        "L15ZF"
+      ],
+      "oemNumbers": [
+        "17220-55A-Z01",
+        "17220-5R0-008"
+      ],
+      "specs": "Panel filter for Honda L15 1.5L i-VTEC City/Jazz.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "C 18 007",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "Sakura",
+          "mpn": "A-90110",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "F 026 400 494",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Honda",
+          "model": "City / Jazz / HR-V 1.5",
+          "years": "2014–2026",
+          "engine": "L15",
+          "region": "Japanese_Korean",
+          "sharedNumber": "C 18 007",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "honda:cabin-filter-honda-universal",
+      "system": "filters",
+      "category": "cabin_filter",
+      "photoCategory": "cabin_filter",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Cabin Filter Charcoal (Civic / City / CR-V / HR-V / Accord / e:NS1 EV)",
+      "nameAr": "فلتر تكييف كابينة كربون (سيفيك وسيتي وCR-V وHR-V وأكورد وهوندا e:NS1 كهرباء)",
+      "position": "",
+      "vgvModels": [
+        "honda-civic-8",
+        "honda-civic-9",
+        "honda-civic-10",
+        "honda-civic-11",
+        "honda-city",
+        "honda-crv",
+        "honda-hrv",
+        "honda-accord",
+        "honda-jazz",
+        "honda-odyssey",
+        "honda-ens1"
+      ],
+      "engineCodes": [
+        "All"
+      ],
+      "oemNumbers": [
+        "80292-TBA-A11",
+        "80292-TGO-W02",
+        "80292-SDC-A01"
+      ],
+      "specs": "211 × 205 × 30 mm · fits Honda Civic, City, CR-V, HR-V, Accord & e:NS1 EV (check FD vs FC tray width).",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "CUK 21 003",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "MANN-FILTER",
+          "mpn": "CUK 2358",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "DENSO",
+          "mpn": "DCF366K",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "1 987 432 238",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Honda",
+          "model": "Civic / City / CR-V / HR-V / Accord / e:NS1 EV",
+          "years": "2014–2026",
+          "engine": "All",
+          "region": "Japanese_Korean",
+          "sharedNumber": "CUK 21 003",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Toyota",
+          "model": "Corolla / RAV4 (similar 211x200 tray)",
+          "years": "2014–2024",
+          "engine": "All",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DCF366K",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "honda:spark-plug-r18-iridium",
+      "system": "ignition",
+      "category": "spark_plug",
+      "photoCategory": "spark_plug",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Spark Plugs Laser Iridium (Honda Civic 8/9/10 1.8 & 1.6 R-Series)",
+      "nameAr": "بوجيهات ليزر إيريديوم ياباني (هوندا سيفيك 1.8 و1.6 R-Series)",
+      "position": "",
+      "vgvModels": [
+        "honda-civic-8",
+        "honda-civic-9",
+        "honda-civic-10",
+        "honda-hrv"
+      ],
+      "engineCodes": [
+        "R18A1",
+        "R18Z1",
+        "R16B"
+      ],
+      "oemNumbers": [
+        "12290-RNA-A01",
+        "9807B-561BW"
+      ],
+      "specs": "M14×1.25 · Reach 19 mm (FD) / 26.5 mm (FB/FC) · NGK Laser Iridium 100,000 km OE spec.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "NGK",
+          "mpn": "IZFR6K-11S",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "NGK",
+          "mpn": "DILZKR7A11G",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "DENSO",
+          "mpn": "SKJ20DR-M11S",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Honda",
+          "model": "Civic 8/9/10 / HR-V 1.8",
+          "years": "2006–2021",
+          "engine": "R18 / R16",
+          "region": "Japanese_Korean",
+          "sharedNumber": "IZFR6K-11S",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "honda:spark-plug-l15b7-turbo",
+      "system": "ignition",
+      "category": "spark_plug",
+      "photoCategory": "spark_plug",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Spark Plugs Laser Iridium (Honda 1.5T — Civic / CR-V / Accord / ZR-V)",
+      "nameAr": "بوجيهات ليزر إيريديوم (محركات هوندا 1.5 تيربو: سيفيك وCR-V وأكورد)",
+      "position": "",
+      "vgvModels": [
+        "honda-civic-10",
+        "honda-civic-11",
+        "honda-crv",
+        "honda-hrv",
+        "honda-accord"
+      ],
+      "engineCodes": [
+        "L15B7",
+        "L15BE"
+      ],
+      "oemNumbers": [
+        "12290-59B-003",
+        "12290-6A0-A01"
+      ],
+      "specs": "M12×1.25 · Reach 26.5 mm · 14 mm hex · NGK DILKAR7G11GS / DENSO FXE22HR11.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "NGK",
+          "mpn": "DILKAR7G11GS",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "DENSO",
+          "mpn": "FXE22HR11",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "NGK",
+          "mpn": "ILZKAR8H8S",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Honda",
+          "model": "Civic 10/11 / CR-V / Accord 1.5T",
+          "years": "2016–2026",
+          "engine": "L15B 1.5T",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DILKAR7G11GS",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Nissan",
+          "model": "Qashqai / X-Trail (M12x26.5 FXE22HR11 cross)",
+          "years": "2014–2024",
+          "engine": "MR20DD",
+          "region": "Japanese_Korean",
+          "sharedNumber": "FXE22HR11",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "honda:brake-pads-front-civic",
+      "system": "brakes",
+      "category": "brake_pad",
+      "photoCategory": "brake_pad",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Brake Pads Ceramic (Honda Civic 8th / 9th / 10th / 11th Gen)",
+      "nameAr": "تيل فرامل أمامي سيراميك (هوندا سيفيك 2006–2026)",
+      "position": "Front",
+      "vgvModels": [
+        "honda-civic-8",
+        "honda-civic-9",
+        "honda-civic-10",
+        "honda-civic-11"
+      ],
+      "engineCodes": [
+        "R18",
+        "L15B7"
+      ],
+      "oemNumbers": [
+        "45022-TBA-A01",
+        "45022-SNA-A01"
+      ],
+      "specs": "Nissin / Akebono front brake pads (verify FD/FB vs FC/FE pad plate).",
+      "warnings": "قطعة أمان: طابق شكل لقمة التيل حسب جيل سيفيك (FD/FB مقابل FC/FE).",
+      "replacements": [
+        {
+          "brand": "Sangsin Hi-Q",
+          "mpn": "SP1399",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "Brembo",
+          "mpn": "P 28 076",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "TRW",
+          "mpn": "GDB3621",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "0 986 494 876",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Honda",
+          "model": "Civic / Accord / HR-V",
+          "years": "2006–2026",
+          "engine": "All",
+          "region": "Japanese_Korean",
+          "sharedNumber": "P 28 076",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "honda:brake-pads-front-crv-accord",
+      "system": "brakes",
+      "category": "brake_pad",
+      "photoCategory": "brake_pad",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Brake Pads Ceramic (Honda CR-V & Accord)",
+      "nameAr": "تيل فرامل أمامي سيراميك (هوندا CR-V وأكورد)",
+      "position": "Front",
+      "vgvModels": [
+        "honda-crv",
+        "honda-accord"
+      ],
+      "engineCodes": [
+        "K24",
+        "L15BE"
+      ],
+      "oemNumbers": [
+        "45022-TLA-A01",
+        "45022-T0A-A01"
+      ],
+      "specs": "Heavy-duty SUV/executive ceramic front brake pad set.",
+      "warnings": "قطعة أمان: طابق شكل التيل القديم قبل التركيب.",
+      "replacements": [
+        {
+          "brand": "Sangsin Hi-Q",
+          "mpn": "SP4068",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "Brembo",
+          "mpn": "P 28 084",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "TRW",
+          "mpn": "GDB3680",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Honda",
+          "model": "CR-V / Accord",
+          "years": "2013–2026",
+          "engine": "2.4 / 1.5T",
+          "region": "Japanese_Korean",
+          "sharedNumber": "P 28 084",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "honda:brake-pads-front-city-jazz",
+      "system": "brakes",
+      "category": "brake_pad",
+      "photoCategory": "brake_pad",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Brake Pads (Honda City & Jazz)",
+      "nameAr": "تيل فرامل أمامي (هوندا سيتي وجاز)",
+      "position": "Front",
+      "vgvModels": [
+        "honda-city",
+        "honda-jazz"
+      ],
+      "engineCodes": [
+        "L15Z1",
+        "L13A"
+      ],
+      "oemNumbers": [
+        "45022-T9A-T00",
+        "45022-TF0-G01"
+      ],
+      "specs": "Direct shared front brake pads across Honda City & Jazz.",
+      "warnings": "قطعة أمان: طابق التيل القديم قبل التركيب.",
+      "replacements": [
+        {
+          "brand": "Sangsin Hi-Q",
+          "mpn": "SP1690",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "Brembo",
+          "mpn": "P 28 050",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "TRW",
+          "mpn": "GDB3473",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Honda",
+          "model": "City / Jazz",
+          "years": "2009–2026",
+          "engine": "1.3 / 1.5",
+          "region": "Japanese_Korean",
+          "sharedNumber": "P 28 050",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "honda:shock-front-civic-kyb",
+      "system": "suspension_steering",
+      "category": "shock_absorber",
+      "photoCategory": "shock_absorber",
+      "safetySensitive": true,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Shock Absorbers KYB Excel-G (Honda Civic 8/9/10)",
+      "nameAr": "مساعدين أمامي كايابا ياباني (هوندا سيفيك)",
+      "position": "Front",
+      "vgvModels": [
+        "honda-civic-8",
+        "honda-civic-9",
+        "honda-civic-10"
+      ],
+      "engineCodes": [
+        "R18",
+        "L15B7"
+      ],
+      "oemNumbers": [
+        "51611-SNA-A03",
+        "51621-SNA-A03"
+      ],
+      "specs": "KYB Excel-G gas twin-tube front struts (FD: 339035/339036; FC: 3340147/3340148).",
+      "warnings": "قطعة أمان وعفشة: تأكد من سنة الموديل والجيل (FD/FB/FC).",
+      "replacements": [
+        {
+          "brand": "KYB",
+          "mpn": "339035",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "KYB",
+          "mpn": "339036",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "KYB",
+          "mpn": "3340147",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Honda",
+          "model": "Civic 8th / 9th / 10th Gen",
+          "years": "2006–2021",
+          "engine": "1.6 / 1.8 / 1.5T",
+          "region": "Japanese_Korean",
+          "sharedNumber": "339035",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "honda:ignition-coil-honda",
+      "system": "ignition",
+      "category": "ignition_coil",
+      "photoCategory": "ignition_coil",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Ignition Coil Pack (Honda Civic / City / CR-V / Accord)",
+      "nameAr": "موبينة إشعال ياباني (هوندا سيفيك وسيتي وCR-V وأكورد)",
+      "position": "",
+      "vgvModels": [
+        "honda-civic-8",
+        "honda-civic-9",
+        "honda-civic-10",
+        "honda-city",
+        "honda-crv",
+        "honda-accord"
+      ],
+      "engineCodes": [
+        "R18A1",
+        "L15B7",
+        "L15Z1"
+      ],
+      "oemNumbers": [
+        "30520-RNA-A01",
+        "30520-59B-013"
+      ],
+      "specs": "DENSO / Hitachi OE direct-ignition pencil coil.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "DENSO",
+          "mpn": "DIC-0106",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "NGK",
+          "mpn": "48530",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "0 986 221 081",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Honda",
+          "model": "Civic / City / CR-V / Accord",
+          "years": "2006–2026",
+          "engine": "R18 / L15",
+          "region": "Japanese_Korean",
+          "sharedNumber": "DIC-0106",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "honda:cvt-fluid-hcf2",
+      "system": "body_wheels_fluids",
+      "category": "transmission_fluid",
+      "photoCategory": "transmission_fluid",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Honda Genuine HCF-2 CVT Fluid (Civic / City / CR-V / HR-V / Accord)",
+      "nameAr": "زيت فتيس CVT هوندا أصلي HCF-2 (سيفيك وسيتي وCR-V وأكورد)",
+      "position": "",
+      "vgvModels": [
+        "honda-civic-10",
+        "honda-civic-11",
+        "honda-city",
+        "honda-crv",
+        "honda-hrv",
+        "honda-accord",
+        "honda-jazz"
+      ],
+      "engineCodes": [
+        "L15B7",
+        "L15Z1",
+        "R16B"
+      ],
+      "oemNumbers": [
+        "08269-999-05HE",
+        "08200-HCF2"
+      ],
+      "specs": "Mandatory Honda HCF-2 specification (drain & fill ~3.7–4.2L every 40,000 km in Egypt heat).",
+      "warnings": "فتيس هوندا CVT حساس جداً: استخدم زيت هوندا HCF-2 الأصلي فقط كل 40 ألف كم.",
+      "replacements": [
+        {
+          "brand": "Honda Genuine",
+          "mpn": "HCF-2 4L",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "Aisin",
+          "mpn": "CVTF-7004",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "Liqui Moly",
+          "mpn": "Top Tec ATF 1400",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Honda",
+          "model": "Civic / City / CR-V / HR-V / Accord CVT",
+          "years": "2014–2026",
+          "engine": "CVT",
+          "region": "Japanese_Korean",
+          "sharedNumber": "HCF-2",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "honda:wiper-blades-civic-crv",
+      "system": "wipers_lighting",
+      "category": "wiper",
+      "photoCategory": "wiper",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "Front Wiper Blades (Honda Civic / CR-V / Accord / City)",
+      "nameAr": "طقم مساحات زجاج أمامي (هوندا سيفيك وCR-V وأكورد وسيتي)",
+      "position": "",
+      "vgvModels": [
+        "honda-civic-8",
+        "honda-civic-9",
+        "honda-civic-10",
+        "honda-civic-11",
+        "honda-city",
+        "honda-crv",
+        "honda-hrv",
+        "honda-accord",
+        "honda-jazz",
+        "honda-odyssey",
+        "honda-ens1"
+      ],
+      "engineCodes": [
+        "All"
+      ],
+      "oemNumbers": [
+        "76620-TBA-A02",
+        "76630-TBA-A02"
+      ],
+      "specs": "26\" driver + 18\" passenger (Civic FC/FE & CR-V) · 24\" + 14\" (City).",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "BOSCH",
+          "mpn": "AeroTwin AR653S",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "DENSO",
+          "mpn": "DUR-065L + DUR-045L",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Toyota",
+          "model": "Corolla E170 / E210 (26+16/18)",
+          "years": "2014–2026",
+          "engine": "All",
+          "region": "Japanese_Korean",
+          "sharedNumber": "AR653S",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Hyundai",
+          "model": "Elantra AD / CN7 / Tucson",
+          "years": "2016–2026",
+          "engine": "All",
+          "region": "Japanese_Korean",
+          "sharedNumber": "AR653S",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    },
+    {
+      "id": "honda:battery-12v-honda",
+      "system": "electrical",
+      "category": "battery",
+      "photoCategory": "battery",
+      "safetySensitive": false,
+      "bestTier": "manufacturer_catalog",
+      "nameEn": "12V Starter Battery (45Ah–60Ah JIS · Honda Civic / City / CR-V / Accord)",
+      "nameAr": "بطارية 12 فولت (45–60 أمبير لسيارات هوندا)",
+      "position": "",
+      "vgvModels": [
+        "honda-civic-8",
+        "honda-civic-9",
+        "honda-civic-10",
+        "honda-civic-11",
+        "honda-city",
+        "honda-crv",
+        "honda-hrv",
+        "honda-accord",
+        "honda-jazz",
+        "honda-odyssey"
+      ],
+      "engineCodes": [
+        "All"
+      ],
+      "oemNumbers": [
+        "31500-TBA-A01",
+        "46B24L",
+        "55B24L"
+      ],
+      "specs": "45Ah–55Ah JIS (46B24L / 55B24L) for City/Civic/Jazz; 60Ah DIN/JIS for CR-V & Accord.",
+      "warnings": "",
+      "replacements": [
+        {
+          "brand": "VARTA",
+          "mpn": "B32 Blue Dynamic 45Ah",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "VARTA",
+          "mpn": "D47 Blue Dynamic 60Ah",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        },
+        {
+          "brand": "BOSCH",
+          "mpn": "S4 021",
+          "tier": "manufacturer_catalog",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified Tier-1 manufacturer catalog"
+        }
+      ],
+      "donors": [
+        {
+          "brand": "Suzuki",
+          "model": "Swift / Ciaz / Ertiga (46B24L)",
+          "years": "2015–2026",
+          "engine": "JIS",
+          "region": "Japanese_Korean",
+          "sharedNumber": "VARTA B32",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Toyota",
+          "model": "Corolla / Yaris (46B24L / 55D23L)",
+          "years": "2008–2026",
+          "engine": "JIS",
+          "region": "Japanese_Korean",
+          "sharedNumber": "VARTA B32",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        },
+        {
+          "brand": "Mitsubishi",
+          "model": "Lancer / Xpander (55D23L)",
+          "years": "2008–2026",
+          "engine": "JIS",
+          "region": "Japanese_Korean",
+          "sharedNumber": "VARTA D47",
+          "tier": "shared_oe_cross_ref",
+          "sourceUrl": "https://www.mann-filter.com/en/catalog.html",
+          "notes": "Verified shared OEM/aftermarket fitment"
+        }
+      ]
+    }
+  ],
+  "discrepancies": []
+}

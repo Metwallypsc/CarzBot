@@ -20,6 +20,10 @@ const EXPECTED_SLUGS = [
   'nissan-renault',
   'mg-saic',
   'vgv',
+  'stellantis',
+  'changan-gwm',
+  'mitsubishi-suzuki',
+  'honda',
 ];
 
 const PUBLIC_DIR = path.resolve(process.cwd(), 'public');
@@ -32,9 +36,9 @@ function check(name, fn) {
   console.log(`  [PASS] ${name}`);
 }
 
-console.log('Running 8-Master-Family Accuracy & Cross-Link Suite...');
+console.log('Running 12-Master-Family Accuracy & Cross-Link Suite...');
 
-check('All 8 Master Families are registered and non-empty', () => {
+check('All 12 Master Families are registered and non-empty', () => {
   const fams = listFamilies();
   const slugs = fams.map(f => f.slug);
   for (const s of EXPECTED_SLUGS) {
@@ -251,6 +255,20 @@ check('Ingested DENSO Europe & KYB 2022 parts resolve across Egypt families', ()
 
   const kybShock = searchFamilies(parseSearch('مساعدين كيا سبورتاج', vehicles), 'مساعدين كيا سبورتاج');
   assert.ok(kybShock.some(p => p.replacements.some(r => r.brand === 'KYB')), 'Expected KYB shock absorbers for Kia Sportage');
+});
+
+check('New Priority 2 Families resolve cleanly (Stellantis, BYD/Changan/Haval, Mitsubishi/Suzuki, Honda)', () => {
+  const p3008 = searchFamilies(parseSearch('فلتر زيت بيجو 3008', vehicles), 'فلتر زيت بيجو 3008');
+  assert.ok(p3008.some(p => p.id.startsWith('stellantis:') && p.category === 'oil_filter'), 'Expected Stellantis Peugeot 3008 oil filter');
+
+  const bydF3 = searchFamilies(parseSearch('فلتر زيت بي واي دي F3', vehicles), 'فلتر زيت بي واي دي F3');
+  assert.ok(bydF3.some(p => p.id.startsWith('changan-gwm:') && p.donors.some(d => d.brand === 'Toyota')), 'Expected BYD F3 Toyota cross-link');
+
+  const shark = searchFamilies(parseSearch('بوجيهات لانسر شارك', vehicles), 'بوجيهات لانسر شارك');
+  assert.ok(shark.some(p => p.id.startsWith('mitsubishi-suzuki:') && p.category === 'spark_plug'), 'Expected Mitsubishi Lancer Shark spark plugs');
+
+  const civic = searchFamilies(parseSearch('فلتر زيت هوندا سيفيك', vehicles), 'فلتر زيت هوندا سيفيك');
+  assert.ok(civic.some(p => p.id.startsWith('honda:') && p.oemNumbers.includes('15400-RTA-003')), 'Expected Honda universal 15400-RTA-003 oil filter');
 });
 
 console.log(`\nALL ${passed} MASTER FAMILY ACCURACY CHECKS PASSED!`);

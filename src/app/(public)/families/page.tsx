@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowUpRight, CheckCircle2, Layers, Link2, Search, ShieldCheck, Sparkles, Users } from 'lucide-react';
 import { getEnglish } from '@/lib/locale';
+import { cdnImageUrl } from '@/lib/media-cdn';
 import { listAllFamiliesLive } from '@/lib/search/families/live-catalog';
 
 export const dynamic = 'force-dynamic';
@@ -8,7 +9,7 @@ export const dynamic = 'force-dynamic';
 export const metadata = {
   title: 'Car Families & Platform Replacement Hub | CarzBot',
   description:
-    'Explore 8 complete Egypt Master Car Families and 11 live multi-brand platforms — Hyundai & Kia, Chery & Jetour, Geely, Toyota & Lexus, VW/Skoda/SEAT/Audi, Nissan & Renault, MG/SAIC, and Sinotruk VGV.',
+    'Explore all 12 complete Egypt Master Car Families — Hyundai & Kia, VW/Skoda/SEAT/Audi, Chery & Jetour, Geely, Sinotruk VGV, Nissan & Renault, MG/SAIC, Toyota & Lexus, BYD/Changan/Haval/BAIC, Peugeot/Citroën/Opel, Mitsubishi & Suzuki, and Honda.',
 };
 
 export default async function FamiliesHubPage() {
@@ -94,7 +95,7 @@ export default async function FamiliesHubPage() {
               {item.photo ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
-                  src={item.photo.src}
+                  src={cdnImageUrl(item.photo.src)}
                   alt={en ? item.nameEn : item.nameAr}
                   loading="lazy"
                   className="h-full w-full object-cover transition duration-500 group-hover:scale-105"

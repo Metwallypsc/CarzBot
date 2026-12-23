@@ -1,84 +1,51 @@
-import {requireStaff} from "@/lib/auth-guard";
-import { eq } from "drizzle-orm";
-import { db } from "@/db";
-import { parts, partCategories } from "@/db/schema";
-import { EntityCrud, type ColumnConfig, type FieldConfig } from "@/components/admin/entity-crud";
-import { createPartAction, updatePartAction, deletePartAction } from "@/lib/actions/parts";
+import { requireStaff } from '@/lib/auth-guard';
+import { getV2Sql } from '@/lib/v2-db';
+import { V2PartsBrowser, type V2PartRow } from './v2-parts-browser';
 
-type PartRow = {
-  id: number;
-  nameAr: string;
-  nameEn: string | null;
-  categoryId: number | null;
-  oemNumber: string | null;
-  description: string | null;
-  status: "active" | "draft" | "archived";
-  categoryName: string | null;
-};
-
-const STATUS_LABELS: Record<PartRow["status"], string> = {
-  active: "منشور",
-  draft: "مسودة",
-  archived: "مؤرشف",
-};
+export const dynamic = 'force-dynamic';
 
 export default async function PartsPage() {
   await requireStaff();
-  const categories = await db.select().from(partCategories);
-  const rows = await db
-    .select({
-      id: parts.id,
-      nameAr: parts.nameAr,
-      nameEn: parts.nameEn,
-      categoryId: parts.categoryId,
-      oemNumber: parts.oemNumber,
-      description: parts.description,
-      status: parts.status,
-      categoryName: partCategories.nameAr,
-    })
-    .from(parts)
-    .leftJoin(partCategories, eq(parts.categoryId, partCategories.id));
 
-  const fields: FieldConfig[] = [
-    { name: "nameAr", label: "الاسم بالعربي", type: "text", required: true },
-    { name: "nameEn", label: "الاسم بالإنجليزي", type: "text" },
-    {
-      name: "categoryId",
-      label: "الفئة",
-      type: "select",
-      options: categories.map((c) => ({ value: String(c.id), label: c.nameAr })),
-    },
-    { name: "oemNumber", label: "رقم القطعة الأصلي (OEM)", type: "text" },
-    { name: "description", label: "الوصف", type: "textarea" },
-    {
-      name: "status",
-      label: "الحالة",
-      type: "select",
-      required: true,
-      options: [
-        { value: "active", label: "منشور" },
-        { value: "draft", label: "مسودة" },
-        { value: "archived", label: "مؤرشف" },
-      ],
-    },
-  ];
+  const sql = getV2Sql();
+  let initialItems: V2PartRow[] = [];
+  let initialTotal = 0;
 
-  const columns: ColumnConfig<PartRow>[] = [
-    { key: "nameAr", label: "الاسم بالعربي" },
-    { key: "categoryName", label: "الفئة" },
-    { key: "oemNumber", label: "رقم OEM" },
-    { key: "status", label: "الحالة", valueLabels: STATUS_LABELS },
-  ];
+  if (sql) {
+    try {
+      const [rows, countRows] = await Promise.all([
+        sql`
+          SELECT
+            pg.id,
+            pg.family_slug,
+            pg.system_slug,
+            pg.category,
+            pg.name_ar,
+            pg.name_en,
+            pg.source_kind,
+            pg.best_tier,
+            pg.safety_sensitive,
+            (SELECT count(*)::int FROM carzbot_v2.part_numbers pn WHERE pn.part_group_id = pg.id) AS numbers_count,
+            (SELECT count(*)::int FROM carzbot_v2.vehicle_fitments vf WHERE vf.part_group_id = pg.id AND vf.is_egypt_market = TRUE) AS fitments_count,
+            COALESCE(
+              (SELECT array_agg(DISTINCT o.override_type) FROM carzbot_v2.curated_overrides o WHERE o.part_group_id = pg.id AND o.active = TRUE),
+              '{}'::text[]
+            ) AS active_overrides
+          FROM carzbot_v2.part_groups pg
+          ORDER BY
+            CASE pg.source_kind WHEN 'master_family' THEN 0 WHEN 'llm_approved' THEN 1 ELSE 2 END,
+            pg.updated_at DESC,
+            pg.id ASC
+          LIMIT 40
+        `,
+        sql`SELECT count(*)::int AS total FROM carzbot_v2.part_groups`,
+      ]);
+      initialItems = rows as unknown as V2PartRow[];
+      initialTotal = Number((countRows[0] as { total?: number } | undefined)?.total ?? 0);
+    } catch (err) {
+      console.error('Admin parts v2 load failed', err instanceof Error ? err.message : 'unknown');
+    }
+  }
 
-  return (
-    <EntityCrud<PartRow>
-      title="قطع الغيار"
-      rows={rows}
-      columns={columns}
-      fields={fields}
-      createAction={createPartAction}
-      updateAction={updatePartAction}
-      deleteAction={deletePartAction}
-    />
-  );
+  return <V2PartsBrowser initialItems={initialItems} initialTotal={initialTotal} />;
 }

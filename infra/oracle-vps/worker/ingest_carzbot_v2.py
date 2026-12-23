@@ -32,6 +32,10 @@ FAMILY_SLUGS = [
     "nissan-renault",
     "mg-saic",
     "vgv",
+    "stellantis",
+    "changan-gwm",
+    "mitsubishi-suzuki",
+    "honda",
 ]
 
 # Top Egypt market vehicle popularity boost (0-100)
@@ -52,6 +56,21 @@ EGYPT_MODEL_POPULARITY: list[tuple[str, int]] = [
     ("superb", 90), ("rapid", 90), ("fabia", 89), ("ateca", 89), ("arona", 89),
     ("tarraco", 88), ("formentor", 88), ("a516", 90), ("a113", 88), ("envy", 91),
     ("omoda", 90), ("exeed", 88), ("monjaro", 88), ("starray", 88), ("okavango", 88),
+    # Stellantis Egypt (Peugeot / Citroën / Opel)
+    ("301", 96), ("elysee", 95), ("c-elysee", 95), ("3008", 96), ("5008", 94),
+    ("2008", 93), ("508", 92), ("408", 90), ("c5 aircross", 94), ("c4", 92),
+    ("c3", 90), ("grandland", 92), ("crossland", 92), ("mokka", 90), ("corsa", 92), ("astra", 93),
+    # BYD / Changan / Haval / BAIC
+    ("f3", 97), ("l3", 94), ("song plus", 92), ("atto 3", 91), ("seal", 89),
+    ("cs55", 93), ("cs35", 92), ("cs75", 91), ("alsvin", 92), ("eado", 90), ("uni-t", 91),
+    ("jolion", 94), ("h6", 93), ("h9", 89), ("x55", 91), ("x7", 89), ("u5", 90),
+    # Mitsubishi / Suzuki
+    ("lancer", 98), ("xpander", 96), ("eclipse cross", 94), ("attrage", 91), ("outlander", 90),
+    ("swift", 96), ("dzire", 95), ("baleno", 93), ("ciaz", 94), ("ertiga", 93),
+    ("fronx", 92), ("vitara", 90), ("jimny", 89),
+    # Honda
+    ("civic", 96), ("city", 93), ("cr-v", 92), ("crv", 92), ("hr-v", 90), ("hrv", 90),
+    ("accord", 91), ("jazz", 89), ("odyssey", 87),
 ]
 
 # Arabic brand & model search aliases for fast, exact Egyptian Arabic matching in Typesense
@@ -77,12 +96,19 @@ ARABIC_BRAND_ALIASES: dict[str, list[str]] = {
     "seat": ["سيات"],
     "audi": ["اودي", "أودي"],
     "cupra": ["كوبرا"],
-    "mitsubishi": ["ميتسوبيشي"],
+    "peugeot": ["بيجو"],
+    "citroen": ["سيتروين", "ستروين"],
+    "citroën": ["سيتروين", "ستروين"],
+    "opel": ["اوبل", "أوبل"],
+    "mitsubishi": ["ميتسوبيشي", "متسوبيشي"],
     "chevrolet": ["شيفروليه"],
     "suzuki": ["سوزوكي"],
-    "byd": ["بي واي دي"],
+    "honda": ["هوندا"],
+    "acura": ["اكورا"],
+    "byd": ["بي واي دي", "BYD"],
     "changan": ["شانجان"],
     "haval": ["هافال"],
+    "baic": ["بايك"],
 }
 
 ARABIC_MODEL_ALIASES: list[tuple[str, list[str]]] = [
@@ -133,16 +159,69 @@ ARABIC_MODEL_ALIASES: list[tuple[str, list[str]]] = [
     ("rx5", ["ار اكس 5", "RX5"]),
     ("mg 5", ["ام جي 5", "MG5"]),
     ("mg 6", ["ام جي 6", "MG6"]),
+    # Stellantis
+    ("301", ["301", "بيجو 301"]),
+    ("3008", ["3008", "بيجو 3008"]),
+    ("5008", ["5008", "بيجو 5008"]),
+    ("2008", ["2008", "بيجو 2008"]),
+    ("508", ["508", "بيجو 508"]),
+    ("408", ["408"]),
+    ("elysee", ["سي اليزيه", "سي إليزيه", "اليزيه"]),
+    ("c5", ["سي 5", "سي 5 ايركروس"]),
+    ("c4", ["سي 4"]),
+    ("c3", ["سي 3"]),
+    ("grandland", ["جراند لاند"]),
+    ("crossland", ["كروسلاند"]),
+    ("mokka", ["موكا"]),
+    ("corsa", ["كورسا"]),
+    ("astra", ["استرا", "أسترا"]),
+    # BYD / Changan / Haval / BAIC
+    ("f3", ["F3", "اف 3", "بي واي دي F3"]),
+    ("l3", ["L3", "ال 3"]),
+    ("song plus", ["سونج بلس"]),
+    ("cs55", ["CS55", "سي اس 55"]),
+    ("cs35", ["CS35", "سي اس 35"]),
+    ("cs75", ["CS75", "سي اس 75"]),
+    ("alsvin", ["السفن", "ألسفن"]),
+    ("eado", ["ايدو", "إيدو"]),
+    ("jolion", ["جوليون"]),
+    ("h6", ["اتش 6", "H6"]),
+    ("h9", ["اتش 9", "H9"]),
+    ("x55", ["اكس 55", "X55"]),
+    ("u5", ["يو 5 بلس"]),
+    # Mitsubishi / Suzuki
+    ("lancer", ["لانسر", "لانسر شارك", "لانسر بومة"]),
+    ("xpander", ["اكسباندر", "إكسباندر"]),
+    ("eclipse", ["اكليبس كروس", "إكليبس"]),
+    ("attrage", ["اتراج", "أتراج"]),
+    ("outlander", ["اوتلاندر"]),
+    ("swift", ["سويفت"]),
+    ("dzire", ["ديزاير"]),
+    ("baleno", ["بالينو"]),
+    ("ciaz", ["سياز"]),
+    ("ertiga", ["ارتيجا", "إرتيجا"]),
+    ("fronx", ["فرونكس"]),
+    ("vitara", ["فيتارا", "جراند فيتارا"]),
+    ("jimny", ["جيمني"]),
+    # Honda
+    ("civic", ["سيفيك"]),
+    ("city", ["سيتي"]),
+    ("cr-v", ["سي ار في", "CR-V"]),
+    ("hr-v", ["اتش ار في", "HR-V"]),
+    ("accord", ["اكورد", "أكورد"]),
+    ("jazz", ["جاز"]),
+    ("odyssey", ["اوديسي"]),
 ]
 
 EGYPT_BRAND_SCORE: dict[str, int] = {
     "hyundai": 96, "kia": 95, "toyota": 96, "nissan": 95, "chery": 94,
     "mg": 94, "vgv": 95, "jetour": 93, "skoda": 92, "volkswagen": 92,
     "vw": 92, "renault": 92, "geely": 91, "seat": 89, "audi": 88,
-    "speranza": 89, "mitsubishi": 92, "chevrolet": 91, "suzuki": 91,
-    "honda": 88, "peugeot": 89, "opel": 88, "fiat": 89, "byd": 91,
-    "changan": 89, "haval": 89, "baic": 86, "omoda": 88, "exeed": 86,
-    "cupra": 86, "lexus": 85, "genesis": 84, "sinotruk": 90,
+    "speranza": 89, "mitsubishi": 94, "chevrolet": 91, "suzuki": 94,
+    "honda": 91, "acura": 85, "peugeot": 93, "citroen": 91, "citroën": 91,
+    "opel": 91, "fiat": 89, "byd": 93, "changan": 91, "haval": 91,
+    "baic": 88, "omoda": 88, "exeed": 86, "cupra": 86, "lexus": 85,
+    "genesis": 84, "sinotruk": 90,
 }
 
 BRAND_TO_FAMILY: dict[str, str] = {
@@ -155,6 +234,11 @@ BRAND_TO_FAMILY: dict[str, str] = {
     "volkswagen": "vag", "vw": "vag", "skoda": "vag", "seat": "vag", "audi": "vag", "cupra": "vag",
     "nissan": "nissan-renault", "renault": "nissan-renault", "dacia": "nissan-renault", "infiniti": "nissan-renault",
     "mg": "mg-saic", "roewe": "mg-saic", "maxus": "mg-saic",
+    "peugeot": "stellantis", "citroen": "stellantis", "citroën": "stellantis", "opel": "stellantis",
+    "byd": "changan-gwm", "changan": "changan-gwm", "haval": "changan-gwm", "baic": "changan-gwm",
+    "ora": "changan-gwm", "tank": "changan-gwm", "great wall": "changan-gwm",
+    "mitsubishi": "mitsubishi-suzuki", "suzuki": "mitsubishi-suzuki",
+    "honda": "honda", "acura": "honda",
 }
 
 KNOWN_AFTERMARKET_BRANDS: list[tuple[str, str, str, int]] = [
@@ -382,8 +466,39 @@ def download_s3_bronze() -> dict[str, Path]:
         local = CACHE_DIR / key.replace("/", "__")
         s3.download_file(bucket, key, str(local))
         paths[key] = local
+
+    # Optional permanent Bedrock Arabic translation dictionary cache (zero-cost reuse across nightly runs!)
+    ar_cache_key = "silver/arabic_translations.json"
+    ar_local = CACHE_DIR / ar_cache_key.replace("/", "__")
+    try:
+        s3.download_file(bucket, ar_cache_key, str(ar_local))
+        paths[ar_cache_key] = ar_local
+        logger.info("Loaded cached Arabic translations from s3://%s/%s", bucket, ar_cache_key)
+    except Exception:
+        logger.info("No cached silver/arabic_translations.json yet — using default Arabic category labels")
+
     logger.info("Downloaded %d Bronze artifacts from s3://%s", len(paths), bucket)
     return paths
+
+
+def _family_region(slug: str) -> str:
+    if slug in ("vgv", "chery-jetour", "geely", "mg-saic", "changan-gwm"):
+        return "Chinese"
+    if slug in ("vag", "stellantis"):
+        return "European"
+    return "Japanese_Korean"
+
+
+def _load_ar_cache(paths: dict[str, Path]) -> dict[str, str]:
+    p = paths.get("silver/arabic_translations.json")
+    if p and p.exists():
+        try:
+            data = json.loads(p.read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                return {str(k).strip().lower(): str(v).strip() for k, v in data.items() if v}
+        except Exception:
+            pass
+    return {}
 
 
 @task(name="load-egypt-master-families")
@@ -417,12 +532,14 @@ def load_egypt_master_families(paths: dict[str, Path]) -> dict[str, Any]:
                 vid, slug, brand_en, m.get("brandAr", ""), model_en, m.get("nameAr", ""),
                 m_slug, "", m.get("years", ""), y1, y2, engines, powertrain, pop, photo, True, sold_eg,
             ))
-            clean_m = re.sub(r"^(?:Sinotruk|Volkswagen|VW|Skoda|SEAT|Audi|CUPRA|Hyundai|Kia|Genesis|Chery|Speranza|Jetour|OMODA|EXEED|Geely|Toyota|Lexus|Nissan|Renault|MG|VGV)\s+", "", model_en, flags=re.I)
+            clean_m = re.sub(r"^(?:Sinotruk|Volkswagen|VW|Skoda|SEAT|Audi|CUPRA|Hyundai|Kia|Genesis|Chery|Speranza|Jetour|OMODA|EXEED|Geely|Toyota|Lexus|Nissan|Renault|MG|VGV|Peugeot|Citroën|Citroen|Opel|BYD|Changan|Haval|BAIC|Mitsubishi|Suzuki|Honda|Acura)\s+", "", model_en, flags=re.I)
             clean_m = re.sub(r"\([^)]*\)", "", clean_m).strip().lower()
             first_tok = clean_m.split()[0] if clean_m else ""
-            b_norm = "volkswagen" if brand_en.lower().strip() == "vw" else brand_en.lower().strip()
+            b_norm = "volkswagen" if brand_en.lower().strip() == "vw" else ("citroen" if brand_en.lower().strip() == "citroën" else brand_en.lower().strip())
             if len(first_tok) >= 2:
                 egypt_model_tokens.add((b_norm, first_tok))
+                if b_norm == "citroen":
+                    egypt_model_tokens.add(("citroën", first_tok))
 
         for p in fam.get("parts", []):
             pid = p["id"]
@@ -463,7 +580,7 @@ def load_egypt_master_families(paths: dict[str, Path]) -> dict[str, Any]:
                 fitment_rows.append((
                     pid, vid, b_en, m_en, yrs, y1, y2,
                     " / ".join(p.get("engineCodes") or []),
-                    "Chinese" if slug in ("vgv", "chery-jetour", "geely", "mg-saic") else ("European" if slug == "vag" else "Japanese_Korean"),
+                    _family_region(slug),
                     (p.get("oemNumbers") or [""])[0], p.get("bestTier", "vgv_regional_oem"),
                     True, "native", model_popularity(b_en, m_en), "", "Native Egypt family vehicle",
                 ))
@@ -482,7 +599,8 @@ def load_egypt_master_families(paths: dict[str, Path]) -> dict[str, Any]:
                     d.get("sourceUrl", ""), d.get("notes", ""),
                 ))
 
-    # Load all 2,310 official VGV factory OEM index entries
+    # Load all 2,310 official VGV factory OEM index entries (applying cached Bedrock Egyptian Arabic translations!)
+    ar_cache = _load_ar_cache(paths)
     vgv_idx = json.loads(paths["raw/master_families/vgv-official-index.json"].read_text(encoding="utf-8"))
     for entry in vgv_idx:
         k = entry["k"]
@@ -491,9 +609,11 @@ def load_egypt_master_families(paths: dict[str, Path]) -> dict[str, Any]:
         block = entry.get("block") or ""
         sys_slug, cat = infer_category(f"{name_en} {block}")
         ar_cat = AR_CAT_LABELS.get(cat, "قطعة VGV أصلية")
+        translated = ar_cache.get(name_en.strip().lower())
+        name_ar = f"{translated} ({pn})" if translated else f"{ar_cat} — {name_en} ({pn})"
         pid = f"vgv:catalog-{k}"
         part_group_rows.append((
-            pid, "vgv", sys_slug, cat, cat, name_en, f"{ar_cat} — {name_en} ({pn})",
+            pid, "vgv", sys_slug, cat, cat, name_en, name_ar,
             block, f"Official VGV Factory Catalog · Diagram: {block}", "",
             cat in SAFETY_CATEGORIES, "vgv_regional_oem", "vgv_factory",
         ))
@@ -585,7 +705,8 @@ def ingest_egypt_filtered_bronze_catalogs(paths: dict[str, Path], gatekeeper_lis
     def passes_egypt_gate(make_raw: str, model_raw: str, year_end: int | None) -> tuple[bool, str]:
         if year_end is not None and year_end < 2002:
             return False, ""
-        b = "volkswagen" if (make_raw or "").strip().lower() == "vw" else (make_raw or "").strip().lower()
+        raw_b = (make_raw or "").strip().lower()
+        b = "volkswagen" if raw_b == "vw" else ("citroen" if raw_b in ("citroën", "citroen") else raw_b)
         if b not in BRAND_TO_FAMILY:
             return False, ""
         m_low = (model_raw or "").strip().lower()
@@ -593,6 +714,8 @@ def ingest_egypt_filtered_bronze_catalogs(paths: dict[str, Path], gatekeeper_lis
             if gb == b and gm in m_low:
                 return True, BRAND_TO_FAMILY[b]
         return False, ""
+
+    ar_cache = _load_ar_cache(paths)
 
     pg_rows: dict[str, tuple] = {}
     pn_rows: list[tuple] = []
@@ -630,7 +753,7 @@ def ingest_egypt_filtered_bronze_catalogs(paths: dict[str, Path], gatekeeper_lis
         fit_rows.append((
             pid, None, make.title(), model.title(), yrs, y1, y2,
             f"{row.get('variant','')} {row.get('engine_code','')}".strip(),
-            "European" if fam_slug == "vag" else ("Chinese" if fam_slug in ("vgv", "chery-jetour", "geely", "mg-saic") else "Japanese_Korean"),
+            _family_region(fam_slug),
             mpn, "manufacturer_catalog", True, "donor", model_popularity(make, model),
             row.get("source_url", ""), f"{brand_en} Egypt-filtered application",
         ))
@@ -658,7 +781,8 @@ def ingest_egypt_filtered_bronze_catalogs(paths: dict[str, Path], gatekeeper_lis
         sys_slug, cat = infer_category(f"{title or ''} {mpn or ''}")
         pid = f"denso:{mn}"
         if pid not in pg_rows:
-            ar_cat = AR_CAT_LABELS.get(cat, title or "قطعة دينسو")
+            title_clean = (title or "").strip()
+            ar_cat = ar_cache.get(title_clean.lower()) or AR_CAT_LABELS.get(cat) or title_clean or "قطعة دينسو"
             pg_rows[pid] = (
                 pid, fam_slug, sys_slug, cat, cat,
                 f"DENSO {mpn} — {title}",
@@ -671,7 +795,7 @@ def ingest_egypt_filtered_bronze_catalogs(paths: dict[str, Path], gatekeeper_lis
         fit_rows.append((
             pid, None, (maker or "").title(), (model or "").title(), yrs, y1, y2,
             f"{vname or ''} {eng or ''}".strip()[:80],
-            "European" if fam_slug == "vag" else ("Chinese" if fam_slug in ("vgv", "chery-jetour", "geely", "mg-saic") else "Japanese_Korean"),
+            _family_region(fam_slug),
             mpn, "manufacturer_catalog", True, "donor", model_popularity(maker or "", model or ""),
             "https://www.denso-am.eu/catalog", "DENSO Europe Egypt-filtered application",
         ))
@@ -729,7 +853,7 @@ def ingest_egypt_filtered_bronze_catalogs(paths: dict[str, Path], gatekeeper_lis
         yrs = f"{y1 or ''}–{y2 or 'present'}" if y1 else (yraw or "")
         fit_rows.append((
             pid, None, (brand or "").title(), short_model, yrs, y1, y2, "",
-            "European" if fam_slug == "vag" else ("Chinese" if fam_slug in ("vgv", "chery-jetour", "geely", "mg-saic") else "Japanese_Korean"),
+            _family_region(fam_slug),
             mpn, "manufacturer_catalog", True, "donor", model_popularity(brand or "", short_model),
             url or "", f"KYB 2022 {(pos or '').title()} shock fitment",
         ))
@@ -769,7 +893,7 @@ def ingest_egypt_filtered_bronze_catalogs(paths: dict[str, Path], gatekeeper_lis
         yrs = f"{y1 or ''}–{y2 or 'present'}" if y1 else (yraw or "")
         fit_rows.append((
             pid, None, (brand or "").title(), short_model, yrs, y1, y2, "",
-            "European" if fam_slug == "vag" else ("Chinese" if fam_slug in ("vgv", "chery-jetour", "geely", "mg-saic") else "Japanese_Korean"),
+            _family_region(fam_slug),
             mpn, "manufacturer_catalog", True, "donor", model_popularity(brand or "", short_model),
             url or "", f"KYB 2022 {(pos or '').title()} coil spring fitment",
         ))
@@ -1107,7 +1231,8 @@ def run_quality_gate() -> dict[str, Any]:
               (SELECT count(*)::int FROM carzbot_v2.part_numbers) AS part_numbers,
               (SELECT count(*)::int FROM carzbot_v2.vehicle_fitments WHERE is_egypt_market = TRUE) AS egypt_fitments,
               (SELECT count(*)::int FROM carzbot_v2.part_groups WHERE name_ar ~ '01[0125][0-9]{8}' OR specs ~ '01[0125][0-9]{8}') AS pii_leaks,
-              (SELECT count(*)::int FROM carzbot_v2.part_groups WHERE category IN ('brake_pad','brake_disc','shock_absorber','coil_spring') AND safety_sensitive = FALSE) AS unsafe_unflagged
+              (SELECT count(*)::int FROM carzbot_v2.part_groups WHERE category IN ('brake_pad','brake_disc','shock_absorber','coil_spring') AND safety_sensitive = FALSE) AS unsafe_unflagged,
+              (SELECT count(DISTINCT family_slug)::int FROM carzbot_v2.egypt_vehicles) AS distinct_families
             """
         ).fetchone()
         vgv_hyundai = conn.execute(
@@ -1126,15 +1251,17 @@ def run_quality_gate() -> dict[str, Any]:
         "egypt_fitments": counts[4],
         "pii_leaks": counts[5],
         "unsafe_unflagged": counts[6],
+        "distinct_families": counts[7],
         "vgv_hyundai_kia_links": vgv_hyundai,
     }
-    assert report["vehicles"] >= 140, f"Quality Gate FAIL: vehicles dropped ({report['vehicles']})"
-    assert report["part_groups"] >= 5000, f"Quality Gate FAIL: part_groups dropped ({report['part_groups']})"
-    assert report["egypt_fitments"] >= 45000, f"Quality Gate FAIL: fitments dropped ({report['egypt_fitments']})"
+    assert report["vehicles"] >= 190, f"Quality Gate FAIL: vehicles dropped ({report['vehicles']})"
+    assert report["distinct_families"] >= 12, f"Quality Gate FAIL: families dropped ({report['distinct_families']})"
+    assert report["part_groups"] >= 5500, f"Quality Gate FAIL: part_groups dropped ({report['part_groups']})"
+    assert report["egypt_fitments"] >= 50000, f"Quality Gate FAIL: fitments dropped ({report['egypt_fitments']})"
     assert report["pii_leaks"] == 0, f"Quality Gate FAIL: PII phone leak detected ({report['pii_leaks']})"
     assert report["unsafe_unflagged"] == 0, f"Quality Gate FAIL: unflagged safety parts ({report['unsafe_unflagged']})"
     assert report["vgv_hyundai_kia_links"] >= 2, "Quality Gate FAIL: VGV <-> Hyundai/Kia symmetry broken!"
-    logger.info("Agent 6 Quality Gate PASSED 6/6 assertions: %s", report)
+    logger.info("Agent 6 Quality Gate PASSED 7/7 assertions: %s", report)
     return report
 
 
