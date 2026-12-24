@@ -588,6 +588,15 @@ DATA_SOURCES_SEED = [
     ("neon_search_telemetry", "Live Search Demand & Feedback Telemetry Flywheel", "daily-flywheel-and-backup", "telemetry",
      "neon://public.search_events + public.search_result_feedback", "0 6 * * *", "community_unverified",
      "Daily 08:00 AM Cairo aggregator feeding top unmet Egypt searches & mismatch alerts into demand_backlog + daily S3 backup."),
+    ("public_contactcars_egypt", "ContactCars Egypt Official New-Cars Sitemap", "egypt-web-harvester", "public_api",
+     "https://www.contactcars.com/en/new-cars/sitemap.xml", "0 3 */2 * *", "manufacturer_catalog",
+     "Polite robots.txt-compliant Egypt new-car model tracker: archives Bronze snapshots and flags missing Egypt models into demand_backlog."),
+    ("public_nilemotors_forums", "NileMotors Public Egyptian Car-Owner Forums", "egypt-web-harvester", "public_api",
+     "https://www.nilemotors.net/Nile/", "0 3 */2 * *", "community_unverified",
+     "Polite Arabic automotive thread crawler (robots.txt open, anti-spam + PII scrub + Bedrock Nova Lite -> pending human review)."),
+    ("public_egypt_rss", "Egypt Automotive & NileMotors Launch RSS Feeds", "egypt-web-harvester", "public_api",
+     "https://egyptautomotive.com/feed/ + https://nilemotors.com/feed/", "0 3 */2 * *", "community_unverified",
+     "Official Egyptian automotive news RSS feeds tracking newly launched & locally assembled cars in Egypt."),
 ]
 
 

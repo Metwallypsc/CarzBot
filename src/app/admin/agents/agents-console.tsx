@@ -92,6 +92,12 @@ const ORACLE_AGENTS = [
     schedule: 'أسبوعياً الأحد 4:00 ص القاهرة (0 2 * * 0)',
     desc: 'يحدّث مواصفات موديلات مصر والسيارات الكهربائية/الهايبرد من المصادر الرسمية المفتوحة ويؤرشفها في S3 Bronze وقاعدة carzbot_v2.',
   },
+  {
+    id: 'egypt-web-harvester',
+    title: 'وكيل 5: جامع المنتديات والمواقع المصرية (NileMotors + ContactCars + RSS)',
+    schedule: 'كل يومين 5:00 ص القاهرة (0 3 */2 * *)',
+    desc: 'يجمع الموديلات الجديدة في مصر من ContactCars وموضوعات الصيانة وقطع الغيار العامة من منتدى نايل موتورز وأخبار السوق المصري (مع حظر السبام وحذف الأرقام الشخصية وإرسال البدائل عبر Bedrock للمراجعة).',
+  },
 ] as const;
 
 type CreatorTab = 'family' | 'vehicle' | 'part' | 'alias' | 'diagnostic';
@@ -346,7 +352,7 @@ export function AgentsConsole() {
       <div className="space-y-3">
         <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900">
           <Bot className="h-5 w-5 text-teal-700" />
-          وكلاء البيانات النشطين على خادم Oracle VPS (Prefect 3)
+          وكلاء البيانات النشطين على خادم Oracle VPS (5 وكلاء — Prefect 3)
         </h2>
         <div className="grid gap-3 md:grid-cols-2">
           {ORACLE_AGENTS.map((ag) => (

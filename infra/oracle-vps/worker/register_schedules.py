@@ -3,6 +3,7 @@ from ingest_carzbot_v2 import carzbot_bronze_to_silver_sync
 from flywheel_and_backup import carzbot_demand_flywheel_and_backup
 from inbox_harvester import carzbot_s3_inbox_ai_extractor
 from public_harvester import carzbot_public_egypt_harvester
+from egypt_web_harvester import carzbot_egypt_web_harvester
 
 if __name__ == "__main__":
     dep1 = carzbot_bronze_to_silver_sync.from_source(
@@ -48,4 +49,15 @@ if __name__ == "__main__":
         description="Agent 4: Weekly NHTSA vPIC + OpenEV Egypt EV specs public harvester -> S3 Bronze + carzbot_v2",
         tags=["carzbot", "external", "ev"],
     )
-    print("Registered ALL 4 Prefect 3 deployments:", dep1, dep2, dep3, dep4)
+
+    dep5 = carzbot_egypt_web_harvester.from_source(
+        source="/app",
+        entrypoint="egypt_web_harvester.py:carzbot_egypt_web_harvester",
+    ).deploy(
+        name="egypt-web-harvester",
+        work_pool_name="carzbot-default",
+        cron="0 3 */2 * *",  # Every 2 days 03:00 UTC = 05:00 AM Cairo
+        description="Agent 5: Compliant ContactCars Egypt sitemap + NileMotors public forums + Egypt automotive RSS -> S3 Bronze & Bedrock pending review",
+        tags=["carzbot", "egypt-web", "nilemotors", "contactcars"],
+    )
+    print("Registered ALL 5 Prefect 3 deployments:", dep1, dep2, dep3, dep4, dep5)

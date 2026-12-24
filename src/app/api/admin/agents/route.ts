@@ -18,6 +18,7 @@ const postSchema = z.discriminatedUnion('action', [
       'daily-flywheel-and-backup',
       'inbox-ai-extractor',
       'weekly-public-harvester',
+      'egypt-web-harvester',
     ]),
   }),
   z.object({

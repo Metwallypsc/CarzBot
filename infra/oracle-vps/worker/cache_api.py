@@ -144,6 +144,7 @@ ALLOWED_AGENT_DEPLOYMENTS: dict[str, str] = {
     "daily-flywheel-and-backup": "carzbot-demand-flywheel-and-backup/daily-flywheel-and-backup",
     "inbox-ai-extractor": "carzbot-s3-inbox-ai-extractor/inbox-ai-extractor",
     "weekly-public-harvester": "carzbot-public-egypt-harvester/weekly-public-harvester",
+    "egypt-web-harvester": "carzbot-egypt-web-harvester/egypt-web-harvester",
 }
 
 
@@ -439,3 +440,67 @@ def upload_to_s3_inbox(payload: InboxUploadPayload, x_carzbot_key: Optional[str]
             triggered = None
 
     return {"ok": True, "s3_key": s3_key, "flow_run_id": triggered}
+
+
+@app.post("/telegram-webhook")
+def telegram_community_webhook(
+    update: dict[str, Any],
+    x_telegram_bot_api_secret_token: Optional[str] = Header(default=None),
+):
+    """
+    Official Telegram Bot API intake webhook (100% compliant, $0, zero ban risk).
+    When TELEGRAM_WEBHOOK_SECRET is configured on Oracle VPS, Egyptian mechanics & car-club admins
+    can forward WhatsApp/Facebook replacement tips directly to your official CarzBot Telegram Bot ->
+    PII scrubbed -> Bedrock Nova Lite structured -> staged safely in carzbot_v2.llm_extractions!
+    """
+    expected = os.environ.get("TELEGRAM_WEBHOOK_SECRET", "").strip()
+    if not expected or x_telegram_bot_api_secret_token != expected:
+        raise HTTPException(status_code=401, detail="Telegram webhook not enabled or unauthorized")
+
+    msg = update.get("message") or update.get("channel_post") or {}
+    text = str(msg.get("text") or msg.get("caption") or "").strip()
+    if len(text) < 12:
+        return {"ok": True, "ignored": True}
+
+    safe_text = scrub_pii(text)[:1000]
+    raw_hash = hashlib.sha256(safe_text.encode("utf-8")).hexdigest()
+    prompt = (
+        f"{EGYPTIAN_SLANG_GLOSSARY}\n"
+        f"Allowed categories: {', '.join(ALLOWED_CATEGORIES)}\n"
+        "Extract structured automotive replacement data from this forwarded Egyptian car-club message.\n"
+        "NEVER invent part numbers. Return ONLY compact valid JSON with keys:\n"
+        "{is_part_replacement (bool), target_vehicle, part_category, replacement_brand, replacement_model, "
+        "part_number, safety_sensitive (bool), confidence (0.0-1.0), summary_ar, needs_mechanic_check (bool)}.\n"
+        f"MESSAGE: {safe_text}"
+    )
+    resp = get_bedrock().converse(
+        modelId=BEDROCK_MODEL_ID,
+        messages=[{"role": "user", "content": [{"text": prompt}]}],
+        inferenceConfig={"maxTokens": 300, "temperature": 0.0},
+    )
+    raw = resp["output"]["message"]["content"][0]["text"].strip()
+    m = re.search(r"\{.*\}", raw, re.S)
+    extracted = json.loads(m.group(0)) if m else {"summary_ar": safe_text[:160]}
+    if isinstance(extracted, dict) and extracted.get("is_part_replacement") is False:
+        return {"ok": True, "skipped": True}
+
+    cat = str(extracted.get("part_category") or "")
+    safety = bool(extracted.get("safety_sensitive")) or (cat in SAFETY_CATEGORIES)
+    conf = max(0.0, min(1.0, float(extracted.get("confidence", 0.7))))
+    chat_title = str((msg.get("chat") or {}).get("title") or "telegram_community")[:80]
+
+    db_url = os.environ.get("DATABASE_URL", "")
+    if db_url:
+        with psycopg.connect(db_url) as conn:
+            conn.execute(
+                """
+                INSERT INTO carzbot_v2.llm_extractions
+                  (source_name, source_ref, raw_text_hash, raw_snippet, extracted_json,
+                   model_id, confidence_score, safety_sensitive, status)
+                VALUES ('telegram_egypt_club', %s, %s, %s, %s::jsonb, %s, %s, %s, 'pending')
+                ON CONFLICT (raw_text_hash) DO NOTHING
+                """,
+                (chat_title, raw_hash, safe_text, json.dumps(extracted, ensure_ascii=False), BEDROCK_MODEL_ID, conf, safety),
+            )
+            conn.commit()
+    return {"ok": True, "staged": True}
