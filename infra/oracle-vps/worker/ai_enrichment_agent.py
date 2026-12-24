@@ -136,8 +136,8 @@ def link_cross_brand_equivalences() -> dict[str, Any]:
         ).fetchall()
 
         shared_clusters = len(clusters)
+        batch_rows: list[tuple] = []
         for mpn_norm, cat, gids, _fams in clusters:
-            # Propagate top 3 highest-ranked Egypt fitments between equivalent same-category groups
             fits = conn.execute(
                 """
                 SELECT DISTINCT ON (lower(brand_en), lower(model_en))
@@ -146,32 +146,39 @@ def link_cross_brand_equivalences() -> dict[str, Any]:
                 FROM carzbot_v2.vehicle_fitments
                 WHERE part_group_id = ANY(%s) AND is_egypt_market = TRUE
                 ORDER BY lower(brand_en), lower(model_en), egypt_rank_score DESC
-                LIMIT 12
+                LIMIT 8
                 """,
                 (gids,),
             ).fetchall()
 
-            for gid in gids:
-                for f in fits[:8]:
-                    res = conn.execute(
-                        """
-                        INSERT INTO carzbot_v2.vehicle_fitments
-                          (part_group_id, vehicle_id, brand_en, model_en, years_label, year_from, year_to,
-                           engine_spec, region, shared_number, confidence_tier, is_egypt_market,
-                           fitment_role, egypt_rank_score, source_url, notes)
-                        VALUES (%s, NULL, %s, %s, %s, %s, %s, %s, %s, %s, 'shared_oe_cross_ref', TRUE,
-                                'donor', %s, %s, %s)
-                        ON CONFLICT (part_group_id, brand_en, model_en, years_label, fitment_role) DO NOTHING
-                        """,
-                        (
-                            gid, f[0], f[1], f[2], f[3], f[4], f[5], f[6],
-                            f[7] or mpn_norm, f[9], f[10],
-                            f"Auto-linked bidirectional cross-ref via verified shared MPN {mpn_norm} ({cat})",
-                        ),
-                    )
-                    if res.rowcount > 0:
-                        inserted_links += 1
-        conn.commit()
+            for gid in gids[:6]:
+                for f in fits[:6]:
+                    batch_rows.append((
+                        gid, f[0], f[1], f[2], f[3], f[4], f[5], f[6],
+                        f[7] or mpn_norm, f[9], f[10],
+                        f"Auto-linked bidirectional cross-ref via verified shared MPN {mpn_norm} ({cat})",
+                    ))
+
+        if batch_rows:
+            before_cnt = conn.execute("SELECT count(*)::int FROM carzbot_v2.vehicle_fitments").fetchone()[0]
+            with conn.cursor() as cur:
+                cur.executemany(
+                    """
+                    INSERT INTO carzbot_v2.vehicle_fitments
+                      (part_group_id, vehicle_id, brand_en, model_en, years_label, year_from, year_to,
+                       engine_spec, region, shared_number, confidence_tier, is_egypt_market,
+                       fitment_role, egypt_rank_score, source_url, notes)
+                    VALUES (%s, NULL, %s, %s, %s, %s, %s, %s, %s, %s, 'shared_oe_cross_ref', TRUE,
+                            'donor', %s, %s, %s)
+                    ON CONFLICT (part_group_id, brand_en, model_en, years_label, fitment_role) DO NOTHING
+                    """,
+                    batch_rows,
+                )
+            conn.commit()
+            after_cnt = conn.execute("SELECT count(*)::int FROM carzbot_v2.vehicle_fitments").fetchone()[0]
+            inserted_links = max(0, after_cnt - before_cnt)
+        else:
+            conn.commit()
 
     report = {
         "completed_utc": datetime.now(timezone.utc).isoformat(),
