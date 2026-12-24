@@ -19,6 +19,9 @@ import boto3
 import httpx
 import psycopg
 from prefect import flow, get_run_logger, task
+from prefect.runtime import flow_run
+
+from agent_telemetry import finish_agent_run, start_agent_run
 
 CACHE_DIR = Path("/cache/bronze")
 CACHE_DIR.mkdir(parents=True, exist_ok=True)
@@ -460,24 +463,31 @@ def infer_category(text: str) -> tuple[str, str]:
     return ("engine", "engine_assembly")
 
 
-def build_arabic_vehicle_aliases(vehicles_en: list[str], brands_en: list[str]) -> list[str]:
+def build_arabic_vehicle_aliases(
+    vehicles_en: list[str],
+    brands_en: list[str],
+    db_brand_aliases: dict[str, list[str]] | None = None,
+    db_model_aliases: list[tuple[str, list[str]]] | None = None,
+) -> list[str]:
+    brand_map = db_brand_aliases if db_brand_aliases else ARABIC_BRAND_ALIASES
+    model_map = db_model_aliases if db_model_aliases else ARABIC_MODEL_ALIASES
     out: set[str] = set()
     for b in brands_en:
-        for ar in ARABIC_BRAND_ALIASES.get(b.lower().strip(), []):
+        for ar in brand_map.get(b.lower().strip(), []):
             out.add(ar)
     for v in vehicles_en:
         v_low = v.lower()
-        for tok, ars in ARABIC_MODEL_ALIASES:
+        for tok, ars in model_map:
             if tok in v_low:
                 for ar in ars:
                     out.add(ar)
         # Emit combined "brand_ar model_ar" pairs for high-precision Arabic queries
         parts = v_low.split()
-        b_ars = ARABIC_BRAND_ALIASES.get(parts[0], []) if parts else []
-        for tok, m_ars in ARABIC_MODEL_ALIASES:
+        b_ars = brand_map.get(parts[0], []) if parts else []
+        for tok, m_ars in model_map:
             if tok in v_low and b_ars:
                 out.add(f"{b_ars[0]} {m_ars[0]}")
-    return sorted(out)[:45]
+    return sorted(out)[:50]
 
 
 @task(name="download-s3-bronze", retries=2)
@@ -1143,7 +1153,39 @@ def sync_typesense_live_index() -> dict[str, Any]:
         "syn_vw": ["فولكس", "فولكس فاجن", "volkswagen", "vw"],
         "syn_skoda": ["سكودا", "skoda"],
     }
+
+    # Merge live dynamic aliases & synonym groups from Neon `carzbot_v2.vehicle_aliases` (zero code deploy needed!)
+    db_brand_aliases: dict[str, list[str]] = {k: list(v) for k, v in ARABIC_BRAND_ALIASES.items()}
+    db_model_dict: dict[str, list[str]] = {k: list(v) for k, v in ARABIC_MODEL_ALIASES}
+    try:
+        with psycopg.connect(os.environ["DATABASE_URL"]) as aconn:
+            for akind, ckey, aval in aconn.execute(
+                "SELECT alias_kind, canonical_key, alias_value FROM carzbot_v2.vehicle_aliases WHERE active = TRUE"
+            ).fetchall():
+                k_low = str(ckey).strip().lower()
+                v_clean = str(aval).strip()
+                if not k_low or not v_clean:
+                    continue
+                if akind == "brand":
+                    db_brand_aliases.setdefault(k_low, [])
+                    if v_clean not in db_brand_aliases[k_low]:
+                        db_brand_aliases[k_low].append(v_clean)
+                elif akind == "model":
+                    db_model_dict.setdefault(k_low, [])
+                    if v_clean not in db_model_dict[k_low]:
+                        db_model_dict[k_low].append(v_clean)
+                elif akind == "synonym_group":
+                    syn_key = re.sub(r"[^a-z0-9_]", "_", k_low)[:60]
+                    ts_synonyms.setdefault(syn_key, [])
+                    if v_clean not in ts_synonyms[syn_key]:
+                        ts_synonyms[syn_key].append(v_clean)
+    except Exception as exc:
+        logger.warning("Dynamic vehicle_aliases load skipped (using built-in defaults): %s", exc)
+    db_model_aliases = list(db_model_dict.items())
+
     for syn_id, words in ts_synonyms.items():
+        if len(words) < 2:
+            continue
         httpx.put(
             f"{ts_url}/collections/{coll_name}/synonyms/{syn_id}",
             headers=ts_headers,
@@ -1244,10 +1286,10 @@ def sync_typesense_live_index() -> dict[str, Any]:
                 elif ot == "edit_arabic" and pl.get("name_ar"):
                     nar = str(pl["name_ar"])
 
-            boost = 25 if skind == "master_family" else (8 if skind in ("mann_catalog", "ngk_catalog", "bosch_catalog") else 0)
+            boost = 25 if skind in ("master_family", "admin_manual") else (20 if skind == "llm_approved" else (8 if skind in ("mann_catalog", "ngk_catalog", "bosch_catalog") else 0))
             vehs_clean = [x for x in (vehs or []) if x][:40]
             vbrands_clean = [x for x in (vbrands or []) if x][:20]
-            vehs_ar = build_arabic_vehicle_aliases(vehs_clean, vbrands_clean)
+            vehs_ar = build_arabic_vehicle_aliases(vehs_clean, vbrands_clean, db_brand_aliases, db_model_aliases)
 
             docs.append({
                 "id": pid,
@@ -1358,25 +1400,53 @@ def run_quality_gate() -> dict[str, Any]:
 
 
 @flow(name="carzbot-bronze-to-silver-sync")
-def carzbot_bronze_to_silver_sync() -> dict[str, Any]:
-    paths = download_s3_bronze()
-    master = load_egypt_master_families(paths)
-    bronze = ingest_egypt_filtered_bronze_catalogs(paths, master["gatekeeper"])
-    llm = run_bedrock_extractor(paths, limit=12)
-    gate = run_quality_gate()
-    ts = sync_typesense_live_index()
-    summary = {
-        "completed_at_utc": datetime.now(timezone.utc).isoformat(),
-        "master": master["stats"],
-        "bronze_egypt_filtered": bronze,
-        "bedrock_llm": llm,
-        "quality_gate": gate,
-        "typesense": ts,
-    }
-    print("=== CARZBOT 2.0 PIPELINE SUMMARY ===")
-    print(json.dumps(summary, indent=2, ensure_ascii=False))
-    return summary
+def carzbot_bronze_to_silver_sync(trigger_kind: str = "scheduled") -> dict[str, Any]:
+    fid = str(getattr(flow_run, "id", "") or "")
+    run_id, t0 = start_agent_run("nightly-egypt-sync", "bronze_master_families", trigger_kind, fid)
+    try:
+        paths = download_s3_bronze()
+        master = load_egypt_master_families(paths)
+        bronze = ingest_egypt_filtered_bronze_catalogs(paths, master["gatekeeper"])
+        llm = run_bedrock_extractor(paths, limit=12)
+        gate = run_quality_gate()
+        ts = sync_typesense_live_index()
+        summary = {
+            "completed_at_utc": datetime.now(timezone.utc).isoformat(),
+            "master": master["stats"],
+            "bronze_egypt_filtered": bronze,
+            "bedrock_llm": llm,
+            "quality_gate": gate,
+            "typesense": ts,
+        }
+        finish_agent_run(
+            run_id,
+            t0,
+            status="succeeded",
+            records_read=master["stats"]["fitments"] + bronze["bronze_fitments"],
+            records_written=ts["indexed_docs"],
+            records_quarantined=llm["inserted"],
+            summary=summary,
+            source_updates=[
+                ("bronze_master_families", "succeeded", master["stats"]["egypt_vehicles"]),
+                ("bronze_vgv_factory", "succeeded", master["stats"]["master_and_vgv_groups"]),
+                ("bronze_verified_registry", "succeeded", bronze["registry_kept"]),
+                ("bronze_denso_eu", "succeeded", bronze["denso_kept"]),
+                ("bronze_kyb_shocks_springs", "succeeded", bronze["kyb_shock_kept"] + bronze["kyb_spring_kept"]),
+            ],
+        )
+        print("=== CARZBOT 2.0 PIPELINE SUMMARY ===")
+        print(json.dumps(summary, indent=2, ensure_ascii=False))
+        return summary
+    except Exception as exc:
+        finish_agent_run(
+            run_id,
+            t0,
+            status="failed",
+            error_message=str(exc),
+            source_updates=[("bronze_master_families", "failed", 0)],
+        )
+        raise
 
 
 if __name__ == "__main__":
-    carzbot_bronze_to_silver_sync()
+    carzbot_bronze_to_silver_sync(trigger_kind="manual")

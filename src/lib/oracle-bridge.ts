@@ -257,3 +257,95 @@ export async function bridgeTriggerTypesenseSync(): Promise<{
     clearTimeout(timer);
   }
 }
+
+export type OracleAgentName =
+  | 'nightly-egypt-sync'
+  | 'daily-flywheel-and-backup'
+  | 'inbox-ai-extractor'
+  | 'weekly-public-harvester';
+
+export async function bridgeTriggerAgent(agent: OracleAgentName): Promise<{
+  ok: boolean;
+  status?: string;
+  agent?: string;
+  flowRunId?: string;
+  flowRunName?: string;
+} | null> {
+  const cfg = bridgeConfig();
+  if (!cfg) return null;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8_000);
+  try {
+    const res = await fetch(`${cfg.baseUrl}/trigger-agent`, {
+      method: 'POST',
+      headers: {
+        'X-CarzBot-Key': cfg.apiKey,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ agent }),
+      signal: controller.signal,
+      cache: 'no-store',
+    });
+    if (!res.ok) return null;
+    const data = (await res.json()) as {
+      ok?: boolean;
+      status?: string;
+      agent?: string;
+      flow_run_id?: string;
+      flow_run_name?: string;
+    };
+    return {
+      ok: Boolean(data.ok),
+      status: data.status,
+      agent: data.agent,
+      flowRunId: data.flow_run_id,
+      flowRunName: data.flow_run_name,
+    };
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export async function bridgeUploadToInbox(input: {
+  filename: string;
+  content: string;
+  triggerNow?: boolean;
+}): Promise<{ ok: boolean; s3Key?: string; flowRunId?: string | null } | null> {
+  const cfg = bridgeConfig();
+  if (!cfg) return null;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 12_000);
+  try {
+    const res = await fetch(`${cfg.baseUrl}/inbox-upload`, {
+      method: 'POST',
+      headers: {
+        'X-CarzBot-Key': cfg.apiKey,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        filename: input.filename,
+        content: input.content,
+        trigger_now: input.triggerNow ?? true,
+      }),
+      signal: controller.signal,
+      cache: 'no-store',
+    });
+    if (!res.ok) return null;
+    const data = (await res.json()) as {
+      ok?: boolean;
+      s3_key?: string;
+      flow_run_id?: string | null;
+    };
+    return {
+      ok: Boolean(data.ok),
+      s3Key: data.s3_key,
+      flowRunId: data.flow_run_id ?? null,
+    };
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}

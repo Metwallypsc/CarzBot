@@ -9,6 +9,7 @@ import hashlib
 import json
 import os
 import re
+from datetime import datetime, timezone
 from typing import Any, Optional
 
 import boto3
@@ -126,6 +127,24 @@ class ExtractTipPayload(BaseModel):
     part_name: str = Field(default="", max_length=120)
     note: str = Field(..., min_length=6, max_length=1000)
     contributor_role: str = Field(default="owner", max_length=40)
+
+
+class TriggerAgentPayload(BaseModel):
+    agent: str = Field(..., min_length=3, max_length=60)
+
+
+class InboxUploadPayload(BaseModel):
+    filename: str = Field(..., min_length=3, max_length=100)
+    content: str = Field(..., min_length=12, max_length=80000)
+    trigger_now: bool = Field(default=True)
+
+
+ALLOWED_AGENT_DEPLOYMENTS: dict[str, str] = {
+    "nightly-egypt-sync": "carzbot-bronze-to-silver-sync/nightly-egypt-sync",
+    "daily-flywheel-and-backup": "carzbot-demand-flywheel-and-backup/daily-flywheel-and-backup",
+    "inbox-ai-extractor": "carzbot-s3-inbox-ai-extractor/inbox-ai-extractor",
+    "weekly-public-harvester": "carzbot-public-egypt-harvester/weekly-public-harvester",
+}
 
 
 @app.get("/health")
@@ -332,3 +351,91 @@ def trigger_typesense_sync(x_carzbot_key: Optional[str] = Header(default=None)):
         }
     except Exception as exc:
         raise HTTPException(status_code=502, detail=f"Prefect trigger failed: {exc}")
+
+
+@app.post("/trigger-agent")
+def trigger_named_agent(payload: TriggerAgentPayload, x_carzbot_key: Optional[str] = Header(default=None)):
+    """Trigger any of the 4 whitelisted Prefect 3 Oracle agents on-demand from CarzBot Admin."""
+    _check_auth(x_carzbot_key)
+    dep_path = ALLOWED_AGENT_DEPLOYMENTS.get(payload.agent)
+    if not dep_path:
+        raise HTTPException(status_code=400, detail="Unknown agent name")
+
+    lock_key = f"carzbot:agent:cooldown:{payload.agent}"
+    if r.get(lock_key):
+        return {"ok": True, "status": "already_running", "agent": payload.agent}
+
+    try:
+        dep_resp = httpx.get(f"{PREFECT_API_URL}/deployments/name/{dep_path}", timeout=8)
+        dep_resp.raise_for_status()
+        dep_id = dep_resp.json()["id"]
+
+        run_resp = httpx.post(
+            f"{PREFECT_API_URL}/deployments/{dep_id}/create_flow_run",
+            json={
+                "name": f"admin-{payload.agent}",
+                "tags": ["admin-triggered", payload.agent],
+                "parameters": {"trigger_kind": "admin_ui"},
+            },
+            timeout=8,
+        )
+        run_resp.raise_for_status()
+        run_data = run_resp.json()
+        r.set(lock_key, run_data.get("id", "1"), ex=25)
+        return {
+            "ok": True,
+            "status": "scheduled",
+            "agent": payload.agent,
+            "flow_run_id": run_data.get("id"),
+            "flow_run_name": run_data.get("name"),
+        }
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=f"Prefect trigger failed: {exc}")
+
+
+@app.post("/inbox-upload")
+def upload_to_s3_inbox(payload: InboxUploadPayload, x_carzbot_key: Optional[str] = Header(default=None)):
+    """Drops an Admin-uploaded WhatsApp chat, mechanic note, or CSV cleanly into S3 Bronze inbox/ and runs Agent 3."""
+    _check_auth(x_carzbot_key)
+    bucket = os.environ.get("S3_BRONZE_BUCKET", "")
+    if not bucket:
+        raise HTTPException(status_code=503, detail="S3 Bronze bucket not configured")
+
+    safe_name = re.sub(r"[^a-zA-Z0-9._-]+", "_", payload.filename.strip())[:70]
+    if not any(safe_name.lower().endswith(ext) for ext in (".txt", ".md", ".csv", ".json")):
+        safe_name = f"{safe_name}.txt"
+    ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    s3_key = f"inbox/{ts}_{safe_name}"
+
+    s3 = boto3.client("s3", region_name=AWS_REGION)
+    s3.put_object(
+        Bucket=bucket,
+        Key=s3_key,
+        Body=payload.content.encode("utf-8"),
+        ContentType="text/plain; charset=utf-8",
+    )
+
+    triggered = None
+    if payload.trigger_now:
+        try:
+            dep_resp = httpx.get(
+                f"{PREFECT_API_URL}/deployments/name/{ALLOWED_AGENT_DEPLOYMENTS['inbox-ai-extractor']}",
+                timeout=8,
+            )
+            dep_resp.raise_for_status()
+            dep_id = dep_resp.json()["id"]
+            run_resp = httpx.post(
+                f"{PREFECT_API_URL}/deployments/{dep_id}/create_flow_run",
+                json={
+                    "name": f"inbox-upload-{ts}",
+                    "tags": ["admin-inbox-upload"],
+                    "parameters": {"trigger_kind": "admin_ui"},
+                },
+                timeout=8,
+            )
+            run_resp.raise_for_status()
+            triggered = run_resp.json().get("id")
+        except Exception:
+            triggered = None
+
+    return {"ok": True, "s3_key": s3_key, "flow_run_id": triggered}

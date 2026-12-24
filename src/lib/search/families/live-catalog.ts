@@ -696,10 +696,10 @@ async function applyLiveV2Overlay(cleanSlug: string, base: FamilyDatabase): Prom
         FROM carzbot_v2.part_groups pg
         LEFT JOIN carzbot_v2.part_numbers pn ON pn.part_group_id = pg.id
         LEFT JOIN carzbot_v2.vehicle_fitments vf ON vf.part_group_id = pg.id
-        WHERE pg.family_slug = ${cleanSlug} AND pg.source_kind = 'llm_approved'
+        WHERE pg.family_slug = ${cleanSlug} AND pg.source_kind IN ('llm_approved', 'admin_manual')
         GROUP BY pg.id
         ORDER BY pg.updated_at DESC
-        LIMIT 40
+        LIMIT 60
       ` as unknown as Promise<
         {
           id: string;
@@ -805,7 +805,177 @@ export async function loadFamilyBySlug(slug: string): Promise<{
       connectedFamilies,
     };
   }
-  if (!spec) return null;
+  if (!spec) {
+    // Support 100% dynamic families created directly in Neon `carzbot_v2.families` (zero code deploy!)
+    const v2 = getV2Sql();
+    if (!v2) return null;
+    try {
+      const fRows = (await v2`
+        SELECT slug, name_en, name_ar, parent_company, description_en, description_ar, brands
+        FROM carzbot_v2.families
+        WHERE slug = ${cleanSlug} AND active = TRUE
+        LIMIT 1
+      `) as unknown as Array<{
+        slug: string;
+        name_en: string;
+        name_ar: string;
+        parent_company: string;
+        description_en: string;
+        description_ar: string;
+        brands: string[];
+      }>;
+      const f = fRows[0];
+      if (!f) return null;
+      const [vehRows, pgRows] = await Promise.all([
+        v2`
+          SELECT model_slug, brand_en, model_en, model_ar, years_label, engine_codes, photo_url
+          FROM carzbot_v2.egypt_vehicles
+          WHERE family_slug = ${cleanSlug} AND active = TRUE
+          ORDER BY egypt_popularity DESC, model_en ASC
+          LIMIT 100
+        ` as unknown as Promise<Array<{
+          model_slug: string;
+          brand_en: string;
+          model_en: string;
+          model_ar: string;
+          years_label: string;
+          engine_codes: string[];
+          photo_url: string;
+        }>>,
+        v2`
+          SELECT pg.id, pg.system_slug, pg.category, pg.photo_category, pg.name_en, pg.name_ar,
+                 pg.position, pg.specs, pg.warnings, pg.safety_sensitive, pg.best_tier,
+                 COALESCE(json_agg(DISTINCT jsonb_build_object(
+                   'brand', pn.brand, 'mpn', pn.mpn, 'tier', pn.confidence_tier,
+                   'sourceUrl', pn.source_url, 'notes', pn.notes
+                 )) FILTER (WHERE pn.id IS NOT NULL AND pn.kind = 'aftermarket'), '[]'::json) AS reps,
+                 COALESCE(array_agg(DISTINCT pn.mpn) FILTER (WHERE pn.kind = 'oem'), '{}'::text[]) AS oems,
+                 COALESCE(json_agg(DISTINCT jsonb_build_object(
+                   'brand', vf.brand_en, 'model', vf.model_en, 'years', vf.years_label,
+                   'engine', vf.engine_spec, 'region', vf.region, 'sharedNumber', vf.shared_number,
+                   'tier', vf.confidence_tier, 'sourceUrl', vf.source_url, 'notes', vf.notes
+                 )) FILTER (WHERE vf.id IS NOT NULL), '[]'::json) AS donors
+          FROM carzbot_v2.part_groups pg
+          LEFT JOIN carzbot_v2.part_numbers pn ON pn.part_group_id = pg.id
+          LEFT JOIN carzbot_v2.vehicle_fitments vf ON vf.part_group_id = pg.id
+          WHERE pg.family_slug = ${cleanSlug}
+          GROUP BY pg.id
+          ORDER BY pg.updated_at DESC
+          LIMIT 150
+        ` as unknown as Promise<Array<{
+          id: string;
+          system_slug: string;
+          category: string;
+          photo_category: string;
+          name_en: string;
+          name_ar: string;
+          position: string;
+          specs: string;
+          warnings: string;
+          safety_sensitive: boolean;
+          best_tier: string;
+          reps: FamilyPart['replacements'];
+          oems: string[];
+          donors: FamilyDonor[];
+        }>>,
+      ]);
+      const dynModels: FamilyModel[] = vehRows.map(v => ({
+        slug: v.model_slug,
+        name: v.model_en,
+        nameAr: v.model_ar || v.model_en,
+        bodyType: v.brand_en,
+        bodyTypeAr: v.brand_en,
+        years: v.years_label || '—',
+        markets: ['Egypt'],
+        wheelSpec: '',
+        photo: v.photo_url
+          ? {
+              src: v.photo_url,
+              author: 'CarzBot CDN',
+              license: 'CC',
+              licenseUrl: '',
+              source: v.photo_url,
+              sha1: '',
+              label: v.model_en,
+            }
+          : null,
+        status: 'active',
+        notesEn: '',
+        notesAr: '',
+        engines: (v.engine_codes ?? []).map(code => ({
+          models: [v.model_slug],
+          modelLabel: v.model_en,
+          code,
+          cc: null,
+          kw: null,
+          market: 'Egypt',
+          firstListing: '',
+          notes: '',
+          source: 'carzbot_v2',
+        })),
+        gearboxes: [],
+        stats: { parts: pgRows.length, replacements: pgRows.length, donors: 0 },
+      }));
+      const usedSys = new Set<string>();
+      const dynParts: FamilyPart[] = pgRows.map(r => {
+        const sys = r.system_slug || categoryToSystem(r.category || 'engine_assembly');
+        usedSys.add(sys);
+        return {
+          id: r.id,
+          system: sys,
+          category: r.category || 'engine_assembly',
+          photoCategory: r.photo_category || r.category || 'engine_assembly',
+          safetySensitive: Boolean(r.safety_sensitive),
+          bestTier: (r.best_tier as FamilyPart['bestTier']) || 'shared_oe_cross_ref',
+          nameEn: r.name_en,
+          nameAr: r.name_ar,
+          position: r.position || '',
+          vgvModels: dynModels.slice(0, 6).map(m => m.slug),
+          engineCodes: [],
+          oemNumbers: Array.isArray(r.oems) ? r.oems : [],
+          specs: r.specs || '',
+          warnings: r.warnings || '',
+          replacements: Array.isArray(r.reps) ? r.reps : [],
+          donors: Array.isArray(r.donors) ? r.donors : [],
+        };
+      });
+      const dynSystems = Object.values(SYSTEM_DEF).filter(s => usedSys.has(s.id));
+      return {
+        family: {
+          family: {
+            id: `family:${f.slug}`,
+            slug: f.slug,
+            brand: f.brands?.[0] ?? f.name_en,
+            nameEn: f.name_en,
+            nameAr: f.name_ar,
+            parentCompany: f.parent_company,
+            descriptionEn: f.description_en,
+            descriptionAr: f.description_ar,
+            updatedAt: new Date().toISOString().slice(0, 10),
+            stats: {
+              models: dynModels.length,
+              partGroups: dynParts.length,
+              replacements: dynParts.reduce((s, p) => s + p.replacements.length, 0),
+              uniqueDonors: dynParts.reduce((s, p) => s + p.donors.length, 0),
+              donorsByRegion: {},
+              systems: dynSystems.length,
+              vehiclePhotos: dynModels.filter(m => m.photo).length,
+              partCategoryPhotos: dynSystems.length,
+            },
+          },
+          systems: dynSystems,
+          models: dynModels,
+          parts: dynParts,
+          discrepancies: [],
+        },
+        ownerReports: [],
+        brands: f.brands ?? [],
+        connectedFamilies: [],
+      };
+    } catch {
+      return null;
+    }
+  }
 
   const cached = liveFamilyCache.get(cleanSlug);
   if (cached && cached.expiresAt > Date.now()) {
@@ -862,11 +1032,12 @@ export async function listAllFamiliesLive(): Promise<FamilyDirectoryItem[]> {
   const staticMap = new Map(listFamilies().map(f => [f.slug, f]));
   const liveBrandStats = new Map<string, { models: number; products: number }>();
   const v2FamilyStats = new Map<string, { models: number; parts: number }>();
+  let dbSpecs: FamilySpec[] = [];
   let dir: Awaited<ReturnType<typeof registry>> | undefined;
 
   try {
     const v2 = getV2Sql();
-    const [reg, rows, v2Rows] = await Promise.all([
+    const [reg, rows, v2Rows, v2FamRows] = await Promise.all([
       registry(),
       sqlClient`
       SELECT lower(trim(c.claim->>'brand')) AS brand,
@@ -893,6 +1064,31 @@ export async function listAllFamiliesLive(): Promise<FamilyDirectoryItem[]> {
           GROUP BY ev.family_slug, pg.parts
         ` as unknown as Promise<{ family_slug: string; models: number; parts: number }[]>).catch(() => [])
         : Promise.resolve([]),
+      v2
+        ? (v2`
+          SELECT slug, name_en, name_ar, parent_company, origin_en, origin_ar,
+                 platform_en, platform_ar, description_en, description_ar,
+                 brands, photo_slug, accent, models_preview
+          FROM carzbot_v2.families
+          WHERE active = TRUE
+          ORDER BY display_order ASC, slug ASC
+        ` as unknown as Promise<Array<{
+          slug: string;
+          name_en: string;
+          name_ar: string;
+          parent_company: string;
+          origin_en: string;
+          origin_ar: string;
+          platform_en: string;
+          platform_ar: string;
+          description_en: string;
+          description_ar: string;
+          brands: string[];
+          photo_slug: string;
+          accent: string;
+          models_preview: string;
+        }>>).catch(() => [])
+        : Promise.resolve([]),
     ]);
     dir = reg;
     for (const r of rows) {
@@ -907,11 +1103,31 @@ export async function listAllFamiliesLive(): Promise<FamilyDirectoryItem[]> {
         parts: Number(r.parts),
       });
     }
+    if (v2FamRows.length > 0) {
+      dbSpecs = v2FamRows.map(f => ({
+        slug: f.slug,
+        nameEn: f.name_en,
+        nameAr: f.name_ar,
+        parentCompany: f.parent_company,
+        originEn: f.origin_en,
+        originAr: f.origin_ar,
+        platformEn: f.platform_en,
+        platformAr: f.platform_ar,
+        descriptionEn: f.description_en,
+        descriptionAr: f.description_ar,
+        brands: Array.isArray(f.brands) ? f.brands : [],
+        photoSlug: f.photo_slug || '',
+        accent: f.accent || 'from-teal-700 to-emerald-800',
+        modelsPreview: f.models_preview || '',
+      }));
+    }
   } catch {
     // Offline fallback uses static family stats only.
   }
 
-  const items: FamilyDirectoryItem[] = FAMILY_SPECS.map(spec => {
+  const effectiveSpecs: readonly FamilySpec[] = dbSpecs.length > 0 ? dbSpecs : FAMILY_SPECS;
+
+  const items: FamilyDirectoryItem[] = effectiveSpecs.map(spec => {
     const staticFam = staticMap.get(spec.slug);
     const v2Stat = v2FamilyStats.get(spec.slug);
     const ownerReports = getFamilyOwnerReports(spec.slug);
@@ -923,6 +1139,10 @@ export async function listAllFamiliesLive(): Promise<FamilyDirectoryItem[]> {
       models = Math.max(staticFam.stats.models, v2Stat?.models ?? 0);
       partGroups = Math.max(staticFam.stats.partGroups, v2Stat?.parts ?? 0);
       replacements = staticFam.stats.replacements;
+    } else if (v2Stat) {
+      models = v2Stat.models;
+      partGroups = v2Stat.parts;
+      replacements = v2Stat.parts;
     } else {
       for (const b of spec.brands) {
         const s = liveBrandStats.get(norm(canonicalBrand(b)));

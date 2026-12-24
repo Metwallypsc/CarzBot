@@ -57,6 +57,12 @@ export default async function AdminDashboard() {
         <div className="flex flex-wrap gap-2">
           <Link
             className="rounded-xl bg-[#103f39] px-4 py-2 text-xs font-bold text-white hover:bg-[#145049]"
+            href="/admin/agents"
+          >
+            وكلاء Oracle والقاعدة الديناميكية
+          </Link>
+          <Link
+            className="rounded-xl border px-4 py-2 text-xs font-bold hover:bg-muted"
             href="/admin/review"
           >
             مراجعة AI والترتيب

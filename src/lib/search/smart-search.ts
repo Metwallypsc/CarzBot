@@ -9,7 +9,7 @@ import {attachOffers} from './offers';
 import {registry,enrichVehicle,identityKey} from './registry';
 import { catalogNames, CATEGORY, knownBrands, knownModels, norm, numberKey, parseIntent, parseSearch, type Intent, type RegionalReference, type VehicleName } from './intent';
 import { detectPlainSymptom, extractIsoVin, fuzzyCorrectQuery } from './fuzzy';
-import { diagnoseSymptom } from './diagnostics';
+import { diagnoseSymptomDynamic } from './diagnostics-live';
 import { lookupVin } from './automotive-dataset';
 import { evVehicleNames, searchEvGuide, type EvSearchMatch } from './ev';
 import {activeCatalog,catalogYears,publishedHits,type ActiveCatalog} from './release-search';
@@ -145,9 +145,9 @@ export async function smartSearch(q:string, modelId:number|null, context?:Search
    }
  }
 
- // Smart Diagnostic Symptom Layer: explains WHY a symptom happens (e.g. "في صوت خشخشة فالعربية") with 1-click part suggestions.
+ // Smart Diagnostic Symptom Layer: reads dynamic rules from Neon `carzbot_v2.diagnostic_rules` (with static fallback) to explain WHY a symptom happens.
  if (!exact && !intent.exactNumber && !intent.compareWith) {
-   const diagnostic = diagnoseSymptom(effectiveQuery);
+   const diagnostic = await diagnoseSymptomDynamic(effectiveQuery);
    if (diagnostic && (!intent.category || intent.mode === 'unknown' || intent.unresolvedVehicle)) {
      const primary = diagnostic.causes[0];
      const symptomHint = { labelAr: primary.titleAr, labelEn: primary.titleEn, category: primary.category };

@@ -27,6 +27,63 @@ const postSchema = z.discriminatedUnion('action', [
     soldInEgypt: z.boolean(),
     egyptPopularity: z.number().int().min(0).max(100).optional(),
   }),
+  z.object({
+    action: z.literal('create_family'),
+    slug: z.string().trim().min(2).max(60).regex(/^[a-z0-9-]+$/),
+    nameEn: z.string().trim().min(2).max(120),
+    nameAr: z.string().trim().min(2).max(120),
+    parentCompany: z.string().trim().max(120).optional(),
+    brands: z.array(z.string().trim().min(1).max(40)).min(1).max(12),
+    modelsPreview: z.string().trim().max(240).optional(),
+    descriptionAr: z.string().trim().max(500).optional(),
+    descriptionEn: z.string().trim().max(500).optional(),
+  }),
+  z.object({
+    action: z.literal('create_vehicle'),
+    familySlug: z.string().trim().min(2).max(60),
+    brandEn: z.string().trim().min(2).max(60),
+    modelEn: z.string().trim().min(1).max(80),
+    modelAr: z.string().trim().max(80).optional(),
+    yearsLabel: z.string().trim().max(40).optional(),
+    engineCode: z.string().trim().max(60).optional(),
+    powertrain: z.enum(['ice', 'hybrid', 'phev', 'ev']).default('ice'),
+    egyptPopularity: z.number().int().min(0).max(100).default(85),
+    soldInEgypt: z.boolean().default(true),
+  }),
+  z.object({
+    action: z.literal('create_part'),
+    familySlug: z.string().trim().min(2).max(60),
+    category: z.string().trim().min(2).max(60),
+    nameAr: z.string().trim().min(2).max(180),
+    nameEn: z.string().trim().min(2).max(180),
+    oemNumber: z.string().trim().max(60).optional(),
+    aftermarketBrand: z.string().trim().max(60).optional(),
+    aftermarketMpn: z.string().trim().max(60).optional(),
+    vehicleBrand: z.string().trim().min(2).max(60),
+    vehicleModel: z.string().trim().min(1).max(80),
+    yearsLabel: z.string().trim().max(40).optional(),
+    specs: z.string().trim().max(300).optional(),
+    safetySensitive: z.boolean().default(false),
+  }),
+  z.object({
+    action: z.literal('create_alias'),
+    aliasKind: z.enum(['brand', 'model', 'synonym_group']),
+    canonicalKey: z.string().trim().min(2).max(60),
+    aliasValue: z.string().trim().min(1).max(80),
+    familySlug: z.string().trim().max(60).optional(),
+  }),
+  z.object({
+    action: z.literal('create_diagnostic'),
+    id: z.string().trim().min(2).max(60).regex(/^[a-z0-9_-]+$/),
+    pattern: z.string().trim().min(2).max(200),
+    symptomAr: z.string().trim().min(3).max(140),
+    symptomEn: z.string().trim().min(3).max(140),
+    summaryAr: z.string().trim().max(240).optional(),
+    causeCategory: z.string().trim().min(2).max(60),
+    causeTitleAr: z.string().trim().min(2).max(100),
+    causeWhyAr: z.string().trim().max(240).optional(),
+    tipAr: z.string().trim().max(260).optional(),
+  }),
 ]);
 
 async function requireStaff() {
@@ -57,6 +114,38 @@ export async function GET(request: Request) {
   const offset = (page - 1) * pageSize;
 
   try {
+    if (entity === 'families') {
+      const items = await sql`
+        SELECT slug, name_en, name_ar, parent_company, brands, models_preview, display_order, active, updated_at
+        FROM carzbot_v2.families
+        ORDER BY display_order ASC, slug ASC
+        LIMIT 100
+      `;
+      return NextResponse.json({ items }, { headers: { 'Cache-Control': 'no-store' } });
+    }
+
+    if (entity === 'aliases') {
+      const like = q ? `%${q}%` : null;
+      const items = await sql`
+        SELECT id, alias_kind, canonical_key, alias_value, family_slug, source, active, updated_at
+        FROM carzbot_v2.vehicle_aliases
+        WHERE (${like}::text IS NULL OR canonical_key ILIKE ${like} OR alias_value ILIKE ${like} OR family_slug ILIKE ${like})
+        ORDER BY id DESC
+        LIMIT 120
+      `;
+      return NextResponse.json({ items }, { headers: { 'Cache-Control': 'no-store' } });
+    }
+
+    if (entity === 'diagnostics') {
+      const items = await sql`
+        SELECT id, patterns, symptom_ar, symptom_en, summary_ar, causes, tip_ar, priority, source, active, updated_at
+        FROM carzbot_v2.diagnostic_rules
+        ORDER BY priority ASC, id ASC
+        LIMIT 100
+      `;
+      return NextResponse.json({ items }, { headers: { 'Cache-Control': 'no-store' } });
+    }
+
     if (entity === 'vehicles') {
       const like = q ? `%${q}%` : null;
       const famFilter = family !== 'all' ? family : null;
@@ -235,6 +324,152 @@ export async function POST(request: Request) {
         `;
       }
       return NextResponse.json({ ok: true });
+    }
+
+    if (d.action === 'create_family') {
+      await sql`
+        INSERT INTO carzbot_v2.families
+          (slug, name_en, name_ar, parent_company, brands, models_preview, description_ar, description_en, active, updated_at)
+        VALUES (
+          ${d.slug}, ${d.nameEn}, ${d.nameAr}, ${d.parentCompany ?? ''},
+          ${d.brands}::text[], ${d.modelsPreview ?? ''},
+          ${d.descriptionAr ?? ''}, ${d.descriptionEn ?? ''}, TRUE, now()
+        )
+        ON CONFLICT (slug) DO UPDATE SET
+          name_en = EXCLUDED.name_en,
+          name_ar = EXCLUDED.name_ar,
+          parent_company = EXCLUDED.parent_company,
+          brands = EXCLUDED.brands,
+          models_preview = EXCLUDED.models_preview,
+          active = TRUE,
+          updated_at = now()
+      `;
+      return NextResponse.json({ ok: true, slug: d.slug });
+    }
+
+    if (d.action === 'create_vehicle') {
+      const mSlug = `${d.brandEn} ${d.modelEn}`.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      const id = `${d.familySlug}:${mSlug}`;
+      const engines = d.engineCode ? [d.engineCode] : [];
+      await sql`
+        INSERT INTO carzbot_v2.egypt_vehicles
+          (id, family_slug, brand_en, model_en, model_ar, model_slug, years_label,
+           engine_codes, powertrain, egypt_popularity, active, sold_in_egypt, updated_at)
+        VALUES (
+          ${id}, ${d.familySlug}, ${d.brandEn}, ${d.modelEn}, ${d.modelAr ?? ''},
+          ${mSlug}, ${d.yearsLabel ?? '2020–2026'}, ${engines}::text[],
+          ${d.powertrain}, ${d.egyptPopularity}, TRUE, ${d.soldInEgypt}, now()
+        )
+        ON CONFLICT (id) DO UPDATE SET
+          years_label = EXCLUDED.years_label,
+          egypt_popularity = EXCLUDED.egypt_popularity,
+          sold_in_egypt = EXCLUDED.sold_in_egypt,
+          updated_at = now()
+      `;
+      return NextResponse.json({ ok: true, id });
+    }
+
+    if (d.action === 'create_part') {
+      const slugPart = `${d.category}-${d.vehicleBrand}-${d.vehicleModel}-${Date.now().toString(36)}`
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .slice(0, 72);
+      const id = `manual:${slugPart}`;
+      const sysSlug = d.category.includes('filter')
+        ? 'filters'
+        : d.category.includes('brake')
+          ? 'brakes'
+          : d.category.includes('spark') || d.category.includes('coil')
+            ? 'ignition'
+            : d.category.includes('shock') || d.category.includes('spring') || d.category.includes('arm') || d.category.includes('link')
+              ? 'suspension_steering'
+              : 'engine';
+
+      await sql`
+        INSERT INTO carzbot_v2.part_groups
+          (id, family_slug, system_slug, category, photo_category, name_en, name_ar,
+           specs, safety_sensitive, best_tier, source_kind, updated_at)
+        VALUES (
+          ${id}, ${d.familySlug}, ${sysSlug}, ${d.category}, ${d.category},
+          ${d.nameEn}, ${d.nameAr}, ${d.specs ?? ''}, ${d.safetySensitive},
+          'manufacturer_catalog', 'admin_manual', now()
+        )
+      `;
+      if (d.oemNumber) {
+        const mn = d.oemNumber.toUpperCase().replace(/[^A-Z0-9]/g, '');
+        if (mn) {
+          await sql`
+            INSERT INTO carzbot_v2.part_numbers
+              (part_group_id, brand, mpn, mpn_norm, kind, confidence_tier, brand_rank, notes)
+            VALUES (${id}, ${d.vehicleBrand}, ${d.oemNumber}, ${mn}, 'oem', 'manufacturer_catalog', 96, ${'Added by ' + author})
+            ON CONFLICT DO NOTHING
+          `;
+        }
+      }
+      if (d.aftermarketMpn) {
+        const mn = d.aftermarketMpn.toUpperCase().replace(/[^A-Z0-9]/g, '');
+        if (mn) {
+          await sql`
+            INSERT INTO carzbot_v2.part_numbers
+              (part_group_id, brand, mpn, mpn_norm, kind, confidence_tier, brand_rank, notes)
+            VALUES (${id}, ${d.aftermarketBrand || 'Aftermarket'}, ${d.aftermarketMpn}, ${mn}, 'aftermarket', 'manufacturer_catalog', 94, ${'Added by ' + author})
+            ON CONFLICT DO NOTHING
+          `;
+        }
+      }
+      await sql`
+        INSERT INTO carzbot_v2.vehicle_fitments
+          (part_group_id, brand_en, model_en, years_label, shared_number,
+           confidence_tier, is_egypt_market, fitment_role, egypt_rank_score, notes)
+        VALUES (
+          ${id}, ${d.vehicleBrand}, ${d.vehicleModel}, ${d.yearsLabel ?? '2020–2026'},
+          ${d.aftermarketMpn || d.oemNumber || ''}, 'manufacturer_catalog', TRUE, 'native', 95,
+          ${'Manual Admin Entry by ' + author}
+        )
+        ON CONFLICT DO NOTHING
+      `;
+      return NextResponse.json({ ok: true, id });
+    }
+
+    if (d.action === 'create_alias') {
+      await sql`
+        INSERT INTO carzbot_v2.vehicle_aliases
+          (alias_kind, canonical_key, alias_value, family_slug, source, active, updated_at)
+        VALUES (${d.aliasKind}, ${d.canonicalKey.toLowerCase()}, ${d.aliasValue}, ${d.familySlug ?? ''}, ${'admin:' + author}, TRUE, now())
+        ON CONFLICT (alias_kind, canonical_key, alias_value) DO UPDATE SET active = TRUE, updated_at = now()
+      `;
+      return NextResponse.json({ ok: true });
+    }
+
+    if (d.action === 'create_diagnostic') {
+      const causes = [
+        {
+          titleAr: d.causeTitleAr,
+          titleEn: d.causeCategory.replace(/_/g, ' '),
+          whyAr: d.causeWhyAr ?? '',
+          whyEn: d.causeWhyAr ?? '',
+          category: d.causeCategory,
+          searchAr: d.causeTitleAr,
+          searchEn: d.causeCategory.replace(/_/g, ' '),
+        },
+      ];
+      await sql`
+        INSERT INTO carzbot_v2.diagnostic_rules
+          (id, patterns, symptom_ar, symptom_en, summary_ar, summary_en, causes, tip_ar, tip_en, priority, source, active, updated_at)
+        VALUES (
+          ${d.id}, ARRAY[${d.pattern}]::text[], ${d.symptomAr}, ${d.symptomEn},
+          ${d.summaryAr ?? 'القطعة الأكثر احتمالاً لهذا العطل:'}, 'Most likely component:',
+          ${JSON.stringify(causes)}::jsonb, ${d.tipAr ?? ''}, '', 50, ${'admin:' + author}, TRUE, now()
+        )
+        ON CONFLICT (id) DO UPDATE SET
+          patterns = EXCLUDED.patterns,
+          symptom_ar = EXCLUDED.symptom_ar,
+          symptom_en = EXCLUDED.symptom_en,
+          causes = EXCLUDED.causes,
+          active = TRUE,
+          updated_at = now()
+      `;
+      return NextResponse.json({ ok: true, id: d.id });
     }
 
     return NextResponse.json({ error: 'Unknown action' }, { status: 400 });

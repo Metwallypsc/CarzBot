@@ -14,6 +14,9 @@ from typing import Any
 import boto3
 import psycopg
 from prefect import flow, get_run_logger, task
+from prefect.runtime import flow_run
+
+from agent_telemetry import finish_agent_run, start_agent_run
 
 
 @task(name="sync-demand-backlog")
@@ -137,13 +140,35 @@ def backup_oracle_configs_to_s3(demand_stats: dict[str, int]) -> dict[str, Any]:
 
 
 @flow(name="carzbot-demand-flywheel-and-backup")
-def carzbot_demand_flywheel_and_backup() -> dict[str, Any]:
-    demand = sync_demand_backlog()
-    digest = backup_oracle_configs_to_s3(demand)
-    print("=== FLYWHEEL & BACKUP DIGEST ===")
-    print(json.dumps(digest, indent=2, ensure_ascii=False))
-    return digest
+def carzbot_demand_flywheel_and_backup(trigger_kind: str = "scheduled") -> dict[str, Any]:
+    fid = str(getattr(flow_run, "id", "") or "")
+    run_id, t0 = start_agent_run("daily-flywheel-and-backup", "neon_search_telemetry", trigger_kind, fid)
+    try:
+        demand = sync_demand_backlog()
+        digest = backup_oracle_configs_to_s3(demand)
+        total_synced = demand["no_results_synced"] + demand["mismatches_synced"]
+        finish_agent_run(
+            run_id,
+            t0,
+            status="succeeded",
+            records_read=total_synced,
+            records_written=digest["files_backed_up"],
+            summary=digest,
+            source_updates=[("neon_search_telemetry", "succeeded", total_synced)],
+        )
+        print("=== FLYWHEEL & BACKUP DIGEST ===")
+        print(json.dumps(digest, indent=2, ensure_ascii=False))
+        return digest
+    except Exception as exc:
+        finish_agent_run(
+            run_id,
+            t0,
+            status="failed",
+            error_message=str(exc),
+            source_updates=[("neon_search_telemetry", "failed", 0)],
+        )
+        raise
 
 
 if __name__ == "__main__":
-    carzbot_demand_flywheel_and_backup()
+    carzbot_demand_flywheel_and_backup(trigger_kind="manual")
