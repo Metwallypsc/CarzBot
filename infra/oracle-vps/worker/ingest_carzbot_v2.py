@@ -255,6 +255,8 @@ EGYPT_BRAND_SCORE: dict[str, int] = {
     "opel": 91, "fiat": 89, "byd": 93, "changan": 91, "haval": 91,
     "baic": 88, "omoda": 88, "exeed": 86, "cupra": 86, "lexus": 85,
     "genesis": 84, "sinotruk": 90,
+    "bmw": 94, "mini": 88, "mercedes-benz": 95, "mercedes": 95,
+    "ford": 93, "mazda": 92, "subaru": 91, "dacia": 90,
 }
 
 BRAND_TO_FAMILY: dict[str, str] = {
@@ -274,6 +276,10 @@ BRAND_TO_FAMILY: dict[str, str] = {
     "honda": "honda", "acura": "honda",
     "chevrolet": "chevrolet", "daewoo": "chevrolet",
     "fiat": "fiat", "alfa romeo": "fiat",
+    "bmw": "bmw-mini", "mini": "bmw-mini",
+    "mercedes-benz": "mercedes", "mercedes": "mercedes",
+    "ford": "ford",
+    "mazda": "mazda-subaru", "subaru": "mazda-subaru",
 }
 
 KNOWN_AFTERMARKET_BRANDS: list[tuple[str, str, str, int]] = [
@@ -527,9 +533,9 @@ def download_s3_bronze() -> dict[str, Path]:
 def _family_region(slug: str) -> str:
     if slug in ("vgv", "chery-jetour", "geely", "mg-saic", "changan-gwm"):
         return "Chinese"
-    if slug in ("vag", "stellantis", "fiat"):
+    if slug in ("vag", "stellantis", "fiat", "bmw-mini", "mercedes"):
         return "European"
-    if slug == "chevrolet":
+    if slug in ("chevrolet", "ford"):
         return "American"
     return "Japanese_Korean"
 
@@ -731,6 +737,44 @@ def load_egypt_master_families(paths: dict[str, Path]) -> dict[str, Any]:
             )
         conn.commit()
 
+    # Also load ALL dynamic Egypt vehicles from Neon `carzbot_v2.egypt_vehicles` into the Gatekeeper
+    # so dynamically added families (BMW, Mercedes, Ford, Mazda, Subaru, EVs) automatically unlock S3 Bronze parts!
+    try:
+        with psycopg.connect(os.environ["DATABASE_URL"]) as dconn:
+            for b_en, m_en in dconn.execute(
+                "SELECT brand_en, model_en FROM carzbot_v2.egypt_vehicles WHERE active = TRUE AND sold_in_egypt = TRUE"
+            ).fetchall():
+                b_raw = (b_en or "").strip().lower()
+                b_n = "volkswagen" if b_raw == "vw" else ("citroen" if b_raw == "citroën" else b_raw)
+                cm = re.sub(
+                    r"^(?:BMW|MINI|Mercedes-Benz|Mercedes|Ford|Mazda|Subaru|Sinotruk|Volkswagen|VW|Skoda|SEAT|Audi|CUPRA|Hyundai|Kia|Genesis|Chery|Speranza|Jetour|OMODA|EXEED|Geely|Toyota|Lexus|Nissan|Renault|MG|VGV|Peugeot|Citroën|Citroen|Opel|BYD|Changan|Haval|BAIC|Mitsubishi|Suzuki|Honda|Acura|Chevrolet|Daewoo|Fiat|Alfa\s+Romeo)\s+",
+                    "",
+                    m_en or "",
+                    flags=re.I,
+                )
+                cm = re.sub(r"\([^)]*\)", "", cm).strip().lower()
+                tok = cm.split()[0] if cm else ""
+                if len(tok) >= 1 and b_n:
+                    egypt_model_tokens.add((b_n, tok))
+                    # Add Mercedes & BMW class/series numeric/alpha tokens for KYB catalog matching
+                    if b_n == "mercedes-benz":
+                        egypt_model_tokens.add(("mercedes", tok))
+                        if "c-class" in (m_en or "").lower():
+                            egypt_model_tokens.add(("mercedes-benz", "c-class"))
+                            egypt_model_tokens.add(("mercedes-benz", "c class"))
+                        if "e-class" in (m_en or "").lower():
+                            egypt_model_tokens.add(("mercedes-benz", "e-class"))
+                        if "a-class" in (m_en or "").lower():
+                            egypt_model_tokens.add(("mercedes-benz", "a-class"))
+                    if b_n == "bmw" and tok in ("3", "1", "5"):
+                        egypt_model_tokens.add(("bmw", f"{tok} series"))
+                        egypt_model_tokens.add(("bmw", f"{tok}-series"))
+                    if b_n == "mazda" and tok == "3":
+                        egypt_model_tokens.add(("mazda", "mazda 3"))
+                        egypt_model_tokens.add(("mazda", "3"))
+    except Exception:
+        pass
+
     stats = {
         "egypt_vehicles": len(vehicle_rows),
         "master_and_vgv_groups": len(part_group_rows),
@@ -751,13 +795,28 @@ def ingest_egypt_filtered_bronze_catalogs(paths: dict[str, Path], gatekeeper_lis
         if year_end is not None and year_end < 2002:
             return False, ""
         raw_b = (make_raw or "").strip().lower()
-        b = "volkswagen" if raw_b == "vw" else ("citroen" if raw_b in ("citroën", "citroen") else raw_b)
+        # Normalize official registry vendor prefixes (unlocks +3,200 VW/Kia/Dacia rows!)
+        if raw_b.startswith("vw") or "volkswagen" in raw_b:
+            b = "volkswagen"
+        elif raw_b.startswith("kia"):
+            b = "kia"
+        elif raw_b.startswith("dacia"):
+            b = "dacia"
+        elif raw_b in ("citroën", "citroen"):
+            b = "citroen"
+        elif raw_b.startswith("mercedes"):
+            b = "mercedes-benz"
+        else:
+            b = raw_b
         if b not in BRAND_TO_FAMILY:
             return False, ""
         m_low = (model_raw or "").strip().lower()
         for gb, gm in gatekeeper:
-            if gb == b and gm in m_low:
-                return True, BRAND_TO_FAMILY[b]
+            if gb == b:
+                if len(gm) >= 2 and gm in m_low:
+                    return True, BRAND_TO_FAMILY[b]
+                if len(gm) == 1 and re.search(rf"(?:^|\b){re.escape(gm)}(?:\b|\s|-)", m_low):
+                    return True, BRAND_TO_FAMILY[b]
         return False, ""
 
     ar_cache = _load_ar_cache(paths)

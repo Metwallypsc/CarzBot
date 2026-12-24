@@ -4,6 +4,7 @@ from flywheel_and_backup import carzbot_demand_flywheel_and_backup
 from inbox_harvester import carzbot_s3_inbox_ai_extractor
 from public_harvester import carzbot_public_egypt_harvester
 from egypt_web_harvester import carzbot_egypt_web_harvester
+from ai_enrichment_agent import carzbot_ai_enrichment_agent
 
 if __name__ == "__main__":
     dep1 = carzbot_bronze_to_silver_sync.from_source(
@@ -57,7 +58,18 @@ if __name__ == "__main__":
         name="egypt-web-harvester",
         work_pool_name="carzbot-default",
         cron="0 3 */2 * *",  # Every 2 days 03:00 UTC = 05:00 AM Cairo
-        description="Agent 5: Compliant ContactCars Egypt sitemap + NileMotors public forums + Egypt automotive RSS -> S3 Bronze & Bedrock pending review",
+        description="Agent 5: Compliant ContactCars Egypt sitemap + NileMotors 18-brand forums + 4 Egypt RSS feeds",
         tags=["carzbot", "egypt-web", "nilemotors", "contactcars"],
     )
-    print("Registered ALL 5 Prefect 3 deployments:", dep1, dep2, dep3, dep4, dep5)
+
+    dep6 = carzbot_ai_enrichment_agent.from_source(
+        source="/app",
+        entrypoint="ai_enrichment_agent.py:carzbot_ai_enrichment_agent",
+    ).deploy(
+        name="ai-enrichment-agent",
+        work_pool_name="carzbot-default",
+        cron="30 2 * * *",  # Daily 02:30 UTC = 04:30 AM Cairo
+        description="Agent 6: Autonomous Bedrock Arabic sweep + Cross-Brand Equivalence Linker + Demand Backlog Auto-Resolver",
+        tags=["carzbot", "ai", "enrichment", "graph"],
+    )
+    print("Registered ALL 6 Prefect 3 deployments:", dep1, dep2, dep3, dep4, dep5, dep6)

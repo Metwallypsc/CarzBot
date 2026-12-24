@@ -263,7 +263,8 @@ export type OracleAgentName =
   | 'daily-flywheel-and-backup'
   | 'inbox-ai-extractor'
   | 'weekly-public-harvester'
-  | 'egypt-web-harvester';
+  | 'egypt-web-harvester'
+  | 'ai-enrichment-agent';
 
 export async function bridgeTriggerAgent(agent: OracleAgentName): Promise<{
   ok: boolean;

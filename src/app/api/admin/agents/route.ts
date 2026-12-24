@@ -19,6 +19,7 @@ const postSchema = z.discriminatedUnion('action', [
       'inbox-ai-extractor',
       'weekly-public-harvester',
       'egypt-web-harvester',
+      'ai-enrichment-agent',
     ]),
   }),
   z.object({

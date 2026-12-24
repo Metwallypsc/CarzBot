@@ -270,5 +270,37 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_(2024)_hybrid_DSC_6076.jpg",
     "sha1": "e41429d8fc200e4fb5b4239cb5bf3aa021d74dc7"
+  },
+  "bmw-3-series": {
+    "src": "/cars/bmw-3-series.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2019_BMW_318d_SE_Automatic_2.0_Front.jpg",
+    "sha1": "70d4ba5cd692956deab1bae154f9f6f1ed3871c4"
+  },
+  "mercedes-c-class": {
+    "src": "/cars/mercedes-c-class.jpg",
+    "author": "Alexander Migl",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_W206_IMG_5796.jpg",
+    "sha1": "9755e89255368c5a94f3ec3c0ff03b8db4b8a5ea"
+  },
+  "ford-focus": {
+    "src": "/cars/ford-focus.jpg",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2018_Ford_Focus_Titanium_X_1.0.jpg",
+    "sha1": "596c449d0ceee166a4dcd493219c640745eee47c"
+  },
+  "mazda-3": {
+    "src": "/cars/mazda-3.jpg",
+    "author": "TTTNIS",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Mazda3_SKYACTIV-G.jpg",
+    "sha1": "f85f3d69cbf7c346412642104def69199067660d"
   }
 }

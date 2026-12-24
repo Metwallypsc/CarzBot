@@ -27,6 +27,7 @@ from agent_telemetry import finish_agent_run, start_agent_run
 VPIC_EGYPT_MAKES = [
     "Hyundai", "Kia", "Toyota", "Nissan", "Mitsubishi", "Suzuki",
     "Honda", "Chevrolet", "Fiat", "Volkswagen", "Audi", "Peugeot",
+    "BMW", "Mercedes-Benz", "Ford", "Mazda", "Subaru",
 ]
 
 # Egypt EV/PHEV models verified on Egyptian roads & official dealers (strict Egypt-only filter)

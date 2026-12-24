@@ -124,6 +124,65 @@ FAMILIES_SEED = [
      "الدليل الشامل لفيات وألفا روميو في مصر (تيبو 1.6 و1.4 · بونتو · لينيا · 500 · 500X · دوبلو · ألفا جولييتا وجوليا) مع البدائل الأوروبية الموثقة.",
      ["Fiat", "Alfa Romeo"], "fiat-tipo", "from-rose-700 to-red-900",
      "Tipo · Punto · Linea · 500 · 500X · Doblo · Giulietta · Giulia", 140),
+    ("bmw-mini", "BMW & MINI Egypt (Global Auto)", "عائلة BMW وميني مصر", "BMW Group / Global Auto Egypt",
+     "German CLAR / UKL", "منصة BMW الألمانية",
+     "BMW 3-Series, 1-Series, 5-Series, X1/X3/X5 & MINI Cooper with verified KYB & European suspension/service refs",
+     "سلسلة BMW (318i · 320i · 118i · 520i · X1 · X3 · X5) وميني كوبر ببدائل وقطع معتمدة في السوق المصري",
+     "Dynamic Neon carzbot_v2 family covering BMW and MINI models in Egypt with verified Tier-1 KYB suspension & cross-brand references.",
+     "عائلة ديناميكية لسيارات بي إم دبليو وميني في مصر (الفئة الثالثة والأولى والخامسة وX1 وX3 وX5 وميني كوبر) ببدائل موثّقة.",
+     ["BMW", "MINI"], "bmw-3-series", "from-sky-800 to-blue-950",
+     "318i · 320i · 118i · 520i · X1 · X3 · X5 · MINI Cooper", 150),
+    ("mercedes", "Mercedes-Benz Egypt", "عائلة مرسيدس بنز مصر", "Mercedes-Benz Egypt",
+     "German MFA / MRA", "منصة مرسيدس الألمانية",
+     "C180, C200, E200, A180, CLA 180, GLA 200 & GLC 200 with verified Egypt aftermarket references",
+     "مرسيدس بنز في مصر (C180 · C200 · E200 · A180 · CLA · GLA · GLC) ببدائل معتمدة ومواصفات موثّقة",
+     "Dynamic Neon carzbot_v2 family covering Mercedes-Benz passenger sedans and SUVs in Egypt.",
+     "عائلة ديناميكية لسيارات مرسيدس في مصر (C180 · C200 · E200 · A180 · CLA · GLA · GLC) ببدائل ألمانية ويابانية موثّقة.",
+     ["Mercedes-Benz"], "mercedes-c-class", "from-zinc-700 to-slate-900",
+     "C180 · C200 · E200 · A180 · CLA 180 · GLA 200 · GLC 200", 160),
+    ("ford", "Ford Egypt (Auto Jameel)", "عائلة فورد مصر (أوتو جميل)", "Ford Motor Company / Auto Jameel Egypt",
+     "Global C1 / C2", "منصة فورد العالمية",
+     "Ford Focus, Kuga, EcoSport, Fiesta & Fusion sharing Mazda/Volvo C1 suspension & service platforms",
+     "فورد فوكس وكوجا وإيكوسبورت وفييستا وفيوجن — بتشارك منصة C1 مع مازدا وفولفو في العفشة والبدائل",
+     "Dynamic Neon carzbot_v2 family covering Ford Egypt best-sellers with verified KYB & Mazda/Volvo platform cross-links.",
+     "عائلة ديناميكية لسيارات فورد في مصر (فوكس · كوجا · إيكوسبورت · فييستا · فيوجن) مع البدائل المشتركة المعتمدة.",
+     ["Ford"], "ford-focus", "from-blue-700 to-sky-900",
+     "Focus · Kuga · EcoSport · Fiesta · Fusion", 170),
+    ("mazda-subaru", "Mazda & Subaru Egypt", "عائلة مازدا وسوبارو مصر", "Ghabbour / Abou Ghaly Egypt",
+     "Japanese Skyactiv & Boxer", "منصات يابانية (مازدا وسوبارو)",
+     "Mazda 3, CX-3, CX-5 & Subaru XV, Impreza, Forester with verified Japanese KYB suspension & service parts",
+     "مازدا 3 وCX-3 وCX-5 وسوبارو XV وإمبريزا وفورستر ببدائل يابانية معتمدة في مصر",
+     "Dynamic Neon carzbot_v2 family covering Mazda and Subaru vehicles in Egypt with verified KYB & OEM references.",
+     "عائلة ديناميكية لمازدا وسوبارو في مصر (مازدا 3 · CX-3 · CX-5 · سوبارو XV · إمبريزا · فورستر).",
+     ["Mazda", "Subaru"], "mazda-3", "from-red-700 to-rose-950",
+     "Mazda 3 · CX-3 · CX-5 · Subaru XV · Impreza · Forester", 180),
+]
+
+DYNAMIC_VEHICLES_SEED = [
+    ("bmw-mini:bmw-3-series", "bmw-mini", "BMW", "بي إم دبليو", "BMW 3 Series (318i / 320i)", "بي إم دبليو الفئة الثالثة", "bmw-3-series", "E90/F30/G20", "2006–2026", 2006, 2026, ["N46", "N20", "B38", "B48"], "ice", 95, "/cars/bmw-3-series.jpg"),
+    ("bmw-mini:bmw-1-series", "bmw-mini", "BMW", "بي إم دبليو", "BMW 1 Series (118i)", "بي إم دبليو الفئة الأولى", "bmw-1-series", "F20/F40", "2012–2026", 2012, 2026, ["N13", "B38"], "ice", 91, "/cars/bmw-3-series.jpg"),
+    ("bmw-mini:bmw-5-series", "bmw-mini", "BMW", "بي إم دبليو", "BMW 5 Series (520i)", "بي إم دبليو الفئة الخامسة", "bmw-5-series", "F10/G30", "2011–2026", 2011, 2026, ["N20", "B48"], "ice", 92, "/cars/bmw-3-series.jpg"),
+    ("bmw-mini:bmw-x1", "bmw-mini", "BMW", "بي إم دبليو", "BMW X1", "بي إم دبليو X1", "bmw-x1", "E84/F48/U11", "2010–2026", 2010, 2026, ["B38", "B48"], "ice", 93, "/cars/bmw-3-series.jpg"),
+    ("bmw-mini:bmw-x3", "bmw-mini", "BMW", "بي إم دبليو", "BMW X3", "بي إم دبليو X3", "bmw-x3", "F25/G01", "2011–2026", 2011, 2026, ["N20", "B48"], "ice", 91, "/cars/bmw-3-series.jpg"),
+    ("bmw-mini:bmw-x5", "bmw-mini", "BMW", "بي إم دبليو", "BMW X5", "بي إم دبليو X5", "bmw-x5", "F15/G05", "2014–2026", 2014, 2026, ["N55", "B58"], "ice", 89, "/cars/bmw-3-series.jpg"),
+    ("bmw-mini:mini-cooper", "bmw-mini", "MINI", "ميني", "MINI Cooper", "ميني كوبر", "mini-cooper", "R56/F56", "2008–2026", 2008, 2026, ["N12", "B38"], "ice", 89, "/cars/bmw-3-series.jpg"),
+    ("mercedes:mercedes-c-class", "mercedes", "Mercedes-Benz", "مرسيدس", "Mercedes-Benz C-Class (C180 / C200)", "مرسيدس C180 / C200", "mercedes-c-class", "W204/W205/W206", "2008–2026", 2008, 2026, ["M271", "M274", "M254"], "ice", 96, "/cars/mercedes-c-class.jpg"),
+    ("mercedes:mercedes-e-class", "mercedes", "Mercedes-Benz", "مرسيدس", "Mercedes-Benz E-Class (E200)", "مرسيدس E200", "mercedes-e-class", "W212/W213/W214", "2010–2026", 2010, 2026, ["M274", "M264"], "ice", 94, "/cars/mercedes-c-class.jpg"),
+    ("mercedes:mercedes-a-class", "mercedes", "Mercedes-Benz", "مرسيدس", "Mercedes-Benz A-Class (A180)", "مرسيدس A180", "mercedes-a-class", "W176/W177", "2013–2026", 2013, 2026, ["M270", "M282"], "ice", 92, "/cars/mercedes-c-class.jpg"),
+    ("mercedes:mercedes-cla", "mercedes", "Mercedes-Benz", "مرسيدس", "Mercedes-Benz CLA (CLA 180)", "مرسيدس CLA 180", "mercedes-cla", "C117/C118", "2014–2026", 2014, 2026, ["M270", "M282"], "ice", 92, "/cars/mercedes-c-class.jpg"),
+    ("mercedes:mercedes-gla", "mercedes", "Mercedes-Benz", "مرسيدس", "Mercedes-Benz GLA (GLA 200)", "مرسيدس GLA 200", "mercedes-gla", "X156/H247", "2014–2026", 2014, 2026, ["M270", "M282"], "ice", 91, "/cars/mercedes-c-class.jpg"),
+    ("mercedes:mercedes-glc", "mercedes", "Mercedes-Benz", "مرسيدس", "Mercedes-Benz GLC (GLC 200)", "مرسيدس GLC 200", "mercedes-glc", "X253/X254", "2016–2026", 2016, 2026, ["M274", "M254"], "ice", 91, "/cars/mercedes-c-class.jpg"),
+    ("ford:ford-focus", "ford", "Ford", "فورد", "Ford Focus", "فورد فوكس", "ford-focus", "Mk2/Mk3/Mk4", "2006–2026", 2006, 2026, ["1.6 Ti-VCT", "1.5 EcoBoost"], "ice", 95, "/cars/ford-focus.jpg"),
+    ("ford:ford-kuga", "ford", "Ford", "فورد", "Ford Kuga", "فورد كوجا", "ford-kuga", "Mk2/Mk3", "2014–2026", 2014, 2026, ["1.5 EcoBoost"], "ice", 93, "/cars/ford-focus.jpg"),
+    ("ford:ford-ecosport", "ford", "Ford", "فورد", "Ford EcoSport", "فورد إيكوسبورت", "ford-ecosport", "Mk2", "2015–2024", 2015, 2024, ["1.0 EcoBoost", "1.5 Ti-VCT"], "ice", 90, "/cars/ford-focus.jpg"),
+    ("ford:ford-fiesta", "ford", "Ford", "فورد", "Ford Fiesta", "فورد فييستا", "ford-fiesta", "Mk6/Mk7", "2010–2022", 2010, 2022, ["1.4", "1.5", "1.0 EcoBoost"], "ice", 90, "/cars/ford-focus.jpg"),
+    ("ford:ford-fusion", "ford", "Ford", "فورد", "Ford Fusion", "فورد فيوجن", "ford-fusion", "CD391", "2014–2021", 2014, 2021, ["1.5 EcoBoost", "2.0"], "ice", 90, "/cars/ford-focus.jpg"),
+    ("mazda-subaru:mazda-3", "mazda-subaru", "Mazda", "مازدا", "Mazda 3", "مازدا 3", "mazda-3", "BK/BL/BM/BP", "2006–2026", 2006, 2026, ["Z6 1.6", "Skyactiv-G 1.5"], "ice", 95, "/cars/mazda-3.jpg"),
+    ("mazda-subaru:mazda-cx-3", "mazda-subaru", "Mazda", "مازدا", "Mazda CX-3", "مازدا CX-3", "mazda-cx-3", "DK", "2016–2025", 2016, 2025, ["Skyactiv-G 1.5"], "ice", 90, "/cars/mazda-3.jpg"),
+    ("mazda-subaru:mazda-cx-5", "mazda-subaru", "Mazda", "مازدا", "Mazda CX-5", "مازدا CX-5", "mazda-cx-5", "KE/KF", "2014–2026", 2014, 2026, ["Skyactiv-G 2.0"], "ice", 90, "/cars/mazda-3.jpg"),
+    ("mazda-subaru:subaru-xv", "mazda-subaru", "Subaru", "سوبارو", "Subaru XV (Crosstrek)", "سوبارو XV", "subaru-xv", "GP/GT", "2012–2026", 2012, 2026, ["FB16 1.6", "FB20 2.0"], "ice", 94, "/cars/mazda-3.jpg"),
+    ("mazda-subaru:subaru-impreza", "mazda-subaru", "Subaru", "سوبارو", "Subaru Impreza", "سوبارو إمبريزا", "subaru-impreza", "GH/GJ/GK", "2008–2024", 2008, 2024, ["EL15", "FB16"], "ice", 92, "/cars/mazda-3.jpg"),
+    ("mazda-subaru:subaru-forester", "mazda-subaru", "Subaru", "سوبارو", "Subaru Forester", "سوبارو فورستر", "subaru-forester", "SH/SJ/SK", "2010–2026", 2010, 2026, ["FB20 2.0"], "ice", 89, "/cars/mazda-3.jpg"),
 ]
 
 BRAND_ALIASES = {
@@ -162,6 +221,12 @@ BRAND_ALIASES = {
     "changan": ("changan-gwm", ["شانجان"]),
     "haval": ("changan-gwm", ["هافال"]),
     "baic": ("changan-gwm", ["بايك"]),
+    "bmw": ("bmw-mini", ["بي ام دبليو", "بي إم دبليو", "بي ام", "BMW"]),
+    "mini": ("bmw-mini", ["ميني", "ميني كوبر"]),
+    "mercedes-benz": ("mercedes", ["مرسيدس", "مرسيدس بنز", "بنز"]),
+    "ford": ("ford", ["فورد"]),
+    "mazda": ("mazda-subaru", ["مازدا"]),
+    "subaru": ("mazda-subaru", ["سوبارو"]),
 }
 
 MODEL_ALIASES = [
@@ -254,6 +319,23 @@ MODEL_ALIASES = [
     ("linea", "fiat", ["لينيا"]),
     ("500x", "fiat", ["500X", "فيات 500X"]),
     ("doblo", "fiat", ["دوبلو"]),
+    ("3 series", "bmw-mini", ["الفئة الثالثة", "318i", "320i", "بي ام 320", "بي ام 318"]),
+    ("1 series", "bmw-mini", ["الفئة الأولى", "118i"]),
+    ("5 series", "bmw-mini", ["الفئة الخامسة", "520i"]),
+    ("x1", "bmw-mini", ["اكس 1", "X1"]),
+    ("x3", "bmw-mini", ["اكس 3", "X3"]),
+    ("c-class", "mercedes", ["سي 180", "سي 200", "C180", "C200"]),
+    ("e-class", "mercedes", ["اي 200", "E200"]),
+    ("a-class", "mercedes", ["ايه 180", "A180"]),
+    ("cla", "mercedes", ["CLA", "سي ال ايه"]),
+    ("focus", "ford", ["فوكس", "فورد فوكس"]),
+    ("kuga", "ford", ["كوجا", "فورد كوجا"]),
+    ("ecosport", "ford", ["ايكوسبورت"]),
+    ("fiesta", "ford", ["فييستا"]),
+    ("mazda 3", "mazda-subaru", ["مازدا 3", "مازدا ٣"]),
+    ("cx-3", "mazda-subaru", ["سي اكس 3", "CX3"]),
+    ("xv", "mazda-subaru", ["اكس في", "سوبارو XV"]),
+    ("impreza", "mazda-subaru", ["امبريزا", "إمبريزا"]),
 ]
 
 SYNONYM_GROUPS = {
@@ -594,9 +676,12 @@ DATA_SOURCES_SEED = [
     ("public_nilemotors_forums", "NileMotors Public Egyptian Car-Owner Forums", "egypt-web-harvester", "public_api",
      "https://www.nilemotors.net/Nile/", "0 3 */2 * *", "community_unverified",
      "Polite Arabic automotive thread crawler (robots.txt open, anti-spam + PII scrub + Bedrock Nova Lite -> pending human review)."),
-    ("public_egypt_rss", "Egypt Automotive & NileMotors Launch RSS Feeds", "egypt-web-harvester", "public_api",
-     "https://egyptautomotive.com/feed/ + https://nilemotors.com/feed/", "0 3 */2 * *", "community_unverified",
-     "Official Egyptian automotive news RSS feeds tracking newly launched & locally assembled cars in Egypt."),
+    ("public_egypt_rss", "Egypt Automotive, Alam El Syarat, ArabGT & NileMotors RSS", "egypt-web-harvester", "public_api",
+     "https://egyptautomotive.com/feed/ + alamelsyarat.net/feed/ + arabgt.com/feed/", "0 3 */2 * *", "community_unverified",
+     "4 official Egyptian & Arabic automotive news RSS feeds tracking newly launched & locally assembled cars in Egypt."),
+    ("silver_ai_enrichment", "Autonomous AI Arabic Enricher, Cross-Brand Graph & Backlog Resolver", "ai-enrichment-agent", "s3_bronze",
+     "neon://carzbot_v2 + s3://carzbot-bronze-lake-481595299805/silver/", "30 2 * * *", "shared_oe_cross_ref",
+     "Daily 04:30 AM Cairo AI agent: fills any missing Egyptian Arabic titles via Bedrock, links exact cross-brand MPNs, and auto-resolves covered demand_backlog entries."),
 ]
 
 
@@ -615,6 +700,22 @@ def seed() -> dict:
                     ON CONFLICT (slug) DO NOTHING
                     """,
                     row,
+                )
+
+            for vrow in DYNAMIC_VEHICLES_SEED:
+                cur.execute(
+                    """
+                    INSERT INTO carzbot_v2.egypt_vehicles
+                      (id, family_slug, brand_en, brand_ar, model_en, model_ar, model_slug,
+                       generation_code, years_label, year_from, year_to, engine_codes,
+                       powertrain, egypt_popularity, photo_url, active, sold_in_egypt, updated_at)
+                    VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s, TRUE, TRUE, now())
+                    ON CONFLICT (id) DO UPDATE SET
+                      photo_url = EXCLUDED.photo_url,
+                      egypt_popularity = GREATEST(carzbot_v2.egypt_vehicles.egypt_popularity, EXCLUDED.egypt_popularity),
+                      updated_at = now()
+                    """,
+                    vrow,
                 )
 
             alias_rows = []

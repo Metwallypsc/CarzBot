@@ -145,6 +145,7 @@ ALLOWED_AGENT_DEPLOYMENTS: dict[str, str] = {
     "inbox-ai-extractor": "carzbot-s3-inbox-ai-extractor/inbox-ai-extractor",
     "weekly-public-harvester": "carzbot-public-egypt-harvester/weekly-public-harvester",
     "egypt-web-harvester": "carzbot-egypt-web-harvester/egypt-web-harvester",
+    "ai-enrichment-agent": "carzbot-ai-enrichment-agent/ai-enrichment-agent",
 }
 
 

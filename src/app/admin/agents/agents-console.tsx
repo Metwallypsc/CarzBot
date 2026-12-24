@@ -94,9 +94,15 @@ const ORACLE_AGENTS = [
   },
   {
     id: 'egypt-web-harvester',
-    title: 'وكيل 5: جامع المنتديات والمواقع المصرية (NileMotors + ContactCars + RSS)',
+    title: 'وكيل 5: جامع المنتديات والمواقع المصرية (NileMotors + ContactCars + 4 RSS)',
     schedule: 'كل يومين 5:00 ص القاهرة (0 3 */2 * *)',
-    desc: 'يجمع الموديلات الجديدة في مصر من ContactCars وموضوعات الصيانة وقطع الغيار العامة من منتدى نايل موتورز وأخبار السوق المصري (مع حظر السبام وحذف الأرقام الشخصية وإرسال البدائل عبر Bedrock للمراجعة).',
+    desc: 'يجمع الموديلات الجديدة في مصر من ContactCars وموضوعات الصيانة وقطع الغيار والأعطال من 18+ قسم بمنتدى نايل موتورز و4 نشرات سيارات مصرية (عالم السيارات · EgyptAutomotive · ArabGT · NileMotors).',
+  },
+  {
+    id: 'ai-enrichment-agent',
+    title: 'وكيل 6: الذكاء الاصطناعي للترجمة والربط التبادلي وإغلاق النواقص',
+    schedule: 'يومياً 4:30 ص القاهرة (30 2 * * *)',
+    desc: 'يملأ أي قطعة ناقصها ترجمة مصرية عبر Bedrock ويخزنها للأبد في S3، يكتشف التوافقات التبادلية المشتركة عبر العائلات الـ 18 تلقائياً، ويغلق النواقص التي تمت تغطيتها.',
   },
 ] as const;
 
@@ -218,6 +224,19 @@ export function AgentsConsole() {
     } finally {
       setBusyAgent(null);
     }
+  }
+
+  async function handleFileSelect(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (file.size > 400_000) {
+      setToast({ kind: 'err', text: 'حجم الملف كبير جداً — يفضل ملف حتى 400KB (أو قسم الشات لجزأين).' });
+      return;
+    }
+    const text = await file.text();
+    setInboxFile(file.name);
+    setInboxContent(text.slice(0, 78_000));
+    setToast({ kind: 'ok', text: `تم تحميل الملف (${file.name}) جاهز للرفع والاستخراج الذكي!` });
   }
 
   async function handleInboxUpload(e: React.FormEvent) {
@@ -352,7 +371,7 @@ export function AgentsConsole() {
       <div className="space-y-3">
         <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900">
           <Bot className="h-5 w-5 text-teal-700" />
-          وكلاء البيانات النشطين على خادم Oracle VPS (5 وكلاء — Prefect 3)
+          وكلاء البيانات النشطين على خادم Oracle VPS (6 وكلاء — Prefect 3)
         </h2>
         <div className="grid gap-3 md:grid-cols-2">
           {ORACLE_AGENTS.map((ag) => (
@@ -399,7 +418,12 @@ export function AgentsConsole() {
             placeholder="اسم الملف (مثال: jetour-group.txt أو supplier.csv)"
             className="rounded-xl border px-3 py-2 text-xs"
           />
-          <div className="md:col-span-2 flex justify-end">
+          <label className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-teal-400 bg-teal-50/50 px-3 py-2 text-xs font-bold text-teal-900 hover:bg-teal-50">
+            <Upload className="h-3.5 w-3.5" />
+            <span>اختار ملف واتساب (.txt) أو شيت (.csv) من جهازك</span>
+            <input type="file" accept=".txt,.csv,.json,.md" onChange={handleFileSelect} className="hidden" />
+          </label>
+          <div className="flex justify-end">
             <button
               type="submit"
               disabled={uploadingInbox || inboxContent.trim().length < 12}
@@ -414,9 +438,14 @@ export function AgentsConsole() {
           rows={4}
           value={inboxContent}
           onChange={(e) => setInboxContent(e.target.value)}
-          placeholder="مثال: بوجيهات جيتور X70 Plus بتركب عليها NGK LZKR6B-10E أو تيل فرامل أمامي MG5 نفس تيل..."
+          placeholder="مثال: بوجيهات جيتور X70 Plus بتركب عليها NGK LZKR6B-10E أو الصق منشور جروب فيسبوك / واتساب هنا..."
           className="w-full rounded-xl border p-3 text-xs"
         />
+        <div className="rounded-xl border border-sky-200 bg-sky-50/70 p-3 text-xs text-sky-950">
+          <strong>قناة جروبات فيسبوك/واتساب الرسمية عبر Telegram Bot (جاهزة على Oracle):</strong>{' '}
+          أنشئ بوت مجاني عبر <code>@BotFather</code> واضبط Webhook على{' '}
+          <code dir="ltr">https://207-211-186-51.sslip.io/internal/telegram-webhook</code> ليحوّل أي ميكانيكي أو أدمن جروب رسائل البدائل مباشرةً إلى الذكاء الاصطناعي للمراجعة بأمان وبدون حظر.
+        </div>
       </form>
 
       {/* Zero-Code Dynamic Database Creator */}

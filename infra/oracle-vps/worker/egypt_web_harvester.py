@@ -55,8 +55,9 @@ SAFETY_CATEGORIES = {
 }
 
 NILEMOTORS_TARGET_BRANDS = [
-    "هيونداي", "كيا", "تويوتا", "نيسان", "رينو", "شيري", "جيلي", "شانجان",
+    "هيونداي", "كيا", "تويوتا", "نيسان", "رينو", "شيري", "اسبرانزا", "جيلي", "شانجان",
     "شيفروليه", "فيات", "بيجو", "أوبل", "سكودا", "فولكس", "هوندا", "ميتسوبيشي", "سوزوكي",
+    "مرسيدس", "فورد", "مازدا", "سوبارو", "ورشة", "بطاريات",
 ]
 
 KNOWN_EGYPT_BRAND_SLUGS = {
@@ -152,7 +153,7 @@ def harvest_contactcars_egypt() -> dict[str, Any]:
             for model in models:
                 m_tok = model.lower().split()[0]
                 already = any(eb == b_low and m_tok in em for eb, em in existing_pairs)
-                if not already and gaps_added < 15:
+                if not already and gaps_added < 30:
                     label = f"[ContactCars Egypt] {brand} {model}"
                     conn.execute(
                         """
@@ -178,7 +179,7 @@ def harvest_contactcars_egypt() -> dict[str, Any]:
 
 
 @task(name="harvest-nilemotors-egypt-forums", retries=1)
-def harvest_nilemotors_forums(max_subforums: int = 6, max_threads_total: int = 10) -> dict[str, Any]:
+def harvest_nilemotors_forums(max_subforums: int = 16, max_threads_total: int = 24) -> dict[str, Any]:
     logger = get_run_logger()
     bucket = os.environ["S3_BRONZE_BUCKET"]
     region = os.environ.get("AWS_REGION", "us-east-1")
@@ -211,7 +212,7 @@ def harvest_nilemotors_forums(max_subforums: int = 6, max_threads_total: int = 1
         candidate_threads: list[tuple[str, str, str]] = []
         seen_t = set()
         for brand_lbl, sf_url in subforum_urls:
-            time.sleep(1.0)
+            time.sleep(0.8)
             try:
                 sf_resp = client.get(sf_url)
                 if sf_resp.status_code != 200:
@@ -223,6 +224,7 @@ def harvest_nilemotors_forums(max_subforums: int = 6, max_threads_total: int = 1
                 r'href="(https://www\.nilemotors\.net/Nile/forum/[^"]+/\d+-[^"#?]+)"[^>]*>([^<]{8,140})</a>',
                 sf_resp.text,
             )
+            per_brand = 0
             for t_url, t_title in t_links:
                 title = html.unescape(t_title).strip()
                 if t_url in seen_t:
@@ -233,13 +235,14 @@ def harvest_nilemotors_forums(max_subforums: int = 6, max_threads_total: int = 1
                     continue
                 seen_t.add(t_url)
                 candidate_threads.append((brand_lbl, title, t_url))
-                if len(candidate_threads) >= max_threads_total:
+                per_brand += 1
+                if per_brand >= 2 or len(candidate_threads) >= max_threads_total:
                     break
             if len(candidate_threads) >= max_threads_total:
                 break
 
         for brand_lbl, title, t_url in candidate_threads:
-            time.sleep(1.1)
+            time.sleep(0.85)
             try:
                 tr = client.get(t_url)
                 if tr.status_code != 200:
@@ -282,13 +285,15 @@ def harvest_nilemotors_forums(max_subforums: int = 6, max_threads_total: int = 1
                 continue
 
             prompt = (
-                "You are an Egyptian automotive spare-parts data curator.\n"
+                "You are an Egyptian automotive spare-parts & workshop fault curator.\n"
                 "Read this public NileMotors Egyptian car-owner forum thread (already PII-scrubbed).\n"
-                "ONLY set is_part_replacement=true if the thread mentions a concrete spare part, aftermarket brand, "
-                "OEM/part number, or cross-car replacement tip useful for Egyptian drivers.\n"
+                "Classify as EITHER:\n"
+                "- extraction_kind='part_replacement' if it mentions a concrete spare part, oil spec, aftermarket brand, OEM number, or cross-car replacement;\n"
+                "- extraction_kind='diagnostic_symptom' if it describes a clear Egyptian car symptom and its real mechanical root cause;\n"
+                "- extraction_kind='ignore' if it is just general chat or vague questions with no useful technical info.\n"
                 "NEVER invent part numbers not present in the text.\n"
                 "Return ONLY compact valid JSON with keys:\n"
-                "{is_part_replacement (bool), target_vehicle, part_category, replacement_brand, replacement_model, "
+                "{extraction_kind, is_part_replacement (bool), target_vehicle, part_category, replacement_brand, replacement_model, "
                 "part_number, safety_sensitive (bool), confidence (0.0-1.0), summary_ar, needs_mechanic_check (bool)}.\n"
                 f"THREAD: {sn}"
             )
@@ -296,7 +301,7 @@ def harvest_nilemotors_forums(max_subforums: int = 6, max_threads_total: int = 1
                 out = bedrock.converse(
                     modelId=model_id,
                     messages=[{"role": "user", "content": [{"text": prompt}]}],
-                    inferenceConfig={"maxTokens": 300, "temperature": 0.0},
+                    inferenceConfig={"maxTokens": 320, "temperature": 0.0},
                 )
                 raw_out = out["output"]["message"]["content"][0]["text"].strip()
                 m = re.search(r"\{.*\}", raw_out, re.S)
@@ -305,7 +310,8 @@ def harvest_nilemotors_forums(max_subforums: int = 6, max_threads_total: int = 1
                 logger.warning("Bedrock extraction skipped for NileMotors thread: %s", exc)
                 continue
 
-            if not isinstance(extracted, dict) or not extracted.get("is_part_replacement"):
+            kind = str(extracted.get("extraction_kind") or "")
+            if not isinstance(extracted, dict) or (kind == "ignore") or (not extracted.get("is_part_replacement") and kind != "diagnostic_symptom"):
                 skipped += 1
                 continue
 
@@ -316,6 +322,7 @@ def harvest_nilemotors_forums(max_subforums: int = 6, max_threads_total: int = 1
             cat = str(extracted.get("part_category") or "")
             safety = bool(extracted.get("safety_sensitive")) or (cat in SAFETY_CATEGORIES)
             extracted["source_url"] = th["url"]
+            src_name = "nilemotors_symptom" if kind == "diagnostic_symptom" else "nilemotors_egypt_forum"
 
             conn.execute(
                 """
@@ -326,7 +333,7 @@ def harvest_nilemotors_forums(max_subforums: int = 6, max_threads_total: int = 1
                 ON CONFLICT (raw_text_hash) DO NOTHING
                 """,
                 (
-                    "nilemotors_egypt_forum",
+                    src_name,
                     th["brand_forum"][:80],
                     h,
                     sn[:1000],
@@ -360,6 +367,8 @@ def harvest_egypt_rss() -> dict[str, Any]:
     feeds = [
         ("egyptautomotive", "https://egyptautomotive.com/feed/"),
         ("nilemotors_news", "https://nilemotors.com/feed/"),
+        ("alamelsyarat", "https://alamelsyarat.net/feed/"),
+        ("arabgt", "https://arabgt.com/feed/"),
     ]
     items: list[dict[str, str]] = []
     with httpx.Client(timeout=15, follow_redirects=True, headers={"User-Agent": USER_AGENT}) as client:
