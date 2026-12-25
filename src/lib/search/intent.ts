@@ -155,11 +155,12 @@ export function canonicalBrand(value:string){const t=norm(value);return knownBra
 // stores only the model. Strip the matching make only at a word boundary.
 export function modelForMake(brand:string, raw:string){
  const make=canonicalBrand(brand);
- const model=norm(raw);
+ const rawClean=/^fiesta \(mx\)$/i.test(raw.trim())?raw:raw.replace(/\s*\([^)]*\)\s*$/u,'');
+ const model=norm(rawClean);
  const prefix=[make,...(brands[make]??[])].map(norm)
    .filter(label=>label && model.startsWith(label+' '))
    .sort((a,b)=>b.length-a.length)[0];
- const value=prefix?model.slice(prefix.length+1):raw;
+ const value=prefix?model.slice(prefix.length+1):rawClean;
  if(make==='MG'&&/^[3456]$/.test(value))return 'mg '+value;
  return canonicalModel(value);
 }

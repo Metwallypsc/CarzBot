@@ -296,7 +296,11 @@ export async function searchTypesenseV2(
           .toLowerCase()
           .replace(/[-/]+/g, ' ');
         if (needle.length >= 2 && !vehText.includes(needle)) continue;
-        if (needle.length === 1 && brandNeedle && !vehText.includes(brandNeedle.split(/\s+/)[0] ?? '')) continue;
+        if (needle.length === 1) {
+          const bTok = brandNeedle.split(/\s+/)[0] ?? '';
+          const hasExactToken = new RegExp(`(?:^|[^a-z0-9])${needle}(?:[^a-z0-9]|$)`).test(vehText);
+          if ((bTok && !vehText.includes(bTok)) || !hasExactToken) continue;
+        }
         if (intent.year && doc.top_donors_json) {
           try {
             const parsedDonors = JSON.parse(doc.top_donors_json) as Array<{ brand?: string; model?: string; years?: string }>;
