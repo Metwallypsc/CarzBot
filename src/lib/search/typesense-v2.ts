@@ -322,8 +322,11 @@ export async function searchTypesenseV2(
 
 /**
  * Resilient Single-Source-of-Truth `carzbot_v2` Search:
- * - Tries Typesense first ONLY when configured & single-category, always filtering through live Neon `active = TRUE` + `curated_overrides`.
- * - Automatically falls back to direct Neon Postgres SQL (`searchNeonV2`) if Typesense is unset, unreachable, times out, returns 0 hits, or for multi-category 2-part queries.
+ * - For structured vehicle queries (`intent.brand && intent.model`), ALWAYS runs direct Neon Postgres SQL
+ *   (`searchNeonV2`) as primary so generation isolation, position (front/rear), engine code, exact year bounds,
+ *   active quarantine, and `curated_overrides` behave 100% identically whether Typesense is ON or OFF.
+ * - Uses Typesense acceleration ONLY for exact-number lookups when configured (still filtered by live Neon
+ *   `active = TRUE` + `curated_overrides`, with automatic `searchNeonV2` fallback).
  */
 export async function searchV2Unified(
   intent: Intent,
@@ -334,8 +337,12 @@ export async function searchV2Unified(
   if (intent.mode === 'unknown' || intent.unresolvedVehicle || intent.chooseFilter) {
     return [];
   }
-  const hasMultiCats = Boolean(categoriesOverride && categoriesOverride.length > 1);
-  if (!hasMultiCats && tsConfig()) {
+  // Structured vehicle queries ALWAYS go through Neon SQL primary for exact generation/year/position fidelity
+  if (intent.brand && intent.model) {
+    return searchNeonV2(intent, categoriesOverride, maxResults);
+  }
+  // Exact-number lookups can use Typesense fast path (filtered by live active IDs + overrides) with Neon fallback
+  if (intent.exactNumber && tsConfig()) {
     const tsHits = await searchTypesenseV2(intent, rawQuery, new Set(), maxResults);
     if (tsHits.length > 0) return tsHits;
   }

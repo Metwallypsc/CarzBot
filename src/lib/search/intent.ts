@@ -265,14 +265,39 @@ export function parseIntent(raw:string,vehicles:VehicleName[],extraAliases?:Extr
  const original=queryText(power?normalizeArabic(query).replace(power[0],' '):query)
    .replace(/(^| )(lancer|لانسر) (?:shark|شارك|x|اكس|10)(?= |$)/gu,'$1$2 cy');
  // Dodge also sold a Lancer. Only a Mitsubishi-specific generation or Egyptian Lancer nickname resolves the bare name.
- const lancerCY=/(?:^| )(?:lancer|لانسر) cy(?= |$)/u.test(original);
- const lancerEgyptNickname=/(?:^| )(?:كريستاله|كريستالة|بومه|بومة)(?= |$)/u.test(original);
+ const lancerCY=/(?:^| )(?:lancer|لانسر) cy(?= |$)/u.test(original)||/(?:^| )شارك(?= |$)/u.test(original);
+ const lancerCS=/(?:^| )(?:بومه|بومة|puma)(?= |$)/u.test(original)||/(?:^| )(?:lancer|لانسر) cs(?= |$)/u.test(original);
+ const lancerCK=/(?:^| )(?:كريستاله|كريستالة)(?= |$)/u.test(original)||/(?:^| )(?:lancer|لانسر) ck(?= |$)/u.test(original);
+ const lancerEgyptNickname=lancerCS||lancerCK;
  // The catalogued engine can disambiguate a make without inventing a generation.
  const mitsubishiLancer=lancerCY||lancerEgyptNickname||(/(?:^| )(?:lancer|لانسر)(?= |$)/u.test(original)&&
    vehicles.some(v=>v.brand==='Mitsubishi'&&norm(v.model)==='lancer'&&v.engines?.some(code=>code.length>=4&&has(original,norm(code)))));
  const elantraHD=/(?:^| )(?:elantra|النترا) hd(?= |$)/u.test(original);
- const generation=lancerCY?'cy':elantraHD?'hd':original.match(/\b(?:e210|e18|e14|e15|md|ad|5n|ad1|ax1|bd)\b/i)?.[0]??null;
- const text=generation?original.split(' ').filter(word=>word!==generation).join(' '):original;
+ const elantraCN7=/(?:^| )(?:elantra|النترا) cn7(?= |$)/u.test(original);
+ const octaviaA4=/(?:^| )(?:octavia|اوكتافيا) (?:a4|1u)(?= |$)/u.test(original);
+ const octaviaA5=/(?:^| )(?:فانتازيا|fantasia)(?= |$)/u.test(original)||/(?:^| )(?:octavia|اوكتافيا) (?:a5|ii|1z)(?= |$)/u.test(original);
+ const octaviaA7=/(?:^| )(?:octavia|اوكتافيا) (?:a7|ايه 7|iii|5e)(?= |$)/u.test(original);
+ const octaviaA8=/(?:^| )(?:octavia|اوكتافيا) (?:a8|iv|nx)(?= |$)/u.test(original);
+ const accentRBMatch=original.match(/(?:^| )(?:accent|اكسنت) (rb|ار بي|اربي|iv)(?= |$)/iu);
+ const accentHCMatch=original.match(/(?:^| )(?:accent|اكسنت) (hc|hci|اتش سي اي|v)(?= |$)/iu);
+ const accentMCMatch=original.match(/(?:^| )(?:accent|اكسنت) (mc|iii)(?= |$)/iu);
+ const accentLCMatch=original.match(/(?:^| )(?:accent|اكسنت) (lc|ii)(?= |$)/iu);
+ const sportageGen=original.match(/(?:^| )(?:sportage|سبورتاج|سبورتيج) (km|sl|ql|nq5)(?= |$)/iu)?.[1]?.toLowerCase()??null;
+ const tucsonGen=original.match(/(?:^| )(?:tucson|توسان) (jm|lm|tl|nx4)(?= |$)/iu)?.[1]?.toLowerCase()??null;
+ const ceratoGenRaw=original.match(/(?:^| )(?:cerato|سيراتو) (ld|td|yd|k3|bd)(?= |$)/iu)?.[1]?.toLowerCase()??null;
+ const ceratoGen=/(?:^| )(?:grand cerato|جراند سيراتو)(?= |$)/u.test(original)?'bd':ceratoGenRaw;
+ const corollaGen=original.match(/(?:^| )(?:corolla|كورولا) (e120|e140|e150|e170|e180|e210)(?= |$)/iu)?.[1]?.toLowerCase()??null;
+ const strippedGen=lancerCY&&/(?:^| )cy(?= |$)/u.test(original)?'cy':elantraHD?'hd':original.match(/\b(?:e210|e18|e14|e15|md|ad|5n|ad1|ax1|bd)\b/i)?.[0]??null;
+ const generation=lancerCY?'cy':lancerCS?'cs':lancerCK?'ck':octaviaA4?'a4':octaviaA5?'a5':octaviaA7?'a7':octaviaA8?'a8':elantraCN7?'cn7':accentRBMatch?'rb':accentHCMatch?'hc':accentMCMatch?'mc':accentLCMatch?'lc':sportageGen??tucsonGen??ceratoGen??corollaGen??strippedGen;
+ const genResidualTokens=[
+   octaviaA4?'a4':null,octaviaA4?'1u':null,octaviaA5?'a5':null,octaviaA5?'ii':null,octaviaA5?'1z':null,
+   octaviaA7?'a7':null,octaviaA7?'ايه 7':null,octaviaA7?'iii':null,octaviaA7?'5e':null,
+   octaviaA8?'a8':null,octaviaA8?'iv':null,octaviaA8?'nx':null,
+   elantraCN7?'cn7':null,accentRBMatch?.[1],accentHCMatch?.[1],accentMCMatch?.[1],accentLCMatch?.[1],
+   sportageGen,tucsonGen,ceratoGenRaw,corollaGen,lancerCS?'cs':null,lancerCK?'ck':null,
+ ].filter((t):t is string=>!!t).map(norm);
+ // Only strip standalone generation codes (cy/hd/e210/md/ad...) so phrase aliases like "octavia a7" or "اوكتافيا فانتازيا" remain intact for model matching.
+ const text=strippedGen?original.split(' ').filter(word=>word!==strippedGen).join(' '):original;
  const brandHints=Object.entries(brands).flatMap(([key,v])=>[key,...v].map(a=>({key,phrase:norm(a)})));
  if(extraAliases?.brandAliases){
    for(const [bKey,bList] of Object.entries(extraAliases.brandAliases)){
@@ -329,7 +354,7 @@ export function parseIntent(raw:string,vehicles:VehicleName[],extraAliases?:Extr
  const model=!ambiguous&&!unclearG2?winner?.key??null:null;
  // Reject unrecognized residual terms rather than returning unrelated parts or a full vehicle list.
  let residual=` ${text} `;
- for(const p of [...positions.map(x=>x.phrase),sides[0]?.phrase,cat?.phrase,cat2?.phrase,brandMatch?.phrase,...matches.map(x=>x.phrase),...years,engineCode?norm(engineCode):null].filter((p):p is string=>!!p).sort((a,b)=>b.length-a.length)){residual=residual.replace(` ${p} `,' ');}
+ for(const p of [...positions.map(x=>x.phrase),sides[0]?.phrase,cat?.phrase,cat2?.phrase,brandMatch?.phrase,...matches.map(x=>x.phrase),...genResidualTokens,...years,engineCode?norm(engineCode):null].filter((p):p is string=>!!p).sort((a,b)=>b.length-a.length)){residual=residual.replace(` ${p} `,' ');}
  const filler=new Set('جوز فردة فرده فردتين ايريديوم إيريديوم بلاتينيوم كوري خليجي اوروبي أوروبي صيني ياباني الماني ألماني اصلي أصلي استيراد جديد جديدة جديده امامي خلفي يمين شمال بكام سعر اسعار تغيير اغير تبديل ابدل لسيارتي لعربيتي فيش فيشة طقم all replacements replace numbers compatible list كل جميع الغيار القطع البدائل غيارات هو هي فيه ده دي اية تانيه كده برضو from a an مناسب المناسب ينفعوا بيشتغل بتشتغل تشتغل بيمشي يمشي بيستخدم بتستخدم يستخدم موديلات تانيين برضه زيه زي نفسها عربيتي عاوزين اوي للسياره للموديل اجيب نوع انواع بتاعتي best my uses using used by another will work works are there any is listed number numbers part crossref قطع غيار قطعه قطع الغيار عربيه العربيه سياره السياره موديل الموديل سنه انتاج صنع رقم ممكن ينفع بتوع يركب للسياره للسيارة بتاعها ليه اللي عندكم عندك اشتري عايزه عاوزه محتاجه مشترك مشتركه مشتركين بديل بدايل بدائل البديل البدائل لها ليها بتاع بتاعه بتاعت بتاعتها ممكن اعرف عايز عاوز محتاج فين الاقي ابحث عن اريد ايه هل من فضلك لو سمحت معايا عندي ل لل في و او اوه مع ال parts spare for model year car vehicle related common shared alternative alternatives replacement please find i need want looking for engine code oem oe mpn original what which fits fit cars vehicles the as else go goes too same compatible with other interchangeable matches match cross reference is does can i use also share shares do between and to on بديله نفس بيركب تركب بتركب علي تاني تانيه كمان اي عربيات بتناسب يركبوا كده انهو ممكنه العربيات يناسب تنفع بين مشابهه متوافق متوافقه'.split(' ').map(norm));
  if(cat?.key.endsWith('_filter')||cat?.key==='engine_assembly'){
    for(const word of ['size','dimensions','dimension','measurements','specs','length','height','width','exact','مقاس','مقاسات','ابعاد','طول','عرض','ارتفاع','كام','كود','ما','احسن','افضل','البديل','بديله','بديلها','فلترها','اسم','اسماء','اديني'])filler.add(norm(word));

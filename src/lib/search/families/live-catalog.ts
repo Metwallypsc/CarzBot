@@ -1,7 +1,7 @@
 import 'server-only';
 import { getV2Sql } from '@/lib/v2-db';
 import { canonicalBrand, norm, numberKey } from '../intent';
-import { loadV2CuratedOverrides } from '../v2-search';
+import { generationCompatible, loadV2CuratedOverrides } from '../v2-search';
 import { getConnectedFamilies, getFamilyOwnerReports } from './index';
 import type {
   ConfidenceTier,
@@ -134,6 +134,7 @@ type PrecomputedVehicle = {
   brandNorm: string;
   brandCompat: Set<string>;
   modelNorm: string;
+  fullModelNorm: string;
   modelCompact: string;
   tokens: string[];
 };
@@ -155,11 +156,13 @@ function precomputeVehicles(
   return vehRows.map(v => {
     const brandNorm = norm(canonicalBrand(v.brand_en));
     const modelNorm = norm(v.model_en.replace(/\s*\([^)]*\)\s*$/u, ''));
+    const fullModelNorm = norm(v.model_en);
     return {
       slug: v.model_slug,
       brandNorm,
       brandCompat: brandCompatSet(brandNorm),
       modelNorm,
+      fullModelNorm,
       modelCompact: modelNorm.replace(/\s+/g, ''),
       tokens: modelNorm.split(' ').filter(Boolean),
     };
@@ -171,9 +174,23 @@ function fitmentMatchesPrecomputed(
   fmNorm: string,
   fmCompact: string,
   pv: PrecomputedVehicle,
+  fitYearFrom?: number | null,
+  fitYearTo?: number | null,
 ): boolean {
   if (!pv.brandCompat.has(fbNorm)) return false;
   if (!pv.modelNorm || !fmNorm) return false;
+  // Separate New Optra (Baojun 630) from Classic Optra (J200)
+  if (pv.modelNorm === 'new optra') {
+    return ` ${fmNorm} `.includes(' new optra ') || ` ${fmNorm} `.includes(' baojun ');
+  }
+  if (pv.modelNorm === 'optra' && (` ${fmNorm} `.includes(' new optra ') || ` ${fmNorm} `.includes(' baojun '))) {
+    return false;
+  }
+  // Enforce generation & year compatibility so Corolla E120 / E150 / E170 / E210, Octavia A5 / A7 / A8,
+  // Sportage SL / QL / NQ5, and Lancer Booma / Shark get accurate per-generation part counts!
+  if (!generationCompatible(pv.fullModelNorm, fmNorm, null, fitYearFrom, fitYearTo)) {
+    return false;
+  }
   if (` ${fmNorm} `.includes(` ${pv.modelNorm} `)) return true;
   if (pv.modelCompact.length >= 3 && fmCompact.includes(pv.modelCompact)) return true;
   if (pv.tokens.length >= 2) {
@@ -339,10 +356,10 @@ export async function loadFamilyBySlug(slug: string): Promise<{
             }>
           >,
           v2`
-            SELECT part_group_id, brand_en, model_en, years_label, engine_spec, region,
+            SELECT part_group_id, brand_en, model_en, years_label, year_from, year_to, engine_spec, region,
                    shared_number, confidence_tier, fitment_role, egypt_rank_score, source_url, notes
             FROM (
-              SELECT vf.part_group_id, vf.brand_en, vf.model_en, vf.years_label, vf.engine_spec, vf.region,
+              SELECT vf.part_group_id, vf.brand_en, vf.model_en, vf.years_label, vf.year_from, vf.year_to, vf.engine_spec, vf.region,
                      vf.shared_number, vf.confidence_tier, vf.fitment_role, vf.egypt_rank_score, vf.source_url, vf.notes,
                      ROW_NUMBER() OVER (PARTITION BY vf.part_group_id ORDER BY vf.egypt_rank_score DESC, vf.fitment_role ASC, vf.id ASC) AS rn
               FROM carzbot_v2.vehicle_fitments vf
@@ -356,6 +373,8 @@ export async function loadFamilyBySlug(slug: string): Promise<{
               brand_en: string;
               model_en: string;
               years_label: string;
+              year_from: number | null;
+              year_to: number | null;
               engine_spec: string;
               region: string;
               shared_number: string;
@@ -426,7 +445,7 @@ export async function loadFamilyBySlug(slug: string): Promise<{
         const fmNorm = norm(fit.model_en);
         const fmCompact = fmNorm.replace(/\s+/g, '');
         for (const pv of preVehs) {
-          if (fitmentMatchesPrecomputed(fbNorm, fmNorm, fmCompact, pv)) {
+          if (fitmentMatchesPrecomputed(fbNorm, fmNorm, fmCompact, pv, fit.year_from, fit.year_to)) {
             matchedModelSlugs.add(pv.slug);
           }
         }

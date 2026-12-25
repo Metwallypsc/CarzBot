@@ -321,8 +321,8 @@ SAFETY_CATEGORIES = {
 }
 
 NON_EGYPT_KYB_RE = re.compile(
-    r"\b(tdi|jtd|jtdm|hdi|dci|crdi|cdti|tdci|sdi|dti|d4d|d-4d|multijet|diesel|bi[\s-]?fuel|lpg|cng|"
-    r"estate|touring|tourer|turnier|variant|avant|sportwagon|wagon|break|sw\b|combi|kombi|st\b|"
+    r"\b(tdi|jtd|jtdm|hdi|bluehdi|buehdi|dci|crdi|cdti|i-ctdi|di-d|tdci|sdi|dti|d4d|d-4d|multijet|diesel|bi[\s-]?fuel|lpg|cng|"
+    r"estate|touring|tourer|turnier|variant|avant|sportwagon|sportback|wagon|break|sw\b|combi|kombi|st\b|"
     r"4x4|4wd|awd|quattro|4motion|4matic|"
     r"cabrio|cabriolet|convertible|roadster|spider|pluriel|cc\b|"
     r"van\b|box\b|cargo|kasten|panel|pickup|pick-up|sprinter|transporter|crafter|caddy|berlingo|partner|kangoo|doblo cargo|jumpy|jumper|boxer|ducato|master|trafic|movano|vivaro|combo)\b|at\s+11th\s+position",
@@ -750,12 +750,23 @@ def load_egypt_master_families(paths: dict[str, Path]) -> dict[str, Any]:
         ))
         for ms in entry.get("models", []):
             vid = vehicle_id_by_slug.get(ms)
-            lbl = "VGV U70 Pro" if ms == "u70-pro" else ("VGV U75 Plus" if ms == "u75-plus" else ms)
+            lbl = "U70 Pro" if ms == "u70-pro" else ("U75 Plus" if ms == "u75-plus" else ms)
             fitment_rows.append((
                 pid, vid, "VGV", lbl, "2021–2026", 2021, 2026, "", "Chinese",
                 pn, "vgv_regional_oem", True, "native", 96,
                 "https://vgvmotor.ru/parts/catalog/", "Official VGV Factory Part",
             ))
+
+    # Strip duplicated leading brand prefixes (e.g. brand="Nissan", model="Nissan Sunny" -> "Sunny")
+    cleaned_fit_rows = []
+    for row in fitment_rows:
+        b_en, m_en = str(row[2] or "").strip(), str(row[3] or "").strip()
+        if b_en and b_en.lower() != "mg" and m_en.lower().startswith(b_en.lower() + " "):
+            stripped = m_en[len(b_en):].strip()
+            if len(stripped) >= 2:
+                row = (*row[:3], stripped, *row[4:])
+        cleaned_fit_rows.append(row)
+    fitment_rows = cleaned_fit_rows
 
     with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
         with conn.cursor() as cur:

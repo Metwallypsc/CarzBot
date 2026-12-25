@@ -602,6 +602,20 @@ export function FamilyExplorer({
               </div>
             )}
 
+            {/* Transparent browse-batch notice when family exceeds initial 240-part browse window */}
+            {data.family.stats.partGroups > data.parts.length && (
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-teal-200/80 bg-teal-50/60 px-4 py-2.5 text-xs font-bold text-teal-950">
+                <span>
+                  {en
+                    ? `Showing top ${data.parts.length} prioritized parts out of ${data.family.stats.partGroups} verified parts in this family. Use main search for any specific model, year, or OEM code.`
+                    : `عرض أبرز ${data.parts.length} قطعة من إجمالي ${data.family.stats.partGroups} قطعة موثّقة في العائلة — استخدم البحث الرئيسي للوصول لأي موديل أو سنة أو رقم قطعة محدد.`}
+                </span>
+                <Link href="/search" className="shrink-0 underline underline-offset-4 hover:text-teal-700">
+                  {en ? 'Open full search →' : 'البحث الكامل ←'}
+                </Link>
+              </div>
+            )}
+
             {/* Verified Part Cards */}
             {displayedParts.length === 0 && inlineOwnerMatches.length === 0 ? (
               <div className="rounded-3xl border border-slate-200 bg-white p-10 text-center">

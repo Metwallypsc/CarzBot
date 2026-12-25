@@ -306,22 +306,143 @@ function brandPatterns(brand: string): string[] {
   return [canon];
 }
 
-function modelMatchesFitment(intentModel: string, fitModel: string, generation: string | null): boolean {
+type GenDef = {
+  id: string;
+  re: RegExp;
+  minYear?: number;
+  maxYear?: number;
+};
+
+const MODEL_LINE_GENS: Readonly<Record<string, readonly GenDef[]>> = {
+  octavia: [
+    { id: 'a4', re: /(?:^| )(?:octavia i|a4|1u|1u2|1u5)(?= |$)/i, minYear: 1996, maxYear: 2010 },
+    { id: 'a5', re: /(?:^| )(?:octavia ii|a5|1z|1z3|1z5|fantasia|فانتازيا)(?= |$)/i, minYear: 2004, maxYear: 2013 },
+    { id: 'a7', re: /(?:^| )(?:octavia iii|a7|5e|5e3|5e5|5e6|nl3|nr3)(?= |$)/i, minYear: 2013, maxYear: 2020 },
+    { id: 'a8', re: /(?:^| )(?:octavia iv|a8|nx|nx3|nx5|nn3|pv3)(?= |$)/i, minYear: 2020, maxYear: 2028 },
+  ],
+  lancer: [
+    { id: 'ck', re: /(?:^| )(?:ck|lancer vi|crystala|كريستال[ةه])(?= |$)/i, minYear: 1995, maxYear: 2003 },
+    { id: 'cs', re: /(?:^| )(?:cs|puma|booma|بوم[ةه]|lancer vii|lancer ix|cedia)(?= |$)/i, minYear: 2003, maxYear: 2013 },
+    { id: 'cy', re: /(?:^| )(?:cy|ex|shark|شارك|lancer viii|lancer x)(?= |$)/i, minYear: 2008, maxYear: 2019 },
+  ],
+  corolla: [
+    { id: 'e120', re: /(?:^| )(?:e12|e120|e13|corolla ix)(?= |$)/i, minYear: 2000, maxYear: 2007 },
+    { id: 'e150', re: /(?:^| )(?:e14|e140|e15|e150|corolla x)(?= |$)/i, minYear: 2006, maxYear: 2014 },
+    { id: 'e170', re: /(?:^| )(?:e16|e160|e17|e170|e18|e180|zre1|corolla xi)(?= |$)/i, minYear: 2013, maxYear: 2019 },
+    { id: 'e210', re: /(?:^| )(?:e21|e210|ea1|eh1|corolla xii|tnga)(?= |$)/i, minYear: 2019, maxYear: 2028 },
+  ],
+  elantra: [
+    { id: 'xd', re: /(?:^| )(?:xd|xd2|elantra iii)(?= |$)/i, minYear: 2000, maxYear: 2006 },
+    { id: 'hd', re: /(?:^| )(?:hd|elantra iv)(?= |$)/i, minYear: 2006, maxYear: 2011 },
+    { id: 'md', re: /(?:^| )(?:md|ud|elantra v)(?= |$)/i, minYear: 2011, maxYear: 2016 },
+    { id: 'ad', re: /(?:^| )(?:ad|ada|elantra vi)(?= |$)/i, minYear: 2016, maxYear: 2020 },
+    { id: 'cn7', re: /(?:^| )(?:cn7|elantra vii)(?= |$)/i, minYear: 2020, maxYear: 2028 },
+  ],
+  sportage: [
+    { id: 'km', re: /(?:^| )(?:je|km|sportage ii)(?= |$)/i, minYear: 2004, maxYear: 2010 },
+    { id: 'sl', re: /(?:^| )(?:sl|sportage iii)(?= |$)/i, minYear: 2010, maxYear: 2015 },
+    { id: 'ql', re: /(?:^| )(?:ql|qle|sportage iv)(?= |$)/i, minYear: 2015, maxYear: 2021 },
+    { id: 'nq5', re: /(?:^| )(?:nq5|sportage v)(?= |$)/i, minYear: 2021, maxYear: 2028 },
+  ],
+  tucson: [
+    { id: 'jm', re: /(?:^| )(?:jm|tucson i)(?= |$)/i, minYear: 2004, maxYear: 2010 },
+    { id: 'lm', re: /(?:^| )(?:lm|ix35|tucson ii)(?= |$)/i, minYear: 2009, maxYear: 2015 },
+    { id: 'tl', re: /(?:^| )(?:tl|tle|tucson iii)(?= |$)/i, minYear: 2015, maxYear: 2021 },
+    { id: 'nx4', re: /(?:^| )(?:nx4|nx4e|nx4a|tucson iv)(?= |$)/i, minYear: 2021, maxYear: 2028 },
+  ],
+  cerato: [
+    { id: 'ld', re: /(?:^| )(?:ld|cerato i)(?= |$)/i, minYear: 2004, maxYear: 2009 },
+    { id: 'td', re: /(?:^| )(?:td|cerato ii)(?= |$)/i, minYear: 2009, maxYear: 2013 },
+    { id: 'yd', re: /(?:^| )(?:yd|k3|cerato iii)(?= |$)/i, minYear: 2013, maxYear: 2018 },
+    { id: 'bd', re: /(?:^| )(?:bd|bdm|cerato iv|grand cerato)(?= |$)/i, minYear: 2018, maxYear: 2028 },
+  ],
+  accent: [
+    { id: 'lc', re: /(?:^| )(?:lc|accent ii)(?= |$)/i, minYear: 2000, maxYear: 2006 },
+    { id: 'mc', re: /(?:^| )(?:mc|accent iii)(?= |$)/i, minYear: 2006, maxYear: 2011 },
+    { id: 'rb', re: /(?:^| )(?:rb|accent iv)(?= |$)/i, minYear: 2011, maxYear: 2025 },
+    { id: 'hc', re: /(?:^| )(?:hc|hci|accent v)(?= |$)/i, minYear: 2018, maxYear: 2026 },
+  ],
+};
+
+function detectModelLine(text: string): string | null {
+  for (const line of Object.keys(MODEL_LINE_GENS)) {
+    if (` ${text} `.includes(` ${line} `)) return line;
+  }
+  return null;
+}
+
+export function extractLineGenerations(line: string, normalizedText: string): GenDef[] {
+  const defs = MODEL_LINE_GENS[line];
+  if (!defs) return [];
+  const padded = ` ${normalizedText} `;
+  return defs.filter(d => d.re.test(padded));
+}
+
+export function generationCompatible(
+  targetLineText: string,
+  fitModelNorm: string,
+  explicitGen: string | null,
+  fitYearFrom?: number | null,
+  fitYearTo?: number | null,
+): boolean {
+  const line = detectModelLine(targetLineText);
+  if (!line) return true;
+
+  const targetQuery = explicitGen ? `${targetLineText} ${norm(explicitGen)}` : targetLineText;
+  const reqGens = extractLineGenerations(line, targetQuery);
+  if (!reqGens.length) return true;
+
+  const fitGens = extractLineGenerations(line, fitModelNorm);
+  const reqIds = new Set(reqGens.map(g => g.id));
+
+  // Rule A: If the fitment explicitly names a generation (e.g. Octavia II / 1Z3 or Lancer Puma),
+  // it MUST overlap with the requested generation (e.g. Octavia III / A7 or Lancer Shark / CY).
+  if (fitGens.length > 0) {
+    return fitGens.some(fg => reqIds.has(fg.id));
+  }
+
+  // Rule B: If fitment omits a generation code (e.g. generic "Octavia" or "Lancer") but carries years,
+  // ensure its year window actually overlaps the requested generation's production span.
+  if (fitYearFrom != null || fitYearTo != null) {
+    return reqGens.some(rg => {
+      const yFrom = fitYearFrom ?? 1990;
+      const yTo = fitYearTo ?? 2030;
+      if (rg.minYear && yTo < rg.minYear) return false;
+      if (rg.maxYear && yFrom > rg.maxYear) return false;
+      return true;
+    });
+  }
+
+  return true;
+}
+
+function modelMatchesFitment(
+  intentModel: string,
+  fitModel: string,
+  generation: string | null,
+  fitYearFrom?: number | null,
+  fitYearTo?: number | null,
+): boolean {
   const mNorm = norm(intentModel);
   const fNorm = norm(fitModel);
   if (!mNorm || !fNorm) return false;
 
-  // Strict generation disambiguation when user specified a generation (e.g. Elantra HD vs AD, Octavia A7, Corolla E210)
-  if (generation) {
-    const g = norm(generation);
-    const hasGenInFit = ` ${fNorm} `.includes(` ${g} `);
-    // Check if fitModel explicitly declares a DIFFERENT generation of the same line
-    const genTokens = ['hd', 'md', 'ad', 'cn7', 'e120', 'e140', 'e150', 'e170', 'e210', 'a5', 'a7', 'a8', 'n16', 'n17', 'cy', 'cs', 'ck'];
-    const conflictingGen = genTokens.some(gt => gt !== g && ` ${fNorm} `.includes(` ${gt} `));
-    if (conflictingGen && !hasGenInFit) return false;
+  // Strict platform boundary: New Optra (2014-2023 Baojun 630 1.5L) vs Old Optra (2004-2013 Daewoo Lacetti J200 1.6L).
+  // They are completely different vehicles and must NEVER cross-match!
+  if (mNorm === 'new optra') {
+    return ` ${fNorm} `.includes(' new optra ') || ` ${fNorm} `.includes(' baojun ');
+  }
+  if (mNorm === 'optra' && (` ${fNorm} `.includes(' new optra ') || ` ${fNorm} `.includes(' baojun '))) {
+    return false;
   }
 
-  // Exact full phrase match (handles "u70 pro", "x70 plus", "arrizo 5", "tiggo 7", "mg 5", "c elysee", "new optra")
+  // Strict generation & year isolation BEFORE any base-model matching (prevents Octavia A7 returning Octavia I/II,
+  // Octavia Fantasia A5 returning A7/A8, or Lancer Booma 19mm returning Shark 26.5mm plugs!)
+  if (!generationCompatible(mNorm, fNorm, generation, fitYearFrom, fitYearTo)) {
+    return false;
+  }
+
+  // Exact full phrase match (handles "u70 pro", "x70 plus", "arrizo 5", "tiggo 7", "mg 5", "c elysee")
   if (` ${fNorm} `.includes(` ${mNorm} `)) return true;
 
   // Handle compact joined forms ("mg 5" <-> "mg5", "x 70" <-> "x70", "f 3" <-> "f3", "c elysee" <-> "celysee")
@@ -329,12 +450,13 @@ function modelMatchesFitment(intentModel: string, fitModel: string, generation: 
   const fCompact = fNorm.replace(/\s+/g, '');
   if (mCompact.length >= 3 && fCompact.includes(mCompact)) return true;
 
-  // Handle "new optra" matching "optra" if model has optra, and "accent rb" matching "accent iv rb"
-  if (mNorm === 'new optra' && ` ${fNorm} `.includes(' optra ')) return true;
+  // Base-line fallbacks (ONLY reached after generationCompatible() has ALREADY verified no generation conflict!)
   if (mNorm === 'octavia iii' && (` ${fNorm} `.includes(' octavia ') || ` ${fNorm} `.includes(' a7 '))) return true;
+  if (mNorm === 'octavia iv' && (` ${fNorm} `.includes(' octavia ') || ` ${fNorm} `.includes(' a8 '))) return true;
   if (mNorm === 'golf vii' && ` ${fNorm} `.includes(' golf ')) return true;
   if (mNorm === 'lancer ex' && ` ${fNorm} `.includes(' lancer ')) return true;
-  if (mNorm === 'elantra hd' && ` ${fNorm} `.includes(' elantra ') && !/\b(?:md|ad|cn7)\b/.test(fNorm)) return true;
+  if (mNorm === 'elantra hd' && ` ${fNorm} `.includes(' elantra ')) return true;
+  if ((mNorm === 'accent rb' || mNorm === 'accent hci') && ` ${fNorm} `.includes(' accent ')) return true;
 
   // Distinguish sub-models cleanly (e.g. "x70" matches "x70" or "x70 plus", NOT "x90"; "tiggo 7" must match "tiggo 7", NOT "tiggo 3")
   const tokens = mNorm.split(' ').filter(Boolean);
@@ -616,7 +738,7 @@ export async function searchNeonV2(
     const bestByPg = new Map<string, HydratedPartRow>();
     for (const row of candRows) {
       if (overrides.get(row.id)?.suppressed) continue;
-      if (!modelMatchesFitment(intent.model, row.model_en, intent.generation ?? null)) continue;
+      if (!modelMatchesFitment(intent.model, row.model_en, intent.generation ?? null, row.year_from, row.year_to)) continue;
       if (!positionMatchesPart(row.name_en, row.position ?? '', intent.positions)) continue;
       if (intent.engineCode && row.engine_spec) {
         const ek = numberKey(intent.engineCode);
