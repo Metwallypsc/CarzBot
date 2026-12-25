@@ -18,7 +18,7 @@ import { previewEnabled, previewVehicleNames, previewProducts } from './local-pr
 import { externalPartsProviders, searchExternalParts, type ExternalEvidence } from './external-parts';
 import { communityGroups, type CommunityGroup } from './community';
 import { familyVehicleNames, isOutsideMasterFamilyProductionYear, searchFamilies, searchOwnerReports } from './families';
-import { searchTypesenseV2 } from './typesense-v2';
+import { loadDynamicV2VehicleNames, searchTypesenseV2 } from './typesense-v2';
 import { bridgeUnderstandSlang } from '@/lib/oracle-bridge';
 import type { FamilyPart, OwnerReport } from './families/types';
 export type SmartSearchResult={intent:Intent;hits:SearchHit[];externalEvidence:ExternalEvidence[];community:CommunityGroup[];familyParts:FamilyPart[];ownerReports:OwnerReport[];evMatches:EvSearchMatch[]};
@@ -64,11 +64,11 @@ async function catalogFor(context?:SearchContext):Promise<ActiveCatalog>{
 }
 export async function smartSearch(q:string, modelId:number|null, context?:SearchContext):Promise<SmartSearchResult>{
  const useLocal=!!context?.localFallback&&process.env.VERCEL!=='1';
- const [catalog,models]=await Promise.all([catalogFor(context),registry()]);
+ const [catalog,models,v2DynamicNames]=await Promise.all([catalogFor(context),registry(),useLocal?Promise.resolve([]):loadDynamicV2VehicleNames()]);
  const registered=catalog.registered;
  const products=previewProducts(useLocal);
  const listings=trustarListings();
- const names=[...evVehicleNames(),...familyVehicleNames(),...technicalNames,...catalogNames(catalog.vehicles),...models.candidates(q),...discoverNames(q),...[...products,...listings].flatMap(p=>p.fitments.map(f=>({brand:String(f.brand),model:String(f.model)}))),...previewVehicleNames(useLocal),...registered.map(v=>({brand:String(v.brand),model:String(v.model)}))];
+ const names=[...evVehicleNames(),...familyVehicleNames(),...v2DynamicNames,...technicalNames,...catalogNames(catalog.vehicles),...models.candidates(q),...discoverNames(q),...[...products,...listings].flatMap(p=>p.fitments.map(f=>({brand:String(f.brand),model:String(f.model)}))),...previewVehicleNames(useLocal),...registered.map(v=>({brand:String(v.brand),model:String(v.model)}))];
  const exact=trustarIdentifier(q);
  // Seamless 17-character ISO 3779 VIN auto-detection right inside the ONE main search bar (great for mechanics & owners!)
  const pastedVin = !exact && !modelId ? extractIsoVin(q) : null;

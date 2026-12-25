@@ -26,6 +26,7 @@ export const CATEGORY: Record<string, {label:string; aliases:string[]}> = {
   brake_pad:{label:'تيل فرامل',aliases:['تيل فرامل','تيل الفرامل','تيل','brake pads','brake pad']},
   brake_disc:{label:'طنابير',aliases:['طنابير','طنبورة','طنبوره','brake disc','brake rotor','brake rotors','brake discs','طنابير فرامل','طنابير الفرامل']},
   shock_absorber:{label:'مساعدين',aliases:['مساعدين','مساعد','مساعد امامي','مساعد خلفي','مساعدين امامي','مساعدين خلفي','بطاحات','بطاحة','بطاحه','shock absorber','shock absorbers','strut','struts']},
+  coil_spring:{label:'يايات (سوست)',aliases:['يايات','ياي','يايات امامي','يايات خلفي','سوست','سوستة','سوسته','سوست امامي','سوست خلفي','coil spring','coil springs']},
   control_arm:{label:'مقصات',aliases:['مقص امامي','مقصات امامية','مقصات','مقص','جلب مقصات','جلد مقصات','جلبة مقص','بيضة مقص','بيض مقص','front control arm','control arm','control arm bushing']},
   stabilizer_link:{label:'تيش ميزان',aliases:['تيش ميزان','تياش ميزان','تيش','تياش','مسمار ميزان','stabilizer link','sway bar link']},
   cv_joint:{label:'كبالن',aliases:['كبالن','كوبلن','كوبلين','كوبلن خارجي','كوبلن داخلي','cv joint','drive axle','driveshaft']},
@@ -82,7 +83,7 @@ const brands:Record<string,string[]>={
  Roewe:['رووي','روى','روي'],Dacia:['داسيا'],'Citroën':['citroen','ستروين','سيتروين'],Acura:['اكورا'],Genesis:['جينيسيس'],Daewoo:['دايو'],'Alfa Romeo':['الفا روميو','ألفا روميو','alfa'],
  Changan:['شانجان'],BAIC:['بايك'],JAC:['جاك'],GAC:['جي ايه سي','جي ايه سي ايون','gac aion'],DFSK:['دي اف اس كي'],
  'Great Wall':['جريت وول','جريت وال'],Hongqi:['هونشي'],Maxus:['ماكسوس'],Wuling:['وولينج'],
- ORA:['اورا'],Buick:['بويك'],BMW:['بي ام دبليو'],Lexus:['لكزس'],Opel:['اوبل'],'Mercedes-Benz':['مرسيدس','mercedes'],Mazda:['مازدا'],Mitsubishi:['ميتسوبيشي','متسوبيشي'],Suzuki:['سوزوكي'],Fiat:['فيات'],Jeep:['جيب'],Jetour:['جيتور','جيتور مصر','جي تور','jetour'],Chery:['شيري','شيري مصر','chery','sherry','اسبيرانزا','اسبرانزا','speranza'],VGV:['فيجي في','في جي في','ڤي جي ڤي','vgv'],Volkswagen:['فولكس فاجن','فولكس واجن','فولكس','volkswagen','vw'],Skoda:['سكودا','skoda','škoda'],Audi:['اودي','audi'],SEAT:['سيات','seat'],Ford:['فورد','ford'],MG:['ام جي','mg','امجي'],OMODA:['اومودا','omoda'],JAECOO:['جايكو','جيكو','jaecoo'],EXEED:['اكسيد','exeed'],CUPRA:['كوبرا','cupra'],Toyota:['تويوتا','toyota'],Hyundai:['هيونداي','hyundai'],Kia:['كيا','kia'],Nissan:['نيسان','nissan'],Renault:['رينو','renault'],Chevrolet:['شيفروليه','chevrolet'],BYD:['بي واي دي','byd'],Geely:['جيلي','geely'],Haval:['هافال','haval'],Peugeot:['بيجو','peugeot'],Honda:['هوندا','honda'],
+ ORA:['اورا'],Buick:['بويك'],BMW:['بي ام دبليو','بي ام','بي إم دبليو','bmw'],MINI:['ميني','ميني كوبر','mini'],Lexus:['لكزس'],Opel:['اوبل'],'Mercedes-Benz':['مرسيدس','مرسيدس بنز','بنز','mercedes','mercedes benz'],Mazda:['مازدا','mazda'],Subaru:['سوبارو','subaru'],Mitsubishi:['ميتسوبيشي','متسوبيشي'],Suzuki:['سوزوكي'],Fiat:['فيات'],Jeep:['جيب'],Jetour:['جيتور','جيتور مصر','جي تور','jetour'],Chery:['شيري','شيري مصر','chery','sherry','اسبيرانزا','اسبرانزا','speranza'],VGV:['فيجي في','في جي في','ڤي جي ڤي','vgv'],Volkswagen:['فولكس فاجن','فولكس واجن','فولكس','volkswagen','vw'],Skoda:['سكودا','skoda','škoda'],Audi:['اودي','audi'],SEAT:['سيات','seat'],Ford:['فورد','ford'],MG:['ام جي','mg','امجي'],OMODA:['اومودا','omoda'],JAECOO:['جايكو','جيكو','jaecoo'],EXEED:['اكسيد','exeed'],CUPRA:['كوبرا','cupra'],Toyota:['تويوتا','toyota'],Hyundai:['هيونداي','hyundai'],Kia:['كيا','kia'],Nissan:['نيسان','nissan'],Renault:['رينو','renault'],Chevrolet:['شيفروليه','chevrolet'],BYD:['بي واي دي','byd'],Geely:['جيلي','geely'],Haval:['هافال','haval'],Peugeot:['بيجو','peugeot'],Honda:['هوندا','honda'],
  Tesla:['تسلا','تيسلا','tesla'],Zeekr:['زيكر','zeekr'],XPeng:['اكس بنج','xpeng'],Volvo:['فولفو','volvo'],Leapmotor:['ليب موتور','leapmotor'],NIO:['نيو','nio'],Xiaomi:['شاومي','xiaomi'],Dongfeng:['دونج فينج','dongfeng']};
 const modelAliases:Record<string,string[]>={
  'id 4':['id4','id 4','id.4','id 4 crozz','id 4 x','اي دي 4','اي دي ٤'],'id 6':['id6','id 6','id.6','id 6 crozz','id 6 x','اي دي 6','اي دي ٦'],'id 3':['id3','id 3','id.3','اي دي 3','اي دي ٣'],'id 5':['id5','id 5','id.5'],
@@ -125,7 +126,15 @@ const modelAliases:Record<string,string[]>={
  'c max ii grand c max':['c max ii','c max 2','سي ماكس 2'], 'fiesta mx':['fiesta mx'],
  corolla:['كورولا','كورلا','كرولا'],'corolla cross':['كورولا كروس'],camry:['كامري'],rav4:['راف 4','راف فور'],yaris:['يارس'],prius:['بريوس'],
  tucson:['توسان'],elantra:['النترا','الينترا'],accent:['اكسنت'],sonata:['سوناتا'],sportage:['سبورتاج'],rio:['ريو'],cerato:['سيراتو'],optima:['اوبتيما'],
- civic:['سيفيك'],accord:['اكورد'],'cr v':['سي ار في','crv'],sentra:['سنترا'],sunny:['صني'],altima:['التيما'],focus:['فوكس'],fusion:['فيوجن'],mustang:['موستانج'],
+ civic:['سيفيك'],accord:['اكورد'],'cr v':['سي ار في','crv'],sentra:['سنترا'],sunny:['صني'],altima:['التيما'],focus:['فوكس'],fusion:['فيوجن'],mustang:['موستانج'],kuga:['كوجا'],ecosport:['ايكوسبورت','إيكوسبورت'],fiesta:['فييستا','فيستا'],
+ '3 series':['318i','320i','330i','340i','318','320','3 series','الفئة الثالثة','الفئه الثالثه'],'1 series':['118i','120i','118','1 series','الفئة الأولى','الفئه الاولى'],'5 series':['520i','530i','520','5 series','الفئة الخامسة','الفئه الخامسه'],
+ x1:['اكس 1','x 1'],x3:['اكس 3','x 3'],x5:['اكس 5','x 5'],cooper:['ميني كوبر','كوبر'],
+ 'c class':['c180','c200','c 180','c 200','سي 180','سي 200','c-class','c class'],
+ 'e class':['e180','e200','e 180','e 200','اي 200','اي 180','e-class','e class'],
+ 'a class':['a180','a200','a 180','ايه 180','a-class','a class'],
+ cla:['cla 180','cla180','cla 200','سي ال ايه'],gla:['gla 200','gla200'],glc:['glc 200','glc200'],
+ 'cx 3':['سي اكس 3','cx3','cx-3'],'cx 5':['سي اكس 5','cx5','cx-5'],
+ xv:['اكس في','crosstrek','كروستريك'],impreza:['امبريزا','إمبريزا'],forester:['فورستر'],
  jetta:['جيتا'],passat:['باسات'],tiguan:['تيجوان'],polo:['بولو'],cruze:['كروز'],malibu:['ماليبو'],lancer:['لانسر'],swift:['سويفت'],
  dashing:['داشينج','داشينغ','داشينچ','dasheng','dashing'], 'arrizo 5':['اريزو 5','اريزو5','ارزو 5','arrizo 5','arrizo5'], 'arrizo 6 gt':['اريزو 6 gt','اريزو 6 جي تي','arrizo 6 gt'], 'x70 plus':['اكس 70 بلس','x70 بلس','اكس70 بلس','x 70 plus','x70 plus','x70plus'], 'x70 pro':['اكس 70 برو','x70 برو','اكس70 برو','x70 pro','x70pro'],x70:['اكس 70','اكس70','x 70','x70'], 'u70 pro plus':['u70pro plus','u70 pro plus','يو 70 برو بلس'], 'u70 pro':['u70pro','u70 pro','u70 برو','يو 70 برو'],u70:['u70','يو 70'], 'u75 plus':['u75 plus','u75plus','u75 بلس','يو 75 بلس'],u75:['u75','يو 75'],tx7:['tx7','tx 7','تي اكس 7','تي اكس7'],vx7:['vx7','في اكس 7'], 'octavia iii':['اوكتافيا a7','اوكتافيا ايه 7','octavia a7','octavia iii'], 'golf vii':['جولف 7','جولف vii','جولف','golf 7','golf vii','golf'], 'tiggo 7 plus':['تيجو 7 بلس','tiggo 7 plus'],'tiggo 7 pro':['تيجو 7 برو','tiggo 7 pro'],'tiggo 7':['تيجو 7','تيجو7','tiggo 7'], 'tiggo 8 plus':['تيجو 8 بلس','tiggo 8 plus'],'tiggo 8':['تيجو 8','تيجو8','tiggo 8'],c5:['c5','سي 5'], 'fiesta vi':['fiesta vi','fiesta mk vii','فيستا 6','فيستا vi']};
 export const norm=(s:string)=>normalizeArabic(s.normalize('NFKC')).replace(/[^\p{L}\p{N}]+/gu,' ').trim().replace(/\s+/g,' ');
@@ -178,7 +187,7 @@ export function queryText(raw:string){
  .replace(/(^| )(front|rear|back) (?:brakes? )?pads?(?= |$)/gu,'$1$2 brake pads')
  .replace(/(^| )(?:t\s*x|تي\s*اكس)\s*7(?= |$)/gu,'$1tx7')
  .replace(/(^| )(?:v\s*x|[فڤ]ي\s*اكس)\s*7(?= |$)/gu,'$1vx7')
- .replace(/(^| )ال(?=بوجيهات|مساحات|طنابير|تيل|بواجي|تربو|تيربو|مساعدين|بطاحات|مقصات|موبينة|موبينه|بوبينة|بوبينه|كبالن|اسكاترا|اسكترا|بطارية|ثرموستات|ترموستات|كوعة|قواعد|تياش|حساسات|جوان|شنابر|صبابات)/gu,'$1')
+ .replace(/(^| )ال(?=بوجيهات|مساحات|طنابير|تيل|بواجي|تربو|تيربو|مساعدين|بطاحات|يايات|سوست|مقصات|موبينة|موبينه|بوبينة|بوبينه|كبالن|اسكاترا|اسكترا|بطارية|ثرموستات|ترموستات|كوعة|قواعد|تياش|حساسات|جوان|شنابر|صبابات)/gu,'$1')
  // Avoid interpreting AC as the vehicle make inside a part name.
  .replace(/(^| )a ?c compressor(?= |$)/gu,'$1air conditioning compressor')
  .replace(/(^| )(?:فلتر|فيلتر|الفلتر|فلاتر|الفلاتر|filter|filters|fliter|filtre)\s+(?:air|هوا|هواء|الهوا|الهواء)(?:\s+(?:الموتور|المحرك|موتور))?(?= |$)/gu,'$1air filter')
@@ -203,7 +212,7 @@ export function queryText(raw:string){
  .replace(/(^| )(?:داشنج|داشينق|داشينجج|داشينح|dashign)(?= |$)/gu,'$1dashing')
  .replace(/(^| )(?:كرولا|كورلا|corola|corrolla)(?= |$)/gu,'$1corolla')
  .replace(/(^| )فلتر(?:الهوا|هوا)(?= |$)/gu,'$1فلتر هوا')
- .replace(/(^| )ل(?:ل)?(?=جيتور|شيري|سكودا|فولكس|داشينج|عربيه|vgv|jetour|chery|تويوتا|كورولا|هيونداي|كيا|فورد|هوندا|ام جي|نيسان|رينو|جيلي|سيات|اودي|توسان|النترا|جولف|صني|في جي في|ڤي جي ڤي|امجي|mg|بيجو|سيتروين|ستروين|اوبل|ميتسوبيشي|سوزوكي|شانجان|هافال|بايك|بي واي دي|سيفيك|لانسر|سويفت|شيفروليه|فيات|لانوس|افيو|اوبترا|كروز|كابتيفا|تيبو|بونتو)/gu,'$1').trim().replace(/\s+/g,' ');
+ .replace(/(^| )ل(?:ل)?(?=جيتور|شيري|سكودا|فولكس|داشينج|عربيه|vgv|jetour|chery|تويوتا|كورولا|هيونداي|كيا|فورد|هوندا|ام جي|نيسان|رينو|جيلي|سيات|اودي|توسان|النترا|جولف|صني|في جي في|ڤي جي ڤي|امجي|mg|بيجو|سيتروين|ستروين|اوبل|ميتسوبيشي|سوزوكي|شانجان|هافال|بايك|بي واي دي|سيفيك|لانسر|سويفت|شيفروليه|فيات|لانوس|افيو|اوبترا|كروز|كابتيفا|تيبو|بونتو|بي ام|مرسيدس|مازدا|سوبارو|فوكس|كوجا)/gu,'$1').trim().replace(/\s+/g,' ');
 }
 // Consume explicit displacements before identifying numeric model names.
 // A bare four-digit token remains a possible year or part number.

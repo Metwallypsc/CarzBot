@@ -1,7 +1,43 @@
 import 'server-only';
 import { getV2Sql } from '@/lib/v2-db';
-import type { Intent } from './intent';
+import type { Intent, VehicleName } from './intent';
 import type { ConfidenceTier, DonorRegion, FamilyDonor, FamilyPart, FamilyReplacement } from './families/types';
+
+let dynamicVehiclesCache: { expiresAt: number; items: VehicleName[] } | null = null;
+const DYNAMIC_VEHICLES_TTL_MS = 5 * 60_000;
+
+/**
+ * Loads live Egypt-active vehicles directly from Neon `carzbot_v2.egypt_vehicles` (5-min cache)
+ * so any brand/model added dynamically via Admin (e.g. BMW, Mercedes, Ford, Mazda, Subaru, or future families)
+ * is immediately recognized inside the main search bar without a code deploy.
+ */
+export async function loadDynamicV2VehicleNames(): Promise<VehicleName[]> {
+  if (dynamicVehiclesCache && dynamicVehiclesCache.expiresAt > Date.now()) {
+    return dynamicVehiclesCache.items;
+  }
+  const sql = getV2Sql();
+  if (!sql) return [];
+  try {
+    const rows = (await sql`
+      SELECT brand_en, model_en, engine_codes
+      FROM carzbot_v2.egypt_vehicles
+      WHERE active = TRUE AND sold_in_egypt = TRUE
+      ORDER BY egypt_popularity DESC
+      LIMIT 400
+    `) as unknown as Array<{ brand_en: string; model_en: string; engine_codes: string[] | null }>;
+    const items: VehicleName[] = rows
+      .filter((r) => r.brand_en && r.model_en)
+      .map((r) => ({
+        brand: r.brand_en,
+        model: r.model_en,
+        engines: Array.isArray(r.engine_codes) ? r.engine_codes.filter(Boolean) : undefined,
+      }));
+    dynamicVehiclesCache = { expiresAt: Date.now() + DYNAMIC_VEHICLES_TTL_MS, items };
+    return items;
+  } catch {
+    return [];
+  }
+}
 
 const TYPESENSE_TIMEOUT_MS = 1_600;
 const SUGGEST_TIMEOUT_MS = 900;
@@ -253,10 +289,14 @@ export async function searchTypesenseV2(
       // Extra strict guard on non-exact searches: ensure the searched model actually appears in the part's Egypt vehicles
       // AND strictly honor intent.year when specified!
       if (!intent.exactNumber && intent.model) {
-        const needle = intent.model.toLowerCase().split(/\s+/)[0] ?? '';
-        const brandNeedle = (intent.brand ?? '').toLowerCase();
-        const vehText = `${(doc.vehicles ?? []).join(' ')} ${doc.name_en} ${doc.name_ar}`.toLowerCase();
+        const cleanModel = intent.model.toLowerCase().replace(/[-/]+/g, ' ').trim();
+        const needle = cleanModel.split(/\s+/)[0] ?? '';
+        const brandNeedle = (intent.brand ?? '').toLowerCase().replace(/[-/]+/g, ' ').trim();
+        const vehText = `${(doc.vehicles ?? []).join(' ')} ${doc.name_en} ${doc.name_ar}`
+          .toLowerCase()
+          .replace(/[-/]+/g, ' ');
         if (needle.length >= 2 && !vehText.includes(needle)) continue;
+        if (needle.length === 1 && brandNeedle && !vehText.includes(brandNeedle.split(/\s+/)[0] ?? '')) continue;
         if (intent.year && doc.top_donors_json) {
           try {
             const parsedDonors = JSON.parse(doc.top_donors_json) as Array<{ brand?: string; model?: string; years?: string }>;

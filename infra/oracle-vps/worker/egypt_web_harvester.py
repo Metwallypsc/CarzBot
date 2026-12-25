@@ -211,10 +211,15 @@ def harvest_nilemotors_forums(max_subforums: int = 16, max_threads_total: int = 
 
         candidate_threads: list[tuple[str, str, str]] = []
         seen_t = set()
+        # Rotate between page 1 (even days) and page 2 (odd days) so scheduled runs continuously discover fresh threads!
+        day_num = datetime.now(timezone.utc).day
+        page_suffix = "/page2" if (day_num % 2 == 1) else ""
         for brand_lbl, sf_url in subforum_urls:
             time.sleep(0.8)
             try:
-                sf_resp = client.get(sf_url)
+                sf_resp = client.get(sf_url + page_suffix)
+                if sf_resp.status_code != 200 and page_suffix:
+                    sf_resp = client.get(sf_url)
                 if sf_resp.status_code != 200:
                     continue
             except Exception:
@@ -285,12 +290,13 @@ def harvest_nilemotors_forums(max_subforums: int = 16, max_threads_total: int = 
                 continue
 
             prompt = (
-                "You are an Egyptian automotive spare-parts & workshop fault curator.\n"
+                "You are a strict Egyptian automotive spare-parts & workshop fault curator.\n"
                 "Read this public NileMotors Egyptian car-owner forum thread (already PII-scrubbed).\n"
                 "Classify as EITHER:\n"
-                "- extraction_kind='part_replacement' if it mentions a concrete spare part, oil spec, aftermarket brand, OEM number, or cross-car replacement;\n"
-                "- extraction_kind='diagnostic_symptom' if it describes a clear Egyptian car symptom and its real mechanical root cause;\n"
-                "- extraction_kind='ignore' if it is just general chat or vague questions with no useful technical info.\n"
+                "- extraction_kind='part_replacement' ONLY if the posts contain a CONCRETE answer/recommendation: "
+                "a specific aftermarket brand, OEM/part number, oil viscosity spec, or verified cross-car replacement;\n"
+                "- extraction_kind='diagnostic_symptom' ONLY if the posts describe BOTH a clear symptom AND a concrete diagnosed mechanical cause/fix;\n"
+                "- extraction_kind='ignore' for unanswered price requests ('بكام', 'طلب أسعار'), general chat, shop-hunting, or vague questions with no concrete technical answer.\n"
                 "NEVER invent part numbers not present in the text.\n"
                 "Return ONLY compact valid JSON with keys:\n"
                 "{extraction_kind, is_part_replacement (bool), target_vehicle, part_category, replacement_brand, replacement_model, "
