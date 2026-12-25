@@ -243,7 +243,10 @@ export async function searchTypesenseV2(
     params.set('per_page', String(maxResults + 4));
     if (intent.category) filters.push(`category:=${intent.category}`);
   } else if (intent.brand && intent.model) {
-    const qParts = [intent.brand, intent.model].filter(Boolean).join(' ');
+    const tsModel = intent.model
+      .replace(/^([a-z])\s+(class)$/i, '$1-$2')
+      .replace(/^(cx|cr|hr|zr|id)\s+([a-z0-9]+)$/i, '$1-$2');
+    const qParts = [intent.brand, tsModel].filter(Boolean).join(' ');
     params.set('q', qParts);
     params.set('query_by', 'vehicles,vehicles_ar,name_en,name_ar');
     params.set('query_by_weights', '4,4,2,2');
