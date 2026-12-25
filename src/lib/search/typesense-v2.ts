@@ -298,8 +298,11 @@ export async function searchTypesenseV2(
         if (needle.length >= 2 && !vehText.includes(needle)) continue;
         if (needle.length === 1) {
           const bTok = brandNeedle.split(/\s+/)[0] ?? '';
-          const hasExactToken = new RegExp(`(?:^|[^a-z0-9])${needle}(?:[^a-z0-9]|$)`).test(vehText);
-          if ((bTok && !vehText.includes(bTok)) || !hasExactToken) continue;
+          const multiWord = cleanModel.includes(' ');
+          const hasMatch = multiWord
+            ? vehText.includes(cleanModel)
+            : new RegExp(`(?:^|[^a-z0-9])${needle}(?:[^a-z0-9]|$)`).test(vehText);
+          if ((bTok && !vehText.includes(bTok)) || !hasMatch) continue;
         }
         if (intent.year && doc.top_donors_json) {
           try {
