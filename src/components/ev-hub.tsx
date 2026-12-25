@@ -77,6 +77,14 @@ function powertrainBadge(pt: string, en: boolean): string {
   return en ? 'Self-Charging Hybrid (HEV)' : 'هايبرد ذاتي (HEV)';
 }
 
+function formatEvModelEn(make: string, model: string): string {
+  const cleanModel = model.replace(/\s*\((?:BEV|PHEV|HEV|Plug-in Hybrid)\)\s*$/i, '').trim();
+  if (cleanModel.toLowerCase().startsWith(make.toLowerCase())) {
+    return cleanModel;
+  }
+  return `${make} ${cleanModel}`;
+}
+
 function simpleTitle(title: string): string {
   return title.replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim() || title;
 }
@@ -294,8 +302,8 @@ export function EvHub({ catalog }: { catalog: EvCatalogData }) {
             {filteredModels.map(m => (
               <option key={m.slug} value={m.slug}>
                 {en
-                  ? `${m.make} ${m.model} (${m.powertrain})`
-                  : `${m.nameAr} — ${m.make} ${m.model}`}
+                  ? `${formatEvModelEn(m.make, m.model)} (${m.powertrain})`
+                  : `${m.nameAr} — ${formatEvModelEn(m.make, m.model)}`}
               </option>
             ))}
           </select>
@@ -312,7 +320,7 @@ export function EvHub({ catalog }: { catalog: EvCatalogData }) {
                   {powertrainBadge(activeModel.powertrain, en)}
                 </span>
                 <h2 className="mt-1.5 text-xl font-black text-slate-950 sm:text-2xl">
-                  {en ? `${activeModel.make} ${activeModel.model}` : activeModel.nameAr}
+                  {en ? formatEvModelEn(activeModel.make, activeModel.model) : activeModel.nameAr}
                 </h2>
                 {!en && (
                   <p className="text-xs font-semibold text-slate-500" dir="ltr">

@@ -311,10 +311,22 @@ KNOWN_AFTERMARKET_BRANDS: list[tuple[str, str, str, int]] = [
 ]
 
 SAFETY_CATEGORIES = {
-    "brake_pad", "brake_disc", "brake_caliper", "shock_absorber", "coil_spring",
-    "control_arm", "wheel_bearing", "steering_rack", "tie_rod", "cv_joint",
-    "stabilizer_link", "abs_sensor",
+    "brake_pad", "brake_disc", "brake_caliper", "brake_hose", "brake_line",
+    "brake_master_cylinder", "brakes", "shock_absorber", "coil_spring",
+    "control_arm", "wheel_bearing", "wheel_hub", "steering_rack", "steering",
+    "tie_rod", "cv_joint", "stabilizer_link", "suspension", "abs_sensor",
+    "airbag_safety", "airbag", "seatbelt", "fuel_pump", "fuel_filter",
+    "fuel_system", "timing_belt", "timing_chain", "drive_belt", "tyre",
+    "clutch_kit",
 }
+
+NON_EGYPT_KYB_RE = re.compile(
+    r"\b(tdi|jtd|jtdm|hdi|dci|crdi|cdti|tdci|sdi|dti|d4d|d-4d|diesel|bi[\s-]?fuel|lpg|cng|"
+    r"estate|touring|turnier|variant|sportwagon|wagon|break|sw\b|combi|kombi|st\b|"
+    r"cabrio|cabriolet|convertible|roadster|spider|pluriel|cc\b|"
+    r"van\b|box\b|cargo|kasten|panel|pickup|pick-up|sprinter|transporter|crafter|caddy|berlingo|partner|kangoo|doblo cargo|jumpy|jumper|boxer|ducato|master|trafic|movano|vivaro|combo)\b",
+    re.I,
+)
 
 EGYPTIAN_SLANG_GLOSSARY = """
 Egyptian Automotive Slang Glossary:
@@ -421,31 +433,82 @@ def detect_catalog_product_brand(prod: str) -> tuple[str, str, str, str, int]:
     return "cat", "Aftermarket", "بديل معتمد", p[:28], 75
 
 
+def parse_kyb_year_strict(yraw: str) -> tuple[int | None, int | None, str | None]:
+    """Zero-guessing KYB year parser: preserves open-ended '6.10 -' as (2010, None, '2010–present'); drops corrupted/pre-2002."""
+    s = re.sub(r"\s+", " ", (yraw or "").strip())
+    if not s or s.count("-") != 1:
+        return None, None, None
+
+    def to_year(tok: str) -> int | None:
+        t = tok.strip()
+        if not t:
+            return None
+        m4 = re.fullmatch(r"(19\d{2}|20\d{2})", t)
+        if m4:
+            return int(m4.group(1))
+        m_my = re.fullmatch(r"(?:\d{1,2}\.)?(\d{2})", t)
+        if m_my:
+            yy = int(m_my.group(1))
+            return (2000 + yy) if yy <= 27 else (1900 + yy)
+        return None
+
+    left, right = [p.strip() for p in s.split("-", 1)]
+    y1 = to_year(left)
+    if y1 is None or y1 < 2002:
+        return None, None, None
+    if right == "":
+        return y1, None, f"{y1}–present"
+    y2 = to_year(right)
+    if y2 is None or y2 < y1 or y2 < 2002:
+        return None, None, None
+    return y1, y2, f"{y1}–{y2}"
+
+
+def clean_kyb_model_label(mraw: str) -> str:
+    s = re.split(r"[\(\/,]|Exc\.|Incl\.", mraw or "", flags=re.I)[0].strip()
+    tokens = s.split()
+    cleaned = [t for i, t in enumerate(tokens) if not (i > 0 and re.fullmatch(r"[_A-Z]|u|p|7", t) and t not in ("I", "V", "X"))]
+    return " ".join(cleaned).strip(" -")[:60]
+
+
 def infer_category(text: str) -> tuple[str, str]:
     t = (text or "").lower()
-    # NGK / DENSO spark plug code heuristic
     if re.search(r"\b(?:bkr\d|lzkr\d|lkr\d|ilzkr|ik\d{2}|kh\d{2}|k16|k20|fr7|zfr\d)\b", t):
         return ("ignition", "spark_plug")
     rules = [
+        ("airbag", ("safety_restraints", "airbag_safety")),
+        ("seatbelt", ("safety_restraints", "airbag_safety")),
+        ("seat belt", ("safety_restraints", "airbag_safety")),
         ("oil filter", ("filters", "oil_filter")),
         ("cabin", ("filters", "cabin_filter")),
         ("pollen", ("filters", "cabin_filter")),
         ("interior air", ("filters", "cabin_filter")),
         ("air filter", ("filters", "air_filter")),
         ("fuel filter", ("filters", "fuel_filter")),
+        ("glow plug", ("ignition", "glow_plug")),
         ("spark plug", ("ignition", "spark_plug")),
-        ("glow plug", ("ignition", "spark_plug")),
         ("ignition coil", ("ignition", "ignition_coil")),
         ("brake pad", ("brakes", "brake_pad")),
         ("brake lining", ("brakes", "brake_pad")),
         ("brake disc", ("brakes", "brake_disc")),
         ("brake rotor", ("brakes", "brake_disc")),
+        ("brake line", ("brakes", "brake_line")),
+        ("brake hose", ("brakes", "brake_line")),
+        ("caliper", ("brakes", "brakes")),
+        ("steering", ("suspension_steering", "steering")),
         ("shock", ("suspension_steering", "shock_absorber")),
         ("strut", ("suspension_steering", "shock_absorber")),
         ("coil spring", ("suspension_steering", "coil_spring")),
         ("stabilizer", ("suspension_steering", "stabilizer_link")),
         ("control arm", ("suspension_steering", "control_arm")),
         ("bearing", ("suspension_steering", "wheel_bearing")),
+        ("wheel hub", ("suspension_steering", "wheel_hub")),
+        ("mass air flow", ("electrical", "maf_sensor")),
+        ("air mass sensor", ("electrical", "maf_sensor")),
+        ("exhaust gas temperature", ("fuel_exhaust", "exhaust_sensor")),
+        ("egr valve", ("fuel_exhaust", "egr_valve")),
+        ("injector", ("fuel_exhaust", "fuel_injector")),
+        ("high-pressure pump", ("fuel_exhaust", "fuel_pump")),
         ("alternator", ("electrical", "alternator")),
         ("starter", ("electrical", "starter_motor")),
         ("compressor", ("cooling_ac", "ac_compressor")),
@@ -453,15 +516,25 @@ def infer_category(text: str) -> tuple[str, str]:
         ("radiator", ("cooling_ac", "radiator")),
         ("water pump", ("cooling_ac", "water_pump")),
         ("thermostat", ("cooling_ac", "thermostat")),
+        ("fan, engine cooling", ("cooling_ac", "cooling_fan")),
+        ("interior blower", ("cooling_ac", "cabin_blower")),
+        ("charge air cooler", ("cooling_ac", "intercooler")),
+        ("expansion valve", ("cooling_ac", "ac_component")),
+        ("dryer, air conditioning", ("cooling_ac", "ac_component")),
+        ("pressure switch", ("cooling_ac", "ac_component")),
         ("lambda", ("fuel_exhaust", "oxygen_sensor")),
         ("oxygen", ("fuel_exhaust", "oxygen_sensor")),
         ("fuel pump", ("fuel_exhaust", "fuel_pump")),
+        ("fuel line", ("fuel_exhaust", "fuel_system")),
         ("wiper", ("wipers_lighting", "wiper")),
         ("headlamp", ("wipers_lighting", "headlamp_bulb")),
         ("clutch", ("drivetrain", "clutch_kit")),
+        ("transmission", ("drivetrain", "transmission")),
         ("drive shaft", ("drivetrain", "cv_joint")),
+        ("timing", ("engine", "timing_chain")),
         ("belt", ("engine", "drive_belt")),
         ("turbo", ("engine", "turbocharger")),
+        ("sensor", ("electrical", "engine_sensor")),
     ]
     for needle, pair in rules:
         if needle in t:
@@ -568,7 +641,9 @@ def load_egypt_master_families(paths: dict[str, Path]) -> dict[str, Any]:
 
         for m in fam.get("models", []):
             brand_en = m.get("brand") or fam_brand
-            model_en = m["name"]
+            raw_m = m["name"]
+            m_strip = re.sub(rf"^{re.escape(brand_en)}\s+", "", raw_m, flags=re.I).strip()
+            model_en = raw_m if (brand_en.upper() == "MG" and re.match(r"^[3456](\s|$)", m_strip)) else (m_strip or raw_m)
             m_slug = m["slug"]
             vid = f"{slug}:{m_slug}"
             vehicle_id_by_slug[m_slug] = vid
@@ -691,11 +766,12 @@ def load_egypt_master_families(paths: dict[str, Path]) -> dict[str, Any]:
                    powertrain, egypt_popularity, photo_url, active, sold_in_egypt, updated_at)
                 VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s, now())
                 ON CONFLICT (id) DO UPDATE SET
+                  model_en = EXCLUDED.model_en,
                   egypt_popularity = EXCLUDED.egypt_popularity,
-                  photo_url = EXCLUDED.photo_url,
                   years_label = EXCLUDED.years_label,
                   sold_in_egypt = EXCLUDED.sold_in_egypt,
                   updated_at = now()
+                  -- Preserves Phase 1 active/hidden family gate and exact 1:1 photo_url hygiene
                 """,
                 vehicle_rows,
             )
@@ -710,7 +786,9 @@ def load_egypt_master_families(paths: dict[str, Path]) -> dict[str, Any]:
                   name_ar = EXCLUDED.name_ar,
                   specs = EXCLUDED.specs,
                   warnings = EXCLUDED.warnings,
+                  safety_sensitive = carzbot_v2.part_groups.safety_sensitive OR EXCLUDED.safety_sensitive,
                   updated_at = now()
+                  -- Preserves Phase 1 quarantine governance (active, verification_status, quarantine_reason, source_proof)
                 """,
                 part_group_rows,
             )
@@ -831,12 +909,19 @@ def ingest_egypt_filtered_bronze_catalogs(paths: dict[str, Path], gatekeeper_lis
     for row in fvr:
         make = (row.get("make") or "").strip()
         model = (row.get("model") or "").strip()
+        # Reject corrupted Arabic-part-name-as-model rows that previously created `cat_catalog` pollution
+        if re.search(r"[\u0600-\u06FF]", model):
+            continue
         y1, y2 = parse_years(f"{row.get('start_year','')} {row.get('end_year','')}")
+        if y1 is not None and y1 < 2002:
+            continue
         ok, fam_slug = passes_egypt_gate(make, model, y2 or y1)
         if not ok:
             continue
         prod = (row.get("product") or "").strip()
         prefix, brand_en, brand_ar, mpn, brank = detect_catalog_product_brand(prod)
+        if prefix == "cat":
+            continue
         mn = norm_mpn(mpn)
         if not mn:
             continue
@@ -876,6 +961,8 @@ def ingest_egypt_filtered_bronze_catalogs(paths: dict[str, Path], gatekeeper_lis
     ).fetchall()
     denso_kept = 0
     for tid, mpn, title, maker, model, vname, eng, y1, y2 in d_rows:
+        if y1 is not None and y1 < 2002:
+            continue
         ok, fam_slug = passes_egypt_gate(maker or "", model or "", y2 or y1)
         if not ok:
             continue
@@ -929,13 +1016,13 @@ def ingest_egypt_filtered_bronze_catalogs(paths: dict[str, Path], gatekeeper_lis
     k_rows = kcon.execute("SELECT brand, model_raw, year_raw, position, part_number, url FROM fitments").fetchall()
     kyb_kept = 0
     for brand, mraw, yraw, pos, mpn, url in k_rows:
-        y1, y2 = parse_years(yraw or "")
-        if y1 is None and y2 is None:
-            yy = [int(x) for x in re.findall(r"\.(\d{2})\b", yraw or "")]
-            if yy:
-                yrs_conv = [2000 + y if y <= 30 else 1900 + y for y in yy]
-                y1, y2 = min(yrs_conv), max(yrs_conv)
-        ok, fam_slug = passes_egypt_gate(brand or "", mraw or "", y2 or y1)
+        if NON_EGYPT_KYB_RE.search(mraw or ""):
+            continue
+        y1, y2, yrs = parse_kyb_year_strict(yraw or "")
+        if y1 is None or yrs is None:
+            continue
+        short_model = clean_kyb_model_label(mraw or "")
+        ok, fam_slug = passes_egypt_gate(brand or "", short_model, y2 or y1)
         if not ok:
             continue
         mn = norm_mpn(mpn or "")
@@ -953,8 +1040,6 @@ def ingest_egypt_filtered_bronze_catalogs(paths: dict[str, Path], gatekeeper_lis
                 True, "manufacturer_catalog", "kyb_catalog",
             )
             pn_rows.append((pid, "KYB", mpn, mn, "aftermarket", "manufacturer_catalog", 95, url or "", "KYB 2022 official catalog"))
-        short_model = re.split(r"[\(\/,]", mraw or "")[0].strip()[:60]
-        yrs = f"{y1 or ''}–{y2 or 'present'}" if y1 else (yraw or "")
         fit_rows.append((
             pid, None, (brand or "").title(), short_model, yrs, y1, y2, "",
             _family_region(fam_slug),
@@ -969,13 +1054,13 @@ def ingest_egypt_filtered_bronze_catalogs(paths: dict[str, Path], gatekeeper_lis
     s_rows = scon.execute("SELECT brand, model_raw, year_raw, position, part_number, url FROM fitments").fetchall()
     kyb_spring_kept = 0
     for brand, mraw, yraw, pos, mpn, url in s_rows:
-        y1, y2 = parse_years(yraw or "")
-        if y1 is None and y2 is None:
-            yy = [int(x) for x in re.findall(r"\.(\d{2})\b", yraw or "")]
-            if yy:
-                yrs_conv = [2000 + y if y <= 30 else 1900 + y for y in yy]
-                y1, y2 = min(yrs_conv), max(yrs_conv)
-        ok, fam_slug = passes_egypt_gate(brand or "", mraw or "", y2 or y1)
+        if NON_EGYPT_KYB_RE.search(mraw or ""):
+            continue
+        y1, y2, yrs = parse_kyb_year_strict(yraw or "")
+        if y1 is None or yrs is None:
+            continue
+        short_model = clean_kyb_model_label(mraw or "")
+        ok, fam_slug = passes_egypt_gate(brand or "", short_model, y2 or y1)
         if not ok:
             continue
         mn = norm_mpn(mpn or "")
@@ -993,8 +1078,6 @@ def ingest_egypt_filtered_bronze_catalogs(paths: dict[str, Path], gatekeeper_lis
                 True, "manufacturer_catalog", "kyb_catalog",
             )
             pn_rows.append((pid, "KYB", mpn, mn, "aftermarket", "manufacturer_catalog", 95, url or "", "KYB 2022 coil spring official catalog"))
-        short_model = re.split(r"[\(\/,]", mraw or "")[0].strip()[:60]
-        yrs = f"{y1 or ''}–{y2 or 'present'}" if y1 else (yraw or "")
         fit_rows.append((
             pid, None, (brand or "").title(), short_model, yrs, y1, y2, "",
             _family_region(fam_slug),
@@ -1023,7 +1106,9 @@ def ingest_egypt_filtered_bronze_catalogs(paths: dict[str, Path], gatekeeper_lis
                   category = EXCLUDED.category,
                   system_slug = EXCLUDED.system_slug,
                   source_kind = EXCLUDED.source_kind,
+                  safety_sensitive = carzbot_v2.part_groups.safety_sensitive OR EXCLUDED.safety_sensitive,
                   updated_at = now()
+                  -- Preserves Phase 1 quarantine governance (active, verification_status, quarantine_reason, source_proof)
                 """,
                 list(pg_rows.values()),
             )
@@ -1322,8 +1407,10 @@ def sync_typesense_live_index() -> dict[str, Any]:
               COALESCE(array_agg(DISTINCT vf.brand_en) FILTER (WHERE vf.is_egypt_market), '{}') AS vbrands,
               COALESCE(MAX(vf.egypt_rank_score), 50) AS top_score
             FROM carzbot_v2.part_groups pg
+            JOIN carzbot_v2.families f ON f.slug = pg.family_slug
             LEFT JOIN carzbot_v2.part_numbers pn ON pn.part_group_id = pg.id
             LEFT JOIN carzbot_v2.vehicle_fitments vf ON vf.part_group_id = pg.id
+            WHERE pg.active = TRUE AND f.active = TRUE
             GROUP BY pg.id
             """
         ).fetchall()
@@ -1418,14 +1505,17 @@ def run_quality_gate() -> dict[str, Any]:
         counts = conn.execute(
             """
             SELECT
-              (SELECT count(*)::int FROM carzbot_v2.egypt_vehicles) AS vehicles,
-              (SELECT count(*)::int FROM carzbot_v2.egypt_vehicles WHERE sold_in_egypt = TRUE) AS egypt_sold,
-              (SELECT count(*)::int FROM carzbot_v2.part_groups) AS part_groups,
-              (SELECT count(*)::int FROM carzbot_v2.part_numbers) AS part_numbers,
-              (SELECT count(*)::int FROM carzbot_v2.vehicle_fitments WHERE is_egypt_market = TRUE) AS egypt_fitments,
-              (SELECT count(*)::int FROM carzbot_v2.part_groups WHERE name_ar ~ '01[0125][0-9]{8}' OR specs ~ '01[0125][0-9]{8}') AS pii_leaks,
-              (SELECT count(*)::int FROM carzbot_v2.part_groups WHERE category IN ('brake_pad','brake_disc','shock_absorber','coil_spring') AND safety_sensitive = FALSE) AS unsafe_unflagged,
-              (SELECT count(DISTINCT family_slug)::int FROM carzbot_v2.egypt_vehicles) AS distinct_families
+              (SELECT count(*)::int FROM carzbot_v2.egypt_vehicles WHERE active = TRUE) AS vehicles,
+              (SELECT count(*)::int FROM carzbot_v2.egypt_vehicles WHERE active = TRUE AND sold_in_egypt = TRUE) AS egypt_sold,
+              (SELECT count(*)::int FROM carzbot_v2.part_groups WHERE active = TRUE) AS part_groups,
+              (SELECT count(*)::int FROM carzbot_v2.part_numbers pn JOIN carzbot_v2.part_groups pg ON pg.id = pn.part_group_id WHERE pg.active = TRUE) AS part_numbers,
+              (SELECT count(*)::int FROM carzbot_v2.vehicle_fitments vf JOIN carzbot_v2.part_groups pg ON pg.id = vf.part_group_id WHERE pg.active = TRUE AND vf.is_egypt_market = TRUE) AS egypt_fitments,
+              (SELECT count(*)::int FROM carzbot_v2.part_groups WHERE active = TRUE AND (name_ar ~ '01[0125][0-9]{8}' OR specs ~ '01[0125][0-9]{8}')) AS pii_leaks,
+              (SELECT count(*)::int FROM carzbot_v2.part_groups WHERE active = TRUE AND safety_sensitive = FALSE AND (
+                category IN ('brake_pad','brake_disc','brake_caliper','brake_hose','brake_line','brake_master_cylinder','brakes','shock_absorber','coil_spring','control_arm','tie_rod','stabilizer_link','wheel_bearing','wheel_hub','steering_rack','steering','suspension','fuel_pump','fuel_filter','fuel_system','timing_belt','timing_chain','drive_belt','airbag_safety','airbag','seatbelt','tyre','cv_joint','clutch_kit','abs_sensor')
+                OR name_en ~* '(brake|steering|airbag|seat ?belt|suspension|knuckle|caliper|master cylinder|tie rod|ball joint|control arm|wheel hub|bearing|timing belt|timing chain|fuel pump|fuel line|fuel rail|abs sensor|esp)'
+              )) AS unsafe_unflagged,
+              (SELECT count(DISTINCT slug)::int FROM carzbot_v2.families WHERE active = TRUE) AS distinct_families
             """
         ).fetchone()
         vgv_hyundai = conn.execute(
@@ -1447,10 +1537,10 @@ def run_quality_gate() -> dict[str, Any]:
         "distinct_families": counts[7],
         "vgv_hyundai_kia_links": vgv_hyundai,
     }
-    assert report["vehicles"] >= 215, f"Quality Gate FAIL: vehicles dropped ({report['vehicles']})"
-    assert report["distinct_families"] >= 14, f"Quality Gate FAIL: families dropped ({report['distinct_families']})"
-    assert report["part_groups"] >= 5500, f"Quality Gate FAIL: part_groups dropped ({report['part_groups']})"
-    assert report["egypt_fitments"] >= 44000, f"Quality Gate FAIL: fitments dropped ({report['egypt_fitments']})"
+    assert report["vehicles"] >= 180, f"Quality Gate FAIL: active vehicles dropped ({report['vehicles']})"
+    assert report["distinct_families"] >= 14, f"Quality Gate FAIL: active families dropped ({report['distinct_families']})"
+    assert report["part_groups"] >= 3500, f"Quality Gate FAIL: active verified part_groups dropped ({report['part_groups']})"
+    assert report["egypt_fitments"] >= 25000, f"Quality Gate FAIL: active Egypt fitments dropped ({report['egypt_fitments']})"
     assert report["pii_leaks"] == 0, f"Quality Gate FAIL: PII phone leak detected ({report['pii_leaks']})"
     assert report["unsafe_unflagged"] == 0, f"Quality Gate FAIL: unflagged safety parts ({report['unsafe_unflagged']})"
     assert report["vgv_hyundai_kia_links"] >= 2, "Quality Gate FAIL: VGV <-> Hyundai/Kia symmetry broken!"

@@ -55,7 +55,7 @@ def translate_missing_arabic_parts(max_batch: int = 35) -> dict[str, int]:
     needs_trans: list[tuple[str, str]] = []
     with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
         rows = conn.execute(
-            "SELECT id, name_en, name_ar FROM carzbot_v2.part_groups ORDER BY updated_at DESC LIMIT 6000"
+            "SELECT id, name_en, name_ar FROM carzbot_v2.part_groups WHERE active = TRUE ORDER BY updated_at DESC LIMIT 6000"
         ).fetchall()
         for pid, nen, nar in rows:
             nar_s = (nar or "").strip()
@@ -126,9 +126,15 @@ def link_cross_brand_equivalences() -> dict[str, Any]:
             SELECT pn.mpn_norm, pg.category, array_agg(DISTINCT pg.id) AS gids, array_agg(DISTINCT pg.family_slug) AS fams
             FROM carzbot_v2.part_numbers pn
             JOIN carzbot_v2.part_groups pg ON pg.id = pn.part_group_id
-            WHERE length(pn.mpn_norm) >= 5
+            JOIN carzbot_v2.families f ON f.slug = pg.family_slug
+            WHERE pg.active = TRUE
+              AND f.active = TRUE
+              AND pg.verification_status IN ('verified_primary', 'admin_verified')
+              AND length(pn.mpn_norm) >= 5
               AND pn.confidence_tier IN ('manufacturer_catalog', 'shared_oe_cross_ref', 'vgv_regional_oem')
-              AND pg.category <> 'engine_assembly'
+              AND pg.category NOT IN ('engine_assembly', 'body_exterior', 'interior_trim', 'wiring_electrical')
+              AND pg.id !~* '(alternator-o2|alternator-battery|fuel-pump-trans|radiator-condenser|waterpump-thermostat|belts-clutch)'
+              AND NOT (pg.category = 'alternator' AND pn.mpn_norm LIKE '0258%')
             GROUP BY pn.mpn_norm, pg.category
             HAVING count(DISTINCT pg.id) >= 2 AND count(DISTINCT pg.family_slug) >= 2
             LIMIT 250
