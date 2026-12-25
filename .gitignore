@@ -61,3 +61,8 @@ __pycache__/
 *.har
 *.trace
 *.bak
+
+# Phase 0 hygiene: exclude raw datasets, generated PDFs & archives
+/data/
+*.pdf
+.ruff_cache/

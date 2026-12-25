@@ -9,3 +9,8 @@ playwright-report/
 coverage/
 *.tsbuildinfo
 .venv/
+
+# Phase 0 hygiene: exclude raw datasets, generated PDFs & archives
+data/
+*.pdf
+.ruff_cache/
