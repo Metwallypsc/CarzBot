@@ -321,10 +321,11 @@ SAFETY_CATEGORIES = {
 }
 
 NON_EGYPT_KYB_RE = re.compile(
-    r"\b(tdi|jtd|jtdm|hdi|dci|crdi|cdti|tdci|sdi|dti|d4d|d-4d|diesel|bi[\s-]?fuel|lpg|cng|"
-    r"estate|touring|turnier|variant|sportwagon|wagon|break|sw\b|combi|kombi|st\b|"
+    r"\b(tdi|jtd|jtdm|hdi|dci|crdi|cdti|tdci|sdi|dti|d4d|d-4d|multijet|diesel|bi[\s-]?fuel|lpg|cng|"
+    r"estate|touring|tourer|turnier|variant|avant|sportwagon|wagon|break|sw\b|combi|kombi|st\b|"
+    r"4x4|4wd|awd|quattro|4motion|4matic|"
     r"cabrio|cabriolet|convertible|roadster|spider|pluriel|cc\b|"
-    r"van\b|box\b|cargo|kasten|panel|pickup|pick-up|sprinter|transporter|crafter|caddy|berlingo|partner|kangoo|doblo cargo|jumpy|jumper|boxer|ducato|master|trafic|movano|vivaro|combo)\b",
+    r"van\b|box\b|cargo|kasten|panel|pickup|pick-up|sprinter|transporter|crafter|caddy|berlingo|partner|kangoo|doblo cargo|jumpy|jumper|boxer|ducato|master|trafic|movano|vivaro|combo)\b|at\s+11th\s+position",
     re.I,
 )
 
@@ -758,6 +759,17 @@ def load_egypt_master_families(paths: dict[str, Path]) -> dict[str, Any]:
 
     with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
         with conn.cursor() as cur:
+            # Snapshot already-curated/quarantined part_group IDs so nightly sync NEVER re-inserts
+            # stripped unverified secondary codes, bad cross-model donors, or overwrites Phase 1 categories!
+            locked_pg_ids = {
+                r[0]
+                for r in cur.execute(
+                    "SELECT id FROM carzbot_v2.part_groups WHERE active = FALSE OR COALESCE(source_proof, '') <> ''"
+                ).fetchall()
+            }
+            fresh_pn_rows = [r for r in part_number_rows if r[0] not in locked_pg_ids]
+            fresh_fit_rows = [r for r in fitment_rows if r[0] not in locked_pg_ids]
+
             cur.executemany(
                 """
                 INSERT INTO carzbot_v2.egypt_vehicles
@@ -788,31 +800,33 @@ def load_egypt_master_families(paths: dict[str, Path]) -> dict[str, Any]:
                   warnings = EXCLUDED.warnings,
                   safety_sensitive = carzbot_v2.part_groups.safety_sensitive OR EXCLUDED.safety_sensitive,
                   updated_at = now()
-                  -- Preserves Phase 1 quarantine governance (active, verification_status, quarantine_reason, source_proof)
+                  -- Preserves Phase 1 quarantine governance, source_proof, and reclassified system_slug/category
                 """,
                 part_group_rows,
             )
-            cur.executemany(
-                """
-                INSERT INTO carzbot_v2.part_numbers
-                  (part_group_id, brand, mpn, mpn_norm, kind, confidence_tier, brand_rank, source_url, notes)
-                VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s)
-                ON CONFLICT (part_group_id, brand, mpn_norm, kind) DO NOTHING
-                """,
-                part_number_rows,
-            )
-            cur.executemany(
-                """
-                INSERT INTO carzbot_v2.vehicle_fitments
-                  (part_group_id, vehicle_id, brand_en, model_en, years_label, year_from, year_to,
-                   engine_spec, region, shared_number, confidence_tier, is_egypt_market,
-                   fitment_role, egypt_rank_score, source_url, notes)
-                VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
-                ON CONFLICT (part_group_id, brand_en, model_en, years_label, fitment_role) DO UPDATE SET
-                  egypt_rank_score = GREATEST(carzbot_v2.vehicle_fitments.egypt_rank_score, EXCLUDED.egypt_rank_score)
-                """,
-                fitment_rows,
-            )
+            if fresh_pn_rows:
+                cur.executemany(
+                    """
+                    INSERT INTO carzbot_v2.part_numbers
+                      (part_group_id, brand, mpn, mpn_norm, kind, confidence_tier, brand_rank, source_url, notes)
+                    VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s)
+                    ON CONFLICT (part_group_id, brand, mpn_norm, kind) DO NOTHING
+                    """,
+                    fresh_pn_rows,
+                )
+            if fresh_fit_rows:
+                cur.executemany(
+                    """
+                    INSERT INTO carzbot_v2.vehicle_fitments
+                      (part_group_id, vehicle_id, brand_en, model_en, years_label, year_from, year_to,
+                       engine_spec, region, shared_number, confidence_tier, is_egypt_market,
+                       fitment_role, egypt_rank_score, source_url, notes)
+                    VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
+                    ON CONFLICT (part_group_id, brand_en, model_en, years_label, fitment_role) DO UPDATE SET
+                      egypt_rank_score = GREATEST(carzbot_v2.vehicle_fitments.egypt_rank_score, EXCLUDED.egypt_rank_score)
+                    """,
+                    fresh_fit_rows,
+                )
         conn.commit()
 
     # Also load ALL dynamic Egypt vehicles from Neon `carzbot_v2.egypt_vehicles` into the Gatekeeper

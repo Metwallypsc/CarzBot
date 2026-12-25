@@ -7,7 +7,7 @@ import {useEnglish} from './language';
 export function YearPicker({value,vehicle,onChange,choices=[],id}:{value?:number|null;vehicle:string;onChange?:(y:number)=>void;choices?:number[];id?:string}){
  const en=useEnglish();
  const top=new Date().getUTCFullYear()+1;
- const options=Array.from(new Set([...choices,...(value?[value]:[]),...Array.from({length:top-1899},(_,i)=>top-i)]));
+ const options=Array.from(new Set([...choices,...(value?[value]:[]),...Array.from({length:top-1899},(_,i)=>top-i)])).sort((a,b)=>b-a);
  return <label className="inline-flex min-h-10 flex-wrap max-w-full items-center gap-2 rounded-xl border border-teal-900/20 bg-white px-3 py-1.5 text-sm font-bold text-teal-950 focus-within:ring-2 focus-within:ring-teal-600">
   <CalendarDays size={16} aria-hidden className="shrink-0 text-teal-700"/>
   <span>{en?'Model year':'سنة الموديل'}</span>

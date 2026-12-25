@@ -5,6 +5,8 @@ import { auth } from '@/auth';
 import { boundedJson } from '@/lib/bounded-json';
 import { isSameOrigin } from '@/lib/guest-session';
 import { getV2Sql } from '@/lib/v2-db';
+import { clearV2SearchCaches } from '@/lib/search/v2-search';
+import { clearLiveFamilyCache } from '@/lib/search/families/live-catalog';
 
 export const dynamic = 'force-dynamic';
 
@@ -297,6 +299,8 @@ export async function POST(request: Request) {
           WHERE id = ${d.partGroupId}
         `;
       }
+      clearV2SearchCaches();
+      clearLiveFamilyCache();
       return NextResponse.json({ ok: true });
     }
 
@@ -306,6 +310,8 @@ export async function POST(request: Request) {
         SET active = FALSE
         WHERE part_group_id = ${d.partGroupId} AND override_type = ${d.overrideType}
       `;
+      clearV2SearchCaches();
+      clearLiveFamilyCache();
       return NextResponse.json({ ok: true });
     }
 
@@ -323,6 +329,8 @@ export async function POST(request: Request) {
           WHERE id = ${d.id}
         `;
       }
+      clearV2SearchCaches();
+      clearLiveFamilyCache();
       return NextResponse.json({ ok: true });
     }
 
@@ -344,6 +352,8 @@ export async function POST(request: Request) {
           active = TRUE,
           updated_at = now()
       `;
+      clearV2SearchCaches();
+      clearLiveFamilyCache();
       return NextResponse.json({ ok: true, slug: d.slug });
     }
 
@@ -366,6 +376,8 @@ export async function POST(request: Request) {
           sold_in_egypt = EXCLUDED.sold_in_egypt,
           updated_at = now()
       `;
+      clearV2SearchCaches();
+      clearLiveFamilyCache();
       return NextResponse.json({ ok: true, id });
     }
 
@@ -428,6 +440,8 @@ export async function POST(request: Request) {
         )
         ON CONFLICT DO NOTHING
       `;
+      clearV2SearchCaches();
+      clearLiveFamilyCache();
       return NextResponse.json({ ok: true, id });
     }
 
@@ -438,6 +452,8 @@ export async function POST(request: Request) {
         VALUES (${d.aliasKind}, ${d.canonicalKey.toLowerCase()}, ${d.aliasValue}, ${d.familySlug ?? ''}, ${'admin:' + author}, TRUE, now())
         ON CONFLICT (alias_kind, canonical_key, alias_value) DO UPDATE SET active = TRUE, updated_at = now()
       `;
+      clearV2SearchCaches();
+      clearLiveFamilyCache();
       return NextResponse.json({ ok: true });
     }
 

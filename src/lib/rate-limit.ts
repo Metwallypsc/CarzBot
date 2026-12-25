@@ -2,6 +2,8 @@ import "server-only";
 import {createHmac} from "node:crypto";
 import {sqlClient} from "@/db";
 
+export const GUEST_SEARCH_LIMIT = 20;
+
 const localRateStore = new Map<string, { attempts: number; windowStart: number }>();
 const localGuestStore = new Map<string, number>();
 const WINDOW_MS = 15 * 60 * 1000;
@@ -19,7 +21,7 @@ function reserveLocalRate(scope: string, max: number): boolean {
 }
 
 export function recordLocalGuestSearch(guestId: string): number {
-  const next = Math.min(3, (localGuestStore.get(guestId) ?? 0) + 1);
+  const next = Math.min(GUEST_SEARCH_LIMIT, (localGuestStore.get(guestId) ?? 0) + 1);
   localGuestStore.set(guestId, next);
   return next;
 }

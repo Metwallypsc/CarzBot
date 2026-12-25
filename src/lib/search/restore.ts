@@ -1,6 +1,7 @@
 import 'server-only';
 import { sqlClient } from '@/db';
 import { redactVinPii } from '@/lib/privacy';
+import { GUEST_SEARCH_LIMIT } from '@/lib/rate-limit';
 import { smartSearch } from './smart-search';
 
 // Recreate only the exact recorded set under the current actor. Never spend quota on navigation.
@@ -19,6 +20,6 @@ export async function restoreSearch(query:string, userId:number|null, guestId:st
   const result=await smartSearch(query,modelId);
   const ids=[...result.hits,...result.familyParts,...result.ownerReports,...result.evMatches,...result.community].map(row=>row.id);
   if (JSON.stringify(ids)!==JSON.stringify(event.result_ids)) return null;
-  return {query,...result,remaining:guestId?3-Number(event.searches):null,
+  return {query,...result,remaining:guestId?GUEST_SEARCH_LIMIT-Number(event.searches):null,
     eventId:ids.length?String(event.id):null,votes:(event.votes??{}) as Record<string,'helpful'|'not_helpful'|'suspected_mismatch'>};
 }

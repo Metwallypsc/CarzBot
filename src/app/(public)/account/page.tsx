@@ -1,5 +1,4 @@
 import {missingDirectory} from '@/lib/search/directory-schema';
-import {getFamilyPartById} from '@/lib/search/families';
 import {vehicleLabel} from '@/lib/search/vehicle-types';
 import {CarFront, History, Bookmark, LogOut, Search, ArrowUpRight, ShieldCheck, LockKeyhole} from 'lucide-react';
 import {getEnglish} from '@/lib/locale';
@@ -15,7 +14,8 @@ export default async function Account(){const session=await auth();if(!session?.
  sqlClient`SELECT brand,model,model_year FROM saved_model_years s
  JOIN carzbot_catalog.vehicle_models USING(make_key,model_key)
  WHERE user_id=${Number(session.user.id)} ORDER BY s.created_at DESC LIMIT 100`.catch(missingDirectory),
- sqlClient`SELECT m.id,m.name_ar AS model,b.name_ar AS brand,m.name_en AS model_en,b.name_en AS brand_en FROM saved_vehicles v JOIN car_models m ON m.id=v.model_id JOIN car_makes b ON b.id=m.make_id WHERE v.user_id=${Number(session.user.id)} ORDER BY v.created_at DESC LIMIT 100`,sqlClient`SELECT p.product_id,(SELECT min(c.manufacturer||' '||c.mpn) FROM carzbot_catalog.claims c JOIN carzbot_catalog.active_release a USING(sha) WHERE a.slot=1 AND c.product_id=p.product_id) AS label FROM saved_catalog_parts p WHERE user_id=${Number(session.user.id)} ORDER BY p.created_at DESC LIMIT 100`,
+ sqlClient`SELECT m.id,m.name_ar AS model,b.name_ar AS brand,m.name_en AS model_en,b.name_en AS brand_en FROM saved_vehicles v JOIN car_models m ON m.id=v.model_id JOIN car_makes b ON b.id=m.make_id WHERE v.user_id=${Number(session.user.id)} ORDER BY v.created_at DESC LIMIT 100`,
+ sqlClient`SELECT p.product_id, pg.name_en, pg.name_ar FROM saved_catalog_parts p LEFT JOIN carzbot_v2.part_groups pg ON pg.id = p.product_id AND pg.active = TRUE WHERE p.user_id=${Number(session.user.id)} ORDER BY p.created_at DESC LIMIT 100`,
  sqlClient`SELECT id,query FROM search_events WHERE user_id=${Number(session.user.id)} ORDER BY created_at DESC LIMIT 3`]);
 
  const name=session.user.name?.trim()||(en?'CarzBot member':'عضو CarzBot');
@@ -61,8 +61,7 @@ export default async function Account(){const session=await auth();if(!session?.
      {!parts.length&&<><p className="mb-4 text-sm leading-6 text-slate-600">{en?'Save catalog parts to find them again.':'احفظ القطع من الكتالوج علشان ترجع لها بسهولة.'}</p><Link className={link} href="/">{en?'Find a part':'ابحث عن قطعة'}<ArrowUpRight size={15}/></Link></>}
      {parts.map(p=>{
       const pid=String(p.product_id);
-      const fam=p.label?null:getFamilyPartById(pid);
-      const label=p.label?String(p.label):fam?(en?fam.part.nameEn:fam.part.nameAr):null;
+      const label=en?(p.name_en?String(p.name_en):null):(p.name_ar?String(p.name_ar):p.name_en?String(p.name_en):null);
       return <div key={pid} className={row}>
        {label?<Link className="break-words font-semibold hover:underline" href={`/parts/${encodeURIComponent(pid)}`}><bdi>{label}</bdi></Link>:<span>{en?'Unavailable in this release':'قطعة غير متاحة في الإصدار الحالي'}</span>}
        <form action={removePart}><input type="hidden" name="productId" value={pid}/><button className="p-1 text-slate-600 underline">{en?'Remove':'إزالة'}</button></form>

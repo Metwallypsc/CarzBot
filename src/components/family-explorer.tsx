@@ -3,7 +3,6 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import {
   BatteryCharging,
-  Car,
   ChevronDown,
   ChevronUp,
   CloudRain,
@@ -26,6 +25,7 @@ import {
 import { useEnglish } from './language';
 import { FamilyPartCard } from './family-part-card';
 import { OwnerReportCard } from './owner-report-card';
+import { CarSilhouette } from './car-silhouette';
 import type { FamilyConnection, FamilyDatabase, OwnerReport } from '@/lib/search/families/types';
 
 const SYSTEM_ICONS: Record<string, typeof Wrench> = {
@@ -361,12 +361,7 @@ export function FamilyExplorer({
                         className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
                       />
                     ) : (
-                      <div className="flex h-full flex-col items-center justify-center gap-1.5 bg-gradient-to-br from-[#0e3834] via-[#134a43] to-[#1a5f56] p-3 text-center text-white">
-                        <Car size={24} className="text-teal-200" aria-hidden />
-                        <span className="line-clamp-1 text-[11px] font-extrabold text-white" dir="ltr">
-                          {m.name.replace(/^Sinotruk\s+/i, '')}
-                        </span>
-                      </div>
+                      <CarSilhouette compact label={m.name.replace(/^Sinotruk\s+/i, '')} />
                     )}
                   </div>
 

@@ -22,7 +22,11 @@ export async function POST(req:Request){
  const rows=await sqlClient`INSERT INTO password_reset_tokens(token_hash,user_id,expires_at) VALUES (${hash},${Number(user.id)},now()+interval '20 minutes') ON CONFLICT(user_id) DO UPDATE SET token_hash=excluded.token_hash,expires_at=excluded.expires_at WHERE password_reset_tokens.expires_at<now() RETURNING token_hash`;
  if(!rows.length)return accepted();const url=new URL("/reset/confirm",base);url.hash=token;
  const sent=await sendAccountEmail({to:email,subject:"Reset your CarzBot password",text:`If you requested a password reset, use this link: ${url.toString()}`});
- if(!sent){await sqlClient`DELETE FROM password_reset_tokens WHERE token_hash=${hash}`;console.warn("Recovery delivery failed");}
+ if(!sent){
+  await sqlClient`DELETE FROM password_reset_tokens WHERE token_hash=${hash}`;
+  console.warn("Recovery delivery failed");
+  return NextResponse.json({error:"تعذر إرسال رسالة الاسترجاع حاليًا. استخدم تسجيل الدخول بحساب Google أو حاول لاحقًا."},{status:503,...noStore});
+ }
  return accepted();
- }catch{return accepted();}
+ }catch{return NextResponse.json({error:"تعذر استرجاع كلمة المرور مؤقتًا."},{status:503,...noStore});}
 }

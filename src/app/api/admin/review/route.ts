@@ -6,6 +6,9 @@ import { boundedJson } from '@/lib/bounded-json';
 import { isSameOrigin } from '@/lib/guest-session';
 import { getV2Sql } from '@/lib/v2-db';
 import { typesenseHealth } from '@/lib/search/typesense-v2';
+import { clearV2SearchCaches } from '@/lib/search/v2-search';
+import { categoryToSystem, clearLiveFamilyCache } from '@/lib/search/families/live-catalog';
+import { canonicalBrand } from '@/lib/search/intent';
 
 export const dynamic = 'force-dynamic';
 
@@ -144,25 +147,62 @@ export async function POST(request: Request) {
 
       const ext = rec.extracted_json ?? {};
       const cat = String(ext.part_category || 'engine_assembly');
-      const targetVeh = String(ext.target_vehicle || 'VGV U70 Pro');
+      const targetVeh = String(ext.target_vehicle || '').trim();
       const donorBrand = d.donorBrand || String(ext.replacement_brand || '').trim();
       const donorModel = d.donorModel || String(ext.replacement_model || '').trim();
       const partNo = d.partNumber || String(ext.part_number || '').trim();
-      const nameAr = d.nameAr || String(ext.summary_ar || `بديل معتمد (${targetVeh})`).slice(0, 180);
+      const nameAr = d.nameAr || String(ext.summary_ar || `بديل معتمد (${targetVeh || donorBrand || 'مصر'})`).slice(0, 180);
       const pgId = `llm:approved-${rec.id}`;
+      const sysSlug = categoryToSystem(cat);
+
+      // Dynamically infer family_slug from target_vehicle (or donor brand) — NEVER hardcode 'vgv'!
+      let inferredFamily = 'vgv';
+      const firstToken = targetVeh.split(/\s+/)[0] || donorBrand || '';
+      const brandGuess = canonicalBrand(firstToken);
+      const famMatch = (await sql`
+        SELECT slug FROM carzbot_v2.families
+        WHERE active = TRUE
+          AND (
+            lower(${brandGuess}) = ANY(SELECT lower(b) FROM unnest(brands) b)
+            OR lower(${targetVeh}) LIKE '%' || lower(slug) || '%'
+          )
+        ORDER BY display_order ASC
+        LIMIT 1
+      `) as unknown as Array<{ slug: string }>;
+      if (famMatch[0]?.slug) {
+        inferredFamily = famMatch[0].slug;
+      } else if (targetVeh) {
+        const vehMatch = (await sql`
+          SELECT family_slug FROM carzbot_v2.egypt_vehicles
+          WHERE active = TRUE AND (
+            lower(${targetVeh}) LIKE '%' || lower(model_en) || '%'
+            OR lower(brand_en || ' ' || model_en) LIKE '%' || lower(${targetVeh}) || '%'
+          )
+          ORDER BY egypt_popularity DESC
+          LIMIT 1
+        `) as unknown as Array<{ family_slug: string }>;
+        if (vehMatch[0]?.family_slug) inferredFamily = vehMatch[0].family_slug;
+      }
 
       await sql`
         INSERT INTO carzbot_v2.part_groups
           (id, family_slug, system_slug, category, photo_category, name_en, name_ar,
-           specs, warnings, safety_sensitive, best_tier, source_kind, updated_at)
+           specs, warnings, safety_sensitive, best_tier, source_kind,
+           active, verification_status, source_proof, updated_at)
         VALUES
-          (${pgId}, 'vgv', 'engine', ${cat}, ${cat},
-           ${`Verified Community Replacement — ${targetVeh}`}, ${nameAr},
+          (${pgId}, ${inferredFamily}, ${sysSlug}, ${cat}, ${cat},
+           ${`Verified Community Replacement — ${targetVeh || donorBrand || inferredFamily}`}, ${nameAr},
            ${`Human-approved from AI extraction #${rec.id} (${rec.source_ref})`},
            ${rec.safety_sensitive ? 'قطعة أمان: يرجى المطابقة مع الفني قبل التركيب.' : ''},
-           ${Boolean(rec.safety_sensitive)}, 'shared_oe_cross_ref', 'llm_approved', now())
+           ${Boolean(rec.safety_sensitive)}, 'shared_oe_cross_ref', 'llm_approved',
+           TRUE, 'admin_verified', ${`admin_review:${rec.id}:${reviewer}`}, now())
         ON CONFLICT (id) DO UPDATE SET
+          family_slug = EXCLUDED.family_slug,
+          system_slug = EXCLUDED.system_slug,
           name_ar = EXCLUDED.name_ar,
+          active = TRUE,
+          verification_status = 'admin_verified',
+          source_proof = EXCLUDED.source_proof,
           updated_at = now()
       `;
 
@@ -194,7 +234,9 @@ export async function POST(request: Request) {
         SET status = 'approved', reviewed_by = ${reviewer}, reviewed_at = now()
         WHERE id = ${d.id}
       `;
-      return NextResponse.json({ ok: true, promotedPartId: pgId });
+      clearV2SearchCaches();
+      clearLiveFamilyCache();
+      return NextResponse.json({ ok: true, promotedPartId: pgId, familySlug: inferredFamily, systemSlug: sysSlug });
     }
 
     if (d.action === 'create_override') {
@@ -204,6 +246,8 @@ export async function POST(request: Request) {
           (part_group_id, override_type, payload, reason, author_email, active)
         VALUES (${d.partGroupId}, ${d.overrideType}, ${JSON.stringify(payload)}::jsonb, ${d.reason ?? ''}, ${reviewer}, TRUE)
       `;
+      clearV2SearchCaches();
+      clearLiveFamilyCache();
       return NextResponse.json({ ok: true });
     }
 
@@ -213,6 +257,8 @@ export async function POST(request: Request) {
         SET active = ${d.active}
         WHERE id = ${d.id}
       `;
+      clearV2SearchCaches();
+      clearLiveFamilyCache();
       return NextResponse.json({ ok: true });
     }
 

@@ -1,10 +1,8 @@
 import 'server-only';
+import { getV2Sql } from '@/lib/v2-db';
 import { sqlClient } from '@/db';
-import { CATEGORY, numberKey, parseSearch } from './intent';
-import { activeCatalog, publishedHits } from './release-search';
-import { attachDimensions } from './technical';
-import { attachOffers } from './offers';
-import { getFamilyPartById, searchFamilies } from './families';
+import { numberKey } from './intent';
+import { loadV2CuratedOverrides } from './v2-search';
 import type {
   OemAftermarketItem,
   OemCompatiblesResponse,
@@ -13,23 +11,10 @@ import type {
   OemVehicleFitment,
 } from './automotive-dataset-types';
 
-function formatAppYear(app: { model_year?: unknown; production_from?: unknown; production_to?: unknown }): string {
-  if (typeof app.model_year === 'number' || (typeof app.model_year === 'string' && /^\d{4}/.test(app.model_year))) {
-    return String(app.model_year).slice(0, 4);
-  }
-  const f = typeof app.production_from === 'string' ? app.production_from.slice(0, 4) : '';
-  const t = typeof app.production_to === 'string' ? app.production_to.slice(0, 4) : '';
-  if (f && t) return f === t ? f : `${f}–${t}`;
-  if (f) return `${f}+`;
-  return '—';
-}
-
 /**
- * AutoWiz + PartWiz quality OEM Cross-Reference & Inventory-Scoped Resolver.
- * - Accepts ANY OEM or aftermarket part number (spaces, dashes, slashes ignored).
- * - Resolves OE-to-OE cross-references, OE-to-aftermarket equivalents, physical dimensions (mm),
- *   full vehicle fitment (Brand | Model | Years | Engine), live CarzBot supplier offers,
- *   AND optional retailer inventory SKU matching (AutoWiz's signature B2B workflow).
+ * OEM Cross-Reference & Inventory-Scoped Resolver — strictly powered by Neon `carzbot_v2`
+ * (`WHERE pg.active = TRUE AND f.active = TRUE`) + live `carzbot_supplier_offers`.
+ * Zero legacy `carzbot_catalog` or unverified static JSON leaks.
  */
 export async function resolveOemCompatibles(
   partNumber: string,
@@ -70,26 +55,7 @@ export async function resolveOemCompatibles(
     };
   }
 
-  const intent = {
-    ...parseSearch('', []),
-    mode: 'identifier' as const,
-    exactNumber: normalized,
-  };
-
-  // Query BOTH Family Master DBs (local instant) AND Live Published Neon Catalog (with OE chains + offers)
-  const familyParts = searchFamilies(intent, raw);
-  let hits: Awaited<ReturnType<typeof publishedHits>> = [];
-  try {
-    const catalog = await activeCatalog(sqlClient, false);
-    if (catalog.sha) {
-      hits = await publishedHits(sqlClient, catalog, intent);
-      attachDimensions(hits);
-      await attachOffers(hits).catch(() => {});
-    }
-  } catch {
-    // Allow Family Master DB lookups to still work offline / without DB
-  }
-
+  const sql = getV2Sql();
   const oeMap = new Map<string, OemCrossRefItem>();
   const aftermarketMap = new Map<string, OemAftermarketItem>();
   const vehicleMap = new Map<string, OemVehicleFitment>();
@@ -97,175 +63,123 @@ export async function resolveOemCompatibles(
   let category: string | null = null;
   let partNameAr: string | null = null;
   let partNameEn: string | null = null;
-  let dimensionsMm: number[] | null = null;
 
-  // 1) Collect from Live Published Neon Catalog (MANN, WIX, BIG Filter, MASUMA, etc. + OE links)
-  for (const hit of hits) {
-    if (!category) category = hit.category;
-    if (!partNameAr) partNameAr = CATEGORY[hit.category]?.label ?? hit.name;
-    if (!partNameEn) {
-      partNameEn = hit.category
-        .split('_')
-        .map(w => w.charAt(0).toUpperCase() + w.slice(1))
-        .join(' ');
-    }
-    const mm = hit.measurement?.mm ?? null;
-    if (!dimensionsMm && mm?.length) dimensionsMm = mm;
+  if (sql) {
+    const overrides = await loadV2CuratedOverrides();
+    const matchedGroups = (await sql`
+      SELECT DISTINCT pg.id, pg.category, pg.name_ar, pg.name_en
+      FROM carzbot_v2.part_numbers pn
+      JOIN carzbot_v2.part_groups pg ON pg.id = pn.part_group_id
+      JOIN carzbot_v2.families f ON f.slug = pg.family_slug
+      WHERE pg.active = TRUE AND f.active = TRUE
+        AND pn.mpn_norm = ${normalized}
+      LIMIT 12
+    `) as unknown as Array<{ id: string; category: string; name_ar: string; name_en: string }>;
 
-    const mpnKey = numberKey(hit.mpn);
-    const brandName = (hit.manufacturer ?? hit.supplier ?? 'OEM').trim();
-    if (mpnKey) {
-      const key = `${brandName.toLowerCase()}|${mpnKey}`;
-      if (!aftermarketMap.has(key)) {
-        aftermarketMap.set(key, {
-          brand: brandName,
-          mpn: hit.mpn,
-          normalized: mpnKey,
-          category: hit.category,
-          dimensionsMm: mm,
-          sourceUrl: hit.applications[0]?.source?.startsWith('https://') ? hit.applications[0].source : null,
-          inRetailerStock: inventoryMap.has(mpnKey),
-        });
-      }
-    }
+    const activeIds = matchedGroups
+      .filter(g => !overrides.get(g.id)?.suppressed)
+      .map(g => g.id);
 
-    for (const oe of hit.oeReferences ?? []) {
-      const k = numberKey(oe.number);
-      if (!k) continue;
-      const mapKey = `${oe.issuer.toUpperCase()}|${k}`;
-      if (!oeMap.has(mapKey)) {
-        oeMap.set(mapKey, { issuer: oe.issuer, number: oe.number, normalized: k });
-      }
-    }
+    if (activeIds.length > 0) {
+      const first = matchedGroups.find(g => g.id === activeIds[0])!;
+      category = first.category;
+      partNameAr = overrides.get(first.id)?.nameAr ?? first.name_ar;
+      partNameEn = first.name_en;
 
-    for (const sh of hit.shared ?? []) {
-      const sk = numberKey(sh.mpn);
-      if (sk) {
-        const key = `${sh.maker.toLowerCase()}|${sk}`;
-        if (!aftermarketMap.has(key)) {
-          aftermarketMap.set(key, {
-            brand: sh.maker,
-            mpn: sh.mpn,
-            normalized: sk,
-            category: hit.category,
-            dimensionsMm: null,
-            sourceUrl: null,
-            inRetailerStock: inventoryMap.has(sk),
-          });
-        }
-      }
-      for (const oePart of sh.oe.split('·')) {
-        const cleanOe = oePart.trim();
-        const ok = numberKey(cleanOe);
-        if (ok) {
-          const mapKey = `${sh.issuer.toUpperCase()}|${ok}`;
-          if (!oeMap.has(mapKey)) {
-            oeMap.set(mapKey, { issuer: sh.issuer, number: cleanOe, normalized: ok });
+      const [pnRows, vfRows] = await Promise.all([
+        sql`
+          SELECT brand, mpn, mpn_norm, kind, source_url, pg.category
+          FROM carzbot_v2.part_numbers pn
+          JOIN carzbot_v2.part_groups pg ON pg.id = pn.part_group_id
+          WHERE pn.part_group_id = ANY(${activeIds}::text[])
+          ORDER BY pn.brand_rank DESC, pn.kind ASC
+        ` as unknown as Promise<Array<{
+          brand: string;
+          mpn: string;
+          mpn_norm: string;
+          kind: string;
+          source_url: string;
+          category: string;
+        }>>,
+        sql`
+          SELECT brand_en, model_en, years_label, engine_spec
+          FROM carzbot_v2.vehicle_fitments
+          WHERE part_group_id = ANY(${activeIds}::text[]) AND is_egypt_market = TRUE
+          ORDER BY egypt_rank_score DESC, fitment_role ASC
+          LIMIT 120
+        ` as unknown as Promise<Array<{
+          brand_en: string;
+          model_en: string;
+          years_label: string;
+          engine_spec: string;
+        }>>,
+      ]);
+
+      for (const pn of pnRows) {
+        if (pn.kind === 'oem') {
+          const mk = `${pn.brand.toUpperCase()}|${pn.mpn_norm}`;
+          if (!oeMap.has(mk)) {
+            oeMap.set(mk, { issuer: pn.brand, number: pn.mpn, normalized: pn.mpn_norm });
+          }
+        } else {
+          const ak = `${pn.brand.toLowerCase()}|${pn.mpn_norm}`;
+          if (!aftermarketMap.has(ak)) {
+            aftermarketMap.set(ak, {
+              brand: pn.brand,
+              mpn: pn.mpn,
+              normalized: pn.mpn_norm,
+              category: pn.category,
+              dimensionsMm: null,
+              sourceUrl: pn.source_url?.startsWith('https://') ? pn.source_url : null,
+              inRetailerStock: inventoryMap.has(pn.mpn_norm),
+            });
           }
         }
       }
-    }
 
-    for (const app of hit.applications) {
-      const b = String(app.brand ?? '').trim();
-      const m = String(app.model ?? '').trim();
-      if (!b || !m) continue;
-      const vk = `${b.toLowerCase()}|${m.toLowerCase()}`;
-      if (!vehicleMap.has(vk)) {
-        vehicleMap.set(vk, {
-          brand: b,
-          model: m,
-          years: formatAppYear(app),
-          engine: app.engine_code ? String(app.engine_code) : null,
-        });
+      for (const vf of vfRows) {
+        const vk = `${vf.brand_en.toLowerCase()}|${vf.model_en.toLowerCase()}`;
+        if (!vehicleMap.has(vk)) {
+          vehicleMap.set(vk, {
+            brand: vf.brand_en,
+            model: vf.model_en,
+            years: vf.years_label || '—',
+            engine: vf.engine_spec || null,
+          });
+        }
       }
     }
+  }
 
-    for (const rel of hit.related ?? []) {
-      const vk = `${rel.brand.toLowerCase()}|${rel.model.toLowerCase()}`;
-      if (!vehicleMap.has(vk)) {
-        const y = rel.from ? `${rel.from.slice(0, 4)}${rel.to ? `–${rel.to.slice(0, 4)}` : '+'}` : '—';
-        vehicleMap.set(vk, { brand: rel.brand, model: rel.model, years: y, engine: null });
-      }
-    }
-
-    for (const offer of hit.offers ?? []) {
-      const ok = `${offer.name}|${hit.mpn}`;
+  // Attach live supplier offers matching any resolved part number (fail-soft)
+  try {
+    const lookupKeys = [
+      normalized,
+      ...[...aftermarketMap.values()].map(a => a.normalized),
+      ...[...oeMap.values()].map(o => o.normalized),
+    ].slice(0, 40);
+    const offerRows = (await sqlClient`
+      SELECT supplier_name, price_egp, stock, mpn
+      FROM carzbot_supplier_offers
+      WHERE active = TRUE AND stock <> 'sold_out' AND expires_at > now()
+        AND upper(regexp_replace(mpn, '[^A-Za-z0-9]', '', 'g')) = ANY(${lookupKeys}::text[])
+      LIMIT 20
+    `) as unknown as Array<{ supplier_name: string; price_egp: number | null; stock: string; mpn: string }>;
+    for (const o of offerRows) {
+      const ok = `${o.supplier_name}|${o.mpn}`;
       if (!offerMap.has(ok)) {
         offerMap.set(ok, {
-          supplier: offer.name,
-          priceEgp: typeof offer.price === 'number' ? offer.price : null,
-          stock: offer.available ? 'available' : 'limited',
-          mpn: hit.mpn,
+          supplier: o.supplier_name,
+          priceEgp: typeof o.price_egp === 'number' ? o.price_egp : null,
+          stock: o.stock === 'available' ? 'available' : 'limited',
+          mpn: o.mpn,
         });
       }
     }
+  } catch {
+    // Supplier offers table optional
   }
 
-  // 2) Merge CarzBot Family Master DBs (all 8 interconnected Egypt Master Families)
-  for (const fp of familyParts) {
-    if (!category) category = fp.category;
-    if (!partNameAr) partNameAr = fp.nameAr;
-    if (!partNameEn) partNameEn = fp.nameEn;
-
-    const owner = getFamilyPartById(fp.id);
-    const famBrand = owner?.family.family.brand ?? 'OEM';
-    const modelBySlug = new Map((owner?.family.models ?? []).map(m => [m.slug, m]));
-
-    for (const oem of fp.oemNumbers) {
-      const k = numberKey(oem);
-      if (!k) continue;
-      const mapKey = `${famBrand.toUpperCase()}|${k}`;
-      if (!oeMap.has(mapKey)) {
-        oeMap.set(mapKey, { issuer: famBrand, number: oem, normalized: k });
-      }
-    }
-    for (const rep of fp.replacements) {
-      const rk = numberKey(rep.mpn);
-      if (!rk) continue;
-      const key = `${rep.brand.toLowerCase()}|${rk}`;
-      if (!aftermarketMap.has(key)) {
-        aftermarketMap.set(key, {
-          brand: rep.brand,
-          mpn: rep.mpn,
-          normalized: rk,
-          category: fp.category,
-          dimensionsMm: null,
-          sourceUrl: rep.sourceUrl.startsWith('https://') ? rep.sourceUrl : null,
-          inRetailerStock: inventoryMap.has(rk),
-        });
-      }
-    }
-    for (const slug of fp.vgvModels) {
-      const rec = modelBySlug.get(slug);
-      const brandLabel = rec?.brand ?? famBrand;
-      const modelLabel = rec
-        ? rec.name.replace(new RegExp(`^(?:Sinotruk\\s+)?${brandLabel}\\s+`, 'i'), '').trim()
-        : slug.toUpperCase().replace(/-/g, ' ').replace('PRO', 'Pro').replace('PLUS', 'Plus');
-      const vk = `${brandLabel.toLowerCase()}|${modelLabel.toLowerCase()}`;
-      if (!vehicleMap.has(vk)) {
-        vehicleMap.set(vk, {
-          brand: brandLabel,
-          model: modelLabel,
-          years: rec?.years ?? (slug.startsWith('bolden') ? '2024+' : slug === 'u70' ? '2019+' : '2021+'),
-          engine: fp.engineCodes[0] ?? null,
-        });
-      }
-    }
-    for (const donor of fp.donors) {
-      const vk = `${donor.brand.toLowerCase()}|${donor.model.toLowerCase()}`;
-      if (!vehicleMap.has(vk)) {
-        vehicleMap.set(vk, {
-          brand: donor.brand,
-          model: donor.model,
-          years: donor.years || '—',
-          engine: donor.engine || null,
-        });
-      }
-    }
-  }
-
-  // Compute AutoWiz-style retailer inventory intersection across ALL resolved OE & aftermarket numbers
   const matchedSet = new Set<string>();
   const allEquivKeys = new Set<string>([normalized]);
   for (const oe of oeMap.values()) allEquivKeys.add(oe.normalized);
@@ -294,7 +208,7 @@ export async function resolveOemCompatibles(
     partNameAr,
     partNameEn,
     category,
-    dimensionsMm,
+    dimensionsMm: null,
     oeCrossReferences,
     aftermarketEquivalents,
     compatibleVehicles,

@@ -33,7 +33,11 @@ export async function POST(req:Request){
   if(!inserted.length)return accepted();
   const url=new URL("/register/confirm",base);url.hash=token; // fragment not sent to web server or referrer
   const sent=await sendAccountEmail({to:email,subject:"Confirm your CarzBot account",text:`Only confirm if you requested this account. ${url.toString()}`});
-  if(!sent){await sqlClient`DELETE FROM signup_tokens WHERE token_hash=${hash}`;console.warn("Registration delivery failed");}
+  if(!sent){
+   await sqlClient`DELETE FROM signup_tokens WHERE token_hash=${hash}`;
+   console.warn("Registration delivery failed");
+   return NextResponse.json({error:"تعذر إرسال رسالة التأكيد حاليًا. استخدم تسجيل الدخول بحساب Google أو حاول لاحقًا."},{status:503,...noStore});
+  }
   return accepted();
  }catch{return NextResponse.json({error:"تعذر التسجيل مؤقتًا."},{status:503,...noStore});}
 }

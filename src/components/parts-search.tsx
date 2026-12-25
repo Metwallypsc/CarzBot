@@ -777,7 +777,22 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
         />
       )}
 
-      {effectiveRemaining !== null && !isLocked && <p className="mt-3 text-center text-xs text-slate-500">{t("المتبقي:")} {effectiveRemaining} {t("من 3 عمليات بحث مجانية")}</p>}
+      {effectiveRemaining !== null && !isLocked && (
+        <div className="mt-3 flex justify-center">
+          <p className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/90 px-3.5 py-1 text-xs font-semibold text-slate-600 shadow-2xs">
+            <span>
+              {en
+                ? `${effectiveRemaining} of 20 free searches left`
+                : `متبقي ${effectiveRemaining} من 20 بحث مجاني`}
+            </span>
+            {effectiveRemaining <= 5 && (
+              <Link href="/login" className="font-extrabold text-teal-800 underline underline-offset-2">
+                {en ? 'Sign in for unlimited' : 'سجّل الدخول لبحث غير محدود'}
+              </Link>
+            )}
+          </p>
+        </div>
+      )}
       {isLocked && (
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border p-4">
           <p className="text-sm">{t("سجّل الدخول لإكمال البحث.")}</p>

@@ -22,8 +22,15 @@ export function localMail(env=process.env){
 }
 
 export function emailTransportConfigured(env=process.env){
-  return Boolean(authOrigin(env)&&env.AUTH_SECRET&&(localMail(env)||
-    (!env.SMTP_HOST&&env.RESEND_API_KEY?.trim()&&env.SIGNUP_FROM?.trim()&&!/[\r\n]/.test(env.SIGNUP_FROM))));
+  if(!authOrigin(env)||!env.AUTH_SECRET)return false;
+  if(localMail(env))return true;
+  if(env.SMTP_HOST)return false;
+  const from=env.SIGNUP_FROM?.trim()??'';
+  if(!env.RESEND_API_KEY?.trim()||!from||/[\r\n]/.test(from))return false;
+  // Block Resend's sandbox sender (onboarding@resend.dev) in production — it can only deliver
+  // to the Resend account owner and silently breaks real-customer signup/password reset.
+  if(/@resend\.dev\b/i.test(from)&&env.ALLOW_RESEND_SANDBOX!=='true')return false;
+  return true;
 }
 
 function isLocalNetworkHost(hostname:string){

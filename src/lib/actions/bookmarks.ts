@@ -1,6 +1,6 @@
 "use server";
 import {canonicalBrand,modelForMake,norm} from "@/lib/search/intent";
-import {getFamilyPartById} from "@/lib/search/families";
+import {getV2PartById} from "@/lib/search/typesense-v2";
 import {vehicleLabel} from '@/lib/search/vehicle-types';
 import {auth} from "@/auth";
 import {sqlClient} from "@/db";
@@ -12,11 +12,10 @@ export async function removeVehicle(form:FormData){const uid=await accountId();c
 export async function savePart(form:FormData){
  const uid=await accountId();
  const id=String(form.get("productId")??"");
- if(!/^[a-zA-Z0-9:_-]{1,180}$/.test(id))return;
- if(getFamilyPartById(id)){
+ if(!/^[a-zA-Z0-9:._-]{1,180}$/.test(id))return;
+ const v2=await getV2PartById(id);
+ if(v2){
   await sqlClient`INSERT INTO saved_catalog_parts(user_id,product_id) VALUES (${uid},${id}) ON CONFLICT DO NOTHING`;
- }else{
-  await sqlClient`INSERT INTO saved_catalog_parts(user_id,product_id) SELECT DISTINCT ${uid},c.product_id FROM carzbot_catalog.claims c JOIN carzbot_catalog.active_release a USING(sha) WHERE a.slot=1 AND c.product_id=${id} ON CONFLICT DO NOTHING`;
  }
  revalidatePath("/account");redirect("/account");
 }

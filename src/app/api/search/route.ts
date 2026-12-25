@@ -8,7 +8,7 @@ import { sqlClient } from "@/db";
 import { restoreSearch } from "@/lib/search/restore";
 import { smartSearch } from "@/lib/search/smart-search";
 import { GUEST_COOKIE, guestIdFromCookie, isSameOrigin, requestProtocol, signGuest } from "@/lib/guest-session";
-import { recordLocalGuestSearch, reserveRate, searchGate } from "@/lib/rate-limit";
+import { GUEST_SEARCH_LIMIT, recordLocalGuestSearch, reserveRate, searchGate } from "@/lib/rate-limit";
 import { redactVinPii } from "@/lib/privacy";
 
 const body = z.object({ requestId: z.string().uuid().optional(), q: z.string().trim().min(1).max(500), modelId: z.number().int().positive().max(2147483647).optional() });
@@ -59,7 +59,7 @@ export async function POST(request: Request) {
       const prior=await replay();
       if(prior)return prior;
     }
-    let remaining=guestId?3-Number(gate.used):null;
+    let remaining=guestId?GUEST_SEARCH_LIMIT-Number(gate.used):null;
     if(remaining!==null&&remaining<=0)return (await replay?.())??needLogin();
     const ready=performance.now();
     const { intent, hits, externalEvidence, community, familyParts, ownerReports, evMatches } = await smartSearch(q,modelId,{
@@ -73,7 +73,7 @@ export async function POST(request: Request) {
     if (gate.localFallback) {
       if (guestId && useful) {
         const used = recordLocalGuestSearch(guestId);
-        remaining = 3 - used;
+        remaining = GUEST_SEARCH_LIMIT - used;
       }
       return NextResponse.json({ hits, intent, externalEvidence, community, familyParts, ownerReports, evMatches, remaining }, { headers: { "Cache-Control": "no-store" } });
     }
@@ -81,12 +81,12 @@ export async function POST(request: Request) {
     if (guestId && useful) {
       const rows = await sqlClient`WITH reserved AS (
         INSERT INTO guest_search_sessions(id,searches) VALUES (${guestId},1)
-        ON CONFLICT(id) DO UPDATE SET searches=guest_search_sessions.searches+1 WHERE guest_search_sessions.searches<3 RETURNING id,searches
+        ON CONFLICT(id) DO UPDATE SET searches=guest_search_sessions.searches+1 WHERE guest_search_sessions.searches<${GUEST_SEARCH_LIMIT} RETURNING id,searches
       ), recorded AS (
         INSERT INTO search_events(id,guest_id,query,model_id,status,result_ids) SELECT ${id},id,${safeQueryLog},${modelId},'answered',${JSON.stringify(resultIds)}::jsonb FROM reserved RETURNING id
       ) SELECT searches FROM reserved CROSS JOIN recorded`;
       if (!rows.length) return (await replay?.()) ?? needLogin();
-      remaining = 3 - Number(rows[0].searches);
+      remaining = GUEST_SEARCH_LIMIT - Number(rows[0].searches);
     } else if (guestId) {
       const [record]=await sqlClient`WITH session AS (
         INSERT INTO guest_search_sessions(id,searches) VALUES (${guestId},0)
@@ -95,7 +95,7 @@ export async function POST(request: Request) {
         INSERT INTO search_events(id,guest_id,query,model_id,status,result_ids)
         SELECT ${id},id,${safeQueryLog},${modelId},'no_results','[]'::jsonb FROM session RETURNING id
       ) SELECT searches FROM session CROSS JOIN event`;
-      remaining=3-Number(record.searches);
+      remaining=GUEST_SEARCH_LIMIT-Number(record.searches);
     } else {
       await sqlClient`INSERT INTO search_events(id,user_id,query,model_id,status,result_ids) VALUES (${id},${userId},${safeQueryLog},${modelId},${useful ? "answered" : "no_results"},${JSON.stringify(resultIds)}::jsonb)`;
     }

@@ -6,7 +6,7 @@ CREATE TABLE IF NOT EXISTS google_identities (
 );
 CREATE TABLE IF NOT EXISTS guest_search_sessions (
   id uuid PRIMARY KEY,
-  searches integer NOT NULL DEFAULT 0 CHECK (searches BETWEEN 0 AND 3),
+  searches integer NOT NULL DEFAULT 0 CHECK (searches BETWEEN 0 AND 100),
   created_at timestamptz NOT NULL DEFAULT now()
 );
 CREATE TABLE IF NOT EXISTS search_events (

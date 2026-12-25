@@ -2,41 +2,17 @@ import 'server-only';
 import { getV2Sql } from '@/lib/v2-db';
 import type { Intent, VehicleName } from './intent';
 import type { ConfidenceTier, DonorRegion, FamilyDonor, FamilyPart, FamilyReplacement } from './families/types';
+import {
+  allowedCategoriesForIntent,
+  applyOverridesToParts,
+  filterActiveV2Ids,
+  loadV2ActiveVehicles,
+  loadV2CuratedOverrides,
+  searchNeonV2,
+} from './v2-search';
 
-let dynamicVehiclesCache: { expiresAt: number; items: VehicleName[] } | null = null;
-const DYNAMIC_VEHICLES_TTL_MS = 5 * 60_000;
-
-/**
- * Loads live Egypt-active vehicles directly from Neon `carzbot_v2.egypt_vehicles` (5-min cache)
- * so any brand/model added dynamically via Admin (e.g. BMW, Mercedes, Ford, Mazda, Subaru, or future families)
- * is immediately recognized inside the main search bar without a code deploy.
- */
 export async function loadDynamicV2VehicleNames(): Promise<VehicleName[]> {
-  if (dynamicVehiclesCache && dynamicVehiclesCache.expiresAt > Date.now()) {
-    return dynamicVehiclesCache.items;
-  }
-  const sql = getV2Sql();
-  if (!sql) return [];
-  try {
-    const rows = (await sql`
-      SELECT brand_en, model_en, engine_codes
-      FROM carzbot_v2.egypt_vehicles
-      WHERE active = TRUE AND sold_in_egypt = TRUE
-      ORDER BY egypt_popularity DESC
-      LIMIT 400
-    `) as unknown as Array<{ brand_en: string; model_en: string; engine_codes: string[] | null }>;
-    const items: VehicleName[] = rows
-      .filter((r) => r.brand_en && r.model_en)
-      .map((r) => ({
-        brand: r.brand_en,
-        model: r.model_en,
-        engines: Array.isArray(r.engine_codes) ? r.engine_codes.filter(Boolean) : undefined,
-      }));
-    dynamicVehiclesCache = { expiresAt: Date.now() + DYNAMIC_VEHICLES_TTL_MS, items };
-    return items;
-  } catch {
-    return [];
-  }
+  return loadV2ActiveVehicles();
 }
 
 const TYPESENSE_TIMEOUT_MS = 1_600;
@@ -254,13 +230,11 @@ export async function searchTypesenseV2(
     params.set('sort_by', '_text_match:desc,egypt_top_score:desc');
     params.set('per_page', String(maxResults + 6));
     if (intent.category) {
-      filters.push(`category:=${intent.category}`);
-      // Master Family docs are already resolved with exact year/generation/trim scoping by searchFamilies();
-      // only enrich with supplemental Bronze/OEM/approved catalogs from Typesense to avoid cross-generation leaks!
-      filters.push('source_kind:!=master_family');
+      const cats = allowedCategoriesForIntent(intent.category);
+      filters.push(cats.length === 1 ? `category:=${cats[0]}` : `category:=[${cats.join(',')}]`);
     } else {
-      // For vehicle-only queries, prioritize top aftermarket/approved catalogs over raw engine bolts
-      filters.push('source_kind:=[mann_catalog,denso_catalog,ngk_catalog,bosch_catalog,kyb_catalog,llm_approved]');
+      // For vehicle-only queries, prioritize top verified maintenance & aftermarket catalogs over raw trim clips
+      filters.push('source_kind:=[master_family,mannfilter_catalog,denso_catalog,ngk_catalog,bosch_catalog,kyb_catalog,llm_approved,admin_manual]');
     }
   } else {
     return [];
@@ -332,12 +306,40 @@ export async function searchTypesenseV2(
       out.push(docToFamilyPart(doc));
       if (out.length >= maxResults) break;
     }
-    return out;
+    const activeIds = await filterActiveV2Ids(out.map((p) => p.id));
+    const overrides = await loadV2CuratedOverrides();
+    const clean = applyOverridesToParts(
+      out.filter((p) => activeIds.has(p.id)),
+      overrides,
+    );
+    return clean;
   } catch {
     return [];
   } finally {
     clearTimeout(timer);
   }
+}
+
+/**
+ * Resilient Single-Source-of-Truth `carzbot_v2` Search:
+ * - Tries Typesense first ONLY when configured & single-category, always filtering through live Neon `active = TRUE` + `curated_overrides`.
+ * - Automatically falls back to direct Neon Postgres SQL (`searchNeonV2`) if Typesense is unset, unreachable, times out, returns 0 hits, or for multi-category 2-part queries.
+ */
+export async function searchV2Unified(
+  intent: Intent,
+  rawQuery: string,
+  categoriesOverride?: string[],
+  maxResults = 8,
+): Promise<FamilyPart[]> {
+  if (intent.mode === 'unknown' || intent.unresolvedVehicle || intent.chooseFilter) {
+    return [];
+  }
+  const hasMultiCats = Boolean(categoriesOverride && categoriesOverride.length > 1);
+  if (!hasMultiCats && tsConfig()) {
+    const tsHits = await searchTypesenseV2(intent, rawQuery, new Set(), maxResults);
+    if (tsHits.length > 0) return tsHits;
+  }
+  return searchNeonV2(intent, categoriesOverride, maxResults);
 }
 
 export async function typesenseSuggestV2(rawQuery: string, en: boolean, limit = 3): Promise<string[]> {
@@ -388,15 +390,21 @@ export async function getV2PartById(id: string): Promise<{ familySlug: string; p
   const sql = getV2Sql();
   if (!sql) return null;
   try {
-    const pgRows = await sql`
-      SELECT id, family_slug, system_slug, category, photo_category, name_en, name_ar,
-             position, specs, warnings, safety_sensitive, best_tier
-      FROM carzbot_v2.part_groups
-      WHERE id = ${id}
-      LIMIT 1
-    `;
+    const [pgRows, overrides] = await Promise.all([
+      sql`
+        SELECT pg.id, pg.family_slug, pg.system_slug, pg.category, pg.photo_category, pg.name_en, pg.name_ar,
+               pg.position, pg.specs, pg.warnings, pg.safety_sensitive, pg.best_tier
+        FROM carzbot_v2.part_groups pg
+        JOIN carzbot_v2.families f ON f.slug = pg.family_slug
+        WHERE pg.id = ${id} AND pg.active = TRUE AND f.active = TRUE
+        LIMIT 1
+      `,
+      loadV2CuratedOverrides(),
+    ]);
     const row = pgRows[0] as Record<string, unknown> | undefined;
     if (!row) return null;
+    const ov = overrides.get(id);
+    if (ov?.suppressed) return null;
 
     const [numRows, fitRows] = await Promise.all([
       sql`
@@ -456,7 +464,7 @@ export async function getV2PartById(id: string): Promise<{ familySlug: string; p
         safetySensitive: Boolean(row.safety_sensitive),
         bestTier: safeTier(typeof row.best_tier === 'string' ? row.best_tier : undefined),
         nameEn: String(row.name_en || row.id),
-        nameAr: String(row.name_ar || row.name_en || row.id),
+        nameAr: ov?.nameAr || String(row.name_ar || row.name_en || row.id),
         position: String(row.position || ''),
         vgvModels: donors.slice(0, 6).map((d) => `${d.brand} ${d.model}`),
         engineCodes: [],

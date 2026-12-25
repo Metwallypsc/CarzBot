@@ -595,7 +595,10 @@ function matchesCategory(part: FamilyPart, intentCategory: string | null): boole
     clutch_kit: ['clutch_kit', 'clutch_disc'],
     transmission_fluid: ['transmission_fluid', 'transmission_filter', 'gearbox'],
     catalytic_converter: ['catalytic_converter', 'catalyst_bracket', 'gpr_assembly'],
-    tie_rod: ['tie_rod', 'control_arm', 'shock_absorber', 'wheel_bearing'],
+    tie_rod: ['tie_rod'],
+    control_arm: ['control_arm'],
+    shock_absorber: ['shock_absorber'],
+    wheel_bearing: ['wheel_bearing', 'wheel_hub'],
     coolant_fluid: ['coolant_fluid', 'service_fluids'],
     brake_fluid: ['brake_fluid', 'service_fluids'],
   };

@@ -31,3 +31,20 @@ CREATE INDEX IF NOT EXISTS idx_pg_active_fam_cat
 
 CREATE INDEX IF NOT EXISTS idx_pg_verification_status
   ON carzbot_v2.part_groups (verification_status);
+
+CREATE INDEX IF NOT EXISTS idx_vf_pg_egypt_rank
+  ON carzbot_v2.vehicle_fitments (part_group_id, egypt_rank_score DESC)
+  WHERE is_egypt_market = TRUE;
+
+CREATE INDEX IF NOT EXISTS idx_vf_brand_lower_egypt
+  ON carzbot_v2.vehicle_fitments (lower(brand_en), part_group_id)
+  WHERE is_egypt_market = TRUE;
+
+CREATE INDEX IF NOT EXISTS idx_pn_pg_rank
+  ON carzbot_v2.part_numbers (part_group_id, brand_rank DESC);
+
+-- Relax guest_search_sessions cap from 3 to 100 to support GUEST_SEARCH_LIMIT = 20 cleanly
+ALTER TABLE public.guest_search_sessions
+  DROP CONSTRAINT IF EXISTS guest_search_sessions_searches_check;
+ALTER TABLE public.guest_search_sessions
+  ADD CONSTRAINT guest_search_sessions_searches_check CHECK (searches >= 0 AND searches <= 100);

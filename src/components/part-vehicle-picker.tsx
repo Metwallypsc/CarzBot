@@ -12,26 +12,33 @@ export type PickerBrand = {
   models: string[];
 };
 
-// Curated Egypt & global brands + models (also enriched live from /api/vehicles?brand=... when available)
+// Curated Egypt active-family brands & top-selling Egyptian models
 const PICKER_BRANDS: PickerBrand[] = [
-  { id: 'vgv', en: 'VGV', ar: 'في جي في', queryBrand: 'VGV', models: ['U70', 'U70 Pro', 'U70 Pro Plus', 'U70 Plus', 'U75', 'U75 Plus', 'VX7', 'Bolden S6', 'Bolden S7', 'Bolden S9'] },
+  { id: 'hyundai', en: 'Hyundai', ar: 'هيونداي', queryBrand: 'Hyundai', models: ['Elantra', 'Elantra HD', 'Elantra AD', 'Accent RB', 'Verna', 'Tucson', 'Sonata', 'Creta', 'i10', 'i30'] },
+  { id: 'kia', en: 'Kia', ar: 'كيا', queryBrand: 'Kia', models: ['Cerato', 'Sportage', 'Rio', 'Sorento', 'Picanto', 'Carens'] },
+  { id: 'toyota', en: 'Toyota', ar: 'تويوتا', queryBrand: 'Toyota', models: ['Corolla', 'Yaris', 'Camry', 'RAV4', 'Corolla Cross', 'Fortuner', 'Hilux'] },
+  { id: 'nissan', en: 'Nissan', ar: 'نيسان', queryBrand: 'Nissan', models: ['Sunny', 'Sentra', 'Qashqai', 'Juke', 'Tiida', 'X-Trail'] },
+  { id: 'renault', en: 'Renault', ar: 'رينو', queryBrand: 'Renault', models: ['Logan', 'Sandero', 'Stepway', 'Duster', 'Megane', 'Fluence', 'Kadjar'] },
+  { id: 'chevrolet', en: 'Chevrolet', ar: 'شيفروليه', queryBrand: 'Chevrolet', models: ['Lanos', 'Aveo', 'Optra', 'New Optra', 'Cruze', 'Captiva', 'Malibu'] },
+  { id: 'fiat', en: 'Fiat', ar: 'فيات', queryBrand: 'Fiat', models: ['Tipo', 'Punto', 'Linea', '500', '500X', 'Doblo'] },
+  { id: 'peugeot', en: 'Peugeot', ar: 'بيجو', queryBrand: 'Peugeot', models: ['301', '3008', '5008', '2008', '508', '308'] },
+  { id: 'citroen', en: 'Citroën', ar: 'سيتروين', queryBrand: 'Citroen', models: ['C-Elysee', 'C5 Aircross', 'C4', 'C3'] },
+  { id: 'opel', en: 'Opel', ar: 'أوبل', queryBrand: 'Opel', models: ['Astra', 'Corsa', 'Insignia', 'Crossland', 'Grandland', 'Mokka'] },
+  { id: 'chery', en: 'Chery', ar: 'شيري', queryBrand: 'Chery', models: ['Arrizo 5', 'Arrizo 6 Pro', 'Tiggo 3', 'Tiggo 4 Pro', 'Tiggo 7', 'Tiggo 7 Pro', 'Tiggo 8', 'Tiggo 8 Pro'] },
   { id: 'jetour', en: 'Jetour', ar: 'جيتور', queryBrand: 'Jetour', models: ['Dashing', 'X70', 'X70 Plus', 'X90', 'X90 Plus'] },
-  { id: 'mg', en: 'MG', ar: 'إم جي', queryBrand: 'MG', models: ['MG5', 'MG6', 'ZS', 'HS', 'RX5', 'RX5 Plus', 'MG One'] },
-  { id: 'chery', en: 'Chery', ar: 'شيري', queryBrand: 'Chery', models: ['Arrizo 5', 'Arrizo 6 Pro', 'Tiggo 4 Pro', 'Tiggo 7', 'Tiggo 7 Pro', 'Tiggo 8', 'Tiggo 8 Pro'] },
-  { id: 'hyundai', en: 'Hyundai', ar: 'هيونداي', queryBrand: 'Hyundai', models: ['Elantra', 'Tucson', 'Accent', 'Sonata', 'Creta', 'i10', 'i20', 'i30'] },
-  { id: 'kia', en: 'Kia', ar: 'كيا', queryBrand: 'Kia', models: ['Cerato', 'Sportage', 'Rio', 'Sorento', 'Picanto', 'Optima'] },
-  { id: 'toyota', en: 'Toyota', ar: 'تويوتا', queryBrand: 'Toyota', models: ['Corolla', 'Yaris', 'Camry', 'RAV4', 'Corolla Cross'] },
-  { id: 'vw', en: 'Volkswagen', ar: 'فولكس فاجن', queryBrand: 'Volkswagen', models: ['Golf VII', 'Tiguan', 'Passat', 'Jetta', 'Polo'] },
-  { id: 'audi', en: 'Audi', ar: 'أودي', queryBrand: 'Audi', models: ['A1', 'A3', 'A4', 'A5', 'A6', 'Q3', 'Q5'] },
+  { id: 'mg', en: 'MG', ar: 'إم جي', queryBrand: 'MG', models: ['MG5', 'MG6', 'ZS', 'HS', 'RX5', 'RX5 Plus', 'MG One', 'MG4 EV'] },
+  { id: 'byd', en: 'BYD', ar: 'بي واي دي', queryBrand: 'BYD', models: ['F3', 'L3', 'Atto 3', 'Dolphin', 'Song Plus'] },
+  { id: 'geely', en: 'Geely', ar: 'جيلي', queryBrand: 'Geely', models: ['Emgrand 7', 'New Emgrand', 'Coolray', 'GX3 Pro', 'Okavango'] },
+  { id: 'changan', en: 'Changan', ar: 'شانجان', queryBrand: 'Changan', models: ['CS55 Plus', 'CS75 Plus', 'CS35 Plus', 'UNI-T', 'Eado Plus', 'Alsvin'] },
+  { id: 'haval', en: 'Haval', ar: 'هافال', queryBrand: 'Haval', models: ['Jolion', 'H6', 'H9'] },
+  { id: 'vgv', en: 'VGV', ar: 'في جي في', queryBrand: 'VGV', models: ['U70', 'U70 Pro', 'U70 Pro Plus', 'U70 Plus', 'U75', 'U75 Plus', 'VX7', 'Bolden S6', 'Bolden S7', 'Bolden S9'] },
+  { id: 'vw', en: 'Volkswagen', ar: 'فولكس فاجن', queryBrand: 'Volkswagen', models: ['Golf VII', 'Tiguan', 'Passat', 'Jetta', 'Polo', 'ID.4'] },
   { id: 'skoda', en: 'Skoda', ar: 'سكودا', queryBrand: 'Skoda', models: ['Octavia A7', 'Octavia A8', 'Kodiaq', 'Karoq', 'Superb', 'Fabia'] },
-  { id: 'mitsubishi', en: 'Mitsubishi', ar: 'ميتسوبيشي', queryBrand: 'Mitsubishi', models: ['Lancer', 'Outlander', 'ASX', 'Colt', 'Pajero'] },
-  { id: 'changan', en: 'Changan', ar: 'شانجان', queryBrand: 'Changan', models: ['CS55 Plus', 'CS75 Plus', 'CS35 Plus', 'UNI-T', 'UNI-V', 'Eado Plus', 'Alsvin'] },
-  { id: 'haval', en: 'Haval', ar: 'هافال', queryBrand: 'Haval', models: ['H6', 'H9', 'F7', 'F7x', 'Jolion'] },
-  { id: 'chevrolet', en: 'Chevrolet', ar: 'شيفروليه', queryBrand: 'Chevrolet', models: ['Captiva', 'Groove', 'Cruze', 'Malibu'] },
-  { id: 'ford', en: 'Ford', ar: 'فورد', queryBrand: 'Ford', models: ['Fiesta', 'Focus', 'Fusion', 'Kuga'] },
-  { id: 'nissan', en: 'Nissan', ar: 'نيسان', queryBrand: 'Nissan', models: ['Sunny', 'Sentra', 'Qashqai', 'Juke'] },
-  { id: 'suzuki', en: 'Suzuki', ar: 'سوزوكي', queryBrand: 'Suzuki', models: ['Swift', 'Vitara', 'Grand Vitara', 'SX4', 'Jimny'] },
-  { id: 'seat', en: 'SEAT', ar: 'سيات', queryBrand: 'SEAT', models: ['Leon', 'Ibiza', 'Ateca', 'Altea'] },
+  { id: 'audi', en: 'Audi', ar: 'أودي', queryBrand: 'Audi', models: ['A3', 'A4', 'A6', 'Q3', 'Q5'] },
+  { id: 'seat', en: 'SEAT', ar: 'سيات', queryBrand: 'SEAT', models: ['Leon', 'Ibiza', 'Ateca', 'Arona'] },
+  { id: 'mitsubishi', en: 'Mitsubishi', ar: 'ميتسوبيشي', queryBrand: 'Mitsubishi', models: ['Lancer', 'Lancer Shark', 'Xpander', 'Eclipse Cross', 'Outlander', 'Attrage'] },
+  { id: 'suzuki', en: 'Suzuki', ar: 'سوزوكي', queryBrand: 'Suzuki', models: ['Swift', 'Dzire', 'Ciaz', 'Baleno', 'Ertiga', 'Vitara', 'Jimny'] },
+  { id: 'honda', en: 'Honda', ar: 'هوندا', queryBrand: 'Honda', models: ['Civic', 'Accord', 'CR-V', 'City', 'HR-V'] },
 ];
 
 const RECENT_YEARS = ['2025', '2024', '2023', '2022', '2021', '2020', '2019', '2018', '2017', '2016', '2015'];

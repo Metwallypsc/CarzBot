@@ -8,6 +8,7 @@ import { cacheDigest, clientIpFromRequest } from '@/lib/privacy';
 import { privateScope, reserveRate } from '@/lib/rate-limit';
 import {
   fetchEpcFigureDetail,
+  filterDrivetrainFluids,
   lookupVin,
   normalizeVinInput,
 } from '@/lib/search/automotive-dataset';
@@ -61,6 +62,13 @@ export async function POST(request: Request) {
         { status: 429, headers },
       );
     }
+    // Fail-closed Postgres per-IP fallback when Oracle Redis bridge is unavailable
+    if (!redisLimit && !(await reserveRate(ipKey, VIN_IP_LIMIT))) {
+      return NextResponse.json(
+        { error: 'تم تجاوز الحد المؤقت لفحص رقم الشاسيه. حاول بعد قليل.' },
+        { status: 429, headers },
+      );
+    }
 
     // 2. Global Postgres/local fallback safety cap
     if (!(await reserveRate('vin:global', 600))) {
@@ -108,7 +116,7 @@ export async function POST(request: Request) {
 
     const includeFluids = parsed.data.includeFluids ?? true;
     const includeMaintenance = parsed.data.includeMaintenance ?? true;
-    const vinCacheKey = `vin:v1:${cacheDigest([
+    const vinCacheKey = `vin:v2:${cacheDigest([
       vin,
       lang,
       String(includeFluids),
@@ -117,7 +125,11 @@ export async function POST(request: Request) {
 
     const cachedVin = await bridgeCacheGet<VinLookupResult>(vinCacheKey);
     if (cachedVin) {
-      return NextResponse.json(cachedVin, {
+      const sanitized: VinLookupResult = {
+        ...cachedVin,
+        fluids: filterDrivetrainFluids(cachedVin.fluids ?? [], cachedVin.vehicle),
+      };
+      return NextResponse.json(sanitized, {
         headers: { ...headers, 'X-CarzBot-Cache': 'HIT' },
       });
     }

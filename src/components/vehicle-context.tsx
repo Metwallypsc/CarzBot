@@ -4,19 +4,23 @@ import {YearPicker} from './vehicle-year';
 import {vehicleLabel} from './related-vehicles';
 import {useEnglish,useText} from "@/components/language";
 import {ZoomPhoto} from './zoom-photo';
+import {CarSilhouette} from './car-silhouette';
 import type {VehicleInfo} from '@/lib/search/vehicle-types';
 
 type Props={vehicle:VehicleInfo; year:number|null; oil:boolean; requested?:number[]; onYear?:(year:number)=>void};
 
 export function ModelPhoto({photo,label}:{photo:NonNullable<VehicleInfo['photo']>;label:string}){
   const t=useText();
+  const hasCredit = Boolean(photo.licenseUrl && photo.source);
   return (<figure className="w-full max-w-full sm:w-52 shrink-0 text-center text-[11px] leading-4 text-slate-500">
         <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
-          <ZoomPhoto credit={photo.author+' · '+photo.license} src={photo.src} alt={t("صورة توضيحية لموديل ")+label} width={208} height={132} className="mx-auto h-32 w-full object-cover" />
+          <ZoomPhoto credit={hasCredit ? `${photo.author} · ${photo.license}` : label} src={photo.src} alt={t("صورة توضيحية لموديل ")+label} width={208} height={132} className="mx-auto h-32 w-full object-cover" />
         </div>
-        <figcaption className="mt-1 truncate" dir="ltr">
-          <a href={photo.source} target="_blank" rel="noreferrer" className="underline">{photo.author}</a> · <a href={photo.licenseUrl} target="_blank" rel="noreferrer" className="underline whitespace-nowrap">{photo.license}</a>
-        </figcaption>
+        {hasCredit && (
+          <figcaption className="mt-1 truncate" dir="ltr">
+            <a href={photo.source} target="_blank" rel="noreferrer" className="underline">{photo.author}</a> · <a href={photo.licenseUrl} target="_blank" rel="noreferrer" className="underline whitespace-nowrap">{photo.license}</a>
+          </figcaption>
+        )}
       </figure>);
 }
 
@@ -30,7 +34,7 @@ export function VehicleContext({vehicle,year,oil,onYear,requested=[]}:Props){
   const suggested=requested.length>1?requested:chooseYear?filterYears:coverage.map(x=>x.year);
   return (
     <aside aria-label={t("بيانات العربية")} className="flex flex-col items-center gap-4 rounded-3xl border border-slate-200 bg-white p-4 shadow-xs sm:flex-row sm:p-5">
-      {photo&&<ModelPhoto photo={photo} label={label}/>}
+      {photo ? <ModelPhoto photo={photo} label={label}/> : <div className="w-full shrink-0 sm:w-52"><CarSilhouette label={label}/></div>}
       <div className="min-w-0 flex-1 space-y-2 text-center text-sm sm:text-start">
         <div className="flex flex-wrap items-center justify-center gap-3 sm:justify-between">
           <div>

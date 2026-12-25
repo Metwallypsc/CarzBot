@@ -29,6 +29,60 @@ const DIAGNOSTIC_RULES: readonly {
 }[] = [
   {
     patterns: [
+      /(?:بتحدف|بيحدف|حدف[ةه]|بتسحب\s*(?:يمين|شمال)).*(?:فرامل|دايس|ادوس|بدوس|يمين|شمال)?/iu,
+      /(?:فرامل).*(?:بتحدف|بيحدف|يمين|شمال)/iu,
+      /\b(?:pull(?:s|ing)?\s*(?:to\s*)?(?:the\s*)?(?:left|right)|brake\s*pull)\b/i,
+    ],
+    advice: {
+      id: 'brake_pulling',
+      symptomAr: 'العربية بتحدف يمين أو شمال مع الفرامل',
+      symptomEn: 'Car pulls left or right when braking',
+      summaryAr: 'أشهر أسباب الحدف أو الطقطقة مع دوسة الفرامل:',
+      summaryEn: 'Most common causes of pulling or knocking under braking:',
+      causes: [
+        {
+          titleAr: 'تيل الفرامل / كاليبر الفرامل',
+          titleEn: 'Brake pads & caliper slider pins',
+          whyAr: 'لو جنب واحد بيقفل أسرع من التاني أو التيل متآكل غير متساوي.',
+          whyEn: 'Uneven pad wear or a sticking brake caliper pulls the car to one side.',
+          category: 'brake_pad',
+          searchAr: 'تيل فرامل',
+          searchEn: 'brake pads',
+        },
+        {
+          titleAr: 'طنابير الفرامل',
+          titleEn: 'Brake discs / rotors',
+          whyAr: 'تآكل غير منتظم في الطنبورة يعمل رجة وحدف مع الفرامل.',
+          whyEn: 'Uneven rotor wear causes pulling and pedal pulsation.',
+          category: 'brake_disc',
+          searchAr: 'طنابير',
+          searchEn: 'brake discs',
+        },
+        {
+          titleAr: 'مقصات وجلب المقصات',
+          titleEn: 'Control arms & bushings',
+          whyAr: 'جلبة مقص مقطوعة بتخلي العجلة تتحرك وتحدف مع الفرملة وتعمل طقطقة.',
+          whyEn: 'Torn control arm bushings allow wheel deflection and clunking under braking.',
+          category: 'control_arm',
+          searchAr: 'مقصات',
+          searchEn: 'control arm',
+        },
+        {
+          titleAr: 'طرف دركسيون (تي رود)',
+          titleEn: 'Tie rod end',
+          whyAr: 'الفضاوة في طرف الدركسيون تسبب طقطقة وعدم ثبات مع الفرملة.',
+          whyEn: 'Worn tie rod ends cause knocking and wander during braking.',
+          category: 'tie_rod',
+          searchAr: 'طرف دركسيون',
+          searchEn: 'tie rod',
+        },
+      ],
+      tipAr: 'اكشف فوراً على الكاليبر وتيل الفرامل وضغط الكاوتش وزوايا العجل قبل القيادة بسرعة عالية.',
+      tipEn: 'Inspect brake calipers, pad wear, tire pressure, and alignment promptly before highway driving.',
+    },
+  },
+  {
+    patterns: [
       /(?:خشخش[ةه]|خربش[ةه]|شخشخ[ةه]|خروش[ةه]|كركب[ةه]|صوت\s*(?:حك[ةه]|احتكاك|حديد))/iu,
       /\b(?:rattl(?:e|ing)|scrap(?:e|ing)|grinding\s*(?:noise|sound)|metal\s*on\s*metal)\b/i,
     ],

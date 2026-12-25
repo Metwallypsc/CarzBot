@@ -688,6 +688,37 @@ export async function fetchEpcFigureDetail(
   return parseFigureDetail(raw, params.region.trim(), params.groupCode.trim(), params.figureNumber.trim());
 }
 
+export function filterDrivetrainFluids(fluids: FluidSpecItem[], vehicle: DecodedVehicle): FluidSpecItem[] {
+  if (!fluids.length) return fluids;
+  const drive = `${vehicle.driveType ?? ''}`.toLowerCase();
+  const body = `${vehicle.bodyStyle ?? ''}`.toLowerCase();
+  const model = `${vehicle.model ?? ''}`.toLowerCase();
+
+  const isExplicitAwd = /\b(?:awd|4wd|4x4|4matic|quattro|xdrive|all[- ]?wheel|four[- ]?wheel)\b/i.test(drive);
+  if (isExplicitAwd) return fluids;
+
+  const isExplicitRwd = /\b(?:rwd|rear[- ]?wheel)\b/i.test(drive);
+  const isFrontOr2wd = /\b(?:fwd|2wd|4x2|front[- ]?wheel)\b/i.test(drive);
+  const isPassengerFwdModel =
+    /\b(?:sedan|saloon|hatchback|coupe|liftback)\b/i.test(body) ||
+    /\b(?:corolla|elantra|cerato|sunny|logan|lanos|aveo|optra|tipo|verna|accent|civic|lancer|arrizo|mg\s*5|mg\s*6|f3|swift|dzire|ciaz|301|c[- ]?elysee|octavia|golf|passat|jetta|yaris|rio|picanto|focus|fiesta)\b/i.test(model);
+
+  return fluids.filter(item => {
+    const sys = `${item.system} ${item.spec ?? ''}`.toLowerCase();
+    // Never show Transfer Case fluid for non-4WD/AWD vehicles
+    if (/(?:transfer\s*case|4wd\s*transfer|awd\s*coupling)/i.test(sys)) return false;
+    // Never show Front or Rear Differential fluids for FWD / 2WD passenger sedans & hatchbacks
+    if (!isExplicitRwd && (isFrontOr2wd || isPassengerFwdModel) && /(?:front\s*diff|rear\s*diff|differential)/i.test(sys)) {
+      return false;
+    }
+    // For RWD 2WD, drop Front Differential only
+    if (isExplicitRwd && /front\s*diff/i.test(sys)) {
+      return false;
+    }
+    return true;
+  });
+}
+
 export async function lookupVin(
   rawVin: string,
   options: {
@@ -801,7 +832,7 @@ export async function lookupVin(
       }
     }
 
-    fluids = parseFluids(fluidsRaw);
+    fluids = filterDrivetrainFluids(parseFluids(fluidsRaw), vehicle);
     maintenance = parseMaintenance(maintenanceRaw);
   }
 

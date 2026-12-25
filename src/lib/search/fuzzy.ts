@@ -18,6 +18,8 @@ const PROTECTED_TOKENS = new Set([
   'dodge', 'lancer', 'shark', 'spark', 'golf', 'part', 'parts', 'car', 'cars', 'model', 'year', 'code', 'oem',
   'unknown', 'impossible', 'weird', 'fake', 'none', 'test', 'other',
   'امامي', 'خلفي', 'يمين', 'شمال', 'داخلي', 'خارجي', 'غريب', 'مجهول', 'برو', 'بلس', 'ماكس', 'شارك',
+  // Common Egyptian Arabic symptom verbs/adjectives that must NEVER be fuzzily rewritten into a car brand (e.g. "دايس" -> "دايو" Daewoo!)
+  'دايس', 'بدوس', 'ادوس', 'وانا', 'لما', 'بتحدف', 'بيحدف', 'ماشي', 'طالع', 'نازل', 'واقف', 'شغال', 'فصل', 'سخن', 'بارد', 'صوت', 'عربيتي',
 ]);
 
 // High-frequency Egyptian Arabic & English phonetic/spelling typos (exact token map, O(1)).
@@ -410,6 +412,7 @@ export function fuzzyCorrectQuery(
     }
 
     // 4. Bounded Damerau-Levenshtein against known alphabetic lexicon
+    // Never fuzzily rewrite 4-char tokens into short car brands (prevents "دايس" -> "دايو" false positives)
     if (!lexList) {
       lexList = [...lexicon].filter(w => w.length >= 4 && !/\d/.test(w) && !PROTECTED_TOKENS.has(w));
     }
@@ -419,6 +422,7 @@ export function fuzzyCorrectQuery(
     let tied = false;
 
     for (const candidate of lexList) {
+      if (tok.length <= 4 && candidate.length <= 4) continue;
       if (Math.abs(candidate.length - tok.length) > maxDist) continue;
       // Require same starting char OR 0-1 transposition for 4-6 char tokens to avoid false matches
       if (tok.length <= 6 && candidate[0] !== tok[0] && !(candidate[0] === tok[1] && candidate[1] === tok[0])) {
