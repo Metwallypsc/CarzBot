@@ -78,7 +78,12 @@ function powertrainBadge(pt: string, en: boolean): string {
 }
 
 function formatEvModelEn(make: string, model: string): string {
-  const cleanModel = model.replace(/\s*\((?:BEV|PHEV|HEV|Plug-in Hybrid)\)\s*$/i, '').trim();
+  const cleanModel = model
+    .replace(/\s*\((?:BEV|PHEV|HEV|Plug-in Hybrid)\)\s*$/i, '')
+    .replace(/\s*\/\s*Chery Tiggo 8 Pro.*$/i, '')
+    .replace(/\s*\/\s*E300e\s*\/\s*/i, ' / ')
+    .replace(/\s*\/\s*Chazor\b/i, '')
+    .trim();
   if (cleanModel.toLowerCase().startsWith(make.toLowerCase())) {
     return cleanModel;
   }
@@ -279,7 +284,7 @@ export function EvHub({ catalog }: { catalog: EvCatalogData }) {
                     : 'border-slate-200 bg-slate-50/80 text-slate-800 hover:border-teal-500 hover:bg-white'
                 }`}
               >
-                <bdi dir="ltr">{m.make === 'Volkswagen' ? 'VW' : m.make} {simpleTitle(m.model)}</bdi>
+                <bdi dir="ltr">{formatEvModelEn(m.make === 'Volkswagen' ? 'VW' : m.make, simpleTitle(m.model))}</bdi>
               </button>
             );
           })}

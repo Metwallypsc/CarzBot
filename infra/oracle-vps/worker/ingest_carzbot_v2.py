@@ -329,6 +329,23 @@ NON_EGYPT_KYB_RE = re.compile(
     re.I,
 )
 
+# Phase 4: Egypt's passenger-car fleet is 99%+ petrol/hybrid/EV. Filter European passenger-car diesel trims
+# (TDI / CRDi / HDi / BlueHDi / dCi / CDTi / Multijet / JTD / DI-D / D-4D) out of MANN/DENSO Bronze catalogs
+# while preserving Egypt commercial diesel pickups & vans (Hilux, HiAce, Doblo, Fiorino, L200, etc.).
+NON_EGYPT_PASSENGER_DIESEL_RE = re.compile(
+    r"\b(?:tdi|crdi|hdi|bluehdi|buehdi|dci|cdti|multijet|jtd|jtdm|tdci|sdi|dti|d-?4d|di-d|i-ctdi|i-dtec|ddis|diesel)\b",
+    re.I,
+)
+COMMERCIAL_DIESEL_KEEP_RE = re.compile(
+    r"\b(?:hilux|hiace|land\s*cruiser|prado|fortuner|doblo|fiorino|ducato|boxer|jumper|partner|berlingo|kangoo|l200|triton|navara|d-?max|sprinter|crafter|transporter|caddy|master|trafic|movano|vivaro)\b",
+    re.I,
+)
+
+
+def is_non_egypt_passenger_diesel(model: str, engine_spec: str) -> bool:
+    blob = f"{model or ''} {engine_spec or ''}"
+    return bool(NON_EGYPT_PASSENGER_DIESEL_RE.search(blob)) and not bool(COMMERCIAL_DIESEL_KEEP_RE.search(blob))
+
 EGYPTIAN_SLANG_GLOSSARY = """
 Egyptian Automotive Slang Glossary:
 - لفة / مع اللفة = when turning / steering lock
@@ -942,6 +959,9 @@ def ingest_egypt_filtered_bronze_catalogs(paths: dict[str, Path], gatekeeper_lis
         y1, y2 = parse_years(f"{row.get('start_year','')} {row.get('end_year','')}")
         if y1 is not None and y1 < 2002:
             continue
+        eng_spec = f"{row.get('variant','')} {row.get('engine_code','')}".strip()
+        if is_non_egypt_passenger_diesel(model, eng_spec):
+            continue
         ok, fam_slug = passes_egypt_gate(make, model, y2 or y1)
         if not ok:
             continue
@@ -989,6 +1009,8 @@ def ingest_egypt_filtered_bronze_catalogs(paths: dict[str, Path], gatekeeper_lis
     denso_kept = 0
     for tid, mpn, title, maker, model, vname, eng, y1, y2 in d_rows:
         if y1 is not None and y1 < 2002:
+            continue
+        if is_non_egypt_passenger_diesel(model or "", f"{vname or ''} {eng or ''}"):
             continue
         ok, fam_slug = passes_egypt_gate(maker or "", model or "", y2 or y1)
         if not ok:
@@ -1480,7 +1502,7 @@ def sync_typesense_live_index() -> dict[str, Any]:
                 elif ot == "edit_arabic" and pl.get("name_ar"):
                     nar = str(pl["name_ar"])
 
-            boost = 25 if skind in ("master_family", "admin_manual") else (20 if skind == "llm_approved" else (8 if skind in ("mann_catalog", "ngk_catalog", "bosch_catalog") else 0))
+            boost = 35 if skind == "phase4_egypt_core" else (25 if skind in ("master_family", "admin_manual") else (20 if skind == "llm_approved" else (8 if skind in ("mann_catalog", "ngk_catalog", "bosch_catalog") else 0)))
             vehs_clean = [x for x in (vehs or []) if x][:40]
             vbrands_clean = [x for x in (vbrands or []) if x][:20]
             vehs_ar = build_arabic_vehicle_aliases(vehs_clean, vbrands_clean, db_brand_aliases, db_model_aliases)

@@ -91,6 +91,19 @@ export type FamilyDonor = {
   notes: string;
 };
 
+export type FamilyPartOffer = {
+  id: string;
+  supplierName: string;
+  district: string;
+  priceEgp: number;
+  stock: 'available' | 'order';
+  sponsored: boolean;
+  phone: string | null;
+  whatsapp: string | null;
+  updatedAt: string;
+  expiresAt: string;
+};
+
 export type FamilyPart = {
   id: string;
   system: string;
@@ -108,6 +121,7 @@ export type FamilyPart = {
   warnings: string;
   replacements: FamilyReplacement[];
   donors: FamilyDonor[];
+  offers?: FamilyPartOffer[];
 };
 
 export type FamilyDiscrepancy = {

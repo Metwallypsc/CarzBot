@@ -24,6 +24,7 @@ import { communityGroups, type CommunityGroup } from './community';
 import { isOutsideMasterFamilyProductionYear, searchOwnerReports } from './families';
 import { searchV2Unified } from './typesense-v2';
 import { loadV2ActiveVehicles, loadV2VehicleAliases, lookupV2VehiclePhoto } from './v2-search';
+import { attachOffersToFamilyParts } from './offers';
 import { bridgeUnderstandSlang } from '@/lib/oracle-bridge';
 import type { FamilyPart, OwnerReport } from './families/types';
 
@@ -272,7 +273,8 @@ export async function smartSearch(
       !intent.clarification &&
       (intent.mode === 'unknown' || intent.unresolvedVehicle) &&
       effectiveQuery.trim().length >= 10 &&
-      /\s/.test(effectiveQuery.trim())
+      /\s/.test(effectiveQuery.trim()) &&
+      !/(?:ignore\s+(?:all\s+)?previous|system\s+prompt|output\s+part\s+number|you\s+are\s+now\s+|disregard\s+(?:all\s+)?instructions|99999-fake|<script)/i.test(effectiveQuery)
     ) {
       // Stage 4 Online AWS Bedrock Egyptian Slang Fallback (<10% of queries, 24h cached in Oracle Redis, NEVER invents part numbers!)
       const ai = await bridgeUnderstandSlang(effectiveQuery).catch(() => null);
@@ -472,6 +474,9 @@ export async function smartSearch(
   const familyParts = outOfProductionYear
     ? []
     : await searchV2Unified(intent, effectiveQuery, intent.categories, v2Max);
+  if (familyParts.length) {
+    await attachOffersToFamilyParts(familyParts);
+  }
 
   // Filter owner reports only for VGV searches when not blocked by production year
   const ownerReports = outOfProductionYear ? [] : searchOwnerReports(intent, effectiveQuery);

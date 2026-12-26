@@ -8,7 +8,11 @@ import {
   ChevronUp,
   Copy,
   ExternalLink,
+  MapPin,
+  MessageCircle,
+  Phone,
   ShieldAlert,
+  Store,
   Wrench,
 } from 'lucide-react';
 import { useEnglish } from './language';
@@ -157,6 +161,20 @@ function CopyPill({ value }: { value: string }) {
 function cleanPartTitle(title: string): string {
   const cleaned = title.replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
   return cleaned || title;
+}
+
+function buildWhatsAppOrderUrl(raw: string | null | undefined, message: string): string | null {
+  if (!raw) return null;
+  let digits = raw.replace(/\D/g, '');
+  if (digits.startsWith('00')) digits = digits.slice(2);
+  if (digits.startsWith('01') && digits.length === 11) digits = `2${digits}`;
+  else if (digits.startsWith('1') && digits.length === 10) digits = `20${digits}`;
+  if (digits.length < 10) return null;
+  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
+}
+
+function formatPriceEgp(price: number): string {
+  return Math.round(price).toLocaleString('en-US');
 }
 
 // Infer the true owner family brand from part.id (e.g. "geely:..." -> "Geely", "hyundai-kia:..." -> "Hyundai / Kia")
@@ -323,6 +341,33 @@ export function FamilyPartCard({
               <bdi dir="ltr">{searchedLabel}</bdi>
             </p>
           )}
+
+          {/* Crisp Engine-Trim & Axle Position Badges (eliminates multi-card guesswork) */}
+          {(part.position || part.engineCodes.length > 0) && (
+            <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+              {part.position && !/^(?:engine block|engine bay|all|universal)$/i.test(part.position.trim()) && (
+                <span className="inline-flex items-center rounded-full border border-amber-200/80 bg-amber-50/80 px-2.5 py-0.5 text-[11px] font-extrabold text-amber-900">
+                  {en
+                    ? part.position
+                    : /front/i.test(part.position)
+                      ? 'أمامي · Front'
+                      : /rear/i.test(part.position)
+                        ? 'خلفي · Rear'
+                        : part.position}
+                </span>
+              )}
+              {part.engineCodes[0] && (
+                <span
+                  dir="ltr"
+                  className="inline-flex max-w-full truncate items-center rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[11px] font-bold text-slate-700"
+                >
+                  {part.engineCodes[0].length > 48
+                    ? `${part.engineCodes[0].slice(0, 48)}…`
+                    : part.engineCodes[0]}
+                </span>
+              )}
+            </div>
+          )}
         </div>
       </div>
 
@@ -361,6 +406,108 @@ export function FamilyPartCard({
         </div>
       ) : (
         <AlternativesTable rows={[]} initialLimit={5} />
+      )}
+
+      {/* 3b. EGYPT SHOP OFFERS (EGP PRICES + CAIRO DISTRICT + 1-TAP WHATSAPP ORDER) */}
+      {part.offers && part.offers.length > 0 && (
+        <div className="mt-4 rounded-2xl border border-emerald-200/80 bg-emerald-50/40 p-3.5 sm:p-4">
+          <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-1.5 text-xs font-black text-emerald-950">
+              <Store size={14} className="text-emerald-700" aria-hidden />
+              <span>
+                {en
+                  ? `Available Shops in Egypt (${part.offers.length})`
+                  : `الأسعار المتاحة في السوق المصري (${part.offers.length})`}
+              </span>
+            </div>
+            <span className="text-[11px] font-semibold text-emerald-800/80">
+              {en ? 'EGP · Direct merchant WhatsApp' : 'بالجنيه المصري · تواصل مباشر مع التاجر'}
+            </span>
+          </div>
+          <div className="space-y-2">
+            {part.offers.map((offer) => {
+              const orderCode = sortedReps[0]
+                ? `${sortedReps[0].brand} ${sortedReps[0].mpn}`
+                : part.oemNumbers[0] || part.id;
+              const carRef = searchedLabel || vehicleDisplay || resolvedFamilyBrand;
+              const priceText = formatPriceEgp(offer.priceEgp);
+              const waMsg = en
+                ? `Hi, I found this part on CarzBot and want to check availability:\n• Vehicle: ${carRef}\n• Part: ${friendlyTitle}\n• Part No: ${orderCode}\n• Listed Price: ${priceText} EGP`
+                : `السلام عليكم، لقيت القطعة دي على CarzBot وعايز أسأل عن توافرها:\n• العربية: ${carRef}\n• القطعة: ${friendlyTitle}\n• الرقم: ${orderCode}\n• السعر المعروض: ${priceText} ج.م`;
+              const waUrl = buildWhatsAppOrderUrl(offer.whatsapp || offer.phone, waMsg);
+              return (
+                <div
+                  key={offer.id}
+                  className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-200/70 bg-white px-3.5 py-2.5 shadow-2xs"
+                >
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-sm font-black text-slate-950">{offer.supplierName}</span>
+                      <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-700">
+                        <MapPin size={11} className="text-teal-700" aria-hidden />
+                        {offer.district}
+                      </span>
+                      <span
+                        className={`inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-extrabold ${
+                          offer.stock === 'available'
+                            ? 'bg-emerald-100 text-emerald-900'
+                            : 'bg-amber-100 text-amber-900'
+                        }`}
+                      >
+                        {offer.stock === 'available'
+                          ? en
+                            ? 'In Stock'
+                            : 'متوفر'
+                          : en
+                            ? 'On Order'
+                            : 'بالطلب'}
+                      </span>
+                      {offer.sponsored && (
+                        <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] font-bold text-indigo-800">
+                          {en ? 'Featured' : 'ممول'}
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-0.5 text-[11px] text-slate-500">
+                      {en ? 'Updated ' : 'محدّث '}
+                      <bdi dir="ltr">{offer.updatedAt.slice(0, 10)}</bdi>
+                    </p>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-2.5">
+                    <div className="text-end">
+                      <p className="text-base font-black text-teal-950" dir="ltr">
+                        {priceText}{' '}
+                        <span className="text-xs font-extrabold text-teal-700">
+                          {en ? 'EGP' : 'ج.م'}
+                        </span>
+                      </p>
+                    </div>
+                    {waUrl && (
+                      <a
+                        href={waUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="cb-pill inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2 text-xs font-extrabold text-white shadow-xs transition hover:bg-emerald-700"
+                      >
+                        <MessageCircle size={14} aria-hidden />
+                        <span>{en ? 'WhatsApp' : 'اطلب واتساب'}</span>
+                      </a>
+                    )}
+                    {!waUrl && offer.phone && (
+                      <a
+                        href={`tel:${offer.phone}`}
+                        className="cb-pill inline-flex items-center gap-1.5 rounded-xl bg-teal-900 px-3 py-2 text-xs font-extrabold text-white transition hover:bg-teal-800"
+                      >
+                        <Phone size={13} aria-hidden />
+                        <span>{en ? 'Call' : 'اتصل'}</span>
+                      </a>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
       )}
 
       {/* 4. VIBRANT FEEDBACK BAR (ALWAYS VISIBLE) + CLEAN TECHNICAL DETAILS DROPDOWN */}

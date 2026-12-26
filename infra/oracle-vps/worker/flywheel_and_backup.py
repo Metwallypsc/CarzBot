@@ -347,6 +347,40 @@ def backup_oracle_configs_to_s3(
     return manifest
 
 
+def notify_backup_failure(flow_name: str, error_message: str) -> None:
+    """
+    Posts a concise failure alert to an optional webhook (`BACKUP_ALERT_WEBHOOK_URL`,
+    compatible with Slack, Discord, Telegram relays, or BetterStack) without leaking secrets.
+    """
+    webhook_url = (os.environ.get("BACKUP_ALERT_WEBHOOK_URL") or "").strip()
+    if not webhook_url or not webhook_url.startswith(("https://", "http://")):
+        return
+    try:
+        from urllib import request as urllib_request
+
+        safe_err = re.sub(r"postgres(?:ql)?://\S+", "postgresql://[REDACTED]", str(error_message))[:600]
+        payload = json.dumps(
+            {
+                "text": f"[CarzBot ALERT] Flow `{flow_name}` FAILED at {datetime.now(timezone.utc).isoformat()}: {safe_err}",
+                "content": f"[CarzBot ALERT] Flow `{flow_name}` FAILED at {datetime.now(timezone.utc).isoformat()}: {safe_err}",
+                "flow": flow_name,
+                "status": "failed",
+                "error": safe_err,
+            }
+        ).encode("utf-8")
+        req = urllib_request.Request(
+            webhook_url,
+            data=payload,
+            headers={"Content-Type": "application/json", "User-Agent": "CarzBot-Alert/1.0"},
+            method="POST",
+        )
+        with urllib_request.urlopen(req, timeout=8) as resp:
+            resp.read(128)
+    except Exception:
+        # Alerting must never mask the primary backup failure exception
+        pass
+
+
 @flow(name="carzbot-demand-flywheel-and-backup")
 def carzbot_demand_flywheel_and_backup(trigger_kind: str = "scheduled") -> dict[str, Any]:
     fid = str(getattr(flow_run, "id", "") or "")
@@ -376,6 +410,7 @@ def carzbot_demand_flywheel_and_backup(trigger_kind: str = "scheduled") -> dict[
             error_message=str(exc),
             source_updates=[("neon_search_telemetry", "failed", 0)],
         )
+        notify_backup_failure("carzbot-demand-flywheel-and-backup", str(exc))
         raise
 
 

@@ -1,0 +1,1506 @@
+[
+  {
+    "id": "p4:nissan-sunny-n17-pads-front-trw",
+    "family_slug": "nissan-renault",
+    "system_slug": "brakes",
+    "category": "brake_pad",
+    "photo_category": "brake_pad",
+    "name_en": "Front Brake Pads (TRW System · 116.3×52.2×17 mm — Nissan Sunny N17)",
+    "name_ar": "تيل فرامل أمامي (نظام TRW · مقاس 116.3×52.2 مم — نيسان صني N17)",
+    "position": "Front",
+    "specs": "TRW / Lucas system · Width 116.3 mm · Height 52.2 mm · Thickness 17.0 mm · Acoustic wear indicator",
+    "warnings": "قطعة أمان: صني N17 نزل منها نظامين فرامل (TRW مقاس 116.3 مم و Akebono مقاس 138.5 مم) — طابق شكل التيل القديم قبل التركيب.",
+    "safety_sensitive": true,
+    "source_proof": "Primary catalog verified: Brembo P 56 086 / Sangsin SP1564 / Nissan D1060-1HA0A (116.3x52.2x17mm TRW)",
+    "numbers": [
+      {"brand": "Nissan", "mpn": "D1060-1HA0A", "kind": "oem", "rank": 100, "url": "https://www.bremboparts.com/"},
+      {"brand": "Sangsin Hi-Q", "mpn": "SP1564", "kind": "aftermarket", "rank": 96, "url": "https://www.e-sangsin.com/", "notes": "TRW system 116.3x52.2x17mm"},
+      {"brand": "Brembo", "mpn": "P 56 086", "kind": "aftermarket", "rank": 95, "url": "https://www.bremboparts.com/", "notes": "Prime Line TRW 116.3x52.2x17mm"}
+    ],
+    "fitments": [
+      {"brand_en": "Nissan", "model_en": "Sunny (N17)", "years_label": "2012–2026", "year_from": 2012, "year_to": 2026, "engine_spec": "1.5 HR15DE (TRW Caliper)", "region": "Japanese_Korean", "role": "native", "score": 98},
+      {"brand_en": "Nissan", "model_en": "Sentra (B17)", "years_label": "2015–2026", "year_from": 2015, "year_to": 2026, "engine_spec": "1.6 HR16DE (TRW Caliper)", "region": "Japanese_Korean", "role": "donor", "score": 90}
+    ]
+  },
+  {
+    "id": "p4:nissan-sunny-n17-pads-front-akebono",
+    "family_slug": "nissan-renault",
+    "system_slug": "brakes",
+    "category": "brake_pad",
+    "photo_category": "brake_pad",
+    "name_en": "Front Brake Pads (Akebono System · 138.5×48.5×15 mm — Nissan Sunny N17)",
+    "name_ar": "تيل فرامل أمامي (نظام Akebono · مقاس 138.5×48.5 مم — نيسان صني N17)",
+    "position": "Front",
+    "specs": "Akebono system · Width 138.5 mm · Height 48.5 mm · Thickness 15.0 mm · Acoustic wear indicator",
+    "warnings": "قطعة أمان: تأكد من مقاس التيل القديم (138.5 مم لنظام Akebono مقابل 116.3 مم لنظام TRW).",
+    "safety_sensitive": true,
+    "source_proof": "Primary catalog verified: Sangsin SP2084 / SKF VKBP 81102 A / Nissan D1060-1HL0A (138.5x48.5x15mm Akebono)",
+    "numbers": [
+      {"brand": "Nissan", "mpn": "D1060-1HL0A", "kind": "oem", "rank": 100, "url": "https://www.e-sangsin.com/"},
+      {"brand": "Sangsin Hi-Q", "mpn": "SP2084", "kind": "aftermarket", "rank": 96, "url": "https://www.e-sangsin.com/", "notes": "Akebono 138.5x48.5x15mm"},
+      {"brand": "SKF", "mpn": "VKBP 81102 A", "kind": "aftermarket", "rank": 92, "url": "https://vehicleaftermarket.skf.com/", "notes": "Akebono 138.5x48.5x15mm"}
+    ],
+    "fitments": [
+      {"brand_en": "Nissan", "model_en": "Sunny (N17)", "years_label": "2012–2026", "year_from": 2012, "year_to": 2026, "engine_spec": "1.5 HR15DE (Akebono Caliper)", "region": "Japanese_Korean", "role": "native", "score": 96}
+    ]
+  },
+  {
+    "id": "p4:nissan-sunny-n17-disc-front",
+    "family_slug": "nissan-renault",
+    "system_slug": "brakes",
+    "category": "brake_disc",
+    "photo_category": "brake_disc",
+    "name_en": "Front Brake Disc (260×22 mm Vented · 4-Lug — Nissan Sunny N17)",
+    "name_ar": "طنابير فرامل أمامي (260 مم مهوّاة · 4 مسمار — نيسان صني N17)",
+    "position": "Front",
+    "specs": "Vented Front Disc · Outer Diameter 260 mm · Thickness 22 mm · 4-Lug",
+    "warnings": "قطعة أمان: تأكد من القطر (260 مم) وعدد المسامير (4 مسمار) قبل التركيب.",
+    "safety_sensitive": true,
+    "source_proof": "Primary catalog verified: Brembo 09.C543.11 / Nissan 40206-1HA0A (260x22mm vented 4-lug)",
+    "numbers": [
+      {"brand": "Nissan", "mpn": "40206-1HA0A", "kind": "oem", "rank": 100, "url": "https://www.bremboparts.com/"},
+      {"brand": "Brembo", "mpn": "09.C543.11", "kind": "aftermarket", "rank": 96, "url": "https://www.bremboparts.com/", "notes": "260x22mm vented 4-lug"}
+    ],
+    "fitments": [
+      {"brand_en": "Nissan", "model_en": "Sunny (N17)", "years_label": "2012–2026", "year_from": 2012, "year_to": 2026, "engine_spec": "1.5 HR15DE", "region": "Japanese_Korean", "role": "native", "score": 98}
+    ]
+  },
+  {
+    "id": "p4:nissan-sunny-n17-cabin-filter",
+    "family_slug": "nissan-renault",
+    "system_slug": "filters",
+    "category": "cabin_filter",
+    "photo_category": "cabin_filter",
+    "name_en": "Cabin A/C Filter (185×180×28 mm — Nissan Sunny N17)",
+    "name_ar": "فلتر تكييف الصالون (185×180×28 مم — نيسان صني N17)",
+    "position": "Cabin",
+    "specs": "Length 185 mm · Width 180 mm · Height 28 mm · Behind glovebox",
+    "warnings": "",
+    "safety_sensitive": false,
+    "source_proof": "Primary catalog verified: MANN CU 1829 / CUK 1829 / Nissan 27277-1HD0A (185x180x28mm)",
+    "numbers": [
+      {"brand": "Nissan", "mpn": "27277-1HD0A", "kind": "oem", "rank": 100, "url": "https://www.mann-filter.com/"},
+      {"brand": "MANN-FILTER", "mpn": "CU 1829", "kind": "aftermarket", "rank": 96, "url": "https://www.mann-filter.com/", "notes": "Standard particulate 185x180x28mm"},
+      {"brand": "MANN-FILTER", "mpn": "CUK 1829", "kind": "aftermarket", "rank": 95, "url": "https://www.mann-filter.com/", "notes": "Activated carbon 185x180x28mm"}
+    ],
+    "fitments": [
+      {"brand_en": "Nissan", "model_en": "Sunny (N17)", "years_label": "2012–2026", "year_from": 2012, "year_to": 2026, "engine_spec": "1.5 HR15DE", "region": "Japanese_Korean", "role": "native", "score": 98}
+    ]
+  },
+  {
+    "id": "p4:nissan-sunny-n17-spark-plug",
+    "family_slug": "nissan-renault",
+    "system_slug": "ignition",
+    "category": "spark_plug",
+    "photo_category": "spark_plug",
+    "name_en": "Laser Platinum Spark Plugs (M12×1.25 · 26.5 mm Long Reach — Sunny N17 / Sentra B17)",
+    "name_ar": "بوجيهات بلاتينيوم سن طويل 26.5 مم (نيسان صني N17 / سنترا B17)",
+    "position": "Engine",
+    "specs": "NGK Stock 6643 · Thread M12×1.25 · Reach 26.5 mm · Hex 14 mm · Gap 1.1 mm · Laser Platinum",
+    "warnings": "تأكد من طول السن 26.5 مم ومقاس الببية 14 مم (محركات HR15DE / HR16DE).",
+    "safety_sensitive": false,
+    "source_proof": "Primary catalog verified: NGK LZKAR6AP-11 (Stock 6643, M12x1.25, 26.5mm reach, 14mm hex)",
+    "numbers": [
+      {"brand": "Nissan", "mpn": "22401-ED815", "kind": "oem", "rank": 100, "url": "https://www.ngk.com/"},
+      {"brand": "NGK", "mpn": "LZKAR6AP-11", "kind": "aftermarket", "rank": 98, "url": "https://www.ngk.com/", "notes": "Stock 6643 · M12x1.25 26.5mm reach"}
+    ],
+    "fitments": [
+      {"brand_en": "Nissan", "model_en": "Sunny (N17)", "years_label": "2012–2026", "year_from": 2012, "year_to": 2026, "engine_spec": "1.5 HR15DE", "region": "Japanese_Korean", "role": "native", "score": 98},
+      {"brand_en": "Nissan", "model_en": "Sentra (B17)", "years_label": "2015–2026", "year_from": 2015, "year_to": 2026, "engine_spec": "1.6 HR16DE", "region": "Japanese_Korean", "role": "native", "score": 96},
+      {"brand_en": "Nissan", "model_en": "Tiida (C11)", "years_label": "2006–2016", "year_from": 2006, "year_to": 2016, "engine_spec": "1.6 HR16DE", "region": "Japanese_Korean", "role": "donor", "score": 92}
+    ]
+  },
+  {
+    "id": "p4:nissan-sunny-n17-fuel-pump",
+    "family_slug": "nissan-renault",
+    "system_slug": "fuel_exhaust",
+    "category": "fuel_pump",
+    "photo_category": "fuel_pump",
+    "name_en": "In-Tank Fuel Pump Module Assembly (Nissan Sunny N17 1.5 HR15DE)",
+    "name_ar": "طرمبة بنزين كاملة داخل التانك (نيسان صني N17 محرك 1.5 HR15DE)",
+    "position": "Fuel Tank",
+    "specs": "Complete in-tank electric fuel pump assembly with sending unit & pressure regulator",
+    "warnings": "قطعة وقود وأمان: افصل البطارية قبل الفك وتأكد من مطابقة فيشة الطرمبة ورقم الشاسيه.",
+    "safety_sensitive": true,
+    "source_proof": "Primary catalog verified: Nissan Genuine 17040-3AW0A in-tank fuel pump assembly (Sunny N17 HR15DE)",
+    "numbers": [
+      {"brand": "Nissan", "mpn": "17040-3AW0A", "kind": "oem", "rank": 100, "url": "https://partsouq.com/"},
+      {"brand": "Nissan Genuine", "mpn": "17040-3AW0A", "kind": "aftermarket", "rank": 98, "url": "https://partsouq.com/", "notes": "Complete OEM fuel pump module"}
+    ],
+    "fitments": [
+      {"brand_en": "Nissan", "model_en": "Sunny (N17)", "years_label": "2012–2026", "year_from": 2012, "year_to": 2026, "engine_spec": "1.5 HR15DE", "region": "Japanese_Korean", "role": "native", "score": 98}
+    ]
+  },
+  {
+    "id": "p4:nissan-sunny-n16-air-filter",
+    "family_slug": "nissan-renault",
+    "system_slug": "filters",
+    "category": "air_filter",
+    "photo_category": "air_filter",
+    "name_en": "Engine Air Filter (281×168×35 mm — Nissan Sunny N16 QG16DE)",
+    "name_ar": "فلتر هواء الموتور (281×168×35 مم — نيسان صني N16 الشكل القديم)",
+    "position": "Engine Bay",
+    "specs": "Panel filter · Length 281 mm · Width 168 mm · Height 35 mm",
+    "warnings": "",
+    "safety_sensitive": false,
+    "source_proof": "Primary catalog verified: MANN C 2964 (281x168x35mm, mann-filter.com) for Nissan Sunny N16 QG16DE",
+    "numbers": [
+      {"brand": "Nissan", "mpn": "16546-0Z000", "kind": "oem", "rank": 100, "url": "https://www.mann-filter.com/"},
+      {"brand": "MANN-FILTER", "mpn": "C 2964", "kind": "aftermarket", "rank": 96, "url": "https://www.mann-filter.com/", "notes": "281x168x35mm"}
+    ],
+    "fitments": [
+      {"brand_en": "Nissan", "model_en": "Sunny (N16 Super Saloon)", "years_label": "2002–2013", "year_from": 2002, "year_to": 2013, "engine_spec": "1.6 QG16DE", "region": "Japanese_Korean", "role": "native", "score": 98}
+    ]
+  },
+  {
+    "id": "p4:hyundai-accent-rb-pads-front",
+    "family_slug": "hyundai-kia",
+    "system_slug": "brakes",
+    "category": "brake_pad",
+    "photo_category": "brake_pad",
+    "name_en": "Front Brake Pads (132.8×58.2×17 mm — Hyundai Accent RB / Kia Rio UB)",
+    "name_ar": "تيل فرامل أمامي (132.8×58.2 مم — هيونداي أكسنت RB / كيا ريو)",
+    "position": "Front",
+    "specs": "Mando system · Width 132.8 mm · Height 58.2 mm · Thickness 17.0 mm",
+    "warnings": "قطعة أمان: ارتفاع التيل 58.2 مم لأكسنت RB (مقابل 59.9 مم لإلنترا MD — طابق قبل التركيب).",
+    "safety_sensitive": true,
+    "source_proof": "Primary catalog verified: Sangsin Hi-Q SP1399 (e-sangsin.com, 132.8x58.2x17mm) / Hyundai 58101-1RA00",
+    "numbers": [
+      {"brand": "Hyundai / Kia", "mpn": "58101-1RA00", "kind": "oem", "rank": 100, "url": "https://www.e-sangsin.com/"},
+      {"brand": "Sangsin Hi-Q", "mpn": "SP1399", "kind": "aftermarket", "rank": 98, "url": "https://www.e-sangsin.com/", "notes": "132.8x58.2x17mm Mando"}
+    ],
+    "fitments": [
+      {"brand_en": "Hyundai", "model_en": "Accent RB", "years_label": "2011–2026", "year_from": 2011, "year_to": 2026, "engine_spec": "1.6 G4FC / 1.4 G4FA", "region": "Japanese_Korean", "role": "native", "score": 99},
+      {"brand_en": "Kia", "model_en": "Rio", "years_label": "2011–2017", "year_from": 2011, "year_to": 2017, "engine_spec": "1.4 G4FA / 1.6 G4FC", "region": "Japanese_Korean", "role": "donor", "score": 94}
+    ]
+  },
+  {
+    "id": "p4:hyundai-elantra-md-ad-pads-front",
+    "family_slug": "hyundai-kia",
+    "system_slug": "brakes",
+    "category": "brake_pad",
+    "photo_category": "brake_pad",
+    "name_en": "Front Brake Pads (132.8×59.9×17 mm — Hyundai Elantra MD / AD & Kia Cerato YD)",
+    "name_ar": "تيل فرامل أمامي (132.8×59.9 مم — هيونداي إلنترا MD / AD وكيا سيراتو K3)",
+    "position": "Front",
+    "specs": "Mando system · Width 132.8 mm · Height 59.9 mm · Thickness 17.0 mm",
+    "warnings": "قطعة أمان: تأكد من ارتفاع التيل 59.9 مم ومطابقته مع رقم الشاسيه.",
+    "safety_sensitive": true,
+    "source_proof": "Primary catalog verified: Sangsin Hi-Q SP1400 (132.8x59.9x17mm) / Hyundai 58101-3XA00",
+    "numbers": [
+      {"brand": "Hyundai / Kia", "mpn": "58101-3XA00", "kind": "oem", "rank": 100, "url": "https://www.e-sangsin.com/"},
+      {"brand": "Sangsin Hi-Q", "mpn": "SP1400", "kind": "aftermarket", "rank": 98, "url": "https://www.e-sangsin.com/", "notes": "132.8x59.9x17mm Mando"}
+    ],
+    "fitments": [
+      {"brand_en": "Hyundai", "model_en": "Elantra MD", "years_label": "2011–2016", "year_from": 2011, "year_to": 2016, "engine_spec": "1.6 G4FG", "region": "Japanese_Korean", "role": "native", "score": 99},
+      {"brand_en": "Hyundai", "model_en": "Elantra AD", "years_label": "2016–2026", "year_from": 2016, "year_to": 2026, "engine_spec": "1.6 G4FG", "region": "Japanese_Korean", "role": "native", "score": 98},
+      {"brand_en": "Kia", "model_en": "Cerato K3 (YD)", "years_label": "2013–2018", "year_from": 2013, "year_to": 2018, "engine_spec": "1.6 G4FG", "region": "Japanese_Korean", "role": "donor", "score": 96}
+    ]
+  },
+  {
+    "id": "p4:hyundai-elantra-hd-pads-front",
+    "family_slug": "hyundai-kia",
+    "system_slug": "brakes",
+    "category": "brake_pad",
+    "photo_category": "brake_pad",
+    "name_en": "Front Brake Pads (130×58.1×17 mm — Hyundai Elantra HD Egypt CKD)",
+    "name_ar": "تيل فرامل أمامي (130×58.1 مم — هيونداي إلنترا HD الجمل تجميع مصر)",
+    "position": "Front",
+    "specs": "Mando system · Width 130.0 mm · Height 58.1 mm · Thickness 16.0–17.0 mm",
+    "warnings": "قطعة أمان: مخصص لإلنترا HD (مقاس 130×58.1 مم) — طابق مع القديم قبل التركيب.",
+    "safety_sensitive": true,
+    "source_proof": "Primary catalog verified: Sangsin Hi-Q SP1240 (e-sangsin.com, 130x58.1x17mm) / Brembo P 30 034 (bremboparts.com) / Hyundai 58101-2HA00",
+    "numbers": [
+      {"brand": "Hyundai / Kia", "mpn": "58101-2HA00", "kind": "oem", "rank": 100, "url": "https://www.e-sangsin.com/"},
+      {"brand": "Hyundai / Kia", "mpn": "58101-2HA10", "kind": "oem", "rank": 99, "url": "https://www.bremboparts.com/"},
+      {"brand": "Sangsin Hi-Q", "mpn": "SP1240", "kind": "aftermarket", "rank": 98, "url": "https://www.e-sangsin.com/", "notes": "130x58.1x17mm Mando"},
+      {"brand": "Brembo", "mpn": "P 30 034", "kind": "aftermarket", "rank": 96, "url": "https://www.bremboparts.com/", "notes": "Prime Line 130x58x16mm Mando"}
+    ],
+    "fitments": [
+      {"brand_en": "Hyundai", "model_en": "Elantra HD", "years_label": "2006–2024", "year_from": 2006, "year_to": 2024, "engine_spec": "1.6 G4FC", "region": "Japanese_Korean", "role": "native", "score": 99},
+      {"brand_en": "Kia", "model_en": "Cerato (TD)", "years_label": "2009–2013", "year_from": 2009, "year_to": 2013, "engine_spec": "1.6 G4FC", "region": "Japanese_Korean", "role": "donor", "score": 95}
+    ]
+  },
+  {
+    "id": "p4:hyundai-elantra-cerato-pads-rear",
+    "family_slug": "hyundai-kia",
+    "system_slug": "brakes",
+    "category": "brake_pad",
+    "photo_category": "brake_pad",
+    "name_en": "Rear Brake Pads (Hyundai Elantra MD / AD & Kia Cerato YD)",
+    "name_ar": "تيل فرامل خلفي (هيونداي إلنترا MD / AD وكيا سيراتو K3)",
+    "position": "Rear",
+    "specs": "Rear disc brake pad set · Acoustic wear indicator · Prime accessories included",
+    "warnings": "قطعة أمان: مخصص للسيارات المزودة بفرامل ديسك خلفية (وليس طنبورة/تيل ريش).",
+    "safety_sensitive": true,
+    "source_proof": "Primary catalog verified: Sangsin Hi-Q SP1401 / Brembo P 30 067 (bremboparts.com) / Hyundai 58302-3XA30",
+    "numbers": [
+      {"brand": "Hyundai / Kia", "mpn": "58302-3XA30", "kind": "oem", "rank": 100, "url": "https://www.bremboparts.com/"},
+      {"brand": "Hyundai / Kia", "mpn": "58302-1RA30", "kind": "oem", "rank": 99, "url": "https://www.bremboparts.com/"},
+      {"brand": "Sangsin Hi-Q", "mpn": "SP1401", "kind": "aftermarket", "rank": 98, "url": "https://www.e-sangsin.com/", "notes": "Rear disc brake pads"},
+      {"brand": "Brembo", "mpn": "P 30 067", "kind": "aftermarket", "rank": 96, "url": "https://www.bremboparts.com/", "notes": "Prime Line rear pads"}
+    ],
+    "fitments": [
+      {"brand_en": "Hyundai", "model_en": "Elantra MD", "years_label": "2011–2016", "year_from": 2011, "year_to": 2016, "engine_spec": "1.6 G4FG (Rear Disc)", "region": "Japanese_Korean", "role": "native", "score": 97},
+      {"brand_en": "Hyundai", "model_en": "Elantra AD", "years_label": "2016–2026", "year_from": 2016, "year_to": 2026, "engine_spec": "1.6 G4FG (Rear Disc)", "region": "Japanese_Korean", "role": "native", "score": 96},
+      {"brand_en": "Kia", "model_en": "Cerato K3 (YD)", "years_label": "2013–2018", "year_from": 2013, "year_to": 2018, "engine_spec": "1.6 G4FG (Rear Disc)", "region": "Japanese_Korean", "role": "donor", "score": 95}
+    ]
+  },
+  {
+    "id": "p4:hyundai-tucson-tl-sportage-ql-pads-front-akebono",
+    "family_slug": "hyundai-kia",
+    "system_slug": "brakes",
+    "category": "brake_pad",
+    "photo_category": "brake_pad",
+    "name_en": "Front Brake Pads (Akebono 141×61×18 mm — Tucson TL / Sportage QL)",
+    "name_ar": "تيل فرامل أمامي (نظام Akebono · مقاس 141×61 مم — هيونداي توسان TL / كيا سبورتاج QL)",
+    "position": "Front",
+    "specs": "Akebono system · Width 141 mm · Height 61 mm · Thickness 18 mm",
+    "warnings": "قطعة أمان: توسان TL وسبورتاج QL نزل منها مقاس 141 مم (Akebono) و 138 مم (Mando) — طابق مقاس القديم قبل التركيب.",
+    "safety_sensitive": true,
+    "source_proof": "Primary catalog verified: Brembo P 30 096 (bremboparts.com, 141x61x18mm Akebono) / Hyundai 58101-D3A11",
+    "numbers": [
+      {"brand": "Hyundai / Kia", "mpn": "58101-D3A11", "kind": "oem", "rank": 100, "url": "https://www.bremboparts.com/"},
+      {"brand": "Hyundai / Kia", "mpn": "58101-D7A10", "kind": "oem", "rank": 99, "url": "https://www.bremboparts.com/"},
+      {"brand": "Brembo", "mpn": "P 30 096", "kind": "aftermarket", "rank": 97, "url": "https://www.bremboparts.com/", "notes": "Prime Line Akebono 141x61x18mm"}
+    ],
+    "fitments": [
+      {"brand_en": "Hyundai", "model_en": "Tucson (TL)", "years_label": "2015–2021", "year_from": 2015, "year_to": 2021, "engine_spec": "1.6 GDI / 1.6T (Akebono 141mm)", "region": "Japanese_Korean", "role": "native", "score": 98},
+      {"brand_en": "Kia", "model_en": "Sportage (QL)", "years_label": "2016–2021", "year_from": 2016, "year_to": 2021, "engine_spec": "1.6 GDI / 1.6T (Akebono 141mm)", "region": "Japanese_Korean", "role": "native", "score": 98}
+    ]
+  },
+  {
+    "id": "p4:hyundai-tucson-tl-sportage-ql-pads-front-mando",
+    "family_slug": "hyundai-kia",
+    "system_slug": "brakes",
+    "category": "brake_pad",
+    "photo_category": "brake_pad",
+    "name_en": "Front Brake Pads (Mando 138×61×17 mm — Tucson TL / Sportage QL)",
+    "name_ar": "تيل فرامل أمامي (نظام Mando · مقاس 138×61 مم — هيونداي توسان TL / كيا سبورتاج QL)",
+    "position": "Front",
+    "specs": "Mando / Sumitomo system · Width 138 mm · Height 61 mm · Thickness 17–18 mm",
+    "warnings": "قطعة أمان: طابق طول التيل القديم (138 مم مقابل 141 مم) قبل التركيب.",
+    "safety_sensitive": true,
+    "source_proof": "Primary catalog verified: Sangsin SP1849 (e-sangsin.com, 138x61x17mm) / Brembo P 30 056 (138x61x18mm) / Hyundai 58101-D7A00",
+    "numbers": [
+      {"brand": "Hyundai / Kia", "mpn": "58101-D7A00", "kind": "oem", "rank": 100, "url": "https://www.e-sangsin.com/"},
+      {"brand": "Sangsin Hi-Q", "mpn": "SP1849", "kind": "aftermarket", "rank": 98, "url": "https://www.e-sangsin.com/", "notes": "138x61x17mm Mando"},
+      {"brand": "Brembo", "mpn": "P 30 056", "kind": "aftermarket", "rank": 96, "url": "https://www.bremboparts.com/", "notes": "138x61x18mm"}
+    ],
+    "fitments": [
+      {"brand_en": "Hyundai", "model_en": "Tucson (TL)", "years_label": "2015–2021", "year_from": 2015, "year_to": 2021, "engine_spec": "1.6 GDI / 1.6T (Mando 138mm)", "region": "Japanese_Korean", "role": "native", "score": 99},
+      {"brand_en": "Kia", "model_en": "Sportage (QL)", "years_label": "2016–2021", "year_from": 2016, "year_to": 2021, "engine_spec": "1.6 GDI / 1.6T (Mando 138mm)", "region": "Japanese_Korean", "role": "native", "score": 99}
+    ]
+  },
+  {
+    "id": "p4:hyundai-tucson-tl-sportage-ql-pads-rear",
+    "family_slug": "hyundai-kia",
+    "system_slug": "brakes",
+    "category": "brake_pad",
+    "photo_category": "brake_pad",
+    "name_en": "Rear Brake Pads (Hyundai Tucson TL / Kia Sportage QL)",
+    "name_ar": "تيل فرامل خلفي (هيونداي توسان TL / كيا سبورتاج QL)",
+    "position": "Rear",
+    "specs": "Rear Axle Disc Brake Pad Set · Tucson TL / Sportage QL",
+    "warnings": "قطعة أمان: تأكد من نوع فرامل اليد (كهرباء EPB مقابل يدوي) ومطابقة رقم OEM.",
+    "safety_sensitive": true,
+    "source_proof": "Primary catalog verified: Sangsin Hi-Q SP1850 / Brembo P 30 097 / Hyundai 58302-D3A70",
+    "numbers": [
+      {"brand": "Hyundai / Kia", "mpn": "58302-D3A70", "kind": "oem", "rank": 100, "url": "https://www.bremboparts.com/"},
+      {"brand": "Sangsin Hi-Q", "mpn": "SP1850", "kind": "aftermarket", "rank": 98, "url": "https://www.e-sangsin.com/", "notes": "Rear pads Tucson TL / Sportage QL"},
+      {"brand": "Brembo", "mpn": "P 30 097", "kind": "aftermarket", "rank": 96, "url": "https://www.bremboparts.com/", "notes": "Prime Line rear pads"}
+    ],
+    "fitments": [
+      {"brand_en": "Hyundai", "model_en": "Tucson (TL)", "years_label": "2015–2021", "year_from": 2015, "year_to": 2021, "engine_spec": "1.6 GDI / 1.6T", "region": "Japanese_Korean", "role": "native", "score": 97},
+      {"brand_en": "Kia", "model_en": "Sportage (QL)", "years_label": "2016–2021", "year_from": 2016, "year_to": 2021, "engine_spec": "1.6 GDI / 1.6T", "region": "Japanese_Korean", "role": "native", "score": 97}
+    ]
+  },
+  {
+    "id": "p4:hyundai-tucson-tl-sportage-ql-disc-front",
+    "family_slug": "hyundai-kia",
+    "system_slug": "brakes",
+    "category": "brake_disc",
+    "photo_category": "brake_disc",
+    "name_en": "Front Brake Disc (305×25 mm Vented · 5-Lug — Tucson TL / Sportage QL)",
+    "name_ar": "طنابير فرامل أمامي (305×25 مم مهوّاة · 5 مسمار — توسان TL / سبورتاج QL)",
+    "position": "Front",
+    "specs": "Vented UV-Coated Disc · Outer Diameter 305 mm · Thickness 25 mm · 5-Lug · Centering 69 mm",
+    "warnings": "قطعة أمان: مخصص لمنظومة 16 بوصة (305 مم) — بعض الفئات التيربو 17 بوصة تستخدم 320 مم.",
+    "safety_sensitive": true,
+    "source_proof": "Primary catalog verified: Brembo 09.D428.11 (bremboparts.com, 305x25mm 5-lug 69mm center)",
+    "numbers": [
+      {"brand": "Brembo", "mpn": "09.D428.11", "kind": "aftermarket", "rank": 97, "url": "https://www.bremboparts.com/", "notes": "Prime UV-coated 305x25mm 5-lug"}
+    ],
+    "fitments": [
+      {"brand_en": "Hyundai", "model_en": "Tucson (TL)", "years_label": "2015–2021", "year_from": 2015, "year_to": 2021, "engine_spec": "1.6 GDI / 1.6T (305mm disc)", "region": "Japanese_Korean", "role": "native", "score": 97},
+      {"brand_en": "Kia", "model_en": "Sportage (QL)", "years_label": "2016–2021", "year_from": 2016, "year_to": 2021, "engine_spec": "1.6 GDI / 1.6T (305mm disc)", "region": "Japanese_Korean", "role": "native", "score": 97}
+    ]
+  },
+  {
+    "id": "p4:hyundai-tucson-lm-sportage-sl-disc-front",
+    "family_slug": "hyundai-kia",
+    "system_slug": "brakes",
+    "category": "brake_disc",
+    "photo_category": "brake_disc",
+    "name_en": "Front Brake Disc (300×28 mm Vented · 5-Lug — Hyundai ix35 / Tucson LM & Sportage SL)",
+    "name_ar": "طنابير فرامل أمامي (300×28 مم مهوّاة · 5 مسمار — هيونداي ix35 / سبورتاج SL)",
+    "position": "Front",
+    "specs": "Vented UV-Coated Disc · Outer Diameter 300 mm · Thickness 28 mm · 5-Lug · Centering 69 mm",
+    "warnings": "قطعة أمان: مخصص لجيل ix35 (LM) وسبورتاج SL (2010–2015) مقاس 300×28 مم فقط.",
+    "safety_sensitive": true,
+    "source_proof": "Primary catalog verified: Brembo 09.A532.11 (bremboparts.com, 300x28mm 5-lug 69mm center)",
+    "numbers": [
+      {"brand": "Brembo", "mpn": "09.A532.11", "kind": "aftermarket", "rank": 97, "url": "https://www.bremboparts.com/", "notes": "Prime UV-coated 300x28mm 5-lug"}
+    ],
+    "fitments": [
+      {"brand_en": "Hyundai", "model_en": "Tucson (LM / ix35)", "years_label": "2010–2015", "year_from": 2010, "year_to": 2015, "engine_spec": "1.6 GDI / 2.0", "region": "Japanese_Korean", "role": "native", "score": 96},
+      {"brand_en": "Kia", "model_en": "Sportage (SL)", "years_label": "2010–2015", "year_from": 2010, "year_to": 2015, "engine_spec": "1.6 GDI / 2.0", "region": "Japanese_Korean", "role": "native", "score": 96}
+    ]
+  },
+  {
+    "id": "p4:hyundai-elantra-accent-clutch-kit",
+    "family_slug": "hyundai-kia",
+    "system_slug": "drivetrain",
+    "category": "clutch_kit",
+    "photo_category": "clutch_kit",
+    "name_en": "3-Piece Clutch Kit (215 mm · 20-Tooth Push-Type — Elantra HD/MD, Accent RB, Cerato 1.6)",
+    "name_ar": "طقم دبرياج كامل 3 قطع (ديسك + أسطوانة + بلية · 215 مم 20 سنة — إلنترا / أكسنت RB / سيراتو مانيوال)",
+    "position": "Transmission",
+    "specs": "Valeo 3-Piece Push-Type Kit · Outer Diameter 215 mm · 20 Spline Teeth · Hub 22.35×19.9 mm",
+    "warnings": "قطعة نقل حركة وأمان: للفتيس المانيوال فقط (محركات 1.4/1.6 G4FA/G4FC) — تأكد من عدد الأسنان 20 سنة.",
+    "safety_sensitive": true,
+    "source_proof": "Primary catalog verified: Valeo 826995 (215mm, 20 teeth, push-type) / Hyundai 41100-22715 / 41300-22710 / 41421-23010",
+    "numbers": [
+      {"brand": "Hyundai / Kia", "mpn": "41100-22715", "kind": "oem", "rank": 100, "url": "https://www.valeo.com/"},
+      {"brand": "Hyundai / Kia", "mpn": "41300-22710", "kind": "oem", "rank": 99, "url": "https://www.valeo.com/"},
+      {"brand": "Hyundai / Kia", "mpn": "41421-23010", "kind": "oem", "rank": 98, "url": "https://www.valeo.com/"},
+      {"brand": "Valeo", "mpn": "826995", "kind": "aftermarket", "rank": 97, "url": "https://www.valeo.com/", "notes": "3-piece push-type 215mm 20-tooth kit"}
+    ],
+    "fitments": [
+      {"brand_en": "Hyundai", "model_en": "Elantra HD", "years_label": "2006–2024", "year_from": 2006, "year_to": 2024, "engine_spec": "1.6 G4FC (Manual)", "region": "Japanese_Korean", "role": "native", "score": 98},
+      {"brand_en": "Hyundai", "model_en": "Elantra MD", "years_label": "2011–2016", "year_from": 2011, "year_to": 2016, "engine_spec": "1.6 G4FG (Manual)", "region": "Japanese_Korean", "role": "native", "score": 96},
+      {"brand_en": "Hyundai", "model_en": "Accent RB", "years_label": "2011–2025", "year_from": 2011, "year_to": 2025, "engine_spec": "1.4 G4FA / 1.6 G4FC (Manual)", "region": "Japanese_Korean", "role": "native", "score": 98},
+      {"brand_en": "Kia", "model_en": "Cerato (TD)", "years_label": "2009–2013", "year_from": 2009, "year_to": 2013, "engine_spec": "1.6 G4FC (Manual)", "region": "Japanese_Korean", "role": "donor", "score": 95}
+    ]
+  },
+  {
+    "id": "p4:toyota-corolla-e150-e170-pads-front",
+    "family_slug": "toyota-lexus",
+    "system_slug": "brakes",
+    "category": "brake_pad",
+    "photo_category": "brake_pad",
+    "name_en": "Front Brake Pads (Akebono 139.2×55.5×17.5 mm — Toyota Corolla E150 / E170)",
+    "name_ar": "تيل فرامل أمامي (139.2×55.5 مم — تويوتا كورولا E150 / E170 من 2008 حتى 2019)",
+    "position": "Front",
+    "specs": "Akebono system · Length 139.2 mm · Height 55.5–56.0 mm · Thickness 17.5–18.0 mm",
+    "warnings": "قطعة أمان: مخصص لكورولا 2008–2019 (E150/E170) — لا يركب على الشكل الجديد E210.",
+    "safety_sensitive": true,
+    "source_proof": "Primary catalog verified: Brembo P 83 082 (bremboparts.com) / Sangsin SP2093 / Toyota 04465-02220 / 04465-12610 (139.2x55.5x17.5mm)",
+    "numbers": [
+      {"brand": "Toyota", "mpn": "04465-02220", "kind": "oem", "rank": 100, "url": "https://www.bremboparts.com/"},
+      {"brand": "Toyota", "mpn": "04465-12610", "kind": "oem", "rank": 99, "url": "https://www.bremboparts.com/"},
+      {"brand": "Brembo", "mpn": "P 83 082", "kind": "aftermarket", "rank": 97, "url": "https://www.bremboparts.com/", "notes": "Prime Line Akebono 139.2x55.5mm"},
+      {"brand": "Sangsin Hi-Q", "mpn": "SP2093", "kind": "aftermarket", "rank": 96, "url": "https://www.e-sangsin.com/", "notes": "Akebono 139.2x55.5x17.3mm"}
+    ],
+    "fitments": [
+      {"brand_en": "Toyota", "model_en": "Corolla (E140 / E150)", "years_label": "2007–2013", "year_from": 2007, "year_to": 2013, "engine_spec": "1.6 1ZR-FE", "region": "Japanese_Korean", "role": "native", "score": 99},
+      {"brand_en": "Toyota", "model_en": "Corolla (E170)", "years_label": "2013–2019", "year_from": 2013, "year_to": 2019, "engine_spec": "1.6 1ZR-FE", "region": "Japanese_Korean", "role": "native", "score": 99}
+    ]
+  },
+  {
+    "id": "p4:toyota-corolla-e210-pads-front-akebono",
+    "family_slug": "toyota-lexus",
+    "system_slug": "brakes",
+    "category": "brake_pad",
+    "photo_category": "brake_pad",
+    "name_en": "Front Brake Pads (Akebono 122.7×49.8×17 mm — Toyota Corolla E210)",
+    "name_ar": "تيل فرامل أمامي (122.7×49.8 مم — تويوتا كورولا الشكل الجديد E210 من 2019)",
+    "position": "Front",
+    "specs": "Akebono system · Length 122.7 mm · Height 49.8–50.0 mm · Thickness 17.0–17.5 mm",
+    "warnings": "قطعة أمان: بعض فئات كورولا E210 تستخدم نظام Advics الأكبر (143.6 مم) — طابق مقاس القديم قبل الشراء.",
+    "safety_sensitive": true,
+    "source_proof": "Primary catalog verified: Brembo P 83 141 (bremboparts.com, 122.7x50x17mm Akebono) / Toyota 04465-47070",
+    "numbers": [
+      {"brand": "Toyota", "mpn": "04465-47070", "kind": "oem", "rank": 100, "url": "https://www.bremboparts.com/"},
+      {"brand": "Brembo", "mpn": "P 83 141", "kind": "aftermarket", "rank": 97, "url": "https://www.bremboparts.com/", "notes": "Prime Line Akebono 122.7x50x17mm"}
+    ],
+    "fitments": [
+      {"brand_en": "Toyota", "model_en": "Corolla (E210 & Hybrid)", "years_label": "2019–2026", "year_from": 2019, "year_to": 2026, "engine_spec": "1.6 1ZR-FAE / 1.8 Hybrid (Akebono 123mm)", "region": "Japanese_Korean", "role": "native", "score": 98}
+    ]
+  },
+  {
+    "id": "p4:toyota-corolla-e150-e170-disc-front",
+    "family_slug": "toyota-lexus",
+    "system_slug": "brakes",
+    "category": "brake_disc",
+    "photo_category": "brake_disc",
+    "name_en": "Front Brake Disc (275×22 mm Vented · 5-Lug — Toyota Corolla E150 / E170)",
+    "name_ar": "طنابير فرامل أمامي (275×22 مم مهوّاة · 5 مسمار — تويوتا كورولا E150 / E170)",
+    "position": "Front",
+    "specs": "Vented UV-Coated Disc · Outer Diameter 275 mm · Thickness 22 mm · 5-Lug · Centering 62 mm",
+    "warnings": "قطعة أمان: تأكد من القطر (275 مم) و 5 مسمار لكورولا 2008–2019.",
+    "safety_sensitive": true,
+    "source_proof": "Primary catalog verified: Brembo 09.A864.11 (bremboparts.com, 275x22mm vented 5-lug 62mm center)",
+    "numbers": [
+      {"brand": "Brembo", "mpn": "09.A864.11", "kind": "aftermarket", "rank": 97, "url": "https://www.bremboparts.com/", "notes": "Prime UV-coated 275x22mm 5-lug"}
+    ],
+    "fitments": [
+      {"brand_en": "Toyota", "model_en": "Corolla (E140 / E150)", "years_label": "2007–2013", "year_from": 2007, "year_to": 2013, "engine_spec": "1.6 1ZR-FE", "region": "Japanese_Korean", "role": "native", "score": 98},
+      {"brand_en": "Toyota", "model_en": "Corolla (E170)", "years_label": "2013–2019", "year_from": 2013, "year_to": 2019, "engine_spec": "1.6 1ZR-FE", "region": "Japanese_Korean", "role": "native", "score": 98}
+    ]
+  },
+  {
+    "id": "p4:toyota-corolla-e150-e170-air-filter",
+    "family_slug": "toyota-lexus",
+    "system_slug": "filters",
+    "category": "air_filter",
+    "photo_category": "air_filter",
+    "name_en": "Engine Air Filter (239×175×54 mm — Toyota Corolla E150 / E170)",
+    "name_ar": "فلتر هواء الموتور (239×175×54 مم — تويوتا كورولا E150 / E170)",
+    "position": "Engine Bay",
+    "specs": "Panel filter · Length 239 mm · Width 175 mm · Height 54 mm",
+    "warnings": "",
+    "safety_sensitive": false,
+    "source_proof": "Primary catalog verified: MANN C 24 005 (mann-filter.com, 239x175x54mm) / Toyota 17801-21050",
+    "numbers": [
+      {"brand": "Toyota", "mpn": "17801-21050", "kind": "oem", "rank": 100, "url": "https://www.mann-filter.com/"},
+      {"brand": "MANN-FILTER", "mpn": "C 24 005", "kind": "aftermarket", "rank": 96, "url": "https://www.mann-filter.com/", "notes": "239x175x54mm"}
+    ],
+    "fitments": [
+      {"brand_en": "Toyota", "model_en": "Corolla (E140 / E150)", "years_label": "2007–2013", "year_from": 2007, "year_to": 2013, "engine_spec": "1.6 1ZR-FE", "region": "Japanese_Korean", "role": "native", "score": 98},
+      {"brand_en": "Toyota", "model_en": "Corolla (E170)", "years_label": "2013–2019", "year_from": 2013, "year_to": 2019, "engine_spec": "1.6 1ZR-FE", "region": "Japanese_Korean", "role": "native", "score": 98}
+    ]
+  },
+  {
+    "id": "p4:toyota-corolla-e210-air-filter",
+    "family_slug": "toyota-lexus",
+    "system_slug": "filters",
+    "category": "air_filter",
+    "photo_category": "air_filter",
+    "name_en": "Engine Air Filter (269×151×37 mm — Toyota Corolla E210 1.6 1ZR-FAE)",
+    "name_ar": "فلتر هواء الموتور (269×151×37 مم — تويوتا كورولا الشكل الجديد E210 بنزين 1.6)",
+    "position": "Engine Bay",
+    "specs": "Panel filter · Length 269 mm · Width 151 mm · Height 37 mm",
+    "warnings": "",
+    "safety_sensitive": false,
+    "source_proof": "Primary catalog verified: MANN C 27 063 (mann-filter.com, 269x151x37mm) / Toyota 17801-0T060",
+    "numbers": [
+      {"brand": "Toyota", "mpn": "17801-0T060", "kind": "oem", "rank": 100, "url": "https://www.mann-filter.com/"},
+      {"brand": "MANN-FILTER", "mpn": "C 27 063", "kind": "aftermarket", "rank": 96, "url": "https://www.mann-filter.com/", "notes": "269x151x37mm"}
+    ],
+    "fitments": [
+      {"brand_en": "Toyota", "model_en": "Corolla (E210 & Hybrid)", "years_label": "2019–2026", "year_from": 2019, "year_to": 2026, "engine_spec": "1.6 1ZR-FAE", "region": "Japanese_Korean", "role": "native", "score": 98}
+    ]
+  },
+  {
+    "id": "p4:chevrolet-lanos-aveo-optra-oil-filter",
+    "family_slug": "chevrolet",
+    "system_slug": "filters",
+    "category": "oil_filter",
+    "photo_category": "oil_filter",
+    "name_en": "Engine Oil Filter Spin-On (M18×1.5 · 76×79 mm — Lanos / Aveo T250 / Optra J200)",
+    "name_ar": "فلتر زيت موتور (قلوظ M18×1.5 — شيفروليه لانوس / أفيو / أوبترا الشكل القديم)",
+    "position": "Engine Block",
+    "specs": "Spin-on · Thread M18×1.5 · Outer Diameter 76 mm · Height 79 mm · Anti-drain valve",
+    "warnings": "مخصص لأوبترا الشكل القديم (2004–2013 J200) وليس نيو أوبترا (باوجون 630).",
+    "safety_sensitive": false,
+    "source_proof": "Primary catalog verified: MANN W 712/75 (mann-filter.com, M18x1.5, 76x79mm) / GM 96352845 / 96879797",
+    "numbers": [
+      {"brand": "GM / Chevrolet", "mpn": "96352845", "kind": "oem", "rank": 100, "url": "https://www.mann-filter.com/"},
+      {"brand": "GM / Chevrolet", "mpn": "96879797", "kind": "oem", "rank": 99, "url": "https://www.mann-filter.com/"},
+      {"brand": "MANN-FILTER", "mpn": "W 712/75", "kind": "aftermarket", "rank": 97, "url": "https://www.mann-filter.com/", "notes": "M18x1.5 OD 76mm H 79mm"}
+    ],
+    "fitments": [
+      {"brand_en": "Chevrolet", "model_en": "Lanos", "years_label": "2002–2020", "year_from": 2002, "year_to": 2020, "engine_spec": "1.5 A15SMS", "region": "American", "role": "native", "score": 99},
+      {"brand_en": "Chevrolet", "model_en": "Aveo", "years_label": "2006–2020", "year_from": 2006, "year_to": 2020, "engine_spec": "1.5 F15S3 (T250)", "region": "American", "role": "native", "score": 99},
+      {"brand_en": "Chevrolet", "model_en": "Optra", "years_label": "2004–2013", "year_from": 2004, "year_to": 2013, "engine_spec": "1.6 F16D3 (J200)", "region": "American", "role": "native", "score": 98},
+      {"brand_en": "Chevrolet", "model_en": "Nubira", "years_label": "2002–2010", "year_from": 2002, "year_to": 2010, "engine_spec": "1.6 A16DMS", "region": "American", "role": "donor", "score": 94}
+    ]
+  },
+  {
+    "id": "p4:chevrolet-lanos-air-filter",
+    "family_slug": "chevrolet",
+    "system_slug": "filters",
+    "category": "air_filter",
+    "photo_category": "air_filter",
+    "name_en": "Engine Air Filter (212×203×39 mm — Chevrolet / Daewoo Lanos 1.5)",
+    "name_ar": "فلتر هواء الموتور (212×203×39 مم — شيفروليه لانوس 1.5)",
+    "position": "Engine Bay",
+    "specs": "Panel filter · Length 212 mm · Width 203 mm · Height 39 mm",
+    "warnings": "",
+    "safety_sensitive": false,
+    "source_proof": "Primary catalog verified: MANN C 2229 (mann-filter.com, 212x203x39mm) / GM 96182220",
+    "numbers": [
+      {"brand": "GM / Chevrolet", "mpn": "96182220", "kind": "oem", "rank": 100, "url": "https://www.mann-filter.com/"},
+      {"brand": "MANN-FILTER", "mpn": "C 2229", "kind": "aftermarket", "rank": 96, "url": "https://www.mann-filter.com/", "notes": "212x203x39mm"}
+    ],
+    "fitments": [
+      {"brand_en": "Chevrolet", "model_en": "Lanos", "years_label": "2002–2020", "year_from": 2002, "year_to": 2020, "engine_spec": "1.5 A15SMS", "region": "American", "role": "native", "score": 99}
+    ]
+  },
+  {
+    "id": "p4:chevrolet-lanos-timing-belt",
+    "family_slug": "chevrolet",
+    "system_slug": "engine",
+    "category": "timing_chain",
+    "photo_category": "timing_chain",
+    "name_en": "Timing Belt (111 Teeth · 1057×17 mm — Chevrolet Lanos 1.5 8V)",
+    "name_ar": "سير كاتينة (111 سنة · عرض 17 مم — شيفروليه لانوس 1.5)",
+    "position": "Engine",
+    "specs": "Gates PowerGrip HNBR · 111 Teeth · Length 1057 mm · Width 17 mm · Pitch 9.525 mm",
+    "warnings": "قطعة محرك حرجة: يُنصح بتغيير بلية الشداد وطرمبة المياه مع سير الكاتينة.",
+    "safety_sensitive": true,
+    "source_proof": "Primary catalog verified: Gates 5310XS (111 teeth, 1057x17mm HNBR, Lanos 1.5 8V A15SMS)",
+    "numbers": [
+      {"brand": "Gates", "mpn": "5310XS", "kind": "aftermarket", "rank": 97, "url": "https://www.gates.com/", "notes": "PowerGrip 111T 1057x17mm"}
+    ],
+    "fitments": [
+      {"brand_en": "Chevrolet", "model_en": "Lanos", "years_label": "2002–2020", "year_from": 2002, "year_to": 2020, "engine_spec": "1.5 8V A15SMS", "region": "American", "role": "native", "score": 99}
+    ]
+  },
+  {
+    "id": "p4:chevrolet-lanos-spark-plug",
+    "family_slug": "chevrolet",
+    "system_slug": "ignition",
+    "category": "spark_plug",
+    "photo_category": "spark_plug",
+    "name_en": "Spark Plugs (M14×1.25 · 19 mm Reach · 21 mm Hex — Chevrolet Lanos 1.5 8V)",
+    "name_ar": "بوجيهات (سن 14×19 مم · ببية 21 — شيفروليه لانوس 1.5)",
+    "position": "Engine",
+    "specs": "Thread M14×1.25 · Reach 19 mm · Hex 21 mm · Flat gasket seat · Gap 0.9 mm",
+    "warnings": "",
+    "safety_sensitive": false,
+    "source_proof": "Primary catalog verified: NGK BPR6ES (ngk.com, M14x1.25 19mm reach 21mm hex)",
+    "numbers": [
+      {"brand": "NGK", "mpn": "BPR6ES", "kind": "aftermarket", "rank": 97, "url": "https://www.ngk.com/", "notes": "M14x1.25 19mm reach 21mm hex"}
+    ],
+    "fitments": [
+      {"brand_en": "Chevrolet", "model_en": "Lanos", "years_label": "2002–2020", "year_from": 2002, "year_to": 2020, "engine_spec": "1.5 8V A15SMS", "region": "American", "role": "native", "score": 99}
+    ]
+  },
+  {
+    "id": "p4:chevrolet-lanos-pads-front",
+    "family_slug": "chevrolet",
+    "system_slug": "brakes",
+    "category": "brake_pad",
+    "photo_category": "brake_pad",
+    "name_en": "Front Brake Pads (127×48×16 mm — Chevrolet / Daewoo Lanos 1.5)",
+    "name_ar": "تيل فرامل أمامي (127×48 مم — شيفروليه لانوس 1.5)",
+    "position": "Front",
+    "specs": "Width 127.0 mm · Height 48.0 mm · Thickness 16.0–17.0 mm",
+    "warnings": "قطعة أمان: مخصص لشيفروليه لانوس (127×48 مم) فقط — لا يركب على أفيو أو أوبترا.",
+    "safety_sensitive": true,
+    "source_proof": "Primary catalog verified: Sangsin Hi-Q SP1086 (e-sangsin.com, 127x48x16mm) / Brembo P 15 006 (bremboparts.com) / GM 96273708",
+    "numbers": [
+      {"brand": "GM / Chevrolet", "mpn": "96273708", "kind": "oem", "rank": 100, "url": "https://www.e-sangsin.com/"},
+      {"brand": "Sangsin Hi-Q", "mpn": "SP1086", "kind": "aftermarket", "rank": 98, "url": "https://www.e-sangsin.com/", "notes": "127x48x16mm Lanos"},
+      {"brand": "Brembo", "mpn": "P 15 006", "kind": "aftermarket", "rank": 96, "url": "https://www.bremboparts.com/", "notes": "Prime Line 127x48x17mm"}
+    ],
+    "fitments": [
+      {"brand_en": "Chevrolet", "model_en": "Lanos", "years_label": "2002–2020", "year_from": 2002, "year_to": 2020, "engine_spec": "1.5 A15SMS", "region": "American", "role": "native", "score": 99}
+    ]
+  },
+  {
+    "id": "p4:chevrolet-lanos-disc-front",
+    "family_slug": "chevrolet",
+    "system_slug": "brakes",
+    "category": "brake_disc",
+    "photo_category": "brake_disc",
+    "name_en": "Front Brake Disc (236 mm · 4-Lug — Chevrolet Lanos 1.5)",
+    "name_ar": "طنابير فرامل أمامي (236 مم · 4 مسمار — شيفروليه لانوس 1.5)",
+    "position": "Front",
+    "specs": "Front Disc · Outer Diameter 236 mm · 4-Lug (4×100)",
+    "warnings": "قطعة أمان: مخصص لشيفروليه لانوس 236 مم 4 مسمار فقط (لا يركب على أفيو 256 مم أو كروز 5 مسمار).",
+    "safety_sensitive": true,
+    "source_proof": "Primary catalog verified: Brembo 09.5148.10 (bremboparts.com, 236mm 4-lug Lanos 1.5)",
+    "numbers": [
+      {"brand": "Brembo", "mpn": "09.5148.10", "kind": "aftermarket", "rank": 96, "url": "https://www.bremboparts.com/", "notes": "236mm 4-lug Lanos front disc"}
+    ],
+    "fitments": [
+      {"brand_en": "Chevrolet", "model_en": "Lanos", "years_label": "2002–2020", "year_from": 2002, "year_to": 2020, "engine_spec": "1.5 A15SMS (236mm 4-lug)", "region": "American", "role": "native", "score": 99}
+    ]
+  },
+  {
+    "id": "p4:chevrolet-aveo-t250-air-filter",
+    "family_slug": "chevrolet",
+    "system_slug": "filters",
+    "category": "air_filter",
+    "photo_category": "air_filter",
+    "name_en": "Engine Air Filter (224×188×46 mm — Chevrolet Aveo T250)",
+    "name_ar": "فلتر هواء الموتور (224×188×46 مم — شيفروليه أفيو T250)",
+    "position": "Engine Bay",
+    "specs": "Panel filter · Length 224 mm · Width 188 mm · Height 46 mm",
+    "warnings": "",
+    "safety_sensitive": false,
+    "source_proof": "Primary catalog verified: MANN C 2324 (mann-filter.com, 224x188x46mm Aveo T250)",
+    "numbers": [
+      {"brand": "MANN-FILTER", "mpn": "C 2324", "kind": "aftermarket", "rank": 96, "url": "https://www.mann-filter.com/", "notes": "224x188x46mm Aveo T250"}
+    ],
+    "fitments": [
+      {"brand_en": "Chevrolet", "model_en": "Aveo", "years_label": "2006–2020", "year_from": 2006, "year_to": 2020, "engine_spec": "1.5 F15S3 (T250)", "region": "American", "role": "native", "score": 99}
+    ]
+  },
+  {
+    "id": "p4:chevrolet-aveo-t250-cabin-filter",
+    "family_slug": "chevrolet",
+    "system_slug": "filters",
+    "category": "cabin_filter",
+    "photo_category": "cabin_filter",
+    "name_en": "Cabin A/C Filter (216×211×18 mm — Chevrolet Aveo T250)",
+    "name_ar": "فلتر تكييف الصالون (216×211×18 مم — شيفروليه أفيو T250)",
+    "position": "Cabin",
+    "specs": "Length 216 mm · Width 211 mm · Height 18 mm",
+    "warnings": "",
+    "safety_sensitive": false,
+    "source_proof": "Primary catalog verified: MANN CU 2225 / CUK 2225 (mann-filter.com, 216x211x18mm) / GM 96539649",
+    "numbers": [
+      {"brand": "GM / Chevrolet", "mpn": "96539649", "kind": "oem", "rank": 100, "url": "https://www.mann-filter.com/"},
+      {"brand": "MANN-FILTER", "mpn": "CU 2225", "kind": "aftermarket", "rank": 96, "url": "https://www.mann-filter.com/", "notes": "216x211x18mm"},
+      {"brand": "MANN-FILTER", "mpn": "CUK 2225", "kind": "aftermarket", "rank": 95, "url": "https://www.mann-filter.com/", "notes": "Activated carbon 216x211x18mm"}
+    ],
+    "fitments": [
+      {"brand_en": "Chevrolet", "model_en": "Aveo", "years_label": "2006–2020", "year_from": 2006, "year_to": 2020, "engine_spec": "1.5 F15S3 (T250)", "region": "American", "role": "native", "score": 99}
+    ]
+  },
+  {
+    "id": "p4:chevrolet-aveo-t250-pads-front",
+    "family_slug": "chevrolet",
+    "system_slug": "brakes",
+    "category": "brake_pad",
+    "photo_category": "brake_pad",
+    "name_en": "Front Brake Pads (133×49×17 mm — Chevrolet Aveo T250)",
+    "name_ar": "تيل فرامل أمامي (133×49 مم — شيفروليه أفيو T250)",
+    "position": "Front",
+    "specs": "Width 133.0 mm · Height 49.0 mm · Thickness 17.0 mm",
+    "warnings": "قطعة أمان: مخصص لشيفروليه أفيو T250 (133×49 مم) فقط.",
+    "safety_sensitive": true,
+    "source_proof": "Primary catalog verified: Sangsin Hi-Q SP1158 (e-sangsin.com, 133x49x17mm) / GM 96475176 / 96534653",
+    "numbers": [
+      {"brand": "GM / Chevrolet", "mpn": "96475176", "kind": "oem", "rank": 100, "url": "https://www.e-sangsin.com/"},
+      {"brand": "GM / Chevrolet", "mpn": "96534653", "kind": "oem", "rank": 99, "url": "https://www.e-sangsin.com/"},
+      {"brand": "Sangsin Hi-Q", "mpn": "SP1158", "kind": "aftermarket", "rank": 98, "url": "https://www.e-sangsin.com/", "notes": "133x49x17mm Aveo T250"}
+    ],
+    "fitments": [
+      {"brand_en": "Chevrolet", "model_en": "Aveo", "years_label": "2006–2020", "year_from": 2006, "year_to": 2020, "engine_spec": "1.5 F15S3 (T250)", "region": "American", "role": "native", "score": 99}
+    ]
+  },
+  {
+    "id": "p4:chevrolet-optra-j200-pads-front",
+    "family_slug": "chevrolet",
+    "system_slug": "brakes",
+    "category": "brake_pad",
+    "photo_category": "brake_pad",
+    "name_en": "Front Brake Pads (143×51.4×17 mm — Chevrolet Optra J200 2004–2013)",
+    "name_ar": "تيل فرامل أمامي (143×51.4 مم — شيفروليه أوبترا الشكل القديم J200)",
+    "position": "Front",
+    "specs": "Width 143.0 mm · Height 51.4 mm · Thickness 17.0 mm",
+    "warnings": "قطعة أمان: مخصص لأوبترا الشكل القديم (2004–2013 J200) فقط — لا يركب على نيو أوبترا (2014+).",
+    "safety_sensitive": true,
+    "source_proof": "Primary catalog verified: Sangsin Hi-Q SP1102 (143x51.4x17mm) / GM 96405129 / 96468505",
+    "numbers": [
+      {"brand": "GM / Chevrolet", "mpn": "96405129", "kind": "oem", "rank": 100, "url": "https://www.e-sangsin.com/"},
+      {"brand": "GM / Chevrolet", "mpn": "96468505", "kind": "oem", "rank": 99, "url": "https://www.e-sangsin.com/"},
+      {"brand": "Sangsin Hi-Q", "mpn": "SP1102", "kind": "aftermarket", "rank": 98, "url": "https://www.e-sangsin.com/", "notes": "143x51.4x17mm Optra J200"}
+    ],
+    "fitments": [
+      {"brand_en": "Chevrolet", "model_en": "Optra", "years_label": "2004–2013", "year_from": 2004, "year_to": 2013, "engine_spec": "1.6 F16D3 (J200)", "region": "American", "role": "native", "score": 99}
+    ]
+  },
+  {
+    "id": "p4:chevrolet-optra-j200-air-filter",
+    "family_slug": "chevrolet",
+    "system_slug": "filters",
+    "category": "air_filter",
+    "photo_category": "air_filter",
+    "name_en": "Engine Air Filter (302×222×37 mm — Chevrolet Optra J200 2004–2013)",
+    "name_ar": "فلتر هواء الموتور (302×222×37 مم — شيفروليه أوبترا الشكل القديم J200)",
+    "position": "Engine Bay",
+    "specs": "Panel filter · Length 302 mm · Width 222 mm · Height 37 mm",
+    "warnings": "مخصص لأوبترا الشكل القديم J200 (2004–2013) فقط.",
+    "safety_sensitive": false,
+    "source_proof": "Primary catalog verified: MANN C 3028 (mann-filter.com, 302x222x37mm) / GM 96553450",
+    "numbers": [
+      {"brand": "GM / Chevrolet", "mpn": "96553450", "kind": "oem", "rank": 100, "url": "https://www.mann-filter.com/"},
+      {"brand": "MANN-FILTER", "mpn": "C 3028", "kind": "aftermarket", "rank": 96, "url": "https://www.mann-filter.com/", "notes": "302x222x37mm Optra J200"}
+    ],
+    "fitments": [
+      {"brand_en": "Chevrolet", "model_en": "Optra", "years_label": "2004–2013", "year_from": 2004, "year_to": 2013, "engine_spec": "1.6 F16D3 (J200)", "region": "American", "role": "native", "score": 99}
+    ]
+  },
+  {
+    "id": "p4:fiat-tipo-16-etorq-oil-filter",
+    "family_slug": "fiat",
+    "system_slug": "filters",
+    "category": "oil_filter",
+    "photo_category": "oil_filter",
+    "name_en": "Engine Oil Filter Cartridge (Fiat Tipo 1.6 E.torQ 55268036)",
+    "name_ar": "فلتر زيت موتور كارتريدج (فيات تيبو 1.6 أوتوماتيك E.torQ)",
+    "position": "Engine Block",
+    "specs": "Eco-cartridge filter insert with sealing O-ring · 1.6 E.torQ engine 55268036",
+    "warnings": "مخصص لفيات تيبو 1.6 أوتوماتيك (محرك E.torQ كارتريدج) — تيبو 1.4 مانيوال تستخدم فلتر حديد Spin-on.",
+    "safety_sensitive": false,
+    "source_proof": "Primary catalog verified: MANN HU 816/2 x / Mopar 7087808 (Fiat Tipo 356 1.6 E.torQ 55268036)",
+    "numbers": [
+      {"brand": "Fiat / Mopar", "mpn": "7087808", "kind": "oem", "rank": 100, "url": "https://www.mann-filter.com/"},
+      {"brand": "MANN-FILTER", "mpn": "HU 816/2 x", "kind": "aftermarket", "rank": 97, "url": "https://www.mann-filter.com/", "notes": "Eco-cartridge 1.6 E.torQ"}
+    ],
+    "fitments": [
+      {"brand_en": "Fiat", "model_en": "Tipo", "years_label": "2016–2026", "year_from": 2016, "year_to": 2026, "engine_spec": "1.6 E.torQ 55268036 (AT)", "region": "European", "role": "native", "score": 99}
+    ]
+  },
+  {
+    "id": "p4:fiat-tipo-air-filter",
+    "family_slug": "fiat",
+    "system_slug": "filters",
+    "category": "air_filter",
+    "photo_category": "air_filter",
+    "name_en": "Engine Air Filter (246×175×50 mm — Fiat Tipo 356 1.6 E.torQ)",
+    "name_ar": "فلتر هواء الموتور (246×175×50 مم — فيات تيبو 1.6 أوتوماتيك)",
+    "position": "Engine Bay",
+    "specs": "Panel filter · Length 246 mm · Width 175 mm · Height 50 mm",
+    "warnings": "",
+    "safety_sensitive": false,
+    "source_proof": "Primary catalog verified: MANN C 25 033 (mann-filter.com, 246x175x50mm) / Fiat 52027683 / 52069663",
+    "numbers": [
+      {"brand": "Fiat", "mpn": "52027683", "kind": "oem", "rank": 100, "url": "https://www.mann-filter.com/"},
+      {"brand": "Fiat", "mpn": "52069663", "kind": "oem", "rank": 99, "url": "https://www.mann-filter.com/"},
+      {"brand": "MANN-FILTER", "mpn": "C 25 033", "kind": "aftermarket", "rank": 97, "url": "https://www.mann-filter.com/", "notes": "246x175x50mm Tipo 1.6 E.torQ"}
+    ],
+    "fitments": [
+      {"brand_en": "Fiat", "model_en": "Tipo", "years_label": "2016–2026", "year_from": 2016, "year_to": 2026, "engine_spec": "1.6 E.torQ 55268036", "region": "European", "role": "native", "score": 99}
+    ]
+  },
+  {
+    "id": "p4:fiat-tipo-cabin-filter",
+    "family_slug": "fiat",
+    "system_slug": "filters",
+    "category": "cabin_filter",
+    "photo_category": "cabin_filter",
+    "name_en": "Cabin A/C Filter (214×200×30 mm — Fiat Tipo 356)",
+    "name_ar": "فلتر تكييف الصالون (214×200×30 مم — فيات تيبو)",
+    "position": "Cabin",
+    "specs": "Length 214 mm · Width 200 mm · Height 30 mm",
+    "warnings": "",
+    "safety_sensitive": false,
+    "source_proof": "Primary catalog verified: MANN CU 2232/1 / CUK 2232/1 (mann-filter.com, 214x200x30mm Tipo 356)",
+    "numbers": [
+      {"brand": "MANN-FILTER", "mpn": "CU 2232/1", "kind": "aftermarket", "rank": 96, "url": "https://www.mann-filter.com/", "notes": "Standard particulate 214x200x30mm"},
+      {"brand": "MANN-FILTER", "mpn": "CUK 2232/1", "kind": "aftermarket", "rank": 97, "url": "https://www.mann-filter.com/", "notes": "Activated carbon 214x200x30mm"}
+    ],
+    "fitments": [
+      {"brand_en": "Fiat", "model_en": "Tipo", "years_label": "2016–2026", "year_from": 2016, "year_to": 2026, "engine_spec": "1.4 Fire / 1.6 E.torQ", "region": "European", "role": "native", "score": 99}
+    ]
+  },
+  {
+    "id": "p4:fiat-tipo-14-spark-plug",
+    "family_slug": "fiat",
+    "system_slug": "ignition",
+    "category": "spark_plug",
+    "photo_category": "spark_plug",
+    "name_en": "Spark Plugs (M12×1.25 · 16 mm Hex — Fiat Tipo 1.4 95hp Fire)",
+    "name_ar": "بوجيهات (سن M12×1.25 · ببية 16 — فيات تيبو 1.4 مانيوال)",
+    "position": "Engine",
+    "specs": "NGK Stock 1691 · Thread M12×1.25 · Hex 16 mm · Gap 1.0 mm",
+    "warnings": "مخصص لتيبو 1.4 مانيوال (محرك Fire 95 حصان).",
+    "safety_sensitive": false,
+    "source_proof": "Primary catalog verified: NGK ZKR7A-10 (ngkpartfinder.co.uk, Stock 1691, M12x1.25 16mm hex)",
+    "numbers": [
+      {"brand": "NGK", "mpn": "ZKR7A-10", "kind": "aftermarket", "rank": 97, "url": "https://www.ngkpartfinder.co.uk/", "notes": "Stock 1691 · M12x1.25 16mm hex"}
+    ],
+    "fitments": [
+      {"brand_en": "Fiat", "model_en": "Tipo", "years_label": "2016–2026", "year_from": 2016, "year_to": 2026, "engine_spec": "1.4 16V Fire (843A1.000)", "region": "European", "role": "native", "score": 98}
+    ]
+  },
+  {
+    "id": "p4:fiat-tipo-pads-front",
+    "family_slug": "fiat",
+    "system_slug": "brakes",
+    "category": "brake_pad",
+    "photo_category": "brake_pad",
+    "name_en": "Front Brake Pads (Bosch 151×58×20 mm — Fiat Tipo 356)",
+    "name_ar": "تيل فرامل أمامي (نظام Bosch · مقاس 151×58×20 مم — فيات تيبو)",
+    "position": "Front",
+    "specs": "Bosch braking system · Width 151 mm · Height 58 mm · Thickness 20 mm · Wear indicator + caliper bolts",
+    "warnings": "قطعة أمان: طابق مقاس التيل القديم 151×58 مم (نظام بوش) قبل التركيب.",
+    "safety_sensitive": true,
+    "source_proof": "Primary catalog verified: Brembo P 23 178 (bremboparts.com, 151x58x20mm Bosch) / Fiat 77367676 / 77367675",
+    "numbers": [
+      {"brand": "Fiat", "mpn": "77367676", "kind": "oem", "rank": 100, "url": "https://www.bremboparts.com/"},
+      {"brand": "Fiat", "mpn": "77367675", "kind": "oem", "rank": 99, "url": "https://www.bremboparts.com/"},
+      {"brand": "Brembo", "mpn": "P 23 178", "kind": "aftermarket", "rank": 98, "url": "https://www.bremboparts.com/", "notes": "Prime Line Bosch 151x58x20mm"}
+    ],
+    "fitments": [
+      {"brand_en": "Fiat", "model_en": "Tipo", "years_label": "2016–2026", "year_from": 2016, "year_to": 2026, "engine_spec": "1.4 Fire / 1.6 E.torQ", "region": "European", "role": "native", "score": 99}
+    ]
+  },
+  {
+    "id": "p4:fiat-tipo-disc-front",
+    "family_slug": "fiat",
+    "system_slug": "brakes",
+    "category": "brake_disc",
+    "photo_category": "brake_disc",
+    "name_en": "Front Brake Disc (284×26 mm Vented · 5-Lug — Fiat Tipo 356 / 500X)",
+    "name_ar": "طنابير فرامل أمامي (284×26 مم مهوّاة · 5 مسمار — فيات تيبو / 500X)",
+    "position": "Front",
+    "specs": "Vented UV-Coated Disc · Outer Diameter 281–284 mm · Thickness 26 mm · 5-Lug · Centering 70 mm",
+    "warnings": "قطعة أمان: تأكد من القطر (284 مم) و 5 مسمار قبل التركيب.",
+    "safety_sensitive": true,
+    "source_proof": "Primary catalog verified: Brembo 09.A721.11 (bremboparts.com, 281-284x26mm 5-lug 70mm center)",
+    "numbers": [
+      {"brand": "Brembo", "mpn": "09.A721.11", "kind": "aftermarket", "rank": 97, "url": "https://www.bremboparts.com/", "notes": "Prime UV-coated 284x26mm 5-lug"}
+    ],
+    "fitments": [
+      {"brand_en": "Fiat", "model_en": "Tipo", "years_label": "2016–2026", "year_from": 2016, "year_to": 2026, "engine_spec": "1.4 Fire / 1.6 E.torQ", "region": "European", "role": "native", "score": 98},
+      {"brand_en": "Fiat", "model_en": "500X", "years_label": "2015–2024", "year_from": 2015, "year_to": 2024, "engine_spec": "1.4 MultiAir", "region": "European", "role": "donor", "score": 94}
+    ]
+  },
+  {
+    "id": "p4:vag-octavia-a5-16mpi-oil-filter",
+    "family_slug": "vag",
+    "system_slug": "filters",
+    "category": "oil_filter",
+    "photo_category": "oil_filter",
+    "name_en": "Engine Oil Filter Spin-On (3/4-16 UNF · 76×123 mm — Octavia A5 Fantasia 1.6 MPI BSE)",
+    "name_ar": "فلتر زيت موتور (سكودا أوكتافيا A5 فانتازيا 1.6 MPI محرك BSE)",
+    "position": "Engine Block",
+    "specs": "Spin-on · Thread 3/4-16 UNF · OD 76 mm · Height 123 mm · Bypass 2.5 bar · Anti-return valve",
+    "warnings": "مخصص لأوكتافيا A5 فانتازيا محرك 1.6 MPI (BSE) — لا يركب على A7 EA211 (W 712/95).",
+    "safety_sensitive": false,
+    "source_proof": "Primary catalog verified: MANN W 719/30 (mann-filter.com, 3/4-16 UNF, 76x123mm, 2.5 bar) / VAG 06A 115 561 B",
+    "numbers": [
+      {"brand": "VW / Skoda", "mpn": "06A 115 561 B", "kind": "oem", "rank": 100, "url": "https://www.mann-filter.com/"},
+      {"brand": "MANN-FILTER", "mpn": "W 719/30", "kind": "aftermarket", "rank": 99, "url": "https://www.mann-filter.com/", "notes": "3/4-16 UNF 76x123mm 1.6 MPI BSE"}
+    ],
+    "fitments": [
+      {"brand_en": "Skoda", "model_en": "Octavia (A5 / II)", "years_label": "2005–2013", "year_from": 2005, "year_to": 2013, "engine_spec": "1.6 MPI (BSE / BGU / BSF)", "region": "European", "role": "native", "score": 99},
+      {"brand_en": "Volkswagen", "model_en": "Golf V / VI", "years_label": "2004–2013", "year_from": 2004, "year_to": 2013, "engine_spec": "1.6 MPI (BSE / BGU)", "region": "European", "role": "donor", "score": 96},
+      {"brand_en": "Volkswagen", "model_en": "Jetta", "years_label": "2005–2013", "year_from": 2005, "year_to": 2013, "engine_spec": "1.6 MPI (BSE)", "region": "European", "role": "donor", "score": 95}
+    ]
+  },
+  {
+    "id": "p4:vag-octavia-a5-16mpi-air-filter",
+    "family_slug": "vag",
+    "system_slug": "filters",
+    "category": "air_filter",
+    "photo_category": "air_filter",
+    "name_en": "Engine Air Filter (345×136×70 mm — Octavia A5 Fantasia 1.6 MPI BSE)",
+    "name_ar": "فلتر هواء الموتور (345×136×70 مم — سكودا أوكتافيا A5 فانتازيا 1.6 MPI)",
+    "position": "Engine Bay",
+    "specs": "Panel filter · Length 345 mm · Width 136 mm · Height 70 mm",
+    "warnings": "",
+    "safety_sensitive": false,
+    "source_proof": "Primary catalog verified: MANN C 35 154 (mann-filter.com, 345x136x70mm Octavia II 1.6 MPI BSE)",
+    "numbers": [
+      {"brand": "VW / Skoda", "mpn": "1K0 129 620 D", "kind": "oem", "rank": 100, "url": "https://www.mann-filter.com/"},
+      {"brand": "MANN-FILTER", "mpn": "C 35 154", "kind": "aftermarket", "rank": 98, "url": "https://www.mann-filter.com/", "notes": "345x136x70mm"}
+    ],
+    "fitments": [
+      {"brand_en": "Skoda", "model_en": "Octavia (A5 / II)", "years_label": "2005–2013", "year_from": 2005, "year_to": 2013, "engine_spec": "1.6 MPI (BSE)", "region": "European", "role": "native", "score": 99},
+      {"brand_en": "Volkswagen", "model_en": "Golf V / VI", "years_label": "2004–2013", "year_from": 2004, "year_to": 2013, "engine_spec": "1.6 MPI (BSE)", "region": "European", "role": "donor", "score": 96}
+    ]
+  },
+  {
+    "id": "p4:vag-octavia-a5-cabin-filter",
+    "family_slug": "vag",
+    "system_slug": "filters",
+    "category": "cabin_filter",
+    "photo_category": "cabin_filter",
+    "name_en": "Cabin A/C Carbon Filter (288×215×34 mm — Octavia A5 Fantasia / Golf V-VI)",
+    "name_ar": "فلتر تكييف كربون (288×215×34 مم — سكودا أوكتافيا A5 فانتازيا / جولف 5-6)",
+    "position": "Cabin",
+    "specs": "Activated Carbon · Length 288 mm · Width 215 mm · Height 34 mm",
+    "warnings": "",
+    "safety_sensitive": false,
+    "source_proof": "Primary catalog verified: MANN CUK 2939 (mann-filter.com, 288x215x34mm Octavia II / Golf V-VI)",
+    "numbers": [
+      {"brand": "VW / Skoda", "mpn": "1K1 819 653 B", "kind": "oem", "rank": 100, "url": "https://www.mann-filter.com/"},
+      {"brand": "MANN-FILTER", "mpn": "CUK 2939", "kind": "aftermarket", "rank": 98, "url": "https://www.mann-filter.com/", "notes": "Activated carbon 288x215x34mm"}
+    ],
+    "fitments": [
+      {"brand_en": "Skoda", "model_en": "Octavia (A5 / II)", "years_label": "2005–2013", "year_from": 2005, "year_to": 2013, "engine_spec": "1.6 MPI / 1.4 TSI / 1.8 TSI", "region": "European", "role": "native", "score": 99},
+      {"brand_en": "Volkswagen", "model_en": "Golf V / VI", "years_label": "2004–2013", "year_from": 2004, "year_to": 2013, "engine_spec": "All PQ35 trims", "region": "European", "role": "donor", "score": 96},
+      {"brand_en": "Volkswagen", "model_en": "Jetta", "years_label": "2005–2016", "year_from": 2005, "year_to": 2016, "engine_spec": "All PQ35 trims", "region": "European", "role": "donor", "score": 95}
+    ]
+  },
+  {
+    "id": "p4:vag-octavia-a5-pads-front",
+    "family_slug": "vag",
+    "system_slug": "brakes",
+    "category": "brake_pad",
+    "photo_category": "brake_pad",
+    "name_en": "Front Brake Pads (Teves 155×66×20 mm — Octavia A5 Fantasia / Golf V-VI)",
+    "name_ar": "تيل فرامل أمامي (155×66×20 مم — سكودا أوكتافيا A5 فانتازيا / جولف 5-6)",
+    "position": "Front",
+    "specs": "Teves / ATE system · Width 155–157 mm · Height 66 mm · Thickness 20 mm · Electric wear sensor",
+    "warnings": "قطعة أمان: مخصص لمنصة PQ35 (أوكتافيا A5 فانتازيا 2005–2013) — لا يركب على A7 MQB.",
+    "safety_sensitive": true,
+    "source_proof": "Primary catalog verified: Brembo P 85 075 (bremboparts.com, 155x66x20mm Teves) / VAG 1K0 698 151",
+    "numbers": [
+      {"brand": "VW / Skoda", "mpn": "1K0 698 151", "kind": "oem", "rank": 100, "url": "https://www.bremboparts.com/"},
+      {"brand": "Brembo", "mpn": "P 85 075", "kind": "aftermarket", "rank": 98, "url": "https://www.bremboparts.com/", "notes": "Prime Line Teves 155x66x20mm"}
+    ],
+    "fitments": [
+      {"brand_en": "Skoda", "model_en": "Octavia (A5 / II)", "years_label": "2005–2013", "year_from": 2005, "year_to": 2013, "engine_spec": "1.6 MPI / 1.4 TSI", "region": "European", "role": "native", "score": 99},
+      {"brand_en": "Volkswagen", "model_en": "Golf V / VI", "years_label": "2004–2013", "year_from": 2004, "year_to": 2013, "engine_spec": "1.6 MPI / 1.4 TSI", "region": "European", "role": "donor", "score": 96},
+      {"brand_en": "Volkswagen", "model_en": "Jetta", "years_label": "2005–2015", "year_from": 2005, "year_to": 2015, "engine_spec": "1.6 MPI / 1.4 TSI", "region": "European", "role": "donor", "score": 95}
+    ]
+  },
+  {
+    "id": "p4:vag-octavia-a7-ea211-spark-plug",
+    "family_slug": "vag",
+    "system_slug": "ignition",
+    "category": "spark_plug",
+    "photo_category": "spark_plug",
+    "name_en": "Laser Platinum Spark Plugs (M12×1.25 · 19 mm Reach — Octavia A7 / Golf VII 1.4 TSI EA211)",
+    "name_ar": "بوجيهات بلاتينيوم أصلية (سن M12×19 مم — سكودا أوكتافيا A7 / جولف 7 / ليون 1.4 TSI)",
+    "position": "Engine",
+    "specs": "NGK Stock 93231 · Thread M12×1.25 · Reach 19 mm · Hex 16 mm · Gap 0.8 mm · Laser Platinum",
+    "warnings": "مخصص لمحركات EA211 التيربو (1.4 TSI / 1.2 TSI) في أوكتافيا A7 وجولف 7 وليون وأودي A3.",
+    "safety_sensitive": false,
+    "source_proof": "Primary catalog verified: NGK PZKER7B8EGS (ngk.com, Stock 93231, M12x1.25 19mm reach 16mm hex) / VAG 04E 905 601 B / 04E 905 612",
+    "numbers": [
+      {"brand": "VW / Skoda", "mpn": "04E 905 601 B", "kind": "oem", "rank": 100, "url": "https://www.ngk.com/"},
+      {"brand": "VW / Skoda", "mpn": "04E 905 612", "kind": "oem", "rank": 99, "url": "https://www.ngk.com/"},
+      {"brand": "NGK", "mpn": "PZKER7B8EGS", "kind": "aftermarket", "rank": 98, "url": "https://www.ngk.com/", "notes": "Stock 93231 · Laser Platinum M12x1.25 19mm"}
+    ],
+    "fitments": [
+      {"brand_en": "Skoda", "model_en": "Octavia (A7 / III)", "years_label": "2014–2020", "year_from": 2014, "year_to": 2020, "engine_spec": "1.4 TSI EA211 (CZDA / CHPA)", "region": "European", "role": "native", "score": 99},
+      {"brand_en": "Volkswagen", "model_en": "Golf VII", "years_label": "2013–2020", "year_from": 2013, "year_to": 2020, "engine_spec": "1.4 TSI / 1.2 TSI EA211", "region": "European", "role": "donor", "score": 97},
+      {"brand_en": "SEAT", "model_en": "Leon", "years_label": "2013–2020", "year_from": 2013, "year_to": 2020, "engine_spec": "1.4 TSI EA211", "region": "European", "role": "donor", "score": 96},
+      {"brand_en": "Audi", "model_en": "A3", "years_label": "2013–2020", "year_from": 2013, "year_to": 2020, "engine_spec": "1.4 TFSI EA211", "region": "European", "role": "donor", "score": 95}
+    ]
+  },
+  {
+    "id": "p4:vag-octavia-a7-ea211-air-filter",
+    "family_slug": "vag",
+    "system_slug": "filters",
+    "category": "air_filter",
+    "photo_category": "air_filter",
+    "name_en": "Engine Air Filter (269×191×24 mm — Octavia A7 / Golf VII 1.4 TSI EA211)",
+    "name_ar": "فلتر هواء الموتور (269×191×24 مم — سكودا أوكتافيا A7 / جولف 7 1.4 TSI)",
+    "position": "Engine Bay",
+    "specs": "Panel filter · Length 269 mm · Width 191 mm · Height 24 mm · MQB EA211",
+    "warnings": "",
+    "safety_sensitive": false,
+    "source_proof": "Primary catalog verified: MANN C 27 009 (mann-filter.com, 269x191x24mm MQB EA211) / VAG 04E 129 620",
+    "numbers": [
+      {"brand": "VW / Skoda", "mpn": "04E 129 620", "kind": "oem", "rank": 100, "url": "https://www.mann-filter.com/"},
+      {"brand": "MANN-FILTER", "mpn": "C 27 009", "kind": "aftermarket", "rank": 98, "url": "https://www.mann-filter.com/", "notes": "269x191x24mm EA211"}
+    ],
+    "fitments": [
+      {"brand_en": "Skoda", "model_en": "Octavia (A7 / III)", "years_label": "2014–2020", "year_from": 2014, "year_to": 2020, "engine_spec": "1.4 TSI EA211", "region": "European", "role": "native", "score": 99},
+      {"brand_en": "Volkswagen", "model_en": "Golf VII", "years_label": "2013–2020", "year_from": 2013, "year_to": 2020, "engine_spec": "1.4 TSI EA211", "region": "European", "role": "donor", "score": 97},
+      {"brand_en": "Skoda", "model_en": "Kodiaq", "years_label": "2017–2025", "year_from": 2017, "year_to": 2025, "engine_spec": "1.4 TSI EA211", "region": "European", "role": "donor", "score": 96}
+    ]
+  },
+  {
+    "id": "p4:vag-octavia-a7-cabin-filter",
+    "family_slug": "vag",
+    "system_slug": "filters",
+    "category": "cabin_filter",
+    "photo_category": "cabin_filter",
+    "name_en": "Cabin A/C Carbon Filter (254×235×32 mm — Octavia A7-A8 / Golf VII / Kodiaq / Tiguan MQB)",
+    "name_ar": "فلتر تكييف كربون (254×235×32 مم — أوكتافيا A7-A8 / جولف 7 / كودياك / تيجوان)",
+    "position": "Cabin",
+    "specs": "Activated Carbon · Length 254 mm · Width 235 mm · Height 32 mm · MQB platform",
+    "warnings": "",
+    "safety_sensitive": false,
+    "source_proof": "Primary catalog verified: MANN CUK 26 009 (mann-filter.com, 254x235x32mm MQB) / VAG 5Q0 819 653",
+    "numbers": [
+      {"brand": "VW / Skoda", "mpn": "5Q0 819 653", "kind": "oem", "rank": 100, "url": "https://www.mann-filter.com/"},
+      {"brand": "MANN-FILTER", "mpn": "CUK 26 009", "kind": "aftermarket", "rank": 98, "url": "https://www.mann-filter.com/", "notes": "Activated carbon 254x235x32mm MQB"}
+    ],
+    "fitments": [
+      {"brand_en": "Skoda", "model_en": "Octavia (A7 / III)", "years_label": "2014–2020", "year_from": 2014, "year_to": 2020, "engine_spec": "All MQB trims", "region": "European", "role": "native", "score": 99},
+      {"brand_en": "Skoda", "model_en": "Octavia (A8 / IV)", "years_label": "2020–2026", "year_from": 2020, "year_to": 2026, "engine_spec": "All MQB trims", "region": "European", "role": "native", "score": 98},
+      {"brand_en": "Volkswagen", "model_en": "Golf VII", "years_label": "2013–2020", "year_from": 2013, "year_to": 2020, "engine_spec": "All MQB trims", "region": "European", "role": "donor", "score": 97},
+      {"brand_en": "Volkswagen", "model_en": "Tiguan", "years_label": "2016–2025", "year_from": 2016, "year_to": 2025, "engine_spec": "All MQB trims", "region": "European", "role": "donor", "score": 96},
+      {"brand_en": "Skoda", "model_en": "Kodiaq", "years_label": "2017–2025", "year_from": 2017, "year_to": 2025, "engine_spec": "All MQB trims", "region": "European", "role": "donor", "score": 96}
+    ]
+  },
+  {
+    "id": "p4:vag-octavia-a7-pads-front",
+    "family_slug": "vag",
+    "system_slug": "brakes",
+    "category": "brake_pad",
+    "photo_category": "brake_pad",
+    "name_en": "Front Brake Pads (TRW 160×65×20 mm — Octavia A7 / Golf VII / Leon MQB)",
+    "name_ar": "تيل فرامل أمامي (نظام TRW · مقاس 160×65×20 مم — سكودا أوكتافيا A7 / جولف 7 / ليون)",
+    "position": "Front",
+    "specs": "TRW / Lucas system · Width 160 mm · Height 65 mm · Thickness 20 mm · Electric wear sensor + bolts",
+    "warnings": "قطعة أمان: مخصص لمنصة MQB (أوكتافيا A7 وجولف 7 وليون) — تأكد من مقاس الديسك الأمامي قبل التركيب.",
+    "safety_sensitive": true,
+    "source_proof": "Primary catalog verified: Brembo P 85 126 (bremboparts.com, 160x65x20mm TRW) / VAG 5Q0 698 151",
+    "numbers": [
+      {"brand": "VW / Skoda", "mpn": "5Q0 698 151", "kind": "oem", "rank": 100, "url": "https://www.bremboparts.com/"},
+      {"brand": "Brembo", "mpn": "P 85 126", "kind": "aftermarket", "rank": 98, "url": "https://www.bremboparts.com/", "notes": "Prime Line TRW 160x65x20mm"}
+    ],
+    "fitments": [
+      {"brand_en": "Skoda", "model_en": "Octavia (A7 / III)", "years_label": "2014–2020", "year_from": 2014, "year_to": 2020, "engine_spec": "1.4 TSI / 1.6 MPI (MQB)", "region": "European", "role": "native", "score": 99},
+      {"brand_en": "Volkswagen", "model_en": "Golf VII", "years_label": "2013–2020", "year_from": 2013, "year_to": 2020, "engine_spec": "1.4 TSI / 1.2 TSI (MQB)", "region": "European", "role": "donor", "score": 97},
+      {"brand_en": "SEAT", "model_en": "Leon", "years_label": "2013–2020", "year_from": 2013, "year_to": 2020, "engine_spec": "1.4 TSI / 1.6 MPI (MQB)", "region": "European", "role": "donor", "score": 96}
+    ]
+  },
+  {
+    "id": "p4:renault-logan-oil-filter",
+    "family_slug": "nissan-renault",
+    "system_slug": "filters",
+    "category": "oil_filter",
+    "photo_category": "oil_filter",
+    "name_en": "Engine Oil Filter Spin-On (Renault Logan / Sandero / Duster 1.6 K7M & K4M)",
+    "name_ar": "فلتر زيت موتور (رينو لوجان / سانديرو / ستيب واي / داستر محرك 1.6)",
+    "position": "Engine Block",
+    "specs": "Spin-on · M20×1.5 · Renault K7M 8V & K4M 16V engines",
+    "warnings": "",
+    "safety_sensitive": false,
+    "source_proof": "Primary catalog verified: MANN W 75/3 (mann-filter.com, Renault Logan / Sandero K7M / K4M)",
+    "numbers": [
+      {"brand": "Renault", "mpn": "8200768913", "kind": "oem", "rank": 100, "url": "https://www.mann-filter.com/"},
+      {"brand": "MANN-FILTER", "mpn": "W 75/3", "kind": "aftermarket", "rank": 98, "url": "https://www.mann-filter.com/", "notes": "K7M / K4M spin-on"}
+    ],
+    "fitments": [
+      {"brand_en": "Renault", "model_en": "Logan", "years_label": "2008–2024", "year_from": 2008, "year_to": 2024, "engine_spec": "1.6 K7M 8V / K4M 16V", "region": "European", "role": "native", "score": 99},
+      {"brand_en": "Renault", "model_en": "Sandero", "years_label": "2009–2024", "year_from": 2009, "year_to": 2024, "engine_spec": "1.6 K7M 8V / K4M 16V", "region": "European", "role": "native", "score": 98},
+      {"brand_en": "Renault", "model_en": "Stepway", "years_label": "2012–2024", "year_from": 2012, "year_to": 2024, "engine_spec": "1.6 K7M / K4M", "region": "European", "role": "donor", "score": 97}
+    ]
+  },
+  {
+    "id": "p4:renault-logan-air-filter",
+    "family_slug": "nissan-renault",
+    "system_slug": "filters",
+    "category": "air_filter",
+    "photo_category": "air_filter",
+    "name_en": "Engine Air Filter (Renault Logan / Sandero / Stepway 1.6 K7M & K4M)",
+    "name_ar": "فلتر هواء الموتور (رينو لوجان / سانديرو / ستيب واي)",
+    "position": "Engine Bay",
+    "specs": "Rectangular engine air filter insert · Renault K7M / K4M",
+    "warnings": "",
+    "safety_sensitive": false,
+    "source_proof": "Primary catalog verified: MANN C 1858/2 (mann-filter.com, Renault Logan / Sandero K7M / K4M)",
+    "numbers": [
+      {"brand": "MANN-FILTER", "mpn": "C 1858/2", "kind": "aftermarket", "rank": 97, "url": "https://www.mann-filter.com/", "notes": "Logan / Sandero K7M / K4M"}
+    ],
+    "fitments": [
+      {"brand_en": "Renault", "model_en": "Logan", "years_label": "2008–2024", "year_from": 2008, "year_to": 2024, "engine_spec": "1.6 K7M / K4M", "region": "European", "role": "native", "score": 98},
+      {"brand_en": "Renault", "model_en": "Sandero", "years_label": "2009–2024", "year_from": 2009, "year_to": 2024, "engine_spec": "1.6 K7M / K4M", "region": "European", "role": "native", "score": 97}
+    ]
+  },
+  {
+    "id": "p4:renault-logan-cabin-filter",
+    "family_slug": "nissan-renault",
+    "system_slug": "filters",
+    "category": "cabin_filter",
+    "photo_category": "cabin_filter",
+    "name_en": "Cabin A/C Filter (216×200×35 mm — Renault Logan II / Sandero II / Stepway)",
+    "name_ar": "فلتر تكييف الصالون (216×200×35 مم — رينو لوجان الشكل الجديد / سانديرو / ستيب واي)",
+    "position": "Cabin",
+    "specs": "Length 216 mm · Width 200 mm · Height 35 mm · Logan II / Sandero II",
+    "warnings": "",
+    "safety_sensitive": false,
+    "source_proof": "Primary catalog verified: MANN CU 22 011 / CUK 22 011 (mann-filter.com, 216x200x35mm Logan II / Sandero II)",
+    "numbers": [
+      {"brand": "MANN-FILTER", "mpn": "CU 22 011", "kind": "aftermarket", "rank": 96, "url": "https://www.mann-filter.com/", "notes": "Standard particulate 216x200x35mm"},
+      {"brand": "MANN-FILTER", "mpn": "CUK 22 011", "kind": "aftermarket", "rank": 97, "url": "https://www.mann-filter.com/", "notes": "Activated carbon 216x200x35mm"}
+    ],
+    "fitments": [
+      {"brand_en": "Renault", "model_en": "Logan", "years_label": "2013–2024", "year_from": 2013, "year_to": 2024, "engine_spec": "1.6 K7M / K4M (Logan II)", "region": "European", "role": "native", "score": 98},
+      {"brand_en": "Renault", "model_en": "Sandero", "years_label": "2013–2024", "year_from": 2013, "year_to": 2024, "engine_spec": "1.6 K7M / K4M (Sandero II)", "region": "European", "role": "native", "score": 97},
+      {"brand_en": "Renault", "model_en": "Stepway", "years_label": "2013–2024", "year_from": 2013, "year_to": 2024, "engine_spec": "1.6 K7M / K4M", "region": "European", "role": "donor", "score": 96}
+    ]
+  },
+  {
+    "id": "p4:renault-logan-timing-kit",
+    "family_slug": "nissan-renault",
+    "system_slug": "engine",
+    "category": "timing_chain",
+    "photo_category": "timing_chain",
+    "name_en": "Timing Belt Kit (PowerGrip — Renault Logan / Sandero 1.6 16V K4M)",
+    "name_ar": "طقم سير كاتينة كامل بالبلية (رينو لوجان / سانديرو 1.6 16 صباب K4M)",
+    "position": "Engine",
+    "specs": "Gates PowerGrip Timing Belt + Tensioner & Idler Pulleys · K4M 16V",
+    "warnings": "قطعة محرك حرجة: مخصص لمحرك K4M (16 صباب) — تأكد إن محرك عربيتك 16 صباب وليس 8 صباب (K7M).",
+    "safety_sensitive": true,
+    "source_proof": "Primary catalog verified: Gates K015577XS PowerGrip Timing Belt Kit (Renault Logan / Sandero 1.6 16V K4M)",
+    "numbers": [
+      {"brand": "Gates", "mpn": "K015577XS", "kind": "aftermarket", "rank": 97, "url": "https://www.gates.com/", "notes": "PowerGrip complete kit K4M 16V"}
+    ],
+    "fitments": [
+      {"brand_en": "Renault", "model_en": "Logan", "years_label": "2009–2024", "year_from": 2009, "year_to": 2024, "engine_spec": "1.6 16V K4M", "region": "European", "role": "native", "score": 98},
+      {"brand_en": "Renault", "model_en": "Sandero", "years_label": "2009–2024", "year_from": 2009, "year_to": 2024, "engine_spec": "1.6 16V K4M", "region": "European", "role": "native", "score": 97}
+    ]
+  },
+  {
+    "id": "p4:renault-logan-pads-front",
+    "family_slug": "nissan-renault",
+    "system_slug": "brakes",
+    "category": "brake_pad",
+    "photo_category": "brake_pad",
+    "name_en": "Front Brake Pads (TRW 116×52×17 mm — Renault Logan / Sandero / Stepway)",
+    "name_ar": "تيل فرامل أمامي (نظام TRW · مقاس 116×52×17 مم — رينو لوجان / سانديرو / ستيب واي)",
+    "position": "Front",
+    "specs": "TRW / Lucas system · Width 116 mm · Height 52 mm · Thickness 17 mm",
+    "warnings": "قطعة أمان: طابق شكل التيل القديم (116×52 مم نظام TRW) قبل التركيب.",
+    "safety_sensitive": true,
+    "source_proof": "Primary catalog verified: Brembo P 68 033 (bremboparts.com, 116x52x17mm TRW) / Renault 410608481R",
+    "numbers": [
+      {"brand": "Renault", "mpn": "410608481R", "kind": "oem", "rank": 100, "url": "https://www.bremboparts.com/"},
+      {"brand": "Brembo", "mpn": "P 68 033", "kind": "aftermarket", "rank": 98, "url": "https://www.bremboparts.com/", "notes": "Prime Line TRW 116x52x17mm"}
+    ],
+    "fitments": [
+      {"brand_en": "Renault", "model_en": "Logan", "years_label": "2008–2024", "year_from": 2008, "year_to": 2024, "engine_spec": "1.6 K7M / K4M", "region": "European", "role": "native", "score": 99},
+      {"brand_en": "Renault", "model_en": "Sandero", "years_label": "2009–2024", "year_from": 2009, "year_to": 2024, "engine_spec": "1.6 K7M / K4M", "region": "European", "role": "native", "score": 98},
+      {"brand_en": "Renault", "model_en": "Stepway", "years_label": "2012–2024", "year_from": 2012, "year_to": 2024, "engine_spec": "1.6 K7M / K4M", "region": "European", "role": "donor", "score": 97}
+    ]
+  },
+  {
+    "id": "p4:psa-301-celysee-oil-filter",
+    "family_slug": "stellantis",
+    "system_slug": "filters",
+    "category": "oil_filter",
+    "photo_category": "oil_filter",
+    "name_en": "Engine Oil Filter Cartridge (Peugeot 301 / Citroën C-Élysée 1.6 VTi EC5)",
+    "name_ar": "فلتر زيت موتور كارتريدج (بيجو 301 / ستروين سي إليزيه 1.6 EC5)",
+    "position": "Engine Block",
+    "specs": "Eco-cartridge filter insert with sealing O-ring · PSA 1.6 VTi EC5 (NFP)",
+    "warnings": "",
+    "safety_sensitive": false,
+    "source_proof": "Primary catalog verified: MANN HU 711/51 x (mann-filter.com, Peugeot 301 / Citroen C-Elysee 1.6 VTi EC5)",
+    "numbers": [
+      {"brand": "Peugeot / Citroën", "mpn": "1109.CK", "kind": "oem", "rank": 100, "url": "https://www.mann-filter.com/"},
+      {"brand": "MANN-FILTER", "mpn": "HU 711/51 x", "kind": "aftermarket", "rank": 98, "url": "https://www.mann-filter.com/", "notes": "Eco-cartridge + O-ring EC5"}
+    ],
+    "fitments": [
+      {"brand_en": "Peugeot", "model_en": "301", "years_label": "2013–2025", "year_from": 2013, "year_to": 2025, "engine_spec": "1.6 VTi EC5 (NFP)", "region": "European", "role": "native", "score": 99},
+      {"brand_en": "Citroën", "model_en": "C-Elysee", "years_label": "2013–2025", "year_from": 2013, "year_to": 2025, "engine_spec": "1.6 VTi EC5 (NFP)", "region": "European", "role": "native", "score": 99}
+    ]
+  },
+  {
+    "id": "p4:psa-301-celysee-air-filter",
+    "family_slug": "stellantis",
+    "system_slug": "filters",
+    "category": "air_filter",
+    "photo_category": "air_filter",
+    "name_en": "Engine Air Filter (Peugeot 301 / Citroën C-Élysée 1.6 VTi EC5)",
+    "name_ar": "فلتر هواء الموتور (بيجو 301 / ستروين سي إليزيه 1.6 EC5)",
+    "position": "Engine Bay",
+    "specs": "Panel air filter · PSA 1.6 VTi EC5 (NFP)",
+    "warnings": "",
+    "safety_sensitive": false,
+    "source_proof": "Primary catalog verified: MANN C 3485/2 / PSA 1444.VH / 9805552080 (Peugeot 301 / C-Elysee 1.6 VTi EC5)",
+    "numbers": [
+      {"brand": "Peugeot / Citroën", "mpn": "1444.VH", "kind": "oem", "rank": 100, "url": "https://www.mann-filter.com/"},
+      {"brand": "Peugeot / Citroën", "mpn": "9805552080", "kind": "oem", "rank": 99, "url": "https://www.mann-filter.com/"},
+      {"brand": "MANN-FILTER", "mpn": "C 3485/2", "kind": "aftermarket", "rank": 98, "url": "https://www.mann-filter.com/", "notes": "1.6 VTi EC5"}
+    ],
+    "fitments": [
+      {"brand_en": "Peugeot", "model_en": "301", "years_label": "2013–2025", "year_from": 2013, "year_to": 2025, "engine_spec": "1.6 VTi EC5 (NFP)", "region": "European", "role": "native", "score": 99},
+      {"brand_en": "Citroën", "model_en": "C-Elysee", "years_label": "2013–2025", "year_from": 2013, "year_to": 2025, "engine_spec": "1.6 VTi EC5 (NFP)", "region": "European", "role": "native", "score": 99}
+    ]
+  },
+  {
+    "id": "p4:psa-301-celysee-cabin-filter",
+    "family_slug": "stellantis",
+    "system_slug": "filters",
+    "category": "cabin_filter",
+    "photo_category": "cabin_filter",
+    "name_en": "Cabin A/C Filter Dual-Element (Peugeot 301 / Citroën C-Élysée)",
+    "name_ar": "فلتر تكييف الصالون قطعتين (بيجو 301 / ستروين سي إليزيه)",
+    "position": "Cabin",
+    "specs": "Dual-element split cabin air filter set · Peugeot 301 / Citroën C-Élysée",
+    "warnings": "",
+    "safety_sensitive": false,
+    "source_proof": "Primary catalog verified: MANN CU 24 027 (dual-element cabin filter for Peugeot 301 / C-Elysee)",
+    "numbers": [
+      {"brand": "MANN-FILTER", "mpn": "CU 24 027", "kind": "aftermarket", "rank": 97, "url": "https://www.mann-filter.com/", "notes": "Dual-element cabin filter set"}
+    ],
+    "fitments": [
+      {"brand_en": "Peugeot", "model_en": "301", "years_label": "2013–2025", "year_from": 2013, "year_to": 2025, "engine_spec": "1.6 VTi EC5", "region": "European", "role": "native", "score": 99},
+      {"brand_en": "Citroën", "model_en": "C-Elysee", "years_label": "2013–2025", "year_from": 2013, "year_to": 2025, "engine_spec": "1.6 VTi EC5", "region": "European", "role": "native", "score": 99}
+    ]
+  },
+  {
+    "id": "p4:psa-301-celysee-pads-front-bosch",
+    "family_slug": "stellantis",
+    "system_slug": "brakes",
+    "category": "brake_pad",
+    "photo_category": "brake_pad",
+    "name_en": "Front Brake Pads (Bosch 137×52×19 mm — Peugeot 301 / Citroën C-Élysée)",
+    "name_ar": "تيل فرامل أمامي (نظام Bosch · مقاس 137×52 مم — بيجو 301 / ستروين سي إليزيه)",
+    "position": "Front",
+    "specs": "Bosch braking system · Width 137 mm · Height 52 mm · Thickness 19 mm",
+    "warnings": "قطعة أمان: 301 وسي إليزيه نزل منها نظام Bosch (137×52 مم) ونظام Mando (133 مم) — طابق القديم قبل التركيب.",
+    "safety_sensitive": true,
+    "source_proof": "Primary catalog verified: Brembo P 61 066 (137x52x19mm Bosch) / PSA 4254 86",
+    "numbers": [
+      {"brand": "Peugeot / Citroën", "mpn": "4254 86", "kind": "oem", "rank": 100, "url": "https://www.bremboparts.com/"},
+      {"brand": "Brembo", "mpn": "P 61 066", "kind": "aftermarket", "rank": 98, "url": "https://www.bremboparts.com/", "notes": "Prime Line Bosch 137x52x19mm"}
+    ],
+    "fitments": [
+      {"brand_en": "Peugeot", "model_en": "301", "years_label": "2013–2025", "year_from": 2013, "year_to": 2025, "engine_spec": "1.6 VTi EC5 (Bosch Caliper)", "region": "European", "role": "native", "score": 99},
+      {"brand_en": "Citroën", "model_en": "C-Elysee", "years_label": "2013–2025", "year_from": 2013, "year_to": 2025, "engine_spec": "1.6 VTi EC5 (Bosch Caliper)", "region": "European", "role": "native", "score": 99}
+    ]
+  },
+  {
+    "id": "p4:psa-301-celysee-pads-front-mando",
+    "family_slug": "stellantis",
+    "system_slug": "brakes",
+    "category": "brake_pad",
+    "photo_category": "brake_pad",
+    "name_en": "Front Brake Pads (Mando 133×53/60×19 mm — Peugeot 301 / Citroën C-Élysée)",
+    "name_ar": "تيل فرامل أمامي (نظام Mando · مقاس 133 مم — بيجو 301 / ستروين سي إليزيه)",
+    "position": "Front",
+    "specs": "Mando braking system · Width 132.8–133 mm · Height 52.6–59.9 mm stepped · Thickness 19 mm",
+    "warnings": "قطعة أمان: مخصص للماستر/الكاليبر Mando (133 مم) — طابق مع القديم قبل التركيب.",
+    "safety_sensitive": true,
+    "source_proof": "Primary catalog verified: Brembo P 61 113 (bremboparts.com, 133x53/60x19mm Mando) / PSA 1611456380",
+    "numbers": [
+      {"brand": "Peugeot / Citroën", "mpn": "1611456380", "kind": "oem", "rank": 100, "url": "https://www.bremboparts.com/"},
+      {"brand": "Brembo", "mpn": "P 61 113", "kind": "aftermarket", "rank": 97, "url": "https://www.bremboparts.com/", "notes": "Prime Line Mando 133x19mm"}
+    ],
+    "fitments": [
+      {"brand_en": "Peugeot", "model_en": "301", "years_label": "2013–2025", "year_from": 2013, "year_to": 2025, "engine_spec": "1.6 VTi EC5 (Mando Caliper)", "region": "European", "role": "native", "score": 97},
+      {"brand_en": "Citroën", "model_en": "C-Elysee", "years_label": "2013–2025", "year_from": 2013, "year_to": 2025, "engine_spec": "1.6 VTi EC5 (Mando Caliper)", "region": "European", "role": "native", "score": 97}
+    ]
+  },
+  {
+    "id": "p4:psa-301-celysee-disc-front",
+    "family_slug": "stellantis",
+    "system_slug": "brakes",
+    "category": "brake_disc",
+    "photo_category": "brake_disc",
+    "name_en": "Front Brake Disc (266×22 mm Vented · 4-Lug — Peugeot 301 / Citroën C-Élysée)",
+    "name_ar": "طنابير فرامل أمامي (266×22 مم مهوّاة · 4 مسمار — بيجو 301 / ستروين سي إليزيه)",
+    "position": "Front",
+    "specs": "Vented UV-Coated Disc · Outer Diameter 266 mm · Thickness 22 mm · Height 34 mm · 4-Lug · Centering 66 mm",
+    "warnings": "قطعة أمان: مخصص لطنبورة 266 مم مهوّاة 4 مسمار.",
+    "safety_sensitive": true,
+    "source_proof": "Primary catalog verified: Brembo 09.8695.11 (bremboparts.com, 266x22mm vented 4-lug 66mm center)",
+    "numbers": [
+      {"brand": "Brembo", "mpn": "09.8695.11", "kind": "aftermarket", "rank": 98, "url": "https://www.bremboparts.com/", "notes": "Prime UV-coated 266x22mm 4-lug"}
+    ],
+    "fitments": [
+      {"brand_en": "Peugeot", "model_en": "301", "years_label": "2013–2025", "year_from": 2013, "year_to": 2025, "engine_spec": "1.6 VTi EC5", "region": "European", "role": "native", "score": 98},
+      {"brand_en": "Citroën", "model_en": "C-Elysee", "years_label": "2013–2025", "year_from": 2013, "year_to": 2025, "engine_spec": "1.6 VTi EC5", "region": "European", "role": "native", "score": 98}
+    ]
+  },
+  {
+    "id": "p4:mitsubishi-lancer-cs-pads-front",
+    "family_slug": "mitsubishi-suzuki",
+    "system_slug": "brakes",
+    "category": "brake_pad",
+    "photo_category": "brake_pad",
+    "name_en": "Front Brake Pads (Akebono 150×59×16 mm — Mitsubishi Lancer CS Booma)",
+    "name_ar": "تيل فرامل أمامي (نظام Akebono · مقاس 150×59 مم — ميتسوبيشي لانسر بومة CS)",
+    "position": "Front",
+    "specs": "Akebono system · Width 150 mm · Height 59 mm · Thickness 16 mm",
+    "warnings": "قطعة أمان: مخصص للانسر بومة CS (2004–2013) نظام Akebono مقاس 150×59 مم — لا يركب على لانسر شارك CY.",
+    "safety_sensitive": true,
+    "source_proof": "Primary catalog verified: Brembo P 54 017 (bremboparts.com, 150x59x16mm Akebono) / Mitsubishi MR389546 / 4605A492",
+    "numbers": [
+      {"brand": "Mitsubishi", "mpn": "MR389546", "kind": "oem", "rank": 100, "url": "https://www.bremboparts.com/"},
+      {"brand": "Mitsubishi", "mpn": "4605A492", "kind": "oem", "rank": 99, "url": "https://www.bremboparts.com/"},
+      {"brand": "Brembo", "mpn": "P 54 017", "kind": "aftermarket", "rank": 98, "url": "https://www.bremboparts.com/", "notes": "Prime Line Akebono 150x59x16mm"}
+    ],
+    "fitments": [
+      {"brand_en": "Mitsubishi", "model_en": "Lancer (CS / Puma)", "years_label": "2004–2013", "year_from": 2004, "year_to": 2013, "engine_spec": "1.6 4G18 / 1.3 4G13 (Akebono)", "region": "Japanese_Korean", "role": "native", "score": 99}
+    ]
+  },
+  {
+    "id": "p4:mitsubishi-lancer-cs-air-filter",
+    "family_slug": "mitsubishi-suzuki",
+    "system_slug": "filters",
+    "category": "air_filter",
+    "photo_category": "air_filter",
+    "name_en": "Engine Air Filter (217×168×34 mm — Mitsubishi Lancer CS Booma)",
+    "name_ar": "فلتر هواء الموتور (217×168×34 مم — ميتسوبيشي لانسر بومة CS)",
+    "position": "Engine Bay",
+    "specs": "Panel filter · Length 217 mm · Width 168 mm · Height 34 mm",
+    "warnings": "",
+    "safety_sensitive": false,
+    "source_proof": "Primary catalog verified: MANN C 2237 (mann-filter.com, 217x168x34mm Lancer CS)",
+    "numbers": [
+      {"brand": "MANN-FILTER", "mpn": "C 2237", "kind": "aftermarket", "rank": 97, "url": "https://www.mann-filter.com/", "notes": "217x168x34mm Lancer CS"}
+    ],
+    "fitments": [
+      {"brand_en": "Mitsubishi", "model_en": "Lancer (CS / Puma)", "years_label": "2004–2013", "year_from": 2004, "year_to": 2013, "engine_spec": "1.6 4G18 / 1.3 4G13", "region": "Japanese_Korean", "role": "native", "score": 99}
+    ]
+  },
+  {
+    "id": "p4:mitsubishi-lancer-cy-pads-front",
+    "family_slug": "mitsubishi-suzuki",
+    "system_slug": "brakes",
+    "category": "brake_pad",
+    "photo_category": "brake_pad",
+    "name_en": "Front Brake Pads (Akebono 145×55×16 mm — Mitsubishi Lancer EX Shark CY)",
+    "name_ar": "تيل فرامل أمامي (نظام Akebono · مقاس 145×55 مم — ميتسوبيشي لانسر شارك EX)",
+    "position": "Front",
+    "specs": "Akebono system · Width 145 mm · Height 55 mm · Thickness 16 mm",
+    "warnings": "قطعة أمان: مخصص للانسر شارك CY/EX (2008–2018) مقاس 145×55 مم فقط.",
+    "safety_sensitive": true,
+    "source_proof": "Primary catalog verified: Brembo P 54 030 (bremboparts.com, 145x55x16mm Akebono) / Mitsubishi 4605A486",
+    "numbers": [
+      {"brand": "Mitsubishi", "mpn": "4605A486", "kind": "oem", "rank": 100, "url": "https://www.bremboparts.com/"},
+      {"brand": "Brembo", "mpn": "P 54 030", "kind": "aftermarket", "rank": 98, "url": "https://www.bremboparts.com/", "notes": "Prime Line Akebono 145x55x16mm"}
+    ],
+    "fitments": [
+      {"brand_en": "Mitsubishi", "model_en": "Lancer EX (Shark)", "years_label": "2008–2019", "year_from": 2008, "year_to": 2019, "engine_spec": "1.6 4A92 / 1.5 4A91", "region": "Japanese_Korean", "role": "native", "score": 99}
+    ]
+  },
+  {
+    "id": "p4:mitsubishi-lancer-cy-air-filter",
+    "family_slug": "mitsubishi-suzuki",
+    "system_slug": "filters",
+    "category": "air_filter",
+    "photo_category": "air_filter",
+    "name_en": "Engine Air Filter (256×207×56 mm — Mitsubishi Lancer EX Shark / ASX / Outlander)",
+    "name_ar": "فلتر هواء الموتور (256×207×56 مم — ميتسوبيشي لانسر شارك EX / ASX)",
+    "position": "Engine Bay",
+    "specs": "Panel filter · Length 256 mm · Width 207 mm · Height 56 mm",
+    "warnings": "",
+    "safety_sensitive": false,
+    "source_proof": "Primary catalog verified: MANN C 25 654 (mann-filter.com, 256x207x56mm Lancer CY/EX)",
+    "numbers": [
+      {"brand": "MANN-FILTER", "mpn": "C 25 654", "kind": "aftermarket", "rank": 97, "url": "https://www.mann-filter.com/", "notes": "256x207x56mm Lancer EX Shark"}
+    ],
+    "fitments": [
+      {"brand_en": "Mitsubishi", "model_en": "Lancer EX (Shark)", "years_label": "2008–2019", "year_from": 2008, "year_to": 2019, "engine_spec": "1.6 4A92 / 1.5 4A91", "region": "Japanese_Korean", "role": "native", "score": 99},
+      {"brand_en": "Mitsubishi", "model_en": "Eclipse Cross", "years_label": "2018–2025", "year_from": 2018, "year_to": 2025, "engine_spec": "1.5T 4B40", "region": "Japanese_Korean", "role": "donor", "score": 94}
+    ]
+  },
+  {
+    "id": "p4:honda-civic-oil-filter",
+    "family_slug": "honda",
+    "system_slug": "filters",
+    "category": "oil_filter",
+    "photo_category": "oil_filter",
+    "name_en": "Engine Oil Filter Spin-On (Honda Civic / Accord / CR-V / City — MANN W 610/6)",
+    "name_ar": "فلتر زيت موتور (هوندا سيفيك / أكورد / CR-V / سيتي — MANN W 610/6)",
+    "position": "Engine Block",
+    "specs": "Spin-on · M20×1.5 · Standard Honda petrol engine oil filter",
+    "warnings": "",
+    "safety_sensitive": false,
+    "source_proof": "Primary catalog verified: MANN W 610/6 (mann-filter.com) / Honda 15400-RBA-F01 / 15400-PLC-004",
+    "numbers": [
+      {"brand": "Honda", "mpn": "15400-RBA-F01", "kind": "oem", "rank": 100, "url": "https://www.mann-filter.com/"},
+      {"brand": "Honda", "mpn": "15400-PLC-004", "kind": "oem", "rank": 99, "url": "https://www.mann-filter.com/"},
+      {"brand": "MANN-FILTER", "mpn": "W 610/6", "kind": "aftermarket", "rank": 98, "url": "https://www.mann-filter.com/", "notes": "M20x1.5 Honda petrol"}
+    ],
+    "fitments": [
+      {"brand_en": "Honda", "model_en": "Civic", "years_label": "2006–2025", "year_from": 2006, "year_to": 2025, "engine_spec": "1.6 R16A / 1.8 R18A / 1.5T L15B", "region": "Japanese_Korean", "role": "native", "score": 99},
+      {"brand_en": "Honda", "model_en": "Accord", "years_label": "2008–2025", "year_from": 2008, "year_to": 2025, "engine_spec": "2.0 / 2.4 / 1.5T", "region": "Japanese_Korean", "role": "native", "score": 97},
+      {"brand_en": "Honda", "model_en": "CR-V", "years_label": "2007–2025", "year_from": 2007, "year_to": 2025, "engine_spec": "2.0 / 2.4 / 1.5T", "region": "Japanese_Korean", "role": "native", "score": 97},
+      {"brand_en": "Honda", "model_en": "City", "years_label": "2009–2025", "year_from": 2009, "year_to": 2025, "engine_spec": "1.5 L15", "region": "Japanese_Korean", "role": "native", "score": 96}
+    ]
+  },
+  {
+    "id": "p4:honda-civic-cabin-filter",
+    "family_slug": "honda",
+    "system_slug": "filters",
+    "category": "cabin_filter",
+    "photo_category": "cabin_filter",
+    "name_en": "Cabin A/C Filter (224×234×30 mm — Honda Civic FD-FB / Accord / CR-V)",
+    "name_ar": "فلتر تكييف الصالون (224×234×30 مم — هوندا سيفيك / أكورد / CR-V)",
+    "position": "Cabin",
+    "specs": "Length 224 mm · Width 234 mm · Height 30 mm · Behind glovebox",
+    "warnings": "",
+    "safety_sensitive": false,
+    "source_proof": "Primary catalog verified: MANN CU 2358 / CUK 2358 (mann-filter.com, 224x234x30mm Civic FD/FB, Accord, CR-V)",
+    "numbers": [
+      {"brand": "MANN-FILTER", "mpn": "CU 2358", "kind": "aftermarket", "rank": 97, "url": "https://www.mann-filter.com/", "notes": "224x234x30mm"},
+      {"brand": "MANN-FILTER", "mpn": "CUK 2358", "kind": "aftermarket", "rank": 98, "url": "https://www.mann-filter.com/", "notes": "Activated carbon 224x234x30mm"}
+    ],
+    "fitments": [
+      {"brand_en": "Honda", "model_en": "Civic", "years_label": "2006–2016", "year_from": 2006, "year_to": 2016, "engine_spec": "1.6 / 1.8 (FD / FB)", "region": "Japanese_Korean", "role": "native", "score": 98},
+      {"brand_en": "Honda", "model_en": "Accord", "years_label": "2008–2017", "year_from": 2008, "year_to": 2017, "engine_spec": "2.0 / 2.4", "region": "Japanese_Korean", "role": "donor", "score": 96},
+      {"brand_en": "Honda", "model_en": "CR-V", "years_label": "2007–2017", "year_from": 2007, "year_to": 2017, "engine_spec": "2.0 / 2.4", "region": "Japanese_Korean", "role": "donor", "score": 96}
+    ]
+  },
+  {
+    "id": "p4:honda-civic-pads-front",
+    "family_slug": "honda",
+    "system_slug": "brakes",
+    "category": "brake_pad",
+    "photo_category": "brake_pad",
+    "name_en": "Front Brake Pads (Akebono — Honda Civic FD / FB 1.6 & 1.8)",
+    "name_ar": "تيل فرامل أمامي (نظام Akebono — هوندا سيفيك 2006–2016 FD / FB)",
+    "position": "Front",
+    "specs": "Akebono system · Acoustic wear indicator + anti-squeal shims",
+    "warnings": "قطعة أمان: طابق شكل التيل القديم ورقم الشاسيه قبل التركيب.",
+    "safety_sensitive": true,
+    "source_proof": "Primary catalog verified: Brembo P 28 035 (bremboparts.com, Akebono) / Honda 45022-SNA-A01 / 06450-S9A-A00",
+    "numbers": [
+      {"brand": "Honda", "mpn": "45022-SNA-A01", "kind": "oem", "rank": 100, "url": "https://www.bremboparts.com/"},
+      {"brand": "Honda", "mpn": "06450-S9A-A00", "kind": "oem", "rank": 99, "url": "https://www.bremboparts.com/"},
+      {"brand": "Brembo", "mpn": "P 28 035", "kind": "aftermarket", "rank": 98, "url": "https://www.bremboparts.com/", "notes": "Prime Line Akebono Civic FD/FB"}
+    ],
+    "fitments": [
+      {"brand_en": "Honda", "model_en": "Civic", "years_label": "2006–2016", "year_from": 2006, "year_to": 2016, "engine_spec": "1.6 / 1.8 R18A (FD / FB)", "region": "Japanese_Korean", "role": "native", "score": 98}
+    ]
+  },
+  {
+    "id": "p4:byd-f3-pads-front",
+    "family_slug": "changan-gwm",
+    "system_slug": "brakes",
+    "category": "brake_pad",
+    "photo_category": "brake_pad",
+    "name_en": "Front Brake Pads (132×58×17 mm — BYD F3 / Toyota Corolla E120)",
+    "name_ar": "تيل فرامل أمامي (132×58×17 مم — BYD F3 / تويوتا كورولا E120)",
+    "position": "Front",
+    "specs": "Width 132 mm · Height 58 mm · Thickness 17 mm · Shared BYD F3 & Corolla E120",
+    "warnings": "قطعة أمان: طابق مقاس التيل القديم 132×58 مم قبل التركيب.",
+    "safety_sensitive": true,
+    "source_proof": "Primary catalog verified: Brembo P 83 062 (bremboparts.com, 132x58x17mm) / BYD F3-3501080",
+    "numbers": [
+      {"brand": "BYD", "mpn": "F3-3501080", "kind": "oem", "rank": 100, "url": "https://www.bremboparts.com/"},
+      {"brand": "Brembo", "mpn": "P 83 062", "kind": "aftermarket", "rank": 98, "url": "https://www.bremboparts.com/", "notes": "Prime Line 132x58x17mm"}
+    ],
+    "fitments": [
+      {"brand_en": "BYD", "model_en": "F3", "years_label": "2007–2025", "year_from": 2007, "year_to": 2025, "engine_spec": "1.5 4G15S / BYD473QE", "region": "Chinese", "role": "native", "score": 99},
+      {"brand_en": "Toyota", "model_en": "Corolla (E120)", "years_label": "2002–2007", "year_from": 2002, "year_to": 2007, "engine_spec": "1.3 / 1.6 3ZZ-FE", "region": "Japanese_Korean", "role": "donor", "score": 96}
+    ]
+  },
+  {
+    "id": "p4:chery-arrizo5-pads-front",
+    "family_slug": "chery-jetour",
+    "system_slug": "brakes",
+    "category": "brake_pad",
+    "photo_category": "brake_pad",
+    "name_en": "Front Brake Pads (132×55×17 mm — Chery Arrizo 5)",
+    "name_ar": "تيل فرامل أمامي (132×55×17 مم — شيري أريزو 5)",
+    "position": "Front",
+    "specs": "Width 132 mm · Height 55 mm · Thickness 17 mm",
+    "warnings": "قطعة أمان: طابق مقاس التيل القديم 132×55 مم ورقم OEM J60-3501080 قبل التركيب.",
+    "safety_sensitive": true,
+    "source_proof": "Primary catalog verified: Sangsin Hi-Q SP4531 (132x55x17mm) / Chery J60-3501080",
+    "numbers": [
+      {"brand": "Chery", "mpn": "J60-3501080", "kind": "oem", "rank": 100, "url": "https://www.e-sangsin.com/"},
+      {"brand": "Sangsin Hi-Q", "mpn": "SP4531", "kind": "aftermarket", "rank": 98, "url": "https://www.e-sangsin.com/", "notes": "132x55x17mm Arrizo 5"}
+    ],
+    "fitments": [
+      {"brand_en": "Chery", "model_en": "Arrizo 5", "years_label": "2019–2026", "year_from": 2019, "year_to": 2026, "engine_spec": "1.5 SQRE4G15B", "region": "Chinese", "role": "native", "score": 99}
+    ]
+  },
+  {
+    "id": "p4:chery-tiggo7-pads-front",
+    "family_slug": "chery-jetour",
+    "system_slug": "brakes",
+    "category": "brake_pad",
+    "photo_category": "brake_pad",
+    "name_en": "Front Brake Pads (148.1×63×17.5 mm — Chery Tiggo 7 / 7 Pro)",
+    "name_ar": "تيل فرامل أمامي (148.1×63×17.5 مم — شيري تيجو 7 / تيجو 7 برو)",
+    "position": "Front",
+    "specs": "Width 148.1 mm · Height 63.0 mm · Thickness 17.5 mm",
+    "warnings": "قطعة أمان: طابق مقاس التيل القديم 148.1×63 مم ورقم OEM T15-3501080 قبل التركيب.",
+    "safety_sensitive": true,
+    "source_proof": "Primary catalog verified: Metelli 22-1286-0 / Japanparts PA-0163AF (148.1x63x17.5mm) / Chery T15-3501080",
+    "numbers": [
+      {"brand": "Chery", "mpn": "T15-3501080", "kind": "oem", "rank": 100, "url": "https://www.metelligroup.it/"},
+      {"brand": "Metelli", "mpn": "22-1286-0", "kind": "aftermarket", "rank": 95, "url": "https://www.metelligroup.it/", "notes": "148.1x63x17.5mm Tiggo 7"},
+      {"brand": "Japanparts", "mpn": "PA-0163AF", "kind": "aftermarket", "rank": 94, "url": "https://www.japanparts.it/", "notes": "148.1x63x17.5mm Tiggo 7"}
+    ],
+    "fitments": [
+      {"brand_en": "Chery", "model_en": "Tiggo 7", "years_label": "2019–2026", "year_from": 2019, "year_to": 2026, "engine_spec": "1.5T SQRE4T15B", "region": "Chinese", "role": "native", "score": 99},
+      {"brand_en": "Chery", "model_en": "Tiggo 7 Pro", "years_label": "2021–2026", "year_from": 2021, "year_to": 2026, "engine_spec": "1.5T SQRE4T15C", "region": "Chinese", "role": "native", "score": 98}
+    ]
+  }
+]

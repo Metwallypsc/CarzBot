@@ -1,0 +1,9 @@
+mpn_or_id,price_egp,district,phone,stock,days
+# CarzBot Egypt Merchant Price-Sheet Template (paste or upload in /admin/offers)
+# Columns: mpn_or_id (Hi-Q / Brembo / MANN / NGK / Valeo / Gates / OEM or part_group_id), price_egp, district, phone (WhatsApp), stock (available|order|sold_out), days (1-30)
+SP1564,950,التوفيقية,01012345678,available,14
+SP1400,1050,التوفيقية,01012345678,available,14
+SP1086,650,الحرفيين,01012345678,available,14
+W 719/30,420,مدينة نصر,01012345678,available,14
+P 23 178,1850,مدينة نصر,01012345678,available,14
+826995,4800,التوفيقية,01012345678,order,14

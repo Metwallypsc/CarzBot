@@ -144,7 +144,12 @@ export function FamilyExplorer({
       const slugs = new Set(activeModels.map(m => m.slug));
       scoped = scoped.filter(p => p.vgvModels.some(s => slugs.has(s)));
     }
-    return [...scoped].sort((a, b) => b.donors.length - a.donors.length || b.replacements.length - a.replacements.length);
+    return [...scoped].sort(
+      (a, b) =>
+        (b.id.startsWith('p4:') ? 1 : 0) - (a.id.startsWith('p4:') ? 1 : 0) ||
+        b.donors.length - a.donors.length ||
+        b.replacements.length - a.replacements.length,
+    );
   }, [data.parts, selectedModel, selectedBrand, activeModels]);
 
   const systemCounts = useMemo(() => {

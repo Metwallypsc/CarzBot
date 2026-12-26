@@ -755,16 +755,24 @@ export async function searchNeonV2(
       }
 
       const sourceBoost =
-        row.source_kind === 'master_family' || row.source_kind === 'admin_manual'
-          ? 35
-          : row.source_kind === 'mannfilter_catalog' || row.source_kind === 'ngk_catalog' || row.source_kind === 'bosch_catalog'
-            ? 25
-            : row.source_kind === 'denso_catalog' || row.source_kind === 'kyb_catalog'
-              ? 18
-              : 5;
+        row.source_kind === 'phase4_egypt_core'
+          ? 45
+          : row.source_kind === 'master_family' || row.source_kind === 'admin_manual'
+            ? 35
+            : row.source_kind === 'mannfilter_catalog' || row.source_kind === 'ngk_catalog' || row.source_kind === 'bosch_catalog' || row.source_kind === 'brembo_catalog' || row.source_kind === 'sangsin_catalog'
+              ? 25
+              : row.source_kind === 'denso_catalog' || row.source_kind === 'kyb_catalog'
+                ? 18
+                : 5;
       const roleBoost = row.fitment_role === 'native' ? 12 : 0;
       const pinBoost = overrides.get(row.id)?.pinBoost ?? 0;
-      const score = Number(row.egypt_rank_score ?? 50) + sourceBoost + roleBoost + pinBoost;
+      // Rank Egypt's mainstream petrol trims ahead of rare EU performance/CNG trims (RS, G-TEC, V6) unless requested
+      const engHay = `${row.model_en} ${row.engine_spec ?? ''}`;
+      const nichePenalty =
+        /\b(?:rs|vrs|gti|g-tec|tgi|cng|v6|v8|cupra)\b/i.test(engHay) && !/\b(?:rs|vrs|gti|v6|v8|cupra)\b/i.test(intent.model)
+          ? -16
+          : 0;
+      const score = Number(row.egypt_rank_score ?? 50) + sourceBoost + roleBoost + pinBoost + nichePenalty;
 
       const prev = bestByPg.get(row.id);
       if (!prev || score > prev.top_score) {
@@ -807,10 +815,27 @@ export async function searchNeonV2(
       }
       ranked = picked.length ? picked : ranked.slice(0, maxResults);
     } else {
-      ranked = ranked.slice(0, maxResults);
+      ranked = ranked.slice(0, maxResults + 6);
     }
 
-    return hydratePartGroups(ranked, overrides);
+    const hydrated = await hydratePartGroups(ranked, overrides);
+
+    // Deduplicate identical physical parts (e.g. Egypt-curated `vag:oil-filter-ea211-w712-95` vs raw `mannfilter:W71295`)
+    // keeping the higher-ranked richer card so drivers don't see duplicate cards for the exact same filter/pad!
+    const deduped: FamilyPart[] = [];
+    const seenPrimaryMpn = new Set<string>();
+    for (const part of hydrated) {
+      const mpnKeys = part.replacements
+        .map(r => `${part.category}|${numberKey(r.mpn)}`)
+        .filter(k => k.length > part.category.length + 4);
+      if (mpnKeys.length > 0 && mpnKeys.some(k => seenPrimaryMpn.has(k))) {
+        continue;
+      }
+      for (const k of mpnKeys) seenPrimaryMpn.add(k);
+      deduped.push(part);
+      if (deduped.length >= maxResults) break;
+    }
+    return deduped;
   } catch (err) {
     console.warn('Neon carzbot_v2 search error:', err instanceof Error ? err.message : 'unknown');
     return [];

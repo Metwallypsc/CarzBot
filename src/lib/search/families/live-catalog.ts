@@ -2,6 +2,7 @@ import 'server-only';
 import { getV2Sql } from '@/lib/v2-db';
 import { canonicalBrand, norm, numberKey } from '../intent';
 import { generationCompatible, loadV2CuratedOverrides } from '../v2-search';
+import { attachOffersToFamilyParts } from '../offers';
 import { getConnectedFamilies, getFamilyOwnerReports } from './index';
 import type {
   ConfidenceTier,
@@ -219,8 +220,10 @@ export async function loadFamilyBySlug(slug: string): Promise<{
 
   const cached = liveFamilyCache.get(cleanSlug);
   if (cached && cached.expiresAt > Date.now()) {
+    const freshParts = cached.data.parts.map(p => ({ ...p, offers: undefined }));
+    await attachOffersToFamilyParts(freshParts);
     return {
-      family: cached.data,
+      family: { ...cached.data, parts: freshParts },
       ownerReports: getFamilyOwnerReports(cleanSlug),
       brands: cached.brands,
       connectedFamilies: getConnectedFamilies(cleanSlug),
@@ -295,14 +298,15 @@ export async function loadFamilyBySlug(slug: string): Promise<{
           )
         ORDER BY
           CASE pg.source_kind
-            WHEN 'master_family' THEN 0
-            WHEN 'admin_manual' THEN 1
-            WHEN 'mannfilter_catalog' THEN 2
-            WHEN 'ngk_catalog' THEN 3
-            WHEN 'bosch_catalog' THEN 4
-            WHEN 'denso_catalog' THEN 5
-            WHEN 'kyb_catalog' THEN 6
-            ELSE 7
+            WHEN 'phase4_egypt_core' THEN 0
+            WHEN 'master_family' THEN 1
+            WHEN 'admin_manual' THEN 2
+            WHEN 'mannfilter_catalog' THEN 3
+            WHEN 'ngk_catalog' THEN 4
+            WHEN 'bosch_catalog' THEN 5
+            WHEN 'denso_catalog' THEN 6
+            WHEN 'kyb_catalog' THEN 7
+            ELSE 8
           END,
           CASE WHEN pg.category IN ('oil_filter','air_filter','cabin_filter','fuel_filter','spark_plug','ignition_coil','brake_pad','brake_disc','shock_absorber','coil_spring','wiper','radiator','thermostat','oxygen_sensor','alternator','starter','starter_motor') THEN 0 ELSE 1 END,
           pg.id ASC
@@ -578,8 +582,11 @@ export async function loadFamilyBySlug(slug: string): Promise<{
       brands,
     });
 
+    const partsWithOffers = parts.map(p => ({ ...p, offers: undefined }));
+    await attachOffersToFamilyParts(partsWithOffers);
+
     return {
-      family: familyDb,
+      family: { ...familyDb, parts: partsWithOffers },
       ownerReports: getFamilyOwnerReports(cleanSlug),
       brands,
       connectedFamilies: getConnectedFamilies(cleanSlug),

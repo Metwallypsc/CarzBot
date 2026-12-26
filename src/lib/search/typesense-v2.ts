@@ -10,6 +10,7 @@ import {
   loadV2CuratedOverrides,
   searchNeonV2,
 } from './v2-search';
+import { attachOffersToFamilyParts } from './offers';
 
 export async function loadDynamicV2VehicleNames(): Promise<VehicleName[]> {
   return loadV2ActiveVehicles();
@@ -461,26 +462,30 @@ export async function getV2PartById(id: string): Promise<{ familySlug: string; p
       notes: String(f.notes ?? ''),
     }));
 
+    const part: FamilyPart = {
+      id: String(row.id),
+      system: String(row.system_slug || 'engine'),
+      category: String(row.category || 'engine_assembly'),
+      photoCategory: String(row.photo_category || row.category || 'engine_assembly'),
+      safetySensitive: Boolean(row.safety_sensitive),
+      bestTier: safeTier(typeof row.best_tier === 'string' ? row.best_tier : undefined),
+      nameEn: String(row.name_en || row.id),
+      nameAr: ov?.nameAr || String(row.name_ar || row.name_en || row.id),
+      position: String(row.position || ''),
+      vgvModels: donors.slice(0, 6).map((d) => `${d.brand} ${d.model}`),
+      engineCodes: [...new Set(donors.map((d) => d.engine).filter(Boolean))].slice(0, 4),
+      oemNumbers,
+      specs: String(row.specs || ''),
+      warnings: String(row.warnings || ''),
+      replacements,
+      donors,
+    };
+
+    await attachOffersToFamilyParts([part]);
+
     return {
       familySlug: String(row.family_slug || 'vgv'),
-      part: {
-        id: String(row.id),
-        system: String(row.system_slug || 'engine'),
-        category: String(row.category || 'engine_assembly'),
-        photoCategory: String(row.photo_category || row.category || 'engine_assembly'),
-        safetySensitive: Boolean(row.safety_sensitive),
-        bestTier: safeTier(typeof row.best_tier === 'string' ? row.best_tier : undefined),
-        nameEn: String(row.name_en || row.id),
-        nameAr: ov?.nameAr || String(row.name_ar || row.name_en || row.id),
-        position: String(row.position || ''),
-        vgvModels: donors.slice(0, 6).map((d) => `${d.brand} ${d.model}`),
-        engineCodes: [],
-        oemNumbers,
-        specs: String(row.specs || ''),
-        warnings: String(row.warnings || ''),
-        replacements,
-        donors,
-      },
+      part,
     };
   } catch {
     return null;
