@@ -1,4 +1,164 @@
-import {getText} from "@/lib/locale";
-export default async function Privacy(){
-  const t=await getText();
-  return <article className="mx-auto w-full max-w-3xl space-y-5 px-5 py-10"><h1 className="text-3xl font-bold">{t("الخصوصية والبيانات")}</h1><p>{t("CarzBot محرك بحث متخصص في قطع الغيار. نستخدم البيانات اللازمة لتشغيل الحسابات والبحث وتحسين تغطية الكتالوجات.")}</p><h2 className="text-lg font-bold">{t("ما يتم تسجيله")}</h2><p>{t("البريد والاسم للحساب، ومعرّف حساب Google عند استخدامه، وكلمات المرور بصيغة hash، وملفات تعريف الارتباط الخاصة بالجلسة واللغة وحد البحث، والعربيات والقطع المحفوظة، ونص البحث والنتائج والموديل المختار وحالة الطلب وتوقيته. لو قيّمت نتيجة، بنحفظ آخر تقييم مرتبط بالبحث والقطعة. التقييم لا يثبت التوافق.")}</p><h2 className="text-lg font-bold">{t("استخدام البيانات")}</h2><p>{t("تستخدم عمليات البحث لتوفير سجل للمستخدم وتحليل احتياجات البحث. لا تكتب رقم الشاسيه الخاص بك أو أرقام الهاتف أو أي معلومات شخصية داخل مربع البحث.")}</p><h2 className="text-lg font-bold">{t("التحكم في السجل")}</h2><p>{t("يمكن للمستخدم المسجل حذف سجل البحث وتقييماته المرتبطة به من صفحة حسابه. هذه النسخة التطويرية لا توفر بعد حذف الحساب بالكامل أو سياسة احتفاظ نهائية. يلزم استكمالهما ومراجعة سياسة الخصوصية قبل الإطلاق العام.")}</p></article>}
+import Link from 'next/link';
+import { getEnglish } from '@/lib/locale';
+
+export default async function Privacy() {
+  const en = await getEnglish();
+
+  if (en) {
+    return (
+      <article className="mx-auto w-full max-w-3xl space-y-6 px-5 py-10 text-slate-800">
+        <header className="space-y-2 border-b border-slate-200 pb-4">
+          <h1 className="text-3xl font-bold text-slate-950">Privacy &amp; Data Policy</h1>
+          <p className="text-sm text-slate-500">
+            Last updated: December 2026 · CarzBot Egypt Spare Parts Reference
+          </p>
+        </header>
+
+        <p>
+          CarzBot is a spare-parts cross-reference search engine tailored for vehicles sold in Egypt. We collect only
+          the minimum data required to operate user accounts, enforce fair usage, and improve verified catalog coverage.
+        </p>
+
+        <section className="space-y-2">
+          <h2 className="text-lg font-bold text-slate-950">1. What We Collect</h2>
+          <ul className="list-disc space-y-1.5 ps-5 text-sm leading-relaxed">
+            <li>
+              <strong>Account data:</strong> Your name, email address, Google account identifier (when signing in with
+              Google), and securely salted password hashes for email-based accounts.
+            </li>
+            <li>
+              <strong>Essential cookies:</strong> Strictly necessary cookies for authentication sessions, language
+              preference (Arabic/English), and anonymous guest search quota enforcement. We do not use third-party ad
+              trackers.
+            </li>
+            <li>
+              <strong>Search &amp; feedback telemetry:</strong> Search queries, resolved vehicle/part filters, saved
+              garage vehicles/parts, and optional match/mismatch votes used solely to identify missing or inaccurate
+              catalog entries.
+            </li>
+            <li>
+              <strong>Community submissions:</strong> Mechanic or owner tips submitted via{' '}
+              <Link href="/contribute" className="text-teal-700 underline underline-offset-2">
+                Contribute
+              </Link>{' '}
+              are automatically scrubbed of phone numbers and email addresses before review.
+            </li>
+          </ul>
+        </section>
+
+        <section className="space-y-2">
+          <h2 className="text-lg font-bold text-slate-950">2. Data Retention</h2>
+          <ul className="list-disc space-y-1.5 ps-5 text-sm leading-relaxed">
+            <li>Anonymous guest rate-limit sessions expire automatically after 30 days.</li>
+            <li>Aggregated search telemetry and mismatch flags are retained for up to 12 months for catalog quality.</li>
+            <li>
+              Account profiles, saved cars, and saved parts remain active while your account is open and are removed
+              upon account deletion.
+            </li>
+            <li>
+              Please do not enter personal phone numbers, national IDs, or private contact details into the search box.
+            </li>
+          </ul>
+        </section>
+
+        <section className="space-y-2">
+          <h2 className="text-lg font-bold text-slate-950">3. Your Controls &amp; Account Deletion</h2>
+          <p className="text-sm leading-relaxed">
+            Signed-in users can clear their search history and feedback votes at any time from{' '}
+            <Link href="/account" className="text-teal-700 underline underline-offset-2">
+              My Account
+            </Link>
+            . To request full deletion of your account and all associated personal data, email{' '}
+            <a href="mailto:privacy@carzbot.app" className="font-semibold text-teal-700 underline underline-offset-2">
+              privacy@carzbot.app
+            </a>{' '}
+            from your registered address. Verified deletion requests are completed within 14 business days.
+          </p>
+        </section>
+
+        <section className="space-y-2 rounded-2xl border border-amber-200 bg-amber-50/70 p-4 text-sm text-amber-950">
+          <h2 className="font-bold">4. Technical Verification Notice</h2>
+          <p>
+            CarzBot aggregates primary manufacturer and aftermarket cross-reference data. Always confirm the exact OEM
+            code, engine code, thread/physical dimensions, and vehicle trim with a qualified mechanic before installing
+            safety-critical brake, steering, or suspension parts.
+          </p>
+        </section>
+      </article>
+    );
+  }
+
+  return (
+    <article className="mx-auto w-full max-w-3xl space-y-6 px-5 py-10 text-slate-800">
+      <header className="space-y-2 border-b border-slate-200 pb-4">
+        <h1 className="text-3xl font-bold text-slate-950">سياسة الخصوصية والبيانات</h1>
+        <p className="text-sm text-slate-500">
+          آخر تحديث: ديسمبر 2026 · CarzBot محرك بحث قطع غيار السيارات في مصر
+        </p>
+      </header>
+
+      <p>
+        CarzBot محرك بحث متخصص في مراجع وبدائل قطع غيار السيارات في السوق المصري. نجمع فقط الحد الأدنى من البيانات
+        اللازمة لتشغيل الحسابات، وحماية الخدمة من الاستخدام الآلي، وتحسين دقة وتغطية الكتالوجات الموثّقة.
+      </p>
+
+      <section className="space-y-2">
+        <h2 className="text-lg font-bold text-slate-950">1. البيانات التي يتم تسجيلها</h2>
+        <ul className="list-disc space-y-1.5 ps-5 text-sm leading-relaxed">
+          <li>
+            <strong>بيانات الحساب:</strong> الاسم والبريد الإلكتروني، ومعرّف حساب Google عند تسجيل الدخول عبر Google،
+            وكلمات المرور مشفّرة بصيغة hash آمنة لحسابات البريد الإلكتروني.
+          </li>
+          <li>
+            <strong>ملفات تعريف الارتباط الأساسية (Cookies):</strong> تُستخدم فقط لحفظ جلسة الدخول واختيار اللغة
+            (عربي/إنجليزي) وتطبيق حد البحث اليومي للزوار. لا نستخدم أدوات تتبّع إعلانية لطرف ثالث.
+          </li>
+          <li>
+            <strong>سجل البحث والتقييمات:</strong> نص البحث، والعربية والموديل والقطعة المختارة، والعربيات والقطع
+            المحفوظة في حسابك، وتقييمات التطابق أو عدم التطابق الاختيارية لتحسين دقة البيانات.
+          </li>
+          <li>
+            <strong>مساهمات الملّاك والفنيين:</strong> أي ملاحظات مُرسلة عبر صفحة{' '}
+            <Link href="/contribute" className="text-teal-700 underline underline-offset-2">
+              شاركنا خبرتك
+            </Link>{' '}
+            يتم تنقيحها تلقائيًا لإزالة أرقام الهواتف والبريد الإلكتروني قبل المراجعة.
+          </li>
+        </ul>
+      </section>
+
+      <section className="space-y-2">
+        <h2 className="text-lg font-bold text-slate-950">2. سياسة الاحتفاظ بالبيانات</h2>
+        <ul className="list-disc space-y-1.5 ps-5 text-sm leading-relaxed">
+          <li>تنتهي جلسات حد البحث للزوار تلقائيًا بعد 30 يومًا.</li>
+          <li>تُحفظ إحصاءات البحث وبلاغات عدم التطابق بحد أقصى 12 شهرًا لتحسين تغطية القطع ومنع إساءة الاستخدام.</li>
+          <li>تبقى بيانات الحساب والعربيات والقطع المحفوظة طالما الحساب نشط، وتُحذف فور تنفيذ طلب حذف الحساب.</li>
+          <li>يُرجى عدم إدخال أرقام هاتف أو بيانات شخصية داخل مربع البحث.</li>
+        </ul>
+      </section>
+
+      <section className="space-y-2">
+        <h2 className="text-lg font-bold text-slate-950">3. التحكم في بياناتك وحذف الحساب</h2>
+        <p className="text-sm leading-relaxed">
+          يمكنك حذف سجل البحث وتقييماتك المرتبطة به في أي وقت مباشرة من صفحة{' '}
+          <Link href="/account" className="text-teal-700 underline underline-offset-2">
+            حسابي
+          </Link>
+          . لطلب حذف حسابك بالكامل مع جميع بياناتك الشخصية المرتبطة به، تواصل معنا من بريدك المسجّل على{' '}
+          <a href="mailto:privacy@carzbot.app" className="font-semibold text-teal-700 underline underline-offset-2">
+            privacy@carzbot.app
+          </a>{' '}
+          وسيتم تنفيذ الطلب وتأكيده خلال 14 يوم عمل.
+        </p>
+      </section>
+
+      <section className="space-y-2 rounded-2xl border border-amber-200 bg-amber-50/70 p-4 text-sm text-amber-950">
+        <h2 className="font-bold">4. تنويه التحقق الفني</h2>
+        <p>
+          يعرض CarzBot بيانات مراجع المصنّعين والبدائل الموثّقة. احرص دائمًا على مطابقة رقم القطعة الأصلي (OEM) وكود
+          المحرك والمقاسات الفعلية مع فني مختص قبل تركيب قطع الأمان مثل الفرامل والعفشة والتوجيه.
+        </p>
+      </section>
+    </article>
+  );
+}

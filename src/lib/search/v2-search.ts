@@ -333,7 +333,7 @@ const MODEL_LINE_GENS: Readonly<Record<string, readonly GenDef[]>> = {
   ],
   elantra: [
     { id: 'xd', re: /(?:^| )(?:xd|xd2|elantra iii)(?= |$)/i, minYear: 2000, maxYear: 2006 },
-    { id: 'hd', re: /(?:^| )(?:hd|elantra iv)(?= |$)/i, minYear: 2006, maxYear: 2011 },
+    { id: 'hd', re: /(?:^| )(?:hd|elantra iv)(?= |$)/i, minYear: 2006, maxYear: 2024 },
     { id: 'md', re: /(?:^| )(?:md|ud|elantra v)(?= |$)/i, minYear: 2011, maxYear: 2016 },
     { id: 'ad', re: /(?:^| )(?:ad|ada|elantra vi)(?= |$)/i, minYear: 2016, maxYear: 2020 },
     { id: 'cn7', re: /(?:^| )(?:cn7|elantra vii)(?= |$)/i, minYear: 2020, maxYear: 2028 },
@@ -361,6 +361,14 @@ const MODEL_LINE_GENS: Readonly<Record<string, readonly GenDef[]>> = {
     { id: 'mc', re: /(?:^| )(?:mc|accent iii)(?= |$)/i, minYear: 2006, maxYear: 2011 },
     { id: 'rb', re: /(?:^| )(?:rb|accent iv)(?= |$)/i, minYear: 2011, maxYear: 2025 },
     { id: 'hc', re: /(?:^| )(?:hc|hci|accent v)(?= |$)/i, minYear: 2018, maxYear: 2026 },
+  ],
+  sunny: [
+    { id: 'n16', re: /(?:^| )(?:n16|super saloon)(?= |$)/i, minYear: 2000, maxYear: 2013 },
+    { id: 'n17', re: /(?:^| )(?:n17|almera n17|versa n17)(?= |$)/i, minYear: 2012, maxYear: 2026 },
+  ],
+  sentra: [
+    { id: 'b17', re: /(?:^| )(?:b17|sylphy b17)(?= |$)/i, minYear: 2013, maxYear: 2026 },
+    { id: 'b18', re: /(?:^| )(?:b18)(?= |$)/i, minYear: 2020, maxYear: 2028 },
   ],
 };
 

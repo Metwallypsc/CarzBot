@@ -287,14 +287,16 @@ export function parseIntent(raw:string,vehicles:VehicleName[],extraAliases?:Extr
  const ceratoGenRaw=original.match(/(?:^| )(?:cerato|سيراتو) (ld|td|yd|k3|bd)(?= |$)/iu)?.[1]?.toLowerCase()??null;
  const ceratoGen=/(?:^| )(?:grand cerato|جراند سيراتو)(?= |$)/u.test(original)?'bd':ceratoGenRaw;
  const corollaGen=original.match(/(?:^| )(?:corolla|كورولا) (e120|e140|e150|e170|e180|e210)(?= |$)/iu)?.[1]?.toLowerCase()??null;
+ const sunnyGen=original.match(/(?:^| )(?:sunny|صني) (n16|n17)(?= |$)/iu)?.[1]?.toLowerCase()??null;
+ const sentraGen=original.match(/(?:^| )(?:sentra|سنترا) (b17|b18)(?= |$)/iu)?.[1]?.toLowerCase()??null;
  const strippedGen=lancerCY&&/(?:^| )cy(?= |$)/u.test(original)?'cy':elantraHD?'hd':original.match(/\b(?:e210|e18|e14|e15|md|ad|5n|ad1|ax1|bd)\b/i)?.[0]??null;
- const generation=lancerCY?'cy':lancerCS?'cs':lancerCK?'ck':octaviaA4?'a4':octaviaA5?'a5':octaviaA7?'a7':octaviaA8?'a8':elantraCN7?'cn7':accentRBMatch?'rb':accentHCMatch?'hc':accentMCMatch?'mc':accentLCMatch?'lc':sportageGen??tucsonGen??ceratoGen??corollaGen??strippedGen;
+ const generation=lancerCY?'cy':lancerCS?'cs':lancerCK?'ck':octaviaA4?'a4':octaviaA5?'a5':octaviaA7?'a7':octaviaA8?'a8':elantraCN7?'cn7':accentRBMatch?'rb':accentHCMatch?'hc':accentMCMatch?'mc':accentLCMatch?'lc':sportageGen??tucsonGen??ceratoGen??corollaGen??sunnyGen??sentraGen??strippedGen;
  const genResidualTokens=[
    octaviaA4?'a4':null,octaviaA4?'1u':null,octaviaA5?'a5':null,octaviaA5?'ii':null,octaviaA5?'1z':null,
    octaviaA7?'a7':null,octaviaA7?'ايه 7':null,octaviaA7?'iii':null,octaviaA7?'5e':null,
    octaviaA8?'a8':null,octaviaA8?'iv':null,octaviaA8?'nx':null,
    elantraCN7?'cn7':null,accentRBMatch?.[1],accentHCMatch?.[1],accentMCMatch?.[1],accentLCMatch?.[1],
-   sportageGen,tucsonGen,ceratoGenRaw,corollaGen,lancerCS?'cs':null,lancerCK?'ck':null,
+   sportageGen,tucsonGen,ceratoGenRaw,corollaGen,sunnyGen,sentraGen,lancerCS?'cs':null,lancerCK?'ck':null,
  ].filter((t):t is string=>!!t).map(norm);
  // Only strip standalone generation codes (cy/hd/e210/md/ad...) so phrase aliases like "octavia a7" or "اوكتافيا فانتازيا" remain intact for model matching.
  const text=strippedGen?original.split(' ').filter(word=>word!==strippedGen).join(' '):original;

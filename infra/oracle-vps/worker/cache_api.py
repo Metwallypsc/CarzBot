@@ -46,7 +46,7 @@ def get_bedrock():
     return _bedrock
 
 
-app = FastAPI(title="CarzBot Internal Bridge", docs_url=None, redoc_url=None)
+app = FastAPI(title="CarzBot Internal Bridge", docs_url=None, redoc_url=None, openapi_url=None)
 
 ALLOWED_CATEGORIES = [
     "oil_filter", "air_filter", "cabin_filter", "fuel_filter",
