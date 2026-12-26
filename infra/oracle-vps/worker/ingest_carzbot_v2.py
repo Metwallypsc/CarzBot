@@ -778,6 +778,7 @@ def load_egypt_master_families(paths: dict[str, Path]) -> dict[str, Any]:
                     "SELECT id FROM carzbot_v2.part_groups WHERE active = FALSE OR COALESCE(source_proof, '') <> ''"
                 ).fetchall()
             }
+            fresh_pg_rows = [r for r in part_group_rows if r[0] not in locked_pg_ids]
             fresh_pn_rows = [r for r in part_number_rows if r[0] not in locked_pg_ids]
             fresh_fit_rows = [r for r in fitment_rows if r[0] not in locked_pg_ids]
 
@@ -798,23 +799,24 @@ def load_egypt_master_families(paths: dict[str, Path]) -> dict[str, Any]:
                 """,
                 vehicle_rows,
             )
-            cur.executemany(
-                """
-                INSERT INTO carzbot_v2.part_groups
-                  (id, family_slug, system_slug, category, photo_category, name_en, name_ar,
-                   position, specs, warnings, safety_sensitive, best_tier, source_kind, updated_at)
-                VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s, now())
-                ON CONFLICT (id) DO UPDATE SET
-                  name_en = EXCLUDED.name_en,
-                  name_ar = EXCLUDED.name_ar,
-                  specs = EXCLUDED.specs,
-                  warnings = EXCLUDED.warnings,
-                  safety_sensitive = carzbot_v2.part_groups.safety_sensitive OR EXCLUDED.safety_sensitive,
-                  updated_at = now()
-                  -- Preserves Phase 1 quarantine governance, source_proof, and reclassified system_slug/category
-                """,
-                part_group_rows,
-            )
+            if fresh_pg_rows:
+                cur.executemany(
+                    """
+                    INSERT INTO carzbot_v2.part_groups
+                      (id, family_slug, system_slug, category, photo_category, name_en, name_ar,
+                       position, specs, warnings, safety_sensitive, best_tier, source_kind, updated_at)
+                    VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s, now())
+                    ON CONFLICT (id) DO UPDATE SET
+                      name_en = EXCLUDED.name_en,
+                      name_ar = EXCLUDED.name_ar,
+                      specs = EXCLUDED.specs,
+                      warnings = EXCLUDED.warnings,
+                      safety_sensitive = carzbot_v2.part_groups.safety_sensitive OR EXCLUDED.safety_sensitive,
+                      updated_at = now()
+                      -- Preserves Phase 1 quarantine governance, source_proof, and reclassified system_slug/category
+                    """,
+                    fresh_pg_rows,
+                )
             if fresh_pn_rows:
                 cur.executemany(
                     """
@@ -1119,50 +1121,71 @@ def ingest_egypt_filtered_bronze_catalogs(paths: dict[str, Path], gatekeeper_lis
         with conn.cursor() as cur:
             # Remove any mis-prefixed mann:NGK* rows from prior run before upserting clean brand prefixes
             cur.execute("DELETE FROM carzbot_v2.part_groups WHERE id LIKE 'mann:NGK%' OR id LIKE 'mann:BOSCH%' OR id LIKE 'mann:DENSO%'")
-            cur.executemany(
-                """
-                INSERT INTO carzbot_v2.part_groups
-                  (id, family_slug, system_slug, category, photo_category, name_en, name_ar,
-                   position, specs, warnings, safety_sensitive, best_tier, source_kind, updated_at)
-                VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s, now())
-                ON CONFLICT (id) DO UPDATE SET
-                  name_en = EXCLUDED.name_en,
-                  name_ar = EXCLUDED.name_ar,
-                  category = EXCLUDED.category,
-                  system_slug = EXCLUDED.system_slug,
-                  source_kind = EXCLUDED.source_kind,
-                  safety_sensitive = carzbot_v2.part_groups.safety_sensitive OR EXCLUDED.safety_sensitive,
-                  updated_at = now()
-                  -- Preserves Phase 1 quarantine governance (active, verification_status, quarantine_reason, source_proof)
-                """,
-                list(pg_rows.values()),
-            )
-            cur.executemany(
-                """
-                INSERT INTO carzbot_v2.part_numbers
-                  (part_group_id, brand, mpn, mpn_norm, kind, confidence_tier, brand_rank, source_url, notes)
-                VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s)
-                ON CONFLICT (part_group_id, brand, mpn_norm, kind) DO NOTHING
-                """,
-                unique_pn,
-            )
-            cur.executemany(
-                """
-                INSERT INTO carzbot_v2.vehicle_fitments
-                  (part_group_id, vehicle_id, brand_en, model_en, years_label, year_from, year_to,
-                   engine_spec, region, shared_number, confidence_tier, is_egypt_market,
-                   fitment_role, egypt_rank_score, source_url, notes)
-                VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
-                ON CONFLICT (part_group_id, brand_en, model_en, years_label, fitment_role) DO NOTHING
-                """,
-                unique_fit,
-            )
+
+            # CRITICAL GUARD: Snapshot already-curated/quarantined part_group IDs so nightly Bronze sync NEVER
+            # re-inserts old '2014–present' (year_to=2027) Corolla CU1919/DCF805A rows, old '2004–present' Sportage
+            # KYB rows, Arabic model_en titles, or overwrites cleaned name_en/category on locked part_groups!
+            locked_pg_ids = {
+                r[0]
+                for r in cur.execute(
+                    "SELECT id FROM carzbot_v2.part_groups WHERE active = FALSE OR COALESCE(source_proof, '') <> ''"
+                ).fetchall()
+            }
+            fresh_pg_rows = [v for k, v in pg_rows.items() if k not in locked_pg_ids]
+            fresh_pn_rows = [r for r in unique_pn if r[0] not in locked_pg_ids]
+            fresh_fit_rows = [
+                r for r in unique_fit
+                if r[0] not in locked_pg_ids and not re.search(r"[\u0600-\u06FF]", str(r[3] or ""))
+            ]
+
+            if fresh_pg_rows:
+                cur.executemany(
+                    """
+                    INSERT INTO carzbot_v2.part_groups
+                      (id, family_slug, system_slug, category, photo_category, name_en, name_ar,
+                       position, specs, warnings, safety_sensitive, best_tier, source_kind, updated_at)
+                    VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s, now())
+                    ON CONFLICT (id) DO UPDATE SET
+                      name_en = EXCLUDED.name_en,
+                      name_ar = EXCLUDED.name_ar,
+                      category = EXCLUDED.category,
+                      system_slug = EXCLUDED.system_slug,
+                      source_kind = EXCLUDED.source_kind,
+                      safety_sensitive = carzbot_v2.part_groups.safety_sensitive OR EXCLUDED.safety_sensitive,
+                      updated_at = now()
+                      -- Preserves Phase 1 quarantine governance (active, verification_status, quarantine_reason, source_proof)
+                    """,
+                    fresh_pg_rows,
+                )
+            if fresh_pn_rows:
+                cur.executemany(
+                    """
+                    INSERT INTO carzbot_v2.part_numbers
+                      (part_group_id, brand, mpn, mpn_norm, kind, confidence_tier, brand_rank, source_url, notes)
+                    VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s)
+                    ON CONFLICT (part_group_id, brand, mpn_norm, kind) DO NOTHING
+                    """,
+                    fresh_pn_rows,
+                )
+            if fresh_fit_rows:
+                cur.executemany(
+                    """
+                    INSERT INTO carzbot_v2.vehicle_fitments
+                      (part_group_id, vehicle_id, brand_en, model_en, years_label, year_from, year_to,
+                       engine_spec, region, shared_number, confidence_tier, is_egypt_market,
+                       fitment_role, egypt_rank_score, source_url, notes)
+                    VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
+                    ON CONFLICT (part_group_id, brand_en, model_en, years_label, fitment_role) DO NOTHING
+                    """,
+                    fresh_fit_rows,
+                )
         conn.commit()
 
     res = {
-        "bronze_part_groups": len(pg_rows),
-        "bronze_part_numbers": len(unique_pn),
-        "bronze_fitments": len(unique_fit),
+        "bronze_part_groups": len(fresh_pg_rows),
+        "bronze_part_numbers": len(fresh_pn_rows),
+        "bronze_fitments": len(fresh_fit_rows),
+        "locked_skipped": len(locked_pg_ids),
         "registry_kept": reg_kept,
         "denso_kept": denso_kept,
         "kyb_shock_kept": kyb_kept,
