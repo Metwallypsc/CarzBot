@@ -85,7 +85,7 @@ def sync_demand_backlog() -> dict[str, int]:
     mismatch_count = 0
 
     with psycopg.connect(db_url) as conn:
-        # 0. Auto-dismiss existing open junk/test/symptom/sitemap-noise rows from demand_backlog
+        # 0. Delete existing junk/test/symptom/sitemap-noise rows from demand_backlog cleanly
         existing_open = conn.execute(
             """
             SELECT id, query_or_part
@@ -95,15 +95,7 @@ def sync_demand_backlog() -> dict[str, int]:
         ).fetchall()
         for row_id, q_text in existing_open:
             if is_junk_demand_query(str(q_text or "")):
-                conn.execute(
-                    """
-                    UPDATE carzbot_v2.demand_backlog
-                    SET status = 'dismissed',
-                        notes = 'Auto-filtered non-catalog/test/symptom noise'
-                    WHERE id = %s
-                    """,
-                    (row_id,),
-                )
+                conn.execute("DELETE FROM carzbot_v2.demand_backlog WHERE id = %s", (row_id,))
                 dismissed_existing += 1
 
         # 1. Top 60 candidate unmet searches (last 30 days) -> filter down to real Egypt part gaps
@@ -131,7 +123,6 @@ def sync_demand_backlog() -> dict[str, int]:
                 ON CONFLICT (kind, query_or_part) DO UPDATE SET
                   hit_count = GREATEST(carzbot_v2.demand_backlog.hit_count, EXCLUDED.hit_count),
                   last_seen_at = EXCLUDED.last_seen_at
-                WHERE carzbot_v2.demand_backlog.status <> 'dismissed'
                 """,
                 (str(q)[:200], int(cnt), last_seen),
             )
