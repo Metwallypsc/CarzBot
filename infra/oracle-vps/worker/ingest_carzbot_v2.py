@@ -321,7 +321,7 @@ SAFETY_CATEGORIES = {
 }
 
 NON_EGYPT_KYB_RE = re.compile(
-    r"\b(tdi|jtd|jtdm|hdi|bluehdi|buehdi|dci|crdi|cdti|i-ctdi|di-d|tdci|sdi|dti|d4d|d-4d|multijet|diesel|bi[\s-]?fuel|lpg|cng|"
+    r"\b(tdi|jtd|jtdm|hdi|bluehdi|buehdi|dci|crdi|cdti|i-ctdi|i-dtec|ddis|di-d|tdci|sdi|dti|d4d|d-4d|multijet|diesel|bi[\s-]?fuel|lpg|cng|"
     r"estate|touring|tourer|turnier|variant|avant|sportwagon|sportback|wagon|break|sw\b|combi|kombi|st\b|"
     r"4x4|4wd|awd|quattro|4motion|4matic|"
     r"cabrio|cabriolet|convertible|roadster|spider|pluriel|cc\b|"

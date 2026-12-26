@@ -178,7 +178,8 @@ function formatPriceEgp(price: number): string {
 }
 
 // Infer the true owner family brand from part.id (e.g. "geely:..." -> "Geely", "hyundai-kia:..." -> "Hyundai / Kia")
-function inferFamilyBrand(partId: string, fallback?: string): string {
+// NEVER default unknown/catalog prefixes (`p4:*`, `mannfilter:*`, `denso:*`, `kyb:*`, etc.) to 'VGV'!
+function inferFamilyBrand(partId: string, donors: FamilyPart['donors'], fallback?: string): string {
   if (fallback) return fallback;
   const prefix = partId.includes(':') ? partId.split(':')[0].toLowerCase() : '';
   const map: Record<string, string> = {
@@ -190,8 +191,17 @@ function inferFamilyBrand(partId: string, fallback?: string): string {
     vag: 'VW / Skoda / SEAT / Audi',
     'nissan-renault': 'Nissan / Renault',
     'mg-saic': 'MG',
+    stellantis: 'Peugeot / Citroën / Opel',
+    'changan-gwm': 'BYD / Changan / Haval / BAIC',
+    'mitsubishi-suzuki': 'Mitsubishi / Suzuki',
+    honda: 'Honda',
+    chevrolet: 'Chevrolet',
+    fiat: 'Fiat',
   };
-  return map[prefix] ?? 'VGV';
+  if (map[prefix]) return map[prefix];
+  const donorBrand = donors[0]?.brand?.trim();
+  if (donorBrand) return donorBrand;
+  return '';
 }
 
 function formatSlugLabel(slug: string): string {
@@ -233,9 +243,10 @@ export function FamilyPartCard({
   const en = useEnglish();
   const [showMechanic, setShowMechanic] = useState(defaultExpanded);
 
-  const resolvedFamilyBrand = inferFamilyBrand(part.id, familyBrand);
+  const resolvedFamilyBrand = inferFamilyBrand(part.id, part.donors, familyBrand);
   const sortedReps = useMemo(() => sortFriendlyReplacements(part.replacements), [part.replacements]);
-  const isVgvFamily = resolvedFamilyBrand.toLowerCase() === 'vgv';
+  const isVgvFamily =
+    part.id.toLowerCase().startsWith('vgv:') || resolvedFamilyBrand.toLowerCase() === 'vgv';
   const modelsSummary = useMemo(() => {
     const names = part.vgvModels.map(s => modelLabels?.[s] ?? formatSlugLabel(s));
     const shown = names.slice(0, 4).join(' · ');
@@ -285,7 +296,8 @@ export function FamilyPartCard({
     .filter(Boolean)
     .join(' ')
     .replace(/\b[a-z]/g, c => c.toUpperCase());
-  const vehicleDisplay = carLabel || (isVgvFamily ? `VGV ${modelsSummary}` : modelsSummary);
+  const vehicleDisplay =
+    carLabel || (isVgvFamily ? `VGV ${modelsSummary}` : modelsSummary || resolvedFamilyBrand);
 
   return (
     <article

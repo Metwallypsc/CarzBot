@@ -18,8 +18,7 @@
       {"brand": "Brembo", "mpn": "P 56 086", "kind": "aftermarket", "rank": 95, "url": "https://www.bremboparts.com/", "notes": "Prime Line TRW 116.3x52.2x17mm"}
     ],
     "fitments": [
-      {"brand_en": "Nissan", "model_en": "Sunny (N17)", "years_label": "2012–2026", "year_from": 2012, "year_to": 2026, "engine_spec": "1.5 HR15DE (TRW Caliper)", "region": "Japanese_Korean", "role": "native", "score": 98},
-      {"brand_en": "Nissan", "model_en": "Sentra (B17)", "years_label": "2015–2026", "year_from": 2015, "year_to": 2026, "engine_spec": "1.6 HR16DE (TRW Caliper)", "region": "Japanese_Korean", "role": "donor", "score": 90}
+      {"brand_en": "Nissan", "model_en": "Sunny (N17)", "years_label": "2012–2026", "year_from": 2012, "year_to": 2026, "engine_spec": "1.5 HR15DE (TRW Caliper)", "region": "Japanese_Korean", "role": "native", "score": 98}
     ]
   },
   {
@@ -281,11 +280,11 @@
     "specs": "Mando / Sumitomo system · Width 138 mm · Height 61 mm · Thickness 17–18 mm",
     "warnings": "قطعة أمان: طابق طول التيل القديم (138 مم مقابل 141 مم) قبل التركيب.",
     "safety_sensitive": true,
-    "source_proof": "Primary catalog verified: Sangsin SP1849 (e-sangsin.com, 138x61x17mm) / Brembo P 30 056 (138x61x18mm) / Hyundai 58101-D7A00",
+    "source_proof": "Primary catalog verified: Sangsin SP1849 (e-sangsin.com, 138x61x17mm) / Brembo P 30 093 (bremboparts.com, 138x61x18mm) / Hyundai 58101-D7A00",
     "numbers": [
-      {"brand": "Hyundai / Kia", "mpn": "58101-D7A00", "kind": "oem", "rank": 100, "url": "https://www.e-sangsin.com/"},
+      {"brand": "Hyundai / Kia", "mpn": "58101-D7A00", "kind": "oem", "rank": 100, "url": "https://www.bremboparts.com/"},
       {"brand": "Sangsin Hi-Q", "mpn": "SP1849", "kind": "aftermarket", "rank": 98, "url": "https://www.e-sangsin.com/", "notes": "138x61x17mm Mando"},
-      {"brand": "Brembo", "mpn": "P 30 056", "kind": "aftermarket", "rank": 96, "url": "https://www.bremboparts.com/", "notes": "138x61x18mm"}
+      {"brand": "Brembo", "mpn": "P 30 093", "kind": "aftermarket", "rank": 97, "url": "https://www.bremboparts.com/", "notes": "Prime Line Mando 138x61x18mm"}
     ],
     "fitments": [
       {"brand_en": "Hyundai", "model_en": "Tucson (TL)", "years_label": "2015–2021", "year_from": 2015, "year_to": 2021, "engine_spec": "1.6 GDI / 1.6T (Mando 138mm)", "region": "Japanese_Korean", "role": "native", "score": 99},
@@ -417,7 +416,7 @@
     "name_ar": "تيل فرامل أمامي (122.7×49.8 مم — تويوتا كورولا الشكل الجديد E210 من 2019)",
     "position": "Front",
     "specs": "Akebono system · Length 122.7 mm · Height 49.8–50.0 mm · Thickness 17.0–17.5 mm",
-    "warnings": "قطعة أمان: بعض فئات كورولا E210 تستخدم نظام Advics الأكبر (143.6 مم) — طابق مقاس القديم قبل الشراء.",
+    "warnings": "قطعة أمان: بعض فئات كورولا E210 التقفيل التركي في مصر تستخدم نظام Bosch أو Advics الأكبر بدلاً من Akebono الياباني — تحقق برقم الشاسيه أو طابق مقاس التيل القديم (122.7×49.8 مم) قبل الشراء.",
     "safety_sensitive": true,
     "source_proof": "Primary catalog verified: Brembo P 83 141 (bremboparts.com, 122.7x50x17mm Akebono) / Toyota 04465-47070",
     "numbers": [
@@ -587,14 +586,13 @@
     "name_en": "Front Brake Pads (127×48×16 mm — Chevrolet / Daewoo Lanos 1.5)",
     "name_ar": "تيل فرامل أمامي (127×48 مم — شيفروليه لانوس 1.5)",
     "position": "Front",
-    "specs": "Width 127.0 mm · Height 48.0 mm · Thickness 16.0–17.0 mm",
+    "specs": "Akebono system · WVA 23241 · Width 127.0 mm · Height 48.0 mm · Thickness 16.0 mm",
     "warnings": "قطعة أمان: مخصص لشيفروليه لانوس (127×48 مم) فقط — لا يركب على أفيو أو أوبترا.",
     "safety_sensitive": true,
-    "source_proof": "Primary catalog verified: Sangsin Hi-Q SP1086 (e-sangsin.com, 127x48x16mm) / Brembo P 15 006 (bremboparts.com) / GM 96273708",
+    "source_proof": "Primary catalog verified: Sangsin Hi-Q SP1086 (e-sangsin.com, Akebono 127x48x16mm WVA 23241) / GM 96273708",
     "numbers": [
       {"brand": "GM / Chevrolet", "mpn": "96273708", "kind": "oem", "rank": 100, "url": "https://www.e-sangsin.com/"},
-      {"brand": "Sangsin Hi-Q", "mpn": "SP1086", "kind": "aftermarket", "rank": 98, "url": "https://www.e-sangsin.com/", "notes": "127x48x16mm Lanos"},
-      {"brand": "Brembo", "mpn": "P 15 006", "kind": "aftermarket", "rank": 96, "url": "https://www.bremboparts.com/", "notes": "Prime Line 127x48x17mm"}
+      {"brand": "Sangsin Hi-Q", "mpn": "SP1086", "kind": "aftermarket", "rank": 98, "url": "https://www.e-sangsin.com/", "notes": "Akebono 127x48x16mm Lanos"}
     ],
     "fitments": [
       {"brand_en": "Chevrolet", "model_en": "Lanos", "years_label": "2002–2020", "year_from": 2002, "year_to": 2020, "engine_spec": "1.5 A15SMS", "region": "American", "role": "native", "score": 99}
@@ -606,15 +604,15 @@
     "system_slug": "brakes",
     "category": "brake_disc",
     "photo_category": "brake_disc",
-    "name_en": "Front Brake Disc (236 mm · 4-Lug — Chevrolet Lanos 1.5)",
-    "name_ar": "طنابير فرامل أمامي (236 مم · 4 مسمار — شيفروليه لانوس 1.5)",
+    "name_en": "Front Brake Disc (236×20 mm Vented · 4-Lug · 60 mm Bore — Chevrolet Lanos 1.5)",
+    "name_ar": "طنابير فرامل أمامي (236×20 مم مهوّاة · 4 مسمار — شيفروليه لانوس 1.5)",
     "position": "Front",
-    "specs": "Front Disc · Outer Diameter 236 mm · 4-Lug (4×100)",
-    "warnings": "قطعة أمان: مخصص لشيفروليه لانوس 236 مم 4 مسمار فقط (لا يركب على أفيو 256 مم أو كروز 5 مسمار).",
+    "specs": "Vented UV-Coated Front Disc · Outer Diameter 236 mm · Thickness 20 mm (min 17 mm) · Height 41 mm · Centering 60 mm · 4-Lug (4×100)",
+    "warnings": "قطعة أمان: مخصص لشيفروليه لانوس 236×20 مم 4 مسمار فقط (لا يركب على أفيو 256 مم أو كروز 5 مسمار).",
     "safety_sensitive": true,
-    "source_proof": "Primary catalog verified: Brembo 09.5148.10 (bremboparts.com, 236mm 4-lug Lanos 1.5)",
+    "source_proof": "Primary catalog verified: Brembo 09.3090.11 (bremboparts.com, 236x20mm vented, 41mm height, 60mm bore, 4x100 Lanos 1.5)",
     "numbers": [
-      {"brand": "Brembo", "mpn": "09.5148.10", "kind": "aftermarket", "rank": 96, "url": "https://www.bremboparts.com/", "notes": "236mm 4-lug Lanos front disc"}
+      {"brand": "Brembo", "mpn": "09.3090.11", "kind": "aftermarket", "rank": 97, "url": "https://www.bremboparts.com/", "notes": "Prime UV-coated 236x20mm vented 4-lug"}
     ],
     "fitments": [
       {"brand_en": "Chevrolet", "model_en": "Lanos", "years_label": "2002–2020", "year_from": 2002, "year_to": 2020, "engine_spec": "1.5 A15SMS (236mm 4-lug)", "region": "American", "role": "native", "score": 99}
@@ -776,16 +774,18 @@
     "system_slug": "filters",
     "category": "cabin_filter",
     "photo_category": "cabin_filter",
-    "name_en": "Cabin A/C Filter (214×200×30 mm — Fiat Tipo 356)",
-    "name_ar": "فلتر تكييف الصالون (214×200×30 مم — فيات تيبو)",
+    "name_en": "Cabin A/C Filter (200×177×30 mm — Fiat Tipo 356)",
+    "name_ar": "فلتر تكييف الصالون (200×177×30 مم — فيات تيبو)",
     "position": "Cabin",
-    "specs": "Length 214 mm · Width 200 mm · Height 30 mm",
+    "specs": "Length 200 mm · Width 177–179 mm · Height 30 mm · Fiat Tipo 356",
     "warnings": "",
     "safety_sensitive": false,
-    "source_proof": "Primary catalog verified: MANN CU 2232/1 / CUK 2232/1 (mann-filter.com, 214x200x30mm Tipo 356)",
+    "source_proof": "Primary catalog verified: MANN CU 2040 / CUK 2040 (mann-filter.com, 200x177x30mm / 200x179x30mm) / Fiat 77366075 / 52046268 / 77367855",
     "numbers": [
-      {"brand": "MANN-FILTER", "mpn": "CU 2232/1", "kind": "aftermarket", "rank": 96, "url": "https://www.mann-filter.com/", "notes": "Standard particulate 214x200x30mm"},
-      {"brand": "MANN-FILTER", "mpn": "CUK 2232/1", "kind": "aftermarket", "rank": 97, "url": "https://www.mann-filter.com/", "notes": "Activated carbon 214x200x30mm"}
+      {"brand": "Fiat", "mpn": "77366075", "kind": "oem", "rank": 100, "url": "https://www.mann-filter.com/"},
+      {"brand": "Fiat", "mpn": "52046268", "kind": "oem", "rank": 99, "url": "https://www.mann-filter.com/"},
+      {"brand": "MANN-FILTER", "mpn": "CU 2040", "kind": "aftermarket", "rank": 96, "url": "https://www.mann-filter.com/", "notes": "Standard particulate 200x177x30mm"},
+      {"brand": "MANN-FILTER", "mpn": "CUK 2040", "kind": "aftermarket", "rank": 97, "url": "https://www.mann-filter.com/", "notes": "Activated carbon 200x179x30mm"}
     ],
     "fitments": [
       {"brand_en": "Fiat", "model_en": "Tipo", "years_label": "2016–2026", "year_from": 2016, "year_to": 2026, "engine_spec": "1.4 Fire / 1.6 E.torQ", "region": "European", "role": "native", "score": 99}
@@ -839,19 +839,20 @@
     "system_slug": "brakes",
     "category": "brake_disc",
     "photo_category": "brake_disc",
-    "name_en": "Front Brake Disc (284×26 mm Vented · 5-Lug — Fiat Tipo 356 / 500X)",
-    "name_ar": "طنابير فرامل أمامي (284×26 مم مهوّاة · 5 مسمار — فيات تيبو / 500X)",
+    "name_en": "Front Brake Disc (284×22 mm Vented · 5-Lug · 59 mm Bore — Fiat Tipo 356)",
+    "name_ar": "طنابير فرامل أمامي (284×22 مم مهوّاة · 5 مسمار — فيات تيبو)",
     "position": "Front",
-    "specs": "Vented UV-Coated Disc · Outer Diameter 281–284 mm · Thickness 26 mm · 5-Lug · Centering 70 mm",
-    "warnings": "قطعة أمان: تأكد من القطر (284 مم) و 5 مسمار قبل التركيب.",
+    "specs": "Vented UV-Coated Disc · Outer Diameter 284 mm · Thickness 22 mm (min 20.2 mm) · Height 43.5 mm · Centering 59 mm · 5-Lug",
+    "warnings": "قطعة أمان: مخصص لفيات تيبو 356 القياسية 284×22 مم (سنتر 59 مم) — تحقق من السمك 22 مم مقابل 26 مم قبل التركيب.",
     "safety_sensitive": true,
-    "source_proof": "Primary catalog verified: Brembo 09.A721.11 (bremboparts.com, 281-284x26mm 5-lug 70mm center)",
+    "source_proof": "Primary catalog verified: Brembo 09.C645.21 (bremboparts.com, 284x22mm vented, 43.5mm height, 59mm bore, 5-lug) / Fiat 51990127 / 51996238 / 52017292",
     "numbers": [
-      {"brand": "Brembo", "mpn": "09.A721.11", "kind": "aftermarket", "rank": 97, "url": "https://www.bremboparts.com/", "notes": "Prime UV-coated 284x26mm 5-lug"}
+      {"brand": "Fiat", "mpn": "51990127", "kind": "oem", "rank": 100, "url": "https://www.bremboparts.com/"},
+      {"brand": "Fiat", "mpn": "52017292", "kind": "oem", "rank": 99, "url": "https://www.bremboparts.com/"},
+      {"brand": "Brembo", "mpn": "09.C645.21", "kind": "aftermarket", "rank": 98, "url": "https://www.bremboparts.com/", "notes": "Prime UV-coated 284x22mm 5-lug 59mm bore"}
     ],
     "fitments": [
-      {"brand_en": "Fiat", "model_en": "Tipo", "years_label": "2016–2026", "year_from": 2016, "year_to": 2026, "engine_spec": "1.4 Fire / 1.6 E.torQ", "region": "European", "role": "native", "score": 98},
-      {"brand_en": "Fiat", "model_en": "500X", "years_label": "2015–2024", "year_from": 2015, "year_to": 2024, "engine_spec": "1.4 MultiAir", "region": "European", "role": "donor", "score": 94}
+      {"brand_en": "Fiat", "model_en": "Tipo", "years_label": "2016–2026", "year_from": 2016, "year_to": 2026, "engine_spec": "1.4 Fire / 1.6 E.torQ (284x22mm)", "region": "European", "role": "native", "score": 99}
     ]
   },
   {
@@ -1070,19 +1071,19 @@
     "system_slug": "filters",
     "category": "air_filter",
     "photo_category": "air_filter",
-    "name_en": "Engine Air Filter (Renault Logan / Sandero / Stepway 1.6 K7M & K4M)",
-    "name_ar": "فلتر هواء الموتور (رينو لوجان / سانديرو / ستيب واي)",
+    "name_en": "Engine Air Filter (176×142×78 mm — Renault Logan / Sandero 1.6 16V K4M Only)",
+    "name_ar": "فلتر هواء الموتور مستطيل (رينو لوجان / سانديرو 1.6 16 صباب K4M فقط)",
     "position": "Engine Bay",
-    "specs": "Rectangular engine air filter insert · Renault K7M / K4M",
-    "warnings": "",
+    "specs": "Rectangular engine air filter insert · 176×142×78 mm · Renault 1.6 16V K4M only",
+    "warnings": "مخصص لمحرك 1.6 16 صباب (K4M) المستطيل فقط — محرك 8 صباب (K7M) يستخدم فلتر أسطواني مختلف (C 2672/1).",
     "safety_sensitive": false,
-    "source_proof": "Primary catalog verified: MANN C 1858/2 (mann-filter.com, Renault Logan / Sandero K7M / K4M)",
+    "source_proof": "Primary catalog verified: MANN C 1858/2 (mann-filter.com, 176x142x78mm Renault Logan / Sandero 1.6 16V K4M only)",
     "numbers": [
-      {"brand": "MANN-FILTER", "mpn": "C 1858/2", "kind": "aftermarket", "rank": 97, "url": "https://www.mann-filter.com/", "notes": "Logan / Sandero K7M / K4M"}
+      {"brand": "MANN-FILTER", "mpn": "C 1858/2", "kind": "aftermarket", "rank": 97, "url": "https://www.mann-filter.com/", "notes": "176x142x78mm Logan / Sandero 1.6 16V K4M only"}
     ],
     "fitments": [
-      {"brand_en": "Renault", "model_en": "Logan", "years_label": "2008–2024", "year_from": 2008, "year_to": 2024, "engine_spec": "1.6 K7M / K4M", "region": "European", "role": "native", "score": 98},
-      {"brand_en": "Renault", "model_en": "Sandero", "years_label": "2009–2024", "year_from": 2009, "year_to": 2024, "engine_spec": "1.6 K7M / K4M", "region": "European", "role": "native", "score": 97}
+      {"brand_en": "Renault", "model_en": "Logan", "years_label": "2008–2024", "year_from": 2008, "year_to": 2024, "engine_spec": "1.6 16V K4M", "region": "European", "role": "native", "score": 98},
+      {"brand_en": "Renault", "model_en": "Sandero", "years_label": "2009–2024", "year_from": 2009, "year_to": 2024, "engine_spec": "1.6 16V K4M", "region": "European", "role": "native", "score": 97}
     ]
   },
   {
@@ -1114,15 +1115,15 @@
     "system_slug": "engine",
     "category": "timing_chain",
     "photo_category": "timing_chain",
-    "name_en": "Timing Belt Kit (PowerGrip — Renault Logan / Sandero 1.6 16V K4M)",
-    "name_ar": "طقم سير كاتينة كامل بالبلية (رينو لوجان / سانديرو 1.6 16 صباب K4M)",
+    "name_en": "Timing Belt Kit (PowerGrip · 132 Teeth · 27.4 mm — Renault Logan / Sandero 1.6 16V K4M)",
+    "name_ar": "طقم سير كاتينة كامل بالبلية (132 سنة · 27.4 مم — رينو لوجان / سانديرو 1.6 16 صباب K4M)",
     "position": "Engine",
-    "specs": "Gates PowerGrip Timing Belt + Tensioner & Idler Pulleys · K4M 16V",
-    "warnings": "قطعة محرك حرجة: مخصص لمحرك K4M (16 صباب) — تأكد إن محرك عربيتك 16 صباب وليس 8 صباب (K7M).",
+    "specs": "Gates PowerGrip Kit (Belt 5671XS) · 132 Teeth · Width 27.4 mm · Pitch 9.525 mm · HNBR + Tensioner & Idler Pulleys · K4M 16V",
+    "warnings": "قطعة محرك حرجة: مخصص لمحرك K4M (16 صباب — 132 سنة) فقط — لا يركب على محرك 8 صباب (K7M) أو 1.2 (D4F).",
     "safety_sensitive": true,
-    "source_proof": "Primary catalog verified: Gates K015577XS PowerGrip Timing Belt Kit (Renault Logan / Sandero 1.6 16V K4M)",
+    "source_proof": "Primary catalog verified: Gates K015671XS (gates.com, Belt 5671XS, 132 teeth, 27.4mm width, Renault Logan / Sandero 1.6 16V K4M)",
     "numbers": [
-      {"brand": "Gates", "mpn": "K015577XS", "kind": "aftermarket", "rank": 97, "url": "https://www.gates.com/", "notes": "PowerGrip complete kit K4M 16V"}
+      {"brand": "Gates", "mpn": "K015671XS", "kind": "aftermarket", "rank": 98, "url": "https://www.gates.com/", "notes": "PowerGrip complete kit 132T 27.4mm K4M 16V"}
     ],
     "fitments": [
       {"brand_en": "Renault", "model_en": "Logan", "years_label": "2009–2024", "year_from": 2009, "year_to": 2024, "engine_spec": "1.6 16V K4M", "region": "European", "role": "native", "score": 98},
@@ -1311,15 +1312,16 @@
     "system_slug": "filters",
     "category": "air_filter",
     "photo_category": "air_filter",
-    "name_en": "Engine Air Filter (217×168×34 mm — Mitsubishi Lancer CS Booma)",
-    "name_ar": "فلتر هواء الموتور (217×168×34 مم — ميتسوبيشي لانسر بومة CS)",
+    "name_en": "Engine Air Filter (214×204×51 mm — Mitsubishi Lancer CS Booma)",
+    "name_ar": "فلتر هواء الموتور (214×204×51 مم — ميتسوبيشي لانسر بومة CS)",
     "position": "Engine Bay",
-    "specs": "Panel filter · Length 217 mm · Width 168 mm · Height 34 mm",
+    "specs": "Panel filter · Length 214 mm · Width 204 mm · Height 51 mm · Mitsubishi MR552951",
     "warnings": "",
     "safety_sensitive": false,
-    "source_proof": "Primary catalog verified: MANN C 2237 (mann-filter.com, 217x168x34mm Lancer CS)",
+    "source_proof": "Primary catalog verified: MANN C 2136/1 (mann-filter.com, 214x204x51mm) / Mitsubishi MR552951 (Lancer CS Booma)",
     "numbers": [
-      {"brand": "MANN-FILTER", "mpn": "C 2237", "kind": "aftermarket", "rank": 97, "url": "https://www.mann-filter.com/", "notes": "217x168x34mm Lancer CS"}
+      {"brand": "Mitsubishi", "mpn": "MR552951", "kind": "oem", "rank": 100, "url": "https://www.mann-filter.com/"},
+      {"brand": "MANN-FILTER", "mpn": "C 2136/1", "kind": "aftermarket", "rank": 98, "url": "https://www.mann-filter.com/", "notes": "214x204x51mm Lancer CS"}
     ],
     "fitments": [
       {"brand_en": "Mitsubishi", "model_en": "Lancer (CS / Puma)", "years_label": "2004–2013", "year_from": 2004, "year_to": 2013, "engine_spec": "1.6 4G18 / 1.3 4G13", "region": "Japanese_Korean", "role": "native", "score": 99}

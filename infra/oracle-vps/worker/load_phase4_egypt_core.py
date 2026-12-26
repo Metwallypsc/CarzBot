@@ -81,6 +81,8 @@ def load_phase4(db_url: str, json_path: Path) -> dict[str, int]:
                 item["source_proof"][:200],
             ))
 
+    loaded_ids = [r[0] for r in pg_rows]
+
     with psycopg.connect(db_url, connect_timeout=15) as conn:
         with conn.cursor() as cur:
             cur.executemany(
@@ -111,6 +113,10 @@ def load_phase4(db_url: str, json_path: Path) -> dict[str, int]:
                 """,
                 pg_rows,
             )
+            # Replace part_numbers & vehicle_fitments atomically for loaded p4:* IDs so corrected codes/fitments
+            # purge stale rows instead of leaving old entries behind.
+            cur.execute("DELETE FROM carzbot_v2.part_numbers WHERE part_group_id = ANY(%s)", (loaded_ids,))
+            cur.execute("DELETE FROM carzbot_v2.vehicle_fitments WHERE part_group_id = ANY(%s)", (loaded_ids,))
             cur.executemany(
                 """
                 INSERT INTO carzbot_v2.part_numbers
