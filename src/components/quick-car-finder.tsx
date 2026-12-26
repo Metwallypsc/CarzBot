@@ -135,6 +135,7 @@ const BRAND_GROUPS: BrandGroup[] = [
 
 const ESSENTIAL_PARTS = [
   { id: 'oil_filter', en: 'Oil Filter', ar: 'فلتر زيت', qEn: 'oil filter', qAr: 'فلتر زيت' },
+  { id: 'brake_pad', en: 'Brake Pads', ar: 'تيل فرامل', qEn: 'brake pads', qAr: 'تيل فرامل' },
   { id: 'air_filter', en: 'Air Filter', ar: 'فلتر هواء', qEn: 'air filter', qAr: 'فلتر هواء' },
   { id: 'cabin_filter', en: 'A/C Filter', ar: 'فلتر تكييف', qEn: 'cabin filter', qAr: 'فلتر تكييف' },
   { id: 'spark_plug', en: 'Spark Plugs', ar: 'بوجيهات', qEn: 'spark plug', qAr: 'بوجيهات' },

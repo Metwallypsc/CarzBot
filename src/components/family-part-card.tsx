@@ -273,12 +273,15 @@ export function FamilyPartCard({
         region: d.region,
       });
     }
-    // If user searched a non-VGV car against VGV family DB (e.g. Audi Q5), include matching VGV cars too
+    // If user searched a non-VGV car against VGV family DB (e.g. Audi Q5), include matching VGV models ONLY
+    // (strictly check MODEL_LABELS so non-VGV donor names like "Audi A3 Cabriolet" are NEVER stamped with brand 'VGV'!)
     if (isVgvFamily && exB && exB !== 'vgv') {
       for (const slug of part.vgvModels) {
+        const vgvLabel = MODEL_LABELS[slug.toLowerCase()];
+        if (!vgvLabel) continue;
         out.unshift({
           brand: 'VGV',
-          model: MODEL_LABELS[slug] ?? slug,
+          model: vgvLabel,
           year: slug.startsWith('bolden') ? '2024+' : slug === 'u70' ? '2019+' : '2021+',
           region: 'Chinese',
         });
@@ -354,9 +357,15 @@ export function FamilyPartCard({
             </p>
           )}
 
-          {/* Crisp Engine-Trim & Axle Position Badges (eliminates multi-card guesswork) */}
-          {(part.position || part.engineCodes.length > 0) && (
+          {/* Crisp Engine-Trim, Axle Position & Safety Pill Badges (visible even when collapsed) */}
+          {(part.position || part.engineCodes.length > 0 || part.safetySensitive) && (
             <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+              {part.safetySensitive && (
+                <span className="inline-flex items-center gap-1 rounded-full border border-rose-200 bg-rose-50 px-2.5 py-0.5 text-[11px] font-extrabold text-rose-800">
+                  <ShieldAlert size={11} aria-hidden />
+                  {en ? 'Verify with a mechanic' : 'راجع مع فني قبل التركيب'}
+                </span>
+              )}
               {part.position && !/^(?:engine block|engine bay|all|universal)$/i.test(part.position.trim()) && (
                 <span className="inline-flex items-center rounded-full border border-amber-200/80 bg-amber-50/80 px-2.5 py-0.5 text-[11px] font-extrabold text-amber-900">
                   {en
@@ -552,7 +561,10 @@ export function FamilyPartCard({
       </div>
 
       {showMechanic && (
-        <div className="cb-fade-up mt-3.5 space-y-3.5 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4">
+        <div
+          data-testid="part-details-drawer"
+          className="mt-3.5 space-y-3.5 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4"
+        >
           <div className="space-y-2 rounded-xl bg-white p-3.5 text-xs">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="font-bold text-slate-900">
@@ -581,7 +593,7 @@ export function FamilyPartCard({
                     className="inline-flex items-center gap-1 rounded-lg bg-teal-50 px-2 py-0.5 font-mono font-bold text-teal-950"
                   >
                     <Link
-                      href={`/vin?tab=oem&part=${encodeURIComponent(oem.split(/\s+/).at(-1) ?? oem)}`}
+                      href={`/vin?tab=oem&part=${encodeURIComponent(oem.trim())}`}
                       className="hover:underline"
                       title={en ? 'Cross-reference OEM number' : 'فحص بدائل رقم المصنع'}
                     >

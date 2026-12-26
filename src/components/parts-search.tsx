@@ -556,6 +556,15 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
   const [pendingPart, setPendingPart] = useState<{ label: string; category: string | null } | null>(null);
 
   // Clicking the CarzBot logo resets search state immediately back to the clean Home screen
+  const autoRanRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (home || !initialQuery.trim() || cached) return;
+    if (autoRanRef.current === initialQuery.trim()) return;
+    autoRanRef.current = initialQuery.trim();
+    void run(initialQuery);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [home, initialQuery, cached]);
+
   useEffect(() => {
     if (!home) return;
     const onReset = (ev: Event) => {
@@ -1040,17 +1049,46 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
                   >
                     {en ? 'All' : 'الكل'} ({displayFamilyParts.length})
                   </button>
-                  {familySystems.map(sys => (
-                    <button
-                      key={sys}
-                      type="button"
-                      aria-pressed={familySystem === sys}
-                      onClick={() => setFamilySystem(familySystem === sys ? '' : sys)}
-                      className={`cb-pill rounded-full border px-3 py-1 text-xs font-bold ${familySystem === sys ? 'border-teal-900 bg-teal-900 text-white' : 'border-slate-200 bg-white text-slate-700'}`}
-                    >
-                      {sys.replaceAll('_', ' ')} ({displayFamilyParts.filter(p => p.system === sys).length})
-                    </button>
-                  ))}
+                  {familySystems.map(sys => {
+                    const sysAr: Record<string, string> = {
+                      filters: 'فلاتر',
+                      brakes: 'فرامل',
+                      cooling_ac: 'تبريد وتكييف',
+                      ignition: 'إشعال وبوجيهات',
+                      suspension_steering: 'عفشة ومساعدين',
+                      drivetrain: 'فتيس ودبرياج',
+                      fuel_exhaust: 'بنزين وشكمان',
+                      electrical: 'كهرباء وبطارية',
+                      engine: 'موتور',
+                      wipers_lighting: 'مساحات وإضاءة',
+                      body_wheels_fluids: 'زيوت وسوائل وهيكل',
+                    };
+                    const sysEn: Record<string, string> = {
+                      filters: 'Filters',
+                      brakes: 'Brakes',
+                      cooling_ac: 'Cooling & A/C',
+                      ignition: 'Ignition',
+                      suspension_steering: 'Suspension & Steering',
+                      drivetrain: 'Drivetrain',
+                      fuel_exhaust: 'Fuel & Exhaust',
+                      electrical: 'Electrical',
+                      engine: 'Engine',
+                      wipers_lighting: 'Wipers & Lighting',
+                      body_wheels_fluids: 'Fluids & Body',
+                    };
+                    const label = en ? (sysEn[sys] ?? sys.replaceAll('_', ' ')) : (sysAr[sys] ?? sys.replaceAll('_', ' '));
+                    return (
+                      <button
+                        key={sys}
+                        type="button"
+                        aria-pressed={familySystem === sys}
+                        onClick={() => setFamilySystem(familySystem === sys ? '' : sys)}
+                        className={`cb-pill rounded-full border px-3 py-1 text-xs font-bold ${familySystem === sys ? 'border-teal-900 bg-teal-900 text-white' : 'border-slate-200 bg-white text-slate-700'}`}
+                      >
+                        {label} ({displayFamilyParts.filter(p => p.system === sys).length})
+                      </button>
+                    );
+                  })}
                 </div>
               )}
               {scopedFamilyParts.map(part => (

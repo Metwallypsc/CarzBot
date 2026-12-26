@@ -99,7 +99,7 @@ const modelAliases:Record<string,string[]>={
  'cs55 plus':['cs 55 plus','سي اس 55 بلس','cs55 بلس'],'cs75 plus':['cs 75 plus','سي اس 75 بلس','cs75 بلس'],'cs35 plus':['cs 35 plus','سي اس 35 بلس','cs35 بلس'],'uni t':['يوني تي'],'uni v':['يوني في'],
  alsvin:['السفن','ألسفن'],eado:['ايدو','إيدو'],'eado plus':['ايدو بلس','إيدو بلس'],jolion:['جوليون'],h6:['اتش 6','هافال اتش 6'],h9:['اتش 9','هافال اتش 9'],x55:['اكس 55','بايك اكس 55'],x7:['اكس 7','بايك اكس 7'],'u5 plus':['يو 5 بلس','u5 بلس'],
  f3:['اف 3','f 3'],l3:['ال 3','l 3'],
- 'c elysee':['سي اليزيه','سي إليزيه','اليزيه','إليزيه','c-elysee','c elysee'],'c5 aircross':['سي 5 ايركروس','c5 aircross','سي 5 اير كروس'],c4:['سي 4'],c3:['سي 3'],grandland:['جراند لاند','جراندلاند'],crossland:['كروسلاند','كروس لاند'],mokka:['موكا'],corsa:['كورسا'],astra:['استرا','أسترا'],
+ 'c elysee':['سي اليزيه','سي إليزيه','سى اليزيه','سي اليزي','سي إليزي','سى اليزي','اليزيه','إليزيه','اليزي','إليزي','c-elysee','c elysee'],'c5 aircross':['سي 5 ايركروس','c5 aircross','سي 5 اير كروس'],c4:['سي 4'],c3:['سي 3'],grandland:['جراند لاند','جراندلاند'],crossland:['كروسلاند','كروس لاند'],mokka:['موكا'],corsa:['كورسا'],astra:['استرا','أسترا'],
  xpander:['اكسباندر','إكسباندر'],'eclipse cross':['اكليبس كروس','إكليبس كروس','اكليبس'],attrage:['اتراج','أتراج'],'outlander sport':['اوتلاندر سبورت'],
  dzire:['ديزاير','دزاير'],baleno:['بالينو'],ciaz:['سياز'],ertiga:['ارتيجا','إرتيجا'],fronx:['فرونكس'],'grand vitara':['جراند فيتارا'],jimny:['جيمني'],
  city:['سيتي'],'hr v':['اتش ار في','hrv'],'zr v':['زد ار في','zrv'],jazz:['جاز'],odyssey:['اوديسي'],
@@ -141,7 +141,7 @@ const modelAliases:Record<string,string[]>={
  xv:['اكس في','crosstrek','كروستريك'],impreza:['امبريزا','إمبريزا'],forester:['فورستر'],
  jetta:['جيتا'],passat:['باسات'],tiguan:['تيجوان'],polo:['بولو'],cruze:['كروز'],malibu:['ماليبو'],lancer:['لانسر'],swift:['سويفت'],
  dashing:['داشينج','داشينغ','داشينچ','dasheng','dashing'], 'arrizo 5':['اريزو 5','اريزو5','ارزو 5','arrizo 5','arrizo5'], 'arrizo 6 gt':['اريزو 6 gt','اريزو 6 جي تي','arrizo 6 gt'], 'x70 plus':['اكس 70 بلس','x70 بلس','اكس70 بلس','x 70 plus','x70 plus','x70plus'], 'x70 pro':['اكس 70 برو','x70 برو','اكس70 برو','x70 pro','x70pro'],x70:['اكس 70','اكس70','x 70','x70'], 'u70 pro plus':['u70pro plus','u70 pro plus','يو 70 برو بلس'], 'u70 pro':['u70pro','u70 pro','u70 برو','يو 70 برو'],u70:['u70','يو 70'], 'u75 plus':['u75 plus','u75plus','u75 بلس','يو 75 بلس'],u75:['u75','يو 75'],tx7:['tx7','tx 7','تي اكس 7','تي اكس7'],vx7:['vx7','في اكس 7'], 'octavia iii':['اوكتافيا a7','اوكتافيا ايه 7','octavia a7','octavia iii'], 'golf vii':['جولف 7','جولف vii','جولف','golf 7','golf vii','golf'], 'tiggo 7 plus':['تيجو 7 بلس','tiggo 7 plus'],'tiggo 7 pro':['تيجو 7 برو','tiggo 7 pro'],'tiggo 7':['تيجو 7','تيجو7','tiggo 7'], 'tiggo 8 plus':['تيجو 8 بلس','tiggo 8 plus'],'tiggo 8':['تيجو 8','تيجو8','tiggo 8'],c5:['c5','سي 5'], 'fiesta vi':['fiesta vi','fiesta mk vii','فيستا 6','فيستا vi']};
-export const norm=(s:string)=>normalizeArabic(s.normalize('NFKC')).replace(/[^\p{L}\p{N}]+/gu,' ').trim().replace(/\s+/g,' ');
+export const norm=(s:string)=>normalizeArabic(s.normalize('NFKC').replace(/[éèêë]/gi,'e').replace(/[áàâä]/gi,'a').replace(/[íìîï]/gi,'i').replace(/[óòôö]/gi,'o').replace(/[úùûü]/gi,'u').replace(/[ç]/gi,'c').replace(/[š]/gi,'s')).replace(/[^\p{L}\p{N}]+/gu,' ').trim().replace(/\s+/g,' ');
 const has=(s:string,p:string)=>` ${s} `.includes(` ${p} `);
 const best=(s:string,items:{key:string;phrase:string}[])=>items.filter(x=>has(s,x.phrase)).sort((a,b)=>b.phrase.length-a.phrase.length)[0];
 export type RegionalManual={model:string;codes:string[];source:string};
@@ -196,6 +196,10 @@ export function queryText(raw:string){
  .replace(/(^| )ال(?=بوجيهات|مساحات|طنابير|تيل|بواجي|تربو|تيربو|مساعدين|بطاحات|يايات|سوست|مقصات|موبينة|موبينه|بوبينة|بوبينه|كبالن|اسكاترا|اسكترا|بطارية|ثرموستات|ترموستات|كوعة|قواعد|تياش|حساسات|جوان|شنابر|صبابات)/gu,'$1')
  // Prevent "نيو أوبترا" (Chevrolet New Optra) from being hijacked by Chinese EV brand "NIO" ("نيو")
  .replace(/(^| )نيو\s+اوبترا(?= |$)/gu,'$1chevrolet new optra')
+ // Egypt street badge equivalence: Daewoo Lanos / Nubira / Aveo are catalogued under Chevrolet in Egypt
+ .replace(/(^| )(?:daewoo|دايو)\s+(lanos|لانوس|nubira|نوبيرا|aveo|افيو)(?= |$)/giu,'$1chevrolet $2')
+ // Normalize Arabic Citroën C-Elysée variants with or without final ه/ة (include brand so bare "سي اليزيه" resolves cleanly)
+ .replace(/(^| )سي\s+اليزي(?:ه|ة)?(?= |$)/gu,'$1citroen c elysee')
  // Separate attached Arabic conjunction "و" before common part words for multi-part queries (e.g., "فلتر زيت وفلتر هواء")
  .replace(/(^| )و(?=فلتر|تيل|بوجيهات|مساعدين|طنابير|موبين[ةه]|سير|مساحات|بطاري[ةه]|طرمب[ةه]|طلمب[ةه]|قرب[ةه]|كبالن|مقصات)/gu,'$1و ')
  // Normalize Egyptian Franco-Arabic part phrases & digit-chat words BEFORE exactNumber/isCode checks
@@ -272,7 +276,7 @@ export function parseIntent(raw:string,vehicles:VehicleName[],extraAliases?:Extr
  // The catalogued engine can disambiguate a make without inventing a generation.
  const mitsubishiLancer=lancerCY||lancerEgyptNickname||(/(?:^| )(?:lancer|لانسر)(?= |$)/u.test(original)&&
    vehicles.some(v=>v.brand==='Mitsubishi'&&norm(v.model)==='lancer'&&v.engines?.some(code=>code.length>=4&&has(original,norm(code)))));
- const elantraHD=/(?:^| )(?:elantra|النترا) hd(?= |$)/u.test(original);
+ const elantraHD=/(?:^| )(?:elantra|النترا) (?:hd|جمل|الجمل)(?= |$)/u.test(original);
  const elantraCN7=/(?:^| )(?:elantra|النترا) cn7(?= |$)/u.test(original);
  const octaviaA4=/(?:^| )(?:octavia|اوكتافيا) (?:a4|1u)(?= |$)/u.test(original);
  const octaviaA5=/(?:^| )(?:فانتازيا|fantasia)(?= |$)/u.test(original)||/(?:^| )(?:octavia|اوكتافيا) (?:a5|ii|1z)(?= |$)/u.test(original);
@@ -287,16 +291,20 @@ export function parseIntent(raw:string,vehicles:VehicleName[],extraAliases?:Extr
  const ceratoGenRaw=original.match(/(?:^| )(?:cerato|سيراتو) (ld|td|yd|k3|bd)(?= |$)/iu)?.[1]?.toLowerCase()??null;
  const ceratoGen=/(?:^| )(?:grand cerato|جراند سيراتو)(?= |$)/u.test(original)?'bd':ceratoGenRaw;
  const corollaGen=original.match(/(?:^| )(?:corolla|كورولا) (e120|e140|e150|e170|e180|e210)(?= |$)/iu)?.[1]?.toLowerCase()??null;
- const sunnyGen=original.match(/(?:^| )(?:sunny|صني) (n16|n17)(?= |$)/iu)?.[1]?.toLowerCase()??null;
+ const sunnyExplicitGen=original.match(/(?:^| )(?:sunny|صني) (n16|n17)(?= |$)/iu)?.[1]?.toLowerCase()??null;
+ const sunnyOldShape=!sunnyExplicitGen&&/(?:^| )(?:sunny|صني)(?: |$)/u.test(original)&&/(?:^| )(?:الشكل القديم|شكل قديم|القديمه|القديمة)(?= |$)/u.test(original);
+ const sunnyNewShape=!sunnyExplicitGen&&!sunnyOldShape&&/(?:^| )(?:sunny|صني)(?: |$)/u.test(original)&&/(?:^| )(?:الشكل الجديد|شكل جديد|الجديده|الجديدة)(?= |$)/u.test(original);
+ const sunnyGen=sunnyExplicitGen??(sunnyOldShape?'n16':sunnyNewShape?'n17':null);
  const sentraGen=original.match(/(?:^| )(?:sentra|سنترا) (b17|b18)(?= |$)/iu)?.[1]?.toLowerCase()??null;
- const strippedGen=lancerCY&&/(?:^| )cy(?= |$)/u.test(original)?'cy':elantraHD?'hd':original.match(/\b(?:e210|e18|e14|e15|md|ad|5n|ad1|ax1|bd)\b/i)?.[0]??null;
- const generation=lancerCY?'cy':lancerCS?'cs':lancerCK?'ck':octaviaA4?'a4':octaviaA5?'a5':octaviaA7?'a7':octaviaA8?'a8':elantraCN7?'cn7':accentRBMatch?'rb':accentHCMatch?'hc':accentMCMatch?'mc':accentLCMatch?'lc':sportageGen??tucsonGen??ceratoGen??corollaGen??sunnyGen??sentraGen??strippedGen;
+ const strippedGen=lancerCY&&/(?:^| )cy(?= |$)/u.test(original)?'cy':elantraHD&&/(?:^| )hd(?= |$)/u.test(original)?'hd':original.match(/\b(?:e210|e18|e14|e15|md|ad|5n|ad1|ax1|bd)\b/i)?.[0]??null;
+ const generation=lancerCY?'cy':lancerCS?'cs':lancerCK?'ck':elantraHD?'hd':octaviaA4?'a4':octaviaA5?'a5':octaviaA7?'a7':octaviaA8?'a8':elantraCN7?'cn7':accentRBMatch?'rb':accentHCMatch?'hc':accentMCMatch?'mc':accentLCMatch?'lc':sportageGen??tucsonGen??ceratoGen??corollaGen??sunnyGen??sentraGen??strippedGen;
  const genResidualTokens=[
+   elantraHD?'جمل':null,elantraHD?'الجمل':null,
    octaviaA4?'a4':null,octaviaA4?'1u':null,octaviaA5?'a5':null,octaviaA5?'ii':null,octaviaA5?'1z':null,
    octaviaA7?'a7':null,octaviaA7?'ايه 7':null,octaviaA7?'iii':null,octaviaA7?'5e':null,
    octaviaA8?'a8':null,octaviaA8?'iv':null,octaviaA8?'nx':null,
    elantraCN7?'cn7':null,accentRBMatch?.[1],accentHCMatch?.[1],accentMCMatch?.[1],accentLCMatch?.[1],
-   sportageGen,tucsonGen,ceratoGenRaw,corollaGen,sunnyGen,sentraGen,lancerCS?'cs':null,lancerCK?'ck':null,
+   sportageGen,tucsonGen,ceratoGenRaw,corollaGen,sunnyExplicitGen,sentraGen,lancerCS?'cs':null,lancerCK?'ck':null,
  ].filter((t):t is string=>!!t).map(norm);
  // Only strip standalone generation codes (cy/hd/e210/md/ad...) so phrase aliases like "octavia a7" or "اوكتافيا فانتازيا" remain intact for model matching.
  const text=strippedGen?original.split(' ').filter(word=>word!==strippedGen).join(' '):original;
@@ -357,9 +365,12 @@ export function parseIntent(raw:string,vehicles:VehicleName[],extraAliases?:Extr
  // Reject unrecognized residual terms rather than returning unrelated parts or a full vehicle list.
  let residual=` ${text} `;
  for(const p of [...positions.map(x=>x.phrase),sides[0]?.phrase,cat?.phrase,cat2?.phrase,brandMatch?.phrase,...matches.map(x=>x.phrase),...genResidualTokens,...years,engineCode?norm(engineCode):null].filter((p):p is string=>!!p).sort((a,b)=>b.length-a.length)){residual=residual.replace(` ${p} `,' ');}
- const filler=new Set('جوز فردة فرده فردتين ايريديوم إيريديوم بلاتينيوم كوري خليجي اوروبي أوروبي صيني ياباني الماني ألماني اصلي أصلي استيراد جديد جديدة جديده امامي خلفي يمين شمال بكام سعر اسعار تغيير اغير تبديل ابدل لسيارتي لعربيتي فيش فيشة طقم all replacements replace numbers compatible list كل جميع الغيار القطع البدائل غيارات هو هي فيه ده دي اية تانيه كده برضو from a an مناسب المناسب ينفعوا بيشتغل بتشتغل تشتغل بيمشي يمشي بيستخدم بتستخدم يستخدم موديلات تانيين برضه زيه زي نفسها عربيتي عاوزين اوي للسياره للموديل اجيب نوع انواع بتاعتي best my uses using used by another will work works are there any is listed number numbers part crossref قطع غيار قطعه قطع الغيار عربيه العربيه سياره السياره موديل الموديل سنه انتاج صنع رقم ممكن ينفع بتوع يركب للسياره للسيارة بتاعها ليه اللي عندكم عندك اشتري عايزه عاوزه محتاجه مشترك مشتركه مشتركين بديل بدايل بدائل البديل البدائل لها ليها بتاع بتاعه بتاعت بتاعتها ممكن اعرف عايز عاوز محتاج فين الاقي ابحث عن اريد ايه هل من فضلك لو سمحت معايا عندي ل لل في و او اوه مع ال parts spare for model year car vehicle related common shared alternative alternatives replacement please find i need want looking for engine code oem oe mpn original what which fits fit cars vehicles the as else go goes too same compatible with other interchangeable matches match cross reference is does can i use also share shares do between and to on بديله نفس بيركب تركب بتركب علي تاني تانيه كمان اي عربيات بتناسب يركبوا كده انهو ممكنه العربيات يناسب تنفع بين مشابهه متوافق متوافقه'.split(' ').map(norm));
+ const filler=new Set('الشكل شكل القديم قديم القديمه القديمة الجديد جديد الجديده الجديدة جوز فردة فرده فردتين ايريديوم إيريديوم بلاتينيوم كوري خليجي اوروبي أوروبي صيني ياباني الماني ألماني اصلي أصلي استيراد جديد جديدة جديده امامي خلفي يمين شمال بكام سعر اسعار تغيير اغير تبديل ابدل لسيارتي لعربيتي فيش فيشة طقم all replacements replace numbers compatible list كل جميع الغيار القطع البدائل غيارات هو هي فيه ده دي اية تانيه كده برضو from a an مناسب المناسب ينفعوا بيشتغل بتشتغل تشتغل بيمشي يمشي بيستخدم بتستخدم يستخدم موديلات تانيين برضه زيه زي نفسها عربيتي عاوزين اوي للسياره للموديل اجيب نوع انواع بتاعتي best my uses using used by another will work works are there any is listed number numbers part crossref قطع غيار قطعه قطع الغيار عربيه العربيه سياره السياره موديل الموديل سنه انتاج صنع رقم ممكن ينفع بتوع يركب للسياره للسيارة بتاعها ليه اللي عندكم عندك اشتري عايزه عاوزه محتاجه مشترك مشتركه مشتركين بديل بدايل بدائل البديل البدائل لها ليها بتاع بتاعه بتاعت بتاعتها ممكن اعرف عايز عاوز محتاج فين الاقي ابحث عن اريد ايه هل من فضلك لو سمحت معايا عندي ل لل في و او اوه مع ال parts spare for model year car vehicle related common shared alternative alternatives replacement please find i need want looking for engine code oem oe mpn original what which fits fit cars vehicles the as else go goes too same compatible with other interchangeable matches match cross reference is does can i use also share shares do between and to on بديله نفس بيركب تركب بتركب علي تاني تانيه كمان اي عربيات بتناسب يركبوا كده انهو ممكنه العربيات يناسب تنفع بين مشابهه متوافق متوافقه'.split(' ').map(norm));
  if(cat?.key.endsWith('_filter')||cat?.key==='engine_assembly'){
    for(const word of ['size','dimensions','dimension','measurements','specs','length','height','width','exact','مقاس','مقاسات','ابعاد','طول','عرض','ارتفاع','كام','كود','ما','احسن','افضل','البديل','بديله','بديلها','فلترها','اسم','اسماء','اديني'])filler.add(norm(word));
+ }
+ if(cat&&['ev_dc_adapter','ev_ac_cable','ev_home_charger','hv_battery_filter'].includes(cat.key)){
+   for(const word of ['ccs','ccs2','gb','gbt','t','type','type2','type1','chademo','nacs','ac','dc','v2l','kw','2','1','to','adapter','cable','charger','سريع','بطيء','منزلي','كهرباء','شحن','تحويلة','تحويله','ادابتور','كابل'])filler.add(norm(word));
  }
  if(cat?.key==='tyre'||cat?.key==='key_battery'||cat?.key==='gearbox'){
    for(const word of ['size','type','ما','هو','هي','مقاس','مقاسات','مقاسه','كام','نوع','نوعها','نوعه','كود'])filler.add(norm(word));
@@ -367,7 +378,9 @@ export function parseIntent(raw:string,vehicles:VehicleName[],extraAliases?:Extr
  const remaining=residual.trim().split(/\s+/).filter(w=>w&&!filler.has(w));
  const hasUnknownTerms=remaining.length>0;
  const chooseFilter=sides.length===0&&!cat&&remaining.length===1&&['filter','فلتر'].includes(remaining[0])&&!ambiguous&&!unclearG2&&!genericGolf&&years.length<=1;
- const isCode=remaining.length>0&&remaining.every(w=>/^[a-z0-9./-]+$/i.test(w))&&remaining.some(w=>/\d/.test(w));
+ // Do not treat a misspelled alphabetic model + 4-digit year (e.g. "Corollla 2016") as an OEM part number; let fuzzy recovery fix it.
+ const looksLikeModelWithYear=remaining.length>=2&&remaining.some(w=>/^(?:199\d|20[0-3]\d)$/.test(w))&&remaining.every(w=>/^(?:199\d|20[0-3]\d)$/.test(w)||/^[a-z]{4,}$/i.test(w));
+ const isCode=!looksLikeModelWithYear&&remaining.length>0&&remaining.every(w=>/^[a-z0-9./-]+$/i.test(w))&&remaining.some(w=>/\d/.test(w));
  const exactNumber=isCode&&!unclearG2?remaining.join('').replace(/[^a-z0-9]/gi,'').toUpperCase():null;
  const extra=isCode?[]:remaining;
  const mode=exactNumber?'identifier':cat?'part':model&&!extra.length?'vehicle':'unknown';

@@ -55,9 +55,16 @@ export async function GET(){
       if (!v2) return null;
       try {
         const rows = await v2`SELECT
-          (SELECT count(*)::int FROM carzbot_v2.egypt_vehicles) AS vehicles,
-          (SELECT count(*)::int FROM carzbot_v2.part_groups) AS part_groups,
-          (SELECT count(*)::int FROM carzbot_v2.vehicle_fitments) AS fitments,
+          (SELECT count(*)::int FROM carzbot_v2.egypt_vehicles v
+             JOIN carzbot_v2.families f ON f.slug = v.family_slug
+             WHERE v.active = TRUE AND f.active = TRUE) AS vehicles,
+          (SELECT count(*)::int FROM carzbot_v2.part_groups pg
+             JOIN carzbot_v2.families f ON f.slug = pg.family_slug
+             WHERE pg.active = TRUE AND f.active = TRUE) AS part_groups,
+          (SELECT count(*)::int FROM carzbot_v2.vehicle_fitments vf
+             JOIN carzbot_v2.part_groups pg ON pg.id = vf.part_group_id
+             JOIN carzbot_v2.families f ON f.slug = pg.family_slug
+             WHERE pg.active = TRUE AND f.active = TRUE AND vf.is_egypt_market = TRUE) AS fitments,
           (SELECT count(*)::int FROM carzbot_v2.llm_extractions WHERE status='pending') AS pending_extractions`;
         return rows[0] ?? null;
       } catch {

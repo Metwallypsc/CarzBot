@@ -307,7 +307,7 @@ export function EvHub({ catalog }: { catalog: EvCatalogData }) {
             {filteredModels.map(m => (
               <option key={m.slug} value={m.slug}>
                 {en
-                  ? `${formatEvModelEn(m.make, m.model)} (${m.powertrain})`
+                  ? `${formatEvModelEn(m.make, m.model)} (${m.powertrain === 'BEV_PHEV' ? 'EV / PHEV' : m.powertrain})`
                   : `${m.nameAr} — ${formatEvModelEn(m.make, m.model)}`}
               </option>
             ))}
@@ -329,7 +329,7 @@ export function EvHub({ catalog }: { catalog: EvCatalogData }) {
                 </h2>
                 {!en && (
                   <p className="text-xs font-semibold text-slate-500" dir="ltr">
-                    {activeModel.make} {activeModel.model} · {activeModel.years}
+                    {formatEvModelEn(activeModel.make, activeModel.model)} · {activeModel.years}
                   </p>
                 )}
               </div>

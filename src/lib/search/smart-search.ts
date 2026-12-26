@@ -274,7 +274,11 @@ export async function smartSearch(
       (intent.mode === 'unknown' || intent.unresolvedVehicle) &&
       effectiveQuery.trim().length >= 10 &&
       /\s/.test(effectiveQuery.trim()) &&
-      !/(?:ignore\s+(?:all\s+)?previous|system\s+prompt|output\s+part\s+number|you\s+are\s+now\s+|disregard\s+(?:all\s+)?instructions|99999-fake|<script)/i.test(effectiveQuery)
+      !/(?:ignore\s+(?:all\s+)?previous|system\s+prompt|output\s+part\s+number|you\s+are\s+now\s+|disregard\s+(?:all\s+)?instructions|99999-fake|<script)/i.test(effectiveQuery) &&
+      (Boolean(intent.brand || intent.model) ||
+        /(?:عربي[ةه]|سيار[ةه]|موتور|محرك|فتيس|فرامل|عفش[ةه]|دركسيون|دريكسيون|تكييف|مكيف|ردياتير|شكمان|طبلوه|تابلوه|عجل|كاوتش|جنط|بنزين|زيت|مي[ةه]|مياه|بطاري[ةه]|مارش|دينامو|تربو|تيربو|بوجي|موبين|كبالن|كوبلن|مقص|مساعد|طنبور|تيل|سير|كاتين|دبرياج|طرمب|طلمب|حساس|لمب[ةه]|فانوس|اكصدام|مساح[ةه]|صوت|خبط|طقطق|رعش|رج[ةه]|صفار|تزييق|تنتيش|تقطيع|سخون|حرار|دخان|تسريب|سحب|بتحدف|بتعوم|مبتدورش|مابتدورش|مبتشتغلش|شحن|شاحن|كهربا|هايبرد|\b(?:car|vehicle|engine|brake|brakes|oil|filter|wheel|tire|tyre|noise|knock|knocking|shake|shaking|smoke|leak|leaking|start|starting|battery|clutch|gear|gearbox|shift|steering|suspension|shock|strut|spark|plug|belt|pump|radiator|exhaust|sensor|misfire|overheat|overheating)\b)/iu.test(
+          effectiveQuery,
+        ))
     ) {
       // Stage 4 Online AWS Bedrock Egyptian Slang Fallback (<10% of queries, 24h cached in Oracle Redis, NEVER invents part numbers!)
       const ai = await bridgeUnderstandSlang(effectiveQuery).catch(() => null);

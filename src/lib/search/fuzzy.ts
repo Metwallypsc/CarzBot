@@ -332,10 +332,13 @@ export function damerauDistance(a: string, b: string, maxDist = 2): number {
   return dp[la][lb];
 }
 
-// Collapse accidental repeated characters (e.g. "Dashingg" -> "dashing", "فلترر" -> "فلتر", "تويوتاا" -> "تويوتا").
+// Collapse accidental repeated characters (e.g. "Corollla" -> "corolla", "Dashingg" -> "dashing", "فلترر" -> "فلتر", "تويوتاا" -> "تويوتا").
 export function collapseRepeats(token: string, lexicon: ReadonlySet<string>): string | null {
   if (token.length < 4 || /\d/.test(token)) return null;
-  // 1. Collapse 3+ consecutive identical letters -> 1 or 2
+  // 1a. Collapse 3+ consecutive identical letters -> double letter first (preserves true doubles like "corollla" -> "corolla", "nissaan" -> "nissan")
+  const squashedTo2 = token.replace(/(.)\1{2,}/gu, '$1$1');
+  if (squashedTo2 !== token && lexicon.has(squashedTo2)) return squashedTo2;
+  // 1b. Collapse 3+ consecutive identical letters -> single letter
   const squashed3 = token.replace(/(.)\1{2,}/gu, '$1');
   if (squashed3 !== token && lexicon.has(squashed3)) return squashed3;
   // 2. Strip accidental trailing duplicate letter (e.g. dashingg, proo, فلترر, تويوتاا)

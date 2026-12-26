@@ -307,11 +307,15 @@ export function searchEvGuide(rawQuery: string, intent: Intent): EvSearchMatch[]
       if (primary.acMaxKw) specs.push({ labelAr: 'شحن AC', labelEn: 'AC Max', value: `${primary.acMaxKw} kW` });
       if (primary.dcMaxKw) specs.push({ labelAr: 'شحن سريع DC', labelEn: 'DC Fast', value: `${primary.dcMaxKw} kW` });
 
+      const ptLabel = primary.powertrain === 'BEV_PHEV' ? 'EV / PHEV' : primary.powertrain;
+      const enDisplay = primary.model.toLowerCase().startsWith(primary.make.toLowerCase())
+        ? primary.model
+        : `${primary.make} ${primary.model}`;
       out.push({
         id: `ev-vehicle:${primary.slug}`,
         kind: 'vehicle_ev_guide',
-        titleAr: `${primary.nameAr} (${primary.powertrain})`,
-        titleEn: `${primary.make} ${primary.model} (${primary.powertrain})`,
+        titleAr: `${primary.nameAr} (${ptLabel})`,
+        titleEn: `${enDisplay} (${ptLabel})`,
         subtitleAr: primary.egyptNoteAr,
         subtitleEn: primary.egyptNoteEn,
         standard: primary.ports.length ? primary.ports.join(' · ').toUpperCase() : null,
@@ -346,7 +350,7 @@ export function searchEvGuide(rawQuery: string, intent: Intent): EvSearchMatch[]
     const hay = norm(`${item.nameAr} ${item.nameEn} ${item.standard} ${item.plainExplanationAr}`);
     if (
       (qNorm.includes('ccs') && hay.includes('ccs')) ||
-      (qNorm.includes('gbt') && hay.includes('gbt')) ||
+      ((qNorm.includes('gbt') || qNorm.includes('gb t')) && (hay.includes('gbt') || hay.includes('gb t'))) ||
       (qNorm.includes('type 2') && hay.includes('type 2')) ||
       (qNorm.includes('type 1') && hay.includes('type 1')) ||
       (qNorm.includes('chademo') && hay.includes('chademo')) ||

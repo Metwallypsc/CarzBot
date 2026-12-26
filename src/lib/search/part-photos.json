@@ -79,6 +79,16 @@
     "label": "Clutch Kit (Pressure Plate, Disc & Bearing)",
     "kind": "studio_illustration"
   },
+  "condenser": {
+    "src": "/parts/cat-condenser.svg",
+    "author": "CarzBot Studio",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "/parts/cat-condenser.svg",
+    "sha1": "phase4d-condenser-svg-v1",
+    "label": "A/C Condenser & Radiator Core",
+    "kind": "studio_illustration"
+  },
   "control_arm": {
     "src": "/parts/studio-control-arm.jpg",
     "author": "CarzBot Studio",

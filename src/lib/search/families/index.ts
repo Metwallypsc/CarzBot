@@ -455,19 +455,25 @@ function matchingModelSlugs(
   let candidates = fam.models.filter(m => modelMatchesRecord(m, fam.family.brand, side.brand, intentModelNorm));
   if (!candidates.length) return [];
 
-  // Prefer exact model match over "Plus / Pro / Max / Cross / Hybrid" variants when an exact sibling exists
-  // (e.g. searching "Jetour X70" shouldn't pull in "X70 Plus", searching "Toyota Corolla" shouldn't pull in "Corolla Cross" unless asked)
-  const exactStripped = candidates.filter(m => {
-    const stripped = norm(
-      m.name
-        .replace(/^(?:Volkswagen|VW|Skoda|SEAT|Audi|CUPRA|Hyundai|Kia|Genesis|Chery|Speranza|Jetour|OMODA|EXEED|Geely|Toyota|Lexus|Nissan|Renault|MG|Peugeot|Citroën|Citroen|Opel|BYD|Changan|Haval|BAIC|Mitsubishi|Suzuki|Honda|Acura|Chevrolet|Daewoo|Fiat|Alfa\s+Romeo)\s+/i, '')
-        .replace(/\s*\([^)]*\)\s*/g, ' '),
-    );
-    return stripped === intentModelNorm || norm(m.slug) === intentModelNorm || norm(m.slug) === norm(`${side.brand ?? ''} ${intentModelNorm}`);
-  });
-  if (exactStripped.length && !side.generation) {
-    candidates = exactStripped;
-  } else if (intentModelNorm === 'corolla') {
+  // Prefer non-trim-tier models over distinct "Plus / Pro / Max / Cross / Hybrid / EV" variants when not asked
+  // (e.g. "Jetour X70" shouldn't pull in "X70 Plus", "Toyota Corolla" shouldn't pull in "Corolla Cross"),
+  // while ALWAYS preserving generational siblings of the same base model line (e.g. Kia Cerato TD + Cerato K3 YD + Grand Cerato BD,
+  // Mitsubishi Lancer CS Puma + Lancer EX Shark) so newer model years are NEVER falsely rejected by `isOutsideMasterFamilyProductionYear`!
+  const TRIM_MODIFIER_RE = /\b(?:plus|pro|max|cross|hybrid|ev|phev|hev|sportback|allspace|aircross|coupe|cabriolet|gt)\b/i;
+  const intentHasTrimMod = TRIM_MODIFIER_RE.test(intentModelNorm);
+  if (!intentHasTrimMod && !side.generation) {
+    const nonTrimCandidates = candidates.filter(m => {
+      const stripped = norm(
+        m.name
+          .replace(/^(?:Volkswagen|VW|Skoda|SEAT|Audi|CUPRA|Hyundai|Kia|Genesis|Chery|Speranza|Jetour|OMODA|EXEED|Geely|Toyota|Lexus|Nissan|Renault|MG|Peugeot|Citroën|Citroen|Opel|BYD|Changan|Haval|BAIC|Mitsubishi|Suzuki|Honda|Acura|Chevrolet|Daewoo|Fiat|Alfa\s+Romeo)\s+/i, '')
+          .replace(/\s*\([^)]*\)\s*/g, ' '),
+      );
+      return !TRIM_MODIFIER_RE.test(stripped) && !m.slug.includes('corolla-cross');
+    });
+    if (nonTrimCandidates.length) candidates = nonTrimCandidates;
+  }
+
+  if (intentModelNorm === 'corolla') {
     candidates = candidates.filter(m => !m.slug.includes('corolla-cross'));
   } else if (intentModelNorm === 'tiggo 7') {
     const nonPro = candidates.filter(m => m.slug === 'chery-tiggo-7');

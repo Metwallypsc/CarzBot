@@ -320,24 +320,33 @@ export function VinDecoder({
                         {en ? 'ISO 3779 WMI Decode' : 'فك قياسي ISO 3779'}
                       </span>
                     )}
-                    {result.checkDigitValid !== null && (
-                      <span
-                        className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold ${
-                          result.checkDigitValid
-                            ? 'bg-teal-50 text-teal-900 ring-1 ring-teal-200'
-                            : 'bg-amber-50 text-amber-900 ring-1 ring-amber-200'
-                        }`}
-                      >
-                        <CheckCircle2 size={13} aria-hidden />
-                        {result.checkDigitValid
-                          ? en
-                            ? 'Check Digit Verified'
-                            : 'رقم التحقق صحيح'
-                          : en
-                            ? 'Non-NA Format (GCC/EU/CN)'
-                            : 'صيغة غير أمريكية (خليجي/أوروبي/صيني)'}
-                      </span>
-                    )}
+                    {result.checkDigitValid !== null && (() => {
+                      const isNorthAmericanWmi = /^[123457]/.test(result.vin);
+                      return (
+                        <span
+                          className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold ${
+                            result.checkDigitValid
+                              ? 'bg-teal-50 text-teal-900 ring-1 ring-teal-200'
+                              : isNorthAmericanWmi
+                                ? 'bg-amber-50 text-amber-900 ring-1 ring-amber-200'
+                                : 'bg-slate-100 text-slate-700 ring-1 ring-slate-200'
+                          }`}
+                        >
+                          <CheckCircle2 size={13} aria-hidden />
+                          {result.checkDigitValid
+                            ? en
+                              ? 'Check Digit Verified'
+                              : 'رقم التحقق صحيح'
+                            : isNorthAmericanWmi
+                              ? en
+                                ? 'Check Digit Mismatch (Verify VIN)'
+                                : 'رقم التحقق غير مطابق — راجع خانات الشاسيه'
+                              : en
+                                ? 'Non-NA Format (GCC/EU/CN)'
+                                : 'صيغة غير أمريكية (خليجي/أوروبي/صيني)'}
+                        </span>
+                      );
+                    })()}
                   </div>
                 </div>
 

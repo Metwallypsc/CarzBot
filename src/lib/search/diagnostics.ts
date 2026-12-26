@@ -794,6 +794,50 @@ const DIAGNOSTIC_RULES: readonly {
   },
   {
     patterns: [
+      /(?:تسريب\s*زيت|رشح\s*زيت|بتنقص\s*زيت|نقص\s*زيت|بتاكل\s*زيت|دخان\s*(?:ازرق|أزرق|ابيض|أبيض|اسود|أسود)|دخن[ةه])/iu,
+      /\b(?:oil\s*leak|leaking\s*oil|burning\s*oil|blue\s*smoke|white\s*smoke|exhaust\s*smoke)\b/i,
+    ],
+    advice: {
+      id: 'oil_leak_smoke',
+      symptomAr: 'تسريب زيت أو دخان من الشكمان',
+      symptomEn: 'Oil leak or exhaust smoke',
+      summaryAr: 'أشهر أسباب تسريب الزيت أو خروج دخان أزرق/أبيض:',
+      summaryEn: 'Most common causes of oil leaks or blue/white exhaust smoke:',
+      causes: [
+        {
+          titleAr: 'جوان وش سلندر / جوان غطاء التاكيهات',
+          titleEn: 'Head gasket / valve cover gasket',
+          whyAr: 'السبب الأشهر لرشح الزيت حول الموتور أو خلط الزيت بالمياه.',
+          whyEn: 'Common source of external engine oil leaks or internal coolant/oil mixing.',
+          category: 'head_gasket',
+          searchAr: 'جوان وش سلندر',
+          searchEn: 'head gasket',
+        },
+        {
+          titleAr: 'طقم شنابر / أولسيه صبابات',
+          titleEn: 'Piston rings / valve stem seals',
+          whyAr: 'خروج دخان أزرق مع الدوارة أو السحب يعني حرق زيت داخل الغرف.',
+          whyEn: 'Blue smoke on startup or acceleration points to oil entering combustion chambers.',
+          category: 'piston_ring',
+          searchAr: 'شنابر',
+          searchEn: 'piston rings',
+        },
+        {
+          titleAr: 'وردة وجوان طبة الزيت / فلتر الزيت',
+          titleEn: 'Oil drain plug seal & oil filter',
+          whyAr: 'أول حاجة تتفحص لو فيه تنقيط زيت واضح تحت الكارتيرة بعد تغيير الزيت.',
+          whyEn: 'First easy check if oil drips from underneath right after an oil change.',
+          category: 'oil_filter',
+          searchAr: 'فلتر زيت',
+          searchEn: 'oil filter',
+        },
+      ],
+      tipAr: 'راجع مقاس الزيت يومياً ومتسوقش العربية لو لمبة ضغط الزيت الحمراء نورت.',
+      tipEn: 'Check engine oil level immediately and stop driving if the red oil-pressure warning lights up.',
+    },
+  },
+  {
+    patterns: [
       /(?:المساحات|مساحات).*(?:بتخطط|مبتمسحش|مش\s*بتمسح|ناشف[ةه]|بتزيق)/iu,
       /\b(?:streaking\s*wipers?|bad\s*wipers?|wiper\s*noise)\b/i,
     ],

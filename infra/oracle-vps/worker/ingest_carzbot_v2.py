@@ -329,11 +329,13 @@ NON_EGYPT_KYB_RE = re.compile(
     re.I,
 )
 
-# Phase 4: Egypt's passenger-car fleet is 99%+ petrol/hybrid/EV. Filter European passenger-car diesel trims
-# (TDI / CRDi / HDi / BlueHDi / dCi / CDTi / Multijet / JTD / DI-D / D-4D) out of MANN/DENSO Bronze catalogs
-# while preserving Egypt commercial diesel pickups & vans (Hilux, HiAce, Doblo, Fiorino, L200, etc.).
+# Phase 4 + 4D: Egypt's passenger-car fleet is 99%+ petrol/hybrid/EV. Filter European passenger-car diesel trims
+# AND raw European diesel engine codes (1ND-TV, D4FB, K9K, DV6, DW10, BKD, CAYC, CLHA, N16A1, etc.)
+# out of Bronze catalogs while preserving Egypt commercial diesel pickups & vans.
 NON_EGYPT_PASSENGER_DIESEL_RE = re.compile(
-    r"\b(?:tdi|crdi|hdi|bluehdi|buehdi|dci|cdti|multijet|jtd|jtdm|tdci|sdi|dti|d-?4d|di-d|i-ctdi|i-dtec|ddis|diesel)\b",
+    r"\b(?:tdi|crdi|hdi|bluehdi|buehdi|dci|cdti|multijet|jtd|jtdm|tdci|sdi|dti|d-?4d|di-d|i-ctdi|i-dtec|ddis|diesel|"
+    r"1nd-?tv|1ad-?ftv|2ad-?ftv|1cd-?ftv|d4fb|d4fd|d4ea|d4fa|d4hb|k9k|m9r|r9m|dv6|dw10|"
+    r"bkd|bxe|bls|cayc|cffb|clha|crlb|ddya|199a[23]|188a[89]|4n13|4n14|n16a1|n22a|n22b)\b",
     re.I,
 )
 COMMERCIAL_DIESEL_KEEP_RE = re.compile(
