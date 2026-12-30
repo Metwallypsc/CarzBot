@@ -1611,8 +1611,8 @@ def run_quality_gate() -> dict[str, Any]:
                        WHERE pn.part_group_id = pg.id AND pn.mpn_norm IN ('W81180','W6103','W6107','2630035504','2630035505','MD360935')
                      )
                      AND (
-                       (vf.brand_en ILIKE 'hyundai' AND vf.model_en ~* 'tucson' AND (vf.model_en ~* 'nx4' OR COALESCE(vf.year_to, 9999) >= 2022))
-                       OR (vf.brand_en ILIKE 'kia' AND vf.model_en ~* 'sportage' AND (vf.model_en ~* 'nq5' OR COALESCE(vf.year_to, 9999) >= 2022))
+                       (vf.brand_en ~* 'hyundai' AND vf.model_en ~* 'tucson' AND (vf.model_en ~* 'nx4' OR COALESCE(vf.year_to, 9999) >= 2022))
+                       OR (vf.brand_en ~* 'kia' AND vf.model_en ~* 'sportage' AND (vf.model_en ~* 'nq5' OR COALESCE(vf.year_to, 9999) >= 2022))
                      )
                    )
                    OR (
@@ -1620,7 +1620,7 @@ def run_quality_gate() -> dict[str, Any]:
                        SELECT 1 FROM carzbot_v2.part_numbers pn
                        WHERE pn.part_group_id = pg.id AND pn.mpn_norm = 'W6103'
                      )
-                     AND lower(vf.brand_en) IN ('hyundai', 'kia')
+                     AND vf.brand_en ~* '(hyundai|kia)'
                    )
                  )) AS oil_filter_housing_hazard,
 
@@ -1630,14 +1630,14 @@ def run_quality_gate() -> dict[str, Any]:
                  WHERE pg.active = TRUE
                    AND (vf.year_to IS NULL OR vf.year_to >= 2021 OR vf.years_label ~* 'present|\\+')
                    AND (
-                     (vf.brand_en ILIKE 'kia' AND vf.model_en ~* 'sportage.*\\m(sl|iii)\\M')
-                     OR (vf.brand_en ILIKE 'hyundai' AND vf.model_en ~* '(tucson.*\\m(lm|tl)\\M|\\mix35\\M)')
-                     OR (vf.brand_en ILIKE 'skoda' AND vf.model_en ~* 'octavia.*\\m(a5|ii|1z|a7|iii|5e)\\M')
-                     OR (vf.brand_en ILIKE 'toyota' AND vf.model_en ~* 'corolla.*\\m(e120|e140|e150|e170|e180)\\M')
-                     OR (vf.brand_en ILIKE 'nissan' AND vf.model_en ~* 'sunny.*\\m(n16|b15)\\M')
-                     OR (vf.brand_en ILIKE 'hyundai' AND vf.model_en ~* 'elantra.*\\m(md|ud|v)\\M')
-                     OR (vf.brand_en ILIKE 'kia' AND vf.model_en ~* 'cerato.*\\m(td|yd|k3|ii|iii)\\M')
-                     OR (vf.brand_en ILIKE 'mitsubishi' AND vf.model_en ~* 'lancer.*\\m(cs|cy|vii|viii|shark|puma|booma)\\M')
+                     (vf.brand_en ~* 'kia' AND vf.model_en ~* 'sportage.*\\m(sl|iii)\\M')
+                     OR (vf.brand_en ~* 'hyundai' AND vf.model_en ~* '(tucson.*\\m(lm|tl)\\M|\\mix35\\M)')
+                     OR (vf.brand_en ~* 'skoda' AND vf.model_en ~* 'octavia.*\\m(a5|ii|1z|a7|iii|5e)\\M')
+                     OR (vf.brand_en ~* 'toyota' AND vf.model_en ~* 'corolla.*\\m(e120|e140|e150|e170|e180)\\M')
+                     OR (vf.brand_en ~* 'nissan' AND vf.model_en ~* 'sunny.*\\m(n16|b15)\\M')
+                     OR (vf.brand_en ~* 'hyundai' AND vf.model_en ~* 'elantra.*\\m(md|ud|v)\\M')
+                     OR (vf.brand_en ~* 'kia' AND vf.model_en ~* 'cerato.*\\m(td|yd|k3|ii|iii)\\M')
+                     OR (vf.brand_en ~* 'mitsubishi' AND vf.model_en ~* 'lancer.*\\m(cs|cy|vii|viii|shark|puma|booma)\\M')
                    )) AS generation_bleed_fits,
 
               -- 7. Active VGV Russian/Cyrillic/GLONASS rows OR safety_sensitive=TRUE on non-safety stickers/bolts/clips

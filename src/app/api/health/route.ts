@@ -11,7 +11,7 @@ async function oracleBridgeHealth(): Promise<boolean> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 1500);
   try {
-    const res = await fetch(`${baseUrl}/internal/health`, { signal: controller.signal, cache: "no-store" });
+    const res = await fetch(`${baseUrl}/health`, { signal: controller.signal, cache: "no-store" });
     return res.ok;
   } catch {
     return false;

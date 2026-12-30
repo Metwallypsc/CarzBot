@@ -16,7 +16,7 @@ export type ArabicNounForms = {
 export function arCount(n: number, forms: ArabicNounForms): string {
   const abs = Math.abs(Math.trunc(n));
   if (abs === 1) return `1 ${forms.one}`;
-  if (abs === 2) return `2 ${forms.two}`;
+  if (abs === 2) return forms.two;
   const mod100 = abs % 100;
   if (mod100 >= 3 && mod100 <= 10) return `${n} ${forms.few}`;
   return `${n} ${forms.many}`;

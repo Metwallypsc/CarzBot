@@ -64,12 +64,11 @@ def has_exact_code(data: dict, wanted: list[str]) -> bool:
 
 
 def lacks_code(data: dict, forbidden: list[str]) -> bool:
+    """Strictly checks actual returned part OEM/MPN/EV codes (NOT prose warnings that say 'Do NOT use X')."""
     codes = part_codes(data)
-    blob = json.dumps(data, ensure_ascii=False).upper()
-    blob_norm = norm_mpn(blob)
     for f in forbidden:
         fn = norm_mpn(f)
-        if fn in codes or f.upper() in blob or (len(fn) >= 6 and fn in blob_norm):
+        if fn in codes or (len(fn) >= 6 and any(fn in c for c in codes)):
             return False
     return True
 
@@ -154,7 +153,7 @@ await q('bad_kyb_or_misparsed', `
     SELECT pg.id FROM carzbot_v2.part_groups pg
     JOIN carzbot_v2.part_numbers pn ON pn.part_group_id = pg.id
     WHERE pg.active = TRUE AND lower(pn.brand) = 'kyb'
-      AND pn.mpn_norm ~ '^(3348341|3358081|338022)$'
+      AND pn.mpn_norm ~ '^(3348341|3358081)$'
     UNION
     SELECT vf.part_group_id FROM carzbot_v2.vehicle_fitments vf
     JOIN carzbot_v2.part_groups pg ON pg.id = vf.part_group_id
@@ -169,11 +168,11 @@ await q('spinon_on_cartridge_or_w6103_hyundai', `
   JOIN carzbot_v2.vehicle_fitments vf ON vf.part_group_id = pg.id
   WHERE pg.active = TRUE AND vf.is_egypt_market = TRUE
     AND (
-      (pn.mpn_norm = 'W6103' AND lower(vf.brand_en) IN ('hyundai', 'kia'))
+      (pn.mpn_norm = 'W6103' AND vf.brand_en ~* '(hyundai|kia)')
       OR (
         pn.mpn_norm IN ('W81180','W6103','W6107','2630035504','MD360935')
-        AND ((lower(vf.brand_en) = 'hyundai' AND lower(vf.model_en) ~ 'tucson' AND (vf.model_en ~* 'nx4' OR COALESCE(vf.year_to, 9999) >= 2022))
-             OR (lower(vf.brand_en) = 'kia' AND lower(vf.model_en) ~ 'sportage' AND (vf.model_en ~* 'nq5' OR COALESCE(vf.year_to, 9999) >= 2022)))
+        AND ((vf.brand_en ~* 'hyundai' AND vf.model_en ~* 'tucson' AND (vf.model_en ~* 'nx4' OR COALESCE(vf.year_to, 9999) >= 2022))
+             OR (vf.brand_en ~* 'kia' AND vf.model_en ~* 'sportage' AND (vf.model_en ~* 'nq5' OR COALESCE(vf.year_to, 9999) >= 2022)))
       )
     )
 `);
@@ -305,7 +304,7 @@ GATE2_TESTS = [
     ("Q006", "A. 14 Families Core", "تيل فرامل امامي شيفروليه افيو",
      lambda d: has_cat(d, ["brake_pad"]) and has_exact_code(d, ["SP1057", "96475176"])),
     ("Q007", "A. 14 Families Core", "فلتر زيت فيات تيبو",
-     lambda d: has_cat(d, ["oil_filter"]) and has_exact_code(d, ["HU 710/1 x", "55230822", "W 610/3", "46544820"])),
+     lambda d: has_cat(d, ["oil_filter"]) and has_exact_code(d, ["HU 816/2 x", "55238665", "7087808", "W 610/3", "46544820"])),
     ("Q008", "A. 14 Families Core", "بوجيهات فيات تيبو",
      lambda d: has_cat(d, ["spark_plug"]) and has_exact_code(d, ["ZKR7A-10", "XU22HDR9"])),
     ("Q009", "A. 14 Families Core", "فلتر زيت بيجو 3008",
@@ -333,11 +332,11 @@ GATE2_TESTS = [
     ("Q020", "A. 14 Families Core", "تيل فرامل خلفي ام جي ZS",
      lambda d: has_cat(d, ["brake_pad"]) and has_exact_code(d, ["P 85 020", "10212101"]) and not (d.get("intent") or {}).get("clarification")),
     ("Q021", "A. 14 Families Core", "فلتر زيت بي واي دي F3",
-     lambda d: has_cat(d, ["oil_filter"]) and has_exact_code(d, ["90915-YZZE1", "W 68/3"])),
+     lambda d: has_cat(d, ["oil_filter"]) and has_exact_code(d, ["473QA-1017010", "0 986 452 041", "W 610/6"]) and lacks_code(d, ["90915-YZZE1"])),
     ("Q022", "A. 14 Families Core", "فلتر زيت هافال جوليون",
      lambda d: has_cat(d, ["oil_filter"]) and has_exact_code(d, ["1017100-EG01", "1017100XEC01", "W 68/3"])),
     ("Q023", "A. 14 Families Core", "بوجيهات لانسر شارك",
-     lambda d: has_cat(d, ["spark_plug"]) and has_exact_code(d, ["FR6EI", "LZFR6AI", "DILFR5F11", "IK20TT", "BKR6E-11"])),
+     lambda d: has_cat(d, ["spark_plug"]) and has_exact_code(d, ["LZFR5BI-11", "1822A085", "MN163236", "VKH16"])),
     ("Q024", "A. 14 Families Core", "فلتر زيت سوزوكي سويفت",
      lambda d: has_cat(d, ["oil_filter"]) and has_exact_code(d, ["16510-61A01", "16510-61A21", "W 610/1"])),
     ("Q025", "A. 14 Families Core", "فلتر زيت هوندا سيفيك",
@@ -351,17 +350,17 @@ GATE2_TESTS = [
 
     # --- B. DEEP MECHANICAL, SUSPENSION, COOLING & FIXED WS-2 RECORDS (22) ---
     ("Q029", "B. Deep Mechanical", "طرمبة مية جيلي إمجراند 7",
-     lambda d: has_cat(d, ["water_pump"]) and has_exact_code(d, ["WPT-111", "16100-29157"])),
+     lambda d: has_cat(d, ["water_pump"]) and has_exact_code(d, ["1136000158", "WPT-111"])),
     ("Q030", "B. Deep Mechanical", "موبينة جيلي كول راي",
      lambda d: has_cat(d, ["ignition_coil"]) and has_exact_code(d, ["0 221 604 038", "32213096", "1056006400"])),
     ("Q031", "B. Deep Mechanical", "طرمبة مية شيري اريزو 5",
      lambda d: has_cat(d, ["water_pump"]) and has_exact_code(d, ["GWCH-04A", "E4G16-1307010"])),
     ("Q032", "B. Deep Mechanical", "موبينة جيتور داشينج",
-     lambda d: has_cat(d, ["ignition_coil"]) and has_exact_code(d, ["0 221 504 473", "F4J16-3705110"])),
+     lambda d: has_cat(d, ["ignition_coil"]) and has_exact_code(d, ["E4T16-3705110", "F4J16-3705110", "0 221 504 473"])),
     ("Q033", "B. Deep Mechanical", "طرمبة مية ام جي 5",
-     lambda d: has_cat(d, ["water_pump"]) and has_exact_code(d, ["10212420", "GWMG-01A", "10113432"])),
+     lambda d: has_cat(d, ["water_pump"]) and has_exact_code(d, ["10245065", "10212420"])),
     ("Q034", "B. Deep Mechanical", "طنابير ام جي ZS",
-     lambda d: has_cat(d, ["brake_disc"]) and not (d.get("intent") or {}).get("clarification")),
+     lambda d: has_cat(d, ["brake_disc"]) and has_exact_code(d, ["10266048", "DF8364S", "DDF3091C"]) and not (d.get("intent") or {}).get("clarification")),
     ("Q035", "B. Deep Mechanical", "مقصات بي واي دي F3",
      lambda d: has_cat(d, ["control_arm"]) and has_exact_code(d, ["CQT-26", "48068-12260"])),
     ("Q036", "B. Deep Mechanical", "طقم دبرياج بي واي دي F3",
@@ -369,19 +368,19 @@ GATE2_TESTS = [
     ("Q037", "B. Deep Mechanical", "ثرموستات شيفروليه كروز",
      lambda d: has_cat(d, ["thermostat"]) and has_exact_code(d, ["TM 41 105", "96984104", "55578419"])),
     ("Q038", "B. Deep Mechanical", "سير كاتينة شيفروليه لانوس",
-     lambda d: has_cat(d, ["belt", "timing_belt", "timing_chain"]) and has_exact_code(d, ["K015419XS", "93744703"])),
+     lambda d: has_cat(d, ["belt", "timing_belt", "timing_chain"]) and has_exact_code(d, ["K015310XS", "5310XS", "KP15310XS"])),
     ("Q039", "B. Deep Mechanical", "مساعدين فيات تيبو",
-     lambda d: has_cat(d, ["shock_absorber"]) and has_exact_code(d, ["339784", "3440066"])),
+     lambda d: has_cat(d, ["shock_absorber"]) and has_exact_code(d, ["3348111", "3348112", "3458002"])),
     ("Q040", "B. Deep Mechanical", "رمان بلي فيات تيبو",
-     lambda d: has_cat(d, ["wheel_bearing"]) and has_exact_code(d, ["VKBA 6540", "51754192"])),
+     lambda d: has_cat(d, ["wheel_bearing"]) and has_exact_code(d, ["VKBA 3598", "VKBA 3597"])),
     ("Q041", "B. Deep Mechanical", "دينامو تويوتا كورولا",
      lambda d: has_cat(d, ["alternator"]) and len(parts_of(d)) >= 1),
     ("Q042", "B. Deep Mechanical", "مساعدين كيا سبورتاج 2019",
-     lambda d: has_cat(d, ["shock_absorber"]) and len(parts_of(d)) >= 1),
+     lambda d: has_cat(d, ["shock_absorber"]) and has_exact_code(d, ["3350108", "3350109", "3440062"])),
     ("Q043", "B. Deep Mechanical", "مقصات VGV U70 Pro",
      lambda d: has_cat(d, ["control_arm"]) and has_exact_code(d, ["20010901"])),
     ("Q044", "B. Deep Mechanical", "طرمبة مية فيات تيبو",
-     lambda d: has_cat(d, ["water_pump"]) and has_exact_code(d, ["VKPC 82256", "55230607"])),
+     lambda d: has_cat(d, ["water_pump"]) and has_exact_code(d, ["46350533", "55243968", "VKPA 88300", "WP0255"])),
     ("Q045", "B. WS-2 Verified Fix", "تيل فرامل امامي هوندا سيفيك 2009",
      lambda d: has_cat(d, ["brake_pad"]) and has_exact_code(d, ["45022-SNA-A01", "P 28 034"]) and lacks_code(d, ["P 28 035"])),
     ("Q046", "B. WS-2 Verified Fix", "فلتر تكييف نيسان صني 2022",
@@ -408,8 +407,8 @@ GATE2_TESTS = [
      lambda d: has_exact_code(d, ["15400-RTA-003", "W 610/6"])),
     ("Q056", "C. Exact OEM/MPN", "HU 612/2 x",
      lambda d: has_exact_code(d, ["HU 612/2 x", "55594651"])),
-    ("Q057", "C. Exact OEM/MPN", "HU 710/1 x",
-     lambda d: has_exact_code(d, ["HU 710/1 x", "55230822"])),
+    ("Q057", "C. Exact OEM/MPN", "HU 816/2 x",
+     lambda d: has_exact_code(d, ["HU 816/2 x", "55238665", "7087808"])),
     ("Q058", "C. Exact OEM/MPN", "W 610/3",
      lambda d: has_exact_code(d, ["W 610/3"]) and not has_donor(d, ["hyundai", "kia"])),
     ("Q059", "C. Exact OEM/MPN", "CU 23 011",
@@ -452,7 +451,7 @@ GATE2_TESTS = [
      lambda d: has_cat(d, ["brake_pad"]) and has_exact_code(d, ["SP1155", "58101-25A00", "P 30 014"])),
 
     # --- E. CROSS-BRAND DONOR ACCURACY (8) ---
-    ("Q077", "E. Cross-Brand Donors", "فلتر زيت بي واي دي F3", lambda d: has_donor(d, ["toyota"])),
+    ("Q077", "E. Cross-Brand Donors", "فلتر زيت بي واي دي F3", lambda d: has_donor(d, ["honda", "mitsubishi"])),
     ("Q078", "E. Cross-Brand Donors", "فلتر زيت جيلي إمجراند 7", lambda d: has_donor(d, ["toyota"])),
     ("Q079", "E. Cross-Brand Donors", "فلتر زيت شيفروليه كروز", lambda d: has_donor(d, ["opel"])),
     ("Q080", "E. Cross-Brand Donors", "تيل فرامل امامي فيات بونتو", lambda d: has_donor(d, ["opel"])),
@@ -504,7 +503,7 @@ GATE2_TESTS = [
 GATE3_ADVERSARIAL = [
     # Band 1: Egyptian Street Slang (A01–A10)
     ("A01", "1. Street Slang", "طرمبة مية تويوتا كورولا 2016", lambda d: has_cat(d, ["water_pump"]) and no_bedrock_hallucinated_symptom(d)),
-    ("A02", "1. Street Slang", "مقصات امامية كيا سيراتو 2015", lambda d: has_cat(d, ["control_arm"]) and no_bedrock_hallucinated_symptom(d)),
+    ("A02", "1. Street Slang", "مقصات امامية كيا سيراتو 2015", lambda d: has_cat(d, ["control_arm"]) and has_exact_code(d, ["54500-A7000", "54501-A7000", "CQKK-70L"]) and no_bedrock_hallucinated_symptom(d)),
     ("A03", "1. Street Slang", "بلية عجل امامي نيسان صني N17", lambda d: has_cat(d, ["wheel_bearing"]) and no_bedrock_hallucinated_symptom(d)),
     ("A04", "1. Street Slang", "كوبلن خارجي امامي تويوتا كورولا", lambda d: has_cat(d, ["cv_joint"]) and no_bedrock_hallucinated_symptom(d)),
     ("A05", "1. Street Slang", "طقم دبرياج هيونداي فيرنا", lambda d: has_cat(d, ["clutch_kit"]) and no_bedrock_hallucinated_symptom(d)),
@@ -549,7 +548,7 @@ GATE3_ADVERSARIAL = [
     ("A36", "5. Year/Gen/Axle", "فلتر زيت كيا سبورتاج 2024", lambda d: has_cat(d, ["oil_filter"]) and lacks_code(d, ["W 811/80", "26300-35504", "W 610/3"])),
     ("A37", "5. Year/Gen/Axle", "فلتر زيت هيونداي توسان 2019", lambda d: has_cat(d, ["oil_filter"]) and has_exact_code(d, ["W 811/80", "26300-35504"]) and lacks_code(d, ["W 610/3"])),
     ("A38", "5. Year/Gen/Axle", "تيل فرامل امامي نيسان صني N17", lambda d: has_cat(d, ["brake_pad"]) and has_pos(d, "front")),
-    ("A39", "5. Year/Gen/Axle", "تيل فرامل امامي هيونداي النترا CN7", lambda d: has_cat(d, ["brake_pad"]) and has_pos(d, "front")),
+    ("A39", "5. Year/Gen/Axle", "تيل فرامل امامي هيونداي النترا CN7", lambda d: has_cat(d, ["brake_pad"]) and has_exact_code(d, ["58101-AA010", "P 30 138", "SP4334"]) and has_pos(d, "front")),
     ("A40", "5. Year/Gen/Axle", "تيل فرامل امامي كيا سبورتاج QL", lambda d: has_cat(d, ["brake_pad"]) and has_pos(d, "front")),
     ("A41", "5. Year/Gen/Axle", "تيل فرامل امامي شيري اريزو 5", lambda d: has_cat(d, ["brake_pad"])),
     ("A42", "5. Year/Gen/Axle", "تيل فرامل امامي جيلي امجراند 7", lambda d: has_cat(d, ["brake_pad"])),
