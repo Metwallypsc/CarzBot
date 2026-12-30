@@ -9,14 +9,16 @@ import { Wrench } from 'lucide-react';
 export function PartVisual({
   category,
   label,
+  hintText,
   size = 'md',
 }: {
   category: string;
   label: string;
+  hintText?: string;
   size?: 'sm' | 'md' | 'lg';
 }) {
   const en = useEnglish();
-  const photo = getPartCategoryPhoto(category);
+  const photo = getPartCategoryPhoto(category, hintText || label);
   const box =
     size === 'lg'
       ? 'h-32 w-40 sm:h-36 sm:w-48'

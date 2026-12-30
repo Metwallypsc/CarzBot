@@ -94,13 +94,13 @@ export async function loadV2ActiveVehicles(): Promise<VehicleName[]> {
       if (cleanModel && cleanModel !== r.model_en) {
         items.push({ brand: r.brand_en, model: cleanModel, engines });
       }
-      // Split slash-joined Egypt trims (e.g. "Tiggo 7 Pro / Pro Max" -> "Tiggo 7 Pro", "Tiggo 7 Pro Max")
-      if (cleanModel.includes('/')) {
-        const slashParts = cleanModel.split('/').map(s => s.trim()).filter(Boolean);
-        const firstPart = slashParts[0] ?? '';
+      // Split slash- or ampersand-joined Egypt trims (e.g. "ZS & ZS EV", "RX5 & RX5 Plus", "Tiggo 7 Pro / Pro Max")
+      if (cleanModel.includes('/') || cleanModel.includes('&')) {
+        const splitParts = cleanModel.split(/[\/&]/).map(s => s.trim()).filter(Boolean);
+        const firstPart = splitParts[0] ?? '';
         const prefixWords = firstPart.split(/\s+/).slice(0, 2).join(' ');
-        for (let idx = 0; idx < slashParts.length; idx++) {
-          const part = slashParts[idx];
+        for (let idx = 0; idx < splitParts.length; idx++) {
+          const part = splitParts[idx];
           if (idx === 0) {
             items.push({ brand: r.brand_en, model: part, engines });
           } else if (part.length >= 2) {
@@ -326,6 +326,7 @@ const MODEL_LINE_GENS: Readonly<Record<string, readonly GenDef[]>> = {
     { id: 'cy', re: /(?:^| )(?:cy|ex|shark|شارك|lancer viii|lancer x)(?= |$)/i, minYear: 2008, maxYear: 2019 },
   ],
   corolla: [
+    { id: 'e110', re: /(?:^| )(?:e11|e110|corolla viii|عيون)(?= |$)/i, minYear: 1995, maxYear: 2002 },
     { id: 'e120', re: /(?:^| )(?:e12|e120|e13|corolla ix)(?= |$)/i, minYear: 2000, maxYear: 2007 },
     { id: 'e150', re: /(?:^| )(?:e14|e140|e15|e150|corolla x)(?= |$)/i, minYear: 2006, maxYear: 2014 },
     { id: 'e170', re: /(?:^| )(?:e16|e160|e17|e170|e18|e180|zre1|corolla xi)(?= |$)/i, minYear: 2013, maxYear: 2019 },
@@ -489,6 +490,8 @@ function positionMatchesPart(partNameEn: string, partPos: string, positions: str
     const p = pos.toLowerCase();
     if (p === 'front') return hay.includes('front') || (!hay.includes('rear') && !hay.includes('back'));
     if (p === 'rear') return hay.includes('rear') || hay.includes('back');
+    if (p === 'outer') return hay.includes('outer') || !hay.includes('inner');
+    if (p === 'inner') return hay.includes('inner') || !hay.includes('outer');
     return true;
   });
 }
@@ -640,7 +643,7 @@ async function hydratePartGroups(
       nameAr: ov?.nameAr || r.name_ar || r.name_en || r.id,
       position: r.position || '',
       vgvModels: topFits.slice(0, 5).map(d => `${d.brand_en} ${d.model_en}`),
-      engineCodes: topFits.map(d => d.engine_spec).filter(Boolean).slice(0, 4),
+      engineCodes: [...new Set(topFits.map(d => (d.engine_spec || '').trim()).filter(Boolean))].slice(0, 4),
       oemNumbers: oems,
       specs: r.specs || '',
       warnings: r.warnings || '',
@@ -748,14 +751,21 @@ export async function searchNeonV2(
       if (overrides.get(row.id)?.suppressed) continue;
       if (!modelMatchesFitment(intent.model, row.model_en, intent.generation ?? null, row.year_from, row.year_to)) continue;
       if (!positionMatchesPart(row.name_en, row.position ?? '', intent.positions)) continue;
-      if (intent.engineCode && row.engine_spec) {
+      if (intent.engineCode) {
         const ek = numberKey(intent.engineCode);
-        const fk = numberKey(row.engine_spec);
-        if (fk.length >= 3 && !fk.includes(ek) && !ek.includes(fk)) continue;
+        if (row.engine_spec) {
+          const fk = numberKey(row.engine_spec);
+          if (fk.length >= 3 && !fk.includes(ek) && !ek.includes(fk)) continue;
+        }
+        // Also guard against engine-specific part names (e.g. "1ZR-FE" / "1NR-FE") when another engine code (e.g. "2ZR-FE") was specified
+        const namedCodes = (row.name_en || '').match(/\b(?:[0-9][A-Z]{2}-[A-Z]{2,3}|G4[A-Z]{2}|HR\d{2}[A-Z]{2}|4A9\d|4G1\d|EA\d{3}|TU5JP4|F16D3)\b/gi);
+        if (namedCodes && namedCodes.length > 0 && !namedCodes.some(c => numberKey(c) === ek)) {
+          continue;
+        }
       }
 
       const sourceBoost =
-        row.source_kind === 'phase4_egypt_core'
+        row.source_kind === 'phase4_egypt_core' || row.source_kind === 'ws3_egypt_top25' || row.source_kind === 'ws2_reverified'
           ? 45
           : row.source_kind === 'master_family' || row.source_kind === 'admin_manual'
             ? 35

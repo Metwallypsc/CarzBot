@@ -53,6 +53,8 @@ next-env.d.ts
 /.local/
 /.github/modernize/.runtime/
 __pycache__/
+*.pyc
+.env.*.local
 .neon
 *.zip
 *.sqlite

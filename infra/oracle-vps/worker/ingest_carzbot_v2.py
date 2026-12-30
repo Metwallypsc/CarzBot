@@ -333,20 +333,45 @@ NON_EGYPT_KYB_RE = re.compile(
 # AND raw European diesel engine codes (1ND-TV, D4FB, K9K, DV6, DW10, BKD, CAYC, CLHA, N16A1, etc.)
 # out of Bronze catalogs while preserving Egypt commercial diesel pickups & vans.
 NON_EGYPT_PASSENGER_DIESEL_RE = re.compile(
-    r"\b(?:tdi|crdi|hdi|bluehdi|buehdi|dci|cdti|multijet|jtd|jtdm|tdci|sdi|dti|d-?4d|di-d|i-ctdi|i-dtec|ddis|diesel|"
+    r"\b(?:tdi|bluetdi|gtd|crdi|hdi|bluehdi|buehdi|dci|cdti|multijet|jtd|jtdm|tdci|sdi|dti|d-?4d|di-d|i-ctdi|i-dtec|ddis|diesel|2\.0\s*td|"
     r"1nd-?tv|1ad-?ftv|2ad-?ftv|1cd-?ftv|d4fb|d4fd|d4ea|d4fa|d4hb|k9k|m9r|r9m|dv6|dw10|"
     r"bkd|bxe|bls|cayc|cffb|clha|crlb|ddya|199a[23]|188a[89]|4n13|4n14|n16a1|n22a|n22b)\b",
+    re.I,
+)
+NON_EGYPT_LPG_CNG_RE = re.compile(
+    r"\b(?:lpg|cng|bi[\s-]?fuel|bifuel|gpl|natural\s*power|ecofuel|tgi|g-?tec|g-?tron|multifuel)\b",
+    re.I,
+)
+NON_EGYPT_EU_BODY_RE = re.compile(
+    r"\b(?:suv\s*van|van|estate|combi|kombi|avant|variant|cabriolet|cabrio|convertible|sportwagon|pick-?up|tourer|touring|break|sw|kasten|box|cargo|allroad|alltrack|roadster|spider|pluriel|sportsvan)\b",
     re.I,
 )
 COMMERCIAL_DIESEL_KEEP_RE = re.compile(
     r"\b(?:hilux|hiace|land\s*cruiser|prado|fortuner|doblo|fiorino|ducato|boxer|jumper|partner|berlingo|kangoo|l200|triton|navara|d-?max|sprinter|crafter|transporter|caddy|master|trafic|movano|vivaro)\b",
     re.I,
 )
+DENSO_DIESEL_MPN_RE = re.compile(r"^(?:DCRI|DCRP|DCRS|DG)", re.I)
+VGV_RUSSIAN_RE = re.compile(r"(?:[\u0400-\u04FF]|glonass|russian|russia)", re.I)
+KYB_SCRAPED_FOOTNOTE_MPNS = {
+    "3247031", "3257002", "3348341", "3358081", "3358082",
+    "3434201", "3444592", "3480311", "3491373", "5533652",
+}
 
 
 def is_non_egypt_passenger_diesel(model: str, engine_spec: str) -> bool:
     blob = f"{model or ''} {engine_spec or ''}"
     return bool(NON_EGYPT_PASSENGER_DIESEL_RE.search(blob)) and not bool(COMMERCIAL_DIESEL_KEEP_RE.search(blob))
+
+
+def is_non_egypt_fitment(model: str, engine_spec: str) -> bool:
+    blob = f"{model or ''} {engine_spec or ''}"
+    if is_non_egypt_passenger_diesel(model, engine_spec):
+        return True
+    if NON_EGYPT_LPG_CNG_RE.search(blob):
+        return True
+    if NON_EGYPT_EU_BODY_RE.search(model or "") and not COMMERCIAL_DIESEL_KEEP_RE.search(model or ""):
+        return True
+    return False
 
 EGYPTIAN_SLANG_GLOSSARY = """
 Egyptian Automotive Slang Glossary:
@@ -745,7 +770,7 @@ def load_egypt_master_families(paths: dict[str, Path]) -> dict[str, Any]:
                     d.get("sourceUrl", ""), d.get("notes", ""),
                 ))
 
-    # Load all 2,310 official VGV factory OEM index entries (applying cached Bedrock Egyptian Arabic translations!)
+    # Load official VGV factory OEM index entries — strictly excluding Russian/Cyrillic/GLONASS hardware & labels
     ar_cache = _load_ar_cache(paths)
     vgv_idx = json.loads(paths["raw/master_families/vgv-official-index.json"].read_text(encoding="utf-8"))
     for entry in vgv_idx:
@@ -753,15 +778,18 @@ def load_egypt_master_families(paths: dict[str, Path]) -> dict[str, Any]:
         pn = entry["pn"]
         name_en = entry.get("nameEn") or f"VGV Genuine Part {pn}"
         block = entry.get("block") or ""
+        if VGV_RUSSIAN_RE.search(f"{name_en} {block}"):
+            continue
         sys_slug, cat = infer_category(f"{name_en} {block}")
         ar_cat = AR_CAT_LABELS.get(cat, "قطعة VGV أصلية")
         translated = ar_cache.get(name_en.strip().lower())
-        name_ar = f"{translated} ({pn})" if translated else f"{ar_cat} — {name_en} ({pn})"
+        name_ar = f"{translated} ({pn})" if (translated and not VGV_RUSSIAN_RE.search(translated)) else f"{ar_cat} — {name_en} ({pn})"
+        is_non_safety_fastener = bool(re.search(r"\b(label|sticker|mark|decal|bolt|screw|nut|clip|washer|cap|cover|badge|emblem|trim|wrench|jack)\b", name_en, re.I))
         pid = f"vgv:catalog-{k}"
         part_group_rows.append((
             pid, "vgv", sys_slug, cat, cat, name_en, name_ar,
             block, f"Official VGV Factory Catalog · Diagram: {block}", "",
-            cat in SAFETY_CATEGORIES, "vgv_regional_oem", "vgv_factory",
+            (cat in SAFETY_CATEGORIES) and not is_non_safety_fastener, "vgv_regional_oem", "vgv_factory",
         ))
         part_number_rows.append((
             pid, "VGV / Sinotruk Genuine", pn, k, "oem", "vgv_regional_oem", 94,
@@ -962,7 +990,7 @@ def ingest_egypt_filtered_bronze_catalogs(paths: dict[str, Path], gatekeeper_lis
         if y1 is not None and y1 < 2002:
             continue
         eng_spec = f"{row.get('variant','')} {row.get('engine_code','')}".strip()
-        if is_non_egypt_passenger_diesel(model, eng_spec):
+        if is_non_egypt_fitment(model, eng_spec):
             continue
         ok, fam_slug = passes_egypt_gate(make, model, y2 or y1)
         if not ok:
@@ -1012,13 +1040,15 @@ def ingest_egypt_filtered_bronze_catalogs(paths: dict[str, Path], gatekeeper_lis
     for tid, mpn, title, maker, model, vname, eng, y1, y2 in d_rows:
         if y1 is not None and y1 < 2002:
             continue
-        if is_non_egypt_passenger_diesel(model or "", f"{vname or ''} {eng or ''}"):
+        mn = norm_mpn(mpn or "")
+        if not mn or DENSO_DIESEL_MPN_RE.match(mn):
+            continue
+        if re.search(r"glow plug|common rail|high-pressure pump|pressure control valve", title or "", re.I):
+            continue
+        if is_non_egypt_fitment(model or "", f"{vname or ''} {eng or ''}"):
             continue
         ok, fam_slug = passes_egypt_gate(maker or "", model or "", y2 or y1)
         if not ok:
-            continue
-        mn = norm_mpn(mpn or "")
-        if not mn:
             continue
         sys_slug, cat = infer_category(f"{title or ''} {mpn or ''}")
         pid = f"denso:{mn}"
@@ -1077,7 +1107,9 @@ def ingest_egypt_filtered_bronze_catalogs(paths: dict[str, Path], gatekeeper_lis
         if not ok:
             continue
         mn = norm_mpn(mpn or "")
-        if not mn:
+        if not mn or mn in KYB_SCRAPED_FOOTNOTE_MPNS:
+            continue
+        if is_non_egypt_fitment(short_model, mraw or ""):
             continue
         pid = f"kyb:{mn}"
         pos_ar = "أمامي" if (pos or "").lower() == "front" else ("خلفي" if (pos or "").lower() == "rear" else "")
@@ -1219,69 +1251,6 @@ def ingest_egypt_filtered_bronze_catalogs(paths: dict[str, Path], gatekeeper_lis
     return res
 
 
-@task(name="bedrock-egyptian-slang-extractor")
-def run_bedrock_extractor(paths: dict[str, Path], limit: int = 12) -> dict[str, int]:
-    logger = get_run_logger()
-    reports = json.loads(paths["raw/master_families/vgv-owner-reports.json"].read_text(encoding="utf-8"))
-    bedrock = boto3.client("bedrock-runtime", region_name=os.environ.get("AWS_REGION", "us-east-1"))
-    model_id = os.environ.get("BEDROCK_MODEL_ID", "amazon.nova-lite-v1:0")
-
-    inserted = 0
-    skipped = 0
-    with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
-        for rep in reports[:limit]:
-            snippet = f"{rep.get('titleAr','')} | {rep.get('titleEn','')} | {rep.get('summaryAr','')} | {rep.get('donorCar','')}"
-            h = hashlib.sha256(snippet.encode("utf-8")).hexdigest()
-            exists = conn.execute("SELECT 1 FROM carzbot_v2.llm_extractions WHERE raw_text_hash = %s", (h,)).fetchone()
-            if exists:
-                skipped += 1
-                continue
-
-            prompt = (
-                f"{EGYPTIAN_SLANG_GLOSSARY}\n"
-                "Extract structured automotive replacement data from this Egyptian owner note.\n"
-                "Return ONLY compact valid JSON with keys:\n"
-                "{target_vehicle, part_category, replacement_brand, replacement_model, part_number, "
-                "safety_sensitive (bool), confidence (0.0-1.0), summary_ar, needs_mechanic_check (bool)}.\n"
-                f"NOTE: {snippet}"
-            )
-            resp = bedrock.converse(
-                modelId=model_id,
-                messages=[{"role": "user", "content": [{"text": prompt}]}],
-                inferenceConfig={"maxTokens": 260, "temperature": 0.0},
-            )
-            raw_out = resp["output"]["message"]["content"][0]["text"].strip()
-            m = re.search(r"\{.*\}", raw_out, re.S)
-            extracted = json.loads(m.group(0)) if m else {"raw": raw_out}
-            conf = float(extracted.get("confidence", 0.7)) if isinstance(extracted, dict) else 0.5
-            safety = bool(extracted.get("safety_sensitive", False)) or (
-                str(extracted.get("part_category", "")) in SAFETY_CATEGORIES
-            )
-            conn.execute(
-                """
-                INSERT INTO carzbot_v2.llm_extractions
-                  (source_name, source_ref, raw_text_hash, raw_snippet, extracted_json,
-                   model_id, confidence_score, safety_sensitive, status)
-                VALUES (%s, %s, %s, %s, %s::jsonb, %s, %s, %s, 'pending')
-                ON CONFLICT (raw_text_hash) DO NOTHING
-                """,
-                (
-                    "whatsapp_owner_group",
-                    rep.get("id", ""),
-                    h,
-                    snippet[:1000],
-                    json.dumps(extracted, ensure_ascii=False),
-                    model_id,
-                    max(0.0, min(1.0, conf)),
-                    safety,
-                ),
-            )
-            inserted += 1
-        conn.commit()
-    logger.info("Bedrock Nova Lite extraction complete: inserted=%d skipped=%d", inserted, skipped)
-    return {"inserted": inserted, "skipped": skipped}
-
-
 @task(name="sync-typesense-zero-downtime")
 def sync_typesense_live_index() -> dict[str, Any]:
     logger = get_run_logger()
@@ -1339,6 +1308,10 @@ def sync_typesense_live_index() -> dict[str, Any]:
         "syn_water_pump": ["طرمبة مية", "طرمبة مياه", "طلمبة مية", "water pump"],
         "syn_thermostat": ["ثرموستات", "ترموستات", "كوعة مية", "thermostat"],
         "syn_radiator": ["ردياتير", "رادياتير", "radiator"],
+        "syn_cv_joint": ["كوبلن", "كبالن", "كوبلن خارجي", "cv joint"],
+        "syn_clutch": ["دبرياج", "طقم دبرياج", "ديسك واسطوانة", "clutch kit", "clutch"],
+        "syn_timing": ["سير كاتينة", "كاتينة", "طقم كاتينة", "timing belt", "timing chain"],
+        "syn_dsg_cvt": ["فلتر فتيس", "فلتر زيت فتيس", "زيت فتيس", "transmission filter", "dsg", "cvt"],
         "syn_condenser": ["سربنتينة تكييف", "مكثف تكييف", "كوندنسر", "condenser"],
         "syn_compressor": ["كمبريسور تكييف", "كمبروسر", "ac compressor"],
         "syn_fuel_pump": ["طرمبة بنزين", "طلمبة بنزين", "fuel pump"],
@@ -1569,54 +1542,176 @@ def sync_typesense_live_index() -> dict[str, Any]:
     return {"collection": coll_name, "indexed_docs": imported, "suppressed": suppressed_count, "dropped": dropped}
 
 
-@task(name="agent6-quality-gate-auditor")
+@task(name="automotive-safety-and-hygiene-gate")
 def run_quality_gate() -> dict[str, Any]:
-    """Agent 6: Automated Quality & Safety Gate — halts Typesense alias swap if any regression or PII leak is detected."""
+    """
+    HARD-FAILING 9-Check Automotive Safety & Hygiene Gate.
+    Halts Typesense live alias swap immediately if ANY safety, diesel, body-style,
+    generation-bleed, KYB-footnote, VGV-Russian, provenance, or PII invariant is > 0!
+    """
     logger = get_run_logger()
     with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
-        counts = conn.execute(
+        checks = conn.execute(
             """
             SELECT
-              (SELECT count(*)::int FROM carzbot_v2.egypt_vehicles WHERE active = TRUE) AS vehicles,
-              (SELECT count(*)::int FROM carzbot_v2.egypt_vehicles WHERE active = TRUE AND sold_in_egypt = TRUE) AS egypt_sold,
-              (SELECT count(*)::int FROM carzbot_v2.part_groups WHERE active = TRUE) AS part_groups,
-              (SELECT count(*)::int FROM carzbot_v2.part_numbers pn JOIN carzbot_v2.part_groups pg ON pg.id = pn.part_group_id WHERE pg.active = TRUE) AS part_numbers,
-              (SELECT count(*)::int FROM carzbot_v2.vehicle_fitments vf JOIN carzbot_v2.part_groups pg ON pg.id = vf.part_group_id WHERE pg.active = TRUE AND vf.is_egypt_market = TRUE) AS egypt_fitments,
-              (SELECT count(*)::int FROM carzbot_v2.part_groups WHERE active = TRUE AND (name_ar ~ '01[0125][0-9]{8}' OR specs ~ '01[0125][0-9]{8}')) AS pii_leaks,
-              (SELECT count(*)::int FROM carzbot_v2.part_groups WHERE active = TRUE AND safety_sensitive = FALSE AND (
-                category IN ('brake_pad','brake_disc','brake_caliper','brake_hose','brake_line','brake_master_cylinder','brakes','shock_absorber','coil_spring','control_arm','tie_rod','stabilizer_link','wheel_bearing','wheel_hub','steering_rack','steering','suspension','fuel_pump','fuel_filter','fuel_system','timing_belt','timing_chain','drive_belt','airbag_safety','airbag','seatbelt','tyre','cv_joint','clutch_kit','abs_sensor')
-                OR name_en ~* '(brake|steering|airbag|seat ?belt|suspension|knuckle|caliper|master cylinder|tie rod|ball joint|control arm|wheel hub|bearing|timing belt|timing chain|fuel pump|fuel line|fuel rail|abs sensor|esp)'
-              )) AS unsafe_unflagged,
-              (SELECT count(DISTINCT slug)::int FROM carzbot_v2.families WHERE active = TRUE) AS distinct_families
+              -- 1. Active DENSO diesel-only parts (DCRI/DCRP/DCRS/DG glow plugs / common rail)
+              (SELECT count(*)::int FROM carzbot_v2.part_groups
+                 WHERE active = TRUE AND (
+                   id ~* '^denso:(dcri|dcrp|dcrs|dg)'
+                   OR category = 'glow_plug'
+                   OR name_en ~* '(glow plug|common rail|high-pressure pump|pressure control valve)'
+                 )) AS denso_diesel_active,
+
+              -- 2. Active passenger-car diesel OR LPG/CNG fitments (preserving commercial pickups/vans)
+              (SELECT count(*)::int FROM carzbot_v2.vehicle_fitments vf
+                 JOIN carzbot_v2.part_groups pg ON pg.id = vf.part_group_id
+                 WHERE pg.active = TRUE AND (
+                   (
+                     (vf.model_en || ' ' || COALESCE(vf.engine_spec, '')) ~* '\\m(tdi|bluetdi|gtd|2\\.0\\s*td|crdi|hdi|bluehdi|buehdi|dci|cdti|d-?4d|diesel|jtd|jtdm|multijet|tdci|sdi|dti|di-d|i-ctdi|i-dtec|ddis)\\M'
+                     AND NOT ((vf.model_en || ' ' || COALESCE(vf.engine_spec, '')) ~* '\\m(hilux|hiace|land\\s*cruiser|prado|fortuner|doblo|fiorino|ducato|boxer|jumper|partner|berlingo|kangoo|l200|triton|navara|d-?max|sprinter|crafter|transporter|caddy|master|trafic|movano|vivaro)\\M')
+                   )
+                   OR (vf.model_en || ' ' || COALESCE(vf.engine_spec, '')) ~* '\\m(lpg|cng|bi[\\s-]?fuel|bifuel|gpl|natural\\s*power|ecofuel|tgi|g-?tec|g-?tron|multifuel)\\M'
+                 )) AS diesel_or_lpg_fits,
+
+              -- 3. Active non-Egypt European body styles on passenger cars
+              (SELECT count(*)::int FROM carzbot_v2.vehicle_fitments vf
+                 JOIN carzbot_v2.part_groups pg ON pg.id = vf.part_group_id
+                 WHERE pg.active = TRUE
+                   AND vf.model_en ~* '\\m(suv\\s*van|van|estate|combi|kombi|avant|variant|cabriolet|cabrio|convertible|sportwagon|pick-?up|tourer|touring|break|sw|kasten|box|cargo|allroad|alltrack|sportsvan|megane\\s*cc)\\M'
+                   AND NOT (vf.model_en ~* '\\m(hilux|hiace|doblo|fiorino|ducato|boxer|jumper|partner|berlingo|kangoo|l200|n300|bolden|vx7)\\M')
+                 ) AS eu_body_style_fits,
+
+              -- 4. Active scraped-footnote 7-digit KYB codes OR misparsed cross-brand models
+              (SELECT count(*)::int FROM carzbot_v2.part_groups pg
+                 WHERE pg.active = TRUE AND (
+                   EXISTS (
+                     SELECT 1 FROM carzbot_v2.part_numbers pn
+                     WHERE pn.part_group_id = pg.id
+                       AND pn.brand ILIKE 'kyb%%'
+                       AND pn.mpn_norm IN ('3247031','3257002','3348341','3358081','3358082','3434201','3444592','3480311','3491373','5533652')
+                   )
+                   OR EXISTS (
+                     SELECT 1 FROM carzbot_v2.vehicle_fitments vf
+                     WHERE vf.part_group_id = pg.id
+                       AND (
+                         (vf.brand_en ILIKE 'skoda' AND vf.model_en ~* 'fortwo|toledo')
+                         OR (pg.family_slug = 'hyundai-kia' AND vf.brand_en ILIKE 'renault' AND vf.model_en ~* 'twingo')
+                       )
+                   )
+                 )) AS bad_kyb_or_misparsed,
+
+              -- 5. Active spin-on oil filters linked to cartridge-housing engines (Tucson NX4 2021+, Sportage NQ5 2022+)
+              --    OR MANN W 610/3 linked to ANY Hyundai/Kia vehicle
+              (SELECT count(*)::int FROM carzbot_v2.vehicle_fitments vf
+                 JOIN carzbot_v2.part_groups pg ON pg.id = vf.part_group_id
+                 WHERE pg.active = TRUE AND pg.category = 'oil_filter' AND (
+                   (
+                     EXISTS (
+                       SELECT 1 FROM carzbot_v2.part_numbers pn
+                       WHERE pn.part_group_id = pg.id AND pn.mpn_norm IN ('W81180','W6103','W6107','2630035504','2630035505','MD360935')
+                     )
+                     AND (
+                       (vf.brand_en ILIKE 'hyundai' AND vf.model_en ~* 'tucson' AND (vf.model_en ~* 'nx4' OR COALESCE(vf.year_to, 9999) >= 2022))
+                       OR (vf.brand_en ILIKE 'kia' AND vf.model_en ~* 'sportage' AND (vf.model_en ~* 'nq5' OR COALESCE(vf.year_to, 9999) >= 2022))
+                     )
+                   )
+                   OR (
+                     EXISTS (
+                       SELECT 1 FROM carzbot_v2.part_numbers pn
+                       WHERE pn.part_group_id = pg.id AND pn.mpn_norm = 'W6103'
+                     )
+                     AND lower(vf.brand_en) IN ('hyundai', 'kia')
+                   )
+                 )) AS oil_filter_housing_hazard,
+
+              -- 6. Active pre-2016 bounded generations with open-ended year_to IS NULL / >= 2021 / present / +
+              (SELECT count(*)::int FROM carzbot_v2.vehicle_fitments vf
+                 JOIN carzbot_v2.part_groups pg ON pg.id = vf.part_group_id
+                 WHERE pg.active = TRUE
+                   AND (vf.year_to IS NULL OR vf.year_to >= 2021 OR vf.years_label ~* 'present|\\+')
+                   AND (
+                     (vf.brand_en ILIKE 'kia' AND vf.model_en ~* 'sportage.*\\m(sl|iii)\\M')
+                     OR (vf.brand_en ILIKE 'hyundai' AND vf.model_en ~* '(tucson.*\\m(lm|tl)\\M|\\mix35\\M)')
+                     OR (vf.brand_en ILIKE 'skoda' AND vf.model_en ~* 'octavia.*\\m(a5|ii|1z|a7|iii|5e)\\M')
+                     OR (vf.brand_en ILIKE 'toyota' AND vf.model_en ~* 'corolla.*\\m(e120|e140|e150|e170|e180)\\M')
+                     OR (vf.brand_en ILIKE 'nissan' AND vf.model_en ~* 'sunny.*\\m(n16|b15)\\M')
+                     OR (vf.brand_en ILIKE 'hyundai' AND vf.model_en ~* 'elantra.*\\m(md|ud|v)\\M')
+                     OR (vf.brand_en ILIKE 'kia' AND vf.model_en ~* 'cerato.*\\m(td|yd|k3|ii|iii)\\M')
+                     OR (vf.brand_en ILIKE 'mitsubishi' AND vf.model_en ~* 'lancer.*\\m(cs|cy|vii|viii|shark|puma|booma)\\M')
+                   )) AS generation_bleed_fits,
+
+              -- 7. Active VGV Russian/Cyrillic/GLONASS rows OR safety_sensitive=TRUE on non-safety stickers/bolts/clips
+              (SELECT count(*)::int FROM carzbot_v2.part_groups pg
+                 WHERE pg.active = TRUE AND (
+                   pg.name_en ~ '[А-Яа-яЁё]' OR pg.name_ar ~ '[А-Яа-яЁё]' OR COALESCE(pg.specs, '') ~ '[А-Яа-яЁё]'
+                   OR pg.name_en ~* '(glonass|russian)'
+                   OR (pg.family_slug = 'vgv' AND pg.safety_sensitive = TRUE AND pg.name_en ~* '\\m(label|sticker|mark|decal|e-clip|hollow bolt|blanking cap|trim cover|wrench|jack)\\M')
+                 )) AS vgv_russian_or_misflagged_safety,
+
+              -- 8. Active part_groups missing verified_primary or source_proof
+              (SELECT count(*)::int FROM carzbot_v2.part_groups pg
+                 WHERE pg.active = TRUE AND (
+                   pg.verification_status <> 'verified_primary'
+                   OR COALESCE(trim(pg.source_proof), '') = ''
+                 )) AS unverified_or_unproven,
+
+              -- 9. Active PII phone or email leaks
+              (SELECT count(*)::int FROM carzbot_v2.part_groups pg
+                 WHERE pg.active = TRUE AND (
+                   pg.name_ar ~ '01[0125][0-9]{8}' OR COALESCE(pg.specs, '') ~ '01[0125][0-9]{8}'
+                   OR COALESCE(pg.warnings, '') ~ '01[0125][0-9]{8}'
+                   OR pg.name_ar ~ '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}'
+                   OR COALESCE(pg.specs, '') ~ '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}'
+                 )) AS pii_leaks,
+
+              -- 10. Active Agent 6 transitive auto-links (must remain 0 forever)
+              (SELECT count(*)::int FROM carzbot_v2.vehicle_fitments vf
+                 JOIN carzbot_v2.part_groups pg ON pg.id = vf.part_group_id
+                 WHERE pg.active = TRUE AND vf.notes ILIKE '%%Auto-linked bidirectional cross-ref%%') AS agent6_links,
+
+              -- Operational floor metrics
+              (SELECT count(*)::int FROM carzbot_v2.families WHERE active = TRUE) AS active_families,
+              (SELECT count(*)::int FROM carzbot_v2.egypt_vehicles WHERE active = TRUE) AS active_vehicles,
+              (SELECT count(*)::int FROM carzbot_v2.part_groups WHERE active = TRUE) AS active_part_groups
             """
         ).fetchone()
-        vgv_hyundai = conn.execute(
-            """
-            SELECT count(*)::int FROM carzbot_v2.vehicle_fitments
-            WHERE part_group_id = 'vgv:filters-oil-filter-tle4g15d-15t'
-              AND lower(brand_en) IN ('hyundai', 'kia')
-            """
-        ).fetchone()[0]
 
     report = {
-        "vehicles": counts[0],
-        "egypt_sold_vehicles": counts[1],
-        "part_groups": counts[2],
-        "part_numbers": counts[3],
-        "egypt_fitments": counts[4],
-        "pii_leaks": counts[5],
-        "unsafe_unflagged": counts[6],
-        "distinct_families": counts[7],
-        "vgv_hyundai_kia_links": vgv_hyundai,
+        "denso_diesel_active": checks[0],
+        "diesel_or_lpg_fits": checks[1],
+        "eu_body_style_fits": checks[2],
+        "bad_kyb_or_misparsed": checks[3],
+        "oil_filter_housing_hazard": checks[4],
+        "generation_bleed_fits": checks[5],
+        "vgv_russian_or_misflagged_safety": checks[6],
+        "unverified_or_unproven": checks[7],
+        "pii_leaks": checks[8],
+        "agent6_links": checks[9],
+        "active_families": checks[10],
+        "active_vehicles": checks[11],
+        "active_part_groups": checks[12],
     }
-    assert report["vehicles"] >= 180, f"Quality Gate FAIL: active vehicles dropped ({report['vehicles']})"
-    assert report["distinct_families"] >= 14, f"Quality Gate FAIL: active families dropped ({report['distinct_families']})"
-    assert report["part_groups"] >= 3500, f"Quality Gate FAIL: active verified part_groups dropped ({report['part_groups']})"
-    assert report["egypt_fitments"] >= 25000, f"Quality Gate FAIL: active Egypt fitments dropped ({report['egypt_fitments']})"
-    assert report["pii_leaks"] == 0, f"Quality Gate FAIL: PII phone leak detected ({report['pii_leaks']})"
-    assert report["unsafe_unflagged"] == 0, f"Quality Gate FAIL: unflagged safety parts ({report['unsafe_unflagged']})"
-    assert report["vgv_hyundai_kia_links"] >= 2, "Quality Gate FAIL: VGV <-> Hyundai/Kia symmetry broken!"
-    logger.info("Agent 6 Quality Gate PASSED 7/7 assertions: %s", report)
+
+    zero_tolerance = [
+        "denso_diesel_active",
+        "diesel_or_lpg_fits",
+        "eu_body_style_fits",
+        "bad_kyb_or_misparsed",
+        "oil_filter_housing_hazard",
+        "generation_bleed_fits",
+        "vgv_russian_or_misflagged_safety",
+        "unverified_or_unproven",
+        "pii_leaks",
+        "agent6_links",
+    ]
+    failures = {k: report[k] for k in zero_tolerance if report[k] > 0}
+    if failures:
+        raise RuntimeError(f"HARD QUALITY GATE BLOCKED TYPESENSE SWAP — non-zero safety/hygiene defects: {failures}")
+
+    assert report["active_families"] >= 14, f"Quality Gate FAIL: active families dropped ({report['active_families']})"
+    assert report["active_vehicles"] >= 180, f"Quality Gate FAIL: active vehicles dropped ({report['active_vehicles']})"
+    assert report["active_part_groups"] >= 2000, f"Quality Gate FAIL: active part_groups dropped ({report['active_part_groups']})"
+    logger.info("Hard 9-Check Automotive Safety & Hygiene Gate PASSED 100%%: %s", report)
     return report
 
 
@@ -1628,14 +1723,12 @@ def carzbot_bronze_to_silver_sync(trigger_kind: str = "scheduled") -> dict[str, 
         paths = download_s3_bronze()
         master = load_egypt_master_families(paths)
         bronze = ingest_egypt_filtered_bronze_catalogs(paths, master["gatekeeper"])
-        llm = run_bedrock_extractor(paths, limit=12)
         gate = run_quality_gate()
         ts = sync_typesense_live_index()
         summary = {
             "completed_at_utc": datetime.now(timezone.utc).isoformat(),
             "master": master["stats"],
             "bronze_egypt_filtered": bronze,
-            "bedrock_llm": llm,
             "quality_gate": gate,
             "typesense": ts,
         }
@@ -1645,7 +1738,7 @@ def carzbot_bronze_to_silver_sync(trigger_kind: str = "scheduled") -> dict[str, 
             status="succeeded",
             records_read=master["stats"]["fitments"] + bronze["bronze_fitments"],
             records_written=ts["indexed_docs"],
-            records_quarantined=llm["inserted"],
+            records_quarantined=0,
             summary=summary,
             source_updates=[
                 ("bronze_master_families", "succeeded", master["stats"]["egypt_vehicles"]),

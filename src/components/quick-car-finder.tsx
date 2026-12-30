@@ -11,124 +11,313 @@ import {
 } from 'lucide-react';
 import { useEnglish } from './language';
 
+type GenOption = {
+  labelEn: string;
+  labelAr: string;
+  token: string;
+};
+
+type CarModelOption = {
+  en: string;
+  ar: string;
+  query: string;
+  gens: GenOption[];
+};
+
 type BrandGroup = {
   id: string;
   en: string;
   ar: string;
-  models: { label: string; query: string }[];
+  models: CarModelOption[];
 };
 
 const BRAND_GROUPS: BrandGroup[] = [
   {
-    id: 'hyundai_kia',
+    id: 'hyundai-kia',
     en: 'Hyundai & Kia',
     ar: 'هيونداي وكيا',
     models: [
-      { label: 'Elantra', query: 'Hyundai Elantra' },
-      { label: 'Accent RB', query: 'Hyundai Accent RB' },
-      { label: 'Verna', query: 'Hyundai Verna' },
-      { label: 'Tucson', query: 'Hyundai Tucson' },
-      { label: 'Cerato', query: 'Kia Cerato' },
-      { label: 'Sportage', query: 'Kia Sportage' },
+      {
+        en: 'Elantra', ar: 'إلنترا', query: 'Hyundai Elantra',
+        gens: [
+          { labelEn: 'CN7 (2021–2026)', labelAr: 'CN7 (2021–2026)', token: 'CN7' },
+          { labelEn: 'AD (2016–2020)', labelAr: 'AD (2016–2020)', token: 'AD' },
+          { labelEn: 'MD (2012–2016)', labelAr: 'MD (2012–2016)', token: 'MD' },
+          { labelEn: 'HD (2007–2024)', labelAr: 'HD جمل', token: 'HD' },
+        ],
+      },
+      {
+        en: 'Accent RB', ar: 'أكسنت RB', query: 'Hyundai Accent RB',
+        gens: [
+          { labelEn: '2012–2026', labelAr: '2012–2026', token: '2020' },
+        ],
+      },
+      {
+        en: 'Verna', ar: 'فيرنا', query: 'Hyundai Verna',
+        gens: [
+          { labelEn: '2004–2019', labelAr: '2004–2019', token: '2015' },
+        ],
+      },
+      {
+        en: 'Tucson', ar: 'توسان', query: 'Hyundai Tucson',
+        gens: [
+          { labelEn: 'NX4 (2021–2026)', labelAr: 'NX4 الشكل الجديد (2021+)', token: 'NX4 2023' },
+          { labelEn: 'TL (2016–2020)', labelAr: 'TL (2016–2020)', token: 'TL 2019' },
+        ],
+      },
+      {
+        en: 'Cerato', ar: 'كيا سيراتو', query: 'Kia Cerato',
+        gens: [
+          { labelEn: 'Grand BD (2019–2025)', labelAr: 'جراند سيراتو BD (2019+)', token: 'BD 2021' },
+          { labelEn: 'K3 YD (2014–2018)', labelAr: 'K3 YD (2014–2018)', token: 'YD 2016' },
+          { labelEn: 'TD (2010–2013)', labelAr: 'TD (2010–2013)', token: 'TD 2012' },
+        ],
+      },
+      {
+        en: 'Sportage', ar: 'كيا سبورتاج', query: 'Kia Sportage',
+        gens: [
+          { labelEn: 'NQ5 (2022–2026)', labelAr: 'NQ5 الشكل الجديد (2022+)', token: 'NQ5 2024' },
+          { labelEn: 'QL (2016–2021)', labelAr: 'QL (2016–2021)', token: 'QL 2019' },
+          { labelEn: 'SL (2011–2015)', labelAr: 'SL (2011–2015)', token: 'SL 2014' },
+        ],
+      },
     ],
   },
   {
-    id: 'toyota_lexus',
+    id: 'toyota-lexus',
     en: 'Toyota',
     ar: 'تويوتا',
     models: [
-      { label: 'Corolla', query: 'Toyota Corolla' },
-      { label: 'Yaris', query: 'Toyota Yaris' },
-      { label: 'Corolla Cross', query: 'Toyota Corolla Cross' },
-      { label: 'RAV4', query: 'Toyota RAV4' },
+      {
+        en: 'Corolla', ar: 'كورولا', query: 'Toyota Corolla',
+        gens: [
+          { labelEn: 'E210 (2019–2026)', labelAr: 'E210 الشكل الجديد (2019+)', token: 'E210 2022' },
+          { labelEn: 'E170 (2014–2018)', labelAr: 'E170 (2014–2018)', token: 'E170 2016' },
+          { labelEn: 'E150 (2008–2013)', labelAr: 'E150 (2008–2013)', token: 'E150 2011' },
+          { labelEn: 'E120 (2001–2007)', labelAr: 'E120 جمل (2001–2007)', token: 'E120 2006' },
+        ],
+      },
+      {
+        en: 'Yaris', ar: 'ياريس', query: 'Toyota Yaris',
+        gens: [
+          { labelEn: 'XP150 (2014–2024)', labelAr: '2014–2024', token: '2018' },
+          { labelEn: 'XP90 (2006–2013)', labelAr: '2006–2013', token: '2010' },
+        ],
+      },
+      {
+        en: 'RAV4', ar: 'راف 4', query: 'Toyota RAV4',
+        gens: [
+          { labelEn: '2019–2026', labelAr: '2019–2026', token: '2022' },
+          { labelEn: '2013–2018', labelAr: '2013–2018', token: '2016' },
+        ],
+      },
+      {
+        en: 'Fortuner', ar: 'فورتشنر', query: 'Toyota Fortuner',
+        gens: [
+          { labelEn: '2016–2026', labelAr: '2016–2026', token: '2021' },
+        ],
+      },
     ],
   },
   {
-    id: 'nissan_renault',
+    id: 'nissan-renault',
     en: 'Nissan & Renault',
     ar: 'نيسان ورينو',
     models: [
-      { label: 'Nissan Sunny', query: 'Nissan Sunny' },
-      { label: 'Nissan Sentra', query: 'Nissan Sentra' },
-      { label: 'Nissan Qashqai', query: 'Nissan Qashqai' },
-      { label: 'Renault Logan', query: 'Renault Logan' },
-      { label: 'Renault Duster', query: 'Renault Duster' },
-      { label: 'Renault Megane', query: 'Renault Megane' },
-    ],
-  },
-  {
-    id: 'chevrolet_fiat',
-    en: 'Chevrolet & Fiat',
-    ar: 'شيفروليه وفيات',
-    models: [
-      { label: 'Chevy Lanos', query: 'Chevrolet Lanos' },
-      { label: 'Chevy Aveo', query: 'Chevrolet Aveo' },
-      { label: 'Chevy Optra', query: 'Chevrolet Optra' },
-      { label: 'Fiat Tipo', query: 'Fiat Tipo' },
-      { label: 'Fiat Punto', query: 'Fiat Punto' },
-    ],
-  },
-  {
-    id: 'peugeot_citroen_opel',
-    en: 'Peugeot · Citroën · Opel',
-    ar: 'بيجو وستروين وأوبل',
-    models: [
-      { label: 'Peugeot 301', query: 'Peugeot 301' },
-      { label: 'Peugeot 3008', query: 'Peugeot 3008' },
-      { label: 'Citroën C-Elysée', query: 'Citroen C-Elysee' },
-      { label: 'Opel Astra', query: 'Opel Astra' },
-      { label: 'Opel Corsa', query: 'Opel Corsa' },
+      {
+        en: 'Nissan Sunny', ar: 'نيسان صني', query: 'Nissan Sunny',
+        gens: [
+          { labelEn: 'N17 (2013–2026)', labelAr: 'N17 الشكل الجديد (2013+)', token: 'N17 2022' },
+          { labelEn: 'N16 (2000–2012)', labelAr: 'N16 سوبر صالون (2000–2012)', token: 'N16 2010' },
+        ],
+      },
+      {
+        en: 'Nissan Sentra', ar: 'نيسان سنترا', query: 'Nissan Sentra',
+        gens: [{ labelEn: 'B17 (2015–2026)', labelAr: '2015–2026', token: '2020' }],
+      },
+      {
+        en: 'Nissan Qashqai', ar: 'نيسان قشقاي', query: 'Nissan Qashqai',
+        gens: [
+          { labelEn: 'J12 (2022–2026)', labelAr: 'J12 (2022+)', token: 'J12 2023' },
+          { labelEn: 'J11 (2014–2021)', labelAr: 'J11 (2014–2021)', token: 'J11 2019' },
+          { labelEn: 'J10 (2008–2013)', labelAr: 'J10 (2008–2013)', token: 'J10 2012' },
+        ],
+      },
+      {
+        en: 'Renault Logan', ar: 'رينو لوجان', query: 'Renault Logan',
+        gens: [{ labelEn: '2014–2024', labelAr: '2014–2024', token: '2019' }],
+      },
+      {
+        en: 'Renault Duster', ar: 'رينو داستر', query: 'Renault Duster',
+        gens: [
+          { labelEn: '2019–2026', labelAr: '2019–2026', token: '2021' },
+          { labelEn: '2012–2018', labelAr: '2012–2018', token: '2016' },
+        ],
+      },
+      {
+        en: 'Renault Megane', ar: 'رينو ميجان', query: 'Renault Megane',
+        gens: [{ labelEn: 'Mk4 (2017–2025)', labelAr: '2017–2025', token: '2020' }],
+      },
     ],
   },
   {
     id: 'vag',
-    en: 'VW · Skoda · Audi · SEAT',
-    ar: 'فولكس وسكودا وأودي',
+    en: 'VW · Skoda · SEAT · Audi',
+    ar: 'فولكس وسكودا وسيات وأودي',
     models: [
-      { label: 'Skoda Octavia A7', query: 'Skoda Octavia A7' },
-      { label: 'Skoda Kodiaq', query: 'Skoda Kodiaq' },
-      { label: 'VW Golf VII', query: 'Volkswagen Golf VII' },
-      { label: 'VW Tiguan', query: 'Volkswagen Tiguan' },
-      { label: 'VW Passat', query: 'Volkswagen Passat' },
-      { label: 'VW ID.4 (EV)', query: 'Volkswagen ID.4' },
+      {
+        en: 'Skoda Octavia', ar: 'سكودا أوكتافيا', query: 'Skoda Octavia',
+        gens: [
+          { labelEn: 'A8 (2021–2026)', labelAr: 'A8 (2021+)', token: 'A8 2022' },
+          { labelEn: 'A7 (2014–2020)', labelAr: 'A7 (2014–2020)', token: 'A7 2018' },
+          { labelEn: 'A5 (2005–2013)', labelAr: 'A5 فانتازيا (2005–2013)', token: 'A5 2011' },
+        ],
+      },
+      {
+        en: 'VW Golf', ar: 'فولكس جولف', query: 'Volkswagen Golf',
+        gens: [
+          { labelEn: 'Golf VII (2013–2020)', labelAr: 'جولف 7 (2013–2020)', token: 'VII 2017' },
+          { labelEn: 'Golf VIII (2021–2026)', labelAr: 'جولف 8 (2021+)', token: 'VIII 2022' },
+        ],
+      },
+      {
+        en: 'VW Tiguan', ar: 'فولكس تيجوان', query: 'Volkswagen Tiguan',
+        gens: [{ labelEn: 'Mk2 (2017–2024)', labelAr: '2017–2024', token: '2020' }],
+      },
+      {
+        en: 'VW Passat', ar: 'فولكس باسات', query: 'Volkswagen Passat',
+        gens: [{ labelEn: 'B8 (2015–2023)', labelAr: 'B8 (2015–2023)', token: '2019' }],
+      },
+      {
+        en: 'SEAT Leon', ar: 'سيات ليون', query: 'SEAT Leon',
+        gens: [{ labelEn: 'Mk3 (2014–2020)', labelAr: '2014–2020', token: '2018' }],
+      },
+      {
+        en: 'Skoda Kodiaq', ar: 'سكودا كودياك', query: 'Skoda Kodiaq',
+        gens: [{ labelEn: '2018–2026', labelAr: '2018–2026', token: '2021' }],
+      },
     ],
   },
   {
-    id: 'mitsubishi_suzuki_honda',
-    en: 'Mitsubishi · Suzuki · Honda',
-    ar: 'ميتسوبيشي وسوزوكي وهوندا',
+    id: 'chevrolet',
+    en: 'Chevrolet',
+    ar: 'شيفروليه',
     models: [
-      { label: 'Lancer Shark', query: 'Mitsubishi Lancer Shark' },
-      { label: 'Xpander', query: 'Mitsubishi Xpander' },
-      { label: 'Suzuki Swift', query: 'Suzuki Swift' },
-      { label: 'Suzuki Dzire', query: 'Suzuki Dzire' },
-      { label: 'Honda Civic', query: 'Honda Civic' },
+      { en: 'Lanos', ar: 'لانوس', query: 'Chevrolet Lanos', gens: [{ labelEn: '2000–2020', labelAr: '2000–2020', token: '2015' }] },
+      { en: 'Aveo', ar: 'أفيو', query: 'Chevrolet Aveo', gens: [{ labelEn: '2006–2020', labelAr: '2006–2020', token: '2016' }] },
+      { en: 'New Optra', ar: 'نيو أوبترا', query: 'Chevrolet New Optra', gens: [{ labelEn: '2014–2023', labelAr: '2014–2023', token: '2020' }] },
+      { en: 'Old Optra', ar: 'أوبترا القديم', query: 'Chevrolet Optra', gens: [{ labelEn: '2005–2013', labelAr: '2005–2013', token: '2010' }] },
+      { en: 'Cruze', ar: 'كروز', query: 'Chevrolet Cruze', gens: [{ labelEn: '2010–2017', labelAr: '2010–2017', token: '2014' }] },
+      { en: 'Captiva', ar: 'كابتيفا', query: 'Chevrolet Captiva', gens: [{ labelEn: '2020–2026', labelAr: '2020–2026', token: '2022' }] },
     ],
   },
   {
-    id: 'chery_jetour_mg_geely',
-    en: 'Chery · Jetour · MG · Geely · BYD',
-    ar: 'شيري وجيتور وإم جي وجيلي وBYD',
+    id: 'fiat',
+    en: 'Fiat',
+    ar: 'فيات',
     models: [
-      { label: 'Chery Arrizo 5', query: 'Chery Arrizo 5' },
-      { label: 'Chery Tiggo 7', query: 'Chery Tiggo 7' },
-      { label: 'Jetour X70', query: 'Jetour X70' },
-      { label: 'Jetour Dashing', query: 'Jetour Dashing' },
-      { label: 'MG5', query: 'MG5' },
-      { label: 'MG ZS', query: 'MG ZS' },
-      { label: 'BYD F3', query: 'BYD F3' },
-      { label: 'Geely Coolray', query: 'Geely Coolray' },
+      { en: 'Tipo', ar: 'تيبو', query: 'Fiat Tipo', gens: [{ labelEn: '2016–2026', labelAr: '2016–2026', token: '2021' }] },
+      { en: 'Punto', ar: 'بونتو', query: 'Fiat Punto', gens: [{ labelEn: '2006–2018', labelAr: '2006–2018', token: '2014' }] },
+      { en: '500X', ar: '500X', query: 'Fiat 500X', gens: [{ labelEn: '2016–2024', labelAr: '2016–2024', token: '2020' }] },
+    ],
+  },
+  {
+    id: 'stellantis',
+    en: 'Peugeot · Citroën · Opel',
+    ar: 'بيجو وستروين وأوبل',
+    models: [
+      { en: 'Peugeot 301', ar: 'بيجو 301', query: 'Peugeot 301', gens: [{ labelEn: '2013–2026', labelAr: '2013–2026', token: '2020' }] },
+      { en: 'Peugeot 3008', ar: 'بيجو 3008', query: 'Peugeot 3008', gens: [{ labelEn: '2018–2025', labelAr: '2018–2025', token: '2021' }] },
+      { en: 'Citroën C-Elysée', ar: 'ستروين سي إليزيه', query: 'Citroen C-Elysee', gens: [{ labelEn: '2013–2026', labelAr: '2013–2026', token: '2020' }] },
+      { en: 'Opel Astra', ar: 'أوبل أسترا', query: 'Opel Astra', gens: [{ labelEn: 'J / K (2012–2022)', labelAr: '2012–2022', token: '2018' }] },
+      { en: 'Opel Corsa', ar: 'أوبل كورسا', query: 'Opel Corsa', gens: [{ labelEn: '2016–2025', labelAr: '2016–2025', token: '2021' }] },
+    ],
+  },
+  {
+    id: 'mitsubishi-suzuki',
+    en: 'Mitsubishi & Suzuki',
+    ar: 'ميتسوبيشي وسوزوكي',
+    models: [
+      {
+        en: 'Lancer', ar: 'لانسر', query: 'Mitsubishi Lancer',
+        gens: [
+          { labelEn: 'Shark EX (2008–2019)', labelAr: 'شارك (2008–2019)', token: 'Shark 2016' },
+          { labelEn: 'Booma CS (2004–2013)', labelAr: 'بومة (2004–2013)', token: 'Booma 2010' },
+        ],
+      },
+      { en: 'Xpander', ar: 'إكسباندر', query: 'Mitsubishi Xpander', gens: [{ labelEn: '2019–2026', labelAr: '2019–2026', token: '2022' }] },
+      { en: 'Suzuki Swift', ar: 'سوزوكي سويفت', query: 'Suzuki Swift', gens: [{ labelEn: '2018–2026', labelAr: '2018–2026', token: '2022' }] },
+      { en: 'Suzuki Dzire', ar: 'سوزوكي ديزاير', query: 'Suzuki Dzire', gens: [{ labelEn: '2018–2026', labelAr: '2018–2026', token: '2022' }] },
+      { en: 'Suzuki Ciaz', ar: 'سوزوكي سياز', query: 'Suzuki Ciaz', gens: [{ labelEn: '2015–2026', labelAr: '2015–2026', token: '2021' }] },
+    ],
+  },
+  {
+    id: 'honda',
+    en: 'Honda',
+    ar: 'هوندا',
+    models: [
+      {
+        en: 'Civic', ar: 'سيفيك', query: 'Honda Civic',
+        gens: [
+          { labelEn: '10th/11th (2016–2026)', labelAr: '2016–2026', token: '2020' },
+          { labelEn: '8th FD (2006–2011)', labelAr: '2006–2011 (FD)', token: '2009' },
+        ],
+      },
+      { en: 'City', ar: 'سيتي', query: 'Honda City', gens: [{ labelEn: '2015–2026', labelAr: '2015–2026', token: '2021' }] },
+      { en: 'CR-V', ar: 'CR-V', query: 'Honda CR-V', gens: [{ labelEn: '2015–2026', labelAr: '2015–2026', token: '2020' }] },
+    ],
+  },
+  {
+    id: 'chery-jetour',
+    en: 'Chery & Jetour',
+    ar: 'شيري وجيتور',
+    models: [
+      { en: 'Chery Arrizo 5', ar: 'شيري أريزو 5', query: 'Chery Arrizo 5', gens: [{ labelEn: '2019–2026', labelAr: '2019–2026', token: '2022' }] },
+      { en: 'Chery Tiggo 7 / Pro', ar: 'شيري تيجو 7 / برو', query: 'Chery Tiggo 7', gens: [{ labelEn: '2019–2026', labelAr: '2019–2026', token: '2023' }] },
+      { en: 'Jetour X70', ar: 'جيتور X70', query: 'Jetour X70', gens: [{ labelEn: '2020–2026', labelAr: '2020–2026', token: '2023' }] },
+      { en: 'Jetour Dashing', ar: 'جيتور داشينج', query: 'Jetour Dashing', gens: [{ labelEn: '2023–2026', labelAr: '2023–2026', token: '2024' }] },
+    ],
+  },
+  {
+    id: 'mg-saic',
+    en: 'MG',
+    ar: 'إم جي (MG)',
+    models: [
+      { en: 'MG 5', ar: 'إم جي 5', query: 'MG5', gens: [{ labelEn: '2019–2026', labelAr: '2019–2026', token: '2022' }] },
+      { en: 'MG ZS', ar: 'إم جي ZS', query: 'MG ZS', gens: [{ labelEn: '2019–2026', labelAr: '2019–2026', token: '2022' }] },
+      { en: 'MG HS', ar: 'إم جي HS', query: 'MG HS', gens: [{ labelEn: '2020–2026', labelAr: '2020–2026', token: '2022' }] },
+      { en: 'MG 6', ar: 'إم جي 6', query: 'MG 6', gens: [{ labelEn: '2019–2026', labelAr: '2019–2026', token: '2022' }] },
+    ],
+  },
+  {
+    id: 'geely',
+    en: 'Geely',
+    ar: 'جيلي',
+    models: [
+      { en: 'Coolray', ar: 'كولراي', query: 'Geely Coolray', gens: [{ labelEn: '2021–2026', labelAr: '2021–2026', token: '2023' }] },
+      { en: 'Emgrand 7', ar: 'إمجراند 7', query: 'Geely Emgrand 7', gens: [{ labelEn: '2013–2020', labelAr: '2013–2020', token: '2017' }] },
+      { en: 'GX3 Pro', ar: 'GX3 برو', query: 'Geely GX3 Pro', gens: [{ labelEn: '2023–2026', labelAr: '2023–2026', token: '2024' }] },
+    ],
+  },
+  {
+    id: 'changan-gwm',
+    en: 'BYD · Changan · Haval',
+    ar: 'بي واي دي وشانجان وهافال',
+    models: [
+      { en: 'BYD F3', ar: 'بي واي دي F3', query: 'BYD F3', gens: [{ labelEn: '2010–2026', labelAr: '2010–2026', token: '2021' }] },
+      { en: 'Changan CS55 Plus', ar: 'شانجان CS55 بلس', query: 'Changan CS55 Plus', gens: [{ labelEn: '2022–2026', labelAr: '2022–2026', token: '2023' }] },
+      { en: 'Haval Jolion', ar: 'هافال جوليون', query: 'Haval Jolion', gens: [{ labelEn: '2021–2026', labelAr: '2021–2026', token: '2023' }] },
     ],
   },
   {
     id: 'vgv',
     en: 'VGV',
-    ar: 'في جي في',
+    ar: 'في جي في (VGV)',
     models: [
-      { label: 'U70 Pro', query: 'VGV U70 Pro' },
-      { label: 'U75 Plus', query: 'VGV U75 Plus' },
-      { label: 'U70 Plus', query: 'VGV U70 Plus' },
-      { label: 'VX7', query: 'VGV VX7' },
+      { en: 'U70 Pro', ar: 'U70 برو', query: 'VGV U70 Pro', gens: [{ labelEn: '2021–2026', labelAr: '2021–2026', token: '2023' }] },
+      { en: 'U75 Plus', ar: 'U75 بلس', query: 'VGV U75 Plus', gens: [{ labelEn: '2021–2026', labelAr: '2021–2026', token: '2023' }] },
+      { en: 'U70 Plus', ar: 'U70 بلس', query: 'VGV U70 Plus', gens: [{ labelEn: '2021–2026', labelAr: '2021–2026', token: '2023' }] },
+      { en: 'VX7', ar: 'VX7', query: 'VGV VX7', gens: [{ labelEn: '2022–2026', labelAr: '2022–2026', token: '2023' }] },
     ],
   },
 ];
@@ -140,7 +329,7 @@ const ESSENTIAL_PARTS = [
   { id: 'cabin_filter', en: 'A/C Filter', ar: 'فلتر تكييف', qEn: 'cabin filter', qAr: 'فلتر تكييف' },
   { id: 'spark_plug', en: 'Spark Plugs', ar: 'بوجيهات', qEn: 'spark plug', qAr: 'بوجيهات' },
   { id: 'shock_absorber', en: 'Shock Absorbers', ar: 'مساعدين', qEn: 'shock absorber', qAr: 'مساعدين' },
-  { id: 'wiper', en: 'Wipers', ar: 'مساحات', qEn: 'wiper', qAr: 'مساحات' },
+  { id: 'water_pump', en: 'Water Pump', ar: 'طرمبة مية', qEn: 'water pump', qAr: 'طرمبة مية' },
   { id: 'all', en: 'All Parts', ar: 'كل القطع', qEn: '', qAr: '' },
 ];
 
@@ -154,10 +343,6 @@ const EVERYDAY_PROBLEMS = [
 
 type PanelMode = 'none' | 'car' | 'problem';
 
-/**
- * Calm, clutter-free homepage helper using progressive disclosure:
- * Shows ONLY 4 quiet pills below the search bar — nothing overwhelms a normal driver until tapped.
- */
 export function QuickCarFinder({
   onSearch,
   onPickPart,
@@ -169,16 +354,23 @@ export function QuickCarFinder({
   const [panel, setPanel] = useState<PanelMode>('none');
   const [brandIdx, setBrandIdx] = useState(0);
   const [modelIdx, setModelIdx] = useState(0);
+  const [genIdx, setGenIdx] = useState(0);
   const [partIdx, setPartIdx] = useState(0);
 
-  const activeBrand = BRAND_GROUPS[brandIdx];
+  const activeBrand = BRAND_GROUPS[brandIdx] ?? BRAND_GROUPS[0];
   const activeModel = activeBrand.models[modelIdx] ?? activeBrand.models[0];
-  const activePart = ESSENTIAL_PARTS[partIdx];
-  const builtQuery = [activeModel.query, en ? activePart.qEn : activePart.qAr].filter(Boolean).join(' ');
+  const activeGen = activeModel.gens[genIdx] ?? activeModel.gens[0];
+  const activePart = ESSENTIAL_PARTS[partIdx] ?? ESSENTIAL_PARTS[0];
+  const builtQuery = [
+    activeModel.query,
+    activeGen?.token ?? '',
+    en ? activePart.qEn : activePart.qAr,
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   return (
     <div className="mt-5">
-      {/* Calm 4-pill row — Google-clean default state */}
       <div className="flex flex-wrap items-center justify-center gap-2">
         <button
           type="button"
@@ -226,14 +418,14 @@ export function QuickCarFinder({
         </Link>
       </div>
 
-      {/* On-demand Panel A: Simple 2-step Car Picker */}
+      {/* On-demand Panel A: Clean 3-Step Car, Generation & Part Picker across all 14 active families */}
       {panel === 'car' && (
         <section
           aria-label={en ? 'Pick your car' : 'اختار عربيتك'}
           className="cb-fade-up mt-4 rounded-3xl border border-slate-200/90 bg-white p-5 shadow-sm"
         >
           <p className="text-xs font-bold text-slate-500">
-            {en ? '1. Brand & Model' : '١. اختار الماركة والموديل'}
+            {en ? '1. Family & Model' : '١. اختار العائلة والموديل'}
           </p>
           <div className="mt-2.5 flex flex-wrap gap-1.5">
             {BRAND_GROUPS.map((b, i) => (
@@ -244,8 +436,9 @@ export function QuickCarFinder({
                 onClick={() => {
                   setBrandIdx(i);
                   setModelIdx(0);
+                  setGenIdx(0);
                 }}
-                className={`cb-pill rounded-full border px-3.5 py-1.5 text-xs font-extrabold ${
+                className={`cb-pill rounded-full border px-3 py-1.5 text-xs font-extrabold ${
                   i === brandIdx
                     ? 'border-[#103f39] bg-[#103f39] text-white'
                     : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-teal-500'
@@ -259,24 +452,60 @@ export function QuickCarFinder({
           <div className="mt-3 flex flex-wrap gap-2">
             {activeBrand.models.map((m, i) => (
               <button
-                key={m.label}
+                key={m.en}
                 type="button"
                 aria-pressed={i === modelIdx}
-                onClick={() => setModelIdx(i)}
-                dir="ltr"
-                className={`cb-pill rounded-xl border px-3.5 py-1.5 text-xs font-bold ${
+                onClick={() => {
+                  setModelIdx(i);
+                  setGenIdx(0);
+                }}
+                className={`cb-pill inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-1.5 text-xs font-bold ${
                   i === modelIdx
                     ? 'border-teal-700 bg-teal-50 text-teal-950 ring-1 ring-teal-700'
                     : 'border-slate-200 bg-white text-slate-700 hover:border-teal-400'
                 }`}
               >
-                {m.label}
+                {en ? (
+                  <bdi dir="ltr">{m.en}</bdi>
+                ) : (
+                  <>
+                    <span>{m.ar}</span>
+                    <span className="text-[10px] font-semibold text-slate-500">
+                      <bdi dir="ltr">({m.en})</bdi>
+                    </span>
+                  </>
+                )}
               </button>
             ))}
           </div>
 
+          {activeModel.gens.length > 0 && (
+            <>
+              <p className="mt-4 text-xs font-bold text-slate-500">
+                {en ? '2. Generation / Year' : '٢. اختار الجيل أو سنة الموديل'}
+              </p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {activeModel.gens.map((g, i) => (
+                  <button
+                    key={g.token}
+                    type="button"
+                    aria-pressed={i === genIdx}
+                    onClick={() => setGenIdx(i)}
+                    className={`cb-pill rounded-xl border px-3 py-1.5 text-xs font-bold ${
+                      i === genIdx
+                        ? 'border-teal-700 bg-teal-50 text-teal-950 ring-1 ring-teal-700'
+                        : 'border-slate-200 bg-white text-slate-700 hover:border-teal-400'
+                    }`}
+                  >
+                    {en ? <bdi dir="ltr">{g.labelEn}</bdi> : g.labelAr}
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
+
           <p className="mt-4 text-xs font-bold text-slate-500">
-            {en ? '2. What do you need?' : '٢. محتاج قطعة إيه؟'}
+            {en ? '3. What do you need?' : '٣. محتاج قطعة إيه؟'}
           </p>
           <div className="mt-2 flex flex-wrap gap-2">
             {ESSENTIAL_PARTS.map((p, i) => (
@@ -304,8 +533,8 @@ export function QuickCarFinder({
             >
               <Search size={16} aria-hidden />
               {en
-                ? `Search ${activeModel.label} ${activePart.en}`
-                : `ابحث عن ${activePart.ar} لـ ${activeModel.label}`}
+                ? `Search ${activeModel.en} ${activePart.en}`
+                : `ابحث عن ${activePart.ar} لـ ${activeModel.ar}`}
             </button>
           </div>
         </section>

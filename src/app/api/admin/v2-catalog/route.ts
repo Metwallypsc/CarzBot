@@ -65,6 +65,7 @@ const postSchema = z.discriminatedUnion('action', [
     vehicleModel: z.string().trim().min(1).max(80),
     yearsLabel: z.string().trim().max(40).optional(),
     specs: z.string().trim().max(300).optional(),
+    sourceProof: z.string().trim().min(5).max(500),
     safetySensitive: z.boolean().default(false),
   }),
   z.object({
@@ -181,10 +182,11 @@ export async function GET(request: Request) {
       );
     }
 
-    // Default: parts
+    // Default: parts (strictly active verified parts unless includeInactive=true is passed)
     const like = q ? `%${q}%` : null;
     const famFilter = family !== 'all' ? family : null;
     const srcFilter = source !== 'all' ? source : null;
+    const includeInactive = url.searchParams.get('includeInactive') === 'true';
 
     const [items, totalRows] = await Promise.all([
       sql`
@@ -198,6 +200,7 @@ export async function GET(request: Request) {
           pg.source_kind,
           pg.best_tier,
           pg.safety_sensitive,
+          pg.active,
           (SELECT count(*)::int FROM carzbot_v2.part_numbers pn WHERE pn.part_group_id = pg.id) AS numbers_count,
           (SELECT count(*)::int FROM carzbot_v2.vehicle_fitments vf WHERE vf.part_group_id = pg.id AND vf.is_egypt_market = TRUE) AS fitments_count,
           COALESCE(
@@ -205,7 +208,8 @@ export async function GET(request: Request) {
             '{}'::text[]
           ) AS active_overrides
         FROM carzbot_v2.part_groups pg
-        WHERE (${famFilter}::text IS NULL OR pg.family_slug = ${famFilter})
+        WHERE (${includeInactive}::boolean OR pg.active = TRUE)
+          AND (${famFilter}::text IS NULL OR pg.family_slug = ${famFilter})
           AND (${srcFilter}::text IS NULL OR pg.source_kind = ${srcFilter})
           AND (
             ${like}::text IS NULL
@@ -219,7 +223,7 @@ export async function GET(request: Request) {
             )
           )
         ORDER BY
-          CASE pg.source_kind WHEN 'master_family' THEN 0 WHEN 'llm_approved' THEN 1 ELSE 2 END,
+          CASE pg.source_kind WHEN 'phase4_egypt_core' THEN 0 WHEN 'ws3_egypt_top25' THEN 0 WHEN 'master_family' THEN 1 WHEN 'llm_approved' THEN 2 ELSE 3 END,
           pg.updated_at DESC,
           pg.id ASC
         LIMIT ${pageSize} OFFSET ${offset}
@@ -227,7 +231,8 @@ export async function GET(request: Request) {
       sql`
         SELECT count(*)::int AS total
         FROM carzbot_v2.part_groups pg
-        WHERE (${famFilter}::text IS NULL OR pg.family_slug = ${famFilter})
+        WHERE (${includeInactive}::boolean OR pg.active = TRUE)
+          AND (${famFilter}::text IS NULL OR pg.family_slug = ${famFilter})
           AND (${srcFilter}::text IS NULL OR pg.source_kind = ${srcFilter})
           AND (
             ${like}::text IS NULL
@@ -400,11 +405,13 @@ export async function POST(request: Request) {
       await sql`
         INSERT INTO carzbot_v2.part_groups
           (id, family_slug, system_slug, category, photo_category, name_en, name_ar,
-           specs, safety_sensitive, best_tier, source_kind, updated_at)
+           specs, safety_sensitive, best_tier, source_kind,
+           active, verification_status, source_proof, updated_at)
         VALUES (
           ${id}, ${d.familySlug}, ${sysSlug}, ${d.category}, ${d.category},
           ${d.nameEn}, ${d.nameAr}, ${d.specs ?? ''}, ${d.safetySensitive},
-          'manufacturer_catalog', 'admin_manual', now()
+          'manufacturer_catalog', 'admin_manual',
+          TRUE, 'verified_primary', ${d.sourceProof}, now()
         )
       `;
       if (d.oemNumber) {

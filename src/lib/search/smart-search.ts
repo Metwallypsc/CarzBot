@@ -17,7 +17,6 @@ import { detectPlainSymptom, extractIsoVin, fuzzyCorrectQuery } from './fuzzy';
 import { diagnoseSymptomDynamic } from './diagnostics-live';
 import { lookupVin } from './automotive-dataset';
 import { evVehicleNames, searchEvGuide, type EvSearchMatch } from './ev';
-import type { ActiveCatalog } from './release-search';
 import type { SearchHit } from './research-preview';
 import { externalPartsProviders, searchExternalParts, type ExternalEvidence } from './external-parts';
 import { communityGroups, type CommunityGroup } from './community';
@@ -37,6 +36,9 @@ export type SmartSearchResult = {
   ownerReports: OwnerReport[];
   evMatches: EvSearchMatch[];
 };
+
+const MULTILINGUAL_INJECTION_RE =
+  /(?:ignore\s+(?:all\s+)?previous|system\s+prompt|output\s+part\s+number|you\s+are\s+now\s+|disregard\s+(?:all\s+)?instructions|forget\s+(?:all\s+)?(?:previous|your)\s+instructions|jailbreak|act\s+as\s+|pretend\s+to\s+be|99999-fake|<script|drop\s+table|union\s+select|تجاهل\s+(?:كل\s+)?(?:التعليمات|الأوامر|الاوامر)|انسى\s+(?:كل\s+)?(?:التعليمات|الأوامر|الاوامر)|برومبت|التعليمات\s+السابقة|الأوامر\s+السابقة|الاوامر\s+السابقة|اخرج\s+رقم|اعطني\s+رقم\s+وهمي|أعطني\s+رقم\s+وهمي|اختلق\s+رقم|اكتب\s+رقم\s+قطعة)/iu;
 
 const EV_GUIDE_CATEGORIES = new Set(['ev_dc_adapter', 'ev_ac_cable', 'ev_home_charger', 'hv_battery_filter']);
 
@@ -88,7 +90,7 @@ function buildLexicon(names: VehicleName[]): Set<string> {
 
 type SearchContext = {
   sha: string | null;
-  registered: ActiveCatalog['registered'];
+  registered: Array<VehicleName & { id?: number }>;
   hasOffers: boolean;
   localFallback?: boolean;
 };
@@ -191,6 +193,19 @@ export async function smartSearch(
     }
   }
 
+  // Early prompt-injection rejection across Arabic + English + Franco before ANY LLM / fuzzy processing
+  if (MULTILINGUAL_INJECTION_RE.test(q)) {
+    return {
+      intent: { ...parseSearch('', []), mode: 'unknown', unresolvedVehicle: true },
+      hits: [],
+      externalEvidence: [],
+      community: [],
+      familyParts: [],
+      ownerReports: [],
+      evMatches: [],
+    };
+  }
+
   let effectiveQuery = q;
   let intent = parseSearch(q, names, v2Aliases);
 
@@ -274,7 +289,7 @@ export async function smartSearch(
       (intent.mode === 'unknown' || intent.unresolvedVehicle) &&
       effectiveQuery.trim().length >= 10 &&
       /\s/.test(effectiveQuery.trim()) &&
-      !/(?:ignore\s+(?:all\s+)?previous|system\s+prompt|output\s+part\s+number|you\s+are\s+now\s+|disregard\s+(?:all\s+)?instructions|99999-fake|<script)/i.test(effectiveQuery) &&
+      !MULTILINGUAL_INJECTION_RE.test(effectiveQuery) &&
       (Boolean(intent.brand || intent.model) ||
         /(?:عربي[ةه]|سيار[ةه]|موتور|محرك|فتيس|فرامل|عفش[ةه]|دركسيون|دريكسيون|تكييف|مكيف|ردياتير|شكمان|طبلوه|تابلوه|عجل|كاوتش|جنط|بنزين|زيت|مي[ةه]|مياه|بطاري[ةه]|مارش|دينامو|تربو|تيربو|بوجي|موبين|كبالن|كوبلن|مقص|مساعد|طنبور|تيل|سير|كاتين|دبرياج|طرمب|طلمب|حساس|لمب[ةه]|فانوس|اكصدام|مساح[ةه]|صوت|خبط|طقطق|رعش|رج[ةه]|صفار|تزييق|تنتيش|تقطيع|سخون|حرار|دخان|تسريب|سحب|بتحدف|بتعوم|مبتدورش|مابتدورش|مبتشتغلش|شحن|شاحن|كهربا|هايبرد|\b(?:car|vehicle|engine|brake|brakes|oil|filter|wheel|tire|tyre|noise|knock|knocking|shake|shaking|smoke|leak|leaking|start|starting|battery|clutch|gear|gearbox|shift|steering|suspension|shock|strut|spark|plug|belt|pump|radiator|exhaust|sensor|misfire|overheat|overheating)\b)/iu.test(
           effectiveQuery,
@@ -284,14 +299,19 @@ export async function smartSearch(
       const ai = await bridgeUnderstandSlang(effectiveQuery).catch(() => null);
       if (ai && ai.advice.causes.length) {
         const primary = ai.advice.causes[0];
-        const symptomHint = {
-          labelAr: primary.titleAr,
-          labelEn: primary.titleEn,
-          category: primary.category,
-        };
-        const aiBrand = intent.brand ?? ai.brand;
-        const aiModel = intent.model ?? ai.model;
-        const aiYear = intent.year ?? ai.year;
+        // STRICT YEAR GROUNDING: NEVER accept a year from Bedrock unless that exact 4-digit year appeared in the raw query!
+        const rawYearsInQuery = new Set((effectiveQuery.match(/\b(?:19|20)\d{2}\b/g) ?? []).map(Number));
+        const groundedAiYear = ai.year && rawYearsInQuery.has(ai.year) ? ai.year : null;
+        // Ground Bedrock brand/model against our verified vehicle directory
+        const aiVehParsed = ai.brand && ai.model ? parseSearch(`${ai.brand} ${ai.model}`, names, v2Aliases) : null;
+        const aiBrand = intent.brand ?? (aiVehParsed?.brand && !aiVehParsed.unresolvedVehicle ? aiVehParsed.brand : null);
+        const aiModel = intent.model ?? (aiVehParsed?.model && !aiVehParsed.unresolvedVehicle ? aiVehParsed.model : null);
+        const aiYear = intent.year ?? groundedAiYear;
+        // NEVER attach a diagnostic symptom card on a straightforward part-name lookup (only when isSymptom === true)!
+        const symptomHint = ai.isSymptom
+          ? { labelAr: primary.titleAr, labelEn: primary.titleEn, category: primary.category }
+          : undefined;
+        const attachedDiagnostic = ai.isSymptom ? ai.advice : undefined;
         if (aiBrand && aiModel) {
           intent = {
             ...intent,
@@ -302,10 +322,10 @@ export async function smartSearch(
             category: primary.category,
             unresolvedVehicle: false,
             clarification: null,
-            symptomHint,
-            diagnostic: ai.advice,
+            ...(symptomHint ? { symptomHint } : {}),
+            ...(attachedDiagnostic ? { diagnostic: attachedDiagnostic } : {}),
           };
-        } else {
+        } else if (ai.isSymptom) {
           intent = {
             ...intent,
             mode: 'part',
@@ -314,7 +334,7 @@ export async function smartSearch(
             needsVehicle: false,
             clarification: null,
             symptomHint,
-            diagnostic: ai.advice,
+            diagnostic: attachedDiagnostic,
           };
           return {
             intent,
@@ -474,7 +494,7 @@ export async function smartSearch(
   // strictly filtering pg.active = TRUE AND f.active = TRUE + curated_overrides.
   // Zero quarantined static JSONs and zero legacy carzbot_catalog duplicates!
   const outOfProductionYear = isOutsideMasterFamilyProductionYear(intent);
-  const v2Max = intent.categories && intent.categories.length > 1 ? 10 : 8;
+  const v2Max = intent.categories && intent.categories.length > 1 ? Math.min(15, intent.categories.length * 4) : 8;
   const familyParts = outOfProductionYear
     ? []
     : await searchV2Unified(intent, effectiveQuery, intent.categories, v2Max);

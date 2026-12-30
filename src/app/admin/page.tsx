@@ -17,10 +17,10 @@ export default async function AdminDashboard() {
     `,
     v2
       ? v2`SELECT
-          (SELECT count(DISTINCT family_slug)::int FROM carzbot_v2.egypt_vehicles) AS families,
-          (SELECT count(*)::int FROM carzbot_v2.egypt_vehicles WHERE sold_in_egypt = TRUE) AS egypt_vehicles,
-          (SELECT count(*)::int FROM carzbot_v2.part_groups) AS part_groups,
-          (SELECT count(*)::int FROM carzbot_v2.vehicle_fitments WHERE is_egypt_market = TRUE) AS fitments,
+          (SELECT count(*)::int FROM carzbot_v2.families WHERE active = TRUE) AS families,
+          (SELECT count(*)::int FROM carzbot_v2.egypt_vehicles ev JOIN carzbot_v2.families f ON f.slug = ev.family_slug WHERE ev.active = TRUE AND f.active = TRUE AND ev.sold_in_egypt = TRUE) AS egypt_vehicles,
+          (SELECT count(*)::int FROM carzbot_v2.part_groups pg JOIN carzbot_v2.families f ON f.slug = pg.family_slug WHERE pg.active = TRUE AND f.active = TRUE) AS part_groups,
+          (SELECT count(*)::int FROM carzbot_v2.vehicle_fitments vf JOIN carzbot_v2.part_groups pg ON pg.id = vf.part_group_id JOIN carzbot_v2.families f ON f.slug = pg.family_slug WHERE pg.active = TRUE AND f.active = TRUE AND vf.is_egypt_market = TRUE) AS fitments,
           (SELECT count(*)::int FROM carzbot_v2.llm_extractions WHERE status = 'pending') AS pending_ai,
           (SELECT count(*)::int FROM carzbot_v2.demand_backlog WHERE status = 'open') AS open_demand
         `.catch(() => [])

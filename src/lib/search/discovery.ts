@@ -3,10 +3,11 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import photos from './vehicle-photos.json';
 import groups from './vehicle-groups.json';
-import { previewEnabled } from './local-preview';
 import { canonicalBrand, canonicalModel, matchesDisplacement, nameSelector, norm, type Intent, type VehicleName } from './intent';
 import type { SearchHit } from './research-preview';
 import type { VehicleInfo } from './vehicle-types';
+
+const previewEnabled = () => false;
 
 // Node 22 ships SQLite. The application also supports a catalog-only startup without the local imports.
 type Reader = {prepare(sql:string):{all(...args:(string|number|null)[]):unknown[]}; close():void};

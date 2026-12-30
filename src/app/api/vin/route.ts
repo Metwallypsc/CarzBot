@@ -116,7 +116,7 @@ export async function POST(request: Request) {
 
     const includeFluids = parsed.data.includeFluids ?? true;
     const includeMaintenance = parsed.data.includeMaintenance ?? true;
-    const vinCacheKey = `vin:v2:${cacheDigest([
+    const vinCacheKey = `vin:v3:${cacheDigest([
       vin,
       lang,
       String(includeFluids),

@@ -1,5 +1,6 @@
 "use client";
 import {useText} from "@/components/language";
+import {cdnImageUrl} from '@/lib/media-cdn';
 import {ZoomPhoto} from './zoom-photo';
 
 // Only a specific maker and exact printed number may select these originals.
@@ -9,7 +10,7 @@ export function PartPhoto({maker,mpn,detail=false}:{maker?:string|null;mpn:strin
   if(maker!=='NGK'||mpn!=='BKR6E')return null;
   return <figure className="mt-4 flex flex-wrap items-center gap-4 rounded-xl bg-slate-50 p-3">
     <div className="flex gap-2">
-      {['ngk-bkr6e-code','ngk-bkr6e'].map((file,i)=><ZoomPhoto credit="Slcreza · CC BY-SA 4.0 · Wikimedia Commons" key={file} src={'/parts/'+file+'.jpg'}
+      {['ngk-bkr6e-code','ngk-bkr6e'].map((file,i)=><ZoomPhoto credit="Slcreza · CC BY-SA 4.0 · Wikimedia Commons" key={file} src={cdnImageUrl('/parts/'+file+'.jpg')}
         alt={i?t("بوجيه NGK BKR6E من جهة العلامة"):t("رقم BKR6E المطبوع على البوجيه")}
         width={detail?132:74} height={detail?235:132} className="rounded-lg object-contain"/>)}
     </div>

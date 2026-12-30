@@ -41,6 +41,7 @@ export type DemandRow = {
 export type V2Stats = {
   vehicles: number;
   part_groups: number;
+  quarantined_part_groups?: number;
   part_numbers: number;
   fitments: number;
   pending_extractions: number;
@@ -213,8 +214,13 @@ export function ReviewConsole({
           <p className="mt-1 text-2xl font-black text-slate-950">{stats.vehicles ?? 0}</p>
         </div>
         <div className="rounded-2xl border bg-white p-4">
-          <p className="text-xs font-bold text-slate-500">مجموعات القطع</p>
+          <p className="text-xs font-bold text-slate-500">مجموعات القطع النشطة</p>
           <p className="mt-1 text-2xl font-black text-slate-950">{(stats.part_groups ?? 0).toLocaleString()}</p>
+          {typeof stats.quarantined_part_groups === "number" && stats.quarantined_part_groups > 0 && (
+            <p className="mt-0.5 text-[11px] font-semibold text-amber-800">
+              معزولة (Quarantined): {stats.quarantined_part_groups.toLocaleString()}
+            </p>
+          )}
         </div>
         <div className="rounded-2xl border bg-white p-4">
           <p className="text-xs font-bold text-slate-500">أرقام OEM وبدائل</p>

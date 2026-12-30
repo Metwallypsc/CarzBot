@@ -299,6 +299,8 @@ export async function loadFamilyBySlug(slug: string): Promise<{
         ORDER BY
           CASE pg.source_kind
             WHEN 'phase4_egypt_core' THEN 0
+            WHEN 'ws3_egypt_top25' THEN 0
+            WHEN 'ws2_reverified' THEN 0
             WHEN 'master_family' THEN 1
             WHEN 'admin_manual' THEN 2
             WHEN 'mannfilter_catalog' THEN 3
@@ -497,7 +499,7 @@ export async function loadFamilyBySlug(slug: string): Promise<{
         nameAr: ov?.nameAr || r.name_ar || r.name_en,
         position: r.position || '',
         vgvModels: [...matchedModelSlugs],
-        engineCodes: rawFits.map(d => d.engine_spec).filter(Boolean).slice(0, 4),
+        engineCodes: [...new Set(rawFits.map(d => (d.engine_spec || '').trim()).filter(Boolean))].slice(0, 4),
         oemNumbers: oems,
         specs: r.specs || '',
         warnings: r.warnings || '',

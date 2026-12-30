@@ -552,12 +552,12 @@
       "voltageClass": "400V",
       "rangeKm": 1032,
       "rangeCycle": "CLTC",
-      "egyptPortMode": "gbt_or_ccs2",
+      "egyptPortMode": "ccs2",
       "ports": [
         "ccs2"
       ],
-      "egyptNoteAr": "متوفرة في مصر بنسخة الصين (GB/T) ونسخة التصدير الأوروبية (CCS2) — معمارية شحن عالية السرعة.",
-      "egyptNoteEn": "Available in Egypt in China-spec (GB/T) and EU export (CCS2) trims.",
+      "egyptNoteAr": "متوفرة رسمياً في مصر بمنفذ Type 2 AC و CCS2 DC أوروبي قياسي — تعمل مباشرة على محطات الشحن السريع في مصر بدون تحويلة GB/T.",
+      "egyptNoteEn": "Official Egypt spec uses native European Type 2 AC & CCS2 DC — charges directly on Egypt's public CCS2 stations without any GB/T adapter.",
       "cabinFilterId": null,
       "hvFilterId": null,
       "source": "OpenEV Data v1.24.0 (6 trims · CDLA-Permissive-2.0)"
@@ -1160,8 +1160,8 @@
       "rangeCycle": "Self-charging HEV",
       "egyptPortMode": "self_charging_hev",
       "ports": [],
-      "egyptNoteAr": "هايبرد ذاتية الشحن بمحرك 1.6 T-GDi Smartstream — تشارك نفس فلتر زيت توسان NX4 وسبورتاج NQ5 البنزين (26350-2M000 / MANN HU 6035 z) وزيت 0W-20 API SP!",
-      "egyptNoteEn": "Self-charging 1.6 T-GDi Smartstream hybrid — shares the exact cartridge oil filter (26350-2M000 / MANN HU 6035 z) and 0W-20 API SP oil with petrol Tucson NX4 / Sportage NQ5.",
+      "egyptNoteAr": "هايبرد ذاتية الشحن بمحرك 1.6 T-GDi Smartstream — تشارك نفس فلتر زيت توسان NX4 وسبورتاج NQ5 البنزين (26350-2M000 / MANN HU 7070 z) وزيت 0W-20 API SP!",
+      "egyptNoteEn": "Self-charging 1.6 T-GDi Smartstream hybrid — shares the exact cartridge oil filter (26350-2M000 / MANN HU 7070 z) and 0W-20 API SP oil with petrol Tucson NX4 / Sportage NQ5.",
       "cabinFilterId": null,
       "hvFilterId": null,
       "source": "Hyundai-Kia OEM & MANN-FILTER Catalog"
@@ -1195,7 +1195,6 @@
         "toyota-bz4x",
         "bmw-ix3",
         "audi-q4-etron",
-        "zeekr-001",
         "xpeng-g6",
         "vw-id6",
         "byd-qin-plus-dmi",
@@ -1245,7 +1244,6 @@
         "bmw-ix3",
         "audi-q4-etron",
         "chery-tiggo-7-phev",
-        "zeekr-001",
         "xpeng-g6",
         "vw-id6",
         "byd-qin-plus-dmi",
@@ -2123,13 +2121,13 @@
       "category": "oil_filter",
       "system": "phev_engine",
       "nameAr": "فلتر زيت محرك البنزين لسيارات BYD DM-i (سونج بلس · سيل U · تشين بلس · ديستروير 05)",
-      "nameEn": "BYD DM-i 1.5L Petrol Engine Oil Filter (472ZQA-1017100 / MANN W 712/93)",
-      "plainExplanationAr": "السيارات الهايبرد بشحن (BYD DM-i) فيها محرك بنزين 1.5L (BYD472QA) بيحتاج تغيير زيت 0W-20 API SP وفلتر زيت بانتظام! يتوافق مباشرة مع MANN W 712/93 و MAHLE OC 593/4.",
-      "plainExplanationEn": "BYD DM-i plug-in hybrids still run a 1.5L Xiaoyun petrol engine (BYD472QA) requiring 0W-20 API SP oil and periodic oil filter changes (472ZQA-1017100 / MANN W 712/93).",
-      "standard": "BYD OE 472ZQA-1017100 / 473QA-1017010 · MANN W 712/93 · MAHLE OC 593/4",
-      "powerRating": "Spin-on Oil Filter + 0W-20 API SP Engine Oil",
-      "safetyNoteAr": "تُحسب صيانة زيت المحرك في DM-i بعدد كيلومترات تشغيل البنزين (HEV km) أو مرة سنوياً أيهما أقرب.",
-      "safetyNoteEn": "Follow HEV engine-running mileage (or 12 months max) for DM-i oil changes, using 0W-20 API SP.",
+      "nameEn": "BYD DM-i 1.5L Xiaoyun Engine Oil Filter (BYD472QA/QC · 472ZQA-1017100 / 473QA-1017010)",
+      "plainExplanationAr": "السيارات الهايبرد بشحن (BYD DM-i) فيها محرك بنزين 1.5L (BYD472QA / BYD472QC) بيحتاج تغيير زيت 0W-20 API SP وفلتر زيت قلوظ M20×1.5 مقاس ~68×86 مم مع صمام منع ارتجاع (472ZQA-1017100 / 473QA-1017010 — بدائل Hengst H97W05 أو Febi 32100 أو Bosch 0 451 103 372).",
+      "plainExplanationEn": "BYD DM-i plug-in hybrids run the 1.5L Xiaoyun engine (BYD472QA/QC) requiring 0W-20 API SP oil and an M20×1.5 spin-on oil filter (~68×86 mm, 54 mm gasket ID, anti-drainback valve): BYD OE 472ZQA-1017100 / 473QA-1017010 (cross: Hengst H97W05, Febi 32100, Bosch 0 451 103 372).",
+      "standard": "BYD OE 472ZQA-1017100 / 473QA-1017010 · M20×1.5 · 68×86 mm · Hengst H97W05",
+      "powerRating": "Spin-on M20×1.5 + Anti-Drainback Valve + 0W-20 API SP Oil",
+      "safetyNoteAr": "تُحسب صيانة زيت المحرك في DM-i بعدد كيلومترات تشغيل البنزين (HEV km) أو مرة سنوياً أيهما أقرب. طابق الرقم المطبوع على الفلتر الأصلي (472ZQA-1017100 أو 473QA-1017010) ولا تستخدم فلتر BYD476ZQA التيربو القديم (W 712/93).",
+      "safetyNoteEn": "Follow HEV engine mileage (or 12 months max) with 0W-20 API SP. Match the printed OEM code (472ZQA-1017100 / 473QA-1017010) and do NOT confuse with older BYD476ZQA filters.",
       "appliesToPortModes": [],
       "compatibleModels": [
         "byd-song-plus",
@@ -2139,10 +2137,12 @@
       ],
       "brands": [
         "BYD OEM 472ZQA-1017100",
-        "MANN-FILTER W 712/93",
-        "MAHLE OC 593/4"
+        "BYD OEM 473QA-1017010",
+        "Hengst H97W05",
+        "Febi Bilstein 32100",
+        "Bosch 0 451 103 372"
       ],
-      "sourceUrl": "https://www.mann-filter.com/"
+      "sourceUrl": "https://www.hengst.com/"
     },
     {
       "id": "phev:toyota-hybrid-oil-air-filters",
@@ -2176,11 +2176,11 @@
       "category": "oil_filter",
       "system": "phev_engine",
       "nameAr": "فلتر زيت هيونداي توسان هايبرد وكيا سبورتاج هايبرد (1.6T Smartstream HEV)",
-      "nameEn": "Hyundai Tucson & Kia Sportage Hybrid Oil Filter (26350-2M000 / MANN HU 6035 z)",
-      "plainExplanationAr": "توسان هايبرد وسبورتاج هايبرد بيستخدموا نفس فلتر الزيت الكارتريدج 26350-2M000 (MANN HU 6035 z) المشترك مع توسان NX4 وسبورتاج NQ5 البنزين!",
-      "plainExplanationEn": "Shares the exact cartridge oil filter (26350-2M000 / MANN HU 6035 z) with petrol Smartstream Tucson NX4 and Sportage NQ5, using 0W-20 API SP oil.",
-      "standard": "Hyundai/Kia OE 26350-2M000 · MANN HU 6035 z · 0W-20 API SP",
-      "powerRating": "Cartridge Oil Filter + O-Ring Kit",
+      "nameEn": "Hyundai Tucson & Kia Sportage Hybrid Oil Filter (26350-2M000 / MANN HU 7070 z)",
+      "plainExplanationAr": "توسان هايبرد وسبورتاج هايبرد بيستخدموا نفس فلتر الزيت الكارتريدج 26350-2M000 (MANN HU 7070 z) المشترك مع توسان NX4 وسبورتاج NQ5 البنزين!",
+      "plainExplanationEn": "Shares the exact cartridge oil filter (26350-2M000 / MANN HU 7070 z, H 70-71 mm, OD 65-66 mm, ID 26 mm) with petrol Smartstream Tucson NX4 and Sportage NQ5, using 0W-20 API SP oil.",
+      "standard": "Hyundai/Kia OE 26350-2M000 · MANN HU 7070 z · 0W-20 API SP",
+      "powerRating": "Cartridge Oil Filter (66×71 mm) + O-Ring Kit",
       "safetyNoteAr": "مختلف عن فلتر الزيت الحديد القديم 26300-35504 — تأكد من كود المحرك Smartstream.",
       "safetyNoteEn": "Cartridge style — distinct from older spin-on 26300-35504.",
       "appliesToPortModes": [],
@@ -2189,7 +2189,7 @@
       ],
       "brands": [
         "Hyundai/Kia OE 26350-2M000",
-        "MANN-FILTER HU 6035 z"
+        "MANN-FILTER HU 7070 z"
       ],
       "sourceUrl": "https://www.mann-filter.com/"
     },
@@ -2348,14 +2348,14 @@
     },
     {
       "id": "ev:brakes-dot4lv-regen-care",
-      "category": "brake_pad",
+      "category": "brake_fluid",
       "system": "ev_fluids_brakes",
-      "nameAr": "صيانة فرامل السيارات الكهربائية والهايبرد (تيل الفرامل + زيت DOT 4 LV كل سنتين)",
-      "nameEn": "EV & Hybrid Brake Care (Regen-Friendly Pads + DOT 4 LV Brake Fluid Every 2 Years)",
-      "plainExplanationAr": "بسبب الفرملة الاسترجاعية (Regen)، تيل الفرامل في السيارات الكهربائية بيعيش من 60 لـ 100 ألف كم! لكن زيت الفرامل (DOT 4 LV منخفض اللزوجة) لسه لازم يتغير كل سنتين لحماية منظومة ABS وبلوف الفرامل. ملحوظة: فولكس ID.4/ID.6 فراملها الخلفية طنابير مقفولة (Drum) والأمامية تيل 1EA 698 151.",
-      "plainExplanationEn": "Regenerative braking makes EV/Hybrid brake pads last 60,000–100,000+ km, but DOT 4 LV (Class 6) brake fluid STILL requires flushing every 2 years. Note: VW ID.4/ID.6 use front pads (1EA 698 151) + rear drum brakes.",
-      "standard": "ISO 4925 Class 6 (DOT 4 LV) · VW MEB Front Pads: 1EA 698 151",
-      "powerRating": "Every 2 Years Brake Fluid Flush · Low-Dust Ceramic Pads",
+      "nameAr": "صيانة زيت فرامل السيارات الكهربائية والهايبرد (DOT 4 LV كل سنتين)",
+      "nameEn": "EV & Hybrid Brake Fluid Care (ISO 4925 Class 6 / DOT 4 LV Every 2 Years)",
+      "plainExplanationAr": "بسبب الفرملة الاسترجاعية (Regen)، تيل الفرامل في السيارات الكهربائية والهايبرد بيعيش من 60 لـ 100 ألف كم! لكن زيت الفرامل (DOT 4 LV منخفض اللزوجة) لسه لازم يتغير كل سنتين لحماية منظومة ABS/ESP وبلوف الفرامل.",
+      "plainExplanationEn": "Regenerative braking makes EV/Hybrid pads last 60,000–100,000+ km, but low-viscosity DOT 4 LV (ISO 4925 Class 6) brake fluid STILL requires flushing every 2 years to protect ABS/iBooster valves.",
+      "standard": "ISO 4925 Class 6 (DOT 4 LV Low Viscosity)",
+      "powerRating": "Every 2 Years Brake Fluid Flush",
       "safetyNoteAr": "لا تهمل تغيير زيت الفرامل لمجرد أن التيل لم يتآكل — الرطوبة في زيت الفرامل تتلف وحدة ABS/ESP وتقلل قوة الكبح الطارئ.",
       "safetyNoteEn": "Do not skip 2-year DOT 4 LV brake fluid flushes just because pads look thick — moisture corrodes ABS/iBooster valves.",
       "appliesToPortModes": [],
@@ -2411,10 +2411,58 @@
       ],
       "brands": [
         "ATE SL.6 DOT 4 LV",
-        "Bosch ENV6 DOT 4 LV",
-        "VW Genuine 1EA 698 151 (ID.4/ID.3 Front)"
+        "Bosch ENV6 DOT 4 LV"
       ],
       "sourceUrl": "https://www.ate-brakes.com/"
+    },
+    {
+      "id": "ev:vw-meb-front-pads-1ea698151",
+      "category": "brake_pad",
+      "system": "ev_fluids_brakes",
+      "nameAr": "تيل فرامل أمامي لمنصة فولكس الكهربائية MEB (ID.4 / ID.6 / ID.3 · أودي Q4 · سكودا Enyaq)",
+      "nameEn": "Front Brake Pads — VW Group MEB Platform (1EA 698 151 — ID.4 / ID.6 / ID.3 / Q4 / Enyaq)",
+      "plainExplanationAr": "تيل الفرامل الأمامي المعتمد لمنصة MEB الكهربائية من مجموعة فولكس فاجن (مع العلم أن الفرامل الخلفية في ID.4/ID.6 طنابير مقفولة Drum طويلة العمر).",
+      "plainExplanationEn": "Verified front brake pad set for VW Group MEB EVs (ID.4, ID.6, ID.3, ID.5, Audi Q4 e-tron, Skoda Enyaq). Rear brakes on standard MEB models use long-life drums.",
+      "standard": "VAG OEM 1EA 698 151 (MEB Front Axle Only)",
+      "powerRating": "Front Axle Disc Brake Pad Set",
+      "safetyNoteAr": "قطعة أمان: مخصصة لمنصة VW MEB الكهربائية فقط — تحقق من رقم الشاسيه وحجم الديسك الأمامي (330 مم مقابل 358 مم لنسخ GTX/AWD) قبل التركيب.",
+      "safetyNoteEn": "Safety-critical: VW Group MEB platform ONLY — confirm front rotor diameter (330 mm vs 358 mm GTX/AWD) by VIN before fitting.",
+      "appliesToPortModes": [],
+      "compatibleModels": [
+        "vw-id4",
+        "vw-id6",
+        "vw-id3",
+        "vw-id5",
+        "audi-q4-etron",
+        "skoda-enyaq"
+      ],
+      "brands": [
+        "VW Genuine 1EA 698 151"
+      ],
+      "sourceUrl": "https://www.bremboparts.com/"
+    },
+    {
+      "id": "ev:toyota-corolla-hybrid-pads-front",
+      "category": "brake_pad",
+      "system": "ev_fluids_brakes",
+      "nameAr": "تيل فرامل أمامي تويوتا كورولا هايبرد E210 (123×50×16 مم — Akebono)",
+      "nameEn": "Front Brake Pads — Toyota Corolla Hybrid E210 (04465-47070 / 04465-02440 · Brembo P 83 106)",
+      "plainExplanationAr": "تيل الفرامل الأمامي المعتمد لتويوتا كورولا هايبرد E210 (2019–2026) — نظام Akebono مقاس 123×50×16 مم (WVA 24451).",
+      "plainExplanationEn": "Verified front brake pads for Toyota Corolla Hybrid E210 (2019–2026), Akebono system 123×50×16 mm (WVA 24451): Toyota OE 04465-47070 / 04465-02440, Brembo P 83 106.",
+      "standard": "Toyota OE 04465-47070 / 04465-02440 · Brembo P 83 106 (123×50×16 mm)",
+      "powerRating": "Front Axle · Akebono · WVA 24451",
+      "safetyNoteAr": "قطعة أمان: مخصص لتويوتا كورولا E210 هايبرد (نظام Akebono مقاس 123×50×16 مم) — طابق شكل ومقاس التيل القديم قبل التركيب.",
+      "safetyNoteEn": "Safety-critical: Toyota Corolla E210 Hybrid (Akebono 123×50×16 mm) — compare shape/dimensions against old pad before fitting.",
+      "appliesToPortModes": [],
+      "compatibleModels": [
+        "toyota-corolla-hybrid"
+      ],
+      "brands": [
+        "Toyota Genuine 04465-47070",
+        "Toyota Genuine 04465-02440",
+        "Brembo P 83 106"
+      ],
+      "sourceUrl": "https://www.bremboparts.com/"
     }
   ]
 }

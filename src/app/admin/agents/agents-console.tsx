@@ -9,7 +9,6 @@ import {
   Play,
   PlusCircle,
   RefreshCw,
-  Upload,
   XCircle,
 } from 'lucide-react';
 
@@ -19,6 +18,7 @@ type Counts = {
   egypt_sold_vehicles?: number;
   aliases?: number;
   part_groups?: number;
+  quarantined_part_groups?: number;
   part_numbers?: number;
   fitments?: number;
   overrides?: number;
@@ -72,37 +72,19 @@ const ORACLE_AGENTS = [
     id: 'nightly-egypt-sync',
     title: 'وكيل 1: مزامنة البرونز ← نيون ← تايب سنس',
     schedule: 'يومياً 3:00 ص القاهرة (0 1 * * *)',
-    desc: 'يسحب بيانات S3 Bronze، يطبّق بوابة السوق المصري، يدمج المرادفات الديناميكية وتعديلات المشرف، يمر ببوابة الجودة (7/7)، ويبدّل فهرس البحث Typesense بدون توقف.',
+    desc: 'يسحب بيانات S3 Bronze، يطبّق بوابة السوق المصري، يمر ببوابة الأمان والجودة الصارمة (9/9 فحوصات)، ويبدّل فهرس البحث Typesense بدون توقف.',
   },
   {
     id: 'daily-flywheel-and-backup',
-    title: 'وكيل 2: عجلة الطلبات والنسخ الاحتياطي',
+    title: 'وكيل 2: عجلة الطلبات والنسخ الاحتياطي PG18',
     schedule: 'يومياً 8:00 ص القاهرة (0 6 * * *)',
-    desc: 'يجمع عمليات البحث بدون نتائج وتبليغات المستخدمين داخل demand_backlog ويأخذ نسخة احتياطية يومية لكل أكواد الوكلاء في S3.',
-  },
-  {
-    id: 'inbox-ai-extractor',
-    title: 'وكيل 3: مستخرج صندوق الوارد الذكي (S3 Inbox + Bedrock)',
-    schedule: 'كل 6 ساعات (0 */6 * * *) + فوري عند الرفع',
-    desc: 'يراقب مجلد S3 inbox/ لأي محادثات واتساب أو ملفات CSV للموردين، يحذف الأرقام الشخصية، ويستخرج البدائل عبر AWS Bedrock Nova Lite للمراجعة البشرية.',
-  },
-  {
-    id: 'weekly-public-harvester',
-    title: 'وكيل 4: جامع البيانات العامة (NHTSA vPIC + OpenEV)',
-    schedule: 'أسبوعياً الأحد 4:00 ص القاهرة (0 2 * * 0)',
-    desc: 'يحدّث مواصفات موديلات مصر والسيارات الكهربائية/الهايبرد من المصادر الرسمية المفتوحة ويؤرشفها في S3 Bronze وقاعدة carzbot_v2.',
-  },
-  {
-    id: 'egypt-web-harvester',
-    title: 'وكيل 5: جامع المنتديات والمواقع المصرية (NileMotors + ContactCars + 4 RSS)',
-    schedule: 'كل يومين 5:00 ص القاهرة (0 3 */2 * *)',
-    desc: 'يجمع الموديلات الجديدة في مصر من ContactCars وموضوعات الصيانة وقطع الغيار والأعطال من 18+ قسم بمنتدى نايل موتورز و4 نشرات سيارات مصرية (عالم السيارات · EgyptAutomotive · ArabGT · NileMotors).',
+    desc: 'يجمع عمليات البحث الحقيقية بدون نتائج داخل demand_backlog وينشئ نسخة احتياطية مضغوطة PG18 مع بصمة SHA-256 في S3.',
   },
   {
     id: 'ai-enrichment-agent',
-    title: 'وكيل 6: الذكاء الاصطناعي للترجمة والربط التبادلي وإغلاق النواقص',
+    title: 'وكيل 3: الذكاء الاصطناعي للترجمة وإغلاق النواقص الموثّقة',
     schedule: 'يومياً 4:30 ص القاهرة (30 2 * * *)',
-    desc: 'يملأ أي قطعة ناقصها ترجمة مصرية عبر Bedrock ويخزنها للأبد في S3، يكتشف التوافقات التبادلية المشتركة عبر العائلات الـ 18 تلقائياً، ويغلق النواقص التي تمت تغطيتها.',
+    desc: 'يملأ أي قطعة ناقصها ترجمة مصرية عبر Bedrock ويخزنها في S3، ويغلق نواقص الموديلات فقط عند تغطيتها بـ 5+ قطع موثّقة أساسية.',
   },
 ] as const;
 
@@ -113,11 +95,6 @@ export function AgentsConsole() {
   const [loading, setLoading] = useState(true);
   const [busyAgent, setBusyAgent] = useState<string | null>(null);
   const [toast, setToast] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
-
-  // S3 Inbox Upload state
-  const [inboxFile, setInboxFile] = useState('egypt-mechanic-notes.txt');
-  const [inboxContent, setInboxContent] = useState('');
-  const [uploadingInbox, setUploadingInbox] = useState(false);
 
   // Zero-Code Dynamic Creator state
   const [tab, setTab] = useState<CreatorTab>('family');
@@ -153,6 +130,7 @@ export function AgentsConsole() {
     vehicleModel: '',
     yearsLabel: '2020–2026',
     specs: '',
+    sourceProof: '',
     safetySensitive: false,
   });
   const [aliasForm, setAliasForm] = useState({
@@ -223,51 +201,6 @@ export function AgentsConsole() {
       }
     } finally {
       setBusyAgent(null);
-    }
-  }
-
-  async function handleFileSelect(e: React.ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    if (file.size > 400_000) {
-      setToast({ kind: 'err', text: 'حجم الملف كبير جداً — يفضل ملف حتى 400KB (أو قسم الشات لجزأين).' });
-      return;
-    }
-    const text = await file.text();
-    setInboxFile(file.name);
-    setInboxContent(text.slice(0, 78_000));
-    setToast({ kind: 'ok', text: `تم تحميل الملف (${file.name}) جاهز للرفع والاستخراج الذكي!` });
-  }
-
-  async function handleInboxUpload(e: React.FormEvent) {
-    e.preventDefault();
-    if (!inboxContent.trim()) return;
-    setUploadingInbox(true);
-    setToast(null);
-    try {
-      const res = await fetch('/api/admin/agents', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          action: 'upload_inbox',
-          filename: inboxFile.trim() || 'notes.txt',
-          content: inboxContent.trim(),
-          triggerNow: true,
-        }),
-      });
-      const out = (await res.json().catch(() => ({}))) as { ok?: boolean; s3Key?: string; error?: string };
-      if (!res.ok || !out.ok) {
-        setToast({ kind: 'err', text: out.error || 'فشل الرفع إلى S3 Inbox' });
-      } else {
-        setToast({
-          kind: 'ok',
-          text: `تم رفع الملف إلى AWS S3 (${out.s3Key}) وتشغيل وكيل الذكاء الاصطناعي فوراً! ستظهر المقترحات في صفحة مراجعة AI.`,
-        });
-        setInboxContent('');
-        setTimeout(() => void load(), 5000);
-      }
-    } finally {
-      setUploadingInbox(false);
     }
   }
 
@@ -346,17 +279,17 @@ export function AgentsConsole() {
         </div>
         <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-6">
           {[
-            ['families (العائلات)', c.families],
-            ['egypt_vehicles (السيارات)', c.vehicles],
+            ['families (العائلات النشطة)', c.families],
+            ['egypt_vehicles (السيارات النشطة)', c.vehicles],
             ['vehicle_aliases (المرادفات)', c.aliases],
-            ['part_groups (القطع)', c.part_groups],
-            ['part_numbers (الأرقام)', c.part_numbers],
-            ['vehicle_fitments (التوافقات)', c.fitments],
+            ['part_groups (القطع النشطة)', c.part_groups],
+            ['quarantined (القطع المعزولة)', c.quarantined_part_groups],
+            ['part_numbers (الأرقام النشطة)', c.part_numbers],
+            ['vehicle_fitments (التوافقات النشطة)', c.fitments],
             ['diagnostic_rules (الأعطال)', c.diagnostic_rules],
             ['curated_overrides (تعديلاتنا)', c.overrides],
             ['llm_extractions (مراجعة AI)', c.pending_extractions],
             ['demand_backlog (طلبات ناقصة)', c.open_demand],
-            ['data_sources (المصادر)', c.data_sources],
             ['ingestion_runs (سجل التشغيل)', c.total_runs],
           ].map(([label, val]) => (
             <div key={String(label)} className="rounded-xl border bg-slate-50/80 p-3">
@@ -367,13 +300,13 @@ export function AgentsConsole() {
         </div>
       </div>
 
-      {/* 4 Active Oracle VPS Agents */}
+      {/* 3 Active Oracle VPS Agents */}
       <div className="space-y-3">
         <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900">
           <Bot className="h-5 w-5 text-teal-700" />
-          وكلاء البيانات النشطين على خادم Oracle VPS (6 وكلاء — Prefect 3)
+          وكلاء البيانات النشطين على خادم التشغيل (3 وكلاء — Prefect 3)
         </h2>
-        <div className="grid gap-3 md:grid-cols-2">
+        <div className="grid gap-3 md:grid-cols-3">
           {ORACLE_AGENTS.map((ag) => (
             <div key={ag.id} className="flex flex-col justify-between rounded-2xl border bg-white p-4 shadow-xs">
               <div>
@@ -401,52 +334,6 @@ export function AgentsConsole() {
           ))}
         </div>
       </div>
-
-      {/* S3 Bronze Inbox Live Uploader (WhatsApp / Mechanic Notes / CSV) */}
-      <form onSubmit={handleInboxUpload} className="rounded-2xl border bg-white p-5 shadow-xs space-y-3">
-        <div className="flex items-center gap-2 font-extrabold text-slate-900">
-          <Upload className="h-4 w-4 text-teal-700" />
-          <span>إرسال محادثة واتساب أو ملف CSV موردين إلى AWS S3 Bronze Inbox (استخراج تلقائي عبر Bedrock)</span>
-        </div>
-        <p className="text-xs text-slate-600">
-          الصق أي ملاحظات ملاك أو جدول بدائل CSV — سيحفظه النظام في `s3://carzbot-bronze-lake/inbox/`، ثم يشغّل وكيل Oracle فوراً لحذف أي أرقام شخصية واستخراج البدائل عبر AWS Bedrock لتظهر في صفحة المراجعة.
-        </p>
-        <div className="grid gap-3 md:grid-cols-3">
-          <input
-            value={inboxFile}
-            onChange={(e) => setInboxFile(e.target.value)}
-            placeholder="اسم الملف (مثال: jetour-group.txt أو supplier.csv)"
-            className="rounded-xl border px-3 py-2 text-xs"
-          />
-          <label className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-teal-400 bg-teal-50/50 px-3 py-2 text-xs font-bold text-teal-900 hover:bg-teal-50">
-            <Upload className="h-3.5 w-3.5" />
-            <span>اختار ملف واتساب (.txt) أو شيت (.csv) من جهازك</span>
-            <input type="file" accept=".txt,.csv,.json,.md" onChange={handleFileSelect} className="hidden" />
-          </label>
-          <div className="flex justify-end">
-            <button
-              type="submit"
-              disabled={uploadingInbox || inboxContent.trim().length < 12}
-              className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-800 disabled:opacity-50"
-            >
-              <Upload className="h-3.5 w-3.5" />
-              {uploadingInbox ? 'جاري الرفع والتشغيل...' : 'رفع إلى S3 + تشغيل الاستخراج الذكي فوراً'}
-            </button>
-          </div>
-        </div>
-        <textarea
-          rows={4}
-          value={inboxContent}
-          onChange={(e) => setInboxContent(e.target.value)}
-          placeholder="مثال: بوجيهات جيتور X70 Plus بتركب عليها NGK LZKR6B-10E أو الصق منشور جروب فيسبوك / واتساب هنا..."
-          className="w-full rounded-xl border p-3 text-xs"
-        />
-        <div className="rounded-xl border border-sky-200 bg-sky-50/70 p-3 text-xs text-sky-950">
-          <strong>قناة جروبات فيسبوك/واتساب الرسمية عبر Telegram Bot (جاهزة على Oracle):</strong>{' '}
-          أنشئ بوت مجاني عبر <code>@BotFather</code> واضبط Webhook على{' '}
-          <code dir="ltr">https://207-211-186-51.sslip.io/internal/telegram-webhook</code> ليحوّل أي ميكانيكي أو أدمن جروب رسائل البدائل مباشرةً إلى الذكاء الاصطناعي للمراجعة بأمان وبدون حظر.
-        </div>
-      </form>
 
       {/* Zero-Code Dynamic Database Creator */}
       <div className="rounded-2xl border bg-white p-5 shadow-xs space-y-4">
@@ -555,6 +442,7 @@ export function AgentsConsole() {
             <input className="rounded-xl border px-3 py-2 text-xs" placeholder="رقم البديل (W 811/80)" value={partForm.aftermarketMpn} onChange={e => setPartForm({ ...partForm, aftermarketMpn: e.target.value })} />
             <input className="rounded-xl border px-3 py-2 text-xs" placeholder="ماركة العربية (Hyundai)" value={partForm.vehicleBrand} onChange={e => setPartForm({ ...partForm, vehicleBrand: e.target.value })} />
             <input className="rounded-xl border px-3 py-2 text-xs" placeholder="موديل العربية (Elantra AD)" value={partForm.vehicleModel} onChange={e => setPartForm({ ...partForm, vehicleModel: e.target.value })} />
+            <input className="rounded-xl border px-3 py-2 text-xs md:col-span-3" placeholder="إثبات المصدر الموثق (إجباري — رابط الكتالوج أو المرجع المزدوج source_proof)" value={partForm.sourceProof} onChange={e => setPartForm({ ...partForm, sourceProof: e.target.value })} />
             <div className="md:col-span-3 flex items-center gap-4">
               <label className="flex items-center gap-2 text-xs font-semibold">
                 <input type="checkbox" checked={partForm.safetySensitive} onChange={e => setPartForm({ ...partForm, safetySensitive: e.target.checked })} />

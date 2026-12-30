@@ -1,6 +1,6 @@
 {
   "jetour-x70-plus": {
-    "src": "/cars/jetour-x70-plus.jpg",
+    "src": "/cars/jetour-x70-plus.webp",
     "author": "Throwawayacc222",
     "license": "CC0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
@@ -8,7 +8,7 @@
     "sha1": "d6cb7bbb8c2fa62ce4132d1c0548c368cb9174aa"
   },
   "jetour-dashing": {
-    "src": "/cars/jetour-dashing.jpg",
+    "src": "/cars/jetour-dashing.webp",
     "author": "Zoerides",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -16,7 +16,7 @@
     "sha1": "0afd0147c19c57c38a6e117c6a967a0512903e20"
   },
   "jetour-x70": {
-    "src": "/cars/jetour-x70.jpg",
+    "src": "/cars/jetour-x70.webp",
     "author": "Navigator84",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -24,7 +24,7 @@
     "sha1": "67d8683aeaf7e6c745b108ca772adead05418104"
   },
   "vgv-u75-plus": {
-    "src": "/cars/vgv-u75-plus.jpg",
+    "src": "/cars/vgv-u75-plus.webp",
     "author": "قندون",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -32,7 +32,7 @@
     "sha1": "9db35de2bb59d473ab54107fca21420e5bed1530"
   },
   "volkswagen-golf-vii": {
-    "src": "/cars/volkswagen-golf-vii.jpg",
+    "src": "/cars/volkswagen-golf-vii.webp",
     "author": "M 93",
     "license": "CC BY-SA 3.0 de",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
@@ -40,7 +40,7 @@
     "sha1": "09c84e50fd00266598478f14ce054f960fb1e9a0"
   },
   "audi-a1": {
-    "src": "/cars/audi-a1-8x.jpg",
+    "src": "/cars/audi-a1-8x.webp",
     "author": "M 93",
     "license": "CC BY-SA 3.0 DE",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
@@ -48,7 +48,7 @@
     "sha1": "58228089b88c4222f7b2443b0a7f89317c685175"
   },
   "ford-fiesta-vi": {
-    "src": "/cars/ford-fiesta-mk7.jpg",
+    "src": "/cars/ford-fiesta-mk7.webp",
     "author": "Vauxford",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
@@ -56,7 +56,7 @@
     "sha1": "d0e6d116a769a14b8802b798ed140b9dd040579f"
   },
   "chery-arrizo-5": {
-    "src": "/cars/chery-arrizo-5.jpg",
+    "src": "/cars/chery-arrizo-5.webp",
     "author": "Kevauto",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -64,7 +64,7 @@
     "sha1": "900adb93501c61faba7a93624dc158ff036ced16"
   },
   "vgv-u70": {
-    "src": "/cars/vgv-u70.jpg",
+    "src": "/cars/vgv-u70.webp",
     "author": "Nico Huet",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -72,7 +72,7 @@
     "sha1": "f2433f9a3835978fd18eda83aa1b7205bbc8f506"
   },
   "vgv-u70-pro": {
-    "src": "/cars/vgv-u70-pro.jpg",
+    "src": "/cars/vgv-u70-pro.webp",
     "author": "Retired electrician",
     "license": "CC0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
@@ -80,7 +80,7 @@
     "sha1": "197c9fa3bba12b59cafcda678ac26e80e6f646f7"
   },
   "vgv-vx7": {
-    "src": "/cars/vgv-vx7.jpg",
+    "src": "/cars/vgv-vx7.webp",
     "author": "Drjohnkwame001",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -88,7 +88,7 @@
     "sha1": "5b97e1382af856b705451750cdf65c1944ee5e58"
   },
   "baic-ruixiang-x5": {
-    "src": "/cars/baic-ruixiang-x5.jpg",
+    "src": "/cars/baic-ruixiang-x5.webp",
     "author": "GZrex",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -96,7 +96,7 @@
     "sha1": "2df97aec1b941da3fd0417b5ffc56f5add339674"
   },
   "haval-h9": {
-    "src": "/cars/haval-h9.jpg",
+    "src": "/cars/haval-h9.webp",
     "author": "User3204",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -104,7 +104,7 @@
     "sha1": "9f6aa78d77847965f662dba81c081b2b29d49352"
   },
   "changan-cs55-plus": {
-    "src": "/cars/changan-cs55-plus.jpg",
+    "src": "/cars/changan-cs55-plus.webp",
     "author": "Jengtingchen",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -112,7 +112,7 @@
     "sha1": "9263b127bbe3bd09700654796233765bb75c999d"
   },
   "mg-one": {
-    "src": "/cars/mg-one.jpg",
+    "src": "/cars/mg-one.webp",
     "author": "Jengtingchen",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -120,7 +120,7 @@
     "sha1": "55e146fe52edf3b4a4dec7adae6e2847f5387fae"
   },
   "volkswagen-tiguan": {
-    "src": "/cars/volkswagen-tiguan.jpg",
+    "src": "/cars/volkswagen-tiguan.webp",
     "author": "Overlaet",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
@@ -128,15 +128,15 @@
     "sha1": "45d017fb91a45070922f4b8789705a56cc4ba25f"
   },
   "hyundai-elantra": {
-    "src": "/cars/hyundai-elantra.jpg",
-    "author": "IFCAR",
-    "license": "Public domain",
-    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source": "https://commons.wikimedia.org/wiki/File:2007_Hyundai_Elantra.jpg",
-    "sha1": "4eedcb6098ba633863b172b93aaa7be5840d7d5f"
+    "src": "/cars/hyundai-elantra-cn7.webp",
+    "author": "AIMHO'S REBELLION 8490s",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2021_Hyundai_Elantra_1.6_Premium_black_front_view_in_Brunei.jpg",
+    "sha1": "92bc61722cf68933a4cb1635e38c882e60c3f81d"
   },
   "mitsubishi-lancer": {
-    "src": "/cars/mitsubishi-lancer.jpg",
+    "src": "/cars/mitsubishi-lancer.webp",
     "author": "M 93",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
@@ -144,7 +144,7 @@
     "sha1": "a4bb06ab9e34c5143616bee24535c1a0f30471f4"
   },
   "chevrolet-captiva": {
-    "src": "/cars/chevrolet-captiva.jpg",
+    "src": "/cars/chevrolet-captiva.webp",
     "author": "M 93",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
@@ -152,7 +152,7 @@
     "sha1": "37c61be7d8b25640cb9a73f7074c56f345cffabb"
   },
   "audi-q5": {
-    "src": "/cars/audi-q5.jpg",
+    "src": "/cars/audi-q5.webp",
     "author": "Vauxford",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -160,7 +160,7 @@
     "sha1": "0d1b6f642e7e04a8835e68c8cfc8fb352c0caa05"
   },
   "chery-tiggo-7": {
-    "src": "/cars/chery-tiggo-7.jpg",
+    "src": "/cars/chery-tiggo-7.webp",
     "author": "Throwawayacc222",
     "license": "CC0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
@@ -168,7 +168,7 @@
     "sha1": "99fc4c2eda6cc2b310bd55462ab270c8a357d4ae"
   },
   "hyundai-tucson": {
-    "src": "/cars/hyundai-tucson.jpg",
+    "src": "/cars/hyundai-tucson.webp",
     "author": "Kevauto",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -176,7 +176,7 @@
     "sha1": "550a1ba42371152908feeb0a55f73127087a64bd"
   },
   "geely-coolray": {
-    "src": "/cars/geely-coolray.jpg",
+    "src": "/cars/geely-coolray.webp",
     "author": "Ominae",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -184,7 +184,7 @@
     "sha1": "308cf885bf133568f04b7d938a1022e089aed4a4"
   },
   "toyota-corolla": {
-    "src": "/cars/toyota-corolla.jpg",
+    "src": "/cars/toyota-corolla.webp",
     "author": "LuvsMG481",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -192,7 +192,7 @@
     "sha1": "060ed2097e7f9aca600ae39beea9ed7803e89549"
   },
   "nissan-sunny": {
-    "src": "/cars/nissan-sunny.jpg",
+    "src": "/cars/nissan-sunny.webp",
     "author": "Ethan Llamas",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -200,23 +200,23 @@
     "sha1": "ad395c39ae259a6a332d8c795c68ea1e70b7326a"
   },
   "kia-sportage": {
-    "src": "/cars/kia-sportage.jpg",
-    "author": "MercurySable99",
+    "src": "/cars/kia-sportage-nq5.webp",
+    "author": "Benespit",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:2002_Kia_Sportage_4-Door,_front_right,_09-24-2022.jpg",
-    "sha1": "6ffda52e4653a46492cbbb137879ee7b1671692a"
+    "source": "https://commons.wikimedia.org/wiki/File:2023_Kia_Sportage_(NQ5)_in_White,_front_left.jpg",
+    "sha1": "3c25e8eb66e4ad6c9b8a62eb62468ad94ad19b6e"
   },
   "skoda-octavia": {
-    "src": "/cars/skoda-octavia.jpg",
-    "author": "Vauxford",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:2018_Skoda_Octavia_VRS_Estate_Front.jpg",
-    "sha1": "bf3bbe9ac5d198aba3e486ff52c32fe8f2318f5f"
+    "src": "/cars/skoda-octavia-a7.webp",
+    "author": "Retired electrician",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Moscow,_%C5%A0koda_Octavia_grey,_Aug_2025_01.jpg",
+    "sha1": "2445ee79b6af267a4fb9d4cc850317af5d268ffd"
   },
   "renault-duster": {
-    "src": "/cars/renault-duster.jpg",
+    "src": "/cars/renault-duster.webp",
     "author": "The Drivers Hub",
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
@@ -224,7 +224,7 @@
     "sha1": "5abae048c1cbbf3227f6274040cae5a28ec0c084"
   },
   "honda-civic": {
-    "src": "/cars/honda-civic.jpg",
+    "src": "/cars/honda-civic.webp",
     "author": "Elise240SX",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -232,7 +232,7 @@
     "sha1": "dc65af89da63eaea1d4ee3643193fd0faae0b175"
   },
   "peugeot-301": {
-    "src": "/cars/peugeot-301.jpg",
+    "src": "/cars/peugeot-301.webp",
     "author": "Alexander-93",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -240,15 +240,15 @@
     "sha1": "bad287148e7c6ba9bfea0999344c57eacf9538d7"
   },
   "peugeot-3008": {
-    "src": "/cars/peugeot-3008.jpg",
-    "author": "Alexander-93",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Peugeot_e-3008_Automesse_Ludwigsburg_2024_IMG_1360.jpg",
-    "sha1": "f1311740170c48b7586d2af2f7e30e51bd2f614c"
+    "src": "/cars/peugeot-3008-p84.webp",
+    "author": "Cutlass",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:2018_Peugeot_3008_in_Nera_Black,_front_right,_06-05-2025.jpg",
+    "sha1": "40f2639aca0e57d3e6dcad5c731afefdeb115e9a"
   },
   "fiat-tipo": {
-    "src": "/cars/fiat-tipo.jpg",
+    "src": "/cars/fiat-tipo.webp",
     "author": "Alexander Migl",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -256,7 +256,7 @@
     "sha1": "77b78ba1266a18918b33a98c19b3289858e145a7"
   },
   "byd-f3": {
-    "src": "/cars/byd-f3.jpg",
+    "src": "/cars/byd-f3.webp",
     "author": "Kevauto",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -264,7 +264,7 @@
     "sha1": "e5aba7bc58edcf9f840ed40e35a5e8b5d970638f"
   },
   "suzuki-swift": {
-    "src": "/cars/suzuki-swift.jpg",
+    "src": "/cars/suzuki-swift.webp",
     "author": "Alexander-93",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -272,7 +272,7 @@
     "sha1": "e41429d8fc200e4fb5b4239cb5bf3aa021d74dc7"
   },
   "bmw-3-series": {
-    "src": "/cars/bmw-3-series.jpg",
+    "src": "/cars/bmw-3-series.webp",
     "author": "Vauxford",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -280,7 +280,7 @@
     "sha1": "70d4ba5cd692956deab1bae154f9f6f1ed3871c4"
   },
   "mercedes-c-class": {
-    "src": "/cars/mercedes-c-class.jpg",
+    "src": "/cars/mercedes-c-class.webp",
     "author": "Alexander Migl",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -288,7 +288,7 @@
     "sha1": "9755e89255368c5a94f3ec3c0ff03b8db4b8a5ea"
   },
   "ford-focus": {
-    "src": "/cars/ford-focus.jpg",
+    "src": "/cars/ford-focus.webp",
     "author": "Vauxford",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -296,11 +296,259 @@
     "sha1": "596c449d0ceee166a4dcd493219c640745eee47c"
   },
   "mazda-3": {
-    "src": "/cars/mazda-3.jpg",
+    "src": "/cars/mazda-3.webp",
     "author": "TTTNIS",
     "license": "CC0",
     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "source": "https://commons.wikimedia.org/wiki/File:Mazda3_SKYACTIV-G.jpg",
     "sha1": "f85f3d69cbf7c346412642104def69199067660d"
+  },
+  "kia-sportage-ql": {
+    "src": "/cars/kia-sportage-ql.webp",
+    "author": "Chu",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:20151007_Kia_Sportage_001.jpg",
+    "sha1": "540e6ef19e1762629b985da7267c67ed52c63f82"
+  },
+  "kia-sportage-sl": {
+    "src": "/cars/kia-sportage-sl.webp",
+    "author": "Harvey Bold",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2010_KIA_Sportage_First_Edition_-_1998cc_2.0_(163PS)_Petrol_-_Silver_-_05-2024,_Front.jpg",
+    "sha1": "a66734a54acc70f29cdf10420a5cddf1168468e1"
+  },
+  "skoda-octavia-a5": {
+    "src": "/cars/skoda-octavia-a5.webp",
+    "author": "OSX",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:2007-2008_%C5%A0koda_Octavia_(1Z)_Elegance_sedan_01.jpg",
+    "sha1": "c1715bb26753b89b609ac94458f254d42b3e8484"
+  },
+  "hyundai-elantra-ad": {
+    "src": "/cars/hyundai-elantra-ad.webp",
+    "author": "Kevauto",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2017_Hyundai_Elantra_(AD)_front_3.25.18.jpg",
+    "sha1": "24ec8951e4ef7ccf92e76b23bb987e563fcfca01"
+  },
+  "hyundai-elantra-md": {
+    "src": "/cars/hyundai-elantra-md.webp",
+    "author": "SsmIntrigue",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:11-13_Hyundai_Elantra_03-27-2020_Front.jpg",
+    "sha1": "6cdf23d4b5ab472600c53d452b0e13ffe101f3ee"
+  },
+  "hyundai-elantra-hd": {
+    "src": "/cars/hyundai-elantra-hd.webp",
+    "author": "Elise240SX",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2007_Hyundai_Elantra_GL_in_Regatta_Blue,_Front_Right,_07-31-2022.jpg",
+    "sha1": "85f9aa926efca37b4b22918ab964ac28247d3892"
+  },
+  "hyundai-tucson-tl": {
+    "src": "/cars/hyundai-tucson-tl.webp",
+    "author": "CarzBot Studio",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "/cars/hyundai-tucson-tl.webp",
+    "sha1": "studio-hyundai-tucson-tl-v1"
+  },
+  "hyundai-accent-rb": {
+    "src": "/cars/hyundai-accent-rb.webp",
+    "author": "CarzBot Studio",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "/cars/hyundai-accent-rb.webp",
+    "sha1": "studio-hyundai-accent-rb-v1"
+  },
+  "hyundai-verna": {
+    "src": "/cars/hyundai-verna.webp",
+    "author": "CarzBot Studio",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "/cars/hyundai-verna.webp",
+    "sha1": "studio-hyundai-verna-v1"
+  },
+  "kia-cerato-bd": {
+    "src": "/cars/kia-cerato-bd.webp",
+    "author": "Mr.choppers",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2019_Kia_Forte_LXS_in_Currant_Red,_front_left.jpg",
+    "sha1": "7be52b5b2e6f3a91fbf4edfc92c6f86a11257c60"
+  },
+  "kia-cerato-yd": {
+    "src": "/cars/kia-cerato-yd.webp",
+    "author": "Aero777",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2013_Kia_Cerato_1.6_in_Subang_Jaya,_Malaysia_(01).jpg",
+    "sha1": "2edc1b7fe47b0d574c7e1e0bfa4386b0ed944794"
+  },
+  "toyota-corolla-e150": {
+    "src": "/cars/toyota-corolla-e150.webp",
+    "author": "EurovisionNim",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2008-2010_Toyota_Corolla_Altis_(ZRE142R)_1.6_sedan_(2017-11-28)_01.jpg",
+    "sha1": "6579db27f63979716f76812062a8ab94350527b4"
+  },
+  "toyota-corolla-e170": {
+    "src": "/cars/toyota-corolla-e170.webp",
+    "author": "EurovisionNim",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2015_Toyota_Corolla_Altis_(ZRE172R)_1.6_sedan_(2016-01-03)_01.jpg",
+    "sha1": "f83bc219971edcbc9766b725fc9690766affae6c"
+  },
+  "nissan-sunny-n16": {
+    "src": "/cars/nissan-sunny-n16.webp",
+    "author": "RL GNZLZ from Chile",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nissan_Almera_SG_2010_(34659129943).jpg",
+    "sha1": "7090273651be6de34563a9dccaba65668d1e8fea"
+  },
+  "nissan-qashqai-j11": {
+    "src": "/cars/nissan-qashqai-j11.webp",
+    "author": "Car leasing made simple from Slough, UK",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2014_Nissan_Qashqai_Front_Left.jpg",
+    "sha1": "75f4580abe2b45823be58db410a4a170e73f6cbc"
+  },
+  "nissan-sentra": {
+    "src": "/cars/nissan-sentra.webp",
+    "author": "Mr.choppers",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2018_Nissan_Sentra_SR_Turbo_Midnight_in_Gun_Metallic,_front_left.jpg",
+    "sha1": "e579fc6f2f42158e321dc76b343e853670074ee3"
+  },
+  "mitsubishi-lancer-puma": {
+    "src": "/cars/mitsubishi-lancer-puma.webp",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2005_Mitsubishi_Lancer_Elegance_Automatic_1.6_Front.jpg",
+    "sha1": "7b7682eedb3e6c30372d25044d0eb705c418da26"
+  },
+  "mitsubishi-xpander": {
+    "src": "/cars/mitsubishi-xpander.webp",
+    "author": "Alex Neman",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2022_Mitsubishi_Xpander_Sport_facelift_(front),_Pakuwon_Trade_Center,_West_Surabaya.jpg",
+    "sha1": "bc896e20d0568bbe1dadccb75cfeffa0ebb7dc63"
+  },
+  "chevrolet-lanos": {
+    "src": "/cars/chevrolet-lanos.webp",
+    "author": "MercurySable99",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2001_Daewoo_Lanos_S_Sedan,_front_right,_10-21-2022.jpg",
+    "sha1": "72b9467322172c9472aa19e37366d039b5cd8723"
+  },
+  "chevrolet-aveo": {
+    "src": "/cars/chevrolet-aveo.webp",
+    "author": "M 93",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Chevrolet_Aveo_20090307_front.jpg",
+    "sha1": "6845720413fccb9b98201a3971d441fd16028c53"
+  },
+  "chevrolet-new-optra": {
+    "src": "/cars/chevrolet-new-optra.webp",
+    "author": "Kevauto",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2014_Baojun_630_sedan,_front_8.3.18.jpg",
+    "sha1": "c42fbe51a568a9f5c0e1442e02a2415dd92966e0"
+  },
+  "chevrolet-cruze": {
+    "src": "/cars/chevrolet-cruze.webp",
+    "author": "MoCars",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:2010_Chevrolet_Cruze_Sedan_1.8_LT_(Front).jpg",
+    "sha1": "d5fc89f5abe7272ff1688b8c42ca06c02fe80617"
+  },
+  "mg-5": {
+    "src": "/cars/mg-5.webp",
+    "author": "Chanokchon",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2021_MG_5_1.5X.jpg",
+    "sha1": "a30fab1f4adfd903a1e5b3bea1468a4f8c8f2068"
+  },
+  "mg-zs": {
+    "src": "/cars/mg-zs.webp",
+    "author": "AIMHO'S REBELLION 8490s",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2020_MG_ZS_SUV_1.5_COM_Blue_front_view_in_Brunei.jpg",
+    "sha1": "35e31f9d4fad8aa7d909c81fba7d767d260a60a0"
+  },
+  "geely-emgrand-7": {
+    "src": "/cars/geely-emgrand-7.webp",
+    "author": "Kevauto",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2016_Geely_Emgrand_EC7-RV,_front_8.5.18.jpg",
+    "sha1": "662a8446642499d806b9991ef41ed92b1b0c9fa5"
+  },
+  "citroen-c-elysee": {
+    "src": "/cars/citroen-c-elysee.webp",
+    "author": "Paolo Tamagnini",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:C-Elys%C3%A9e_seconda_serie.jpg",
+    "sha1": "5419764ba36ad233cd1cc3e351a8a5b37c6bcee1"
+  },
+  "renault-logan": {
+    "src": "/cars/renault-logan.webp",
+    "author": "Throwawayacc222",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:2019_Renault_Logan_Stepway_beige_front.jpg",
+    "sha1": "8439b41634ae49f8ec55c5235e094bcd413419b4"
+  },
+  "suzuki-ciaz": {
+    "src": "/cars/suzuki-ciaz.webp",
+    "author": "Haysnawri10",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Suzuki_Ciaz_KSA_01.jpg",
+    "sha1": "0039b1858bd63d838ad3ca4688cdf517e77da45e"
+  },
+  "suzuki-dzire": {
+    "src": "/cars/suzuki-dzire.webp",
+    "author": "Biswarup Ganguly",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Maruti_Suzuki_Dzire_VXi_VVT_-_Subcompact_Car_-_Kolkata_2018-01-17_7574.JPG",
+    "sha1": "fa9db44dcde43ceba7b50ebb43e522a075d0922d"
+  },
+  "fiat-punto": {
+    "src": "/cars/fiat-punto.webp",
+    "author": "Vauxford",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2006_Fiat_Grande_Punto_Sporting_T-J_1.4_Front.jpg",
+    "sha1": "0b24fb91f5061685bbe0720f5413ccc9241f4d88"
+  },
+  "honda-civic-fd": {
+    "src": "/cars/honda-civic-fd.webp",
+    "author": "Elise240SX",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2009_Honda_Civic_DX-G_Sedan_in_Tango_Red_Pearl,_front_left,_2020-10-13.jpg",
+    "sha1": "57314a3b62b12ccbef95d66c1ca585f5d60869c3"
   }
 }

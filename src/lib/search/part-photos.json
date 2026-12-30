@@ -1,6 +1,6 @@
 {
   "air_filter": {
-    "src": "/parts/cat-air-filter.jpg",
+    "src": "/parts/cat-air-filter.webp",
     "author": "Ilya Plekhanov",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
@@ -10,7 +10,7 @@
     "kind": "category_illustration"
   },
   "alternator": {
-    "src": "/parts/studio-alternator.jpg",
+    "src": "/parts/studio-alternator.webp",
     "author": "CarzBot Studio",
     "license": "CC0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
@@ -20,7 +20,7 @@
     "kind": "studio_illustration"
   },
   "battery": {
-    "src": "/parts/studio-battery.jpg",
+    "src": "/parts/studio-battery.webp",
     "author": "CarzBot Studio",
     "license": "CC0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
@@ -30,7 +30,7 @@
     "kind": "studio_illustration"
   },
   "brake_disc": {
-    "src": "/parts/cat-brake-disc.jpg",
+    "src": "/parts/cat-brake-disc.webp",
     "author": "Atharv Chandel",
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
@@ -40,7 +40,7 @@
     "kind": "category_illustration"
   },
   "brake_pad": {
-    "src": "/parts/studio-brake-pad.jpg",
+    "src": "/parts/studio-brake-pad.webp",
     "author": "CarzBot Studio",
     "license": "CC0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
@@ -50,7 +50,7 @@
     "kind": "studio_illustration"
   },
   "cabin_filter": {
-    "src": "/parts/studio-cabin-filter.jpg",
+    "src": "/parts/studio-cabin-filter.webp",
     "author": "CarzBot Studio",
     "license": "CC0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
@@ -60,7 +60,7 @@
     "kind": "studio_illustration"
   },
   "catalytic_converter": {
-    "src": "/parts/cat-catalytic-converter.jpg",
+    "src": "/parts/cat-catalytic-converter.webp",
     "author": "Oak Ridge National Laboratory",
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
@@ -70,7 +70,7 @@
     "kind": "category_illustration"
   },
   "clutch_kit": {
-    "src": "/parts/studio-clutch-kit.jpg",
+    "src": "/parts/studio-clutch-kit.webp",
     "author": "CarzBot Studio",
     "license": "CC0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
@@ -80,17 +80,17 @@
     "kind": "studio_illustration"
   },
   "condenser": {
-    "src": "/parts/cat-condenser.svg",
-    "author": "CarzBot Studio",
-    "license": "CC0",
-    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source": "/parts/cat-condenser.svg",
-    "sha1": "phase4d-condenser-svg-v1",
-    "label": "A/C Condenser & Radiator Core",
-    "kind": "studio_illustration"
+    "src": "/parts/cat-condenser.webp",
+    "author": "Wikimedia Commons",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Automobile_radiator.jpg",
+    "sha1": "874957627dd87cb9b607f18ab3b9b746b865a9d9",
+    "label": "Automotive A/C Condenser & Radiator Core",
+    "kind": "category_illustration"
   },
   "control_arm": {
-    "src": "/parts/studio-control-arm.jpg",
+    "src": "/parts/studio-control-arm.webp",
     "author": "CarzBot Studio",
     "license": "CC0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
@@ -100,7 +100,7 @@
     "kind": "studio_illustration"
   },
   "drain_plug": {
-    "src": "/parts/studio-drain-plug.jpg",
+    "src": "/parts/studio-drain-plug.webp",
     "author": "CarzBot Studio",
     "license": "CC0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
@@ -110,17 +110,17 @@
     "kind": "studio_illustration"
   },
   "drive_belt": {
-    "src": "/parts/cat-drive-belt.svg",
-    "author": "CarzBot Studio",
-    "license": "CC0",
-    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source": "/parts/cat-drive-belt.svg",
-    "sha1": "57fa42529535a26e4e48c7db51084a940ab433b4",
+    "src": "/parts/cat-drive-belt.webp",
+    "author": "Miya.m",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Belt_drive_systen_01.JPG",
+    "sha1": "6430aa11539e472403e3b4ae193126f6b23b48ef",
     "label": "Serpentine / Poly-V Accessory Drive Belt",
-    "kind": "studio_illustration"
+    "kind": "category_illustration"
   },
   "fuel_filter": {
-    "src": "/parts/studio-fuel-filter.jpg",
+    "src": "/parts/studio-fuel-filter.webp",
     "author": "CarzBot Studio",
     "license": "CC0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
@@ -130,7 +130,7 @@
     "kind": "studio_illustration"
   },
   "headlamp_bulb": {
-    "src": "/parts/cat-headlamp-bulb.jpg",
+    "src": "/parts/cat-headlamp-bulb.webp",
     "author": "btr",
     "license": "CC BY-SA 2.5",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
@@ -140,7 +140,7 @@
     "kind": "category_illustration"
   },
   "ignition_coil": {
-    "src": "/parts/studio-ignition-coil.jpg",
+    "src": "/parts/studio-ignition-coil.webp",
     "author": "CarzBot Studio",
     "license": "CC0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
@@ -150,7 +150,7 @@
     "kind": "studio_illustration"
   },
   "oil_filter": {
-    "src": "/parts/studio-oil-filter.jpg",
+    "src": "/parts/studio-oil-filter.webp",
     "author": "CarzBot Studio",
     "license": "CC0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
@@ -159,8 +159,18 @@
     "label": "Automotive Spin-On Oil Filter",
     "kind": "studio_illustration"
   },
+  "oil_filter_cartridge": {
+    "src": "/parts/studio-oil-filter-cartridge.webp",
+    "author": "Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Cartridge_filter.jpg",
+    "sha1": "cartridge-filter-v1",
+    "label": "Automotive Paper Cartridge Oil Filter Element",
+    "kind": "category_illustration"
+  },
   "oxygen_sensor": {
-    "src": "/parts/studio-oxygen-sensor.jpg",
+    "src": "/parts/studio-oxygen-sensor.webp",
     "author": "CarzBot Studio",
     "license": "CC0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
@@ -170,7 +180,7 @@
     "kind": "studio_illustration"
   },
   "shock_absorber": {
-    "src": "/parts/studio-shock-absorber.jpg",
+    "src": "/parts/studio-shock-absorber.webp",
     "author": "CarzBot Studio",
     "license": "CC0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
@@ -180,7 +190,7 @@
     "kind": "studio_illustration"
   },
   "spark_plug": {
-    "src": "/parts/studio-spark-plug.jpg",
+    "src": "/parts/studio-spark-plug.webp",
     "author": "CarzBot Studio",
     "license": "CC0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
@@ -190,7 +200,7 @@
     "kind": "studio_illustration"
   },
   "stabilizer_link": {
-    "src": "/parts/studio-stabilizer-link.jpg",
+    "src": "/parts/studio-stabilizer-link.webp",
     "author": "CarzBot Studio",
     "license": "CC0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
@@ -200,7 +210,7 @@
     "kind": "studio_illustration"
   },
   "starter_motor": {
-    "src": "/parts/cat-starter-motor.jpg",
+    "src": "/parts/cat-starter-motor.webp",
     "author": "Willdre 00:20, 8 February 2007 (UTC)",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
@@ -210,7 +220,7 @@
     "kind": "category_illustration"
   },
   "thermostat": {
-    "src": "/parts/cat-thermostat.jpg",
+    "src": "/parts/cat-thermostat.webp",
     "author": "Hoikka1",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
@@ -220,27 +230,27 @@
     "kind": "category_illustration"
   },
   "timing_chain": {
-    "src": "/parts/cat-timing-chain.svg",
-    "author": "CarzBot Studio",
-    "license": "CC0",
-    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source": "/parts/cat-timing-chain.svg",
-    "sha1": "d2ea9100f188793b949e435227250c4beb7b0860",
-    "label": "Engine Timing Chain, Sprockets & Tensioner Kit",
-    "kind": "studio_illustration"
+    "src": "/parts/cat-timing-chain.webp",
+    "author": "Kolossos",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Nockenwellenantrieb.jpg",
+    "sha1": "c5d0b17e75d2335d0be2f6db3cef12371e235221",
+    "label": "Engine Timing Chain, Sprockets & Tensioner Assembly",
+    "kind": "category_illustration"
   },
   "tpms_sensor": {
-    "src": "/parts/cat-tpms-sensor.svg",
-    "author": "CarzBot Studio",
-    "license": "CC0",
-    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source": "/parts/cat-tpms-sensor.svg",
-    "sha1": "b98006d5e8b656f976723431d5f75f71d0e94cb5",
+    "src": "/parts/cat-tpms-sensor.webp",
+    "author": "Lumu (talk)",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:TPMS_front_side.jpg",
+    "sha1": "06ad0f95b5c2feb4d4a66d38d38cf62e111b77db",
     "label": "433 MHz TPMS Tire Pressure Sensor & Valve Stem",
-    "kind": "studio_illustration"
+    "kind": "category_illustration"
   },
   "transmission_fluid": {
-    "src": "/parts/cat-transmission-fluid.jpg",
+    "src": "/parts/cat-transmission-fluid.webp",
     "author": "Frankieleon",
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
@@ -250,7 +260,7 @@
     "kind": "category_illustration"
   },
   "tyre": {
-    "src": "/parts/cat-tyre.jpg",
+    "src": "/parts/cat-tyre.webp",
     "author": "Angie from Sawara, Chiba-ken, Japan",
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
@@ -260,7 +270,7 @@
     "kind": "category_illustration"
   },
   "water_pump": {
-    "src": "/parts/cat-water-pump.jpg",
+    "src": "/parts/cat-water-pump.webp",
     "author": "Maly LOLek",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
@@ -270,7 +280,7 @@
     "kind": "category_illustration"
   },
   "wheel_bearing": {
-    "src": "/parts/cat-wheel-bearing.jpg",
+    "src": "/parts/cat-wheel-bearing.webp",
     "author": "Cschirp",
     "license": "CC BY 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
@@ -280,7 +290,7 @@
     "kind": "category_illustration"
   },
   "wiper": {
-    "src": "/parts/cat-wiper.jpg",
+    "src": "/parts/cat-wiper.webp",
     "author": "Shixart1985",
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",

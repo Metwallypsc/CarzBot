@@ -335,6 +335,18 @@ export function searchEvGuide(rawQuery: string, intent: Intent): EvSearchMatch[]
     for (const item of CATALOG.items) {
       const fitsModel = matchedModels.some(m => item.compatibleModels.includes(m.slug));
       if (!fitsModel) continue;
+      // Strict charging-standard scoping: never show GB/T Chinese adapters on pure CCS2 vehicles (e.g. Zeekr 001, MG4, IONIQ 5)
+      if (item.appliesToPortModes.length > 0) {
+        const fitsPortMode = matchedModels.some(m => item.appliesToPortModes.includes(m.egyptPortMode));
+        if (!fitsPortMode) continue;
+      }
+      if (
+        primary.egyptPortMode === 'ccs2' &&
+        (item.id.includes('gbt') || /gb\/?t/i.test(item.standard)) &&
+        !item.appliesToPortModes.includes('ccs2')
+      ) {
+        continue;
+      }
       if (wantsOnlyCategory && item.category !== wantsOnlyCategory) continue;
       pushItem(item);
     }

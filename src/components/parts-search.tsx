@@ -398,7 +398,7 @@ function CatalogCard({
         {hit.manufacturer === 'NGK' && hit.mpn === 'BKR6E' ? (
           <PartPhoto maker={hit.manufacturer} mpn={hit.mpn} />
         ) : (
-          <PartVisual category={hit.category} label={t(hit.name)} size="sm" />
+          <PartVisual category={hit.category} label={t(hit.name)} hintText={`${hit.name} ${hit.manufacturer ?? ''} ${hit.mpn ?? ''}`} size="sm" />
         )}
         <div className="min-w-0 flex-1">
           <h3 className="text-lg font-black text-slate-950 sm:text-xl">
@@ -419,8 +419,8 @@ function CatalogCard({
         <AlternativesTable rows={alternativeRows} initialLimit={5} />
       ) : hit.manufacturer && hit.mpn ? (
         <div className="mt-3.5 flex flex-wrap items-center gap-2 rounded-2xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-sm">
-          <span className="font-extrabold text-slate-900" dir="ltr">{hit.manufacturer}</span>
-          <span dir="ltr" className="rounded-lg bg-teal-900 px-2.5 py-0.5 font-mono text-xs font-bold text-white">{hit.mpn}</span>
+          <bdi dir="ltr" className="font-extrabold text-slate-900">{hit.manufacturer}</bdi>
+          <bdi dir="ltr" className="rounded-lg bg-teal-900 px-2.5 py-0.5 font-mono text-xs font-bold text-white">{hit.mpn}</bdi>
         </div>
       ) : (
         <AlternativesTable rows={[]} initialLimit={5} />
@@ -529,6 +529,7 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
   const en=useEnglish();
   const cached = restored;
   const pending = useRef<{ text: string; requestId: string } | null>(null);
+  const inFlightRef = useRef(false);
   const [q, setQ] = useState(initialQuery);
   const [term, setTerm] = useState('');
   const [hits, setHits] = useState<SearchHit[]>([]);
@@ -558,10 +559,15 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
   // Clicking the CarzBot logo resets search state immediately back to the clean Home screen
   const autoRanRef = useRef<string | null>(null);
   useEffect(() => {
-    if (home || !initialQuery.trim() || cached) return;
-    if (autoRanRef.current === initialQuery.trim()) return;
-    autoRanRef.current = initialQuery.trim();
-    void run(initialQuery);
+    const urlQ =
+      home && !initialQuery.trim() && typeof window !== 'undefined'
+        ? (new URLSearchParams(window.location.search).get('q') ?? '').trim().slice(0, 500)
+        : '';
+    const targetQuery = initialQuery.trim() || urlQ;
+    if (!targetQuery || cached) return;
+    if (autoRanRef.current === targetQuery) return;
+    autoRanRef.current = targetQuery;
+    void run(targetQuery, true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [home, initialQuery, cached]);
 
@@ -640,10 +646,35 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
     setError('');
   }
 
-  async function run(queryOverride?: string) {
+  async function run(queryOverride?: string, allowSessionHandoff = false) {
     const text = (queryOverride ?? q).trim();
-    if (!text || busy || locked || effectiveRemaining === 0) return;
+    if (!text || inFlightRef.current || busy || locked || effectiveRemaining === 0) return;
     if (queryOverride !== undefined) setQ(queryOverride);
+
+    if (allowSessionHandoff && typeof window !== 'undefined') {
+      try {
+        const raw = window.sessionStorage.getItem('carzbot:last-search');
+        if (raw) {
+          const parsed = JSON.parse(raw) as { ts?: number; payload?: CachedSearch };
+          if (parsed?.payload?.query === text && typeof parsed.ts === 'number' && Date.now() - parsed.ts < 20_000) {
+            const p = parsed.payload;
+            setHits(p.hits ?? []);
+            setFamilyParts(p.familyParts ?? []);
+            setOwnerReports(p.ownerReports ?? []);
+            setEvMatches(p.evMatches ?? []);
+            setExternalEvidence(p.externalEvidence ?? []);
+            setCommunity(p.community ?? []);
+            setIntent(p.intent ?? null);
+            setEventId(p.eventId ?? null);
+            setRemaining(p.remaining ?? null);
+            setTerm(text);
+            return;
+          }
+        }
+      } catch {
+        /* ignore sessionStorage access errors */
+      }
+    }
 
     // Instant client-side Layer 1 & Layer 2 guided clarification BEFORE calling /api/search
     // so typing "فلتر" or "فلتر بنزين" NEVER dumps all filters in the system!
@@ -667,6 +698,7 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
       }
     }
 
+    inFlightRef.current = true;
     setCacheDismissed(true); setGuidedFilter(false); setPendingPart(null);
     setBusy(true); setError(''); setTerm(''); setHits([]); setFamilyParts([]); setOwnerReports([]); setEvMatches([]); setFamilySystem(''); setCommunity([]); setEventId(null);
     setExternalEvidence([]); setIntent(null); setClarification(''); setEngineChoice(''); setSelectedPart('');
@@ -694,11 +726,22 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
       };
       setHits(next.hits); setFamilyParts(next.familyParts ?? []); setOwnerReports(next.ownerReports ?? []); setEvMatches(next.evMatches ?? []); setExternalEvidence(next.externalEvidence); setCommunity(next.community); setIntent(next.intent); setEventId(next.eventId); setTerm(text);
       pending.current = null;
-      if (!initialModelId) window.history.replaceState(null, '', `/search?q=${encodeURIComponent(text)}`);
+      try {
+        window.sessionStorage.setItem('carzbot:last-search', JSON.stringify({ ts: Date.now(), payload: next }));
+      } catch {
+        /* ignore storage quota errors */
+      }
+      // Stay on the same pathname (`/` when home, `/search` when on `/search`) so Next.js 16 App Router
+      // history patching NEVER triggers a cross-route transition & duplicate POST /api/search!
+      if (!initialModelId) {
+        const targetPath = home ? `/?q=${encodeURIComponent(text)}` : `/search?q=${encodeURIComponent(text)}`;
+        window.history.replaceState(null, '', targetPath);
+      }
     } catch (e) {
       console.error('Search request failed', e);
       setError(t("تعذّر الاتصال. حاول مرة أخرى."));
     } finally {
+      inFlightRef.current = false;
       setBusy(false);
     }
   }
@@ -905,6 +948,11 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
           {/* Server-side Layer 1 (when user typed "فلتر + جيتور X70" — filter type unclear, car already known!) */}
           {displayIntent?.chooseFilter && !isLocked && (
             <FilterGuide
+              vehicleLabel={
+                displayIntent.brand && displayIntent.model
+                  ? [vehicleLabel(displayIntent.brand, displayIntent.model), displayIntent.year].filter(Boolean).join(' ')
+                  : displayIntent.brand ?? null
+              }
               choose={(part, cat) => {
                 const next = displayTerm.replace(/(^|\s)(?:فلتر|فيلتر|الفلتر|فلاتر|الفلاتر|filters?|fliter|filtre)(?=\s|$|[?؟،,])/iu, (_, prefix) => prefix + part);
                 if (displayIntent.model && next !== displayTerm) void run(next);

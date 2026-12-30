@@ -34,8 +34,7 @@ export async function changeSavedModel(form:FormData){
      AND model_key=${modelKey} AND model_year=${year}`;
  }else{
    await sqlClient`INSERT INTO saved_model_years(user_id,make_key,model_key,model_year)
-     SELECT ${uid},make_key,model_key,${year} FROM carzbot_catalog.vehicle_observations
-     WHERE make_key=${makeKey} AND model_key=${modelKey} AND provider<>'vehiclesdb' LIMIT 1 ON CONFLICT DO NOTHING`;
+     VALUES (${uid},${makeKey},${modelKey},${year}) ON CONFLICT DO NOTHING`;
  }
  revalidatePath('/account');
  redirect('/account');

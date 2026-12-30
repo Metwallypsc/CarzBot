@@ -2,6 +2,7 @@ import {missingDirectory} from '@/lib/search/directory-schema';
 import {vehicleLabel} from '@/lib/search/vehicle-types';
 import {CarFront, History, Bookmark, LogOut, Search, ArrowUpRight, ShieldCheck, LockKeyhole} from 'lucide-react';
 import {getEnglish} from '@/lib/locale';
+import {emailTransportConfigured} from '@/lib/email';
 import {changeSavedModel,removePart,removeVehicle} from "@/lib/actions/bookmarks";
 import {auth,signOut} from "@/auth";
 import {redirect} from "next/navigation";
@@ -11,9 +12,8 @@ import {revalidatePath} from "next/cache";
 export default async function Account(){const session=await auth();if(!session?.user.id)redirect("/login");
  const en=await getEnglish();
  const [savedModels,vehicles,parts,recent]=await Promise.all([
- sqlClient`SELECT brand,model,model_year FROM saved_model_years s
- JOIN carzbot_catalog.vehicle_models USING(make_key,model_key)
- WHERE user_id=${Number(session.user.id)} ORDER BY s.created_at DESC LIMIT 100`.catch(missingDirectory),
+ sqlClient`SELECT initcap(make_key) AS brand, initcap(model_key) AS model, model_year FROM saved_model_years
+ WHERE user_id=${Number(session.user.id)} ORDER BY created_at DESC LIMIT 100`.catch(missingDirectory),
  sqlClient`SELECT m.id,m.name_ar AS model,b.name_ar AS brand,m.name_en AS model_en,b.name_en AS brand_en FROM saved_vehicles v JOIN car_models m ON m.id=v.model_id JOIN car_makes b ON b.id=m.make_id WHERE v.user_id=${Number(session.user.id)} ORDER BY v.created_at DESC LIMIT 100`,
  sqlClient`SELECT p.product_id, pg.name_en, pg.name_ar FROM saved_catalog_parts p LEFT JOIN carzbot_v2.part_groups pg ON pg.id = p.product_id AND pg.active = TRUE WHERE p.user_id=${Number(session.user.id)} ORDER BY p.created_at DESC LIMIT 100`,
  sqlClient`SELECT id,query FROM search_events WHERE user_id=${Number(session.user.id)} ORDER BY created_at DESC LIMIT 3`]);
@@ -77,7 +77,7 @@ export default async function Account(){const session=await auth();if(!session?.
    </section>
    <section className={card}>
     <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="flex items-center gap-2 font-bold"><ShieldCheck size={20} className="text-teal-700"/>{en?'Privacy and security':'الخصوصية والأمان'}</h2>
-     <div className="flex flex-wrap gap-4 text-sm text-teal-800"><Link href="/privacy" className="hover:underline">{en?'Privacy and data':'الخصوصية والبيانات'}</Link><Link href="/reset" className="flex items-center gap-1 hover:underline"><LockKeyhole size={15}/>{en?'Reset password':'استرجاع كلمة المرور'}</Link></div>
+     <div className="flex flex-wrap gap-4 text-sm text-teal-800"><Link href="/privacy" className="hover:underline">{en?'Privacy and data':'الخصوصية والبيانات'}</Link>{emailTransportConfigured()&&<Link href="/reset" className="flex items-center gap-1 hover:underline"><LockKeyhole size={15}/>{en?'Reset password':'استرجاع كلمة المرور'}</Link>}</div>
     </div>
     <p className="mt-5 border-t pt-4 text-sm leading-6 text-slate-600">{en?'Clearing history removes searches and feedback for this account. Your account and guest history stay intact.':'الحذف بيشيل عمليات البحث وتقييماتها المرتبطة بحسابك. حسابك وسجل الزائر قبل التسجيل هيفضلوا موجودين.'}</p>
     <form className="mt-3 flex flex-wrap items-center justify-between gap-3 text-sm" action={async(form:FormData)=>{"use server";const current=await auth();if(!current?.user.id||form.get("confirm")!=="yes")return;await sqlClient`DELETE FROM search_events WHERE user_id=${Number(current.user.id)}`;revalidatePath("/account");redirect("/history");}}>

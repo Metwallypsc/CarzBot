@@ -291,12 +291,14 @@ export function VinDecoder({
               <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <p dir="ltr" className="font-mono text-xs font-bold tracking-widest text-teal-800">
-                      {result.vin}
+                    <p className="font-mono text-xs font-bold tracking-widest text-teal-800">
+                      <bdi dir="ltr">{result.vin}</bdi>
                     </p>
                     <h2 className="mt-1 text-2xl font-black text-slate-950">
-                      {[result.vehicle.make, result.vehicle.model, result.vehicle.year].filter(Boolean).join(' ') ||
-                        (en ? 'Vehicle identified by WMI' : 'تم التعرف على رقم الشاسيه')}
+                      <bdi dir="ltr">
+                        {[result.vehicle.make, result.vehicle.model, result.vehicle.year].filter(Boolean).join(' ') ||
+                          (en ? 'Vehicle identified by WMI' : 'تم التعرف على رقم الشاسيه')}
+                      </bdi>
                     </h2>
                     {result.vehicle.trim && (
                       <p className="mt-0.5 text-sm font-semibold text-slate-600">{result.vehicle.trim}</p>
@@ -350,27 +352,36 @@ export function VinDecoder({
                   </div>
                 </div>
 
-                <dl className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                  {[
-                    { label: en ? 'Make' : 'الماركة', value: result.vehicle.make },
-                    { label: en ? 'Model' : 'الموديل', value: result.vehicle.model },
-                    { label: en ? 'Model Year' : 'سنة الموديل', value: result.vehicle.year ? String(result.vehicle.year) : null },
-                    { label: en ? 'Origin' : 'بلد التصنيع', value: result.vehicle.plantCity ? `${result.vehicle.plantCity}, ${result.vehicle.originCountry ?? ''}` : result.vehicle.originCountry },
-                    { label: en ? 'Engine Code' : 'كود المحرك', value: result.vehicle.engine },
-                    { label: en ? 'Displacement' : 'سعة المحرك', value: result.vehicle.displacement },
-                    { label: en ? 'Fuel' : 'الوقود', value: result.vehicle.fuelType },
-                    { label: en ? 'Transmission' : 'الفتيس', value: result.vehicle.transmission },
-                    { label: en ? 'Drive' : 'الجر', value: result.vehicle.driveType },
-                    { label: en ? 'Body Style' : 'النمط', value: result.vehicle.bodyStyle },
-                  ]
-                    .filter(row => row.value)
-                    .map(row => (
-                      <div key={row.label} className="rounded-2xl border border-slate-100 bg-slate-50/70 p-3">
-                        <dt className="text-[11px] font-bold text-slate-500">{row.label}</dt>
-                        <dd className="mt-0.5 text-sm font-extrabold text-slate-900">{row.value}</dd>
-                      </div>
-                    ))}
-                </dl>
+                {(() => {
+                  const specRows = [
+                    { label: en ? 'Make' : 'الماركة', value: result.vehicle.make, ltr: true },
+                    { label: en ? 'Model' : 'الموديل', value: result.vehicle.model, ltr: true },
+                    { label: en ? 'Model Year' : 'سنة الموديل', value: result.vehicle.year ? String(result.vehicle.year) : null, ltr: true },
+                    { label: en ? 'Origin' : 'بلد التصنيع', value: result.vehicle.plantCity ? `${result.vehicle.plantCity}, ${result.vehicle.originCountry ?? ''}` : result.vehicle.originCountry, ltr: false },
+                    { label: en ? 'Engine Code' : 'كود المحرك', value: result.vehicle.engine, ltr: true, mono: true },
+                    { label: en ? 'Displacement' : 'سعة المحرك', value: result.vehicle.displacement, ltr: true },
+                    { label: en ? 'Fuel' : 'الوقود', value: result.vehicle.fuelType, ltr: false },
+                    { label: en ? 'Transmission' : 'الفتيس', value: result.vehicle.transmission, ltr: false },
+                    { label: en ? 'Drive' : 'الجر', value: result.vehicle.driveType, ltr: true },
+                    { label: en ? 'Body Style' : 'النمط', value: result.vehicle.bodyStyle, ltr: false },
+                  ].filter((row): row is { label: string; value: string; ltr: boolean; mono?: boolean } => Boolean(row.value));
+                  const colsClass =
+                    specRows.length === 9 || specRows.length === 6 || specRows.length === 3
+                      ? 'sm:grid-cols-3'
+                      : 'sm:grid-cols-4';
+                  return (
+                    <dl className={`mt-5 grid grid-cols-2 gap-3 ${colsClass}`}>
+                      {specRows.map(row => (
+                        <div key={row.label} className="rounded-2xl border border-slate-100 bg-slate-50/70 p-3">
+                          <dt className="text-[11px] font-bold text-slate-500">{row.label}</dt>
+                          <dd className={`mt-0.5 text-sm font-extrabold text-slate-900 ${row.mono ? 'font-mono' : ''}`}>
+                            {row.ltr ? <bdi dir="ltr">{row.value}</bdi> : row.value}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  );
+                })()}
 
                 <div className="mt-5 flex flex-wrap gap-2.5">
                   {result.carzbotSearchQuery && (
@@ -379,9 +390,11 @@ export function VinDecoder({
                       className="inline-flex items-center gap-2 rounded-2xl bg-[#103f39] px-5 py-3 text-sm font-extrabold text-white transition hover:bg-teal-800"
                     >
                       <Search size={16} aria-hidden />
-                      {en
-                        ? `Search replacement parts for ${result.carzbotSearchQuery}`
-                        : `ابحث عن قطع وبدائل ${result.carzbotSearchQuery}`}
+                      {en ? (
+                        <>Search replacement parts for <bdi dir="ltr">{result.carzbotSearchQuery}</bdi></>
+                      ) : (
+                        <>ابحث عن قطع وبدائل <bdi dir="ltr">{result.carzbotSearchQuery}</bdi></>
+                      )}
                     </Link>
                   )}
                   {result.carzbotFamilySlug && (
@@ -448,8 +461,8 @@ export function VinDecoder({
                               {selectedFigure.parts.slice(0, 25).map(part => (
                                 <tr key={`${part.callout ?? ''}-${part.partNumber}`} className="border-b border-slate-100">
                                   <td className="py-2 font-semibold text-slate-900">{part.name}</td>
-                                  <td dir="ltr" className="py-2 font-mono text-xs font-bold text-slate-800">
-                                    {part.partNumber}
+                                  <td className="py-2 font-mono text-xs font-bold text-slate-800">
+                                    <bdi dir="ltr">{part.partNumber}</bdi>
                                   </td>
                                   <td className="py-2 text-xs">
                                     <span
@@ -636,9 +649,11 @@ export function VinDecoder({
               {!oemResult.found ? (
                 <div className="rounded-3xl border border-slate-200 bg-white p-8 text-center">
                   <p className="text-base font-extrabold text-slate-900">
-                    {en
-                      ? `No verified cross-reference found yet for "${oemResult.query}".`
-                      : `لم نجد بديل موثّق للرقم "${oemResult.query}" حتى الآن.`}
+                    {en ? (
+                      <>No verified cross-reference found yet for &ldquo;<bdi dir="ltr" className="font-mono">{oemResult.query}</bdi>&rdquo;.</>
+                    ) : (
+                      <>لم نجد بديل موثّق للرقم &laquo;<bdi dir="ltr" className="font-mono">{oemResult.query}</bdi>&raquo; حتى الآن.</>
+                    )}
                   </p>
                   <p className="mt-1.5 text-xs text-slate-600">
                     {en
@@ -659,8 +674,8 @@ export function VinDecoder({
                   <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div>
-                        <p dir="ltr" className="font-mono text-xs font-bold text-teal-800">
-                          {oemResult.query} · {oemResult.responseTimeMs} ms
+                        <p className="font-mono text-xs font-bold text-teal-800">
+                          <bdi dir="ltr">{oemResult.query}</bdi> · <bdi dir="ltr">{oemResult.responseTimeMs} ms</bdi>
                         </p>
                         <h2 className="mt-1 text-2xl font-black text-slate-950">
                           {en ? oemResult.partNameEn ?? oemResult.query : oemResult.partNameAr ?? oemResult.query}
@@ -722,11 +737,11 @@ export function VinDecoder({
                               }`}
                             >
                               <div>
-                                <p className="font-bold text-slate-500" dir="ltr">
-                                  {eq.brand}
+                                <p className="font-bold text-slate-500">
+                                  <bdi dir="ltr">{eq.brand}</bdi>
                                 </p>
-                                <p className="font-mono text-sm font-black text-slate-950" dir="ltr">
-                                  {eq.mpn}
+                                <p className="font-mono text-sm font-black text-slate-950">
+                                  <bdi dir="ltr">{eq.mpn}</bdi>
                                 </p>
                               </div>
                               {eq.inRetailerStock && (
@@ -752,11 +767,10 @@ export function VinDecoder({
                           {oemResult.oeCrossReferences.map(oe => (
                             <span
                               key={`${oe.issuer}-${oe.normalized}`}
-                              dir="ltr"
                               className="inline-flex items-center gap-1.5 rounded-xl border border-teal-200 bg-teal-50/70 px-2.5 py-1 text-xs font-bold text-teal-950"
                             >
-                              <span className="text-[10px] font-extrabold text-teal-700">{oe.issuer}</span>
-                              <span className="font-mono">{oe.number}</span>
+                              <bdi dir="ltr" className="text-[10px] font-extrabold text-teal-700">{oe.issuer}</bdi>
+                              <bdi dir="ltr" className="font-mono">{oe.number}</bdi>
                             </span>
                           ))}
                         </div>

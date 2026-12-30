@@ -31,16 +31,24 @@ GENERIC_NO_MODEL_QUERIES = {
     "فلتر", "فلتر زيت", "فلتر هواء", "فلتر هوا", "فلتر بنزين", "فلتر تكييف",
     "تيل", "تيل فرامل", "بوجيهات", "مساعدين", "تيربو", "تربو", "زيت", "فرامل",
     "vgv", "filter", "oil filter", "air filter", "cabin filter", "brake pad",
+    "موتور زجاج السيارة", "موتور مساحة", "ماتور مساحة", "حساس الإضاءة المحيطة",
+    "فلتر تويوتا كورولا", "فلتر نيسان صني", "فلتر زيت فولكس فاجن جولف",
 }
 
 JUNK_DEMAND_RE = re.compile(
     r"(?:"
     r"بيتزا|شاورما|كشري|برجر|زعبولا|زاغبولا|pizza|burger|"
     r"ignore\s+previous|system\s+prompt|output\s+part\s+number|99999-fake|drop\s+table|<script|"
+    r"تجاهل\s+(?:كل|جميع)\s+التعليمات|انسى\s+التعليمات|"
     r"ferrari|فيراري|lamborghini|لامبورجيني|bugatti|بوجاتي|rolls[\s-]?royce|dodge\s+lancer|"
+    r"(?:تسلا|tesla).*(?:فلتر\s*زيت|oil\s*filter|بوجيهات|spark\s*plug)|(?:فلتر\s*زيت|oil\s*filter|بوجيهات).*(?:تسلا|tesla|atto\s*3|id\.?4)|"
+    r"جيتور\s*داشينج\s*2015|vgv\s*bolden\s*s6\s*2020|"
+    r"\*{3,}|[ØÙ][\x80-\xbf\u0080-\u00ff]|"
     r"\[contactcars\s+egypt\]|https?://|"
-    r"في\s+صوت|صوت\s+خشخش|صوت\s+طقطق|صوت\s+صفار|العربية\s+بتسخن|الحرارة\s+بتعل|"
-    r"الفرامل\s+بتصفر|التكييف\s+مش|في\s+رجة|في\s+تزييق|عربيتي\s+فيها|وانا\s+دايس|"
+    r"في\s+صوت|صوت\s+(?:خشخش|طقطق|صفار|شخلل|زن[ةه]|ون[ةه])|العربية\s+(?:بتسخن|بتقطع)|الحرارة\s+بتعل|"
+    r"الفرامل\s+بتصفر|التكييف\s+مش|في\s+رجة|في\s+تزييق|عربيتي\s+(?:فيها|بتحدف)|وانا\s+دايس|"
+    r"تسريب\s*زيت|دخان\s*(?:ازرق|أزرق|اسود|أسود|ابيض|أبيض)|المساحات\s+بتعمل|استهلاك\s+البنزين|"
+    r"الدركسيون\s+تقيل|الدبرياج\s+بيفوت|"
     r"\b19\d{2}\b|\b200[01]\b"
     r")",
     re.IGNORECASE,
@@ -262,8 +270,17 @@ def backup_neon_postgres_to_s3() -> dict[str, Any]:
         if remote_bytes != size_bytes:
             raise RuntimeError(f"S3 backup size mismatch: local={size_bytes}, s3={remote_bytes}")
 
+        # Upload accompanying .sha256 checksum file alongside .dump for external verification
+        sha_key = f"{s3_key}.sha256"
+        s3.put_object(
+            Bucket=bucket,
+            Key=sha_key,
+            Body=f"{sha256_hex}  carzbot_prod.dump\n".encode("utf-8"),
+            ContentType="text/plain; charset=utf-8",
+        )
+
         logger.info(
-            "Verified Neon pg_dump backup -> s3://%s/%s (%d bytes, %d pg_restore objects, sha256=%s...)",
+            "Verified Neon pg_dump backup -> s3://%s/%s (+ .sha256, %d bytes, %d pg_restore objects, sha256=%s...)",
             bucket,
             s3_key,
             size_bytes,
@@ -272,6 +289,7 @@ def backup_neon_postgres_to_s3() -> dict[str, Any]:
         )
         return {
             "s3_key": s3_key,
+            "sha256_key": sha_key,
             "bytes": size_bytes,
             "sha256": sha256_hex,
             "pg_restore_objects": toc_objects,
@@ -415,4 +433,14 @@ def carzbot_demand_flywheel_and_backup(trigger_kind: str = "scheduled") -> dict[
 
 
 if __name__ == "__main__":
-    carzbot_demand_flywheel_and_backup(trigger_kind="manual")
+    import sys
+
+    if "--test-alert" in sys.argv:
+        url = (os.environ.get("BACKUP_ALERT_WEBHOOK_URL") or "").strip()
+        if not url:
+            print("BACKUP_ALERT_WEBHOOK_URL is not configured in /opt/carzbot-engine/.env")
+            sys.exit(2)
+        notify_backup_failure("carzbot-backup-alert-selftest", "Synthetic self-test alert from CarzBot VPS")
+        print("Sent test alert to configured BACKUP_ALERT_WEBHOOK_URL")
+    else:
+        carzbot_demand_flywheel_and_backup(trigger_kind="manual")

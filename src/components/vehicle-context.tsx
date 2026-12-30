@@ -5,6 +5,7 @@ import {vehicleLabel} from './related-vehicles';
 import {useEnglish,useText} from "@/components/language";
 import {ZoomPhoto} from './zoom-photo';
 import {CarSilhouette} from './car-silhouette';
+import {cdnImageUrl} from '@/lib/media-cdn';
 import type {VehicleInfo} from '@/lib/search/vehicle-types';
 
 type Props={vehicle:VehicleInfo; year:number|null; oil:boolean; requested?:number[]; onYear?:(year:number)=>void};
@@ -14,7 +15,7 @@ export function ModelPhoto({photo,label}:{photo:NonNullable<VehicleInfo['photo']
   const hasCredit = Boolean(photo.licenseUrl && photo.source);
   return (<figure className="w-full max-w-full sm:w-52 shrink-0 text-center text-[11px] leading-4 text-slate-500">
         <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
-          <ZoomPhoto credit={hasCredit ? `${photo.author} · ${photo.license}` : label} src={photo.src} alt={t("صورة توضيحية لموديل ")+label} width={208} height={132} className="mx-auto h-32 w-full object-cover" />
+          <ZoomPhoto credit={hasCredit ? `${photo.author} · ${photo.license}` : label} src={cdnImageUrl(photo.src)} alt={t("صورة توضيحية لموديل ")+label} width={208} height={132} className="mx-auto h-32 w-full object-cover" />
         </div>
         {hasCredit && (
           <figcaption className="mt-1 truncate" dir="ltr">

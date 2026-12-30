@@ -5,7 +5,7 @@ import { auth } from '@/auth';
 import { boundedJson } from '@/lib/bounded-json';
 import { isSameOrigin } from '@/lib/guest-session';
 import { getV2Sql } from '@/lib/v2-db';
-import { bridgeTriggerAgent, bridgeUploadToInbox } from '@/lib/oracle-bridge';
+import { bridgeTriggerAgent } from '@/lib/oracle-bridge';
 import { typesenseHealth } from '@/lib/search/typesense-v2';
 
 export const dynamic = 'force-dynamic';
@@ -16,17 +16,8 @@ const postSchema = z.discriminatedUnion('action', [
     agent: z.enum([
       'nightly-egypt-sync',
       'daily-flywheel-and-backup',
-      'inbox-ai-extractor',
-      'weekly-public-harvester',
-      'egypt-web-harvester',
       'ai-enrichment-agent',
     ]),
-  }),
-  z.object({
-    action: z.literal('upload_inbox'),
-    filename: z.string().trim().min(3).max(90),
-    content: z.string().trim().min(12).max(80_000),
-    triggerNow: z.boolean().default(true),
   }),
 ]);
 
@@ -50,12 +41,13 @@ export async function GET() {
       sql`
         SELECT
           (SELECT count(*)::int FROM carzbot_v2.families WHERE active = TRUE) AS families,
-          (SELECT count(*)::int FROM carzbot_v2.egypt_vehicles) AS vehicles,
-          (SELECT count(*)::int FROM carzbot_v2.egypt_vehicles WHERE sold_in_egypt = TRUE) AS egypt_sold_vehicles,
+          (SELECT count(*)::int FROM carzbot_v2.egypt_vehicles WHERE active = TRUE) AS vehicles,
+          (SELECT count(*)::int FROM carzbot_v2.egypt_vehicles WHERE active = TRUE AND sold_in_egypt = TRUE) AS egypt_sold_vehicles,
           (SELECT count(*)::int FROM carzbot_v2.vehicle_aliases WHERE active = TRUE) AS aliases,
-          (SELECT count(*)::int FROM carzbot_v2.part_groups) AS part_groups,
-          (SELECT count(*)::int FROM carzbot_v2.part_numbers) AS part_numbers,
-          (SELECT count(*)::int FROM carzbot_v2.vehicle_fitments) AS fitments,
+          (SELECT count(*)::int FROM carzbot_v2.part_groups WHERE active = TRUE) AS part_groups,
+          (SELECT count(*)::int FROM carzbot_v2.part_groups WHERE active = FALSE) AS quarantined_part_groups,
+          (SELECT count(*)::int FROM carzbot_v2.part_numbers pn JOIN carzbot_v2.part_groups pg ON pg.id = pn.part_group_id WHERE pg.active = TRUE) AS part_numbers,
+          (SELECT count(*)::int FROM carzbot_v2.vehicle_fitments vf JOIN carzbot_v2.part_groups pg ON pg.id = vf.part_group_id WHERE pg.active = TRUE) AS fitments,
           (SELECT count(*)::int FROM carzbot_v2.curated_overrides WHERE active = TRUE) AS overrides,
           (SELECT count(*)::int FROM carzbot_v2.llm_extractions WHERE status = 'pending') AS pending_extractions,
           (SELECT count(*)::int FROM carzbot_v2.diagnostic_rules WHERE active = TRUE) AS diagnostic_rules,
@@ -117,22 +109,6 @@ export async function POST(request: Request) {
       ok: true,
       status: res.status,
       agent: d.agent,
-      flowRunId: res.flowRunId ?? null,
-    });
-  }
-
-  if (d.action === 'upload_inbox') {
-    const res = await bridgeUploadToInbox({
-      filename: d.filename,
-      content: d.content,
-      triggerNow: d.triggerNow,
-    });
-    if (!res?.ok) {
-      return NextResponse.json({ error: 'تعذر رفع الملف إلى S3 Bronze Inbox على خادم Oracle' }, { status: 502 });
-    }
-    return NextResponse.json({
-      ok: true,
-      s3Key: res.s3Key,
       flowRunId: res.flowRunId ?? null,
     });
   }

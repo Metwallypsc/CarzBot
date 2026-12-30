@@ -26,6 +26,8 @@ import { useEnglish } from './language';
 import { FamilyPartCard } from './family-part-card';
 import { OwnerReportCard } from './owner-report-card';
 import { CarSilhouette } from './car-silhouette';
+import { cdnImageUrl } from '@/lib/media-cdn';
+import { arModels, arParts } from '@/lib/arabic-plural';
 import type { FamilyConnection, FamilyDatabase, OwnerReport } from '@/lib/search/families/types';
 
 const SYSTEM_ICONS: Record<string, typeof Wrench> = {
@@ -360,7 +362,7 @@ export function FamilyExplorer({
                     {m.photo ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
-                        src={m.photo.src}
+                        src={cdnImageUrl(m.photo.src)}
                         alt={en ? m.name : m.nameAr}
                         loading="lazy"
                         className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
@@ -375,8 +377,8 @@ export function FamilyExplorer({
                       {m.name.replace(/^Sinotruk\s+/i, '')}
                     </h3>
                     <p className="mt-0.5 text-[11px] text-slate-500">
-                      {m.stats.parts} {en ? 'parts' : 'قطعة'}
-                      {m.years && m.years !== '—' ? ` · ${m.years}` : ''}
+                      {en ? `${m.stats.parts} parts` : arParts(m.stats.parts)}
+                      {m.years && m.years !== '—' ? <> · <bdi dir="ltr">{m.years}</bdi></> : ''}
                     </p>
                   </div>
                 </button>
@@ -399,7 +401,7 @@ export function FamilyExplorer({
                 ) : (
                   <>
                     <ChevronDown size={14} />
-                    {en ? `Show ${hiddenModelCount} more models` : `عرض ${hiddenModelCount} موديل إضافي`}
+                    {en ? `Show ${hiddenModelCount} more models` : `عرض ${arModels(hiddenModelCount)} إضافي`}
                   </>
                 )}
               </button>
@@ -415,7 +417,7 @@ export function FamilyExplorer({
             <div className="h-28 w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 sm:h-24 sm:w-44 sm:shrink-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={activeModelObj.photo.src}
+                src={cdnImageUrl(activeModelObj.photo.src)}
                 alt={en ? activeModelObj.name : activeModelObj.nameAr}
                 className="h-full w-full object-cover"
               />

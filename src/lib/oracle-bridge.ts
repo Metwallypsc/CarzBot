@@ -102,6 +102,7 @@ export type BedrockSlangUnderstanding = {
   brand: string | null;
   model: string | null;
   year: number | null;
+  isSymptom: boolean;
   advice: DiagnosticAdvice;
   cached: boolean;
 };
@@ -131,6 +132,7 @@ export async function bridgeUnderstandSlang(query: string): Promise<BedrockSlang
       cached?: boolean;
       result?: {
         is_automotive?: boolean;
+        is_symptom?: boolean;
         brand?: string | null;
         model?: string | null;
         year?: number | null;
@@ -149,6 +151,7 @@ export async function bridgeUnderstandSlang(query: string): Promise<BedrockSlang
       brand: typeof r.brand === 'string' && r.brand.trim() ? r.brand.trim() : null,
       model: typeof r.model === 'string' && r.model.trim() ? r.model.trim() : null,
       year: typeof r.year === 'number' && r.year >= 1995 && r.year <= 2028 ? r.year : null,
+      isSymptom: Boolean(r.is_symptom),
       cached: Boolean(data.cached),
       advice: {
         id: 'bedrock-ai-diagnostic',
@@ -261,9 +264,6 @@ export async function bridgeTriggerTypesenseSync(): Promise<{
 export type OracleAgentName =
   | 'nightly-egypt-sync'
   | 'daily-flywheel-and-backup'
-  | 'inbox-ai-extractor'
-  | 'weekly-public-harvester'
-  | 'egypt-web-harvester'
   | 'ai-enrichment-agent';
 
 export async function bridgeTriggerAgent(agent: OracleAgentName): Promise<{
@@ -302,48 +302,6 @@ export async function bridgeTriggerAgent(agent: OracleAgentName): Promise<{
       agent: data.agent,
       flowRunId: data.flow_run_id,
       flowRunName: data.flow_run_name,
-    };
-  } catch {
-    return null;
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
-export async function bridgeUploadToInbox(input: {
-  filename: string;
-  content: string;
-  triggerNow?: boolean;
-}): Promise<{ ok: boolean; s3Key?: string; flowRunId?: string | null } | null> {
-  const cfg = bridgeConfig();
-  if (!cfg) return null;
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 12_000);
-  try {
-    const res = await fetch(`${cfg.baseUrl}/inbox-upload`, {
-      method: 'POST',
-      headers: {
-        'X-CarzBot-Key': cfg.apiKey,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        filename: input.filename,
-        content: input.content,
-        trigger_now: input.triggerNow ?? true,
-      }),
-      signal: controller.signal,
-      cache: 'no-store',
-    });
-    if (!res.ok) return null;
-    const data = (await res.json()) as {
-      ok?: boolean;
-      s3_key?: string;
-      flow_run_id?: string | null;
-    };
-    return {
-      ok: Boolean(data.ok),
-      s3Key: data.s3_key,
-      flowRunId: data.flow_run_id ?? null,
     };
   } catch {
     return null;

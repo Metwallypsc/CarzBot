@@ -1,18 +1,15 @@
 import Link from "next/link";
 import { requireStaff } from "@/lib/auth-guard";
 import { sqlClient } from "@/db";
-import { previewProducts } from "@/lib/search/local-preview";
+import { getV2Sql } from "@/lib/v2-db";
 import { CATEGORY } from "@/lib/search/intent";
 
 export const dynamic = "force-dynamic";
 
 type Row = { result_id: string; helpful: number; not_helpful: number; mismatch: number; total: number; last_at: string };
 
-function describe(resultId: string) {
-  if (resultId.startsWith("research:")) {
-    const p = previewProducts().find(x => `research:${x.id}` === resultId);
-    return p ? `${CATEGORY[p.category]?.label ?? p.category} · ${p.manufacturer ?? p.supplier ?? "مصنع غير موثق"} · ${p.mpn}` : resultId;
-  }
+function describe(resultId: string, namesById: Map<string, string>) {
+  if (namesById.has(resultId)) return namesById.get(resultId)!;
   if (resultId.startsWith("community:")) return `تقارير مجتمع: ${resultId.slice(10)}`;
   return resultId;
 }
@@ -34,6 +31,19 @@ export default async function FeedbackReview({searchParams}:{searchParams:Promis
       count(*)::int AS total, max(updated_at) AS last_at
     FROM search_result_feedback GROUP BY result_id
     ORDER BY count(*) FILTER (WHERE vote='suspected_mismatch') DESC, count(*) FILTER (WHERE vote='not_helpful') DESC, max(updated_at) DESC, result_id LIMIT 50 OFFSET ${50*(page-1)}`) as unknown as Row[];
+  const namesById = new Map<string, string>();
+  const v2 = getV2Sql();
+  const ids = rows.map(r => r.result_id).filter(Boolean);
+  if (v2 && ids.length) {
+    const pgRows = (await v2`
+      SELECT id, category, name_ar, name_en
+      FROM carzbot_v2.part_groups
+      WHERE id = ANY(${ids}::text[])
+    `.catch(() => [])) as unknown as Array<{ id: string; category: string; name_ar: string; name_en: string }>;
+    for (const p of pgRows) {
+      namesById.set(p.id, `${CATEGORY[p.category]?.label ?? p.category} · ${p.name_ar || p.name_en}`);
+    }
+  }
   const queue = rows.filter(r => r.mismatch > 0);
   return (
     <section className="space-y-6">
@@ -49,7 +59,7 @@ export default async function FeedbackReview({searchParams}:{searchParams:Promis
         {!queue.length && <p className="text-sm text-muted-foreground">لا توجد بلاغات في الصفحة دي.</p>}
         {queue.map(r => (
           <article key={r.result_id} className="rounded-lg border p-3">
-            <p className="break-words text-sm font-medium" dir="auto">{describe(r.result_id)}</p>
+            <p className="break-words text-sm font-medium" dir="auto">{describe(r.result_id, namesById)}</p>
             <p className="mt-1 text-xs text-muted-foreground">بلاغات: {r.mismatch} · مش مفيدة: {r.not_helpful} · مفيدة: {r.helpful}</p>
           </article>
         ))}
@@ -62,7 +72,7 @@ export default async function FeedbackReview({searchParams}:{searchParams:Promis
             <tbody>
               {rows.map(r => (
                 <tr key={r.result_id} className="border-t">
-                  <td className="max-w-xs break-words p-2" dir="auto">{describe(r.result_id)}</td>
+                  <td className="max-w-xs break-words p-2" dir="auto">{describe(r.result_id, namesById)}</td>
                   <td className="p-2 text-center">{r.helpful}</td><td className="p-2 text-center">{r.not_helpful}</td><td className="p-2 text-center">{r.mismatch}</td>
                   <td className="p-2 text-center">{new Date(r.last_at).toLocaleString("ar-EG")}</td>
                 </tr>

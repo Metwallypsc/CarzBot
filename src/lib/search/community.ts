@@ -3,7 +3,8 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
 import type { Intent } from "./intent";
-import { previewEnabled } from "./local-preview";
+
+const previewEnabled = () => false;
 
 /**
  * Private community-knowledge layer (internal research only).

@@ -136,13 +136,13 @@ function EvItemCard({
           {item.brands.length > 0 && (
             <div className="flex flex-wrap gap-1.5">
               {item.brands.map(code => (
-                <span
+                <bdi
                   key={code}
                   dir="ltr"
                   className="rounded-lg bg-white px-2 py-0.5 font-mono text-[11px] font-bold text-slate-800 ring-1 ring-slate-200"
                 >
                   {code}
-                </span>
+                </bdi>
               ))}
             </div>
           )}
@@ -223,10 +223,14 @@ export function EvHub({ catalog }: { catalog: EvCatalogData }) {
         {en ? 'Back to search' : 'الرجوع للبحث'}
       </Link>
 
-      {/* Calm, jargon-free heading */}
+      {/* Calm, jargon-free heading (clean BiDi wrap on mobile 390px) */}
       <header className="mt-4">
-        <h1 className="text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">
-          {en ? 'Electric, PHEV & Hybrid Helper' : 'عربيتك كهرباء أو هايبرد (EV / PHEV)؟'}
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-extrabold text-emerald-900 ring-1 ring-emerald-200/80">
+          <Zap size={12} aria-hidden />
+          <bdi dir="ltr">EV · PHEV · HEV</bdi>
+        </span>
+        <h1 className="mt-2.5 text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">
+          {en ? 'Electric, PHEV & Hybrid Helper' : 'دليل سيارات الكهرباء والهايبرد في مصر'}
         </h1>
         <p className="mt-1.5 text-sm leading-6 text-slate-600">
           {en

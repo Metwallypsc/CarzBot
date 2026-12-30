@@ -55,10 +55,22 @@ export function FilterIllustration({category}:{category:string}){
  </svg>;
 }
 
-export function FilterGuide({choose}:{choose:(part:string,category:string)=>void}){
+export function FilterGuide({
+  choose,
+  vehicleLabel,
+}: {
+  choose: (part: string, category: string) => void;
+  vehicleLabel?: string | null;
+}){
  const en=useEnglish(),t=useText();
  return <div className="mt-3 rounded-3xl border border-teal-100 bg-white p-5 shadow-sm">
-   <h3 className="text-base font-black text-slate-950">{en?'Which filter do you mean?':'تقصد أنهي فلتر؟'}</h3>
+   <h3 className="text-base font-black text-slate-950">
+     {vehicleLabel
+       ? en
+         ? <>Which filter do you need for <bdi dir="ltr">{vehicleLabel}</bdi>?</>
+         : <>تقصد أنهي فلتر لـ <bdi dir="ltr">{vehicleLabel}</bdi>؟</>
+       : en ? 'Which filter do you mean?' : 'تقصد أنهي فلتر؟'}
+   </h3>
    <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
     {Object.entries(guide).map(([key,descriptions])=><button type="button" key={key} onClick={()=>choose(t(CATEGORY[key].label),key)}
        className="cb-pill rounded-2xl border border-slate-200 bg-slate-50 p-3 text-center transition hover:border-teal-600 hover:bg-teal-50 focus-visible:outline-teal-700">
@@ -67,6 +79,14 @@ export function FilterGuide({choose}:{choose:(part:string,category:string)=>void
       <span className="block text-xs leading-5 text-slate-600">{descriptions[en?0:1]}</span>
     </button>)}
    </div>
-   <p className="mt-2.5 text-xs leading-5 text-slate-500">{en?'Pick the filter type first — next we will ask for your car brand and model.':'اختار نوع الفلتر الأول — وبعدها هنطلب منك براند وموديل عربيتك.'}</p>
+   <p className="mt-2.5 text-xs leading-5 text-slate-500">
+     {vehicleLabel
+       ? en
+         ? <>Pick the filter type above to show verified parts for <bdi dir="ltr">{vehicleLabel}</bdi> immediately.</>
+         : <>اختار نوع الفلتر فوق وهتظهرلك القطع الموثّقة لعربيتك <bdi dir="ltr">{vehicleLabel}</bdi> فوراً.</>
+       : en
+         ? 'Pick the filter type first — next we will ask for your car brand and model.'
+         : 'اختار نوع الفلتر الأول — وبعدها هنطلب منك براند وموديل عربيتك.'}
+   </p>
  </div>;
 }

@@ -1,8 +1,16 @@
 import Link from 'next/link';
-import { ArrowUpRight, CheckCircle2, Layers, Link2, Search, ShieldCheck, Sparkles, Users } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, Clock, Layers, Link2, Search, ShieldCheck, Sparkles, Users } from 'lucide-react';
 import { getEnglish } from '@/lib/locale';
 import { cdnImageUrl } from '@/lib/media-cdn';
+import { arFamilies, arModels, arParts } from '@/lib/arabic-plural';
 import { listAllFamiliesLive } from '@/lib/search/families/live-catalog';
+
+const COMING_SOON_FAMILIES = [
+  { slug: 'bmw-mini', nameEn: 'BMW & MINI', nameAr: 'بي إم دبليو وميني', brands: ['BMW', 'MINI'] },
+  { slug: 'mercedes', nameEn: 'Mercedes-Benz', nameAr: 'مرسيدس-بنز', brands: ['Mercedes-Benz'] },
+  { slug: 'ford', nameEn: 'Ford', nameAr: 'فورد', brands: ['Ford'] },
+  { slug: 'mazda-subaru', nameEn: 'Mazda & Subaru', nameAr: 'مازدا وسوبارو', brands: ['Mazda', 'Subaru'] },
+] as const;
 
 export const dynamic = 'force-dynamic';
 
@@ -24,8 +32,8 @@ export default async function FamiliesHubPage() {
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-bold text-teal-100">
               <Sparkles size={14} aria-hidden />
               {en
-                ? `${families.filter(f => f.isMasterDb).length} Interconnected Egypt Master Families · ${families.length} Total`
-                : `${families.filter(f => f.isMasterDb).length} عائلات رئيسية شاملة ومتصلة في مصر`}
+                ? `${families.filter(f => f.isMasterDb).length} Interconnected Egypt Master Families`
+                : `${arFamilies(families.filter(f => f.isMasterDb).length)} رئيسية شاملة ومتصلة في مصر`}
             </span>
             <h1 className="mt-3 text-2xl font-black tracking-tight sm:text-4xl">
               {en ? 'Car Families & Shared Parts' : 'عائلات السيارات والقطع المشتركة'}
@@ -154,7 +162,7 @@ export default async function FamiliesHubPage() {
                     <Link2 size={12} aria-hidden />
                     {en
                       ? `Connected to ${item.connectedFamilies.length} other families`
-                      : `متصلة بـ ${item.connectedFamilies.length} عائلات تانية`}
+                      : `متصلة بـ ${arFamilies(item.connectedFamilies.length)} تانية`}
                   </p>
                 )}
               </div>
@@ -164,7 +172,7 @@ export default async function FamiliesHubPage() {
                   {item.stats.models > 0
                     ? en
                       ? `${item.stats.models} models · ${item.stats.partGroups} parts`
-                      : `${item.stats.models} موديل · ${item.stats.partGroups} قطعة موثّقة`
+                      : `${arModels(item.stats.models)} · ${arParts(item.stats.partGroups)} موثّقة`
                     : en
                       ? 'Explore shared platform'
                       : 'استعرض المنصة والبدائل'}
@@ -177,6 +185,43 @@ export default async function FamiliesHubPage() {
             </div>
           </Link>
         ))}
+      </section>
+
+      {/* Honest Coming-Soon Families (strictly separated from the 14 active verified families) */}
+      <section className="mt-10 rounded-3xl border border-slate-200/90 bg-slate-50/70 p-5 sm:p-6" aria-label={en ? 'Coming soon car families' : 'عائلات قريباً'}>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="flex items-center gap-2 text-base font-black text-slate-900">
+            <Clock size={17} className="text-teal-700" aria-hidden />
+            {en ? 'Coming Soon — Under Verification' : 'قريباً — جاري المراجعة والتوثيق'}
+          </h2>
+          <span className="rounded-full bg-white px-3 py-1 text-xs font-bold text-slate-600 ring-1 ring-slate-200">
+            {en ? `${COMING_SOON_FAMILIES.length} families in verification` : `${arFamilies(COMING_SOON_FAMILIES.length)} تحت التوثيق`}
+          </span>
+        </div>
+        <p className="mt-1.5 text-xs leading-5 text-slate-600">
+          {en
+            ? 'We only activate a family after independent 2-source verification of core Egypt service parts (oil, air, cabin, spark, and brakes).'
+            : 'لا نُفعّل أي عائلة إلا بعد التوثيق المزدوج من مصدرين معتمدين لقطع الصيانة الأساسية في مصر (فلاتر وبوجيهات وفرامل).'}
+        </p>
+        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {COMING_SOON_FAMILIES.map(cs => (
+            <div key={cs.slug} className="rounded-2xl border border-dashed border-slate-300 bg-white/80 p-3.5">
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-sm font-extrabold text-slate-800">{en ? cs.nameEn : cs.nameAr}</p>
+                <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-extrabold text-amber-800 ring-1 ring-amber-200/80">
+                  {en ? 'Coming Soon' : 'قريباً'}
+                </span>
+              </div>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {cs.brands.map(b => (
+                  <bdi key={b} dir="ltr" className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-600">
+                    {b}
+                  </bdi>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
       </section>
     </div>
   );

@@ -57,8 +57,19 @@ const CATEGORY_PHOTO_ALIAS: Record<string, string> = {
   fender: 'wiper',
 };
 
-export function getPartCategoryPhoto(category: string): PhotoCredit | null {
+export function getPartCategoryPhoto(category: string, hintText?: string): PhotoCredit | null {
   if (!category) return null;
+  // Distinguish paper cartridge oil filter inserts (HU *, OX *, cartridge, حشو ورق) from spin-on metal canisters
+  if (category === 'oil_filter' || category === 'oil_filter_cartridge' || category === 'filter_element') {
+    const hint = (hintText || '').toLowerCase();
+    const isCartridge =
+      category === 'oil_filter_cartridge' ||
+      /\b(?:hu\s*\d|ox\s*\d|ch\s*\d{4}|cartridge|insert|element|ecofilter|paper\s*filter)\b/i.test(hint) ||
+      /(?:حشو|ورق|كارتريدج|كرتريدج)/.test(hint);
+    if (isCartridge && PART_PHOTOS.oil_filter_cartridge) {
+      return PART_PHOTOS.oil_filter_cartridge;
+    }
+  }
   if (PART_PHOTOS[category]) return PART_PHOTOS[category];
   const mapped = CATEGORY_PHOTO_ALIAS[category];
   return mapped ? PART_PHOTOS[mapped] ?? null : null;

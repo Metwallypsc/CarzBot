@@ -54,7 +54,7 @@ export async function searchGate(userId:number|null,guestId:string|null,eventId:
   SELECT (SELECT count(*)=2 FROM reserved) AS allowed,
     (${modelId}::int IS NULL OR EXISTS(SELECT 1 FROM car_models WHERE id=${modelId})) AS valid,
     coalesce((SELECT searches FROM guest_search_sessions WHERE id=${guestId}::uuid),0) AS used,
-    (SELECT sha FROM carzbot_catalog.active_release WHERE slot=1) AS release_sha,
+    NULL::text AS release_sha,
     (SELECT coalesce(json_agg(json_build_object('id',m.id,'brand',c.name_ar,'model',m.name_ar)),'[]')
        FROM car_models m JOIN car_makes c ON c.id=m.make_id) AS registered,
     EXISTS(SELECT 1 FROM carzbot_supplier_offers WHERE active AND stock<>'sold_out' AND expires_at>now()) AS has_offers,

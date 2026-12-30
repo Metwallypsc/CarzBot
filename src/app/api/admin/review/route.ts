@@ -64,10 +64,11 @@ export async function GET() {
   try {
     const [counts, extractions, overrides, demand, ts] = await Promise.all([
       sql`SELECT
-        (SELECT count(*)::int FROM carzbot_v2.egypt_vehicles) AS vehicles,
-        (SELECT count(*)::int FROM carzbot_v2.part_groups) AS part_groups,
-        (SELECT count(*)::int FROM carzbot_v2.part_numbers) AS part_numbers,
-        (SELECT count(*)::int FROM carzbot_v2.vehicle_fitments) AS fitments,
+        (SELECT count(*)::int FROM carzbot_v2.egypt_vehicles ev JOIN carzbot_v2.families f ON f.slug = ev.family_slug WHERE ev.active = TRUE AND f.active = TRUE) AS vehicles,
+        (SELECT count(*)::int FROM carzbot_v2.part_groups pg JOIN carzbot_v2.families f ON f.slug = pg.family_slug WHERE pg.active = TRUE AND f.active = TRUE) AS part_groups,
+        (SELECT count(*)::int FROM carzbot_v2.part_groups WHERE active = FALSE) AS quarantined_part_groups,
+        (SELECT count(*)::int FROM carzbot_v2.part_numbers pn JOIN carzbot_v2.part_groups pg ON pg.id = pn.part_group_id JOIN carzbot_v2.families f ON f.slug = pg.family_slug WHERE pg.active = TRUE AND f.active = TRUE) AS part_numbers,
+        (SELECT count(*)::int FROM carzbot_v2.vehicle_fitments vf JOIN carzbot_v2.part_groups pg ON pg.id = vf.part_group_id JOIN carzbot_v2.families f ON f.slug = pg.family_slug WHERE pg.active = TRUE AND f.active = TRUE AND vf.is_egypt_market = TRUE) AS fitments,
         (SELECT count(*)::int FROM carzbot_v2.llm_extractions WHERE status = 'pending') AS pending_extractions,
         (SELECT count(*)::int FROM carzbot_v2.demand_backlog WHERE status = 'open') AS open_demand`,
       sql`SELECT id, source_name, source_ref, raw_snippet, extracted_json, model_id,

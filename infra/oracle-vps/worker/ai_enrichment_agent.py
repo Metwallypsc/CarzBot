@@ -1,24 +1,24 @@
 """
-Agent 6: CarzBot 2.0 Autonomous AI Arabic Translator, Cross-Brand Graph Linker & Demand Auto-Resolver.
+Agent 6: CarzBot 2.0 Autonomous AI Arabic Translator & Strict Demand Backlog Resolver.
 Schedule: Daily 02:30 UTC (04:30 AM Cairo) + 1-click Admin trigger from `/admin/agents`.
 
-What it does automatically end-to-end:
+What it does safely end-to-end:
   1. Zero-Gap Egyptian Arabic Translation Sweep:
-     - Detects any `carzbot_v2.part_groups` row with English-only or Cyrillic `name_ar`.
+     - Detects any active `carzbot_v2.part_groups` row with English-only `name_ar` (never touches Cyrillic/Russian rows).
      - Translates batches cleanly via AWS Bedrock Nova Lite (`amazon.nova-lite-v1:0`).
      - Updates Neon `part_groups` AND permanently saves into `s3://.../silver/arabic_translations.json` ($0 reuse!).
-  2. Automatic Cross-Brand Equivalence Linker:
-     - Discovers verified same-category exact `mpn_norm` matches shared across different Egypt families
-       (Tier-1 manufacturer/OEM catalogs only, zero cross-category leaks!).
-     - Propagates bidirectional donor fitments into `carzbot_v2.vehicle_fitments` so cross-brand compatibility
-       grows automatically as new catalogs enter S3 Bronze!
-  3. Demand Backlog Auto-Resolver:
-     - Automatically resolves open `carzbot_v2.demand_backlog` entries once matching vehicles/parts exist in `carzbot_v2`.
+  2. Strict Demand Backlog Auto-Resolver:
+     - ONLY resolves an open `carzbot_v2.demand_backlog` vehicle entry when its family AND vehicle are BOTH active,
+       AND the vehicle has >= 5 distinct active `verified_primary` part groups covering core service categories
+       (oil_filter, air_filter, cabin_filter, brake_pad, spark_plug).
+
+NOTE: The legacy transitive MPN cross-brand auto-linker was permanently DECOMMISSIONED because joining on
+mpn_norm + category without axle/splice/platform verification caused cross-brand fitment pollution.
+All cross-brand fitments MUST be independently verified against >=2 primary catalogs with `source_proof`.
 """
 import json
 import os
 import re
-from datetime import datetime, timezone
 from typing import Any
 
 import boto3
@@ -30,6 +30,7 @@ from agent_telemetry import finish_agent_run, start_agent_run
 
 ARABIC_RE = re.compile(r"[\u0600-\u06FF]")
 CYRILLIC_RE = re.compile(r"[\u0400-\u04FF]")
+CORE_RESOLUTION_CATEGORIES = ("oil_filter", "air_filter", "cabin_filter", "brake_pad", "spark_plug")
 
 
 @task(name="zero-gap-arabic-translation-sweep", retries=1)
@@ -55,12 +56,19 @@ def translate_missing_arabic_parts(max_batch: int = 35) -> dict[str, int]:
     needs_trans: list[tuple[str, str]] = []
     with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
         rows = conn.execute(
-            "SELECT id, name_en, name_ar FROM carzbot_v2.part_groups WHERE active = TRUE ORDER BY updated_at DESC LIMIT 6000"
+            """
+            SELECT pg.id, pg.name_en, pg.name_ar
+            FROM carzbot_v2.part_groups pg
+            JOIN carzbot_v2.families f ON f.slug = pg.family_slug
+            WHERE pg.active = TRUE AND f.active = TRUE
+            ORDER BY pg.updated_at DESC
+            LIMIT 6000
+            """
         ).fetchall()
         for pid, nen, nar in rows:
             nar_s = (nar or "").strip()
             nen_s = (nen or "").strip()
-            if not nen_s:
+            if not nen_s or CYRILLIC_RE.search(nen_s):
                 continue
             if (not ARABIC_RE.search(nar_s)) or CYRILLIC_RE.search(nar_s):
                 needs_trans.append((pid, nen_s))
@@ -68,7 +76,7 @@ def translate_missing_arabic_parts(max_batch: int = 35) -> dict[str, int]:
                 break
 
     if not needs_trans:
-        logger.info("All part_groups already have clean Egyptian Arabic titles! ($0 Bedrock spend)")
+        logger.info("All active part_groups already have clean Egyptian Arabic titles! ($0 Bedrock spend)")
         return {"checked": len(rows), "translated": 0}
 
     unique_phrases = sorted({nen for _, nen in needs_trans})
@@ -91,7 +99,7 @@ def translate_missing_arabic_parts(max_batch: int = 35) -> dict[str, int]:
     with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
         for pid, nen in needs_trans:
             ar_val = str(mapped.get(nen) or "").strip()
-            if ar_val and ARABIC_RE.search(ar_val):
+            if ar_val and ARABIC_RE.search(ar_val) and not CYRILLIC_RE.search(ar_val):
                 conn.execute(
                     "UPDATE carzbot_v2.part_groups SET name_ar = %s, updated_at = now() WHERE id = %s",
                     (ar_val[:180], pid),
@@ -111,106 +119,49 @@ def translate_missing_arabic_parts(max_batch: int = 35) -> dict[str, int]:
     return {"checked": len(rows), "translated": updated}
 
 
-@task(name="auto-cross-brand-equivalence-linker")
-def link_cross_brand_equivalences() -> dict[str, Any]:
-    logger = get_run_logger()
-    bucket = os.environ["S3_BRONZE_BUCKET"]
-    s3 = boto3.client("s3", region_name=os.environ.get("AWS_REGION", "us-east-1"))
-
-    inserted_links = 0
-    shared_clusters = 0
-    with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
-        # Find exact verified MPNs shared across >=2 distinct part_groups of the EXACT SAME category
-        clusters = conn.execute(
-            """
-            SELECT pn.mpn_norm, pg.category, array_agg(DISTINCT pg.id) AS gids, array_agg(DISTINCT pg.family_slug) AS fams
-            FROM carzbot_v2.part_numbers pn
-            JOIN carzbot_v2.part_groups pg ON pg.id = pn.part_group_id
-            JOIN carzbot_v2.families f ON f.slug = pg.family_slug
-            WHERE pg.active = TRUE
-              AND f.active = TRUE
-              AND pg.verification_status IN ('verified_primary', 'admin_verified')
-              AND length(pn.mpn_norm) >= 5
-              AND pn.confidence_tier IN ('manufacturer_catalog', 'shared_oe_cross_ref', 'vgv_regional_oem')
-              AND pg.category NOT IN ('engine_assembly', 'body_exterior', 'interior_trim', 'wiring_electrical')
-              AND pg.id !~* '(alternator-o2|alternator-battery|fuel-pump-trans|radiator-condenser|waterpump-thermostat|belts-clutch)'
-              AND NOT (pg.category = 'alternator' AND pn.mpn_norm LIKE '0258%')
-            GROUP BY pn.mpn_norm, pg.category
-            HAVING count(DISTINCT pg.id) >= 2 AND count(DISTINCT pg.family_slug) >= 2
-            LIMIT 250
-            """
-        ).fetchall()
-
-        shared_clusters = len(clusters)
-        batch_rows: list[tuple] = []
-        for mpn_norm, cat, gids, _fams in clusters:
-            fits = conn.execute(
-                """
-                SELECT DISTINCT ON (lower(brand_en), lower(model_en))
-                  brand_en, model_en, years_label, year_from, year_to, engine_spec,
-                  region, shared_number, confidence_tier, egypt_rank_score, source_url
-                FROM carzbot_v2.vehicle_fitments
-                WHERE part_group_id = ANY(%s) AND is_egypt_market = TRUE
-                ORDER BY lower(brand_en), lower(model_en), egypt_rank_score DESC
-                LIMIT 8
-                """,
-                (gids,),
-            ).fetchall()
-
-            for gid in gids[:6]:
-                for f in fits[:6]:
-                    batch_rows.append((
-                        gid, f[0], f[1], f[2], f[3], f[4], f[5], f[6],
-                        f[7] or mpn_norm, f[9], f[10],
-                        f"Auto-linked bidirectional cross-ref via verified shared MPN {mpn_norm} ({cat})",
-                    ))
-
-        if batch_rows:
-            before_cnt = conn.execute("SELECT count(*)::int FROM carzbot_v2.vehicle_fitments").fetchone()[0]
-            with conn.cursor() as cur:
-                cur.executemany(
-                    """
-                    INSERT INTO carzbot_v2.vehicle_fitments
-                      (part_group_id, vehicle_id, brand_en, model_en, years_label, year_from, year_to,
-                       engine_spec, region, shared_number, confidence_tier, is_egypt_market,
-                       fitment_role, egypt_rank_score, source_url, notes)
-                    VALUES (%s, NULL, %s, %s, %s, %s, %s, %s, %s, %s, 'shared_oe_cross_ref', TRUE,
-                            'donor', %s, %s, %s)
-                    ON CONFLICT (part_group_id, brand_en, model_en, years_label, fitment_role) DO NOTHING
-                    """,
-                    batch_rows,
-                )
-            conn.commit()
-            after_cnt = conn.execute("SELECT count(*)::int FROM carzbot_v2.vehicle_fitments").fetchone()[0]
-            inserted_links = max(0, after_cnt - before_cnt)
-        else:
-            conn.commit()
-
-    report = {
-        "completed_utc": datetime.now(timezone.utc).isoformat(),
-        "cross_family_clusters_found": shared_clusters,
-        "bidirectional_fitments_added": inserted_links,
-    }
-    s3.put_object(
-        Bucket=bucket,
-        Key="silver/cross_brand_graph_report.json",
-        Body=json.dumps(report, indent=2).encode("utf-8"),
-        ContentType="application/json",
-    )
-    logger.info("Cross-brand equivalence linker: %s", report)
-    return report
-
-
 @task(name="demand-backlog-auto-resolver")
 def resolve_covered_demand_backlog() -> dict[str, int]:
+    """
+    STRICT resolution rule:
+    A backlog vehicle may ONLY be marked resolved when:
+      1. The vehicle's family has `f.active = TRUE` AND the vehicle has `v.active = TRUE AND v.sold_in_egypt = TRUE`.
+      2. There are >= 5 distinct active `verified_primary` part_groups covering core maintenance categories
+         (oil_filter, air_filter, cabin_filter, brake_pad, spark_plug) matched to that brand+model.
+    """
     logger = get_run_logger()
     resolved = 0
     with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
         open_items = conn.execute(
             "SELECT id, query_or_part FROM carzbot_v2.demand_backlog WHERE status = 'open' AND kind = 'no_results'"
         ).fetchall()
-        vehicles = conn.execute(
-            "SELECT lower(brand_en), lower(model_en) FROM carzbot_v2.egypt_vehicles WHERE sold_in_egypt = TRUE"
+
+        covered_vehicles = conn.execute(
+            """
+            SELECT lower(v.brand_en) AS b_low,
+                   lower(v.model_en) AS m_low,
+                   COUNT(DISTINCT pg.id)::int AS verified_core_parts,
+                   COUNT(DISTINCT pg.category)::int AS verified_core_cats
+            FROM carzbot_v2.egypt_vehicles v
+            JOIN carzbot_v2.families f ON f.slug = v.family_slug
+            JOIN carzbot_v2.vehicle_fitments vf
+              ON lower(vf.brand_en) = lower(v.brand_en)
+             AND (
+               lower(vf.model_en) = lower(v.model_en)
+               OR lower(vf.model_en) LIKE '%%' || split_part(lower(v.model_en), ' ', 1) || '%%'
+             )
+            JOIN carzbot_v2.part_groups pg ON pg.id = vf.part_group_id
+            WHERE f.active = TRUE
+              AND v.active = TRUE
+              AND v.sold_in_egypt = TRUE
+              AND pg.active = TRUE
+              AND pg.verification_status = 'verified_primary'
+              AND COALESCE(pg.source_proof, '') <> ''
+              AND pg.category = ANY(%s)
+            GROUP BY lower(v.brand_en), lower(v.model_en)
+            HAVING COUNT(DISTINCT pg.id) >= 5
+               AND COUNT(DISTINCT pg.category) >= 4
+            """,
+            (list(CORE_RESOLUTION_CATEGORIES),),
         ).fetchall()
 
         for did, q in open_items:
@@ -219,20 +170,34 @@ def resolve_covered_demand_backlog() -> dict[str, int]:
             if len(parts) < 2:
                 continue
             b_tok, m_tok = parts[0], parts[1]
-            if any(b_tok in vb and m_tok in vm for vb, vm in vehicles):
+            if len(b_tok) < 2 or len(m_tok) < 2:
+                continue
+            matched = next(
+                (
+                    (vb, vm, pcnt, ccnt)
+                    for vb, vm, pcnt, ccnt in covered_vehicles
+                    if b_tok == vb and m_tok in vm
+                ),
+                None,
+            )
+            if matched:
+                vb, vm, pcnt, ccnt = matched
                 conn.execute(
                     """
                     UPDATE carzbot_v2.demand_backlog
                     SET status = 'resolved',
-                        notes = COALESCE(notes, '') || ' [Auto-resolved: model now active in carzbot_v2.egypt_vehicles]'
+                        notes = COALESCE(notes, '') || %s
                     WHERE id = %s
                     """,
-                    (did,),
+                    (
+                        f" [Verified auto-resolved: {vb} {vm} has {pcnt} active verified_primary parts across {ccnt} core categories]",
+                        did,
+                    ),
                 )
                 resolved += 1
         conn.commit()
-    logger.info("Demand backlog auto-resolver marked %d entries resolved", resolved)
-    return {"checked": len(open_items), "resolved": resolved}
+    logger.info("Strict demand backlog auto-resolver marked %d entries resolved", resolved)
+    return {"checked": len(open_items), "resolved": resolved, "covered_models": len(covered_vehicles)}
 
 
 @flow(name="carzbot-ai-enrichment-agent")
@@ -241,21 +206,20 @@ def carzbot_ai_enrichment_agent(trigger_kind: str = "scheduled") -> dict[str, An
     run_id, t0 = start_agent_run("ai-enrichment-agent", "silver_ai_enrichment", trigger_kind, fid)
     try:
         ar = translate_missing_arabic_parts()
-        graph = link_cross_brand_equivalences()
         backlog = resolve_covered_demand_backlog()
-        summary = {"arabic_sweep": ar, "cross_brand_graph": graph, "demand_resolver": backlog}
+        summary = {"arabic_sweep": ar, "demand_resolver": backlog}
         finish_agent_run(
             run_id,
             t0,
             status="succeeded",
-            records_read=ar["checked"] + graph["cross_family_clusters_found"] + backlog["checked"],
-            records_written=ar["translated"] + graph["bidirectional_fitments_added"] + backlog["resolved"],
+            records_read=ar["checked"] + backlog["checked"],
+            records_written=ar["translated"] + backlog["resolved"],
             summary=summary,
             source_updates=[
-                ("silver_ai_enrichment", "succeeded", ar["translated"] + graph["bidirectional_fitments_added"] + backlog["resolved"]),
+                ("silver_ai_enrichment", "succeeded", ar["translated"] + backlog["resolved"]),
             ],
         )
-        print("=== AI CROSS-REF & ENRICHMENT AGENT SUMMARY ===")
+        print("=== AI ENRICHMENT AGENT SUMMARY ===")
         print(json.dumps(summary, indent=2, ensure_ascii=False))
         return summary
     except Exception as exc:

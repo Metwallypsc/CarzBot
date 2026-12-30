@@ -18,6 +18,7 @@ import {
 import { useEnglish } from './language';
 import { PartVisual } from './part-visual';
 import { cdnImageUrl } from '@/lib/media-cdn';
+import { getEgyptReferencePriceBand } from '@/lib/search/egypt-price-bands';
 import { AlternativesTable, type AlternativeCarRow } from './alternatives-table';
 import { ResultFeedback, type Vote } from './result-feedback';
 import type { ConfidenceTier, DonorRegion, FamilyPart, FamilyReplacement, PhotoCredit } from '@/lib/search/families/types';
@@ -244,7 +245,28 @@ export function FamilyPartCard({
   const [showMechanic, setShowMechanic] = useState(defaultExpanded);
 
   const resolvedFamilyBrand = inferFamilyBrand(part.id, part.donors, familyBrand);
+  const priceBand = useMemo(
+    () => (part.offers?.length ? null : getEgyptReferencePriceBand(part.category)),
+    [part.offers, part.category],
+  );
   const sortedReps = useMemo(() => sortFriendlyReplacements(part.replacements), [part.replacements]);
+  const uniqueEngineCodes = useMemo(() => {
+    const seen = new Set<string>();
+    const out: string[] = [];
+    for (const raw of part.engineCodes ?? []) {
+      const clean = raw.trim().replace(/\s+/g, ' ');
+      if (!clean) continue;
+      const key = clean.toLowerCase();
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push(clean);
+    }
+    return out;
+  }, [part.engineCodes]);
+  const partPhotoHint = useMemo(
+    () => [part.nameEn, part.nameAr, part.specs, ...part.oemNumbers, ...part.replacements.map(r => r.mpn)].join(' '),
+    [part.nameEn, part.nameAr, part.specs, part.oemNumbers, part.replacements],
+  );
   const isVgvFamily =
     part.id.toLowerCase().startsWith('vgv:') || resolvedFamilyBrand.toLowerCase() === 'vgv';
   const modelsSummary = useMemo(() => {
@@ -334,6 +356,7 @@ export function FamilyPartCard({
         <PartVisual
           category={part.photoCategory || part.category}
           label={friendlyTitle}
+          hintText={partPhotoHint}
           size={detail ? 'lg' : 'sm'}
         />
 
@@ -358,7 +381,7 @@ export function FamilyPartCard({
           )}
 
           {/* Crisp Engine-Trim, Axle Position & Safety Pill Badges (visible even when collapsed) */}
-          {(part.position || part.engineCodes.length > 0 || part.safetySensitive) && (
+          {(part.position || uniqueEngineCodes.length > 0 || part.safetySensitive) && (
             <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
               {part.safetySensitive && (
                 <span className="inline-flex items-center gap-1 rounded-full border border-rose-200 bg-rose-50 px-2.5 py-0.5 text-[11px] font-extrabold text-rose-800">
@@ -377,20 +400,32 @@ export function FamilyPartCard({
                         : part.position}
                 </span>
               )}
-              {part.engineCodes[0] && (
-                <span
+              {uniqueEngineCodes[0] && (
+                <bdi
                   dir="ltr"
-                  className="inline-flex max-w-full truncate items-center rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[11px] font-bold text-slate-700"
+                  className="inline-flex max-w-full truncate items-center rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 font-mono text-[11px] font-bold text-slate-700"
                 >
-                  {part.engineCodes[0].length > 48
-                    ? `${part.engineCodes[0].slice(0, 48)}…`
-                    : part.engineCodes[0]}
-                </span>
+                  {uniqueEngineCodes[0].length > 48
+                    ? `${uniqueEngineCodes[0].slice(0, 48)}…`
+                    : uniqueEngineCodes[0]}
+                </bdi>
               )}
             </div>
           )}
         </div>
       </div>
+
+      {/* 2b. PROMINENT FITMENT / SAFETY WARNING (ALWAYS VISIBLE ON COLLAPSED CARD) */}
+      {part.warnings && (
+        <div
+          role="note"
+          data-testid="card-fitment-warning"
+          className="mt-3.5 flex items-start gap-2 rounded-2xl border border-amber-300/90 bg-amber-50/90 px-3.5 py-2.5 text-xs font-semibold leading-5 text-amber-950"
+        >
+          <AlertTriangle size={15} className="mt-0.5 shrink-0 text-amber-700" aria-hidden />
+          <p>{part.warnings}</p>
+        </div>
+      )}
 
       {/* 3. DIRECT REPLACEMENT ONLY (Donor Cars Table OR Direct Brand/OEM Replacement) */}
       {tableRows.length > 0 ? (
@@ -416,7 +451,7 @@ export function FamilyPartCard({
                   </td>
                   <td className="px-3.5 py-2.5 text-start font-mono text-xs font-bold text-teal-900 sm:px-4">
                     <span className="inline-flex items-center gap-1.5" dir="ltr">
-                      <span>{rep.mpn}</span>
+                      <bdi dir="ltr" className="font-mono">{rep.mpn}</bdi>
                       <CopyPill value={rep.mpn} />
                     </span>
                   </td>
@@ -429,8 +464,8 @@ export function FamilyPartCard({
         <AlternativesTable rows={[]} initialLimit={5} />
       )}
 
-      {/* 3b. EGYPT SHOP OFFERS (EGP PRICES + CAIRO DISTRICT + 1-TAP WHATSAPP ORDER) */}
-      {part.offers && part.offers.length > 0 && (
+      {/* 3b. EGYPT SHOP OFFERS OR TRANSPARENT INDICATIVE EGP MARKET REFERENCE BAND */}
+      {part.offers && part.offers.length > 0 ? (
         <div className="mt-4 rounded-2xl border border-emerald-200/80 bg-emerald-50/40 p-3.5 sm:p-4">
           <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-1.5 text-xs font-black text-emerald-950">
@@ -529,7 +564,28 @@ export function FamilyPartCard({
             })}
           </div>
         </div>
-      )}
+      ) : priceBand ? (
+        <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200/80 bg-slate-50/75 px-3.5 py-2.5 text-xs">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+            <span className="inline-flex items-center gap-1 font-extrabold text-slate-800">
+              <Store size={13} className="text-teal-700" aria-hidden />
+              {en ? 'Indicative Egypt market range:' : 'سعر استرشادي في السوق المصري:'}
+            </span>
+            <bdi dir="ltr" className="font-mono font-black text-teal-950">
+              {formatPriceEgp(priceBand.minEgp)}–{formatPriceEgp(priceBand.maxEgp)} {en ? 'EGP' : 'ج.م'}
+            </bdi>
+            <span className="text-[11px] text-slate-500">
+              ({en ? `${priceBand.unitEn} · ${priceBand.asOfEn}` : `${priceBand.unitAr} · ${priceBand.asOfAr}`})
+            </span>
+          </div>
+          <Link
+            href="/contribute"
+            className="text-[11px] font-extrabold text-teal-800 underline underline-offset-2 hover:text-teal-950"
+          >
+            {en ? 'Merchant? List your live price ↗' : 'تاجر قطع غيار؟ أضف سعرك ↗'}
+          </Link>
+        </div>
+      ) : null}
 
       {/* 4. VIBRANT FEEDBACK BAR (ALWAYS VISIBLE) + CLEAN TECHNICAL DETAILS DROPDOWN */}
       {eventId && (
@@ -597,22 +653,23 @@ export function FamilyPartCard({
                       className="hover:underline"
                       title={en ? 'Cross-reference OEM number' : 'فحص بدائل رقم المصنع'}
                     >
-                      {oem}
+                      <bdi dir="ltr" className="font-mono">{oem}</bdi>
                     </Link>
                     <CopyPill value={oem} />
                   </span>
                 ))}
               </div>
             )}
-            {part.engineCodes.length > 0 && (
-              <p className="text-slate-600" dir="ltr">
-                <strong>{en ? 'Engine Codes:' : 'أكواد المحرك:'}</strong> {part.engineCodes.join(' · ')}
+            {uniqueEngineCodes.length > 0 && (
+              <p className="text-slate-600">
+                <strong>{en ? 'Engine Codes: ' : 'أكواد المحرك: '}</strong>
+                <bdi dir="ltr" className="font-mono font-semibold text-slate-800">{uniqueEngineCodes.join(' · ')}</bdi>
               </p>
             )}
             {part.specs && (
               <p className="leading-5 text-slate-700">
                 <strong>{en ? 'Specifications: ' : 'المواصفات والمقاسات: '}</strong>
-                {part.specs}
+                <bdi dir="auto">{part.specs}</bdi>
               </p>
             )}
           </div>
@@ -635,7 +692,7 @@ export function FamilyPartCard({
                         {rep.brand}
                       </p>
                       <p className="truncate font-mono font-extrabold text-slate-950" dir="ltr">
-                        {rep.mpn}
+                        <bdi dir="ltr" className="font-mono">{rep.mpn}</bdi>
                       </p>
                     </div>
                     <div className="flex shrink-0 items-center gap-1">
