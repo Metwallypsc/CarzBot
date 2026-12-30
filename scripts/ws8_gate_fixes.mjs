@@ -183,6 +183,29 @@ const NEW_PARTS = [
       { brand_en: 'Hyundai', model_en: 'Elantra (CN7)', years_label: '2020–2026', year_from: 2020, year_to: 2026, engine_spec: '1.6 Smartstream (G4FM) / 2.0', fitment_role: 'native', region: 'Japanese_Korean', egypt_rank_score: 99 },
     ],
   },
+  {
+    id: 'ws8:kia-sportage-ql-tucson-tl-cabin-filter',
+    family_slug: 'hyundai-kia',
+    category: 'cabin_filter',
+    position: '',
+    name_ar: 'فلتر تكييف الصالون (كيا سبورتاج QL 2016–2021 / هيونداي توسان TL 2015–2020 — أصلي 97133-D1000 / MANN CU 23 019 / CUK 23 019)',
+    name_en: 'Cabin A/C Filter (Kia Sportage QL 2016–2021 / Hyundai Tucson TL 2015–2020 — OE 97133-D1000 / 97133-D3000 / MANN CU 23 019 / CUK 23 019)',
+    specs: 'Length 224 mm × Width 201 mm × Height 28 mm · Particulate (CU 23 019) / Activated Carbon (CUK 23 019)',
+    warnings: 'مخصص لكيا سبورتاج QL (2016–2021) وهيونداي توسان TL (2015–2020) مقاس 224×201×28 مم — لا يركب على سبورتاج SL (2010–2015) ولا الشكل الجديد NQ5/NX4.',
+    safety_sensitive: false,
+    confidence_tier: 'manufacturer_catalog',
+    source_proof: '2-source verified: MANN-FILTER Official Catalog (mann-filter.com) + KMotorShop (kmotorshop.com) — Hyundai/Kia OE 97133-D1000 / 97133-D3000 = MANN CU 23 019 (particulate) & CUK 23 019 / CUK 23 019/1 (activated carbon), exact 224×201×28 mm for Kia Sportage IV (QL) 2016–2021 & Hyundai Tucson (TL) 2015–2020.',
+    numbers: [
+      { brand: 'Hyundai / Kia', mpn: '97133-D1000', kind: 'oem', rank: 99 },
+      { brand: 'Hyundai / Kia', mpn: '97133-D3000', kind: 'oem', rank: 98 },
+      { brand: 'MANN-FILTER', mpn: 'CU 23 019', kind: 'aftermarket', rank: 98 },
+      { brand: 'MANN-FILTER', mpn: 'CUK 23 019', kind: 'aftermarket', rank: 98 },
+    ],
+    fitments: [
+      { brand_en: 'Kia', model_en: 'Sportage (QL)', years_label: '2016–2021', year_from: 2016, year_to: 2021, engine_spec: '1.6 GDI / 1.6 T-GDI / 2.0', fitment_role: 'native', region: 'Japanese_Korean', egypt_rank_score: 99 },
+      { brand_en: 'Hyundai', model_en: 'Tucson (TL)', years_label: '2015–2020', year_from: 2015, year_to: 2020, engine_spec: '1.6 GDI / 1.6 T-GDI / 2.0', fitment_role: 'native', region: 'Japanese_Korean', egypt_rank_score: 98 },
+    ],
+  },
 ];
 
 async function run() {
@@ -266,7 +289,15 @@ async function run() {
     `vf.brand_en ~* 'hyundai' AND vf.model_en ~* 'tucson' AND vf.model_en !~* 'nx4' AND (vf.model_en ~* '(\\btl\\b|\\blm\\b|ii)' OR vf.part_group_id IN (SELECT part_group_id FROM carzbot_v2.part_numbers WHERE mpn_norm IN ('W81180','2630035504','2630035505','2630035503')))`,
     2020, 2015
   );
-  console.log(`3. Capped Sportage SL=${JSON.stringify(capSl)}, Sportage QL/spin-on=${JSON.stringify(capQl)}, Tucson TL/spin-on=${JSON.stringify(capTl)}`);
+  const capCeratoTd = await capFitments(
+    `vf.brand_en ~* 'kia' AND vf.model_en ~* 'cerato' AND vf.model_en ~* '(\\mtd\\M|\\mii\\M)'`,
+    2013, 2008
+  );
+  const capCeratoYd = await capFitments(
+    `vf.brand_en ~* 'kia' AND vf.model_en ~* 'cerato' AND vf.model_en ~* '(\\myd\\M|\\mk3\\M|\\miii\\M)'`,
+    2018, 2012
+  );
+  console.log(`3. Capped Sportage SL=${JSON.stringify(capSl)}, Sportage QL/spin-on=${JSON.stringify(capQl)}, Tucson TL/spin-on=${JSON.stringify(capTl)}, Cerato TD=${JSON.stringify(capCeratoTd)}, Cerato YD=${JSON.stringify(capCeratoYd)}`);
 
   // 4. Delete ALL W 610/3 links to ANY Hyundai or Kia (including "Kia Motors"!)
   const delW6103 = await sql`
@@ -412,16 +443,21 @@ async function run() {
     engine_spec: '1.5L / 1.6L / 1.8L i-VTEC', region: 'Japanese_Korean', shared_number: 'W 610/6', egypt_rank_score: 85,
   });
 
-  // (b) Geely Emgrand 7 oil filter -> verified Toyota Corolla 90915-YZZE1 / W 68/3 donor (3/4-16 UNF)
+  // (b) Geely Emgrand 7 oil filter -> verified Toyota Corolla E210 (2019-2026) & E120 (2001-2007) spin-on donor (NEVER E170 2014-2018 cartridge!)
+  await sql`
+    DELETE FROM carzbot_v2.vehicle_fitments
+    WHERE part_group_id IN ('ws3:geely-emgrand7-oil-filter', 'geely:oil-filter-toyota-w68-3')
+      AND brand_en = 'Toyota' AND model_en = 'Corolla (E120 / E150 / E210)'
+  `;
   await addNum('ws3:geely-emgrand7-oil-filter', 'Toyota Genuine', '90915-YZZE1', 'oem', 98);
   await addNum('ws3:geely-emgrand7-oil-filter', 'MANN-FILTER', 'W 68/3', 'aftermarket', 98);
   await addFit('ws3:geely-emgrand7-oil-filter', {
-    brand_en: 'Toyota', model_en: 'Corolla (E120 / E150 / E210)', years_label: '2001–2026', year_from: 2001, year_to: 2026,
-    engine_spec: '1.6L VVT-i (3ZZ-FE / 1ZR-FE Spin-On)', region: 'Japanese_Korean', shared_number: '90915-YZZE1', egypt_rank_score: 88,
+    brand_en: 'Toyota', model_en: 'Corolla (E210)', years_label: '2019–2026', year_from: 2019, year_to: 2026,
+    engine_spec: '1.6L VVT-i (1ZR-FAE Spin-On 3/4-16 UNF)', region: 'Japanese_Korean', shared_number: '90915-YZZE1', egypt_rank_score: 88,
   });
   await addFit('geely:oil-filter-toyota-w68-3', {
-    brand_en: 'Toyota', model_en: 'Corolla (E120 / E150 / E210)', years_label: '2001–2026', year_from: 2001, year_to: 2026,
-    engine_spec: '1.6L VVT-i (Spin-On 3/4-16 UNF)', region: 'Japanese_Korean', shared_number: '90915-YZZE1', egypt_rank_score: 88,
+    brand_en: 'Toyota', model_en: 'Corolla (E210)', years_label: '2019–2026', year_from: 2019, year_to: 2026,
+    engine_spec: '1.6L VVT-i (1ZR-FAE Spin-On 3/4-16 UNF)', region: 'Japanese_Korean', shared_number: '90915-YZZE1', egypt_rank_score: 88,
   });
 
   // (c) Fiat Grande Punto front brake pads (Brembo P 23 085, Bosch 122.8×53.3×17.8mm) -> verified Opel Corsa D donor
