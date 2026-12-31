@@ -220,7 +220,9 @@ GATE2_TESTS = [
     ("Q003", "A. 14 Families Core", "فلتر هواء تويوتا كورولا 2022",
      lambda d: has_cat(d, ["air_filter"]) and has_exact_code(d, ["17801-21060", "C 24 005", "17801-0T060"])),
     ("Q004", "A. 14 Families Core", "تيل فرامل امامي تويوتا كورولا 2022",
-     lambda d: has_cat(d, ["brake_pad"]) and has_exact_code(d, ["04465-47070", "04465-02440", "P 83 106"]) and lacks_code(d, ["P 83 141", "1EA 698 151"]) and any(p.get("safetySensitive") for p in parts_of(d))),
+     lambda d: has_cat(d, ["brake_pad"]) and {"0446502470", "P83177"} <= part_codes(d)
+     and lacks_code(d, ["P 83 141", "1EA 698 151"]) and any(p.get("safetySensitive") and "CBI" in p.get("warnings", "")
+     and "1ZR-FAE 1.6 97 kW" in p.get("engineCodes", []) for p in parts_of(d))),
     ("Q005", "A. 14 Families Core", "فلتر زيت شيفروليه لانوس",
      lambda d: has_cat(d, ["oil_filter"]) and has_exact_code(d, ["W 712/75", "96399733", "OC 90"]) and lacks_code(d, ["HU 612/2 x"])),
     ("Q006", "A. 14 Families Core", "تيل فرامل امامي شيفروليه افيو",
@@ -260,7 +262,7 @@ GATE2_TESTS = [
     ("Q023", "A. 14 Families Core", "بوجيهات لانسر شارك",
      lambda d: has_cat(d, ["spark_plug"]) and has_exact_code(d, ["LZFR5BI-11", "1822A085", "MN163236", "VKH16"])),
     ("Q024", "A. 14 Families Core", "فلتر زيت سوزوكي سويفت",
-     lambda d: has_cat(d, ["oil_filter"]) and has_exact_code(d, ["16510-61A01", "16510-61A21", "W 610/1"])),
+     lambda d: has_cat(d, ["oil_filter"]) and {"1651082703","W672"} <= part_codes(d) and lacks_code(d, ["W 68/3"])),
     ("Q025", "A. 14 Families Core", "فلتر زيت هوندا سيفيك",
      lambda d: has_cat(d, ["oil_filter"]) and has_exact_code(d, ["15400-RTA-003", "W 610/6"])),
     ("Q026", "A. 14 Families Core", "بوجيهات هوندا سيفيك",
@@ -304,9 +306,9 @@ GATE2_TESTS = [
     ("Q044", "B. Deep Mechanical", "طرمبة مية فيات تيبو",
      lambda d: has_cat(d, ["water_pump"]) and has_exact_code(d, ["46350533", "55243968", "VKPA 88300", "WP0255"])),
     ("Q045", "B. WS-2 Verified Fix", "تيل فرامل امامي هوندا سيفيك 2009",
-     lambda d: has_cat(d, ["brake_pad"]) and has_exact_code(d, ["45022-SNA-A01", "P 28 034"]) and lacks_code(d, ["P 28 035"])),
+     lambda d: has_cat(d, ["brake_pad"]) and {"45022SNBE00", "P28034"} <= part_codes(d) and lacks_code(d, ["P 28 035"])),
     ("Q046", "B. WS-2 Verified Fix", "فلتر تكييف نيسان صني 2022",
-     lambda d: has_cat(d, ["cabin_filter"]) and has_exact_code(d, ["CU 23 011", "27277-1HD0A"]) and lacks_code(d, ["CU 1829"])),
+     lambda d: has_cat(d, ["cabin_filter"]) and {"CU23011", "272771HD0B"} <= part_codes(d) and lacks_code(d, ["CU 1829"])),
     ("Q047", "B. WS-2 Verified Fix", "فلتر هواء بي واي دي F3",
      lambda d: has_cat(d, ["air_filter"]) and has_exact_code(d, ["C 2620", "17801-0D020"]) and lacks_code(d, ["C 2964"])),
     ("Q048", "B. WS-2 Verified Fix", "مساعدين امامي بيجو 301",
@@ -334,7 +336,7 @@ GATE2_TESTS = [
     ("Q058", "C. Exact OEM/MPN", "W 610/3",
      lambda d: has_exact_code(d, ["W 610/3"]) and not has_donor(d, ["hyundai", "kia"])),
     ("Q059", "C. Exact OEM/MPN", "CU 23 011",
-     lambda d: has_exact_code(d, ["CU 23 011", "27277-1HD0A"])),
+     lambda d: {"CU23011", "272771HD0B"} <= part_codes(d)),
     ("Q060", "C. Exact OEM/MPN", "ZKR7A-10",
      lambda d: has_exact_code(d, ["ZKR7A-10"])),
     ("Q061", "C. Exact OEM/MPN", "BPR6ES",
@@ -521,7 +523,23 @@ def exact_fitment(data: dict, case: dict) -> bool:
                      if urlparse(u).scheme == "https" and urlparse(u).path.strip("/")}
             if len(hosts) < 2 or not all(shape(row)) or not row["engine"] or not row["generation"]:
                 return False
-        return sorted(map(shape, parts_of(data))) == sorted(map(shape, expected))
+        actual = sorted(parts_of(data), key=shape)
+        if sorted(map(shape, expected)) != list(map(shape, actual)):
+            return False
+        for part, ref in zip(actual, sorted(expected, key=shape)):
+            if part.get("engineCodes") != [ref["engine"]]:
+                return False
+            donors = part.get("donors") or []
+            if not donors or any(
+                d["engine"] != ref["engine"] or d["years"] != ref["years"]
+                or ref["generation"] not in re.findall(r"[A-Z0-9]+", d["model"].upper())
+                or norm_mpn(d["sharedNumber"]) not in shape(ref)[3]
+                for d in donors
+            ):
+                return False
+            if ref["category"] in {"brake_pad", "shock_absorber"} and not (part.get("safetySensitive") and part.get("warnings")):
+                return False
+        return True
     except (KeyError, AttributeError, TypeError, ValueError):
         return False
 

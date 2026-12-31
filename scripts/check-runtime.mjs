@@ -17,13 +17,19 @@ try{
       LEFT JOIN google_identities g ON g.user_id=u.id WHERE false),
     (SELECT count(*) FROM signup_tokens WHERE false),
     (SELECT count(*) FROM password_reset_tokens WHERE false),
-    EXISTS(SELECT 1 FROM carzbot_catalog.vehicle_models JOIN carzbot_catalog.vehicle_observations
-      USING(make_key,model_key) JOIN carzbot_catalog.vehicle_sources USING(provider)) models,
-    EXISTS(SELECT 1 FROM carzbot_catalog.claims JOIN carzbot_catalog.active_release USING(sha)
-      WHERE slot=1 AND kind='fitment') parts`;
+    EXISTS(SELECT FROM users WHERE role='admin') admin`;
   check('PostgreSQL account tables',status);
-  check('Imported model identities',status.models);
-  check('Published part applications',status.parts);
+  check('Administrator account',status.admin);
+  const catalog=neon(process.env.V2_DATABASE_URL?.trim() || process.env.DATABASE_URL);
+  const [coverage]=await catalog`SELECT
+    EXISTS(SELECT FROM carzbot_v2.egypt_vehicles v JOIN carzbot_v2.families f ON f.slug=v.family_slug
+      WHERE v.active AND v.sold_in_egypt AND f.active) models,
+    EXISTS(SELECT FROM carzbot_v2.part_groups g JOIN carzbot_v2.families f ON f.slug=g.family_slug
+      JOIN carzbot_v2.vehicle_fitments v ON v.part_group_id=g.id
+      WHERE g.active AND f.active AND v.is_egypt_market AND g.verification_status='verified_primary'
+      AND btrim(g.source_proof)<>'') parts`;
+  check('Active Egyptian model directory',coverage.models);
+  check('Published part applications',coverage.parts);
 }catch{
   check('Database connection and required schema',false);
 }

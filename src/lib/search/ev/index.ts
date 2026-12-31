@@ -265,7 +265,7 @@ function brandReferenceCodes(brands: string[]): string[] {
  * Never interferes with regular ICE car queries (e.g. VGV, Jetour, Corolla petrol).
  */
 export function searchEvGuide(rawQuery: string, intent: Intent): EvSearchMatch[] {
-  if (intent.compareWith) return [];
+  if (intent.compareWith || intent.brand && intent.model && intent.exactNumber) return [];
 
   // Mechanic OEM / aftermarket part-number lookup for verified EV & Hybrid filters
   if (intent.exactNumber) {
@@ -299,6 +299,24 @@ export function searchEvGuide(rawQuery: string, intent: Intent): EvSearchMatch[]
     const primary = matchedModels[0];
     const wantsOnlyCategory = intent.category;
 
+    // A BEV/PHEV nameplate alone cannot identify a combustion-engine filter.
+    // Give a variant-specific verification step without publishing an unproven MPN.
+    if (wantsOnlyCategory === 'oil_filter' && !intent.unresolvedVehicle &&
+        /(?:\bdm ?i\b|\bphev\b|هايبرد|هجين)/iu.test(qNorm) &&
+        ['BEV_PHEV', 'PHEV'].includes(primary.powertrain)) {
+      return [{
+        id: 'ev-maintenance:' + primary.slug,
+        kind: 'vehicle_ev_guide',
+        titleAr: primary.nameAr + ' · تحقق من فلتر الزيت',
+        titleEn: primary.make + ' ' + primary.model + ' · Verify oil filter',
+        subtitleAr: 'لم نتحقق من رقم الفلتر لهذه النسخة. طابق كود محرك البنزين ورقم الفلتر القديم مع كتالوج الوكيل باستخدام رقم الشاسيه.',
+        subtitleEn: 'No verified filter number for this variant. Have the dealer match the petrol engine code and old filter against the VIN.',
+        safetyNoteAr: 'هذه الإرشادات للنسخة الهجينة القابلة للشحن فقط. لا تنطبق على السيارة الكهربائية بالكامل.',
+        safetyNoteEn: 'Only for the plug-in hybrid. Excludes the battery-electric version.',
+        category: 'ev_vehicle', standard: null, powerRating: null, portBadgeAr: null, portBadgeEn: null,
+        specs: [], brands: [], compatibleCars: [], sourceUrl: '',
+      }];
+    }
     if (!wantsOnlyCategory || EV_CATEGORIES.has(wantsOnlyCategory)) {
       const badge = portBadge(primary.egyptPortMode);
       const specs: { labelAr: string; labelEn: string; value: string }[] = [];

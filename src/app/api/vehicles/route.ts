@@ -1,5 +1,5 @@
 import groups from '@/lib/search/vehicle-groups.json';
-import { vehicleInfo, vehicleFamily, localPhoto } from '@/lib/search/discovery';
+import { vehicleInfo, vehicleFamily } from '@/lib/search/discovery';
 import { canonicalBrand, norm, type VehicleName } from '@/lib/search/intent';
 import { registry, identityKey, enrichVehicle } from '@/lib/search/registry';
 import { loadV2ActiveVehicles } from '@/lib/search/v2-search';
@@ -37,7 +37,7 @@ export async function GET(request: Request) {
         const name = norm(canonicalBrand(v.brand));
         const n = counts.get(name) ?? { models: 0, photos: 0, listed: 0 };
         n.models++;
-        if (v.photo || localPhoto(v.brand, v.model)) n.photos++;
+        if (v.photo) n.photos++;
         if (listed(v)) n.listed++;
         counts.set(name, n);
       }
@@ -65,7 +65,7 @@ export async function GET(request: Request) {
         ...v,
         parent: vehicleFamily(v.brand).parent,
         providers: directory.find(v)?.providers ?? [],
-        photo: localPhoto(v.brand, v.model) ?? directory.find(v)?.photo,
+        photo: directory.find(v)?.photo,
         hasCatalogListings: listed(v),
       }));
       return Response.json(items, { headers: { ...headers, 'X-Total-Count': String(matches.size) } });
@@ -80,7 +80,7 @@ export async function GET(request: Request) {
       filterYears: [],
       generations: [],
     };
-    return Response.json({ ...enrichVehicle(info, directory.find(v)), catalogYears: [], hasCatalogListings: listed(v) }, { headers });
+    return Response.json({ ...enrichVehicle({ ...info, photo: undefined }, directory.find(v)), catalogYears: [], hasCatalogListings: listed(v) }, { headers });
   } catch {
     return Response.json({ error: 'Vehicle directory unavailable' }, { status: 503, headers });
   }

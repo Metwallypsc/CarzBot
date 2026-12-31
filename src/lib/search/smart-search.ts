@@ -98,7 +98,7 @@ type SearchContext = {
 async function attachVerifiedPhoto(intent: Intent): Promise<void> {
   if (!intent.brand || !intent.model) return;
   const details = vehicleInfo(intent.brand, intent.model, intent.year);
-  const v2PhotoUrl = await lookupV2VehiclePhoto(intent.brand, intent.model);
+  const v2PhotoUrl = await lookupV2VehiclePhoto(intent.brand, intent.model, intent.generation, intent.year);
   intent.vehicleInfo = {
     ...(details ?? {
       brand: intent.brand,
@@ -112,8 +112,8 @@ async function attachVerifiedPhoto(intent: Intent): Promise<void> {
     photo: v2PhotoUrl
       ? {
           src: v2PhotoUrl,
-          author: 'CarzBot Verified',
-          license: 'Verified',
+          author: '',
+          license: '',
           licenseUrl: '',
           source: v2PhotoUrl,
         }
@@ -419,15 +419,15 @@ export async function smartSearch(
 
   if (intent.compareWith && intent.brand && intent.model && !intent.unresolvedVehicle) {
     const [p1, p2] = await Promise.all([
-      lookupV2VehiclePhoto(intent.brand, intent.model),
-      lookupV2VehiclePhoto(intent.compareWith.brand, intent.compareWith.model),
+      lookupV2VehiclePhoto(intent.brand, intent.model, intent.generation, intent.year),
+      lookupV2VehiclePhoto(intent.compareWith.brand, intent.compareWith.model, intent.compareWith.generation, intent.compareWith.year),
     ]);
     intent.comparisonPhotos = [p1, p2].map((src, i) =>
       src
         ? {
             src,
-            author: 'CarzBot Verified',
-            license: 'Verified',
+            author: '',
+            license: '',
             licenseUrl: '',
             source: src,
             sha1: '',
@@ -498,7 +498,7 @@ export async function smartSearch(
   const familyParts = outOfProductionYear
     ? []
     : await searchV2Unified(intent, effectiveQuery, intent.categories, v2Max);
-  if (familyParts.length) {
+  if (familyParts.length && context?.hasOffers !== false) {
     await attachOffersToFamilyParts(familyParts);
   }
 

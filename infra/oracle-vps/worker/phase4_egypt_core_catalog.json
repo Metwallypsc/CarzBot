@@ -175,30 +175,6 @@
     ]
   },
   {
-    "id": "p4:hyundai-elantra-hd-pads-front",
-    "family_slug": "hyundai-kia",
-    "system_slug": "brakes",
-    "category": "brake_pad",
-    "photo_category": "brake_pad",
-    "name_en": "Front Brake Pads (130×58.1×17 mm — Hyundai Elantra HD Egypt CKD)",
-    "name_ar": "تيل فرامل أمامي (130×58.1 مم — هيونداي إلنترا HD الجمل تجميع مصر)",
-    "position": "Front",
-    "specs": "Mando system · Width 130.0 mm · Height 58.1 mm · Thickness 16.0–17.0 mm",
-    "warnings": "قطعة أمان: مخصص لإلنترا HD (مقاس 130×58.1 مم) — طابق مع القديم قبل التركيب.",
-    "safety_sensitive": true,
-    "source_proof": "Primary catalog verified: Sangsin Hi-Q SP1240 (e-sangsin.com, 130x58.1x17mm) / Brembo P 30 034 (bremboparts.com) / Hyundai 58101-2HA00",
-    "numbers": [
-      {"brand": "Hyundai / Kia", "mpn": "58101-2HA00", "kind": "oem", "rank": 100, "url": "https://www.e-sangsin.com/"},
-      {"brand": "Hyundai / Kia", "mpn": "58101-2HA10", "kind": "oem", "rank": 99, "url": "https://www.bremboparts.com/"},
-      {"brand": "Sangsin Hi-Q", "mpn": "SP1240", "kind": "aftermarket", "rank": 98, "url": "https://www.e-sangsin.com/", "notes": "130x58.1x17mm Mando"},
-      {"brand": "Brembo", "mpn": "P 30 034", "kind": "aftermarket", "rank": 96, "url": "https://www.bremboparts.com/", "notes": "Prime Line 130x58x16mm Mando"}
-    ],
-    "fitments": [
-      {"brand_en": "Hyundai", "model_en": "Elantra HD", "years_label": "2006–2024", "year_from": 2006, "year_to": 2024, "engine_spec": "1.6 G4FC", "region": "Japanese_Korean", "role": "native", "score": 99},
-      {"brand_en": "Kia", "model_en": "Cerato (TD)", "years_label": "2009–2013", "year_from": 2009, "year_to": 2013, "engine_spec": "1.6 G4FC", "region": "Japanese_Korean", "role": "donor", "score": 95}
-    ]
-  },
-  {
     "id": "p4:hyundai-elantra-cerato-pads-rear",
     "family_slug": "hyundai-kia",
     "system_slug": "brakes",

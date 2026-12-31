@@ -8,6 +8,9 @@ if (!target.hostname.endsWith('.neon.tech') || process.env.NEON_BRANCH !== 'carz
   throw Error('Staging endpoint required');
 }
 const candidates = [
+  'geely:oil-filter-toyota-w68-3',
+  'p4:hyundai-elantra-hd-pads-front',
+  'fiat:filters-oil-fire-spinon', 'mannfilter:W6103',
   'p4:honda-civic-pads-front', 'p4:toyota-corolla-e210-pads-front-akebono', 'p4:nissan-sunny-n17-cabin-filter',
   'toyota-lexus:kyb-front-334832', 'toyota-lexus:kyb-rear-341821', 'changan-gwm:shock-front-byd-f3',
   'stellantis:shock-absorber-301', 'mitsubishi-suzuki:shock-front-suzuki-ciaz-swift',
@@ -28,6 +31,9 @@ try {
     const fits = await sql`
       UPDATE carzbot_v2.vehicle_fitments vf SET is_egypt_market=false
       FROM carzbot_v2.part_groups g WHERE g.id=vf.part_group_id AND g.active AND vf.is_egypt_market AND (
+        (g.id='toyota-lexus:oil-filter-spinon-90915-yzze1' AND vf.brand_en='Suzuki'
+          AND vf.model_en='Ciaz / Ertiga / Swift' AND vf.engine_spec='K15B / K12')
+        OR
         (vf.brand_en ILIKE 'Toyota' AND vf.model_en ~* '(prado|fortuner|land cruiser)' AND vf.engine_spec ~* 'd-?4d')
         OR (vf.brand_en ILIKE 'Hyundai' AND vf.model_en ~* 'elantra.*\\mhd\\M'
           AND (vf.year_to IS NULL OR vf.year_to >= 2021 OR vf.years_label ~* 'present|[+]'))
@@ -39,7 +45,8 @@ try {
       WHERE g.active AND (
         (g.id=ANY(${candidates}::text[]) AND COALESCE(g.source_proof,'') !~* 'https?://.*https?://')
         OR EXISTS (SELECT FROM carzbot_v2.part_numbers n WHERE n.part_group_id=g.id
-          AND n.brand ILIKE 'kyb%' AND n.mpn_norm ~ '^[0-9]{7}$')
+          AND n.brand ILIKE 'kyb%' AND n.mpn_norm ~ '^[0-9]{7}$'
+          AND g.source_kind IS DISTINCT FROM 'ws2_reverified')
         OR (g.id=ANY(${touched}::text[]) AND NOT EXISTS (SELECT FROM carzbot_v2.vehicle_fitments vf
           WHERE vf.part_group_id=g.id AND vf.is_egypt_market))
         OR (g.family_slug='vgv' AND g.safety_sensitive AND g.name_en ~* '^(bolt|hexagon flange bolt|clip)$')

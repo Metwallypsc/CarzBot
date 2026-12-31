@@ -323,30 +323,16 @@ export async function searchTypesenseV2(
 
 /**
  * Resilient Single-Source-of-Truth `carzbot_v2` Search:
- * - For structured vehicle queries (`intent.brand && intent.model`), ALWAYS runs direct Neon Postgres SQL
- *   (`searchNeonV2`) as primary so generation isolation, position (front/rear), engine code, exact year bounds,
- *   active quarantine, and `curated_overrides` behave 100% identically whether Typesense is ON or OFF.
- * - Uses Typesense acceleration ONLY for exact-number lookups when configured (still filtered by live Neon
- *   `active = TRUE` + `curated_overrides`, with automatic `searchNeonV2` fallback).
+ * Use the authoritative catalog for both number and vehicle searches.
+ * A valid indexed ID alone cannot establish that all indexed numbers,
+ * warnings and applications are still current. Keep Typesense for suggestions.
  */
 export async function searchV2Unified(
   intent: Intent,
-  rawQuery: string,
+  _rawQuery: string,
   categoriesOverride?: string[],
   maxResults = 8,
 ): Promise<FamilyPart[]> {
-  if (intent.mode === 'unknown' || intent.unresolvedVehicle || intent.chooseFilter) {
-    return [];
-  }
-  // Structured vehicle queries ALWAYS go through Neon SQL primary for exact generation/year/position fidelity
-  if (intent.brand && intent.model) {
-    return searchNeonV2(intent, categoriesOverride, maxResults);
-  }
-  // Exact-number lookups can use Typesense fast path (filtered by live active IDs + overrides) with Neon fallback
-  if (intent.exactNumber && tsConfig()) {
-    const tsHits = await searchTypesenseV2(intent, rawQuery, new Set(), maxResults);
-    if (tsHits.length > 0) return tsHits;
-  }
   return searchNeonV2(intent, categoriesOverride, maxResults);
 }
 
@@ -405,6 +391,7 @@ export async function getV2PartById(id: string): Promise<{ familySlug: string; p
         FROM carzbot_v2.part_groups pg
         JOIN carzbot_v2.families f ON f.slug = pg.family_slug
         WHERE pg.id = ${id} AND pg.active = TRUE AND f.active = TRUE
+          AND pg.verification_status='verified_primary' AND btrim(pg.source_proof)<>''
         LIMIT 1
       `,
       loadV2CuratedOverrides(),

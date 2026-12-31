@@ -1,0 +1,353 @@
+[
+  {
+    "vehicle": "toyota-lexus:toyota-corolla-e210",
+    "model": "Corolla (E210)",
+    "generation": "E210",
+    "variant": "ZRE210 saloon, CBI only, from 01/2019",
+    "engine": "1ZR-FAE 1.6 97 kW",
+    "years": [
+      2019,
+      2026
+    ],
+    "brand": "Toyota",
+    "category": "brake_pad",
+    "name": "Front Brake Pads · CBI · ZRE210",
+    "arabic": "تيل فرامل أمامي لكورولا سيدان بكاليبر CBI",
+    "position": "Front",
+    "specs": "CBI · Width 134 mm · Height 59 mm · Thickness 19 mm · WVA 26149 / 26150 / 26151",
+    "warnings": "للسيدان ZRE210 بمحرك 1ZR-FAE قدرة 97 كيلوواط وكاليبر CBI فقط. طابق رقم القطعة وشكل التيل مع الكاليبر قبل التركيب. غير مناسب لكاليبر أكيبونو.",
+    "oe": "04465-02470",
+    "supplier": "Brembo",
+    "mpn": "P 83 177",
+    "sources": [
+      "https://www.bremboparts.com/africa/en/catalogue/toyota-corolla-saloon-e21-1-6-vvti-zre210/000135652-1",
+      "https://www.bremboparts.com/europe/en/catalogue/pad/P_83_177/pdf",
+      "https://www.winparts.eu/brake-system/brake-pads/c633/brake-pad-set-disc-brake-p-83-177-brembo/p1975236.html",
+      "https://www.autodoc.co.uk/car-parts/brake-pad-set-10130/toyota/corolla/corolla-saloon-e21/135652-1-6-vvti-zre210",
+      "https://www.autodoc.co.uk/brembo/16425175"
+    ]
+  },
+  {
+    "vehicle": "nissan-renault:nissan-sunny-n17",
+    "model": "Sunny (N17)",
+    "generation": "N17",
+    "variant": "N17 1.5, original 27277-1HD0B only",
+    "engine": "HR15DE 1.5",
+    "years": [
+      2014,
+      2024
+    ],
+    "brand": "Nissan",
+    "category": "cabin_filter",
+    "name": "Cabin Air Filter · N17",
+    "arabic": "فلتر تكييف نيسان صني N17",
+    "position": "Cabin",
+    "specs": "Length 210 mm · Width 224 mm · Height 20 mm",
+    "warnings": "لصني N17 بمحرك HR15DE. طابق الرقم الأصلي 27277-1HD0B وأبعاد الفلتر القديم قبل الشراء.",
+    "oe": "27277-1HD0B",
+    "supplier": "MANN-FILTER",
+    "mpn": "CU 23 011",
+    "sources": [
+      "https://www.mann-filter.com/mea-en/catalogue/search-results/product.html/cu23011_mann-filter.html",
+      "https://www.fitinpart.sg/v2/en/product/290270/nissan-27277-1hd0b",
+      "https://www.autodoc.co.uk/mann-filter/962158",
+      "https://nautoexpress.com/collections/nissan-sunny/products/a-c-filter-for-nissan-sunny-272771hd0b"
+    ]
+  },
+  {
+    "vehicle": "honda:honda-civic-8",
+    "model": "Civic (8th Gen FD6)",
+    "generation": "FD6",
+    "variant": "FD6 saloon, 149 mm Nissin only, original 45022-SNB-E00",
+    "engine": "R16A1 1.6 84 kW",
+    "years": [
+      2006,
+      2011
+    ],
+    "brand": "Honda",
+    "category": "brake_pad",
+    "name": "Front Brake Pads · Nissin · FD6",
+    "arabic": "تيل فرامل أمامي لسيفيك سيدان بكاليبر نيسين",
+    "position": "Front",
+    "specs": "Nissin · Width 149 mm · Height 59 mm · Thickness 17 mm · WVA 23729 / 24090 / 24091",
+    "warnings": "لسيفيك FD6 بمحرك R16A1 وكاليبر نيسين بعرض تيل 149 مم فقط. تأكد من الرقم الأصلي وشكل التيل قبل التركيب.",
+    "oe": "45022-SNB-E00",
+    "supplier": "Brembo",
+    "mpn": "P 28 034",
+    "sources": [
+      "https://www.bremboparts.com/europe/pl/catalogue/honda-civic-viii-saloon-fd-fa-1-6-fd6/000020347-1",
+      "https://www.bremboparts.com/europe/de/catalogue/pad/P_28_034/pdf",
+      "https://www.autodoc.co.uk/car-parts/brake-pad-set-10130/honda/civic/civic-viii-saloon-fd-fa/20347-1-6-fd6",
+      "https://www.winparts.eu/brake-system/brake-pads/c633/brake-pad-set-disc-brake-p-28-034-brembo/p419699.html"
+    ]
+  },
+  {
+    "vehicle": "toyota-lexus:toyota-corolla-e120",
+    "model": "Corolla (E120)",
+    "generation": "E120",
+    "variant": "E12, application 01/2002 through 07/2007, full years only",
+    "engine": "3ZZ-FE 1.6",
+    "years": [
+      2002,
+      2006
+    ],
+    "brand": "Toyota",
+    "category": "air_filter",
+    "name": "Engine Air Filter · E120",
+    "arabic": "فلتر هواء محرك كورولا E120",
+    "position": "Engine intake",
+    "specs": "Length 287 mm · Width 149 mm · Height 61 mm",
+    "warnings": "لمحرك 3ZZ-FE فقط. تأكد من أبعاد علبة الفلتر والرقم الأصلي.",
+    "oe": "17801-0D020",
+    "supplier": "MANN-FILTER",
+    "mpn": "C 2620",
+    "sources": [
+      "https://www.mann-filter.com/en/catalog/search-results/product.html/c2620_mann-filter.html",
+      "https://www.autodoc.co.uk/mann-filter/961268"
+    ]
+  },
+  {
+    "vehicle": "mitsubishi-suzuki:mitsubishi-lancer-puma",
+    "model": "Lancer (CS / Puma)",
+    "generation": "CS",
+    "variant": "CS3A saloon, application 06/2000 through 12/2007, local directory intersection",
+    "engine": "4G18 1.6 77 kW",
+    "years": [
+      2004,
+      2007
+    ],
+    "brand": "Mitsubishi",
+    "category": "oil_filter",
+    "name": "Spin-on Oil Filter · CS3A",
+    "arabic": "فلتر زيت لانسر بومة لمحرك 4G18",
+    "position": "Engine oil",
+    "specs": "Diameter 66 mm · Height 90 mm · Gasket 54 × 62 mm · M20 × 1.5",
+    "warnings": "للانسر CS3A بمحرك 4G18 قدرة 77 كيلوواط فقط. طابق الرقم الأصلي ومقاس القلاووظ والجوان قبل التركيب.",
+    "oe": "MD360935",
+    "supplier": "MANN-FILTER",
+    "mpn": "W 610/3",
+    "sources": [
+      "https://www.mann-filter.com/my-en/catalog/search-results/product.html/w610/3_mann-filter.html",
+      "https://www.autodoc.co.uk/mann-filter/963560",
+      "https://www.autodoc.co.uk/car-parts/oil-filter-10359/mitsubishi/lancer/lancer-saloon-cs-a-ct0/22421-1-6-cs3a"
+    ]
+  },
+  {
+    "vehicle": "toyota-lexus:toyota-corolla-e210",
+    "model": "Corolla Hybrid (E210)",
+    "generation": "E210",
+    "variant": "ZWE211 saloon, 122 hp, CBI only, excludes US and Canada, from 01/2019",
+    "engine": "2ZR-FXE 1.8 90 kW",
+    "years": [
+      2019,
+      2026
+    ],
+    "brand": "Toyota",
+    "category": "brake_pad",
+    "name": "Front Brake Pads · CBI · ZWE211 Hybrid",
+    "arabic": "تيل فرامل أمامي لكورولا هايبرد سيدان بكاليبر CBI",
+    "position": "Front",
+    "specs": "CBI · Width 134 mm · Height 59 mm · Thickness 19 mm · WVA 26149 / 26150 / 26151",
+    "warnings": "لسيدان هايبرد ZWE211 بمحرك 2ZR-FXE قدرة 90 كيلوواط وكاليبر CBI فقط. استبعد النسخ الأمريكية والكندية. طابق الرقم الأصلي وشكل التيل قبل التركيب.",
+    "oe": "04465-02470",
+    "supplier": "Brembo",
+    "mpn": "P 83 177",
+    "sources": [
+      "https://www.autodoc.co.uk/car-parts/brake-pad-set-10130/toyota/corolla/corolla-saloon-e21/141256-1-8-vvti-hybrid-zwe211",
+      "https://www.bremboparts.com/europe/en/catalogue/pad/P_83_177/pdf",
+      "https://www.winparts.eu/brake-system/brake-pads/c633/brake-pad-set-disc-brake-p-83-177-brembo/p1975236.html",
+      "https://www.autodoc.co.uk/brembo/16425175"
+    ],
+    "application": "ZWE211"
+  },
+  {
+    "vehicle": "hyundai-kia:hyundai-elantra-hd",
+    "model": "Elantra HD",
+    "generation": "HD",
+    "variant": "HD saloon, 1.6 CVVT 122 hp Mando only, 06/2006 through 06/2011, full years only",
+    "engine": "G4FC 1.6 90 kW",
+    "years": [
+      2007,
+      2010
+    ],
+    "brand": "Hyundai",
+    "category": "brake_pad",
+    "name": "Front Brake Pads · Mando · Elantra HD",
+    "arabic": "تيل فرامل أمامي لإلنترا HD بكاليبر ماندو",
+    "position": "Front",
+    "specs": "Mando · Width 132 mm · Height 60 mm · Thickness 17 mm · WVA 23891 / 23892 / 23893",
+    "warnings": "لمحرك G4FC قدرة 90 كيلوواط وكاليبر ماندو فقط. طابق الرقم الأصلي وعرض التيل 132 مم قبل التركيب.",
+    "oe": "58101-2HA00",
+    "supplier": "Brembo",
+    "mpn": "P 30 018",
+    "sources": [
+      "https://www.bremboparts.com/europe/es/catalogue/hyundai-elantra-iv-saloon-hd-1-6-cvvt/000007305-1",
+      "https://www.bremboparts.com/europe/en/catalogue/pad/P_30_018/pdf",
+      "https://www.winparts.eu/brake-system/brake-pads/c633/brake-pad-set-disc-brake-p-30-018-brembo/p419736.html",
+      "https://www.autodoc.co.uk/brembo/1661188"
+    ]
+  },
+  {
+    "vehicle": "stellantis:peugeot-301",
+    "model": "301",
+    "generation": "301",
+    "variant": "301 saloon, petrol 1.6 VTi 115 hp, 2012–2017 catalog, 47 mm only, match original OE",
+    "engine": "NFP EC5 1.6 85 kW",
+    "years": [
+      2013,
+      2016
+    ],
+    "brand": "Peugeot",
+    "category": "shock_absorber",
+    "name": "Front Left Strut · Peugeot 301",
+    "arabic": "مساعد أمامي أيسر لبيجو 301",
+    "position": "Front Left",
+    "specs": "Strut outer diameter 47 mm · Twin-tube gas · Excel-G",
+    "warnings": "للجانب الأمامي الأيسر فقط بمحرك بنزين EC5. تأكد من قطر المساعد 47 مم والرقم الأصلي قبل التركيب.",
+    "oe": "9819219180",
+    "supplier": "KYB",
+    "mpn": "3338001",
+    "sources": [
+      "https://kyb-europe.com/nederlands/wp-content/uploads/sites/50/2022/06/KYB-Shock-Absorber-Catalogue-2022-Version-C-ENG.pdf#page=275",
+      "https://www.autodoc.co.uk/kyb/7990736",
+      "https://spareto.com/products/kyb-shock-absorber/3338001",
+      "https://www.autodoc.co.uk/car-parts/shock-absorber-10221/peugeot/301/301-2012/58769-1-6-vti-115"
+    ]
+  },
+  {
+    "vehicle": "stellantis:peugeot-301",
+    "model": "301",
+    "generation": "301",
+    "variant": "301 saloon, petrol 1.6 VTi 115 hp, 2012–2017 catalog, 47 mm only, match original OE",
+    "engine": "NFP EC5 1.6 85 kW",
+    "years": [
+      2013,
+      2016
+    ],
+    "brand": "Peugeot",
+    "category": "shock_absorber",
+    "name": "Front Right Strut · Peugeot 301",
+    "arabic": "مساعد أمامي أيمن لبيجو 301",
+    "position": "Front Right",
+    "specs": "Strut outer diameter 47 mm · Twin-tube gas · Excel-G",
+    "warnings": "للجانب الأمامي الأيمن فقط بمحرك بنزين EC5. تأكد من قطر المساعد 47 مم والرقم الأصلي قبل التركيب.",
+    "oe": "9819219080",
+    "supplier": "KYB",
+    "mpn": "3338000",
+    "sources": [
+      "https://kyb-europe.com/nederlands/wp-content/uploads/sites/50/2022/06/KYB-Shock-Absorber-Catalogue-2022-Version-C-ENG.pdf#page=275",
+      "https://www.autodoc.co.uk/kyb/7988519",
+      "https://spareto.com/products/kyb-shock-absorber/3338000",
+      "https://www.autodoc.co.uk/car-parts/shock-absorber-10221/peugeot/301/301-2012/58769-1-6-vti-115"
+    ]
+  },
+  {
+    "vehicle": "vag:skoda-octavia-a5",
+    "model": "Octavia (A5 / 1Z3)",
+    "generation": "1Z3",
+    "variant": "Octavia II 1Z3 2WD, 1595 cc 102 hp only. Standard suspension, excludes RS and sport. Match OE and 50 mm clamp.",
+    "engine": "1.6 1595 cc 102 hp",
+    "years": [
+      2005,
+      2012
+    ],
+    "brand": "Skoda",
+    "category": "shock_absorber",
+    "name": "Front Left or Right Strut · Octavia II 1Z3",
+    "arabic": "مساعد أمامي يمين أو شمال لأوكتافيا A5",
+    "position": "Front Left / Right",
+    "specs": "Strut outer diameter 50 mm · Rod 22 mm · Twin-tube gas",
+    "warnings": "للدفع الأمامي والعفشة العادية فقط. طابق قطر التثبيت 50 مم والرقم الأصلي. لا يصلح لمقاس 55 مم أو للتعليق الرياضي.",
+    "oe": "1K0413031AD",
+    "supplier": "KYB",
+    "mpn": "334834",
+    "sources": [
+      "https://kyb-europe.com/dansk/wp-content/uploads/sites/51/2022/06/KYB-Shock-Absorber-Catalogue-2022-Version-B-ENG.pdf#page=334",
+      "https://kyb.ru/support/online-catalog-part-number/334834/cross",
+      "https://www.autodoc.co.uk/kyb/1737670",
+      "https://www.micksgarage.com/d/shock-absorbers/skoda/skoda-octavia/octavia-2004-to-2012/17300-1-6-102-1595/products/72886-5120-17973/kyb-front-shock-absorber-single-unit-",
+      "https://spareto.com/products/kyb-shock-absorber/334834"
+    ]
+  },
+  {
+    "vehicle": "mitsubishi-suzuki:suzuki-swift",
+    "model": "Swift (AZ)",
+    "generation": "AZ",
+    "variant": "Swift V AZ A2L412 82 hp from 09/2017, only with matching OE, full catalog years",
+    "engine": "K12M 1.2 60 kW",
+    "years": [
+      2018,
+      2026
+    ],
+    "brand": "Suzuki",
+    "category": "oil_filter",
+    "name": "Spin-on Oil Filter · Swift AZ",
+    "arabic": "فلتر زيت سوزوكي سويفت بمحرك K12M",
+    "position": "Engine oil",
+    "specs": "Diameter 66 mm · Height 65 mm · Gasket 54 × 62 mm · 3/4-16 UNF",
+    "warnings": "لسويفت AZ بمحرك K12M قدرة 60 كيلوواط فقط. طابق الرقم الأصلي وارتفاع 65 مم ومقاس القلاووظ قبل التركيب.",
+    "oe": "16510-82703",
+    "supplier": "MANN-FILTER",
+    "mpn": "W 67/2",
+    "sources": [
+      "https://www.mann-filter.com/sg-en/catalog/search-results/product.html/w67/2_mann-filter.html",
+      "https://www.autodoc.co.uk/mann-filter/963568",
+      "https://www.autodoc.co.uk/car-parts/oil-filter-10359/suzuki/swift/swift-v-az/130164-1-2-a2l412"
+    ]
+  },
+  {
+    "vehicle": "hyundai-kia:hyundai-tucson-tl",
+    "model": "Tucson TL",
+    "generation": "TL",
+    "variant": "TL/TLE 1.6 GDi petrol 132 hp, 2015–2020, full interior years only, check OE and mounts",
+    "engine": "G4FD 1.6 97 kW",
+    "years": [
+      2016,
+      2019
+    ],
+    "brand": "Hyundai",
+    "category": "shock_absorber",
+    "name": "Rear Shock Absorber · Tucson TL",
+    "arabic": "مساعد خلفي لتوسان TL",
+    "position": "Rear",
+    "specs": "Extended 23.07 in · Compressed 15.74 in · Stroke 7.33 in · Upper S1 10 mm · Lower E2 14.2 × 60 mm",
+    "warnings": "للمحور الخلفي لتوسان TL بمحرك G4FD بنزين فقط. تأكد من الرقم الأصلي ونقط التثبيت قبل التركيب. لا ينطبق على NX4.",
+    "oe": "55311-D3000",
+    "supplier": "KYB",
+    "mpn": "3440062",
+    "sources": [
+      "https://kyb-europe.com/rus/wp-content/uploads/sites/41/2022/06/KYB-Shock-Absorber-Catalogue-2022-RUS.pdf#page=170",
+      "https://www.autodoc.co.uk/kyb/14548602",
+      "https://spareto.com/products/kyb-shock-absorber/3440062",
+      "https://www.autodoc.co.uk/car-parts/shock-absorber-10221/hyundai/tucson/tucson-2015/115216-1-6-gdi",
+      "https://www.kyb.com/resources/shocks-struts-101/for-diyers/dimensions/",
+      "https://www.finditparts.com/products/11876159/kyb-america-llc-3440062"
+    ]
+  },
+  {
+    "vehicle": "vag:skoda-octavia-a7",
+    "model": "Octavia (A7 / 5E3)",
+    "generation": "5E3",
+    "variant": "Octavia III 5E3 1.4 TSI 150 hp, 2WD standard suspension, 50 mm only, check OE and build date",
+    "engine": "CZDA 1.4 TSI 110 kW",
+    "years": [
+      2016,
+      2019
+    ],
+    "brand": "Skoda",
+    "category": "shock_absorber",
+    "name": "Front Strut · Octavia III 5E3 · 50 mm",
+    "arabic": "مساعد أمامي لأوكتافيا A7 قطر 50 مم",
+    "position": "Front",
+    "specs": "Length 550 mm · Strut outer diameter 50 mm · Twin-tube gas · Top pin",
+    "warnings": "للمحور الأمامي مع عفشة عادية ومحرك CZDA فقط. تأكد من قطر التثبيت 50 مم وطول 550 مم والرقم الأصلي. لا يصلح لمقاس 55 مم.",
+    "oe": "5Q0413023FJ",
+    "supplier": "KYB",
+    "mpn": "3348039",
+    "sources": [
+      "https://www.winparts.eu/drivetrain-suspension/shock-absorbers-coil-springs/shock-absorbers/c10/shock-absorber-excel-g-3348039-kayaba/p1229927.html",
+      "https://www.autodoc.co.uk/kyb/14763810",
+      "https://spareto.com/products/kyb-shock-absorber/3348039"
+    ]
+  }
+]

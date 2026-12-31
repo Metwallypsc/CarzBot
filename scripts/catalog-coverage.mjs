@@ -22,18 +22,33 @@ try {
         count(DISTINCT p.id) FILTER (WHERE p.category='spark_plug')::int AS plugs,
         count(DISTINCT p.id) FILTER (WHERE p.category='brake_pad' AND p.position ILIKE 'front%')::int AS front_pads,
         count(DISTINCT p.id) FILTER (WHERE p.category='brake_pad' AND p.position ILIKE 'rear%')::int AS rear_pads,
-        count(DISTINCT p.id) FILTER (WHERE p.source_proof ~* 'https?://.*https?://')::int AS two_url_candidates
+        count(DISTINCT p.id) FILTER (WHERE (
+          SELECT count(DISTINCT lower(m[1])) FROM regexp_matches(p.source_proof,
+          'https?://(?:www[.])?([a-z0-9.-]+[.][a-z]{2,})/[^[:space:]]+', 'gi') AS m
+        )>=2)::int AS two_url_candidates
       FROM carzbot_v2.egypt_vehicles v
       JOIN carzbot_v2.families f ON f.slug=v.family_slug
       LEFT JOIN carzbot_v2.vehicle_fitments vf ON vf.vehicle_id=v.id AND vf.is_egypt_market
       LEFT JOIN carzbot_v2.part_groups p ON p.id=vf.part_group_id AND p.active AND p.verification_status='verified_primary'
       GROUP BY v.id,f.active
     ) SELECT * FROM counts ORDER BY family_slug,brand_en,model_en,generation_code`);
+  // Export identifiers only, never customer data or free-form notes.
+  const backlog = await db.begin('read only', sql => sql`
+    SELECT g.id, g.family_slug, g.category, g.safety_sensitive,
+      (SELECT count(*)::int FROM carzbot_v2.vehicle_fitments v
+        WHERE v.part_group_id=g.id AND v.is_egypt_market) AS egypt_applications,
+      (SELECT count(*)::int FROM carzbot_v2.part_numbers n WHERE n.part_group_id=g.id) AS identifiers
+    FROM carzbot_v2.part_groups g
+    WHERE g.active AND (SELECT count(DISTINCT lower(m[1])) FROM regexp_matches(g.source_proof,
+      'https?://(?:www[.])?([a-z0-9.-]+[.][a-z]{2,})/[^[:space:]]+', 'gi') AS m)<2
+    ORDER BY g.safety_sensitive DESC, egypt_applications DESC, identifiers DESC, g.id`);
   await mkdir('test-results', {recursive:true});
+  await writeFile('test-results/evidence-backlog-'+target+'.json',JSON.stringify(backlog,null,2));
   await writeFile('test-results/coverage-'+target+'.json',JSON.stringify({
     target, measured:new Date(), scope:'Only explicit vehicle_id links. Zero does not exclude free-text fitments. URLs require independent review.',rows
   },null,2));
-  console.log(target, {vehicles:rows.length,listed:rows.filter(r=>r.listed).length,
+  console.log(target, {missingEvidence:backlog.length,safetySensitive:backlog.filter(g=>g.safety_sensitive).length,
+    vehicles:rows.length,listed:rows.filter(r=>r.listed).length,
     directLinks:rows.filter(r=>r.listed&&r.linked).length,
     twoUrls:rows.filter(r=>r.listed&&r.two_url_candidates).length});
 } catch(e) {

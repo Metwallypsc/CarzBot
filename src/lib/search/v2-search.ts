@@ -1,6 +1,6 @@
 import 'server-only';
 import { getV2Sql } from '@/lib/v2-db';
-import { canonicalBrand, matchesDisplacement, norm, numberKey, type Intent, type VehicleName } from './intent';
+import { applicationPower, canonicalBrand, matchesDisplacement, norm, numberKey, type Intent, type VehicleName } from './intent';
 import type { ConfidenceTier, DonorRegion, FamilyDonor, FamilyPart, FamilyReplacement } from './families/types';
 
 const CACHE_TTL_MS = 5 * 60_000;
@@ -21,7 +21,8 @@ type Cached<T> = { expiresAt: number; data: T };
 let vehiclesCache: Cached<VehicleName[]> | null = null;
 let aliasesCache: Cached<V2AliasBundle> | null = null;
 let overridesCache: Cached<Map<string, V2OverrideEntry>> | null = null;
-let vehiclePhotosCache: Cached<Map<string, string>> | null = null;
+type PhotoCandidate = { model: string; start: number | null; end: number | null; url: string | null };
+let vehiclePhotosCache: Cached<Map<string, PhotoCandidate[]>> | null = null;
 
 const VALID_TIERS = new Set<ConfidenceTier>([
   'manufacturer_catalog',
@@ -69,7 +70,7 @@ export async function loadV2ActiveVehicles(): Promise<VehicleName[]> {
   if (!sql) return [];
   try {
     const rows = (await sql`
-      SELECT v.brand_en, v.model_en, v.engine_codes, v.photo_url
+      SELECT v.brand_en, v.model_en, v.engine_codes, v.photo_url, v.year_from, v.year_to
       FROM carzbot_v2.egypt_vehicles v
       JOIN carzbot_v2.families f ON f.slug = v.family_slug
       WHERE v.active = TRUE AND f.active = TRUE AND v.sold_in_egypt = TRUE
@@ -78,13 +79,15 @@ export async function loadV2ActiveVehicles(): Promise<VehicleName[]> {
     `) as unknown as Array<{
       brand_en: string;
       model_en: string;
+      year_from: number | null;
+      year_to: number | null;
       engine_codes: string[] | null;
       photo_url: string | null;
     }>;
 
     const items: VehicleName[] = [];
     const seenBase = new Set<string>();
-    const photoMap = new Map<string, string>();
+    const photoMap = new Map<string, PhotoCandidate[]>();
     const genSuffixRe = /\s+(?:hd|md|ad|cn7|tl|nx4|sl|ql|nq5|td|yd|bd|a5|a7|a8|n16|n17|b17|e120|e140|e150|e170|e180|e210|ex|cs|ck|rb|hci|hc|k3|ev|mk\d+|ii|iii|iv|v|vi|vii|viii)$/i;
     for (const r of rows) {
       if (!r.brand_en || !r.model_en) continue;
@@ -113,14 +116,16 @@ export async function loadV2ActiveVehicles(): Promise<VehicleName[]> {
       // Also register the canonical base model line (e.g., Elantra HD -> Elantra, Cerato K3 -> Cerato, Octavia A7 -> Octavia, Lancer EX -> Lancer)
       const baseModel = cleanModel.replace(/^grand\s+/i, '').replace(genSuffixRe, '').trim();
       const baseKey = `${norm(canonicalBrand(r.brand_en))}|${norm(baseModel)}`;
-      if (baseModel.length >= 3 && baseModel.toLowerCase() !== cleanModel.toLowerCase() && !seenBase.has(baseKey)) {
+      if (!/[&/]/.test(cleanModel) && baseModel.length >= 3 && baseModel.toLowerCase() !== cleanModel.toLowerCase() && !seenBase.has(baseKey)) {
         seenBase.add(baseKey);
         items.push({ brand: r.brand_en, model: baseModel, engines });
       }
-      if (r.photo_url?.trim()) {
-        const key = `${norm(canonicalBrand(r.brand_en))}|${norm(cleanModel)}`;
-        if (!photoMap.has(key)) photoMap.set(key, r.photo_url.trim());
-        if (baseModel.length >= 3 && !photoMap.has(baseKey)) photoMap.set(baseKey, r.photo_url.trim());
+      // Include unpictured trims. Otherwise a pictured sibling could win by default.
+      const candidate = {model:norm(r.model_en),start:r.year_from,end:r.year_to,url:r.photo_url?.trim() || null};
+      const make = norm(canonicalBrand(r.brand_en));
+      for (const key of new Set([norm(r.model_en), norm(cleanModel), norm(baseModel)])) {
+        const id = make+'|'+key;
+        photoMap.set(id,[...(photoMap.get(id) ?? []),candidate]);
       }
     }
     const exp = Date.now() + CACHE_TTL_MS;
@@ -132,7 +137,7 @@ export async function loadV2ActiveVehicles(): Promise<VehicleName[]> {
   }
 }
 
-export async function lookupV2VehiclePhoto(brand: string, model: string): Promise<string | null> {
+export async function lookupV2VehiclePhoto(brand: string, model: string, generation?: string | null, year?: number | null): Promise<string | null> {
   if (!vehiclePhotosCache || vehiclePhotosCache.expiresAt <= Date.now()) {
     await loadV2ActiveVehicles();
   }
@@ -140,16 +145,12 @@ export async function lookupV2VehiclePhoto(brand: string, model: string): Promis
   if (!map) return null;
   const bKey = norm(canonicalBrand(brand));
   const mKey = norm(model);
-  const exact = map.get(`${bKey}|${mKey}`);
-  if (exact) return exact;
-  // Check exact prefix match for generation-specific models ONLY within the same brand & base model
-  for (const [k, url] of map.entries()) {
-    const [kb, km] = k.split('|');
-    if (kb === bKey && (km === mKey || km.startsWith(`${mKey} `) || mKey.startsWith(`${km} `))) {
-      return url;
-    }
-  }
-  return null;
+  const matches = (map.get(bKey+'|'+mKey) ?? []).filter(row => {
+    if (year && (!row.start || year < row.start || (row.end && year > row.end))) return false;
+    if (generation && !row.model.split(' ').includes(norm(generation))) return false;
+    return true;
+  });
+  return matches.length === 1 ? matches[0].url : null;
 }
 
 /**
@@ -513,6 +514,38 @@ type HydratedPartRow = {
   top_score: number;
 };
 
+type FitmentCandidate = HydratedPartRow & {
+  brand_en: string;
+  model_en: string;
+  year_from: number | null;
+  year_to: number | null;
+  engine_spec: string | null;
+};
+
+// An exact part number does not override a conflicting vehicle, year or engine.
+function matchesRequestedFitment(intent: Intent, row: FitmentCandidate): boolean {
+  if (intent.brand && !brandPatterns(intent.brand).includes(row.brand_en.toLowerCase())) return false;
+  if (intent.year && ((row.year_from && row.year_from > intent.year) || (row.year_to && row.year_to < intent.year))) return false;
+  if (intent.powerKw != null && applicationPower(row.engine_spec) !== intent.powerKw) return false;
+  if (/hybrid|هايبرد|هجين/i.test(intent.model ?? '') && !/hybrid|هايبرد|هجين/i.test(row.model_en)) return false;
+  if (intent.model && !modelMatchesFitment(intent.model, row.model_en, intent.generation ?? null, row.year_from, row.year_to)) return false;
+  if (intent.side && !norm([row.position, row.name_en].join(' ')).split(' ').includes(intent.side)) return false;
+  if (!positionMatchesPart(row.name_en, row.position ?? '', intent.positions)) return false;
+  if (!matchesDisplacement(row.engine_spec ?? '', intent.engineHint)) return false;
+  if (intent.engineCode) {
+    const ek = numberKey(intent.engineCode);
+    const engineCodes = (row.engine_spec ?? '').toUpperCase().match(/[A-Z0-9]+(?:-[A-Z0-9]+)*/g) ?? [];
+    if (!engineCodes.some(code => numberKey(code) === ek)) return false;
+    // Also guard against engine-specific part names (e.g. "1ZR-FE" / "1NR-FE") when another engine code (e.g. "2ZR-FE") was specified
+    const namedCodes = (row.name_en || '').match(/\b(?:[0-9][A-Z]{2}-[A-Z]{2,3}|G4[A-Z]{2}|HR\d{2}[A-Z]{2}|4A9\d|4G1\d|EA\d{3}|TU5JP4|F16D3)\b/gi);
+    if (namedCodes && namedCodes.length > 0 && !namedCodes.some(c => numberKey(c) === ek)) {
+      return false;
+    }
+  }
+
+  return true;
+}
+
 async function hydratePartGroups(
   rows: HydratedPartRow[],
   overrides: Map<string, V2OverrideEntry>,
@@ -677,28 +710,33 @@ export async function searchNeonV2(
       if (exact.length < 3) return [];
       const allowedCats = intent.category ? allowedCategoriesForIntent(intent.category) : null;
       const rows = (await sql`
-        SELECT DISTINCT ON (pg.id)
+        SELECT DISTINCT vf.brand_en, vf.model_en, vf.year_from, vf.year_to, vf.engine_spec,
           pg.id, pg.family_slug, pg.system_slug, pg.category, pg.photo_category,
           pg.source_kind, pg.best_tier, pg.name_en, pg.name_ar, pg.position,
           pg.specs, pg.warnings, pg.safety_sensitive,
           (CASE WHEN pn.mpn_norm = ${exact} THEN 120 ELSE 90 END
            + CASE WHEN pg.source_kind = 'master_family' THEN 25 WHEN pg.source_kind = 'mannfilter_catalog' THEN 15 ELSE 0 END)::int AS top_score
         FROM carzbot_v2.part_numbers pn
+        JOIN carzbot_v2.vehicle_fitments vf ON vf.part_group_id=pn.part_group_id AND vf.is_egypt_market
         JOIN carzbot_v2.part_groups pg ON pg.id = pn.part_group_id
         JOIN carzbot_v2.families f ON f.slug = pg.family_slug
         WHERE pg.active = TRUE AND pg.verification_status = 'verified_primary' AND btrim(pg.source_proof) <> '' AND f.active = TRUE
           AND pn.mpn_norm = ${exact}
           AND (${allowedCats}::text[] IS NULL OR pg.category = ANY(${allowedCats}::text[]))
         ORDER BY pg.id, top_score DESC
-        LIMIT ${maxResults + 6}
-      `) as unknown as HydratedPartRow[];
+      `) as unknown as FitmentCandidate[];
 
-      rows.sort((a, b) => {
+      const matched = new Map<string, FitmentCandidate>();
+      for (const row of rows) {
+        if (!overrides.get(row.id)?.suppressed && matchesRequestedFitment(intent, row)) matched.set(row.id, row);
+      }
+      const ranked = [...matched.values()];
+      ranked.sort((a, b) => {
         const pa = a.top_score + (overrides.get(a.id)?.pinBoost ?? 0);
         const pb = b.top_score + (overrides.get(b.id)?.pinBoost ?? 0);
         return pb - pa;
       });
-      return hydratePartGroups(rows.slice(0, maxResults), overrides);
+      return hydratePartGroups(ranked.slice(0, maxResults), overrides);
     }
 
     // 2. Vehicle + Category (or multi-category 2-part query) OR Vehicle-only search
@@ -735,12 +773,7 @@ export async function searchNeonV2(
       ORDER BY vf.egypt_rank_score DESC
       LIMIT 600
     `) as unknown as Array<
-      HydratedPartRow & {
-        brand_en: string;
-        model_en: string;
-        year_from: number | null;
-        year_to: number | null;
-        engine_spec: string | null;
+      FitmentCandidate & {
         egypt_rank_score: number;
         fitment_role: string;
       }
@@ -749,19 +782,7 @@ export async function searchNeonV2(
     const bestByPg = new Map<string, HydratedPartRow>();
     for (const row of candRows) {
       if (overrides.get(row.id)?.suppressed) continue;
-      if (!modelMatchesFitment(intent.model, row.model_en, intent.generation ?? null, row.year_from, row.year_to)) continue;
-      if (!positionMatchesPart(row.name_en, row.position ?? '', intent.positions)) continue;
-      if (!matchesDisplacement(row.engine_spec ?? '', intent.engineHint)) continue;
-      if (intent.engineCode) {
-        const ek = numberKey(intent.engineCode);
-        const engineCodes = (row.engine_spec ?? '').toUpperCase().match(/[A-Z0-9]+(?:-[A-Z0-9]+)*/g) ?? [];
-        if (!engineCodes.some(code => numberKey(code) === ek)) continue;
-        // Also guard against engine-specific part names (e.g. "1ZR-FE" / "1NR-FE") when another engine code (e.g. "2ZR-FE") was specified
-        const namedCodes = (row.name_en || '').match(/\b(?:[0-9][A-Z]{2}-[A-Z]{2,3}|G4[A-Z]{2}|HR\d{2}[A-Z]{2}|4A9\d|4G1\d|EA\d{3}|TU5JP4|F16D3)\b/gi);
-        if (namedCodes && namedCodes.length > 0 && !namedCodes.some(c => numberKey(c) === ek)) {
-          continue;
-        }
-      }
+      if (!matchesRequestedFitment(intent, row)) continue;
 
       const sourceBoost =
         row.source_kind === 'phase4_egypt_core' || row.source_kind === 'ws3_egypt_top25' || row.source_kind === 'ws2_reverified'
@@ -846,7 +867,7 @@ export async function searchNeonV2(
     }
     return deduped;
   } catch (err) {
-    console.warn('Neon carzbot_v2 search error:', err instanceof Error ? err.message : 'unknown');
+    console.warn('Neon carzbot_v2 search error:', err instanceof Error ? err.name : 'unknown');
     return [];
   }
 }

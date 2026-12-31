@@ -4,7 +4,12 @@ import { canonicalBrand, knownBrands, modelForMake, nameSelector, norm, queryTex
 import type { VehicleInfo } from './vehicle-types';
 
 type Model = VehicleName & { photo?: VehicleInfo['photo']; providers: string[]; years: VehicleInfo['years'] };
-export const identityKey = (v: VehicleName) => norm(canonicalBrand(v.brand)) + '|' + modelForMake(v.brand, v.model);
+// Matching may use a base model. Directory identity must preserve trim and generation.
+export function identityKey(v: VehicleName) {
+  const generation = v.model.match(/\(([^)]+)\)\s*$/u)?.[1];
+  return norm(canonicalBrand(v.brand)) + '|' + modelForMake(v.brand, v.model) +
+    (generation ? '|' + norm(generation) : '');
+}
 
 const vgvLabels = [
   'U70', 'U70 Pro', 'U70 Plus', 'U70P Plus', 'U70 Pro Plus', 'U75', 'U75 Plus', 'TX7', 'VX7',
@@ -44,7 +49,7 @@ async function load() {
     SELECT ev.brand_en AS brand, ev.model_en AS model, ev.photo_url, ev.years_label
     FROM carzbot_v2.egypt_vehicles ev
     JOIN carzbot_v2.families f ON f.slug = ev.family_slug
-    WHERE ev.active = TRUE AND f.active = TRUE
+    WHERE ev.active = TRUE AND f.active = TRUE AND ev.sold_in_egypt
     ORDER BY ev.egypt_popularity DESC, ev.brand_en, ev.model_en
   `) as unknown as Array<{ brand: string; model: string; photo_url: string | null; years_label: string | null }>;
 
@@ -53,7 +58,7 @@ async function load() {
       brand: String(r.brand),
       model: String(r.model),
       photo: r.photo_url
-        ? { src: r.photo_url, source: r.photo_url, author: 'CarzBot Verified', license: 'Verified', licenseUrl: '' }
+        ? { src: r.photo_url, source: r.photo_url, author: '', license: '', licenseUrl: '' }
         : undefined,
       providers: ['carzbot_v2'],
       years: [],

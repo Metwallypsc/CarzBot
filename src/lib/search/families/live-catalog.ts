@@ -121,8 +121,8 @@ function makePhotoCredit(url: string | null | undefined, label: string): PhotoCr
   if (!clean) return null;
   return {
     src: clean,
-    author: 'CarzBot Verified',
-    license: 'Verified',
+    author: '',
+    license: '',
     licenseUrl: '',
     source: clean,
     sha1: '',

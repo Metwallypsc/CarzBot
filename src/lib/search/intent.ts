@@ -384,8 +384,8 @@ export function parseIntent(raw:string,vehicles:VehicleName[],extraAliases?:Extr
  const genericGolf=winner?.key==='golf vii'&&['golf','جولف'].includes(winner.phrase)&&!has(text,'golf 7')&&!has(text,'golf vii')&&!has(text,'جولف 7')&&!has(text,'جولف vii');
  const years=winner||brandMatch||(cat&&text.split(' ').filter(w=>!cat.phrase.split(' ').includes(w)).length===1)?[...new Set(text.split(' ').filter(t=>/^(?:19|20)\d{2}$/.test(t)))]:[];
  const listedCode=winner?options.flatMap(v=>v.engines??[]).filter(c=>c.length>=3&&/[a-z]/i.test(c)&&has(text,norm(c))).sort((a,b)=>b.length-a.length)[0]:undefined;
- const engineCode=listedCode??(winner?text.match(/\b(?:1[zn]r fae|1[zn]r fe|2zr fe|2zr fxe|a25a fks|g4nb b)\b/i)?.[0]?.replace(' ','-').toUpperCase():null)??text.match(/\b(?:sqr[a-z0-9]{4,}|tz180xs(?:62bz|002|007)|wp2h ?q190e61|jl473zq7|hy4c20b|tle4g15d|4j15t|15c4e|10e4e|15s4c|15fcd|15e4e|16s4c|15fde|20a4e|g4fg|g4na|g4nh|g4kd|d4fb|gw4g15|czda|czea|chpb|djva|cgva|f4j16|m8db|m8df|m9db|l3g|lfv)\b/i)?.[0].toUpperCase()
-   ?? (winner ? text.match(/\b(?:czca|cmba|cjza|cyvb|czpc|dkzc|dnnd|clha|cjsa|cjsb|chha|chhb|dgtd|dgta|crvc|crga|ddya|hxja|hxjb|cntc|cjxe|cpva|cxsa|cpvb)\b/i)?.[0].toUpperCase() : null) ?? null;
+ const engineCode=listedCode??(winner?text.match(/\b(?:1[zn]r fae|1[zn]r fe|2zr fe|2zr fxe|3zz fe|a25a fks|g4nb b)\b/i)?.[0]?.replace(' ','-').toUpperCase():null)??text.match(/\b(?:sqr[a-z0-9]{4,}|tz180xs(?:62bz|002|007)|wp2h ?q190e61|jl473zq7|hy4c20b|tle4g15d|4j15t|15c4e|10e4e|15s4c|15fcd|15e4e|16s4c|15fde|20a4e|g4fg|g4na|g4nh|g4kd|d4fb|gw4g15|czda|czea|chpb|djva|cgva|f4j16|m8db|m8df|m9db|l3g|lfv)\b/i)?.[0].toUpperCase()
+   ?? (winner ? text.match(/\b(?:g4fc|hr15de|r16a1|r18a[12]|4g18|4a92|k12[mb]|czca|cmba|cjza|cyvb|czpc|dkzc|dnnd|clha|cjsa|cjsb|chha|chhb|dgtd|dgta|crvc|crga|ddya|hxja|hxjb|cntc|cjxe|cpva|cxsa|cpvb)\b/i)?.[0].toUpperCase() : null) ?? null;
 
  const brand=brandMatch?.key??(!ambiguous&&!unclearG2?winner?.brand:null)??null;
  const model=!ambiguous&&!unclearG2?winner?.key??null:null;

@@ -37,6 +37,27 @@ SELECT
          WHERE pn.part_group_id = pg.id
            AND pn.brand ILIKE 'kyb%'
            AND (pn.mpn_norm ~ '^[0-9]{7}$' OR (pg.category = 'shock_absorber' AND pn.mpn_norm !~ '^[0-9]{6}$'))
+           -- Seven digits can denote either a real part number or a scraped footnote.
+           -- Permit only these source-backed, single-application records. The raw loader
+           -- still rejects every seven-digit candidate pending independent review.
+           AND NOT EXISTS (
+             SELECT FROM (VALUES
+               ('3338001','stellantis:peugeot-301','Front Left',2013,2016,'NFP EC5 1.6 85 kW','47 mm','9819219180','%https://kyb-europe.com/%#page=275 |%','7990736'),
+               ('3338000','stellantis:peugeot-301','Front Right',2013,2016,'NFP EC5 1.6 85 kW','47 mm','9819219080','%https://kyb-europe.com/%#page=275 |%','7988519'),
+               ('3440062','hyundai-kia:hyundai-tucson-tl','Rear',2016,2019,'G4FD 1.6 97 kW','23.07 in','55311-D3000','%https://kyb-europe.com/%#page=170 |%','14548602'),
+               ('3348039','vag:skoda-octavia-a7','Front',2016,2019,'CZDA 1.4 TSI 110 kW','550 mm','5Q0413023FJ','%https://www.winparts.eu/%/p1229927.html |%','14763810')
+             ) AS reviewed(mpn,vehicle,axle,y1,y2,engine,dimension,oe,application_link,product_id)
+             JOIN carzbot_v2.vehicle_fitments v ON v.vehicle_id=reviewed.vehicle
+             WHERE v.part_group_id=pg.id AND v.is_egypt_market
+               AND v.year_from=reviewed.y1 AND v.year_to=reviewed.y2 AND v.engine_spec=reviewed.engine
+               AND v.shared_number=reviewed.oe AND pn.mpn_norm=reviewed.mpn
+               AND pg.id='review:' || reviewed.vehicle || ':' || reviewed.mpn
+               AND pg.source_kind='ws2_reverified' AND pg.category='shock_absorber'
+               AND pg.safety_sensitive AND pg.position=reviewed.axle AND strpos(pg.specs,reviewed.dimension)>0
+               AND pg.source_proof LIKE reviewed.application_link
+               AND pg.source_proof LIKE '%https://www.autodoc.co.uk/kyb/' || reviewed.product_id || ' |%'
+               AND 1=(SELECT count(*) FROM carzbot_v2.vehicle_fitments other WHERE other.part_group_id=pg.id)
+           )
        )
        OR EXISTS (
          SELECT 1 FROM carzbot_v2.vehicle_fitments vf

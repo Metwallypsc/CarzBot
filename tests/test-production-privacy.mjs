@@ -5,7 +5,8 @@ import {readFileSync,readdirSync} from "node:fs";
 import { once } from "node:events";
 import { neon } from "@neondatabase/serverless";
 
-if (process.env.CARZBOT_SMOKE_TEST !== "1" || !/stag(ing|e)/i.test(process.env.NEON_BRANCH)) {
+if (process.env.CARZBOT_SMOKE_TEST !== "1" || process.env.NEON_BRANCH !== 'carzbot-staging' ||
+    !/^ep-lingering-shadow-avl4gdw7(-pooler)?\.[\w.-]+\.neon\.tech$/.test(new URL(process.env.DATABASE_URL).hostname)) {
   throw new Error("Only run on isolated staging");
 }
 for(const name of readdirSync(".next/server/app",{recursive:true}).filter(name=>name.endsWith(".nft.json"))){
@@ -53,14 +54,22 @@ try {
   assert.equal(vehicles.headers.get('x-attribution'),null);
   const mg=await vehicles.json();
   assert.ok(mg.every(m=>!m.providers.includes('vehiclesdb')));
-  for(const name of ['One','MG5','GT','RX9','ZS','Cyberster']){
-    assert.ok(mg.some(v=>v.model.toLowerCase()===name.toLowerCase()&&v.providers.includes('mg_egypt')),name);
-  }
-  if(publishedCatalog==='empty')assert.ok(mg.every(m=>!m.hasCatalogListings));
+  // Match the active, local directory rather than a retired provider snapshot.
+  // A missing model or an alias masquerading as a sourced listing is a failure.
+  const directory=await sql`SELECT v.brand_en,v.model_en FROM carzbot_v2.egypt_vehicles v
+    JOIN carzbot_v2.families f ON v.family_slug=f.slug
+    WHERE v.active AND f.active AND v.sold_in_egypt AND v.brand_en IN ('MG','Toyota')`;
+  const names=brand=>directory.filter(v=>v.brand_en===brand).map(v=>v.model_en).sort();
+  const sourced=rows=>rows.filter(v=>v.providers.includes('carzbot_v2') && v.hasCatalogListings).map(v=>v.model).sort();
+  assert.ok(names('MG').length>=6);
+  assert.deepEqual(sourced(mg),names('MG'));
   assert.equal((await fetch(base+'/api/vehicles?brand=MG&year=2025')).status,400);
   assert.equal((await fetch(base+'/api/vehicles?brand=MG&model=impossible-model')).status,404);
   const toyota=await (await fetch(base+'/api/vehicles?brand=Toyota&model=Corolla')).json();
-  assert.ok(toyota.years.some(y=>y.year===2025&&y.origin==='vPIC'));
+  const toyotas=await (await fetch(base+'/api/vehicles?brand=Toyota')).json();
+  assert.deepEqual(sourced(toyotas),names('Toyota'));
+  assert.ok(toyotas.some(v=>v.model.includes('E120')) && toyotas.some(v=>v.model.includes('E210')));
+  assert.ok(!toyota.photo && !toyota.years.some(y=>y.origin==='vPIC'));
   for(const path of ['register','verify','reset/request','reset/confirm']){
     const res=await fetch(base+'/api/account/'+path,{method:'POST',headers:{'content-type':'application/json',origin:'https://unrelated.invalid'},body:'{}'});
     assert.equal(res.status,403);
@@ -70,14 +79,14 @@ try {
   const suggestions=await fetch(base+'/api/suggest',{method:'POST',headers:{origin:base,'content-type':'application/json'},body:JSON.stringify({q:'MG'})});
   assert.equal(suggestions.status,200);
   const items=(await suggestions.json()).items;
-  assert.ok(items.includes('MG5')&&items.includes('MG ZS'),items.join(','));
-  console.log('PASS model directory, source years, cross-origin protection and MG completions');
+  assert.ok(items.some(m=>/^MG\s?5$/i.test(m))&&items.includes('MG ZS'));
+  console.log('PASS v2 directory, generation isolation, cross-origin protection and MG completions');
   const search=(q,cookie="")=>fetch(base+"/api/search",{
     method:"POST",headers:{origin:base,cookie,"content-type":"application/json"},body:JSON.stringify({q})
   });
   let cookie='',remaining=0;
   async function query(q){
-    // Each simulated guest has the normal three-result budget.
+    // Use each guest until the API reports no searches remaining.
     if(!remaining){
       const boot=await search('boot');
       assert.equal(boot.status,428);
@@ -93,11 +102,12 @@ try {
   for (const q of ["MG","MG5 2022 air filter","فلتر هوا ام جي ٥ ٢٠٢٢","فلتر هوا VGV","C 32 061","oil filter Toyota Corolla 2020","WIX 51394XP","MG10604737","BKR6E","10344849","10073599","10209499"]) {
     const body=await query(q);
     assert.deepEqual(body.community,[]);
-    if(q==='MG')assert.ok(body.intent.vehicleOptions.includes('MG5'));
+    if(q==='MG')assert.ok(body.intent.vehicleOptions.some(m=>/^MG\s?5$/i.test(m)));
     if(q.includes('MG5')||q.includes('ام جي')){
       assert.equal(body.intent.model,'mg 5');
       assert.equal(body.intent.year,2022);
-      assert.ok(body.intent.vehicleInfo.providers.includes('mg_egypt'));
+      assert.equal(body.intent.vehicleInfo.brand,'MG');
+      assert.ok(!body.intent.vehicleInfo.providers?.includes('vehiclesdb'));
     }
     if(publishedCatalog==='empty'){
       assert.equal(body.intent.catalogEmpty,true);
@@ -252,7 +262,8 @@ try {
   console.log("PASS production health, private community, research search and detail gates");
 } catch(error){
   process.exitCode=1;
-  console.error(error.message);
+  const line=error.stack?.match(/test-production-privacy\.mjs:(\d+)/)?.[1];
+  console.error('FAIL privacy check', error.name, 'at line', line ?? 'unknown');
 } finally {
   server.close();
   await app.close();

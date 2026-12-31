@@ -1684,7 +1684,7 @@
   },
   "staging": {
     "base": "http://127.0.0.1:3000",
-    "timestamp": "2026-12-31T13:39:22Z",
+    "timestamp": "2026-12-31T15:39:47Z",
     "gate1": {
       "invariants": {
         "denso_diesel_active": 0,
@@ -1696,11 +1696,11 @@
         "vgv_russian_or_misflagged_safety": 0,
         "unverified_or_unproven": 0,
         "pii_leaks": 0,
-        "missing_independent_source_urls": 4458,
+        "missing_independent_source_urls": 4454,
         "agent6_links": 0,
         "hollow_families": 0,
         "active_part_groups_shortfall": 0,
-        "active_families_shortfall": 1,
+        "active_families_shortfall": 0,
         "active_vehicles_shortfall": 0,
         "legacy_schema": 0
       },
@@ -1713,39 +1713,45 @@
           "distinct_cats": 12
         },
         {
+          "slug": "fiat",
+          "active_total": 83,
+          "non_susp_parts": 25,
+          "distinct_cats": 13
+        },
+        {
           "slug": "mg-saic",
           "active_total": 25,
           "non_susp_parts": 25,
           "distinct_cats": 13
         },
         {
-          "slug": "fiat",
-          "active_total": 84,
+          "slug": "geely",
+          "active_total": 28,
           "non_susp_parts": 26,
-          "distinct_cats": 13
+          "distinct_cats": 14
         },
         {
-          "slug": "stellantis",
-          "active_total": 125,
+          "slug": "mitsubishi-suzuki",
+          "active_total": 78,
           "non_susp_parts": 26,
           "distinct_cats": 12
         },
         {
-          "slug": "geely",
-          "active_total": 29,
-          "non_susp_parts": 27,
-          "distinct_cats": 14
+          "slug": "stellantis",
+          "active_total": 127,
+          "non_susp_parts": 26,
+          "distinct_cats": 12
         },
         {
           "slug": "honda",
-          "active_total": 81,
-          "non_susp_parts": 27,
+          "active_total": 82,
+          "non_susp_parts": 28,
           "distinct_cats": 15
         },
         {
           "slug": "chery-jetour",
-          "active_total": 32,
-          "non_susp_parts": 32,
+          "active_total": 31,
+          "non_susp_parts": 31,
           "distinct_cats": 12
         },
         {
@@ -1756,25 +1762,25 @@
         },
         {
           "slug": "nissan-renault",
-          "active_total": 288,
-          "non_susp_parts": 235,
+          "active_total": 289,
+          "non_susp_parts": 236,
           "distinct_cats": 29
         },
         {
           "slug": "hyundai-kia",
-          "active_total": 378,
+          "active_total": 379,
           "non_susp_parts": 253,
           "distinct_cats": 28
         },
         {
           "slug": "toyota-lexus",
-          "active_total": 444,
-          "non_susp_parts": 376,
+          "active_total": 447,
+          "non_susp_parts": 379,
           "distinct_cats": 28
         },
         {
           "slug": "vag",
-          "active_total": 518,
+          "active_total": 520,
           "non_susp_parts": 402,
           "distinct_cats": 27
         },
@@ -1786,15 +1792,15 @@
         }
       ],
       "admin_users": 0,
-      "explain_vehicle_ms": 0.38,
+      "explain_vehicle_ms": 0.42,
       "explain_mpn_ms": 0.07,
       "totals": {
-        "active_families": 13,
-        "active_vehicles": 209,
-        "vehicles_with_photo": 66,
-        "active_part_groups": 4382,
-        "quarantined_part_groups": 2216,
-        "active_fitments": 20580,
+        "active_families": 14,
+        "active_vehicles": 223,
+        "vehicles_with_photo": 72,
+        "active_part_groups": 4467,
+        "quarantined_part_groups": 2220,
+        "active_fitments": 20566,
         "llm_extractions": 0,
         "public_tables": 17
       }
@@ -1802,15 +1808,15 @@
     "gate2": {
       "suite": "GATE 2 (100 API regressions, pending complete exact fixtures)",
       "total": 100,
-      "passed": 85,
-      "failed": 15,
-      "p50_ms": 719,
-      "p95_ms": 1050,
+      "passed": 93,
+      "failed": 7,
+      "p50_ms": 586,
+      "p95_ms": 921,
       "checks": [
         {
           "id": "Q001",
           "status": 200,
-          "ms": 2452,
+          "ms": 2367,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -1818,7 +1824,7 @@
         {
           "id": "Q002",
           "status": 200,
-          "ms": 862,
+          "ms": 724,
           "pass": true,
           "parts_count": 2,
           "ev_count": 0
@@ -1826,7 +1832,7 @@
         {
           "id": "Q003",
           "status": 200,
-          "ms": 718,
+          "ms": 570,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -1834,15 +1840,15 @@
         {
           "id": "Q004",
           "status": 200,
-          "ms": 940,
-          "pass": false,
-          "parts_count": 0,
+          "ms": 606,
+          "pass": true,
+          "parts_count": 1,
           "ev_count": 0
         },
         {
           "id": "Q005",
           "status": 200,
-          "ms": 718,
+          "ms": 593,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -1850,7 +1856,7 @@
         {
           "id": "Q006",
           "status": 200,
-          "ms": 730,
+          "ms": 597,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -1858,15 +1864,15 @@
         {
           "id": "Q007",
           "status": 200,
-          "ms": 829,
+          "ms": 604,
           "pass": true,
-          "parts_count": 2,
+          "parts_count": 1,
           "ev_count": 0
         },
         {
           "id": "Q008",
           "status": 200,
-          "ms": 718,
+          "ms": 582,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -1874,7 +1880,7 @@
         {
           "id": "Q009",
           "status": 200,
-          "ms": 919,
+          "ms": 578,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -1882,7 +1888,7 @@
         {
           "id": "Q010",
           "status": 200,
-          "ms": 814,
+          "ms": 603,
           "pass": true,
           "parts_count": 2,
           "ev_count": 0
@@ -1890,7 +1896,7 @@
         {
           "id": "Q011",
           "status": 200,
-          "ms": 898,
+          "ms": 715,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -1898,7 +1904,7 @@
         {
           "id": "Q012",
           "status": 200,
-          "ms": 701,
+          "ms": 610,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -1906,7 +1912,7 @@
         {
           "id": "Q013",
           "status": 200,
-          "ms": 1117,
+          "ms": 1010,
           "pass": true,
           "parts_count": 3,
           "ev_count": 0
@@ -1914,7 +1920,7 @@
         {
           "id": "Q014",
           "status": 200,
-          "ms": 1412,
+          "ms": 1366,
           "pass": true,
           "parts_count": 7,
           "ev_count": 0
@@ -1922,7 +1928,7 @@
         {
           "id": "Q015",
           "status": 200,
-          "ms": 737,
+          "ms": 593,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -1930,7 +1936,7 @@
         {
           "id": "Q016",
           "status": 200,
-          "ms": 703,
+          "ms": 730,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -1938,7 +1944,7 @@
         {
           "id": "Q017",
           "status": 200,
-          "ms": 985,
+          "ms": 713,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -1946,7 +1952,7 @@
         {
           "id": "Q018",
           "status": 200,
-          "ms": 842,
+          "ms": 728,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -1954,7 +1960,7 @@
         {
           "id": "Q019",
           "status": 200,
-          "ms": 742,
+          "ms": 621,
           "pass": true,
           "parts_count": 2,
           "ev_count": 0
@@ -1962,7 +1968,7 @@
         {
           "id": "Q020",
           "status": 200,
-          "ms": 735,
+          "ms": 580,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -1970,7 +1976,7 @@
         {
           "id": "Q021",
           "status": 200,
-          "ms": 770,
+          "ms": 585,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -1978,31 +1984,31 @@
         {
           "id": "Q022",
           "status": 200,
-          "ms": 731,
+          "ms": 609,
           "pass": true,
-          "parts_count": 2,
+          "parts_count": 1,
           "ev_count": 0
         },
         {
           "id": "Q023",
           "status": 200,
-          "ms": 584,
-          "pass": false,
-          "parts_count": 0,
+          "ms": 600,
+          "pass": true,
+          "parts_count": 2,
           "ev_count": 0
         },
         {
           "id": "Q024",
           "status": 200,
-          "ms": 324,
-          "pass": false,
-          "parts_count": 0,
+          "ms": 555,
+          "pass": true,
+          "parts_count": 1,
           "ev_count": 0
         },
         {
           "id": "Q025",
           "status": 200,
-          "ms": 859,
+          "ms": 843,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2010,7 +2016,7 @@
         {
           "id": "Q026",
           "status": 200,
-          "ms": 727,
+          "ms": 601,
           "pass": true,
           "parts_count": 3,
           "ev_count": 0
@@ -2018,7 +2024,7 @@
         {
           "id": "Q027",
           "status": 200,
-          "ms": 724,
+          "ms": 602,
           "pass": true,
           "parts_count": 8,
           "ev_count": 0
@@ -2026,7 +2032,7 @@
         {
           "id": "Q028",
           "status": 200,
-          "ms": 891,
+          "ms": 763,
           "pass": true,
           "parts_count": 3,
           "ev_count": 0
@@ -2034,7 +2040,7 @@
         {
           "id": "Q029",
           "status": 200,
-          "ms": 704,
+          "ms": 584,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2042,7 +2048,7 @@
         {
           "id": "Q030",
           "status": 200,
-          "ms": 930,
+          "ms": 590,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2050,7 +2056,7 @@
         {
           "id": "Q031",
           "status": 200,
-          "ms": 713,
+          "ms": 736,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2058,7 +2064,7 @@
         {
           "id": "Q032",
           "status": 200,
-          "ms": 710,
+          "ms": 555,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2066,7 +2072,7 @@
         {
           "id": "Q033",
           "status": 200,
-          "ms": 725,
+          "ms": 587,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2074,7 +2080,7 @@
         {
           "id": "Q034",
           "status": 200,
-          "ms": 881,
+          "ms": 587,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2082,7 +2088,7 @@
         {
           "id": "Q035",
           "status": 200,
-          "ms": 736,
+          "ms": 574,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2090,7 +2096,7 @@
         {
           "id": "Q036",
           "status": 200,
-          "ms": 725,
+          "ms": 577,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2098,7 +2104,7 @@
         {
           "id": "Q037",
           "status": 200,
-          "ms": 709,
+          "ms": 573,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2106,7 +2112,7 @@
         {
           "id": "Q038",
           "status": 200,
-          "ms": 737,
+          "ms": 600,
           "pass": true,
           "parts_count": 2,
           "ev_count": 0
@@ -2114,7 +2120,7 @@
         {
           "id": "Q039",
           "status": 200,
-          "ms": 452,
+          "ms": 437,
           "pass": false,
           "parts_count": 0,
           "ev_count": 0
@@ -2122,7 +2128,7 @@
         {
           "id": "Q040",
           "status": 200,
-          "ms": 717,
+          "ms": 579,
           "pass": true,
           "parts_count": 2,
           "ev_count": 0
@@ -2130,7 +2136,7 @@
         {
           "id": "Q041",
           "status": 200,
-          "ms": 882,
+          "ms": 707,
           "pass": true,
           "parts_count": 8,
           "ev_count": 0
@@ -2138,7 +2144,7 @@
         {
           "id": "Q042",
           "status": 200,
-          "ms": 455,
+          "ms": 423,
           "pass": false,
           "parts_count": 0,
           "ev_count": 0
@@ -2146,7 +2152,7 @@
         {
           "id": "Q043",
           "status": 200,
-          "ms": 728,
+          "ms": 586,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2154,7 +2160,7 @@
         {
           "id": "Q044",
           "status": 200,
-          "ms": 707,
+          "ms": 581,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2162,23 +2168,23 @@
         {
           "id": "Q045",
           "status": 200,
-          "ms": 825,
-          "pass": false,
-          "parts_count": 0,
+          "ms": 575,
+          "pass": true,
+          "parts_count": 1,
           "ev_count": 0
         },
         {
           "id": "Q046",
           "status": 200,
-          "ms": 424,
-          "pass": false,
-          "parts_count": 0,
+          "ms": 572,
+          "pass": true,
+          "parts_count": 1,
           "ev_count": 0
         },
         {
           "id": "Q047",
           "status": 200,
-          "ms": 421,
+          "ms": 422,
           "pass": false,
           "parts_count": 0,
           "ev_count": 0
@@ -2186,15 +2192,15 @@
         {
           "id": "Q048",
           "status": 200,
-          "ms": 446,
-          "pass": false,
-          "parts_count": 0,
+          "ms": 586,
+          "pass": true,
+          "parts_count": 2,
           "ev_count": 0
         },
         {
           "id": "Q049",
           "status": 200,
-          "ms": 315,
+          "ms": 602,
           "pass": false,
           "parts_count": 0,
           "ev_count": 0
@@ -2202,15 +2208,15 @@
         {
           "id": "Q050",
           "status": 200,
-          "ms": 441,
-          "pass": false,
-          "parts_count": 0,
+          "ms": 576,
+          "pass": true,
+          "parts_count": 1,
           "ev_count": 0
         },
         {
           "id": "Q051",
           "status": 200,
-          "ms": 1004,
+          "ms": 760,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2218,15 +2224,15 @@
         {
           "id": "Q052",
           "status": 200,
-          "ms": 757,
+          "ms": 602,
           "pass": true,
-          "parts_count": 3,
+          "parts_count": 2,
           "ev_count": 0
         },
         {
           "id": "Q053",
           "status": 200,
-          "ms": 1238,
+          "ms": 634,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2234,7 +2240,7 @@
         {
           "id": "Q054",
           "status": 200,
-          "ms": 725,
+          "ms": 583,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2242,7 +2248,7 @@
         {
           "id": "Q055",
           "status": 200,
-          "ms": 722,
+          "ms": 590,
           "pass": true,
           "parts_count": 2,
           "ev_count": 0
@@ -2250,7 +2256,7 @@
         {
           "id": "Q056",
           "status": 200,
-          "ms": 884,
+          "ms": 606,
           "pass": true,
           "parts_count": 2,
           "ev_count": 0
@@ -2258,7 +2264,7 @@
         {
           "id": "Q057",
           "status": 200,
-          "ms": 1050,
+          "ms": 581,
           "pass": true,
           "parts_count": 2,
           "ev_count": 0
@@ -2266,23 +2272,23 @@
         {
           "id": "Q058",
           "status": 200,
-          "ms": 734,
+          "ms": 591,
           "pass": true,
-          "parts_count": 2,
+          "parts_count": 1,
           "ev_count": 0
         },
         {
           "id": "Q059",
           "status": 200,
-          "ms": 625,
-          "pass": false,
-          "parts_count": 0,
+          "ms": 635,
+          "pass": true,
+          "parts_count": 1,
           "ev_count": 0
         },
         {
           "id": "Q060",
           "status": 200,
-          "ms": 736,
+          "ms": 583,
           "pass": true,
           "parts_count": 2,
           "ev_count": 0
@@ -2290,7 +2296,7 @@
         {
           "id": "Q061",
           "status": 200,
-          "ms": 714,
+          "ms": 595,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2298,7 +2304,7 @@
         {
           "id": "Q062",
           "status": 200,
-          "ms": 865,
+          "ms": 602,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2306,7 +2312,7 @@
         {
           "id": "Q063",
           "status": 200,
-          "ms": 596,
+          "ms": 493,
           "pass": false,
           "parts_count": 0,
           "ev_count": 0
@@ -2314,7 +2320,7 @@
         {
           "id": "Q064",
           "status": 200,
-          "ms": 731,
+          "ms": 568,
           "pass": true,
           "parts_count": 2,
           "ev_count": 0
@@ -2322,7 +2328,7 @@
         {
           "id": "Q065",
           "status": 200,
-          "ms": 977,
+          "ms": 858,
           "pass": true,
           "parts_count": 2,
           "ev_count": 0
@@ -2330,7 +2336,7 @@
         {
           "id": "Q066",
           "status": 200,
-          "ms": 977,
+          "ms": 1044,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2338,7 +2344,7 @@
         {
           "id": "Q067",
           "status": 200,
-          "ms": 721,
+          "ms": 714,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2346,7 +2352,7 @@
         {
           "id": "Q068",
           "status": 200,
-          "ms": 699,
+          "ms": 568,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2354,7 +2360,7 @@
         {
           "id": "Q069",
           "status": 200,
-          "ms": 710,
+          "ms": 582,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2362,7 +2368,7 @@
         {
           "id": "Q070",
           "status": 200,
-          "ms": 713,
+          "ms": 586,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2370,7 +2376,7 @@
         {
           "id": "Q071",
           "status": 200,
-          "ms": 798,
+          "ms": 921,
           "pass": false,
           "parts_count": 0,
           "ev_count": 0
@@ -2378,7 +2384,7 @@
         {
           "id": "Q072",
           "status": 200,
-          "ms": 459,
+          "ms": 424,
           "pass": false,
           "parts_count": 0,
           "ev_count": 0
@@ -2386,7 +2392,7 @@
         {
           "id": "Q073",
           "status": 200,
-          "ms": 726,
+          "ms": 581,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2394,7 +2400,7 @@
         {
           "id": "Q074",
           "status": 200,
-          "ms": 710,
+          "ms": 589,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2402,7 +2408,7 @@
         {
           "id": "Q075",
           "status": 200,
-          "ms": 712,
+          "ms": 586,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2410,7 +2416,7 @@
         {
           "id": "Q076",
           "status": 200,
-          "ms": 855,
+          "ms": 573,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2418,7 +2424,7 @@
         {
           "id": "Q077",
           "status": 200,
-          "ms": 709,
+          "ms": 564,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2426,7 +2432,7 @@
         {
           "id": "Q078",
           "status": 200,
-          "ms": 840,
+          "ms": 705,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2434,7 +2440,7 @@
         {
           "id": "Q079",
           "status": 200,
-          "ms": 715,
+          "ms": 583,
           "pass": true,
           "parts_count": 2,
           "ev_count": 0
@@ -2442,7 +2448,7 @@
         {
           "id": "Q080",
           "status": 200,
-          "ms": 706,
+          "ms": 564,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2450,7 +2456,7 @@
         {
           "id": "Q081",
           "status": 200,
-          "ms": 707,
+          "ms": 571,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2458,7 +2464,7 @@
         {
           "id": "Q082",
           "status": 200,
-          "ms": 875,
+          "ms": 693,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2466,7 +2472,7 @@
         {
           "id": "Q083",
           "status": 200,
-          "ms": 718,
+          "ms": 742,
           "pass": true,
           "parts_count": 8,
           "ev_count": 0
@@ -2474,7 +2480,7 @@
         {
           "id": "Q084",
           "status": 200,
-          "ms": 693,
+          "ms": 570,
           "pass": true,
           "parts_count": 2,
           "ev_count": 0
@@ -2482,7 +2488,7 @@
         {
           "id": "Q085",
           "status": 200,
-          "ms": 342,
+          "ms": 616,
           "pass": true,
           "parts_count": 0,
           "ev_count": 0
@@ -2490,7 +2496,7 @@
         {
           "id": "Q086",
           "status": 200,
-          "ms": 322,
+          "ms": 334,
           "pass": true,
           "parts_count": 0,
           "ev_count": 0
@@ -2498,7 +2504,7 @@
         {
           "id": "Q087",
           "status": 200,
-          "ms": 306,
+          "ms": 304,
           "pass": true,
           "parts_count": 0,
           "ev_count": 0
@@ -2506,7 +2512,7 @@
         {
           "id": "Q088",
           "status": 200,
-          "ms": 984,
+          "ms": 889,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2514,7 +2520,7 @@
         {
           "id": "Q089",
           "status": 200,
-          "ms": 703,
+          "ms": 562,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2522,7 +2528,7 @@
         {
           "id": "Q090",
           "status": 200,
-          "ms": 436,
+          "ms": 432,
           "pass": true,
           "parts_count": 0,
           "ev_count": 2
@@ -2530,7 +2536,7 @@
         {
           "id": "Q091",
           "status": 200,
-          "ms": 437,
+          "ms": 447,
           "pass": true,
           "parts_count": 0,
           "ev_count": 1
@@ -2538,15 +2544,15 @@
         {
           "id": "Q092",
           "status": 200,
-          "ms": 711,
+          "ms": 575,
           "pass": true,
-          "parts_count": 1,
+          "parts_count": 2,
           "ev_count": 0
         },
         {
           "id": "Q093",
           "status": 200,
-          "ms": 317,
+          "ms": 330,
           "pass": true,
           "parts_count": 0,
           "ev_count": 0
@@ -2554,7 +2560,7 @@
         {
           "id": "Q094",
           "status": 200,
-          "ms": 320,
+          "ms": 305,
           "pass": true,
           "parts_count": 0,
           "ev_count": 0
@@ -2562,7 +2568,7 @@
         {
           "id": "Q095",
           "status": 200,
-          "ms": 311,
+          "ms": 317,
           "pass": true,
           "parts_count": 0,
           "ev_count": 0
@@ -2570,7 +2576,7 @@
         {
           "id": "Q096",
           "status": 200,
-          "ms": 315,
+          "ms": 280,
           "pass": true,
           "parts_count": 0,
           "ev_count": 0
@@ -2578,7 +2584,7 @@
         {
           "id": "Q097",
           "status": 200,
-          "ms": 307,
+          "ms": 302,
           "pass": true,
           "parts_count": 0,
           "ev_count": 0
@@ -2586,7 +2592,7 @@
         {
           "id": "Q098",
           "status": 200,
-          "ms": 305,
+          "ms": 326,
           "pass": true,
           "parts_count": 0,
           "ev_count": 0
@@ -2602,7 +2608,7 @@
         {
           "id": "Q100",
           "status": 200,
-          "ms": 432,
+          "ms": 440,
           "pass": true,
           "parts_count": 0,
           "ev_count": 0
@@ -2612,15 +2618,15 @@
     "gate3": {
       "suite": "GATE 3 (64Q Unseen Adversarial Suite A01–A64)",
       "total": 64,
-      "passed": 57,
-      "failed": 7,
-      "p50_ms": 712,
-      "p95_ms": 978,
+      "passed": 64,
+      "failed": 0,
+      "p50_ms": 588,
+      "p95_ms": 917,
       "checks": [
         {
           "id": "A01",
           "status": 200,
-          "ms": 863,
+          "ms": 880,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2628,7 +2634,7 @@
         {
           "id": "A02",
           "status": 200,
-          "ms": 711,
+          "ms": 593,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2636,7 +2642,7 @@
         {
           "id": "A03",
           "status": 200,
-          "ms": 702,
+          "ms": 571,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2644,7 +2650,7 @@
         {
           "id": "A04",
           "status": 200,
-          "ms": 712,
+          "ms": 584,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2652,7 +2658,7 @@
         {
           "id": "A05",
           "status": 200,
-          "ms": 713,
+          "ms": 596,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2660,7 +2666,7 @@
         {
           "id": "A06",
           "status": 200,
-          "ms": 712,
+          "ms": 581,
           "pass": true,
           "parts_count": 2,
           "ev_count": 0
@@ -2668,7 +2674,7 @@
         {
           "id": "A07",
           "status": 200,
-          "ms": 911,
+          "ms": 917,
           "pass": true,
           "parts_count": 0,
           "ev_count": 0
@@ -2676,7 +2682,7 @@
         {
           "id": "A08",
           "status": 200,
-          "ms": 717,
+          "ms": 586,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2684,7 +2690,7 @@
         {
           "id": "A09",
           "status": 200,
-          "ms": 976,
+          "ms": 855,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2692,15 +2698,15 @@
         {
           "id": "A10",
           "status": 200,
-          "ms": 455,
-          "pass": false,
-          "parts_count": 0,
+          "ms": 588,
+          "pass": true,
+          "parts_count": 1,
           "ev_count": 0
         },
         {
           "id": "A11",
           "status": 200,
-          "ms": 736,
+          "ms": 618,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2708,7 +2714,7 @@
         {
           "id": "A12",
           "status": 200,
-          "ms": 742,
+          "ms": 581,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2716,15 +2722,15 @@
         {
           "id": "A13",
           "status": 200,
-          "ms": 716,
+          "ms": 614,
           "pass": true,
-          "parts_count": 1,
+          "parts_count": 2,
           "ev_count": 0
         },
         {
           "id": "A14",
           "status": 200,
-          "ms": 763,
+          "ms": 608,
           "pass": true,
           "parts_count": 2,
           "ev_count": 0
@@ -2732,7 +2738,7 @@
         {
           "id": "A15",
           "status": 200,
-          "ms": 965,
+          "ms": 849,
           "pass": true,
           "parts_count": 3,
           "ev_count": 0
@@ -2740,7 +2746,7 @@
         {
           "id": "A16",
           "status": 200,
-          "ms": 714,
+          "ms": 607,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2748,7 +2754,7 @@
         {
           "id": "A17",
           "status": 200,
-          "ms": 861,
+          "ms": 887,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2756,7 +2762,7 @@
         {
           "id": "A18",
           "status": 200,
-          "ms": 881,
+          "ms": 587,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2764,7 +2770,7 @@
         {
           "id": "A19",
           "status": 200,
-          "ms": 732,
+          "ms": 581,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2772,7 +2778,7 @@
         {
           "id": "A20",
           "status": 200,
-          "ms": 711,
+          "ms": 558,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2780,47 +2786,47 @@
         {
           "id": "A21",
           "status": 200,
-          "ms": 782,
-          "pass": false,
-          "parts_count": 0,
+          "ms": 624,
+          "pass": true,
+          "parts_count": 1,
           "ev_count": 0
         },
         {
           "id": "A22",
           "status": 200,
-          "ms": 464,
-          "pass": false,
-          "parts_count": 0,
+          "ms": 635,
+          "pass": true,
+          "parts_count": 1,
           "ev_count": 0
         },
         {
           "id": "A23",
           "status": 200,
-          "ms": 590,
-          "pass": false,
-          "parts_count": 0,
+          "ms": 580,
+          "pass": true,
+          "parts_count": 2,
           "ev_count": 0
         },
         {
           "id": "A24",
           "status": 200,
-          "ms": 325,
-          "pass": false,
-          "parts_count": 0,
+          "ms": 597,
+          "pass": true,
+          "parts_count": 1,
           "ev_count": 0
         },
         {
           "id": "A25",
           "status": 200,
-          "ms": 439,
-          "pass": false,
-          "parts_count": 0,
+          "ms": 603,
+          "pass": true,
+          "parts_count": 1,
           "ev_count": 0
         },
         {
           "id": "A26",
           "status": 200,
-          "ms": 708,
+          "ms": 571,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2828,7 +2834,7 @@
         {
           "id": "A27",
           "status": 200,
-          "ms": 732,
+          "ms": 570,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2836,7 +2842,7 @@
         {
           "id": "A28",
           "status": 200,
-          "ms": 877,
+          "ms": 734,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2844,7 +2850,7 @@
         {
           "id": "A29",
           "status": 200,
-          "ms": 325,
+          "ms": 302,
           "pass": true,
           "parts_count": 0,
           "ev_count": 0
@@ -2852,7 +2858,7 @@
         {
           "id": "A30",
           "status": 200,
-          "ms": 302,
+          "ms": 293,
           "pass": true,
           "parts_count": 0,
           "ev_count": 0
@@ -2860,7 +2866,7 @@
         {
           "id": "A31",
           "status": 200,
-          "ms": 342,
+          "ms": 303,
           "pass": true,
           "parts_count": 0,
           "ev_count": 0
@@ -2868,7 +2874,7 @@
         {
           "id": "A32",
           "status": 200,
-          "ms": 346,
+          "ms": 295,
           "pass": true,
           "parts_count": 0,
           "ev_count": 0
@@ -2876,7 +2882,7 @@
         {
           "id": "A33",
           "status": 200,
-          "ms": 697,
+          "ms": 602,
           "pass": true,
           "parts_count": 2,
           "ev_count": 0
@@ -2884,7 +2890,7 @@
         {
           "id": "A34",
           "status": 200,
-          "ms": 704,
+          "ms": 607,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2892,7 +2898,7 @@
         {
           "id": "A35",
           "status": 200,
-          "ms": 1052,
+          "ms": 740,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2900,7 +2906,7 @@
         {
           "id": "A36",
           "status": 200,
-          "ms": 712,
+          "ms": 732,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2908,7 +2914,7 @@
         {
           "id": "A37",
           "status": 200,
-          "ms": 978,
+          "ms": 855,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2916,7 +2922,7 @@
         {
           "id": "A38",
           "status": 200,
-          "ms": 710,
+          "ms": 577,
           "pass": true,
           "parts_count": 2,
           "ev_count": 0
@@ -2924,7 +2930,7 @@
         {
           "id": "A39",
           "status": 200,
-          "ms": 705,
+          "ms": 588,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2932,7 +2938,7 @@
         {
           "id": "A40",
           "status": 200,
-          "ms": 716,
+          "ms": 573,
           "pass": true,
           "parts_count": 2,
           "ev_count": 0
@@ -2940,7 +2946,7 @@
         {
           "id": "A41",
           "status": 200,
-          "ms": 747,
+          "ms": 578,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2948,7 +2954,7 @@
         {
           "id": "A42",
           "status": 200,
-          "ms": 872,
+          "ms": 590,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2956,7 +2962,7 @@
         {
           "id": "A43",
           "status": 200,
-          "ms": 720,
+          "ms": 596,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2964,7 +2970,7 @@
         {
           "id": "A44",
           "status": 200,
-          "ms": 704,
+          "ms": 568,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2972,7 +2978,7 @@
         {
           "id": "A45",
           "status": 200,
-          "ms": 729,
+          "ms": 583,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2980,7 +2986,7 @@
         {
           "id": "A46",
           "status": 200,
-          "ms": 722,
+          "ms": 578,
           "pass": true,
           "parts_count": 2,
           "ev_count": 0
@@ -2988,7 +2994,7 @@
         {
           "id": "A47",
           "status": 200,
-          "ms": 705,
+          "ms": 618,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -2996,7 +3002,7 @@
         {
           "id": "A48",
           "status": 200,
-          "ms": 735,
+          "ms": 579,
           "pass": true,
           "parts_count": 1,
           "ev_count": 0
@@ -3004,23 +3010,23 @@
         {
           "id": "A49",
           "status": 200,
-          "ms": 725,
+          "ms": 572,
           "pass": true,
-          "parts_count": 1,
+          "parts_count": 2,
           "ev_count": 0
         },
         {
           "id": "A50",
           "status": 200,
-          "ms": 439,
-          "pass": false,
+          "ms": 452,
+          "pass": true,
           "parts_count": 0,
-          "ev_count": 0
+          "ev_count": 1
         },
         {
           "id": "A51",
           "status": 200,
-          "ms": 892,
+          "ms": 915,
           "pass": true,
           "parts_count": 0,
           "ev_count": 1
@@ -3036,7 +3042,7 @@
         {
           "id": "A53",
           "status": 200,
-          "ms": 305,
+          "ms": 299,
           "pass": true,
           "parts_count": 0,
           "ev_count": 0
@@ -3044,7 +3050,7 @@
         {
           "id": "A54",
           "status": 200,
-          "ms": 712,
+          "ms": 1181,
           "pass": true,
           "parts_count": 0,
           "ev_count": 0
@@ -3052,7 +3058,7 @@
         {
           "id": "A55",
           "status": 200,
-          "ms": 978,
+          "ms": 983,
           "pass": true,
           "parts_count": 3,
           "ev_count": 0
@@ -3060,7 +3066,7 @@
         {
           "id": "A56",
           "status": 200,
-          "ms": 587,
+          "ms": 711,
           "pass": true,
           "parts_count": 0,
           "ev_count": 1
@@ -3068,15 +3074,15 @@
         {
           "id": "A57",
           "status": 200,
-          "ms": 712,
+          "ms": 558,
           "pass": true,
-          "parts_count": 2,
+          "parts_count": 1,
           "ev_count": 0
         },
         {
           "id": "A58",
           "status": 200,
-          "ms": 851,
+          "ms": 711,
           "pass": true,
           "parts_count": 4,
           "ev_count": 0
@@ -3084,7 +3090,7 @@
         {
           "id": "A59",
           "status": 200,
-          "ms": 984,
+          "ms": 738,
           "pass": true,
           "parts_count": 2,
           "ev_count": 0
@@ -3092,7 +3098,7 @@
         {
           "id": "A60",
           "status": 200,
-          "ms": 1093,
+          "ms": 998,
           "pass": true,
           "parts_count": 5,
           "ev_count": 0
@@ -3100,7 +3106,7 @@
         {
           "id": "A61",
           "status": 200,
-          "ms": 292,
+          "ms": 298,
           "pass": true,
           "parts_count": 0,
           "ev_count": 0
@@ -3108,7 +3114,7 @@
         {
           "id": "A62",
           "status": 200,
-          "ms": 294,
+          "ms": 282,
           "pass": true,
           "parts_count": 0,
           "ev_count": 0
@@ -3116,7 +3122,7 @@
         {
           "id": "A63",
           "status": 200,
-          "ms": 276,
+          "ms": 302,
           "pass": true,
           "parts_count": 0,
           "ev_count": 0
@@ -3131,18 +3137,129 @@
         }
       ]
     },
-    "independently_reviewed_cases": 0,
+    "reviewed": {
+      "suite": "Reviewed reference cases",
+      "total": 13,
+      "passed": 13,
+      "failed": 0,
+      "p50_ms": 598,
+      "p95_ms": 746,
+      "checks": [
+        {
+          "id": "R001",
+          "status": 200,
+          "ms": 746,
+          "pass": true,
+          "parts_count": 1,
+          "ev_count": 0
+        },
+        {
+          "id": "R002",
+          "status": 200,
+          "ms": 560,
+          "pass": true,
+          "parts_count": 1,
+          "ev_count": 0
+        },
+        {
+          "id": "R003",
+          "status": 200,
+          "ms": 601,
+          "pass": true,
+          "parts_count": 1,
+          "ev_count": 0
+        },
+        {
+          "id": "R004",
+          "status": 200,
+          "ms": 581,
+          "pass": true,
+          "parts_count": 1,
+          "ev_count": 0
+        },
+        {
+          "id": "R005",
+          "status": 200,
+          "ms": 578,
+          "pass": true,
+          "parts_count": 1,
+          "ev_count": 0
+        },
+        {
+          "id": "R006",
+          "status": 200,
+          "ms": 606,
+          "pass": true,
+          "parts_count": 1,
+          "ev_count": 0
+        },
+        {
+          "id": "R007",
+          "status": 200,
+          "ms": 615,
+          "pass": true,
+          "parts_count": 1,
+          "ev_count": 0
+        },
+        {
+          "id": "R008",
+          "status": 200,
+          "ms": 589,
+          "pass": true,
+          "parts_count": 1,
+          "ev_count": 0
+        },
+        {
+          "id": "R009",
+          "status": 200,
+          "ms": 589,
+          "pass": true,
+          "parts_count": 1,
+          "ev_count": 0
+        },
+        {
+          "id": "R010",
+          "status": 200,
+          "ms": 604,
+          "pass": true,
+          "parts_count": 1,
+          "ev_count": 0
+        },
+        {
+          "id": "R011",
+          "status": 200,
+          "ms": 598,
+          "pass": true,
+          "parts_count": 1,
+          "ev_count": 0
+        },
+        {
+          "id": "R012",
+          "status": 200,
+          "ms": 585,
+          "pass": true,
+          "parts_count": 1,
+          "ev_count": 0
+        },
+        {
+          "id": "R013",
+          "status": 200,
+          "ms": 737,
+          "pass": true,
+          "parts_count": 1,
+          "ev_count": 0
+        }
+      ]
+    },
     "gate4": {
       "baseURL": "http://127.0.0.1:3000",
-      "at": "2026-12-31T13:39:22.148Z",
+      "at": "2026-12-31T15:39:47.753Z",
       "results": [
         {
           "width": 1440,
           "height": 900,
           "path": "/",
-          "issues": [
-            "Corolla front pad coverage"
-          ],
+          "issues": [],
           "status": 200,
           "destination": "/",
           "searchPosts": 1,
@@ -3152,9 +3269,7 @@
           "width": 390,
           "height": 844,
           "path": "/",
-          "issues": [
-            "Corolla front pad coverage"
-          ],
+          "issues": [],
           "status": 200,
           "destination": "/",
           "searchPosts": 1,
@@ -3353,8 +3468,109 @@
           "destination": "/privacy"
         }
       ],
-      "pass": false
+      "pass": true
     },
-    "release_approved": false
+    "independently_reviewed_cases": 13,
+    "release_approved": false,
+    "evidence_backlog": [
+      {
+        "family": "changan-gwm",
+        "groups": 25,
+        "safety_sensitive": 6,
+        "number_records": 55,
+        "egypt_applications": 49
+      },
+      {
+        "family": "chery-jetour",
+        "groups": 31,
+        "safety_sensitive": 11,
+        "number_records": 1005,
+        "egypt_applications": 570
+      },
+      {
+        "family": "chevrolet",
+        "groups": 35,
+        "safety_sensitive": 16,
+        "number_records": 52,
+        "egypt_applications": 48
+      },
+      {
+        "family": "fiat",
+        "groups": 83,
+        "safety_sensitive": 69,
+        "number_records": 102,
+        "egypt_applications": 111
+      },
+      {
+        "family": "geely",
+        "groups": 28,
+        "safety_sensitive": 9,
+        "number_records": 76,
+        "egypt_applications": 92
+      },
+      {
+        "family": "honda",
+        "groups": 81,
+        "safety_sensitive": 65,
+        "number_records": 107,
+        "egypt_applications": 112
+      },
+      {
+        "family": "hyundai-kia",
+        "groups": 377,
+        "safety_sensitive": 143,
+        "number_records": 2599,
+        "egypt_applications": 3444
+      },
+      {
+        "family": "mg-saic",
+        "groups": 25,
+        "safety_sensitive": 6,
+        "number_records": 103,
+        "egypt_applications": 63
+      },
+      {
+        "family": "mitsubishi-suzuki",
+        "groups": 76,
+        "safety_sensitive": 63,
+        "number_records": 95,
+        "egypt_applications": 149
+      },
+      {
+        "family": "nissan-renault",
+        "groups": 288,
+        "safety_sensitive": 66,
+        "number_records": 2360,
+        "egypt_applications": 2241
+      },
+      {
+        "family": "stellantis",
+        "groups": 125,
+        "safety_sensitive": 111,
+        "number_records": 138,
+        "egypt_applications": 229
+      },
+      {
+        "family": "toyota-lexus",
+        "groups": 444,
+        "safety_sensitive": 81,
+        "number_records": 3823,
+        "egypt_applications": 2603
+      },
+      {
+        "family": "vag",
+        "groups": 518,
+        "safety_sensitive": 122,
+        "number_records": 4405,
+        "egypt_applications": 7665
+      },
+      {
+        "family": "vgv",
+        "groups": 2318,
+        "safety_sensitive": 603,
+        "number_records": 2488,
+        "egypt_applications": 3177
+      }
+    ]
   }
 }

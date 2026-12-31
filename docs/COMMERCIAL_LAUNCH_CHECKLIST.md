@@ -4,7 +4,7 @@ Keep commercial traffic off while release checks fail. The first two tasks requi
 
 ## 1. Set up your test admin
 
-Open **Terminal → New Terminal** in VS Code, choose PowerShell and run this from the project.
+On Windows, double-click **CarzBot Admin Setup.cmd** in the project folder. You can also open **Terminal → New Terminal** in VS Code, choose PowerShell and run the following command from the project.
 
 ```powershell
 powershell.exe -NoProfile -File .\scripts\setup-admin.ps1
