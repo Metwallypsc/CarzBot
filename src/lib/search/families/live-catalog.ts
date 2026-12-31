@@ -272,7 +272,7 @@ export async function loadFamilyBySlug(slug: string): Promise<{
       v2`
         SELECT
           (SELECT count(*)::int FROM carzbot_v2.part_groups pg
-            WHERE pg.family_slug = ${cleanSlug} AND pg.active = TRUE
+            WHERE pg.family_slug = ${cleanSlug} AND pg.active = TRUE AND pg.verification_status = 'verified_primary' AND btrim(pg.source_proof) <> ''
               AND NOT EXISTS (
                 SELECT 1 FROM carzbot_v2.curated_overrides co
                 WHERE co.part_group_id = pg.id AND co.active = TRUE AND co.override_type = 'suppress'
@@ -280,7 +280,7 @@ export async function loadFamilyBySlug(slug: string): Promise<{
           ) AS total_parts,
           (SELECT count(*)::int FROM carzbot_v2.part_numbers pn
             JOIN carzbot_v2.part_groups pg ON pg.id = pn.part_group_id
-            WHERE pg.family_slug = ${cleanSlug} AND pg.active = TRUE AND pn.kind <> 'oem'
+            WHERE pg.family_slug = ${cleanSlug} AND pg.active = TRUE AND pg.verification_status = 'verified_primary' AND btrim(pg.source_proof) <> '' AND pn.kind <> 'oem'
               AND NOT EXISTS (
                 SELECT 1 FROM carzbot_v2.curated_overrides co
                 WHERE co.part_group_id = pg.id AND co.active = TRUE AND co.override_type = 'suppress'
@@ -291,7 +291,7 @@ export async function loadFamilyBySlug(slug: string): Promise<{
         SELECT pg.id, pg.system_slug, pg.category, pg.photo_category, pg.source_kind, pg.best_tier,
                pg.name_en, pg.name_ar, pg.position, pg.specs, pg.warnings, pg.safety_sensitive
         FROM carzbot_v2.part_groups pg
-        WHERE pg.family_slug = ${cleanSlug} AND pg.active = TRUE
+        WHERE pg.family_slug = ${cleanSlug} AND pg.active = TRUE AND pg.verification_status = 'verified_primary' AND btrim(pg.source_proof) <> ''
           AND NOT EXISTS (
             SELECT 1 FROM carzbot_v2.curated_overrides co
             WHERE co.part_group_id = pg.id AND co.active = TRUE AND co.override_type = 'suppress'
@@ -647,7 +647,7 @@ export async function listAllFamiliesLive(): Promise<FamilyDirectoryItem[]> {
           f.slug AS family_slug,
           (SELECT count(*)::int FROM carzbot_v2.egypt_vehicles ev WHERE ev.family_slug = f.slug AND ev.active = TRUE) AS models,
           (SELECT count(*)::int FROM carzbot_v2.part_groups pg
-            WHERE pg.family_slug = f.slug AND pg.active = TRUE
+            WHERE pg.family_slug = f.slug AND pg.active = TRUE AND pg.verification_status = 'verified_primary' AND btrim(pg.source_proof) <> ''
               AND NOT EXISTS (
                 SELECT 1 FROM carzbot_v2.curated_overrides co
                 WHERE co.part_group_id = pg.id AND co.active = TRUE AND co.override_type = 'suppress'
@@ -655,7 +655,7 @@ export async function listAllFamiliesLive(): Promise<FamilyDirectoryItem[]> {
           ) AS parts,
           (SELECT count(*)::int FROM carzbot_v2.part_numbers pn
             JOIN carzbot_v2.part_groups pg ON pg.id = pn.part_group_id
-            WHERE pg.family_slug = f.slug AND pg.active = TRUE AND pn.kind <> 'oem'
+            WHERE pg.family_slug = f.slug AND pg.active = TRUE AND pg.verification_status = 'verified_primary' AND btrim(pg.source_proof) <> '' AND pn.kind <> 'oem'
               AND NOT EXISTS (
                 SELECT 1 FROM carzbot_v2.curated_overrides co
                 WHERE co.part_group_id = pg.id AND co.active = TRUE AND co.override_type = 'suppress'

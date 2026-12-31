@@ -124,11 +124,13 @@ export function AgentsConsole() {
     nameAr: '',
     nameEn: '',
     oemNumber: '',
-    aftermarketBrand: 'MANN-FILTER',
+    aftermarketBrand: '',
     aftermarketMpn: '',
     vehicleBrand: '',
     vehicleModel: '',
-    yearsLabel: '2020–2026',
+    yearsLabel: '',
+    position: '',
+    engineCode: '',
     specs: '',
     sourceProof: '',
     safetySensitive: false,
@@ -437,12 +439,16 @@ export function AgentsConsole() {
             <input className="rounded-xl border px-3 py-2 text-xs" placeholder="الفئة (oil_filter / brake_pad / spark_plug)" value={partForm.category} onChange={e => setPartForm({ ...partForm, category: e.target.value })} />
             <input className="rounded-xl border px-3 py-2 text-xs" placeholder="اسم القطعة بالعربي" value={partForm.nameAr} onChange={e => setPartForm({ ...partForm, nameAr: e.target.value })} />
             <input className="rounded-xl border px-3 py-2 text-xs" placeholder="اسم القطعة بالإنجليزي" value={partForm.nameEn} onChange={e => setPartForm({ ...partForm, nameEn: e.target.value })} />
-            <input className="rounded-xl border px-3 py-2 text-xs" placeholder="رقم OEM الأصلي (اختياري)" value={partForm.oemNumber} onChange={e => setPartForm({ ...partForm, oemNumber: e.target.value })} />
+            <input className="rounded-xl border px-3 py-2 text-xs" placeholder="رقم OEM الأصلي" value={partForm.oemNumber} onChange={e => setPartForm({ ...partForm, oemNumber: e.target.value })} />
             <input className="rounded-xl border px-3 py-2 text-xs" placeholder="ماركة البديل (MANN-FILTER)" value={partForm.aftermarketBrand} onChange={e => setPartForm({ ...partForm, aftermarketBrand: e.target.value })} />
             <input className="rounded-xl border px-3 py-2 text-xs" placeholder="رقم البديل (W 811/80)" value={partForm.aftermarketMpn} onChange={e => setPartForm({ ...partForm, aftermarketMpn: e.target.value })} />
             <input className="rounded-xl border px-3 py-2 text-xs" placeholder="ماركة العربية (Hyundai)" value={partForm.vehicleBrand} onChange={e => setPartForm({ ...partForm, vehicleBrand: e.target.value })} />
             <input className="rounded-xl border px-3 py-2 text-xs" placeholder="موديل العربية (Elantra AD)" value={partForm.vehicleModel} onChange={e => setPartForm({ ...partForm, vehicleModel: e.target.value })} />
-            <input className="rounded-xl border px-3 py-2 text-xs md:col-span-3" placeholder="إثبات المصدر الموثق (إجباري — رابط الكتالوج أو المرجع المزدوج source_proof)" value={partForm.sourceProof} onChange={e => setPartForm({ ...partForm, sourceProof: e.target.value })} />
+            <input className="rounded-xl border px-3 py-2 text-xs" placeholder="نطاق السنوات YYYY-YYYY" value={partForm.yearsLabel} onChange={e => setPartForm({ ...partForm, yearsLabel: e.target.value })} />
+            <input className="rounded-xl border px-3 py-2 text-xs" placeholder="كود المحرك" value={partForm.engineCode} onChange={e => setPartForm({ ...partForm, engineCode: e.target.value })} />
+            <input className="rounded-xl border px-3 py-2 text-xs" placeholder="موضع التركيب بالإنجليزية" value={partForm.position} onChange={e => setPartForm({ ...partForm, position: e.target.value })} />
+            <input className="rounded-xl border px-3 py-2 text-xs" placeholder="الأبعاد والمواصفات" value={partForm.specs} onChange={e => setPartForm({ ...partForm, specs: e.target.value })} />
+            <input className="rounded-xl border px-3 py-2 text-xs md:col-span-3" placeholder="رابطان مباشران للقطعة من كتالوجين مستقلين، افصل بينهما بمسافة" value={partForm.sourceProof} onChange={e => setPartForm({ ...partForm, sourceProof: e.target.value })} />
             <div className="md:col-span-3 flex items-center gap-4">
               <label className="flex items-center gap-2 text-xs font-semibold">
                 <input type="checkbox" checked={partForm.safetySensitive} onChange={e => setPartForm({ ...partForm, safetySensitive: e.target.checked })} />

@@ -892,24 +892,6 @@ export const WS3_ASIAN_PARTS = [
     ],
   },
   {
-    id: 'ws3:hyundai-elantra-hd-control-arm',
-    family_slug: 'hyundai-kia', system_slug: 'suspension_steering', category: 'control_arm',
-    name_en: 'Front Lower Control Arm (Hyundai Elantra HD 2007–2024 — LH 54500-2H000 / RH 54501-2H000)',
-    name_ar: 'مقص عفشة أمامي سفلي (هيونداي إلنترا HD — شمال 54500-2H000 / يمين 54501-2H000)',
-    position: 'Front Left & Right',
-    specs: 'Hyundai OE 54500-2H000 (Left) / 54501-2H000 (Right) · Complete wishbone with bushings · Elantra HD & i30 FD',
-    warnings: 'قطعة أمان وعفشة: مخصص لإلنترا HD فقط (لا يركب على MD/AD) — اعمل ضبط زوايا بعد التركيب.',
-    safety_sensitive: true,
-    source_proof: 'Verified (2 sources): partsouq.com / hyundai-autopart.com — Hyundai 54500-2H000 (LH) & 54501-2H000 (RH) front lower control arms for Elantra HD',
-    numbers: [
-      { brand: 'Hyundai / Kia', mpn: '54500-2H000', kind: 'oem', rank: 100, url: 'https://partsouq.com/', notes: 'Front Left Lower Control Arm' },
-      { brand: 'Hyundai / Kia', mpn: '54501-2H000', kind: 'oem', rank: 100, url: 'https://partsouq.com/', notes: 'Front Right Lower Control Arm' },
-    ],
-    fitments: [
-      { brand_en: 'Hyundai', model_en: 'Elantra (HD)', years_label: '2007–2024', year_from: 2007, year_to: 2024, engine_spec: '1.6 Gamma', region: 'Japanese_Korean', role: 'native', score: 99 },
-    ],
-  },
-  {
     id: 'ws3:hyundai-elantra-hd-wheel-bearing-front',
     family_slug: 'hyundai-kia', system_slug: 'suspension_steering', category: 'wheel_bearing',
     name_en: 'Front Wheel Bearing (Hyundai Elantra HD / Kia Cerato TD / i30 — OE 51720-2H000)',
@@ -946,23 +928,6 @@ export const WS3_ASIAN_PARTS = [
     ],
   },
   {
-    id: 'ws3:hyundai-elantra-hd-radiator',
-    family_slug: 'hyundai-kia', system_slug: 'cooling_ac', category: 'radiator',
-    name_en: 'Engine Cooling Radiator (600×445×16 mm — Hyundai Elantra HD — OE 25310-2H000)',
-    name_ar: 'ردياتير مياه ألومنيوم (600×445 مم — هيونداي إلنترا HD — 25310-2H000)',
-    position: 'Front',
-    specs: 'Hyundai OE 25310-2H000 · Core ~600 × 445 × 16 mm · Aluminum core (verify AT oil cooler fittings for automatic trims)',
-    warnings: 'تأكد من طلب نسخة الأوتوماتيك (بمبرد زيت فتيس مدمج) أو المانيوال حسب نوع فتيس عربيتك.',
-    safety_sensitive: false,
-    source_proof: 'Verified (2 sources): autodoc.co.uk / autodoc.parts — Hyundai 25310-2H000 (~600x445x16mm) radiator for Elantra HD',
-    numbers: [
-      { brand: 'Hyundai / Kia', mpn: '25310-2H000', kind: 'oem', rank: 100, url: 'https://www.autodoc.co.uk/' },
-    ],
-    fitments: [
-      { brand_en: 'Hyundai', model_en: 'Elantra (HD)', years_label: '2007–2024', year_from: 2007, year_to: 2024, engine_spec: '1.6 Gamma', region: 'Japanese_Korean', role: 'native', score: 99 },
-    ],
-  },
-  {
     id: 'ws3:hyundai-elantra-md-radiator',
     family_slug: 'hyundai-kia', system_slug: 'cooling_ac', category: 'radiator',
     name_en: 'Engine Cooling Radiator (552×394×16 mm — Hyundai Elantra MD / Cerato YD — OE 25310-3X011)',
@@ -996,41 +961,6 @@ export const WS3_ASIAN_PARTS = [
     ],
     fitments: [
       { brand_en: 'Kia', model_en: 'Cerato (TD)', years_label: '2009–2013', year_from: 2009, year_to: 2013, engine_spec: '1.6 Gamma', region: 'Japanese_Korean', role: 'native', score: 99 },
-    ],
-  },
-  {
-    id: 'ws3:hyundai-tucson-tl-kyb-front',
-    family_slug: 'hyundai-kia', system_slug: 'suspension_steering', category: 'shock_absorber',
-    name_en: 'Front Shock Absorbers KYB Excel-G (Hyundai Tucson TL 2016–2020 — Right 3350108 / Left 3350109)',
-    name_ar: 'مساعدين أمامي كايابا ياباني (هيونداي توسان TL 2016–2020 — يمين 3350108 / شمال 3350109)',
-    position: 'Front Left & Right',
-    specs: 'KYB Excel-G Twin-Tube Gas Struts · Front Right 3350108 / Front Left 3350109 · Strictly Hyundai Tucson TL (2016–2020)',
-    warnings: 'قطعة أمان وعفشة: مخصص لتوسان الجيل الثالث TL (2016–2020) فقط — لا يركب على توسان الشكل الجديد NX4 (2021+) ولا على ix35 القديم. غيّر الزوج الأمامي معاً.',
-    safety_sensitive: true,
-    source_proof: 'Verified (2 sources): autodoc.co.uk / kyb-europe.com — KYB 3350108 (Front Right) & KYB 3350109 (Front Left) for Hyundai Tucson TL (2016-2020)',
-    numbers: [
-      { brand: 'KYB', mpn: '3350108', kind: 'aftermarket', rank: 98, url: 'https://www.autodoc.co.uk/', notes: 'Front Right Excel-G (Tucson TL)' },
-      { brand: 'KYB', mpn: '3350109', kind: 'aftermarket', rank: 98, url: 'https://www.autodoc.co.uk/', notes: 'Front Left Excel-G (Tucson TL)' },
-    ],
-    fitments: [
-      { brand_en: 'Hyundai', model_en: 'Tucson (TL)', years_label: '2016–2020', year_from: 2016, year_to: 2020, engine_spec: '1.6 GDi / 1.6 T-GDi', region: 'Japanese_Korean', role: 'native', score: 99 },
-    ],
-  },
-  {
-    id: 'ws3:hyundai-tucson-tl-kyb-rear',
-    family_slug: 'hyundai-kia', system_slug: 'suspension_steering', category: 'shock_absorber',
-    name_en: 'Rear Shock Absorber KYB Excel-G (Hyundai Tucson TL 2016–2020 — KYB 3440062)',
-    name_ar: 'مساعد خلفي كايابا ياباني (هيونداي توسان TL 2016–2020 — KYB 3440062)',
-    position: 'Rear',
-    specs: 'KYB Excel-G Twin-Tube Gas Damper · Rear Left/Right · Strictly Hyundai Tucson TL (2016–2020)',
-    warnings: 'قطعة أمان وعفشة: مخصص لتوسان TL (2016–2020) فقط — بدّل الزوج الخلفي معاً.',
-    safety_sensitive: true,
-    source_proof: 'Verified (2 sources): autodoc.co.uk / intercars24.ee — KYB 3440062 rear shock absorber for Hyundai Tucson TL (2016-2020)',
-    numbers: [
-      { brand: 'KYB', mpn: '3440062', kind: 'aftermarket', rank: 98, url: 'https://www.autodoc.co.uk/', notes: 'Rear Left/Right Excel-G (Tucson TL)' },
-    ],
-    fitments: [
-      { brand_en: 'Hyundai', model_en: 'Tucson (TL)', years_label: '2016–2020', year_from: 2016, year_to: 2020, engine_spec: '1.6 GDi / 1.6 T-GDi', region: 'Japanese_Korean', role: 'native', score: 99 },
     ],
   },
   {

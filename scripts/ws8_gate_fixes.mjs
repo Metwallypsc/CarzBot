@@ -72,47 +72,6 @@ const NEW_PARTS = [
     ],
   },
   {
-    id: 'ws8:kia-sportage-ql-kyb-front',
-    family_slug: 'hyundai-kia',
-    category: 'shock_absorber',
-    position: 'Front',
-    name_ar: 'مساعدين أمامي غاز KYB Excel-G (كيا سبورتاج QL / هيونداي توسان TL — يمين 3350108 / شمال 3350109)',
-    name_en: 'Front Shock Absorbers KYB Excel-G (Kia Sportage QL 2016–2021 / Hyundai Tucson TL — Right 3350108 / Left 3350109)',
-    specs: 'Front Axle · Twin-Tube Gas Pressure Struts · Right: KYB 3350108 · Left: KYB 3350109 (Side-Specific)',
-    warnings: 'قطعة أمان: مخصص لسبورتاج الجيل الرابع QL (2016–2021) وتوسان TL (2015–2020) — لا يركب على سبورتاج SL القديمة ولا الشكل الجديد NQ5 (2022+). يُغيّر دائماً كجوز (يمين + شمال).',
-    safety_sensitive: true,
-    confidence_tier: 'manufacturer_catalog',
-    source_proof: '2-source verified: KYB Official Catalog (kyb.com / kyb.co.th) + Trodo / Autodoc (trodo.com, autodoc.parts) — KYB Excel-G 3350108 (Front Right) & 3350109 (Front Left) for Kia Sportage IV (QL/QLE) 2016–2021 & Hyundai Tucson (TL) 2015–2020.',
-    numbers: [
-      { brand: 'KYB', mpn: '3350108', kind: 'aftermarket', rank: 98 },
-      { brand: 'KYB', mpn: '3350109', kind: 'aftermarket', rank: 98 },
-    ],
-    fitments: [
-      { brand_en: 'Kia', model_en: 'Sportage (QL)', years_label: '2016–2021', year_from: 2016, year_to: 2021, engine_spec: '1.6 GDI / 1.6 T-GDI (2WD)', fitment_role: 'native', region: 'Japanese_Korean', egypt_rank_score: 98 },
-      { brand_en: 'Hyundai', model_en: 'Tucson (TL)', years_label: '2015–2020', year_from: 2015, year_to: 2020, engine_spec: '1.6 GDI / 1.6 T-GDI (2WD)', fitment_role: 'donor', region: 'Japanese_Korean', egypt_rank_score: 94 },
-    ],
-  },
-  {
-    id: 'ws8:kia-sportage-ql-kyb-rear',
-    family_slug: 'hyundai-kia',
-    category: 'shock_absorber',
-    position: 'Rear',
-    name_ar: 'مساعدين خلفي غاز KYB Excel-G (كيا سبورتاج QL 2016–2021 / هيونداي توسان TL — KYB 3440062)',
-    name_en: 'Rear Shock Absorber KYB Excel-G (Kia Sportage QL 2016–2021 / Hyundai Tucson TL — KYB 3440062)',
-    specs: 'Rear Axle (Left & Right Symmetrical) · Twin-Tube Gas Pressure Telescopic Damper · KYB 3440062',
-    warnings: 'قطعة أمان: مخصص لسبورتاج QL (2016–2021) وتوسان TL (2015–2020) — لا يركب على NQ5 (2022+). يُغيّر دائماً كجوز (يمين + شمال).',
-    safety_sensitive: true,
-    confidence_tier: 'manufacturer_catalog',
-    source_proof: '2-source verified: KYB Official Catalog (kyb.com / kyb.co.th) + PiecesAuto24 / Trodo (piecesauto24.com, trodo.com) — KYB Excel-G 3440062 Rear Shock Absorber for Kia Sportage IV (QL/QLE) 2016–2021 & Hyundai Tucson (TL).',
-    numbers: [
-      { brand: 'KYB', mpn: '3440062', kind: 'aftermarket', rank: 98 },
-    ],
-    fitments: [
-      { brand_en: 'Kia', model_en: 'Sportage (QL)', years_label: '2016–2021', year_from: 2016, year_to: 2021, engine_spec: '1.6 GDI / 1.6 T-GDI (2WD)', fitment_role: 'native', region: 'Japanese_Korean', egypt_rank_score: 97 },
-      { brand_en: 'Hyundai', model_en: 'Tucson (TL)', years_label: '2015–2020', year_from: 2015, year_to: 2020, engine_spec: '1.6 GDI / 1.6 T-GDI (2WD)', fitment_role: 'donor', region: 'Japanese_Korean', egypt_rank_score: 94 },
-    ],
-  },
-  {
     id: 'ws8:fiat-tipo-etorq-water-pump',
     family_slug: 'fiat',
     category: 'water_pump',
@@ -209,6 +168,13 @@ const NEW_PARTS = [
 ];
 
 async function run() {
+  const expected = target === 'prod' ? 'ep-royal-mud-avtkxy4c' : 'ep-lingering-shadow-avl4gdw7';
+  if (new URL(connStr).hostname.split('.')[0].replace(/-pooler$/, '') !== expected) throw Error('Wrong database target');
+  for (const item of NEW_PARTS) {
+    const links = item.source_proof?.match(/https:\/\/[\w.-]+\/\S+/g) ?? [];
+    if (new Set(links.map(link => new URL(link).hostname.replace(/^www\./,''))).size < 2)
+      throw Error('Historical seed lacks independent catalog links');
+  }
   console.log(`\n=== Running WS-8 Gate 1–3 Surgical Fixes on [${target.toUpperCase()}] ===`);
 
   // 1. Delete 19 Land Cruiser D-4D diesel fitments (keeps petrol Land Cruiser / Prado intact!)

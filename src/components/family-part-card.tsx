@@ -18,7 +18,6 @@ import {
 import { useEnglish } from './language';
 import { PartVisual } from './part-visual';
 import { cdnImageUrl } from '@/lib/media-cdn';
-import { getEgyptReferencePriceBand } from '@/lib/search/egypt-price-bands';
 import { AlternativesTable, type AlternativeCarRow } from './alternatives-table';
 import { ResultFeedback, type Vote } from './result-feedback';
 import type { ConfidenceTier, DonorRegion, FamilyPart, FamilyReplacement, PhotoCredit } from '@/lib/search/families/types';
@@ -245,10 +244,6 @@ export function FamilyPartCard({
   const [showMechanic, setShowMechanic] = useState(defaultExpanded);
 
   const resolvedFamilyBrand = inferFamilyBrand(part.id, part.donors, familyBrand);
-  const priceBand = useMemo(
-    () => (part.offers?.length ? null : getEgyptReferencePriceBand(part.category)),
-    [part.offers, part.category],
-  );
   const sortedReps = useMemo(() => sortFriendlyReplacements(part.replacements), [part.replacements]);
   const uniqueEngineCodes = useMemo(() => {
     const seen = new Set<string>();
@@ -563,27 +558,6 @@ export function FamilyPartCard({
               );
             })}
           </div>
-        </div>
-      ) : priceBand ? (
-        <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200/80 bg-slate-50/75 px-3.5 py-2.5 text-xs">
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-            <span className="inline-flex items-center gap-1 font-extrabold text-slate-800">
-              <Store size={13} className="text-teal-700" aria-hidden />
-              {en ? 'Indicative Egypt market range:' : 'سعر استرشادي في السوق المصري:'}
-            </span>
-            <bdi dir="ltr" className="font-mono font-black text-teal-950">
-              {formatPriceEgp(priceBand.minEgp)}–{formatPriceEgp(priceBand.maxEgp)} {en ? 'EGP' : 'ج.م'}
-            </bdi>
-            <span className="text-[11px] text-slate-500">
-              ({en ? `${priceBand.unitEn} · ${priceBand.asOfEn}` : `${priceBand.unitAr} · ${priceBand.asOfAr}`})
-            </span>
-          </div>
-          <Link
-            href="/contribute"
-            className="text-[11px] font-extrabold text-teal-800 underline underline-offset-2 hover:text-teal-950"
-          >
-            {en ? 'Merchant? List your live price ↗' : 'تاجر قطع غيار؟ أضف سعرك ↗'}
-          </Link>
         </div>
       ) : null}
 

@@ -18,7 +18,7 @@ Run `npm run dev -- --hostname 127.0.0.1` and visit [localhost](http://localhost
 | AUTH_URL and AUTH_SECRET | Canonical origin without a path and a stable secret for cookies and private rate limits. Use the real HTTPS site on Vercel. |
 | AUTH_GOOGLE_ID, AUTH_GOOGLE_SECRET, GOOGLE_OAUTH_READY | Enable the last flag only after registering the exact origin plus `/api/auth/callback/google` in [Google OAuth](https://authjs.dev/getting-started/providers/google). Existing password accounts cannot be linked by matching an email alone. |
 | SMTP_HOST, SMTP_PORT | Local Mailpit only, e.g. 127.0.0.1 and 1025. Do not set SMTP_HOST on Vercel. |
-| RESEND_API_KEY and SIGNUP_FROM | For hosted registration and recovery use a verified [Resend](https://resend.com/docs/send-with-nextjs) sender. A valid configuration still requires a real delivery test. |
+| RESEND_API_KEY and EMAIL_FROM (legacy SIGNUP_FROM) | For hosted registration and recovery use a verified [Resend](https://resend.com/docs/send-with-nextjs) sender. A valid configuration still requires a real delivery test. |
 | NEON_BRANCH | Set to the actual isolated staging branch name for imports and tests. Verify the URL separately. |
 | VEHICLESDB_API_KEY | Secret for the offline importer only. No customer query uses it. |
 

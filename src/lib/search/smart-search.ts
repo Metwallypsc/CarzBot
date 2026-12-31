@@ -303,9 +303,9 @@ export async function smartSearch(
         const rawYearsInQuery = new Set((effectiveQuery.match(/\b(?:19|20)\d{2}\b/g) ?? []).map(Number));
         const groundedAiYear = ai.year && rawYearsInQuery.has(ai.year) ? ai.year : null;
         // Ground Bedrock brand/model against our verified vehicle directory
-        const aiVehParsed = ai.brand && ai.model ? parseSearch(`${ai.brand} ${ai.model}`, names, v2Aliases) : null;
-        const aiBrand = intent.brand ?? (aiVehParsed?.brand && !aiVehParsed.unresolvedVehicle ? aiVehParsed.brand : null);
-        const aiModel = intent.model ?? (aiVehParsed?.model && !aiVehParsed.unresolvedVehicle ? aiVehParsed.model : null);
+        // Vehicle identity comes only from the raw query and the local directory.
+        const aiBrand = intent.brand;
+        const aiModel = intent.model;
         const aiYear = intent.year ?? groundedAiYear;
         // NEVER attach a diagnostic symptom card on a straightforward part-name lookup (only when isSymptom === true)!
         const symptomHint = ai.isSymptom

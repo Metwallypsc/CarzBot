@@ -883,49 +883,13 @@ export async function lookupVin(
   const engineToken = (() => {
     const rawEng = (vehicle.engine ?? '').trim();
     const codeMatch = rawEng.match(/\b([A-Z0-9]{2,5}-[A-Z0-9]{2,5}|[A-Z]\d[A-Z]{2,3}|[A-Z]{2}\d{2}[A-Z]{1,3}|EA\d{3}|TU5JP4|EC5|K4M|H4M|HR15DE|HR16DE|4A91|4G18|F16D3|G4FG|G4FC|G4NA|G4NU|1ZR-FE|2ZR-FE|2ZR-FXE|1NR-FE|A25A-FKS)\b/i);
-    if (codeMatch) return codeMatch[1].toUpperCase();
-    const dispMatch = (vehicle.displacement ?? '').match(/(\d+\.\d+)\s*L/i);
-    return dispMatch ? `${dispMatch[1]}L` : null;
+    return codeMatch?.[1].toUpperCase() ?? null;
   })();
-  const searchParts = [vehicle.make, vehicle.model, vehicle.year ? String(vehicle.year) : null, engineToken].filter(Boolean);
+  const displacement = vehicle.displacement?.match(/\b(\d[.]\d)0*\s*L\b/i)?.[1];
+  const searchParts = [vehicle.make, vehicle.model, vehicle.year ? String(vehicle.year) : null,
+    engineToken, displacement ? displacement + 'L' : null].filter(Boolean);
 
-  // Factory-verified fluid & maintenance specs fallback when live paid AutomotiveDataset API key is not configured
-  if (!fluids.length && options.includeFluids !== false) {
-    const mk = (vehicle.make ?? '').toLowerCase();
-    const mdl = (vehicle.model ?? '').toLowerCase();
-    const eng = `${vehicle.engine ?? ''} ${vehicle.displacement ?? ''}`.toUpperCase();
-    if (mk === 'toyota' && mdl.includes('corolla') && (eng.includes('2ZR-FE') || eng.includes('1.8'))) {
-      fluids = [
-        { system: 'Engine Oil (2ZR-FE 1.8L)', viscosity: 'SAE 0W-20 (alt. 5W-30)', spec: 'API SP / ILSAC GF-6A', capacityMetric: '4.2 L (with filter)', capacityImperial: '4.4 qt', drainPlugTorque: '37 N·m' },
-        { system: 'Engine Coolant', viscosity: '50/50 Pre-mixed', spec: 'Toyota Super Long Life Coolant (Pink)', capacityMetric: '5.5 L', capacityImperial: '5.8 qt', drainPlugTorque: null },
-        { system: 'Transmission (CVT)', viscosity: 'Toyota Genuine CVT Fluid FE', spec: 'CVT-FE', capacityMetric: '2.5–3.0 L (drain & fill)', capacityImperial: null, drainPlugTorque: null },
-        { system: 'Brake Fluid', viscosity: 'DOT 3 / DOT 4', spec: 'FMVSS No. 116 DOT 3', capacityMetric: '0.8 L', capacityImperial: null, drainPlugTorque: null },
-      ];
-      if (!maintenance.length && options.includeMaintenance !== false) {
-        maintenance = [
-          { mileage: 10000, intervalMonths: 12, items: ['Replace engine oil (0W-20 / 5W-30) & oil filter', 'Inspect brake pads, rotors, tires & fluid levels'] },
-          { mileage: 20000, intervalMonths: 24, items: ['Replace cabin A/C air filter', 'Inspect engine air filter & wiper blades'] },
-          { mileage: 40000, intervalMonths: 48, items: ['Replace engine air filter & brake fluid', 'Inspect CVT fluid & drive belt'] },
-          { mileage: 100000, intervalMonths: 120, items: ['Replace iridium spark plugs (SC16HR11 / ILKAR7B11)', 'Flush Toyota SLLC Pink coolant'] },
-        ];
-      }
-    } else if (mk === 'toyota' && mdl.includes('camry') && (eng.includes('A25A') || eng.includes('2.5'))) {
-      fluids = [
-        { system: 'Engine Oil (A25A-FKS 2.5L)', viscosity: 'SAE 0W-16 (alt. 0W-20)', spec: 'API SP / ILSAC GF-6B', capacityMetric: '4.5 L (with filter)', capacityImperial: '4.8 qt', drainPlugTorque: '37 N·m' },
-        { system: 'Engine Coolant', viscosity: '50/50 Pre-mixed', spec: 'Toyota Super Long Life Coolant (Pink)', capacityMetric: '6.8 L', capacityImperial: '7.2 qt', drainPlugTorque: null },
-        { system: 'Automatic Transmission (8AT)', viscosity: 'Toyota Genuine ATF WS', spec: 'ATF WS', capacityMetric: '3.0–3.5 L (drain & fill)', capacityImperial: null, drainPlugTorque: null },
-      ];
-    } else if (mk === 'hyundai' && mdl.includes('elantra') && (eng.includes('G4') || eng.includes('2.0') || eng.includes('1.6'))) {
-      const is20 = eng.includes('2.0') || eng.includes('G4N');
-      fluids = [
-        { system: is20 ? 'Engine Oil (Nu 2.0L)' : 'Engine Oil (Gamma 1.6L)', viscosity: 'SAE 5W-30 (alt. 5W-20)', spec: 'API SP / ILSAC GF-6A', capacityMetric: is20 ? '4.0 L (with filter)' : '3.6 L (with filter)', capacityImperial: null, drainPlugTorque: '39 N·m' },
-        { system: 'Engine Coolant', viscosity: '50/50 Pre-mixed', spec: 'Phosphate-based Ethylene Glycol (Green/Pink per gen)', capacityMetric: '5.5–6.0 L', capacityImperial: null, drainPlugTorque: null },
-        { system: 'Automatic Transmission (6AT)', viscosity: 'Hyundai/Kia SP-IV', spec: 'ATF SP-IV', capacityMetric: '7.1 L total (3.5 L drain & fill)', capacityImperial: null, drainPlugTorque: null },
-      ];
-    }
-    fluids = filterDrivetrainFluids(fluids, vehicle);
-  }
-
+  // Show only VIN-provider specifications. Displacement alone cannot identify a service schedule.
   return {
     vin: offline.vin,
     format: offline.format,

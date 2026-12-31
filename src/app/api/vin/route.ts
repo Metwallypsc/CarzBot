@@ -116,7 +116,8 @@ export async function POST(request: Request) {
 
     const includeFluids = parsed.data.includeFluids ?? true;
     const includeMaintenance = parsed.data.includeMaintenance ?? true;
-    const vinCacheKey = `vin:v3:${cacheDigest([
+    const environment = process.env.VERCEL_ENV === 'production' ? 'prod' : 'preview';
+    const vinCacheKey = `vin:v4:${environment}:${cacheDigest([
       vin,
       lang,
       String(includeFluids),

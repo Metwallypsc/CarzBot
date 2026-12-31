@@ -29,7 +29,10 @@ def load_phase4(db_url: str, json_path: Path) -> dict[str, int]:
 
     for item in items:
         pid = item["id"]
-        assert item.get("source_proof", "").strip(), f"Missing source_proof on {pid}"
+        hosts = {urlparse(url).hostname.removeprefix("www.") for url in
+                 re.findall(r"https://[a-zA-Z0-9.-]+/\S+", item.get("source_proof", ""))}
+        if len(hosts) < 2:
+            raise ValueError(f"Two independent catalog links required for {pid}")
         pg_rows.append((
             pid,
             item["family_slug"],

@@ -132,7 +132,7 @@ SYMPTOM_SIGNAL_RE = re.compile(
     r"رج[ةه]|اهتزاز|تنتيش|تقطيع|بتقطع|بتسخن|حرار[ةه]|سخون[ةه]|غليان|"
     r"دخان|دخن[ةه]|تسريب|رشح|بتنقص|بتاكل\s+بنزين|استهلاك\s+بنزين|"
     r"بتحدف|بتسحب|سحب|بتبطل|مش\s+بتدور|مش\s+بتشحن|مش\s+بيبرد|ضعيف|"
-    r"دواسة|بتغوص|تقيل|تقل|بيفوت|لمب[ةه]|مشكلة|عطل|بايظ|خربان|معطل|"
+    r"بتغوص|تقيل|تقل|بيفوت|مشكلة|عطل|بايظ|خربان|معطل|"
     r"noise|squeak|grind|clunk|rattle|knock|vibrat|shak|overheat|smoke|leak|misfire|stall|slip|sinking|pulling|won'?t\s+start|problem|issue|symptom|"
     r"sot|ta2ta2a|khashkhasha|bteskhan|bta2ta3|bet7def|moshkela"
     r")",
@@ -147,9 +147,28 @@ def scrub_pii(text: str) -> str:
 
 
 def sanitize_llm_text(text: str, max_len: int) -> str:
-    s = OEM_CODE_LEAK_RE.sub("", str(text or "")).strip()
-    s = re.sub(r"\s+", " ", s)
+    if not isinstance(text, str):
+        return ""
+    s = " ".join(text.split())
+    # Generated prose never needs a number, URL, markup or contact information.
+    if (PROMPT_INJECTION_RE.search(s) or OEM_CODE_LEAK_RE.search(s)
+            or re.search(r"[\d@<>:/]|[a-z]+\.[a-z]{2,}", s, re.I)):
+        return ""
     return s[:max_len]
+
+
+def review_tip(parsed: Any) -> dict:
+    if not isinstance(parsed, dict) or parsed.get("part_category") not in ALLOWED_CATEGORIES:
+        raise HTTPException(status_code=422, detail="No supported category")
+    cat = parsed["part_category"]
+    # Keep user evidence in the separate moderation snippet, never generated fitment or OEM fields.
+    return {
+        "part_category": cat,
+        "summary_ar": sanitize_llm_text(parsed.get("summary_ar"), 200),
+        "safety_sensitive": parsed.get("safety_sensitive") is True or cat in SAFETY_CATEGORIES,
+        "needs_mechanic_check": True,
+        "confidence": 0.0,
+    }
 
 
 def _check_auth(x_carzbot_key: Optional[str]) -> None:
@@ -262,7 +281,7 @@ def understand_slang(payload: UnderstandPayload, x_carzbot_key: Optional[str] = 
     if PROMPT_INJECTION_RE.search(q):
         return {"cached": False, "result": {"is_automotive": False, "is_symptom": False, "causes": []}}
 
-    cache_key = "slang:v2:" + hashlib.sha256(q.lower().encode("utf-8")).hexdigest()[:32]
+    cache_key = "slang:v3:" + hashlib.sha256(q.lower().encode("utf-8")).hexdigest()[:32]
     cached = r.get(cache_key)
     if cached:
         return {"cached": True, "result": json.loads(cached)}
@@ -312,6 +331,8 @@ def understand_slang(payload: UnderstandPayload, x_carzbot_key: Optional[str] = 
     if not m:
         raise HTTPException(status_code=502, detail="Invalid model JSON")
     parsed = json.loads(m.group(0))
+    if not isinstance(parsed, dict) or not isinstance(parsed.get("causes"), list):
+        raise HTTPException(status_code=502, detail="Invalid model structure")
 
     # Strict post-LLM validation:
     # 1. Ground year strictly to explicit years present in the raw user query
@@ -319,7 +340,7 @@ def understand_slang(payload: UnderstandPayload, x_carzbot_key: Optional[str] = 
     grounded_year = raw_year if (isinstance(raw_year, int) and raw_year in explicit_years) else None
 
     # 2. Prevent fabricated symptom cards on plain part lookups
-    is_symptom = bool(parsed.get("is_symptom")) and query_has_symptom
+    is_symptom = (parsed.get("is_symptom") is True) and query_has_symptom
 
     # 3. Whitelist categories & scrub any hallucinated OEM codes/URLs from all string fields
     valid_causes = []
@@ -336,10 +357,10 @@ def understand_slang(payload: UnderstandPayload, x_carzbot_key: Optional[str] = 
             })
 
     sanitized = {
-        "is_automotive": bool(parsed.get("is_automotive")) and bool(valid_causes),
+        "is_automotive": (parsed.get("is_automotive") is True) and bool(valid_causes),
         "is_symptom": is_symptom,
-        "brand": sanitize_llm_text(parsed.get("brand") or "", 40) or None,
-        "model": sanitize_llm_text(parsed.get("model") or "", 60) or None,
+        "brand": None,
+        "model": None,
         "year": grounded_year,
         "symptomAr": sanitize_llm_text(parsed.get("symptomAr") or "", 100) if is_symptom else "",
         "symptomEn": sanitize_llm_text(parsed.get("symptomEn") or "", 100) if is_symptom else "",
@@ -389,20 +410,9 @@ def extract_community_tip(payload: ExtractTipPayload, x_carzbot_key: Optional[st
     if not isinstance(extracted, dict):
         extracted = {"summary_ar": safe_note[:160]}
 
-    # Strict post-LLM validation: category must be in ALLOWED_CATEGORIES; part_number must appear verbatim in submission
-    cat = str(extracted.get("part_category") or "")
-    if cat not in ALLOWED_CATEGORIES:
-        cat = ""
-        extracted["part_category"] = None
-    pn_val = str(extracted.get("part_number") or "").strip()
-    if pn_val and pn_val.lower() not in snippet.lower():
-        extracted["part_number"] = None
-    extracted["summary_ar"] = sanitize_llm_text(extracted.get("summary_ar") or safe_note[:160], 200)
-    extracted["target_vehicle"] = sanitize_llm_text(extracted.get("target_vehicle") or safe_vehicle, 80)
-
-    safety = bool(extracted.get("safety_sensitive")) or (cat in SAFETY_CATEGORIES)
-    conf = max(0.0, min(1.0, float(extracted.get("confidence", 0.75))))
-
+    extracted = review_tip(extracted)
+    safety = extracted["safety_sensitive"]
+    conf = extracted["confidence"]
     db_url = os.environ.get("DATABASE_URL", "")
     if not db_url:
         raise HTTPException(status_code=503, detail="Database not configured")
@@ -543,16 +553,10 @@ def telegram_community_webhook(
     if isinstance(extracted, dict) and extracted.get("is_part_replacement") is False:
         return {"ok": True, "skipped": True}
 
-    cat = str(extracted.get("part_category") or "")
-    if cat not in ALLOWED_CATEGORIES:
-        cat = ""
-        extracted["part_category"] = None
-    pn_val = str(extracted.get("part_number") or "").strip()
-    if pn_val and pn_val.lower() not in safe_text.lower():
-        extracted["part_number"] = None
-    safety = bool(extracted.get("safety_sensitive")) or (cat in SAFETY_CATEGORIES)
-    conf = max(0.0, min(1.0, float(extracted.get("confidence", 0.7))))
-    chat_title = str((msg.get("chat") or {}).get("title") or "telegram_community")[:80]
+    extracted = review_tip(extracted)
+    safety = extracted["safety_sensitive"]
+    conf = extracted["confidence"]
+    chat_title = "telegram_community"
 
     db_url = os.environ.get("DATABASE_URL", "")
     if db_url:

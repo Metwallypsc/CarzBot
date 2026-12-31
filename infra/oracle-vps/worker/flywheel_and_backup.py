@@ -221,8 +221,7 @@ def backup_neon_postgres_to_s3() -> dict[str, Any]:
             timeout=300,
         )
         if dump_proc.returncode != 0:
-            err_tail = re.sub(r"postgres(?:ql)?://\S+", "[REDACTED_DB_URL]", (dump_proc.stderr or "").strip())[-400:]
-            raise RuntimeError(f"pg_dump failed (exit={dump_proc.returncode}): {err_tail}")
+            raise RuntimeError(f"pg_dump failed (exit={dump_proc.returncode})")
 
         size_bytes = dump_path.stat().st_size
         if size_bytes < 100_000:
@@ -278,6 +277,14 @@ def backup_neon_postgres_to_s3() -> dict[str, Any]:
             Body=f"{sha256_hex}  carzbot_prod.dump\n".encode("utf-8"),
             ContentType="text/plain; charset=utf-8",
         )
+
+        uploaded = s3.get_object(Bucket=bucket, Key=s3_key)
+        digest = hashlib.sha256()
+        for chunk in uploaded["Body"].iter_chunks(1024 * 1024):
+            digest.update(chunk)
+        checksum = s3.get_object(Bucket=bucket, Key=sha_key)["Body"].read().decode().split()[0]
+        if digest.hexdigest() != sha256_hex or checksum != sha256_hex:
+            raise RuntimeError("S3 archive checksum verification failed")
 
         logger.info(
             "Verified Neon pg_dump backup -> s3://%s/%s (+ .sha256, %d bytes, %d pg_restore objects, sha256=%s...)",
@@ -365,18 +372,18 @@ def backup_oracle_configs_to_s3(
     return manifest
 
 
-def notify_backup_failure(flow_name: str, error_message: str) -> None:
+def notify_backup_failure(flow_name: str, error_message: str) -> bool:
     """
     Posts a concise failure alert to an optional webhook (`BACKUP_ALERT_WEBHOOK_URL`,
     compatible with Slack, Discord, Telegram relays, or BetterStack) without leaking secrets.
     """
     webhook_url = (os.environ.get("BACKUP_ALERT_WEBHOOK_URL") or "").strip()
-    if not webhook_url or not webhook_url.startswith(("https://", "http://")):
-        return
+    if not webhook_url.startswith("https://"):
+        return False
     try:
         from urllib import request as urllib_request
 
-        safe_err = re.sub(r"postgres(?:ql)?://\S+", "postgresql://[REDACTED]", str(error_message))[:600]
+        safe_err = "Check the private Prefect run for details."
         payload = json.dumps(
             {
                 "text": f"[CarzBot ALERT] Flow `{flow_name}` FAILED at {datetime.now(timezone.utc).isoformat()}: {safe_err}",
@@ -386,6 +393,13 @@ def notify_backup_failure(flow_name: str, error_message: str) -> None:
                 "error": safe_err,
             }
         ).encode("utf-8")
+        if webhook_url.startswith("https://api.telegram.org/"):
+            parsed = urlparse(webhook_url)
+            chat = parse_qs(parsed.query).get("chat_id", [""])[0]
+            if not chat.isdecimal() or not parsed.path.endswith("/sendMessage"):
+                return False
+            webhook_url = parsed._replace(query="").geturl()
+            payload = json.dumps({"chat_id": chat, "text": json.loads(payload)["text"]}).encode("utf-8")
         req = urllib_request.Request(
             webhook_url,
             data=payload,
@@ -393,19 +407,20 @@ def notify_backup_failure(flow_name: str, error_message: str) -> None:
             method="POST",
         )
         with urllib_request.urlopen(req, timeout=8) as resp:
-            resp.read(128)
+            return 200 <= resp.status < 300
     except Exception:
         # Alerting must never mask the primary backup failure exception
-        pass
+        return False
 
 
 @flow(name="carzbot-demand-flywheel-and-backup")
 def carzbot_demand_flywheel_and_backup(trigger_kind: str = "scheduled") -> dict[str, Any]:
     fid = str(getattr(flow_run, "id", "") or "")
-    run_id, t0 = start_agent_run("daily-flywheel-and-backup", "neon_search_telemetry", trigger_kind, fid)
+    run_id = None
     try:
-        demand = sync_demand_backlog()
         pg_backup = backup_neon_postgres_to_s3()
+        run_id, t0 = start_agent_run("daily-flywheel-and-backup", "neon_search_telemetry", trigger_kind, fid)
+        demand = sync_demand_backlog()
         digest = backup_oracle_configs_to_s3(demand, pg_backup)
         total_synced = demand["no_results_synced"] + demand["mismatches_synced"]
         finish_agent_run(
@@ -421,14 +436,16 @@ def carzbot_demand_flywheel_and_backup(trigger_kind: str = "scheduled") -> dict[
         print(json.dumps(digest, indent=2, ensure_ascii=False))
         return digest
     except Exception as exc:
+        notify_backup_failure("carzbot-demand-flywheel-and-backup", type(exc).__name__)
+        if run_id is None:
+            raise
         finish_agent_run(
             run_id,
             t0,
             status="failed",
-            error_message=str(exc),
+            error_message=type(exc).__name__,
             source_updates=[("neon_search_telemetry", "failed", 0)],
         )
-        notify_backup_failure("carzbot-demand-flywheel-and-backup", str(exc))
         raise
 
 
@@ -440,7 +457,8 @@ if __name__ == "__main__":
         if not url:
             print("BACKUP_ALERT_WEBHOOK_URL is not configured in /opt/carzbot-engine/.env")
             sys.exit(2)
-        notify_backup_failure("carzbot-backup-alert-selftest", "Synthetic self-test alert from CarzBot VPS")
+        if not notify_backup_failure("carzbot-backup-alert-selftest", "Synthetic self-test alert from CarzBot VPS"):
+            sys.exit("Alert endpoint failed")
         print("Sent test alert to configured BACKUP_ALERT_WEBHOOK_URL")
     else:
         carzbot_demand_flywheel_and_backup(trigger_kind="manual")

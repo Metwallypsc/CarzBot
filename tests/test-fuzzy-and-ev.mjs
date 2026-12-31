@@ -110,11 +110,12 @@ const attoCabin = searchEvGuide('فلتر تكييف BYD Atto 3', attoCabinInten
 assert.ok(attoCabin.some(m => m.id === 'byd-atto-dolphin-cabin'));
 assert.ok(attoCabin.find(m => m.id === 'byd-atto-dolphin-cabin').compatibleCars.some(c => c.model.includes('Dolphin')));
 
-// BYD Qin Plus DM-i PHEV surfaces DM-i oil filter (472ZQA-1017100 / W 712/93) & dedicated cabin filter + V2L
+// Withhold the unverified BYD oil-filter cross-reference.
 const qinIntent = parseSearch('BYD Qin Plus DM-i', sampleVehicles);
 const qinMatches = searchEvGuide('BYD Qin Plus DM-i', qinIntent);
 assert.ok(qinMatches.some(m => m.id === 'ev-vehicle:byd-qin-plus-dmi'));
-assert.ok(qinMatches.some(m => m.id === 'phev:byd-dmi-oil-filter'));
+assert.ok(!qinMatches.some(m => m.id === 'phev:byd-dmi-oil-filter'));
+assert.ok(!evCatalog.items.some(x => x.compatibleModels.includes('toyota-corolla-hybrid') && JSON.stringify(x).includes('1EA 698 151')));
 assert.ok(qinMatches.some(m => m.id === 'byd-qin-destroyer-cabin'));
 assert.ok(qinMatches.some(m => m.id === 'ev:v2l-discharge-adapter'));
 
@@ -137,7 +138,6 @@ assert.ok(corollaHyb.some(m => m.id === 'toyota-hv-battery-filter'));
 for (const [oem, expectedId] of [
   ['1EA 819 669', 'meb-cabin'],
   ['G92DH-02050', 'toyota-hv-battery-filter'],
-  ['472ZQA-1017100', 'phev:byd-dmi-oil-filter'],
   ['SA2E-8121211E', 'byd-song-seal-cabin'],
   ['UM022-CH270', 'ev:coolant-bsc2-egmp'],
   ['G 052 527 A2', 'ev:gear-oil-vw-meb-g052527'],
@@ -156,4 +156,4 @@ for (const petrolQuery of ['فلتر زيت VGV U70 Pro', 'فلتر زيت تو�
   const petrolIntent = parseSearch(petrolQuery, sampleVehicles);
   assert.deepEqual(searchEvGuide(petrolQuery, petrolIntent), [], `Petrol query "${petrolQuery}" must stay 100% isolated from EV matches`);
 }
-console.log('PASS Egypt EV, PHEV & Hybrid database (48 models, 38 verified items: batteries, adapters, V2L, filters, PHEV oil, coolants) & ICE isolation');
+console.log('PASS Egypt EV, PHEV & Hybrid database (48 models, 38 catalog items: batteries, adapters, V2L, filters, PHEV oil, coolants) & ICE isolation');

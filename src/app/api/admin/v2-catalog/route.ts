@@ -10,6 +10,18 @@ import { clearLiveFamilyCache } from '@/lib/search/families/live-catalog';
 
 export const dynamic = 'force-dynamic';
 
+function hasIndependentCatalogLinks(value: string) {
+  const hosts = new Set<string>();
+  for (const match of value.matchAll(/https:\/\/[^\s]+/gi)) {
+    try {
+      const url = new URL(match[0]);
+      if (url.username || url.password || url.pathname === '/' || !url.hostname.includes('.')) return false;
+      hosts.add(url.hostname.replace(/^www\./, ''));
+    } catch { return false; }
+  }
+  return hosts.size >= 2;
+}
+
 const postSchema = z.discriminatedUnion('action', [
   z.object({
     action: z.literal('override_part'),
@@ -58,14 +70,16 @@ const postSchema = z.discriminatedUnion('action', [
     category: z.string().trim().min(2).max(60),
     nameAr: z.string().trim().min(2).max(180),
     nameEn: z.string().trim().min(2).max(180),
-    oemNumber: z.string().trim().max(60).optional(),
-    aftermarketBrand: z.string().trim().max(60).optional(),
-    aftermarketMpn: z.string().trim().max(60).optional(),
+    oemNumber: z.string().trim().regex(/^[a-z0-9 .\/-]*\d[a-z0-9 .\/-]*$/i).max(60),
+    aftermarketBrand: z.string().trim().min(2).max(60),
+    aftermarketMpn: z.string().trim().regex(/^[a-z0-9 .\/-]*\d[a-z0-9 .\/-]*$/i).max(60),
     vehicleBrand: z.string().trim().min(2).max(60),
     vehicleModel: z.string().trim().min(1).max(80),
-    yearsLabel: z.string().trim().max(40).optional(),
-    specs: z.string().trim().max(300).optional(),
-    sourceProof: z.string().trim().min(5).max(500),
+    yearsLabel: z.string().trim().regex(/^(19|20)\d{2}[-–](19|20)\d{2}$/),
+    engineCode: z.string().trim().min(2).max(60),
+    position: z.string().trim().min(2).max(60),
+    specs: z.string().trim().min(3).max(300),
+    sourceProof: z.string().trim().max(1600).refine(hasIndependentCatalogLinks),
     safetySensitive: z.boolean().default(false),
   }),
   z.object({
@@ -258,8 +272,8 @@ export async function GET(request: Request) {
       },
       { headers: { 'Cache-Control': 'no-store' } },
     );
-  } catch (err) {
-    console.error('Admin v2-catalog GET failed', err instanceof Error ? err.message : 'unknown');
+  } catch {
+    console.error('Admin v2-catalog GET failed');
     return NextResponse.json({ error: 'تعذر تحميل بيانات CarzBot 2.0' }, { status: 503 });
   }
 }
@@ -402,51 +416,32 @@ export async function POST(request: Request) {
               ? 'suspension_steering'
               : 'engine';
 
-      await sql`
-        INSERT INTO carzbot_v2.part_groups
-          (id, family_slug, system_slug, category, photo_category, name_en, name_ar,
-           specs, safety_sensitive, best_tier, source_kind,
-           active, verification_status, source_proof, updated_at)
-        VALUES (
-          ${id}, ${d.familySlug}, ${sysSlug}, ${d.category}, ${d.category},
-          ${d.nameEn}, ${d.nameAr}, ${d.specs ?? ''}, ${d.safetySensitive},
-          'manufacturer_catalog', 'admin_manual',
-          TRUE, 'verified_primary', ${d.sourceProof}, now()
-        )
-      `;
-      if (d.oemNumber) {
-        const mn = d.oemNumber.toUpperCase().replace(/[^A-Z0-9]/g, '');
-        if (mn) {
-          await sql`
-            INSERT INTO carzbot_v2.part_numbers
-              (part_group_id, brand, mpn, mpn_norm, kind, confidence_tier, brand_rank, notes)
-            VALUES (${id}, ${d.vehicleBrand}, ${d.oemNumber}, ${mn}, 'oem', 'manufacturer_catalog', 96, ${'Added by ' + author})
-            ON CONFLICT DO NOTHING
-          `;
-        }
+      const [first, last] = d.yearsLabel.split(/[-–]/).map(Number);
+      const normalized = (n: string) => n.toUpperCase().replace(/[^A-Z0-9]/g, '');
+      const proof = [d.sourceProof, d.vehicleBrand, d.vehicleModel, d.yearsLabel, d.engineCode, d.position, d.specs].join(' · ');
+      if (last < first || /@|01[0125][0-9]{8}/.test([proof, d.nameAr, d.nameEn, d.aftermarketBrand].join(' ')) ||
+          (/^kyb/i.test(d.aftermarketBrand) && d.category === 'shock_absorber' && !/^\d{6}$/.test(normalized(d.aftermarketMpn))) ||
+          (/^denso/i.test(d.aftermarketBrand) && /^(DCRI|DCRP|DCRS|DG)/.test(normalized(d.aftermarketMpn)))) {
+        return NextResponse.json({ error: 'راجع بيانات القطعة ومصادرها' }, { status: 400 });
       }
-      if (d.aftermarketMpn) {
-        const mn = d.aftermarketMpn.toUpperCase().replace(/[^A-Z0-9]/g, '');
-        if (mn) {
-          await sql`
-            INSERT INTO carzbot_v2.part_numbers
-              (part_group_id, brand, mpn, mpn_norm, kind, confidence_tier, brand_rank, notes)
-            VALUES (${id}, ${d.aftermarketBrand || 'Aftermarket'}, ${d.aftermarketMpn}, ${mn}, 'aftermarket', 'manufacturer_catalog', 94, ${'Added by ' + author})
-            ON CONFLICT DO NOTHING
-          `;
-        }
-      }
-      await sql`
-        INSERT INTO carzbot_v2.vehicle_fitments
-          (part_group_id, brand_en, model_en, years_label, shared_number,
+      const sensitive = d.safetySensitive || /^(brake_|shock_|control_arm|tie_rod|wheel_bearing)/.test(d.category);
+      await sql.transaction([
+        sql`INSERT INTO carzbot_v2.part_groups
+          (id, family_slug, system_slug, category, photo_category, name_en, name_ar, position,
+           specs, safety_sensitive, best_tier, source_kind, active, verification_status, source_proof, updated_at)
+          VALUES (${id}, ${d.familySlug}, ${sysSlug}, ${d.category}, ${d.category},
+            ${d.nameEn}, ${d.nameAr}, ${d.position}, ${d.specs}, ${sensitive}, 'manufacturer_catalog',
+            'admin_manual', TRUE, 'verified_primary', ${proof}, now())`,
+        sql`INSERT INTO carzbot_v2.part_numbers
+          (part_group_id, brand, mpn, mpn_norm, kind, confidence_tier, brand_rank, notes)
+          VALUES (${id}, ${d.vehicleBrand}, ${d.oemNumber}, ${normalized(d.oemNumber)}, 'oem', 'manufacturer_catalog', 96, 'Manual review'),
+                 (${id}, ${d.aftermarketBrand}, ${d.aftermarketMpn}, ${normalized(d.aftermarketMpn)}, 'aftermarket', 'manufacturer_catalog', 94, 'Manual review')`,
+        sql`INSERT INTO carzbot_v2.vehicle_fitments
+          (part_group_id, brand_en, model_en, years_label, year_from, year_to, engine_spec, shared_number,
            confidence_tier, is_egypt_market, fitment_role, egypt_rank_score, notes)
-        VALUES (
-          ${id}, ${d.vehicleBrand}, ${d.vehicleModel}, ${d.yearsLabel ?? '2020–2026'},
-          ${d.aftermarketMpn || d.oemNumber || ''}, 'manufacturer_catalog', TRUE, 'native', 95,
-          ${'Manual Admin Entry by ' + author}
-        )
-        ON CONFLICT DO NOTHING
-      `;
+          VALUES (${id}, ${d.vehicleBrand}, ${d.vehicleModel}, ${d.yearsLabel}, ${first}, ${last}, ${d.engineCode},
+            ${d.aftermarketMpn}, 'manufacturer_catalog', TRUE, 'native', 95, 'Manual review')`,
+      ]);
       clearV2SearchCaches();
       clearLiveFamilyCache();
       return NextResponse.json({ ok: true, id });
@@ -496,8 +491,8 @@ export async function POST(request: Request) {
     }
 
     return NextResponse.json({ error: 'Unknown action' }, { status: 400 });
-  } catch (err) {
-    console.error('Admin v2-catalog POST failed', err instanceof Error ? err.message : 'unknown');
+  } catch {
+    console.error('Admin v2-catalog POST failed');
     return NextResponse.json({ error: 'تعذر حفظ التعديل' }, { status: 500 });
   }
 }

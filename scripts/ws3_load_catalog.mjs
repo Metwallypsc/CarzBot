@@ -26,7 +26,8 @@ for (const it of ALL_ITEMS) {
     throw new Error(`Duplicate or missing ID: ${it.id}`);
   }
   seenIds.add(it.id);
-  if (!it.source_proof || !it.source_proof.trim()) {
+  const sources = new Set((it.source_proof?.match(/https:\/\/[\w.-]+\/\S+/g) ?? []).map(link => new URL(link).hostname.replace(/^www\./,'')));
+  if (sources.size < 2) {
     throw new Error(`Missing source_proof on ${it.id}`);
   }
   if (!it.numbers?.length || !it.fitments?.length) {

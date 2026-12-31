@@ -63,11 +63,11 @@ export function getPartCategoryPhoto(category: string, hintText?: string): Photo
   if (category === 'oil_filter' || category === 'oil_filter_cartridge' || category === 'filter_element') {
     const hint = (hintText || '').toLowerCase();
     const isCartridge =
-      category === 'oil_filter_cartridge' ||
-      /\b(?:hu\s*\d|ox\s*\d|ch\s*\d{4}|cartridge|insert|element|ecofilter|paper\s*filter)\b/i.test(hint) ||
+      category === 'oil_filter_cartridge' || category === 'filter_element' ||
+      /\b(?:hu\s*\d+[a-z]*|ox\s*\d+[a-z]*|ch\s*\d{4,}[a-z]*|cartridge|insert|element|ecofilter|paper\s*filter)\b/i.test(hint) ||
       /(?:حشو|ورق|كارتريدج|كرتريدج)/.test(hint);
-    if (isCartridge && PART_PHOTOS.oil_filter_cartridge) {
-      return PART_PHOTOS.oil_filter_cartridge;
+    if (isCartridge) {
+      return PART_PHOTOS.oil_filter_cartridge ?? null;
     }
   }
   if (PART_PHOTOS[category]) return PART_PHOTOS[category];

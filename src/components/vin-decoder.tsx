@@ -292,10 +292,10 @@ export function VinDecoder({
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <p className="font-mono text-xs font-bold tracking-widest text-teal-800">
-                      <bdi dir="ltr">{result.vin}</bdi>
+                      <bdi dir="ltr" className="font-mono">{result.vin}</bdi>
                     </p>
                     <h2 className="mt-1 text-2xl font-black text-slate-950">
-                      <bdi dir="ltr">
+                      <bdi dir="ltr" className="font-mono">
                         {[result.vehicle.make, result.vehicle.model, result.vehicle.year].filter(Boolean).join(' ') ||
                           (en ? 'Vehicle identified by WMI' : 'تم التعرف على رقم الشاسيه')}
                       </bdi>
@@ -375,7 +375,7 @@ export function VinDecoder({
                         <div key={row.label} className="rounded-2xl border border-slate-100 bg-slate-50/70 p-3">
                           <dt className="text-[11px] font-bold text-slate-500">{row.label}</dt>
                           <dd className={`mt-0.5 text-sm font-extrabold text-slate-900 ${row.mono ? 'font-mono' : ''}`}>
-                            {row.ltr ? <bdi dir="ltr">{row.value}</bdi> : row.value}
+                            {row.ltr ? <bdi dir="ltr" className="font-mono">{row.value}</bdi> : row.value}
                           </dd>
                         </div>
                       ))}
@@ -391,9 +391,9 @@ export function VinDecoder({
                     >
                       <Search size={16} aria-hidden />
                       {en ? (
-                        <>Search replacement parts for <bdi dir="ltr">{result.carzbotSearchQuery}</bdi></>
+                        <>Search replacement parts for <bdi dir="ltr" className="font-mono">{result.carzbotSearchQuery}</bdi></>
                       ) : (
-                        <>ابحث عن قطع وبدائل <bdi dir="ltr">{result.carzbotSearchQuery}</bdi></>
+                        <>ابحث عن قطع وبدائل <bdi dir="ltr" className="font-mono">{result.carzbotSearchQuery}</bdi></>
                       )}
                     </Link>
                   )}
@@ -462,7 +462,7 @@ export function VinDecoder({
                                 <tr key={`${part.callout ?? ''}-${part.partNumber}`} className="border-b border-slate-100">
                                   <td className="py-2 font-semibold text-slate-900">{part.name}</td>
                                   <td className="py-2 font-mono text-xs font-bold text-slate-800">
-                                    <bdi dir="ltr">{part.partNumber}</bdi>
+                                    <bdi dir="ltr" className="font-mono">{part.partNumber}</bdi>
                                   </td>
                                   <td className="py-2 text-xs">
                                     <span
@@ -675,7 +675,7 @@ export function VinDecoder({
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div>
                         <p className="font-mono text-xs font-bold text-teal-800">
-                          <bdi dir="ltr">{oemResult.query}</bdi> · <bdi dir="ltr">{oemResult.responseTimeMs} ms</bdi>
+                          <bdi dir="ltr" className="font-mono">{oemResult.query}</bdi> · <bdi dir="ltr" className="font-mono">{oemResult.responseTimeMs} ms</bdi>
                         </p>
                         <h2 className="mt-1 text-2xl font-black text-slate-950">
                           {en ? oemResult.partNameEn ?? oemResult.query : oemResult.partNameAr ?? oemResult.query}
@@ -685,7 +685,7 @@ export function VinDecoder({
                         {oemResult.dimensionsMm && (
                           <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-800">
                             <Ruler size={13} aria-hidden />
-                            <bdi dir="ltr">{oemResult.dimensionsMm.join(' × ')} mm</bdi>
+                            <bdi dir="ltr" className="font-mono">{oemResult.dimensionsMm.join(' × ')} mm</bdi>
                           </span>
                         )}
                         {oemResult.inventoryFilter.active && (
@@ -738,10 +738,10 @@ export function VinDecoder({
                             >
                               <div>
                                 <p className="font-bold text-slate-500">
-                                  <bdi dir="ltr">{eq.brand}</bdi>
+                                  <bdi dir="ltr" className="font-mono">{eq.brand}</bdi>
                                 </p>
                                 <p className="font-mono text-sm font-black text-slate-950">
-                                  <bdi dir="ltr">{eq.mpn}</bdi>
+                                  <bdi dir="ltr" className="font-mono">{eq.mpn}</bdi>
                                 </p>
                               </div>
                               {eq.inRetailerStock && (

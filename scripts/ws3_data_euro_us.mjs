@@ -143,41 +143,6 @@ export const WS3_EURO_US_PARTS = [
     ],
   },
   {
-    id: 'ws3:fiat-tipo-kyb-front',
-    family_slug: 'fiat', system_slug: 'suspension_steering', category: 'shock_absorber',
-    name_en: 'Front Shock Absorbers KYB Excel-G (Fiat Tipo 356 — Right 3348111 / Left 3348112)',
-    name_ar: 'مساعدين أمامي كايابا ياباني (فيات تيبو — يمين 3348111 / شمال 3348112)',
-    position: 'Front Left & Right',
-    specs: 'KYB Excel-G Twin-Tube Gas Struts · Front Right 3348111 / Front Left 3348112 · Fiat Tipo 356',
-    warnings: 'قطعة أمان وعفشة: استبدل المساعدين الأماميين زوجاً مع البطاحات.',
-    safety_sensitive: true,
-    source_proof: 'Verified (2 sources): autodoc.parts / buycarparts.co.uk — KYB 3348111 (Front Right) & KYB 3348112 (Front Left) for Fiat Tipo 356',
-    numbers: [
-      { brand: 'KYB', mpn: '3348111', kind: 'aftermarket', rank: 98, url: 'https://www.autodoc.parts/', notes: 'Front Right Excel-G Tipo 356' },
-      { brand: 'KYB', mpn: '3348112', kind: 'aftermarket', rank: 98, url: 'https://www.autodoc.parts/', notes: 'Front Left Excel-G Tipo 356' },
-    ],
-    fitments: [
-      { brand_en: 'Fiat', model_en: 'Tipo (356)', years_label: '2016–2026', year_from: 2016, year_to: 2026, engine_spec: '1.4 / 1.6 E.torQ', region: 'European', role: 'native', score: 99 },
-    ],
-  },
-  {
-    id: 'ws3:fiat-tipo-kyb-rear',
-    family_slug: 'fiat', system_slug: 'suspension_steering', category: 'shock_absorber',
-    name_en: 'Rear Shock Absorber KYB Excel-G (Fiat Tipo 356 — KYB 3458002)',
-    name_ar: 'مساعد خلفي كايابا ياباني (فيات تيبو — KYB 3458002)',
-    position: 'Rear',
-    specs: 'KYB Excel-G Twin-Tube Gas Damper · Rear Left/Right · Fiat Tipo 356 Sedan & Hatchback',
-    warnings: 'قطعة أمان وعفشة: بدّل الزوج الخلفي معاً.',
-    safety_sensitive: true,
-    source_proof: 'Verified (2 sources): trodo.com / autodoc24.fr — KYB 3458002 rear shock absorber for Fiat Tipo 356',
-    numbers: [
-      { brand: 'KYB', mpn: '3458002', kind: 'aftermarket', rank: 98, url: 'https://trodo.com/', notes: 'Rear Left/Right Excel-G Tipo 356' },
-    ],
-    fitments: [
-      { brand_en: 'Fiat', model_en: 'Tipo (356)', years_label: '2016–2026', year_from: 2016, year_to: 2026, engine_spec: '1.4 / 1.6 E.torQ', region: 'European', role: 'native', score: 99 },
-    ],
-  },
-  {
     id: 'ws3:fiat-punto-pads-front',
     family_slug: 'fiat', system_slug: 'brakes', category: 'brake_pad',
     name_en: 'Front Brake Pads (122.8×53.3×17.8 mm Bosch — Fiat Grande Punto / Punto Evo 1.4 — Brembo P 23 085)',

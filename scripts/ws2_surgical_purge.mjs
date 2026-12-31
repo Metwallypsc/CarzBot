@@ -39,6 +39,9 @@ if (target === 'prod' && !host.startsWith('ep-royal-mud')) {
 const normMpn = (s) => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
 
 async function upsertVerifiedPart(tx, item) {
+  const links = item.source_proof?.match(/https:\/\/[\w.-]+\/\S+/g) ?? [];
+  if (new Set(links.map(link => new URL(link).hostname.replace(/^www\./,''))).size < 2)
+    throw Error('Historical seed lacks independent catalog links');
   await tx`
     INSERT INTO carzbot_v2.part_groups
       (id, family_slug, system_slug, category, photo_category, name_en, name_ar,

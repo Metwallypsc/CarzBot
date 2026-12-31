@@ -25,11 +25,11 @@ export function emailTransportConfigured(env=process.env){
   if(!authOrigin(env)||!env.AUTH_SECRET)return false;
   if(localMail(env))return true;
   if(env.SMTP_HOST)return false;
-  const from=env.SIGNUP_FROM?.trim()??'';
+  const from=(env.EMAIL_FROM || env.SIGNUP_FROM)?.trim()??'';
   if(!env.RESEND_API_KEY?.trim()||!from||/[\r\n]/.test(from))return false;
   // Block Resend's sandbox sender (onboarding@resend.dev) in production — it can only deliver
   // to the Resend account owner and silently breaks real-customer signup/password reset.
-  if(/@resend\.dev\b/i.test(from)&&env.ALLOW_RESEND_SANDBOX!=='true')return false;
+  if(/@resend\.dev\b/i.test(from))return false;
   return true;
 }
 

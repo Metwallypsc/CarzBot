@@ -705,23 +705,6 @@ def main() -> None:
 
         # --- PHEV & HYBRID PETROL ENGINE SERVICE FILTERS ---
         {
-            "id": "phev:byd-dmi-oil-filter",
-            "category": "oil_filter",
-            "system": "phev_engine",
-            "nameAr": "فلتر زيت محرك البنزين لسيارات BYD DM-i (سونج بلس · سيل U · تشين بلس · ديستروير 05)",
-            "nameEn": "BYD DM-i 1.5L Petrol Engine Oil Filter (472ZQA-1017100 / MANN W 712/93)",
-            "plainExplanationAr": "السيارات الهايبرد بشحن (BYD DM-i) فيها محرك بنزين 1.5L (BYD472QA) بيحتاج تغيير زيت 0W-20 API SP وفلتر زيت بانتظام! يتوافق مباشرة مع MANN W 712/93 و MAHLE OC 593/4.",
-            "plainExplanationEn": "BYD DM-i plug-in hybrids still run a 1.5L Xiaoyun petrol engine (BYD472QA) requiring 0W-20 API SP oil and periodic oil filter changes (472ZQA-1017100 / MANN W 712/93).",
-            "standard": "BYD OE 472ZQA-1017100 / 473QA-1017010 · MANN W 712/93 · MAHLE OC 593/4",
-            "powerRating": "Spin-on Oil Filter + 0W-20 API SP Engine Oil",
-            "safetyNoteAr": "تُحسب صيانة زيت المحرك في DM-i بعدد كيلومترات تشغيل البنزين (HEV km) أو مرة سنوياً أيهما أقرب.",
-            "safetyNoteEn": "Follow HEV engine-running mileage (or 12 months max) for DM-i oil changes, using 0W-20 API SP.",
-            "appliesToPortModes": [],
-            "compatibleModels": ["byd-song-plus", "byd-seal-u-dmi", "byd-qin-plus-dmi", "byd-destroyer-05-dmi"],
-            "brands": ["BYD OEM 472ZQA-1017100", "MANN-FILTER W 712/93", "MAHLE OC 593/4"],
-            "sourceUrl": "https://www.mann-filter.com/",
-        },
-        {
             "id": "phev:toyota-hybrid-oil-air-filters",
             "category": "oil_filter",
             "system": "phev_engine",
@@ -868,23 +851,6 @@ def main() -> None:
             "brands": ["Castrol BOT 383 (BYD BEV)", "BYD Genuine EHS Fluid (DM-i PHEV)"],
             "sourceUrl": "https://www.castrol.com/",
         },
-        {
-            "id": "ev:brakes-dot4lv-regen-care",
-            "category": "brake_pad",
-            "system": "ev_fluids_brakes",
-            "nameAr": "صيانة فرامل السيارات الكهربائية والهايبرد (تيل الفرامل + زيت DOT 4 LV كل سنتين)",
-            "nameEn": "EV & Hybrid Brake Care (Regen-Friendly Pads + DOT 4 LV Brake Fluid Every 2 Years)",
-            "plainExplanationAr": "بسبب الفرملة الاسترجاعية (Regen)، تيل الفرامل في السيارات الكهربائية بيعيش من 60 لـ 100 ألف كم! لكن زيت الفرامل (DOT 4 LV منخفض اللزوجة) لسه لازم يتغير كل سنتين لحماية منظومة ABS وبلوف الفرامل. ملحوظة: فولكس ID.4/ID.6 فراملها الخلفية طنابير مقفولة (Drum) والأمامية تيل 1EA 698 151.",
-            "plainExplanationEn": "Regenerative braking makes EV/Hybrid brake pads last 60,000–100,000+ km, but DOT 4 LV (Class 6) brake fluid STILL requires flushing every 2 years. Note: VW ID.4/ID.6 use front pads (1EA 698 151) + rear drum brakes.",
-            "standard": "ISO 4925 Class 6 (DOT 4 LV) · VW MEB Front Pads: 1EA 698 151",
-            "powerRating": "Every 2 Years Brake Fluid Flush · Low-Dust Ceramic Pads",
-            "safetyNoteAr": "لا تهمل تغيير زيت الفرامل لمجرد أن التيل لم يتآكل — الرطوبة في زيت الفرامل تتلف وحدة ABS/ESP وتقلل قوة الكبح الطارئ.",
-            "safetyNoteEn": "Do not skip 2-year DOT 4 LV brake fluid flushes just because pads look thick — moisture corrodes ABS/iBooster valves.",
-            "appliesToPortModes": [],
-            "compatibleModels": all_slugs,
-            "brands": ["ATE SL.6 DOT 4 LV", "Bosch ENV6 DOT 4 LV", "VW Genuine 1EA 698 151 (ID.4/ID.3 Front)"],
-            "sourceUrl": "https://www.ate-brakes.com/",
-        },
     ]
 
     for item in NEW_ITEMS:
@@ -894,6 +860,10 @@ def main() -> None:
         else:
             data["items"].append(item)
             existing_items_by_id[item["id"]] = item
+
+    # Retire legacy mixed-platform claims even when regenerating an older checkout.
+    withheld = {"phev:byd-dmi-oil-filter", "ev:brakes-dot4lv-regen-care", "ev:toyota-corolla-hybrid-pads-front"}
+    data["items"] = [item for item in data["items"] if item["id"] not in withheld]
 
     # Strict referential integrity audit
     valid_slugs = {m["slug"] for m in data["models"]}
@@ -910,7 +880,7 @@ def main() -> None:
     data["metadata"]["egyptModelsCount"] = len(data["models"])
     data["metadata"]["partsAndAdaptersCount"] = len(data["items"])
     data["metadata"]["source"] = (
-        "OpenEV Data v1.24.0 (CDLA-Permissive-2.0) + Verified BYD/VW/Tesla/Toyota/Hyundai-Kia/BMW/Mercedes/MG OEM EV & PHEV Catalogs"
+        "OpenEV Data v1.24.0 (CDLA-Permissive-2.0) + EV and PHEV catalog references pending independent review"
     )
 
     EV_JSON.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

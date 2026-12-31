@@ -145,38 +145,31 @@ def resolve_covered_demand_backlog() -> dict[str, int]:
             JOIN carzbot_v2.families f ON f.slug = v.family_slug
             JOIN carzbot_v2.vehicle_fitments vf
               ON lower(vf.brand_en) = lower(v.brand_en)
-             AND (
-               lower(vf.model_en) = lower(v.model_en)
-               OR lower(vf.model_en) LIKE '%%' || split_part(lower(v.model_en), ' ', 1) || '%%'
-             )
+             AND lower(vf.model_en) = lower(v.model_en)
+             AND vf.is_egypt_market
             JOIN carzbot_v2.part_groups pg ON pg.id = vf.part_group_id
             WHERE f.active = TRUE
               AND v.active = TRUE
               AND v.sold_in_egypt = TRUE
               AND pg.active = TRUE
               AND pg.verification_status = 'verified_primary'
-              AND COALESCE(pg.source_proof, '') <> ''
+              AND btrim(pg.source_proof) <> ''
+              AND pg.family_slug = f.slug
               AND pg.category = ANY(%s)
             GROUP BY lower(v.brand_en), lower(v.model_en)
             HAVING COUNT(DISTINCT pg.id) >= 5
-               AND COUNT(DISTINCT pg.category) >= 4
+               AND COUNT(DISTINCT pg.category) = 5
             """,
             (list(CORE_RESOLUTION_CATEGORIES),),
         ).fetchall()
 
         for did, q in open_items:
             q_clean = re.sub(r"^\[ContactCars Egypt\]\s*", "", q or "", flags=re.I).strip().lower()
-            parts = q_clean.split()
-            if len(parts) < 2:
-                continue
-            b_tok, m_tok = parts[0], parts[1]
-            if len(b_tok) < 2 or len(m_tok) < 2:
-                continue
             matched = next(
                 (
                     (vb, vm, pcnt, ccnt)
                     for vb, vm, pcnt, ccnt in covered_vehicles
-                    if b_tok == vb and m_tok in vm
+                    if " ".join(q_clean.split()) == f"{vb} {vm}"
                 ),
                 None,
             )
@@ -187,7 +180,7 @@ def resolve_covered_demand_backlog() -> dict[str, int]:
                     UPDATE carzbot_v2.demand_backlog
                     SET status = 'resolved',
                         notes = COALESCE(notes, '') || %s
-                    WHERE id = %s
+                    WHERE id = %s AND status = 'open'
                     """,
                     (
                         f" [Verified auto-resolved: {vb} {vm} has {pcnt} active verified_primary parts across {ccnt} core categories]",

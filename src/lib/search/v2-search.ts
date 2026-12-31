@@ -1,6 +1,6 @@
 import 'server-only';
 import { getV2Sql } from '@/lib/v2-db';
-import { canonicalBrand, norm, numberKey, type Intent, type VehicleName } from './intent';
+import { canonicalBrand, matchesDisplacement, norm, numberKey, type Intent, type VehicleName } from './intent';
 import type { ConfidenceTier, DonorRegion, FamilyDonor, FamilyPart, FamilyReplacement } from './families/types';
 
 const CACHE_TTL_MS = 5 * 60_000;
@@ -686,8 +686,8 @@ export async function searchNeonV2(
         FROM carzbot_v2.part_numbers pn
         JOIN carzbot_v2.part_groups pg ON pg.id = pn.part_group_id
         JOIN carzbot_v2.families f ON f.slug = pg.family_slug
-        WHERE pg.active = TRUE AND f.active = TRUE
-          AND (pn.mpn_norm = ${exact} OR pn.mpn_norm LIKE ${exact + '%'})
+        WHERE pg.active = TRUE AND pg.verification_status = 'verified_primary' AND btrim(pg.source_proof) <> '' AND f.active = TRUE
+          AND pn.mpn_norm = ${exact}
           AND (${allowedCats}::text[] IS NULL OR pg.category = ANY(${allowedCats}::text[]))
         ORDER BY pg.id, top_score DESC
         LIMIT ${maxResults + 6}
@@ -722,7 +722,7 @@ export async function searchNeonV2(
       FROM carzbot_v2.vehicle_fitments vf
       JOIN carzbot_v2.part_groups pg ON pg.id = vf.part_group_id
       JOIN carzbot_v2.families f ON f.slug = pg.family_slug
-      WHERE pg.active = TRUE AND f.active = TRUE AND vf.is_egypt_market = TRUE
+      WHERE pg.active = TRUE AND pg.verification_status = 'verified_primary' AND btrim(pg.source_proof) <> '' AND f.active = TRUE AND vf.is_egypt_market = TRUE
         AND lower(vf.brand_en) = ANY(${bPats}::text[])
         AND (${wantedCats}::text[] IS NULL OR pg.category = ANY(${wantedCats}::text[]))
         AND (
@@ -751,12 +751,11 @@ export async function searchNeonV2(
       if (overrides.get(row.id)?.suppressed) continue;
       if (!modelMatchesFitment(intent.model, row.model_en, intent.generation ?? null, row.year_from, row.year_to)) continue;
       if (!positionMatchesPart(row.name_en, row.position ?? '', intent.positions)) continue;
+      if (!matchesDisplacement(row.engine_spec ?? '', intent.engineHint)) continue;
       if (intent.engineCode) {
         const ek = numberKey(intent.engineCode);
-        if (row.engine_spec) {
-          const fk = numberKey(row.engine_spec);
-          if (fk.length >= 3 && !fk.includes(ek) && !ek.includes(fk)) continue;
-        }
+        const engineCodes = (row.engine_spec ?? '').toUpperCase().match(/[A-Z0-9]+(?:-[A-Z0-9]+)*/g) ?? [];
+        if (!engineCodes.some(code => numberKey(code) === ek)) continue;
         // Also guard against engine-specific part names (e.g. "1ZR-FE" / "1NR-FE") when another engine code (e.g. "2ZR-FE") was specified
         const namedCodes = (row.name_en || '').match(/\b(?:[0-9][A-Z]{2}-[A-Z]{2,3}|G4[A-Z]{2}|HR\d{2}[A-Z]{2}|4A9\d|4G1\d|EA\d{3}|TU5JP4|F16D3)\b/gi);
         if (namedCodes && namedCodes.length > 0 && !namedCodes.some(c => numberKey(c) === ek)) {
@@ -865,7 +864,7 @@ export async function filterActiveV2Ids(ids: string[]): Promise<Set<string>> {
       SELECT pg.id
       FROM carzbot_v2.part_groups pg
       JOIN carzbot_v2.families f ON f.slug = pg.family_slug
-      WHERE pg.id = ANY(${ids}::text[]) AND pg.active = TRUE AND f.active = TRUE
+      WHERE pg.id = ANY(${ids}::text[]) AND pg.active = TRUE AND pg.verification_status = 'verified_primary' AND btrim(pg.source_proof) <> '' AND f.active = TRUE
     `) as unknown as Array<{ id: string }>;
     return new Set(rows.map(r => r.id));
   } catch {

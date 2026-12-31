@@ -1,0 +1,25 @@
+# Run from the repository in PowerShell. Input is masked and never written to disk.
+$ErrorActionPreference = 'Stop'
+function Read-PrivateValue([string]$Prompt) {
+    $secure = Read-Host -Prompt $Prompt -AsSecureString
+    $ptr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secure)
+    try { [Runtime.InteropServices.Marshal]::PtrToStringBSTR($ptr) }
+    finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($ptr); $secure.Dispose() }
+}
+Push-Location (Split-Path $PSScriptRoot -Parent)
+try {
+    $env:ADMIN_EMAIL = Read-PrivateValue 'Admin email for STAGING (hidden)'
+    $password = Read-PrivateValue 'Choose a unique STAGING password (at least 12 characters)'
+    if ($password -cne (Read-PrivateValue 'Repeat the same password')) { throw 'Passwords differ.' }
+    if ($password.Length -lt 12 -or [Text.Encoding]::UTF8.GetByteCount($password) -gt 72) { throw 'Use 12 characters or more, up to 72 UTF-8 bytes.' }
+    $OutputEncoding = [Text.UTF8Encoding]::new($false)
+    $env:ADMIN_PASSWORD_HASH = $password | node -e "const value=require('fs').readFileSync(0,'utf8').replace(/\r?\n$/,'');process.stdout.write(require('bcryptjs').hashSync(value,12))"
+    if ($LASTEXITCODE -ne 0) { throw 'Password hashing failed.' }
+    $password = $null
+    node --env-file=.env.local scripts/bootstrap-admin.mjs --target=staging
+    if ($LASTEXITCODE -ne 0) { throw 'No account created.' }
+} finally {
+    $password = $null
+    Remove-Item Env:ADMIN_EMAIL,Env:ADMIN_PASSWORD_HASH -ErrorAction SilentlyContinue
+    Pop-Location
+}

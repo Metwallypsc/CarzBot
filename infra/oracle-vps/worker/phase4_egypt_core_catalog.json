@@ -65,27 +65,6 @@
     ]
   },
   {
-    "id": "p4:nissan-sunny-n17-cabin-filter",
-    "family_slug": "nissan-renault",
-    "system_slug": "filters",
-    "category": "cabin_filter",
-    "photo_category": "cabin_filter",
-    "name_en": "Cabin A/C Filter (210×224×20 mm — Nissan Sunny N17)",
-    "name_ar": "فلتر تكييف الصالون (210×224×20 مم — نيسان صني N17)",
-    "position": "Cabin",
-    "specs": "Length 210 mm · Width 224 mm · Height 20 mm · Behind glovebox · Nissan Sunny N17 (HR15DE)",
-    "warnings": "",
-    "safety_sensitive": false,
-    "source_proof": "Primary catalog verified (2 sources): MANN-FILTER CU 23 011 (mann-filter.com, 210x224x20mm) / autofiltro.com -> Nissan OE 27277-1HD0A (Sunny N17)",
-    "numbers": [
-      {"brand": "Nissan", "mpn": "27277-1HD0A", "kind": "oem", "rank": 100, "url": "https://www.mann-filter.com/"},
-      {"brand": "MANN-FILTER", "mpn": "CU 23 011", "kind": "aftermarket", "rank": 97, "url": "https://www.mann-filter.com/", "notes": "Particulate cabin filter 210x224x20mm"}
-    ],
-    "fitments": [
-      {"brand_en": "Nissan", "model_en": "Sunny (N17)", "years_label": "2012–2026", "year_from": 2012, "year_to": 2026, "engine_spec": "1.5 HR15DE", "region": "Japanese_Korean", "role": "native", "score": 98}
-    ]
-  },
-  {
     "id": "p4:nissan-sunny-n17-spark-plug",
     "family_slug": "nissan-renault",
     "system_slug": "ignition",
@@ -403,28 +382,6 @@
     "fitments": [
       {"brand_en": "Toyota", "model_en": "Corolla (E140 / E150)", "years_label": "2007–2013", "year_from": 2007, "year_to": 2013, "engine_spec": "1.6 1ZR-FE", "region": "Japanese_Korean", "role": "native", "score": 99},
       {"brand_en": "Toyota", "model_en": "Corolla (E170)", "years_label": "2013–2019", "year_from": 2013, "year_to": 2019, "engine_spec": "1.6 1ZR-FE", "region": "Japanese_Korean", "role": "native", "score": 99}
-    ]
-  },
-  {
-    "id": "p4:toyota-corolla-e210-pads-front-akebono",
-    "family_slug": "toyota-lexus",
-    "system_slug": "brakes",
-    "category": "brake_pad",
-    "photo_category": "brake_pad",
-    "name_en": "Front Brake Pads (Akebono 123×50×16 mm — Toyota Corolla E210 & Hybrid)",
-    "name_ar": "تيل فرامل أمامي (123×50×16 مم — تويوتا كورولا الشكل الجديد E210 وهايبرد من 2019)",
-    "position": "Front",
-    "specs": "Akebono system · WVA 24451 · Width 123 mm · Height 50 mm · Thickness 16 mm · Anti-squeal shims included",
-    "warnings": "قطعة أمان: مخصص لتويوتا كورولا E210 التقفيل التركي والأوروبي (نظام Akebono مقاس 123×50×16 مم) — طابق مقاس التيل القديم ورقم الشاسيه قبل الشراء.",
-    "safety_sensitive": true,
-    "source_proof": "Primary catalog verified (3 sources): Brembo P 83 106 (bremboparts.com, trodo.com, autodoc.co.uk — 123x50x16mm Akebono WVA 24451) / Toyota OE 04465-47070 / 04465-02440",
-    "numbers": [
-      {"brand": "Toyota", "mpn": "04465-47070", "kind": "oem", "rank": 100, "url": "https://www.bremboparts.com/"},
-      {"brand": "Toyota", "mpn": "04465-02440", "kind": "oem", "rank": 99, "url": "https://www.bremboparts.com/"},
-      {"brand": "Brembo", "mpn": "P 83 106", "kind": "aftermarket", "rank": 98, "url": "https://www.bremboparts.com/", "notes": "Prime Line Akebono 123x50x16mm WVA 24451"}
-    ],
-    "fitments": [
-      {"brand_en": "Toyota", "model_en": "Corolla (E210 & Hybrid)", "years_label": "2019–2026", "year_from": 2019, "year_to": 2026, "engine_spec": "1.6 1ZR-FAE / 1.8 Hybrid (Akebono 123mm)", "region": "Japanese_Korean", "role": "native", "score": 99}
     ]
   },
   {
@@ -1416,28 +1373,6 @@
       {"brand_en": "Honda", "model_en": "Civic", "years_label": "2006–2016", "year_from": 2006, "year_to": 2016, "engine_spec": "1.6 / 1.8 (FD / FB)", "region": "Japanese_Korean", "role": "native", "score": 98},
       {"brand_en": "Honda", "model_en": "Accord", "years_label": "2008–2017", "year_from": 2008, "year_to": 2017, "engine_spec": "2.0 / 2.4", "region": "Japanese_Korean", "role": "donor", "score": 96},
       {"brand_en": "Honda", "model_en": "CR-V", "years_label": "2007–2017", "year_from": 2007, "year_to": 2017, "engine_spec": "2.0 / 2.4", "region": "Japanese_Korean", "role": "donor", "score": 96}
-    ]
-  },
-  {
-    "id": "p4:honda-civic-pads-front",
-    "family_slug": "honda",
-    "system_slug": "brakes",
-    "category": "brake_pad",
-    "photo_category": "brake_pad",
-    "name_en": "Front Brake Pads (Nissin 149×59×17 mm — Honda Civic FD 8th Gen 1.6 & 1.8)",
-    "name_ar": "تيل فرامل أمامي (نظام Nissin · مقاس 149×59×17 مم — هوندا سيفيك 2006–2011 FD)",
-    "position": "Front",
-    "specs": "Nissin braking system · Width 149 mm · Height 59 mm · Thickness 17 mm · Acoustic wear indicator + anti-squeal shims",
-    "warnings": "قطعة أمان: مخصص لسيفيك FD الجيل الثامن (2006–2011) نظام Nissin مقاس 149×59 مم — لا يركب على أكورد أو نظام Akebono الأصغر (136 مم)؛ طابق القديم قبل التركيب.",
-    "safety_sensitive": true,
-    "source_proof": "Primary catalog verified (2 sources): Brembo P 28 034 (bremboparts.com, trodo.com — Nissin 149x59x17mm) / Honda OE 45022-SNA-A01 / 45022-SNA-A50",
-    "numbers": [
-      {"brand": "Honda", "mpn": "45022-SNA-A01", "kind": "oem", "rank": 100, "url": "https://www.bremboparts.com/"},
-      {"brand": "Honda", "mpn": "45022-SNA-A50", "kind": "oem", "rank": 99, "url": "https://www.bremboparts.com/"},
-      {"brand": "Brembo", "mpn": "P 28 034", "kind": "aftermarket", "rank": 98, "url": "https://www.bremboparts.com/", "notes": "Prime Line Nissin 149x59x17mm Civic FD"}
-    ],
-    "fitments": [
-      {"brand_en": "Honda", "model_en": "Civic", "years_label": "2006–2011", "year_from": 2006, "year_to": 2011, "engine_spec": "1.6 R16A / 1.8 R18A (FD · Nissin 149mm)", "region": "Japanese_Korean", "role": "native", "score": 99}
     ]
   },
   {

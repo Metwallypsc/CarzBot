@@ -1,69 +1,47 @@
-# CarzBot Egypt — Production Commercial Launch Checklist (Human-Only External Actions)
+# CarzBot owner setup
 
-All engineering, data verification, security hardening, and deployment workstreams (`WS-0`–`WS-8`) are automated and verified. The **6 external billing, DNS, domain, and commercial partner actions** below require account-owner approval/billing and cannot be faked or bypassed in code:
+Keep commercial traffic off while release checks fail. The first two tasks require no purchase. Never send passwords, tokens, private keys or personal addresses in chat.
 
----
+## 1. Set up your test admin
 
-## 1. Custom Domain + Resend SPF/DKIM/DMARC Verification (Enables Public Email Signup & Password Reset)
-1. Purchase your production domain (e.g., `carzbot.eg` or `carzbot.com`).
-2. Connect the domain to Vercel Project **`carzbot-vgv-demo`** (Vercel Dashboard -> Settings -> Domains).
-3. In **Resend** (`https://resend.com/domains`), click **Add Domain**, add your domain, and publish the generated DNS records at your registrar:
-   - `TXT` (DKIM): `resend._domainkey.<YOUR_DOMAIN>`
-   - `MX` + `TXT` (SPF): `send.<YOUR_DOMAIN>`
-   - `TXT` (DMARC): `_dmarc.<YOUR_DOMAIN>` -> `v=DMARC1; p=quarantine; rua=mailto:dmarc@<YOUR_DOMAIN>`
-4. Once Resend shows **Verified**, update Vercel Production Environment Variables (`carzbot-vgv-demo`):
-   - `AUTH_URL=https://<YOUR_DOMAIN>`
-   - `SIGNUP_FROM=CarzBot <noreply@<YOUR_DOMAIN>>`
-   - Remove `ALLOW_RESEND_SANDBOX` if present.
-5. Update Google Cloud Console OAuth Authorized Redirect URI to `https://<YOUR_DOMAIN>/api/auth/callback/google`.
-6. Redeploy and verify E2E with a non-Google email: `/register` -> verification email -> `/register/confirm` -> `/login` -> `/reset` -> `/reset/confirm`.
-
----
-
-## 2. Upgrade Vercel Hobby -> Vercel Pro (\$20/mo) & Retire Orphan Project
-1. **Commercial Compliance:** Vercel Hobby prohibits commercial usage. Upgrade team/project **`carzbot-vgv-demo`** to **Vercel Pro (\$20/month)** before opening public commercial traffic.
-2. **Retire Stale Orphan Deployment:** In Vercel Dashboard, delete (or 301-redirect to your production domain) the obsolete project serving **`https://carzbot.vercel.app`** so no user ever hits its legacy `"modelDirectory":"migration_required"` state.
-
----
-
-## 3. Bootstrap Live Production Admin Account
-Production `public.users` currently has `0` `role='admin'` users. Run the idempotent CLI bootstrap script (Staging first, then Production):
+Open **Terminal → New Terminal** in VS Code, choose PowerShell and run this from the project.
 
 ```powershell
-# Option A: Promote an existing Google/email owner account (recommended — zero password stored)
-$env:ADMIN_EMAIL = "your-owner-email@domain.com"
-node --env-file=.env.local scripts/bootstrap-admin.mjs --target=staging --promote-existing
-node --env-file=.env.local scripts/bootstrap-admin.mjs --target=prod --promote-existing
-
-# Option B: Create/update an email+password admin account
-$env:ADMIN_EMAIL = "admin@yourdomain.com"
-$env:ADMIN_PASSWORD = "<STRONG_16_CHAR_PASSWORD>"
-node --env-file=.env.local scripts/bootstrap-admin.mjs --target=staging
-node --env-file=.env.local scripts/bootstrap-admin.mjs --target=prod
+powershell.exe -NoProfile -File .\scripts\setup-admin.ps1
 ```
-Verify login live at `https://carzbot-demo.vercel.app/admin` (or your custom domain).
 
----
+Enter your own email and a new password twice in the hidden prompts. Save the password in your password manager. The helper hashes it locally and provisions **staging only**. Existing passwords remain unchanged. If the address already belongs to someone, verify ownership before any promotion.
 
-## 4. Wire Telegram Backup Failure Alerting
-1. Create a Telegram bot via `@BotFather` and obtain your bot token + private admin chat ID (or Slack/Discord webhook URL).
-2. Add `BACKUP_ALERT_WEBHOOK_URL` to `/opt/carzbot-engine/.env` on the VPS.
-3. Test firing an alert cleanly:
-   ```bash
-   ssh -i "C:\Users\abdal\.ssh\oracle-carzbot.key" ubuntu@207.211.186.51 \
-     "docker exec \$(docker ps --format '{{.Names}}' | grep -i worker | head -1) python3 /app/flywheel_and_backup.py --test-alert"
-   ```
+Run `npm run start` after a successful build and open [the local admin login](http://localhost:3000/admin/login). Check the agent dashboard and sign out. Report only whether it worked.
 
----
+For the release engineer, after staging approval supply a separate production credential through private environment variables `ADMIN_EMAIL` and `ADMIN_PASSWORD_HASH` (bcrypt cost 12–15). Run `node --env-file=.env.local scripts/bootstrap-admin.mjs --target=prod --confirm-prod`. A verified existing account can instead use `--promote-existing`. Confirm live login and sign out.
 
-## 5. Migrate Off Oracle 30-Day Trial Before Jan 15, 2027 (Trial Cliff: Jan 22, 2027)
-Provision a predictable permanent VPS (**Hetzner CX22/CX32 ~\$5–\$8/mo** or **DigitalOcean 4 GiB \$24/mo**) and run the prepared zero-downtime migration script & checklist:
-- Guide & script: [infra/permanent-vps-migration/README.md](../infra/permanent-vps-migration/README.md) & [migrate-to-permanent-vps.sh](../infra/permanent-vps-migration/migrate-to-permanent-vps.sh)
-- Update `ORACLE_BRIDGE_URL` / `TYPESENSE_URL` in Vercel Prod env vars once Caddy TLS is live on the new host.
+## 2. Get backup alerts on Telegram
 
----
+1. Open the verified [BotFather](https://t.me/BotFather), send `/newbot`, choose a name and a username ending in `bot`. Keep the token private. Use a dedicated alert bot. [Telegram tutorial](https://core.telegram.org/bots/tutorial)
+2. Open the bot and press **Start**. Wait for the [Prefect dashboard](https://ops.207-211-186-51.sslip.io) to show no running jobs. The helper briefly restarts the worker only after your confirmation.
+3. From the project in PowerShell, copy the helper and start a private session.
 
-## 6. Onboard Real Verified Egyptian Spare-Parts Suppliers (Commercial Layer)
-Currently search cards display transparently labeled **Indicative Egypt Market Price Ranges (EGP, Dec 2026)** with a merchant signup link. To activate live shop quotes with 1-tap WhatsApp ordering:
-1. Vet 3–5 trusted Cairo/Alexandria spare-parts merchants (El-Tawfikia, Gesr El-Suez, Nasr City, Maadi, Mohandessin, Alexandria).
-2. Add each verified merchant in `/admin/offers` (`public.suppliers` + `public.carzbot_supplier_offers` via bulk CSV upload matching OEM/MPN automatically via `resolveV2PartGroupId()`).
+```powershell
+$oracle = 'ubuntu@207.211.186.51'
+$identity = Join-Path $HOME '.ssh\oracle-carzbot.key'
+scp -o StrictHostKeyChecking=yes -i $identity .\scripts\setup-alert.py "${oracle}:setup-alert.py"
+ssh -t -o StrictHostKeyChecking=yes -i $identity $oracle 'python3 setup-alert.py'
+```
+
+4. Paste the token only at the hidden prompt. Send a private phrase of 16 or more characters to the bot and enter it in the terminal. Type YES only after receiving the first test. Confirm the second message from the worker arrives. Otherwise leave delivery marked unverified.
+
+## 3. Authorize billing and configure the domain
+
+1. Choose and buy a domain you control. In [Vercel](https://vercel.com/dashboard), select the team owning **carzbot-vgv-demo**. Under **Settings → Billing** review [Pro](https://vercel.com/docs/plans/pro), authorize the upgrade and set a spend alert. Save the invoice for the cost report.
+2. Open project **Settings → Domains → Add Existing**. Enter the domain and copy the exact record type, host and value displayed into the registrar's DNS editor. Wait for valid HTTPS. [Vercel instructions](https://vercel.com/docs/domains/working-with-domains/add-a-domain)
+3. Add the sending domain in [Resend](https://resend.com/domains). Copy the generated DKIM record and sending subdomain MX and SPF TXT records exactly. Keep existing mailbox MX records. Avoid duplicate SPF records. If DMARC is absent, add TXT host `_dmarc` with value `v=DMARC1; p=none`. Keep existing stronger policies. Click **Verify** and wait for sending verification. [Resend guide](https://resend.com/docs/dashboard/domains/introduction)
+4. In **Settings → Environment Variables → Production**, set `AUTH_URL` and `NEXT_PUBLIC_SITE_URL` to the full HTTPS origin. Set `EMAIL_FROM` to `CarzBot <noreply@YOUR_VERIFIED_DOMAIN>`. Set `SIGNUP_FROM` identically while the old build is in service. Supply `RESEND_API_KEY` privately. Remove a conflicting production `SMTP_HOST`. Add the new origin followed by `/api/auth/callback/google` to the Google OAuth redirect list.
+5. After staging passes, redeploy. Use an external non-Google mailbox you own to register, verify, sign in, sign out and reset the password. Verify the old password fails and the new one succeeds.
+6. Confirm ownership of the project serving `carzbot.vercel.app`. Preserve rollback and permanently redirect it to the approved origin, retaining paths and queries. Verify the redirect before retiring the project.
+
+## 4. Arrange hosting and shop partners
+
+Provision a permanent Ubuntu VPS before **15 January 2027**. Add only your SSH public key. Follow the [migration runbook](../infra/permanent-vps-migration/README.md).
+
+Invite 3–5 Cairo or Alexandria shops yourself. Obtain consent for the public business contact, manufacturer, MPN, condition, price in EGP, stock, quotation date, expiry and return terms. Verify each quote against a dated supplier record. Test the offers interface and WhatsApp destination on staging without sending an order. Publish only after approval.

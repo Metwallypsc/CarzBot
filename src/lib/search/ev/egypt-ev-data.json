@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "source": "OpenEV Data v1.24.0 (CDLA-Permissive-2.0) + Verified BYD/VW/Tesla/Toyota/Hyundai-Kia/BMW/Mercedes/MG OEM EV & PHEV Catalogs",
+    "source": "OpenEV Data v1.24.0 (CDLA-Permissive-2.0) + EV and PHEV catalog references pending independent review",
     "sourceUrl": "https://github.com/open-ev-data/open-ev-data-dataset",
     "license": "CDLA-Permissive-2.0",
     "totalOpenEvRecords": 1189,
@@ -2117,34 +2117,6 @@
       "sourceUrl": "https://www.mann-filter.com/"
     },
     {
-      "id": "phev:byd-dmi-oil-filter",
-      "category": "oil_filter",
-      "system": "phev_engine",
-      "nameAr": "فلتر زيت محرك البنزين لسيارات BYD DM-i (سونج بلس · سيل U · تشين بلس · ديستروير 05)",
-      "nameEn": "BYD DM-i 1.5L Xiaoyun Engine Oil Filter (BYD472QA/QC · 472ZQA-1017100 / 473QA-1017010)",
-      "plainExplanationAr": "السيارات الهايبرد بشحن (BYD DM-i) فيها محرك بنزين 1.5L (BYD472QA / BYD472QC) بيحتاج تغيير زيت 0W-20 API SP وفلتر زيت قلوظ M20×1.5 مقاس ~68×86 مم مع صمام منع ارتجاع (472ZQA-1017100 / 473QA-1017010 — بدائل Hengst H97W05 أو Febi 32100 أو Bosch 0 451 103 372).",
-      "plainExplanationEn": "BYD DM-i plug-in hybrids run the 1.5L Xiaoyun engine (BYD472QA/QC) requiring 0W-20 API SP oil and an M20×1.5 spin-on oil filter (~68×86 mm, 54 mm gasket ID, anti-drainback valve): BYD OE 472ZQA-1017100 / 473QA-1017010 (cross: Hengst H97W05, Febi 32100, Bosch 0 451 103 372).",
-      "standard": "BYD OE 472ZQA-1017100 / 473QA-1017010 · M20×1.5 · 68×86 mm · Hengst H97W05",
-      "powerRating": "Spin-on M20×1.5 + Anti-Drainback Valve + 0W-20 API SP Oil",
-      "safetyNoteAr": "تُحسب صيانة زيت المحرك في DM-i بعدد كيلومترات تشغيل البنزين (HEV km) أو مرة سنوياً أيهما أقرب. طابق الرقم المطبوع على الفلتر الأصلي (472ZQA-1017100 أو 473QA-1017010) ولا تستخدم فلتر BYD476ZQA التيربو القديم (W 712/93).",
-      "safetyNoteEn": "Follow HEV engine mileage (or 12 months max) with 0W-20 API SP. Match the printed OEM code (472ZQA-1017100 / 473QA-1017010) and do NOT confuse with older BYD476ZQA filters.",
-      "appliesToPortModes": [],
-      "compatibleModels": [
-        "byd-song-plus",
-        "byd-seal-u-dmi",
-        "byd-qin-plus-dmi",
-        "byd-destroyer-05-dmi"
-      ],
-      "brands": [
-        "BYD OEM 472ZQA-1017100",
-        "BYD OEM 473QA-1017010",
-        "Hengst H97W05",
-        "Febi Bilstein 32100",
-        "Bosch 0 451 103 372"
-      ],
-      "sourceUrl": "https://www.hengst.com/"
-    },
-    {
       "id": "phev:toyota-hybrid-oil-air-filters",
       "category": "oil_filter",
       "system": "phev_engine",
@@ -2438,29 +2410,6 @@
       ],
       "brands": [
         "VW Genuine 1EA 698 151"
-      ],
-      "sourceUrl": "https://www.bremboparts.com/"
-    },
-    {
-      "id": "ev:toyota-corolla-hybrid-pads-front",
-      "category": "brake_pad",
-      "system": "ev_fluids_brakes",
-      "nameAr": "تيل فرامل أمامي تويوتا كورولا هايبرد E210 (123×50×16 مم — Akebono)",
-      "nameEn": "Front Brake Pads — Toyota Corolla Hybrid E210 (04465-47070 / 04465-02440 · Brembo P 83 106)",
-      "plainExplanationAr": "تيل الفرامل الأمامي المعتمد لتويوتا كورولا هايبرد E210 (2019–2026) — نظام Akebono مقاس 123×50×16 مم (WVA 24451).",
-      "plainExplanationEn": "Verified front brake pads for Toyota Corolla Hybrid E210 (2019–2026), Akebono system 123×50×16 mm (WVA 24451): Toyota OE 04465-47070 / 04465-02440, Brembo P 83 106.",
-      "standard": "Toyota OE 04465-47070 / 04465-02440 · Brembo P 83 106 (123×50×16 mm)",
-      "powerRating": "Front Axle · Akebono · WVA 24451",
-      "safetyNoteAr": "قطعة أمان: مخصص لتويوتا كورولا E210 هايبرد (نظام Akebono مقاس 123×50×16 مم) — طابق شكل ومقاس التيل القديم قبل التركيب.",
-      "safetyNoteEn": "Safety-critical: Toyota Corolla E210 Hybrid (Akebono 123×50×16 mm) — compare shape/dimensions against old pad before fitting.",
-      "appliesToPortModes": [],
-      "compatibleModels": [
-        "toyota-corolla-hybrid"
-      ],
-      "brands": [
-        "Toyota Genuine 04465-47070",
-        "Toyota Genuine 04465-02440",
-        "Brembo P 83 106"
       ],
       "sourceUrl": "https://www.bremboparts.com/"
     }

@@ -529,6 +529,7 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
   const en=useEnglish();
   const cached = restored;
   const pending = useRef<{ text: string; requestId: string } | null>(null);
+  const sessionReady = useRef(false);
   const inFlightRef = useRef(false);
   const [q, setQ] = useState(initialQuery);
   const [term, setTerm] = useState('');
@@ -653,7 +654,7 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
 
     if (allowSessionHandoff && typeof window !== 'undefined') {
       try {
-        const raw = window.sessionStorage.getItem('carzbot:last-search');
+        const raw = window.sessionStorage.getItem('carzbot:last-search:v2');
         if (raw) {
           const parsed = JSON.parse(raw) as { ts?: number; payload?: CachedSearch };
           if (parsed?.payload?.query === text && typeof parsed.ts === 'number' && Date.now() - parsed.ts < 20_000) {
@@ -705,9 +706,17 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
     try {
       if (pending.current?.text !== text) pending.current = { text, requestId: crypto.randomUUID() };
       const requestId = pending.current.requestId;
-      const send = () => fetch('/api/search', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q: text, requestId, ...(initialModelId ? { modelId: initialModelId } : {}) }) });
-      let response = await send();
-      if (response.status === 428) response = await send();
+      if (!sessionReady.current) {
+        const handshake = await fetch('/api/guest-session', { method: 'POST' });
+        if (!handshake.ok) throw new Error('Guest session unavailable');
+        sessionReady.current = true;
+      }
+      const response = await fetch('/api/search', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q: text, requestId, ...(initialModelId ? { modelId: initialModelId } : {}) }) });
+      if (response.status === 428) {
+        sessionReady.current = false;
+        setError(t('فعّل ملفات تعريف الارتباط وحاول مرة أخرى.'));
+        return;
+      }
       const data = await response.json();
       if (typeof data.remaining === 'number') setRemaining(data.remaining);
       if (response.status === 401) { setLocked(true); return; }
@@ -727,7 +736,7 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
       setHits(next.hits); setFamilyParts(next.familyParts ?? []); setOwnerReports(next.ownerReports ?? []); setEvMatches(next.evMatches ?? []); setExternalEvidence(next.externalEvidence); setCommunity(next.community); setIntent(next.intent); setEventId(next.eventId); setTerm(text);
       pending.current = null;
       try {
-        window.sessionStorage.setItem('carzbot:last-search', JSON.stringify({ ts: Date.now(), payload: next }));
+        window.sessionStorage.setItem('carzbot:last-search:v2', JSON.stringify({ ts: Date.now(), payload: next }));
       } catch {
         /* ignore storage quota errors */
       }

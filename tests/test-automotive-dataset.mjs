@@ -104,7 +104,7 @@ assert.equal(freeVpicResult.source, 'nhtsa_vpic');
 assert.equal(freeVpicResult.vehicle.make, 'Toyota');
 assert.equal(freeVpicResult.vehicle.model, 'Camry');
 assert.equal(freeVpicResult.vehicle.engine, 'A25A-FKS');
-assert.equal(freeVpicResult.carzbotSearchQuery, 'Toyota Camry 2018');
+assert.equal(freeVpicResult.carzbotSearchQuery, 'Toyota Camry 2018 A25A-FKS 2.5L');
 console.log('PASS Tier 2 free NHTSA vPIC VIN decoding when AutomotiveDataset API key is absent');
 
 const unconfiguredProvider = createAutomotiveDatasetProvider({
@@ -243,7 +243,7 @@ assert.equal(live.epc.figures[0].figureNumber, '10901');
 assert.equal(live.fluids.length, 1);
 assert.equal(live.fluids[0].viscosity, '0W-16');
 assert.equal(live.maintenance.length, 1);
-assert.equal(live.carzbotSearchQuery, 'Toyota Camry 2018');
+assert.equal(live.carzbotSearchQuery, 'Toyota Camry 2018 A25A-FKS 2.5L');
 assert.ok(!JSON.stringify(live).includes(mockKey), 'API key must never appear in response payload');
 
 const figure = await fetchEpcFigureDetail(

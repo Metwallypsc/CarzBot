@@ -23,7 +23,7 @@ export async function sendAccountEmail(message: EmailMessage): Promise<boolean> 
   }
 
   const key = process.env.RESEND_API_KEY;
-  const from = process.env.SIGNUP_FROM;
+  const from = (process.env.EMAIL_FROM || process.env.SIGNUP_FROM)?.trim();
   if (!key || !from) return false;
 
   try {
