@@ -1,6 +1,7 @@
 // Keep publisher ownership explicit. Separate domains can belong to the same publisher.
 const publishers: Record<string,string> = {
   'kyb-europe.com':'kyb', 'kybme.com':'kyb', 'cms.kyb.co.th':'kyb',
+  'trialli.ru':'trialli','by.alta-karter.com':'alta-karter','azfilter.jp':'azumi',
   'denso-am.eu':'denso', 'vgvmotor.ru':'vgv', 'mann-filter.com':'mann',
   'bremboparts.com':'brembo', 'brembostore.com':'brembo', 'partsouq.com':'partsouq',
   'autodoc.co.uk':'autodoc', 'autodoc.parts':'autodoc', 'buycarparts.co.uk':'autodoc',

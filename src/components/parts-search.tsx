@@ -1150,7 +1150,17 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
                   })}
                 </div>
               )}
-              {scopedFamilyParts.map(part => (
+              {scopedFamilyParts.map(part => part.productSources ? (
+                <article key={part.id} className="rounded-2xl border border-slate-200 bg-white p-5 text-slate-900">
+                  <p className="text-sm font-bold text-teal-800">{en ? 'Product identification only' : 'بيانات المنتج فقط'}</p>
+                  <h3 className="mt-2 text-lg font-bold"><bdi>{part.nameEn}</bdi></h3>
+                  <p><bdi>{part.specs}</bdi></p>
+                  <p className="my-3 rounded-lg bg-amber-50 p-3 text-amber-950">{en ? 'Vehicle compatibility has not been confirmed.' : part.warnings}</p>
+                  <div className="flex flex-wrap gap-4 text-sm text-teal-800 underline">
+                    {part.productSources.map(url=><a key={url} href={url} target="_blank" rel="noreferrer">{new URL(url).hostname}</a>)}
+                  </div>
+                </article>
+              ) : (
                 <FamilyPartCard
                   key={part.id}
                   part={part}

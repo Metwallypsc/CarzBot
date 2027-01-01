@@ -21,6 +21,7 @@ import type { SearchHit } from './research-preview';
 import { externalPartsProviders, searchExternalParts, type ExternalEvidence } from './external-parts';
 import { communityGroups, type CommunityGroup } from './community';
 import { isOutsideMasterFamilyProductionYear, searchOwnerReports } from './families';
+import { productReferences } from './product-reference';
 import { searchV2Unified } from './typesense-v2';
 import { loadV2ActiveVehicles, loadV2VehicleAliases, lookupV2VehiclePhoto } from './v2-search';
 import { attachOffersToFamilyParts } from './offers';
@@ -500,6 +501,9 @@ export async function smartSearch(
     : await searchV2Unified(intent, effectiveQuery, intent.categories, v2Max);
   if (familyParts.length && context?.hasOffers !== false) {
     await attachOffersToFamilyParts(familyParts);
+  }
+  if (!familyParts.length && !outOfProductionYear && intent.exactNumber) {
+    familyParts.push(...await productReferences(intent, q));
   }
 
   // Filter owner reports only for VGV searches when not blocked by production year

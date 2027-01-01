@@ -105,6 +105,7 @@ export type FamilyPartOffer = {
 };
 
 export type FamilyPart = {
+  productSources?: string[];
   id: string;
   system: string;
   category: string;
