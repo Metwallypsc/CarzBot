@@ -32,7 +32,7 @@ export default async function AdminDashboard({ searchParams }: {searchParams: Pr
   const v2Stats = (v2Rows[0] ?? {}) as Record<string, number>;
 
   const v2Cards = [
-    ['العائلات المصرية النشطة', v2Stats.families , '/families'],
+    ['العائلات المصرية النشطة', v2Stats.families, '/families'],
     ['سيارات السوق المصري', v2Stats.egypt_vehicles, '/admin/car-models'],
     ['مجموعات القطع الحية', v2Stats.part_groups, '/admin/parts'],
     ['روابط التوافق المصرية', v2Stats.fitments, '/admin/parts'],
@@ -54,10 +54,11 @@ export default async function AdminDashboard({ searchParams }: {searchParams: Pr
         <div>
           <h2 className="text-xl font-black">إدارة محرك البحث والبيانات · الإجماليات</h2>
           <p className="text-sm text-muted-foreground">
-            متصلة مباشرةً بقاعدة Neon `carzbot_v2` ومحرك البحث السريع Typesense على خادم Oracle.
+            أعداد السجلات المنشورة والطلبات في كتالوج السوق المصري.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
+          <Link href="/admin/data" className="rounded-xl border px-4 py-2 text-xs font-bold hover:bg-muted">إدارة البيانات</Link>
           <Link
             className="rounded-xl bg-[#103f39] px-4 py-2 text-xs font-bold text-white hover:bg-[#145049]"
             href="/admin/agents"

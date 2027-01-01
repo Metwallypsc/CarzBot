@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { auth } from "@/auth";
+import { availableModules } from "@/lib/admin-modules";
 import { Button } from "@/components/ui/button";
 import { signOutAction } from "@/lib/actions/sign-out";
 
@@ -12,7 +13,7 @@ const NAV_ITEMS = [
   { href: "/admin/parts", label: "قطع الغيار" },
   { href: "/admin/alternatives", label: "بدائل قطع الغيار" },
   { href: "/admin/categories", label: "الفئات" },
-  { href: "/admin/car-makes", label: "ماركات السيارات" },
+  { href: "/admin/car-makes", label: "الماركات القديمة" },
   { href: "/admin/car-models", label: "موديلات السيارات" },
   { href: "/admin/offers", label: "عروض الموزّعين" },
   { href: "/admin/suppliers", label: "الموردين" },
@@ -33,6 +34,8 @@ export default async function AdminLayout({ children }: { children: React.ReactN
 
   if (!["admin", "staff"].includes(session.user.role)) redirect("/");
 
+  const available = await availableModules();
+
   return (
     <div lang="ar" dir="rtl" className="flex min-h-full flex-1 flex-col md:flex-row">
       <aside className="flex w-full min-w-0 shrink-0 flex-col gap-3 border-e bg-muted/30 p-3 md:w-56">
@@ -41,7 +44,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <span className="text-xs text-muted-foreground">لوحة التحكم</span>
         </div>
         <nav aria-label="أقسام الإدارة" className="flex gap-1 overflow-x-auto md:flex-col">
-          {NAV_ITEMS.map((item) => (
+          {NAV_ITEMS.filter(item => available(item.href)).map((item) => (
             <Link
               key={item.href}
               href={item.href}

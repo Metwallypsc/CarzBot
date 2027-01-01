@@ -1,4 +1,5 @@
 import {requireStaff} from "@/lib/auth-guard";
+import { checkEditor } from "@/lib/admin-modules";
 import { eq } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import { db } from "@/db";
@@ -46,6 +47,7 @@ const CONFIDENCE_LABELS: Record<string, string> = {
 
 export default async function AlternativesPage() {
   await requireStaff();
+  await checkEditor('/admin/alternatives');
   const altParts = alias(parts, "alt_parts");
 
   const [allParts, rows] = await Promise.all([

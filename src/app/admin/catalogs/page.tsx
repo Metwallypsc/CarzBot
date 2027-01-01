@@ -28,7 +28,7 @@ export default async function CatalogAdmin() {
     <section className="space-y-5">
       <h1 className="text-2xl font-bold">مصادر وإصدارات الكتالوج (CarzBot 2.0)</h1>
       <p className="text-sm text-muted-foreground">
-        عرض حي من قاعدة <code dir="ltr">carzbot_v2.part_groups</code> يوضح توزيع القطع النشطة الموثقة مقابل المعزولة حسب المصدر.
+        عرض حي من قاعدة <code dir="ltr">carzbot_v2.part_groups</code> يوضح توزيع القطع النشطة مقابل غير النشطة حسب المصدر.
       </p>
       {!rows.length && <p>لا توجد مصادر مسجلة.</p>}
       <div className="grid gap-3 sm:grid-cols-2">

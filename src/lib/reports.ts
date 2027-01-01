@@ -8,9 +8,10 @@ export type Point = { day: string; searches: number; joins: number; views?: numb
 export type Totals = Record<string, number | null>;
 
 export async function businessReport(range: Range) {
-  const args = [range.previous, range.start, range.until].map(date => date + 'T00:00:00Z');
+  const args = [range.previous, range.start, range.until].map((date) => date + 'T00:00:00Z');
   // Use the existing transaction records for complete totals, including pre-consent history.
-  const [ops] = await sqlClient.query(`
+  const [ops] = await sqlClient.query(
+    `
     WITH searches AS (
       SELECT created_at >= $2::timestamptz AS current_period, created_at, status,
         lower(trim(query)) AS phrase,
@@ -30,6 +31,7 @@ export async function businessReport(range: Range) {
       WHERE current_period AND include AND length(phrase) BETWEEN 2 AND 80
         AND phrase !~ '(@|https?[:]|[0-9٠-٩۰-۹]{6}|[a-z0-9]{15}|[*]|[+]|[.]com)'
         AND phrase !~ '([0-9٠-٩۰-۹][ .()-]*){7}'
+        AND phrase !~ '(phone|email|address|اسمي|رقمي|عنواني|واتس|تليفون|اتصل|تواصل|password)'
       GROUP BY section, phrase HAVING count(*) >= 2
     ), daily AS (
       SELECT to_char(d AT TIME ZONE 'UTC','YYYY-MM-DD') AS day,
@@ -40,13 +42,20 @@ export async function businessReport(range: Range) {
     SELECT (SELECT jsonb_object_agg(current_period,to_jsonb(p)-'current_period') FROM periods p) AS totals,
       (SELECT jsonb_agg(d ORDER BY day) FROM daily d) AS daily,
       (SELECT jsonb_agg(r) FROM (SELECT * FROM ranked ORDER BY total DESC, label LIMIT 500) r) AS ranking
-  `, args);
-  return { current: ops.totals.true as Totals, previous: ops.totals.false as Totals,
-    daily: ops.daily as Point[], ranking: (ops.ranking ?? []) as Ranking[] };
+  `,
+    args,
+  );
+  return {
+    current: ops.totals.true as Totals,
+    previous: ops.totals.false as Totals,
+    daily: ops.daily as Point[],
+    ranking: (ops.ranking ?? []) as Ranking[],
+  };
 }
 
 export async function audienceReport(range: Range) {
-  const [result] = await sqlClient.query(`
+  const [result] = await sqlClient.query(
+    `
     WITH bounds AS (
       SELECT $1::timestamptz lo, $2::timestamptz mid, $3::timestamptz hi
     ), base AS (
@@ -109,8 +118,16 @@ export async function audienceReport(range: Range) {
       (SELECT jsonb_agg(c ORDER BY total DESC,label) FROM counts c) AS ranking,
       (SELECT round(100.0 * count(b.visitor)/nullif(count(*),0),1) FROM visitors a LEFT JOIN visitors b
         ON b.current_period AND a.visitor=b.visitor WHERE NOT a.current_period) AS retention
-  `, [range.previous,range.start,range.until].map(d => d+'T00:00:00Z').concat(range.device,range.country,range.source));
-  return {current: result.totals.true as Totals, previous: result.totals.false as Totals,
+  `,
+    [range.previous, range.start, range.until]
+      .map((d) => d + 'T00:00:00Z')
+      .concat(range.device, range.country, range.source),
+  );
+  return {
+    current: result.totals.true as Totals,
+    previous: result.totals.false as Totals,
     retention: result.retention === null ? null : Number(result.retention),
-    ranking: (result.ranking ?? []) as Ranking[], daily: (result.daily ?? []) as Point[]};
+    ranking: (result.ranking ?? []) as Ranking[],
+    daily: (result.daily ?? []) as Point[],
+  };
 }

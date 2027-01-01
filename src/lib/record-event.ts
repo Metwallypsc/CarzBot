@@ -7,7 +7,7 @@ import { sqlClient } from '@/db';
 import { allowMeasurement, platform, sources } from './analytics';
 
 type Event = {
-  kind: 'view'|'click'|'feature'|'brand'|'model'|'search'|'registration'|'login'|'failure';
+  kind: 'view' | 'click' | 'feature' | 'brand' | 'model' | 'search' | 'registration' | 'login' | 'failure';
   page: string;
   label?: string | null;
   brand?: string | null;
@@ -21,7 +21,7 @@ export async function recordEvent(event: Event, userId?: string | number | null)
   const visitor = jar.get('cb_visitor')?.value;
   const visit = jar.get('cb_visit')?.value;
   if (!z.uuid().safeParse(visitor).success || !z.uuid().safeParse(visit).success) return;
-  const source = sources.find(s => s === jar.get('cb_source')?.value) ?? 'direct';
+  const source = sources.find((s) => s === jar.get('cb_source')?.value) ?? 'direct';
   const ua = h.get('user-agent') ?? '';
   if (/bot\b|spider|crawler/i.test(ua)) return;
   const { browser, device } = platform(ua);
@@ -29,8 +29,12 @@ export async function recordEvent(event: Event, userId?: string | number | null)
   const country = code && /^[A-Z]{2}$/.test(code) ? code : null;
   const area = country === 'EG' ? h.get('x-vercel-ip-country-region') : null;
   const region = area && /^[A-Z0-9]{1,4}$/.test(area) ? area : null;
-  const member = userId && process.env.AUTH_SECRET ?
-    createHmac('sha256', process.env.AUTH_SECRET).update('reporting:' + userId).digest('hex') : null;
+  const member =
+    userId && process.env.AUTH_SECRET
+      ? createHmac('sha256', process.env.AUTH_SECRET)
+          .update('reporting:' + userId)
+          .digest('hex')
+      : null;
   await sqlClient`INSERT INTO product_events
     (id,visitor,visit,member,kind,page,label,brand,model,source,country,region,device,browser)
     VALUES (coalesce(${event.id ?? null}::uuid,gen_random_uuid()),${visitor},${visit},${member},${event.kind},
@@ -42,7 +46,10 @@ export async function recordEvent(event: Event, userId?: string | number | null)
 // Only call from request handlers, never during session revalidation or rendering.
 export function reportLater(event: Event, userId?: string | number | null) {
   after(async () => {
-    try { await recordEvent(event, userId); }
-    catch { console.warn('Product measurement unavailable', event.kind); }
+    try {
+      await recordEvent(event, userId);
+    } catch {
+      console.warn('Product measurement unavailable', event.kind);
+    }
   });
 }
