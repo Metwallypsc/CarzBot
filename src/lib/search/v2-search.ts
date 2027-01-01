@@ -1,4 +1,5 @@
 import 'server-only';
+import { engineLabels } from '@/lib/catalog';
 import { getV2Sql } from '@/lib/v2-db';
 import { applicationPower, canonicalBrand, matchesDisplacement, norm, numberKey, type Intent, type VehicleName } from './intent';
 import type { ConfidenceTier, DonorRegion, FamilyDonor, FamilyPart, FamilyReplacement } from './families/types';
@@ -92,7 +93,7 @@ export async function loadV2ActiveVehicles(): Promise<VehicleName[]> {
     for (const r of rows) {
       if (!r.brand_en || !r.model_en) continue;
       const cleanModel = r.model_en.replace(/\s*\([^)]*\)\s*$/u, '').trim();
-      const engines = Array.isArray(r.engine_codes) ? r.engine_codes.filter(Boolean) : undefined;
+      const engines = Array.isArray(r.engine_codes) ? engineLabels(r.engine_codes) : undefined;
       items.push({ brand: r.brand_en, model: r.model_en, engines });
       if (cleanModel && cleanModel !== r.model_en) {
         items.push({ brand: r.brand_en, model: cleanModel, engines });

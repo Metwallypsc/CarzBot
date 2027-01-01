@@ -11,8 +11,8 @@ export async function SiteFooter(){
           {en ? 'CarzBot · Smart Car Parts Search' : 'CarzBot · ابحث عن قطعة عربيتك بسهولة'}
         </p>
         <nav className="flex flex-wrap items-center gap-x-4 gap-y-2" aria-label={en?'Secondary links':'روابط إضافية'}>
-          <Link href="/families" className="font-semibold text-slate-600 transition hover:text-teal-900 hover:underline">
-            {en ? 'Car Families' : 'عائلات السيارات'}
+          <Link href="/brands" className="font-semibold text-slate-600 transition hover:text-teal-900 hover:underline">
+            {en ? 'Car brands' : 'ماركات السيارات'}
           </Link>
           <Link href="/ev" className="font-semibold text-slate-600 transition hover:text-teal-900 hover:underline">
             {en ? 'Electric & Hybrid' : 'الكهرباء والهايبرد'}

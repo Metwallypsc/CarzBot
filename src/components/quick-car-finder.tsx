@@ -10,6 +10,8 @@ import {
   Zap,
 } from 'lucide-react';
 import { useEnglish } from './language';
+import { measure } from './measurement';
+import { brandArabic } from '@/lib/catalog';
 
 type GenOption = {
   labelEn: string;
@@ -31,7 +33,7 @@ type BrandGroup = {
   models: CarModelOption[];
 };
 
-const BRAND_GROUPS: BrandGroup[] = [
+const QUICK_OPTIONS: BrandGroup[] = [
   {
     id: 'hyundai-kia',
     en: 'Hyundai & Kia',
@@ -316,7 +318,6 @@ const BRAND_GROUPS: BrandGroup[] = [
     models: [
       { en: 'U70 Pro', ar: 'U70 برو', query: 'VGV U70 Pro', gens: [{ labelEn: '2021–2026', labelAr: '2021–2026', token: '2023' }] },
       { en: 'U75 Plus', ar: 'U75 بلس', query: 'VGV U75 Plus', gens: [{ labelEn: '2021–2026', labelAr: '2021–2026', token: '2023' }] },
-      { en: 'U70 Plus', ar: 'U70 بلس', query: 'VGV U70 Plus', gens: [{ labelEn: '2021–2026', labelAr: '2021–2026', token: '2023' }] },
       { en: 'VX7', ar: 'VX7', query: 'VGV VX7', gens: [{ labelEn: '2022–2026', labelAr: '2022–2026', token: '2023' }] },
     ],
   },
@@ -340,6 +341,15 @@ const EVERYDAY_PROBLEMS = [
   { id: 'misfire', ar: 'تنتيش أو تقطيع في السحب', en: 'Engine hesitation', partAr: 'بوجيهات', partEn: 'Spark Plugs', category: 'spark_plug' },
   { id: 'battery', ar: 'البطارية نامت', en: 'Car won’t start', partAr: 'بطارية', partEn: 'Battery', category: 'battery' },
 ] as const;
+
+// Keep the existing generation and part shortcuts under their individual marques.
+const BRAND_GROUPS = Array.from(QUICK_OPTIONS.flatMap(g => g.models).reduce((groups, model) => {
+  const prefix = model.query.split(' ')[0];
+  const brand = prefix === 'MG5' ? 'MG' : prefix === 'Citroen' ? 'Citroën' : prefix;
+  const entry = groups.get(brand) ?? {id: brand, en: brand, ar: brandArabic[brand] ?? brand, models: [] as CarModelOption[]};
+  entry.models.push(model);
+  return groups.set(brand, entry);
+}, new Map<string, BrandGroup>()).values());
 
 type PanelMode = 'none' | 'car' | 'problem';
 
@@ -410,11 +420,11 @@ export function QuickCarFinder({
         </Link>
 
         <Link
-          href="/families"
+          href="/brands"
           className="cb-pill inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white/95 px-4 py-2 text-xs font-extrabold text-slate-700 transition hover:border-teal-600 hover:bg-teal-50/60 hover:text-teal-950 sm:text-sm"
         >
           <Layers size={15} className="text-teal-700" aria-hidden />
-          <span>{en ? 'Car Families' : 'عائلات السيارات'}</span>
+          <span>{en ? 'All brands' : 'كل الماركات'}</span>
         </Link>
       </div>
 
@@ -425,7 +435,7 @@ export function QuickCarFinder({
           className="cb-fade-up mt-4 rounded-3xl border border-slate-200/90 bg-white p-5 shadow-sm"
         >
           <p className="text-xs font-bold text-slate-500">
-            {en ? '1. Family & Model' : '١. اختار العائلة والموديل'}
+            {en ? '1. Brand & model' : '١. اختار الماركة والموديل'}
           </p>
           <div className="mt-2.5 flex flex-wrap gap-1.5">
             {BRAND_GROUPS.map((b, i) => (
@@ -434,6 +444,7 @@ export function QuickCarFinder({
                 type="button"
                 aria-pressed={i === brandIdx}
                 onClick={() => {
+                  measure('brand', undefined, b.en);
                   setBrandIdx(i);
                   setModelIdx(0);
                   setGenIdx(0);
@@ -456,6 +467,7 @@ export function QuickCarFinder({
                 type="button"
                 aria-pressed={i === modelIdx}
                 onClick={() => {
+                  measure('model', undefined, activeBrand.en, m.query.replace(/^[^ ]+ /,'').replace(/^MG5$/,'MG 5'));
                   setModelIdx(i);
                   setGenIdx(0);
                 }}

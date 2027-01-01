@@ -1073,8 +1073,8 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
                 <p className="mt-2 text-sm leading-7 text-slate-600">{displayIntent?.unresolvedVehicle ? t("اكتب اسم الماركة والموديل وسنة واحدة.") : t("جرّب كتابة اسم القطعة والموديل بشكل مختلف. ممكن تكون بيانات العربية لسه ناقصة عندنا.")}</p>
               )}
               <div className="mt-4 flex flex-wrap gap-2 border-t border-slate-100 pt-4 text-xs">
-                <Link href="/families" className="rounded-xl bg-teal-50 px-3.5 py-2 font-extrabold text-teal-950 hover:bg-teal-100">
-                  {en ? 'Browse Car Families →' : 'تصفح عائلات السيارات ←'}
+                <Link href="/brands" className="rounded-xl bg-teal-50 px-3.5 py-2 font-extrabold text-teal-950 hover:bg-teal-100">
+                  {en ? 'Browse brands →' : 'تصفح الماركات ←'}
                 </Link>
                 <Link href="/ev" className="rounded-xl bg-emerald-50 px-3.5 py-2 font-extrabold text-emerald-950 hover:bg-emerald-100">
                   {en ? 'Egypt EV & Hybrid Hub →' : 'دليل الكهرباء والهايبرد في مصر ←'}

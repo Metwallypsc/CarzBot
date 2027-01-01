@@ -1,4 +1,5 @@
 import 'server-only';
+import { engineLabels } from '@/lib/catalog';
 import { getV2Sql } from '@/lib/v2-db';
 import { canonicalBrand, norm, numberKey } from '../intent';
 import { generationCompatible, loadV2CuratedOverrides } from '../v2-search';
@@ -530,7 +531,7 @@ export async function loadFamilyBySlug(slug: string): Promise<{
         status: 'active',
         notesEn: '',
         notesAr: '',
-        engines: (v.engine_codes ?? []).filter(Boolean).map(code => ({
+        engines: engineLabels(v.engine_codes).map(code => ({
           models: [v.model_slug],
           modelLabel: displayName,
           code,
