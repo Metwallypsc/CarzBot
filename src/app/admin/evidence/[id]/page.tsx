@@ -12,7 +12,8 @@ function Reference({url}:{url:string}){
 const messages={invalid:'راجع السبب والروابط. يلزم مصدران مستقلان مع تأكيد المطابقة للتحقق.',changed:'تغيّر السجل. راجع التفاصيل مجددًا.',saved:'حُفظت المراجعة دون تعديل النشر.',error:'تعذر حفظ المراجعة.'};
 export default async function Detail({params,searchParams}:{params:Promise<{id:string}>;searchParams:Promise<{result?:string}>}){
   const session=await requireStaff();
-  const {id}=await params;
+  const raw=(await params).id;
+  const id=raw.replace(/%3A/gi,':');
   const {result}=await searchParams;
   const sql=getV2Sql();
   if(!sql) return <p role="alert">لا تتوفر قاعدة البيانات</p>;

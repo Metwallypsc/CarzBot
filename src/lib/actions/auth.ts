@@ -14,6 +14,7 @@ export async function loginAction(
 
   try {
     await signIn("credentials", {
+      audience: "admin",
       email,
       password,
       redirectTo: typeof callbackUrl === "string" && /^\/admin(?:\/[a-zA-Z0-9_-]+)*$/.test(callbackUrl) ? callbackUrl : "/admin",

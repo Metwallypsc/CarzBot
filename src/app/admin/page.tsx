@@ -54,7 +54,7 @@ export default async function AdminDashboard({ searchParams }: {searchParams: Pr
         <div>
           <h2 className="text-xl font-black">إدارة محرك البحث والبيانات · الإجماليات</h2>
           <p className="text-sm text-muted-foreground">
-            أعداد السجلات المنشورة والطلبات في كتالوج السوق المصري.
+            أعداد السجلات النشطة والطلبات في كتالوج السوق المصري.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">

@@ -39,7 +39,7 @@ export default async function Evidence({searchParams}:{searchParams:Promise<Filt
       <table className="w-full text-start text-sm [&_td]:p-3 [&_th]:p-3 [&_th]:text-start">
         <thead className="bg-muted"><tr><th>المجموعة</th><th>الأرقام</th><th>المصدر</th><th>النطاقات</th><th>الحالة</th></tr></thead>
         <tbody>{rows.map(row=><tr key={row.id} className="border-t">
-          <td className="min-w-48"><Link className="font-semibold text-teal-700 underline" prefetch={false} href={'/admin/evidence/'+encodeURIComponent(row.id)}><bdi>{row.name_en || row.id}</bdi></Link>
+          <td className="min-w-48 max-w-96 break-words"><Link className="font-semibold text-teal-700 underline" prefetch={false} href={'/admin/evidence/'+encodeURIComponent(row.id)}><bdi>{row.name_en || row.id}</bdi></Link>
             <small className="block max-w-80 truncate" dir="ltr">{row.id}</small></td>
           <td><div className="max-w-64 truncate" dir="ltr">{row.codes||'—'}</div></td><td>{row.source_kind}</td><td>{row.domains}</td><td>{states[row.state as keyof typeof states]}</td>
         </tr>)}</tbody>

@@ -52,7 +52,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
           LEFT JOIN account_security s ON s.user_id=u.id
           WHERE u.email=${email.trim().toLowerCase()} LIMIT 1`;
 
-        if (!user) return null;
+        if (!user || ('audience' in credentials && credentials.audience==='admin' && !['admin','staff'].includes(String(user.role)))) return null;
 
         const passwordMatches = await bcrypt.compare(password, String(user.password_hash));
         if (!passwordMatches) return null;

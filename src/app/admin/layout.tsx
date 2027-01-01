@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import Link from "next/link";
+import { AdminNavigation } from "./navigation";
 import { auth } from "@/auth";
 import { availableModules } from "@/lib/admin-modules";
 import { Button } from "@/components/ui/button";
@@ -32,7 +32,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const session = await auth();
 
   const staging = process.env.CARZBOT_STAGING === "1";
-  const notice = staging && <p className="bg-amber-100 p-2 text-center text-xs text-amber-950">STAGING · بيئة تجريبية معزولة · مهام الخادم متوقفة</p>;
+  const notice = staging && <p className="bg-amber-100 p-2 text-center text-xs text-amber-950">STAGING · بيئة معزولة · تشمل بيانات اختبار · المهام متوقفة</p>;
   if (!session) {
     return <>{notice}{children}</>;
   }
@@ -50,18 +50,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <span className="text-xs text-muted-foreground">لوحة التحكم</span>
         </div>
         {notice}
-        <nav aria-label="أقسام الإدارة" className="flex gap-1 overflow-x-auto md:flex-col">
-          {NAV_ITEMS.filter(item => available(item.href)).map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              prefetch={false}
-              className="shrink-0 rounded-md px-3 py-2 text-sm hover:bg-muted"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
+        <AdminNavigation items={NAV_ITEMS.filter(item => available(item.href))} />
         <div className="mt-auto flex items-center justify-between gap-2 md:flex-col border-t pt-4">
           <span className="text-xs text-muted-foreground">{session.user.role === 'admin' ? 'مدير' : 'فريق المراجعة'}</span>
           <form action={signOutAction}>
