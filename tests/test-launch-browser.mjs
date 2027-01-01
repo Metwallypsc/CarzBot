@@ -2,7 +2,7 @@
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
-const baseURL = 'http://127.0.0.1:3000';
+const baseURL = process.env.CARZBOT_QA_EMAIL ? 'http://localhost:3000' : 'http://127.0.0.1:3000';
 const browser = await chromium.launch();
 const output = 'test-results/launch';
 await mkdir(output, { recursive: true });

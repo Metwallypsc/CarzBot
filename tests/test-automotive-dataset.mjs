@@ -274,7 +274,7 @@ const degraded = await lookupVin('4T1B11HK5JU623819', { env: mockEnv, fetchImpl:
 assert.ok(degraded);
 assert.equal(degraded.source, 'offline_wmi');
 assert.equal(degraded.vehicle.make, 'Toyota');
-console.log('PASS live AutomotiveDataset REST endpoints, EPC figures, external provider, and fail-closed degradation');
+console.log('PASS mocked AutomotiveDataset REST endpoints, EPC figures, external provider, and fail-closed degradation');
 
 for(const status of [401,403,429]){
   let calls=0;
