@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, EyeOff, Pin, RefreshCw, Search, ShieldAlert, Sparkles } from 'lucide-react';
 
@@ -20,7 +20,7 @@ export type V2PartRow = {
 };
 
 const FAMILY_OPTIONS = [
-  { value: 'all', label: 'كل العائلات (14)' },
+  { value: 'all', label: 'كل العائلات' },
   { value: 'hyundai-kia', label: 'هيونداي وكيا' },
   { value: 'toyota-lexus', label: 'تويوتا ولكزس' },
   { value: 'chevrolet', label: 'شيفروليه (المنصور)' },
@@ -44,20 +44,24 @@ const SOURCE_OPTIONS = [
   { value: 'vgv_factory', label: 'كتالوج مصنع VGV' },
   { value: 'denso_catalog', label: 'كتالوج DENSO Europe' },
   { value: 'kyb_catalog', label: 'كتالوج KYB الياباني' },
-  { value: 'mann_catalog', label: 'كتالوج MANN-FILTER' },
+  { value: 'mannfilter_catalog', label: 'كتالوج MANN-FILTER' },
 ];
 
 import { useStaging } from '../environment';
 
 export function V2PartsBrowser({
   initialItems,
-  initialTotal,
+  initialTotal, sources, families,
 }: {
+  sources:string[];
+  families:string[];
   initialItems: V2PartRow[];
   initialTotal: number;
 }) {
   const [items, setItems] = useState<V2PartRow[]>(initialItems);
   const [total, setTotal] = useState<number>(initialTotal);
+  const inFlight = useRef<AbortController | null>(null);
+  const lastFilter = useRef(JSON.stringify(['','all','all']));
   const [q, setQ] = useState('');
   const [family, setFamily] = useState('all');
   const [source, setSource] = useState('all');
@@ -76,6 +80,9 @@ export function V2PartsBrowser({
       const nextFam = opts?.family ?? family;
       const nextSrc = opts?.source ?? source;
       const nextPage = opts?.page ?? page;
+      inFlight.current?.abort();
+      const controller=new AbortController();
+      inFlight.current=controller;
       setLoading(true);
       try {
         const sp = new URLSearchParams({
@@ -85,24 +92,29 @@ export function V2PartsBrowser({
           page: String(nextPage),
         });
         if (nextQ.trim()) sp.set('q', nextQ.trim());
-        const res = await fetch(`/api/admin/v2-catalog?${sp.toString()}`, { cache: 'no-store' });
+        const res = await fetch(`/api/admin/v2-catalog?${sp.toString()}`, { cache: 'no-store', signal:controller.signal });
         if (!res.ok) throw new Error('failed');
         const data = await res.json();
+        if(controller.signal.aborted)return;
+        setPage(nextPage);
         setItems(data.items ?? []);
         setTotal(Number(data.total ?? 0));
       } catch {
+        if(controller.signal.aborted)return;
         setNotice('تعذر تحديث قائمة القطع — حاول مرة أخرى.');
       } finally {
-        setLoading(false);
+        if(!controller.signal.aborted)setLoading(false);
       }
     },
     [q, family, source, page],
   );
 
   useEffect(() => {
+    const filter=JSON.stringify([q,family,source]);
+    if(filter===lastFilter.current)return;
     const t = setTimeout(() => {
+      lastFilter.current=filter;
       void load({ page: 1 });
-      setPage(1);
     }, 280);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -190,7 +202,7 @@ export function V2PartsBrowser({
           </span>
           <h1 className="mt-1.5 text-2xl font-black text-slate-900">إدارة قطع الغيار الحية ({total.toLocaleString('ar-EG')})</h1>
           <p className="text-sm text-slate-600">
-            ابحث في كل مجموعات القطع المنشورة (14 عائلة مصرية + كتالوجات المصانع وDENSO وKYB وMANN)، عدّل الاسم العربي، أو ثبّت/أخفِ أي قطعة وانشرها فوراً للبحث.
+            ابحث في المجموعات النشطة وعدّل الاسم أو ترتيب النتائج. راجع الأدلة للتحقق من توافق القطع قبل النشر.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -243,7 +255,7 @@ export function V2PartsBrowser({
           onChange={e => setFamily(e.target.value)}
           className="rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-teal-600 focus:outline-none"
         >
-          {FAMILY_OPTIONS.map(o => (
+          {['all',...families].map(value=>FAMILY_OPTIONS.find(o=>o.value===value)??{value,label:value}).map(o => (
             <option key={o.value} value={o.value}>
               {o.label}
             </option>
@@ -254,7 +266,7 @@ export function V2PartsBrowser({
           onChange={e => setSource(e.target.value)}
           className="rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-teal-600 focus:outline-none"
         >
-          {SOURCE_OPTIONS.map(o => (
+          {['all',...sources].map(value=>SOURCE_OPTIONS.find(o=>o.value===value)??{value,label:value}).map(o => (
             <option key={o.value} value={o.value}>
               {o.label}
             </option>
@@ -411,7 +423,6 @@ export function V2PartsBrowser({
             disabled={page <= 1 || loading}
             onClick={() => {
               const p = Math.max(1, page - 1);
-              setPage(p);
               void load({ page: p });
             }}
             className="rounded-lg border px-3 py-1.5 font-bold disabled:opacity-40"
@@ -423,7 +434,6 @@ export function V2PartsBrowser({
             disabled={page >= totalPages || loading}
             onClick={() => {
               const p = Math.min(totalPages, page + 1);
-              setPage(p);
               void load({ page: p });
             }}
             className="rounded-lg border px-3 py-1.5 font-bold disabled:opacity-40"

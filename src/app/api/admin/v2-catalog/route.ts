@@ -126,7 +126,7 @@ export async function GET(request: Request) {
   const family = (url.searchParams.get('family') || 'all').trim();
   const source = (url.searchParams.get('source') || 'all').trim();
   const sold = (url.searchParams.get('sold') || 'all').trim();
-  const page = Math.max(1, Math.min(200, Number(url.searchParams.get('page') || 1) || 1));
+  const page = Math.max(1, Math.min(100000, Number.parseInt(url.searchParams.get('page') || '1',10) || 1));
   const pageSize = 40;
   const offset = (page - 1) * pageSize;
 
