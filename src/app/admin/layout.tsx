@@ -10,6 +10,7 @@ import { Staging } from "./environment";
 const NAV_ITEMS = [
   { href: "/admin", label: "الأداء والجمهور" },
   { href: "/admin/data", label: "إدارة البيانات" },
+  { href: "/admin/evidence", label: "مراجعة الأدلة" },
   { href: "/admin/agents", label: "وكلاء Oracle والقاعدة الديناميكية" },
   { href: "/admin/review", label: "مراجعة الذكاء الاصطناعي والترتيب" },
   { href: "/admin/parts", label: "قطع الغيار" },
