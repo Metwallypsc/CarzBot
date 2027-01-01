@@ -101,6 +101,7 @@ export async function POST(request: Request) {
 
   const d = parsed.data;
   if (d.action === 'trigger_agent') {
+    if (process.env.CARZBOT_STAGING === '1') return new NextResponse(null, {status:403});
     const res = await bridgeTriggerAgent(d.agent);
     if (!res?.ok) {
       return NextResponse.json({ error: 'تعذر تشغيل الوكيل على خادم Oracle' }, { status: 502 });

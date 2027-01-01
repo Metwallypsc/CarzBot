@@ -4,7 +4,7 @@ title CarzBot - Private STAGING setup
 cd /d "%~dp0"
 echo CARZBOT   /   Private staging administrator setup
 echo.
-echo Use your email and a new password. Inputs are hidden.
+echo Use a new account or confirm your existing Google viewer. Email and password are hidden.
 echo Password length must be at least 12 characters.
 echo Press Enter after each answer. Do not send any details in chat.
 echo.

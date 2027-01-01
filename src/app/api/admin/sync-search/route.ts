@@ -15,6 +15,7 @@ export async function POST(request: Request) {
     return new NextResponse(null, { status: 403 });
   }
 
+  if (process.env.CARZBOT_STAGING === '1') return new NextResponse(null, {status:403});
   const triggered = await bridgeTriggerTypesenseSync();
   if (!triggered?.ok) {
     return NextResponse.json(

@@ -5,6 +5,8 @@ import { availableModules } from "@/lib/admin-modules";
 import { Button } from "@/components/ui/button";
 import { signOutAction } from "@/lib/actions/sign-out";
 
+import { Staging } from "./environment";
+
 const NAV_ITEMS = [
   { href: "/admin", label: "الأداء والجمهور" },
   { href: "/admin/data", label: "إدارة البيانات" },
@@ -28,8 +30,10 @@ const NAV_ITEMS = [
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const session = await auth();
 
+  const staging = process.env.CARZBOT_STAGING === "1";
+  const notice = staging && <p className="bg-amber-100 p-2 text-center text-xs text-amber-950">STAGING · بيئة تجريبية معزولة · مهام الخادم متوقفة</p>;
   if (!session) {
-    return <>{children}</>;
+    return <>{notice}{children}</>;
   }
 
   if (!["admin", "staff"].includes(session.user.role)) redirect("/");
@@ -38,11 +42,13 @@ export default async function AdminLayout({ children }: { children: React.ReactN
 
   return (
     <div lang="ar" dir="rtl" className="flex min-h-full flex-1 flex-col md:flex-row">
+      <Staging value={staging}>
       <aside className="flex w-full min-w-0 shrink-0 flex-col gap-3 border-e bg-muted/30 p-3 md:w-56">
         <div className="flex flex-col">
           <span className="text-lg font-bold">CarzBot</span>
           <span className="text-xs text-muted-foreground">لوحة التحكم</span>
         </div>
+        {notice}
         <nav aria-label="أقسام الإدارة" className="flex gap-1 overflow-x-auto md:flex-col">
           {NAV_ITEMS.filter(item => available(item.href)).map((item) => (
             <Link
@@ -65,6 +71,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         </div>
       </aside>
       <main className="min-w-0 flex-1 overflow-x-auto p-4 md:p-6">{children}</main>
+      </Staging>
     </div>
   );
 }

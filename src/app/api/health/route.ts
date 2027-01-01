@@ -64,6 +64,7 @@ export async function GET() {
     return NextResponse.json(
       {
         status: "ok",
+        ...(process.env.CARZBOT_STAGING === "1" ? { environment: "staging" } : {}),
         analytics: app[0]?.analytics_ready ? "ready" : "unconfigured",
         release: process.env.VERCEL_GIT_COMMIT_SHA?.match(/^[0-9a-f]{40}$/i)?.[0]?.slice(0, 12) ?? null,
         modelDirectory: "ready",

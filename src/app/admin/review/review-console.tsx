@@ -47,6 +47,8 @@ export type V2Stats = {
   pending_extractions: number;
 };
 
+import { useStaging } from '../environment';
+
 export function ReviewConsole({
   initialStats,
   initialExtractions,
@@ -65,6 +67,7 @@ export function ReviewConsole({
   const [demand, setDemand] = useState(initialDemand);
   const [stats, setStats] = useState(initialStats);
   const [busyId, setBusyId] = useState<number | null>(null);
+  const staging = useStaging();
   const [syncingSearch, setSyncingSearch] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
 
@@ -182,7 +185,7 @@ export function ReviewConsole({
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
-            disabled={syncingSearch}
+            disabled={staging || syncingSearch}
             onClick={() => void handleSyncSearchNow()}
             className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-3.5 py-2 text-xs font-bold text-white shadow-xs hover:bg-emerald-800 disabled:opacity-60"
           >

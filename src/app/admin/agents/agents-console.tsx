@@ -90,7 +90,10 @@ const ORACLE_AGENTS = [
 
 type CreatorTab = 'family' | 'vehicle' | 'part' | 'alias' | 'diagnostic';
 
+import { useStaging } from '../environment';
+
 export function AgentsConsole() {
+  const staging = useStaging();
   const [data, setData] = useState<AgentsPayload | null>(null);
   const [loading, setLoading] = useState(true);
   const [busyAgent, setBusyAgent] = useState<string | null>(null);
@@ -325,7 +328,7 @@ export function AgentsConsole() {
                 <button
                   type="button"
                   onClick={() => void triggerAgent(ag.id)}
-                  disabled={busyAgent !== null}
+                  disabled={staging || busyAgent !== null}
                   className="inline-flex items-center gap-1.5 rounded-xl bg-[#103f39] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#145049] disabled:opacity-50"
                 >
                   <Play className="h-3.5 w-3.5" />

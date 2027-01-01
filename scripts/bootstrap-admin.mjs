@@ -19,7 +19,10 @@ if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 255)
 if (!promoteOnly && !/^\$2[aby]\$1[2-5]\$[./A-Za-z0-9]{53}$/.test(hash ?? ''))
   stop('Provide ADMIN_PASSWORD_HASH with bcrypt cost 12–15, or use the private PowerShell prompt.');
 
-const db = postgres(url, {max:1, onnotice:()=>{}});
+if (promoteOnly && process.env.CONFIRM_OWNER_EMAIL?.trim().toLowerCase() !== email)
+  stop('Repeat the verified owner address privately to authorize this promotion.');
+
+const db = postgres(url, {ssl:'require',max:1, onnotice:()=>{}});
 try {
   await db.begin('isolation level serializable', async sql => {
     const users = await sql`SELECT id, role FROM public.users WHERE lower(email)=${email} FOR UPDATE`;
@@ -27,7 +30,9 @@ try {
     if (users.length) {
       const {id,role} = users[0];
       if (role === 'admin') return;
-      if (!promoteOnly) throw Error();
+      if (!promoteOnly || role !== 'viewer') throw Error();
+      const identity = await sql`SELECT 1 FROM public.google_identities WHERE user_id=${id}`;
+      if (identity.length !== 1) throw Error();
       await sql`UPDATE public.users SET role='admin' WHERE id=${id}`;
       await sql`INSERT INTO public.account_security(user_id,session_epoch) VALUES (${id},1)
         ON CONFLICT (user_id) DO UPDATE SET session_epoch=account_security.session_epoch+1`;
@@ -40,6 +45,6 @@ try {
   });
   console.log(target, 'admin role verified. Existing passwords are unchanged.');
 } catch {
-  console.error('Admin setup rolled back. Existing accounts require --promote-existing and a verified owner.');
+  console.error('Admin setup rolled back. Only an explicitly confirmed, Google-linked viewer can be promoted.');
   process.exitCode=1;
 } finally {await db.end();}

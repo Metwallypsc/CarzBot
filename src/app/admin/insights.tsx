@@ -7,7 +7,7 @@ const operations = {
   accounts: 'الحسابات حتى نهاية الفترة',
   registrations: 'تسجيلات جديدة',
   searches: 'عمليات البحث',
-  questions: 'أسئلة البحث المقدّرة',
+  questions: 'عمليات بحث بصيغة سؤال',
   missing: 'بلا نتائج',
 };
 const audience = {
@@ -37,7 +37,7 @@ const titles = {
   path: 'مسارات التنقل',
   exit: 'آخر صفحة في الجلسة',
   feature: 'استخدام المزايا والتفاعلات',
-  questions: 'الأسئلة المتكررة',
+  questions: 'عبارات بحث متكررة بصيغة سؤال',
   gaps: 'بحث متكرر بدون نتائج',
 };
 
@@ -183,7 +183,7 @@ export async function Insights({ params }: { params: Record<string, string | str
       <h2 className="text-lg font-black">تفاصيل الأداء</h2>
       <Rankings titles={titles} rows={[...(traffic?.ranking ?? []), ...(ops?.ranking ?? [])]} />
       <p className="text-xs leading-6 text-slate-500">
-        نقدّر الأسئلة بعلامات الاستفهام وكلمات السؤال في البحث. نعرض حتى ٥٠٠ عبارة متكررة بعد التصفية. آخر صفحة
+        نصنّف عبارات البحث حسب كلمات السؤال وعلامات الاستفهام. لا تقيس هذه الأرقام أسئلة المحادثة. نعرض حتى ٥٠٠ عبارة متكررة بعد التصفية. آخر صفحة
         مؤشر على نهاية الجلسة وقد تكون الزيارة ناجحة.
       </p>
     </section>

@@ -4,6 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "staging:build": "node scripts/staging.mjs --build",
+    "staging": "node scripts/staging.mjs",
+    "admin:staging": "powershell.exe -NoProfile -File scripts/setup-admin.ps1",
     "build": "next build",
     "start": "next start -p 3000",
     "lint": "eslint",

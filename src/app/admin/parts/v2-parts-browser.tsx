@@ -47,6 +47,8 @@ const SOURCE_OPTIONS = [
   { value: 'mann_catalog', label: 'كتالوج MANN-FILTER' },
 ];
 
+import { useStaging } from '../environment';
+
 export function V2PartsBrowser({
   initialItems,
   initialTotal,
@@ -64,6 +66,7 @@ export function V2PartsBrowser({
   const [busyId, setBusyId] = useState<string | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editArabicVal, setEditArabicVal] = useState('');
+  const staging = useStaging();
   const [syncingSearch, setSyncingSearch] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
 
@@ -194,7 +197,7 @@ export function V2PartsBrowser({
           <button
             type="button"
             onClick={() => void triggerSyncSearch()}
-            disabled={syncingSearch}
+            disabled={staging || syncingSearch}
             className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-3.5 py-2 text-xs font-bold text-white hover:bg-emerald-800 disabled:opacity-60"
           >
             <RefreshCw size={14} className={syncingSearch ? 'animate-spin' : ''} />
