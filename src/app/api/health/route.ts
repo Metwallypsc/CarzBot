@@ -24,9 +24,11 @@ export async function GET() {
   const started = Date.now();
   try {
     const v2 = getV2Sql();
-    const [, ts, bridgeOk, v2Counts] = await Promise.all([
+    const [app, ts, bridgeOk, v2Counts] = await Promise.all([
       sqlClient`SELECT
+        (SELECT count(*) FROM users WHERE false),
         (SELECT count(*) FROM search_events WHERE false),
+        to_regclass('public.product_events') IS NOT NULL AS analytics_ready,
         (SELECT count(*) FROM search_result_feedback WHERE false),
         (SELECT count(*) FROM carzbot_supplier_offers WHERE false)`,
       typesenseHealth(),
@@ -62,12 +64,15 @@ export async function GET() {
     return NextResponse.json(
       {
         status: "ok",
+        analytics: app[0]?.analytics_ready ? "ready" : "unconfigured",
+        release: process.env.VERCEL_GIT_COMMIT_SHA?.match(/^[0-9a-f]{40}$/i)?.[0]?.slice(0, 12) ?? null,
         modelDirectory: "ready",
         publishedCatalog: "ready",
         engineV2: {
-          typesense: ts.ok ? "ready" : "unconfigured",
-          typesenseDocs: ts.numDocuments ?? 0,
-          oracleRedisBridge: bridgeOk ? "ready" : "unconfigured",
+          typesense: ts.ok ? "ready" : process.env.TYPESENSE_URL?.trim() ? "unavailable" : "unconfigured",
+          typesenseDocs: ts.numDocuments ?? null,
+          indexCountMatches: ts.ok ? ts.numDocuments === Number(v2Counts?.part_groups) : null,
+          oracleRedisBridge: bridgeOk ? "ready" : process.env.CARZBOT_BRIDGE_URL?.trim() ? "unavailable" : "unconfigured",
           v2Catalog: "ready",
           v2Stats: v2Counts,
         },

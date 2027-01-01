@@ -4,6 +4,7 @@ Logs every execution into `carzbot_v2.ingestion_runs` and updates `carzbot_v2.da
 so `/admin/agents` displays real-time status, durations, row counts, and errors.
 """
 import json
+import logging
 import os
 import time
 from typing import Any, Optional
@@ -34,7 +35,8 @@ def start_agent_run(
             ).fetchone()
             conn.commit()
             return int(row[0]), t0
-    except Exception:
+    except Exception as exc:
+        logging.warning('Run start telemetry unavailable (%s)', type(exc).__name__)
         return None, t0
 
 
@@ -93,5 +95,5 @@ def finish_agent_run(
                     (src_status, int(cnt), slug),
                 )
             conn.commit()
-    except Exception:
-        pass
+    except Exception as exc:
+        logging.warning('Run completion telemetry unavailable (%s)', type(exc).__name__)

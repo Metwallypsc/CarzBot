@@ -1,7 +1,7 @@
 import { chromium } from 'playwright';
 import { mkdir, writeFile } from 'node:fs/promises';
 
-const baseURL = process.env.CARZBOT_AUDIT_BASE || 'https://carzbot-demo.vercel.app';
+const baseURL = process.env.CARZBOT_AUDIT_BASE || 'http://127.0.0.1:3000';
 if (!['https://carzbot-demo.vercel.app','http://localhost:3000','http://127.0.0.1:3000'].includes(baseURL)) throw Error('Unexpected origin');
 const browser = await chromium.launch();
 const results = [];

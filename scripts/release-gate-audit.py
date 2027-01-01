@@ -21,7 +21,7 @@ import urllib.request
 from urllib.parse import urlparse
 from pathlib import Path
 
-BASE = os.environ.get("CARZBOT_AUDIT_BASE", "https://carzbot-demo.vercel.app").rstrip("/")
+BASE = os.environ.get("CARZBOT_AUDIT_BASE", "http://127.0.0.1:3000").rstrip("/")
 ROOT = Path(__file__).resolve().parents[1]
 OUT_JSON = Path(os.environ.get("CARZBOT_AUDIT_OUT", ROOT / "test-results" / "release-gates.json"))
 
@@ -122,7 +122,7 @@ def text_blob(data: dict) -> str:
 # =============================================================================
 # GATE 1: NEON PRODUCTION SQL INVARIANTS (via Node postgres helper)
 # =============================================================================
-def run_gate1(target="prod") -> dict:
+def run_gate1(target="staging") -> dict:
     node_script = r"""
 import postgres from 'postgres';
 import { readFileSync } from 'node:fs';
@@ -656,7 +656,7 @@ def run_api_suite(suite_name: str, cases: list) -> dict:
 
 def main():
     print(f"Running CarzBot Release Gate Audit against {BASE} ...", flush=True)
-    target = os.environ.get("CARZBOT_AUDIT_TARGET", "prod")
+    target = os.environ.get("CARZBOT_AUDIT_TARGET", "staging")
     if (target, BASE) not in {("prod", "https://carzbot-demo.vercel.app"), ("staging", "http://localhost:3000"), ("staging", "http://127.0.0.1:3000")}:
         raise ValueError("Mismatched web and database audit targets")
     g1 = run_gate1(target)
