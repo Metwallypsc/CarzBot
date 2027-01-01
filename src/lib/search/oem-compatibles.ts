@@ -60,6 +60,7 @@ export async function resolveOemCompatibles(
   const aftermarketMap = new Map<string, OemAftermarketItem>();
   const vehicleMap = new Map<string, OemVehicleFitment>();
   const offerMap = new Map<string, OemSupplierOfferItem>();
+  let activeIds: string[] = [];
   let category: string | null = null;
   let partNameAr: string | null = null;
   let partNameEn: string | null = null;
@@ -76,7 +77,7 @@ export async function resolveOemCompatibles(
       LIMIT 12
     `) as unknown as Array<{ id: string; category: string; name_ar: string; name_en: string }>;
 
-    const activeIds = matchedGroups
+    activeIds = matchedGroups
       .filter(g => !overrides.get(g.id)?.suppressed)
       .map(g => g.id);
 
@@ -138,7 +139,7 @@ export async function resolveOemCompatibles(
       }
 
       for (const vf of vfRows) {
-        const vk = `${vf.brand_en.toLowerCase()}|${vf.model_en.toLowerCase()}`;
+        const vk = JSON.stringify([vf.brand_en.toLowerCase(),vf.model_en.toLowerCase(),vf.years_label,vf.engine_spec]);
         if (!vehicleMap.has(vk)) {
           vehicleMap.set(vk, {
             brand: vf.brand_en,
@@ -151,33 +152,29 @@ export async function resolveOemCompatibles(
     }
   }
 
-  // Attach live supplier offers matching any resolved part number (fail-soft)
+  // Listings are scoped to resolved part groups. The app and catalog can be separate databases.
   try {
-    const lookupKeys = [
-      normalized,
-      ...[...aftermarketMap.values()].map(a => a.normalized),
-      ...[...oeMap.values()].map(o => o.normalized),
-    ].slice(0, 40);
-    const offerRows = (await sqlClient`
-      SELECT supplier_name, price_egp, stock, mpn
-      FROM carzbot_supplier_offers
-      WHERE active = TRUE AND stock <> 'sold_out' AND expires_at > now()
-        AND upper(regexp_replace(mpn, '[^A-Za-z0-9]', '', 'g')) = ANY(${lookupKeys}::text[])
+    const offerRows = activeIds.length ? await sqlClient`
+      SELECT s.name AS supplier_name, o.price_egp, o.stock, o.id
+      FROM carzbot_supplier_offers o JOIN suppliers s ON s.id = o.supplier_id
+      WHERE o.active AND o.stock <> 'sold_out' AND o.expires_at > now()
+        AND o.result_id = ANY(${activeIds}::text[])
+      ORDER BY (o.stock='available') DESC, o.price_egp, o.id
       LIMIT 20
-    `) as unknown as Array<{ supplier_name: string; price_egp: number | null; stock: string; mpn: string }>;
+    ` : [];
     for (const o of offerRows) {
-      const ok = `${o.supplier_name}|${o.mpn}`;
+      const ok = String(o.id);
       if (!offerMap.has(ok)) {
         offerMap.set(ok, {
-          supplier: o.supplier_name,
-          priceEgp: typeof o.price_egp === 'number' ? o.price_egp : null,
-          stock: o.stock === 'available' ? 'available' : 'limited',
-          mpn: o.mpn,
+          supplier: String(o.supplier_name),
+          priceEgp: Number(o.price_egp),
+          stock: o.stock === 'available' ? 'available' : 'order',
+          mpn: raw,
         });
       }
     }
   } catch {
-    // Supplier offers table optional
+    console.warn('Supplier offers unavailable for compatible parts');
   }
 
   const matchedSet = new Set<string>();

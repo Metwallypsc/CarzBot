@@ -20,7 +20,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'طلب غير صالح' }, { status: 403, headers });
   }
 
-  const parsed = bodySchema.safeParse(await boundedJson(request));
+  const parsed = bodySchema.safeParse(await boundedJson(request, 48 * 1024));
   if (!parsed.success) {
     return NextResponse.json(
       { error: 'أدخل رقم قطعة صحيح (4 خانات على الأقل مثل 26300-35504 أو 20009413).' },

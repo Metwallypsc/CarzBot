@@ -157,8 +157,6 @@ export async function attachOffersToFamilyParts(parts: FamilyPart[]): Promise<vo
           o.stock,
           o.sponsored,
           o.public_phone,
-          s.phone AS supplier_phone,
-          s.whatsapp AS supplier_whatsapp,
           o.price_egp,
           o.updated_at,
           o.expires_at,
@@ -181,8 +179,6 @@ export async function attachOffersToFamilyParts(parts: FamilyPart[]): Promise<vo
       const rid = String(r.result_id);
       const list = byId.get(rid) ?? [];
       const publicPhone = r.public_phone ? String(r.public_phone).trim() : null;
-      const supplierWhatsapp = r.supplier_whatsapp ? String(r.supplier_whatsapp).trim() : null;
-      const supplierPhone = r.supplier_phone ? String(r.supplier_phone).trim() : null;
       list.push({
         id: String(r.id),
         supplierName: String(r.supplier_name),
@@ -190,8 +186,8 @@ export async function attachOffersToFamilyParts(parts: FamilyPart[]): Promise<vo
         priceEgp: Number(r.price_egp),
         stock: r.stock === 'order' ? 'order' : 'available',
         sponsored: Boolean(r.sponsored),
-        phone: publicPhone || supplierPhone || null,
-        whatsapp: publicPhone || supplierWhatsapp || supplierPhone || null,
+        phone: publicPhone,
+        whatsapp: publicPhone,
         updatedAt: new Date(String(r.updated_at)).toISOString(),
         expiresAt: new Date(String(r.expires_at)).toISOString(),
       });
