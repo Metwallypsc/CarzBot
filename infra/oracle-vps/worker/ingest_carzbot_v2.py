@@ -21,8 +21,9 @@ from prefect import flow, get_run_logger, task
 from prefect.runtime import flow_run
 
 from agent_telemetry import finish_agent_run, start_agent_run
+from collection_quality import clean_links, engine_codes, refresh_file
 
-CACHE_DIR = Path("/cache/bronze")
+CACHE_DIR = Path(os.environ.get("CARZBOT_BRONZE_CACHE", "/cache/bronze"))
 CACHE_DIR.mkdir(parents=True, exist_ok=True)
 
 FAMILY_SLUGS = [
@@ -624,9 +625,10 @@ def download_s3_bronze() -> dict[str, Path]:
         "raw/sqlite/kyb_spring.sqlite",
     ]
     paths: dict[str, Path] = {}
+    refreshed = 0
     for key in keys:
         local = CACHE_DIR / key.replace("/", "__")
-        s3.download_file(bucket, key, str(local))
+        refreshed += int(refresh_file(s3, bucket, key, local))
         paths[key] = local
 
     # Optional permanent Bedrock Arabic translation dictionary cache (zero-cost reuse across nightly runs!)
@@ -639,7 +641,7 @@ def download_s3_bronze() -> dict[str, Path]:
     except Exception:
         logger.info("No cached silver/arabic_translations.json yet — using default Arabic category labels")
 
-    logger.info("Downloaded %d Bronze artifacts from s3://%s", len(paths), bucket)
+    logger.info("Bronze artifacts refreshed=%d reused=%d", refreshed, len(keys) - refreshed)
     return paths
 
 
@@ -665,7 +667,7 @@ def _load_ar_cache(paths: dict[str, Path]) -> dict[str, str]:
     return {}
 
 
-@task(name="load-egypt-master-families")
+@task(name="load-egypt-master-families", retries=2, retry_delay_seconds=15)
 def load_egypt_master_families(paths: dict[str, Path]) -> dict[str, Any]:
     logger = get_run_logger()
     vehicle_rows = []
@@ -691,7 +693,7 @@ def load_egypt_master_families(paths: dict[str, Path]) -> dict[str, Any]:
             pop = model_popularity(brand_en, model_en)
             powertrain = "ev" if "ev" in m_slug.lower() else ("hybrid" if "hybrid" in model_en.lower() else "ice")
             photo = (m.get("photo") or {}).get("src", "") if isinstance(m.get("photo"), dict) else ""
-            engines = [str(e) for e in (m.get("engines") or []) if e]
+            engines = engine_codes(m.get("engines") or [])
             # Strict Egypt-Only Gate: non-Egypt Russian VGV trims stay indexed for OEM lookup but sold_in_egypt=FALSE
             sold_eg = m_slug not in {"u70-plus", "tx7", "f16", "bolden-s6", "bolden-s7", "bolden-s9"}
             vehicle_rows.append((
@@ -808,7 +810,7 @@ def load_egypt_master_families(paths: dict[str, Path]) -> dict[str, Any]:
             if len(stripped) >= 2:
                 row = (*row[:3], stripped, *row[4:])
         cleaned_fit_rows.append(row)
-    fitment_rows = cleaned_fit_rows
+    part_number_rows, fitment_rows, quality = clean_links(part_number_rows, cleaned_fit_rows)
 
     with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
         with conn.cursor() as cur:
@@ -837,6 +839,8 @@ def load_egypt_master_families(paths: dict[str, Path]) -> dict[str, Any]:
                   years_label = EXCLUDED.years_label,
                   sold_in_egypt = EXCLUDED.sold_in_egypt,
                   updated_at = now()
+                WHERE (egypt_vehicles.model_en, egypt_vehicles.egypt_popularity, egypt_vehicles.years_label, egypt_vehicles.sold_in_egypt)
+                   IS DISTINCT FROM (EXCLUDED.model_en, EXCLUDED.egypt_popularity, EXCLUDED.years_label, EXCLUDED.sold_in_egypt)
                   -- Preserves Phase 1 active/hidden family gate and exact 1:1 photo_url hygiene
                 """,
                 vehicle_rows,
@@ -855,6 +859,10 @@ def load_egypt_master_families(paths: dict[str, Path]) -> dict[str, Any]:
                       warnings = EXCLUDED.warnings,
                       safety_sensitive = carzbot_v2.part_groups.safety_sensitive OR EXCLUDED.safety_sensitive,
                       updated_at = now()
+                    WHERE part_groups.active AND COALESCE(part_groups.source_proof, '') = ''
+                      AND ((part_groups.name_en, part_groups.name_ar, part_groups.specs, part_groups.warnings)
+                          IS DISTINCT FROM (EXCLUDED.name_en, EXCLUDED.name_ar, EXCLUDED.specs, EXCLUDED.warnings)
+                          OR (EXCLUDED.safety_sensitive AND NOT part_groups.safety_sensitive))
                       -- Preserves Phase 1 quarantine governance, source_proof, and reclassified system_slug/category
                     """,
                     fresh_pg_rows,
@@ -879,6 +887,7 @@ def load_egypt_master_families(paths: dict[str, Path]) -> dict[str, Any]:
                     VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
                     ON CONFLICT (part_group_id, brand_en, model_en, years_label, fitment_role) DO UPDATE SET
                       egypt_rank_score = GREATEST(carzbot_v2.vehicle_fitments.egypt_rank_score, EXCLUDED.egypt_rank_score)
+                    WHERE vehicle_fitments.egypt_rank_score < EXCLUDED.egypt_rank_score
                     """,
                     fresh_fit_rows,
                 )
@@ -923,6 +932,7 @@ def load_egypt_master_families(paths: dict[str, Path]) -> dict[str, Any]:
         pass
 
     stats = {
+        **quality,
         "egypt_vehicles": len(vehicle_rows),
         "master_and_vgv_groups": len(part_group_rows),
         "part_numbers": len(part_number_rows),
@@ -933,7 +943,7 @@ def load_egypt_master_families(paths: dict[str, Path]) -> dict[str, Any]:
     return {"stats": stats, "gatekeeper": list(egypt_model_tokens)}
 
 
-@task(name="ingest-egypt-filtered-bronze-catalogs")
+@task(name="ingest-egypt-filtered-bronze-catalogs", retries=2, retry_delay_seconds=15)
 def ingest_egypt_filtered_bronze_catalogs(paths: dict[str, Path], gatekeeper_list: list[tuple[str, str]]) -> dict[str, int]:
     logger = get_run_logger()
     gatekeeper = set((b, m) for b, m in gatekeeper_list)
@@ -1165,14 +1175,10 @@ def ingest_egypt_filtered_bronze_catalogs(paths: dict[str, Path], gatekeeper_lis
         kyb_spring_kept += 1
     scon.close()
 
-    unique_pn = list({(r[0], r[1], r[3], r[4]): r for r in pn_rows}.values())
-    unique_fit = list({(r[0], r[2], r[3], r[4], r[12]): r for r in fit_rows}.values())
+    unique_pn, unique_fit, quality = clean_links(pn_rows, fit_rows)
 
     with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
         with conn.cursor() as cur:
-            # Remove any mis-prefixed mann:NGK* rows from prior run before upserting clean brand prefixes
-            cur.execute("DELETE FROM carzbot_v2.part_groups WHERE id LIKE 'mann:NGK%' OR id LIKE 'mann:BOSCH%' OR id LIKE 'mann:DENSO%'")
-
             # CRITICAL GUARD: Snapshot already-curated/quarantined part_group IDs so nightly Bronze sync NEVER
             # re-inserts old '2014–present' (year_to=2027) Corolla CU1919/DCF805A rows, old '2004–present' Sportage
             # KYB rows, Arabic model_en titles, or overwrites cleaned name_en/category on locked part_groups!
@@ -1204,6 +1210,10 @@ def ingest_egypt_filtered_bronze_catalogs(paths: dict[str, Path], gatekeeper_lis
                       source_kind = EXCLUDED.source_kind,
                       safety_sensitive = carzbot_v2.part_groups.safety_sensitive OR EXCLUDED.safety_sensitive,
                       updated_at = now()
+                    WHERE part_groups.active AND COALESCE(part_groups.source_proof, '') = ''
+                      AND ((part_groups.name_en, part_groups.name_ar, part_groups.category, part_groups.system_slug, part_groups.source_kind)
+                          IS DISTINCT FROM (EXCLUDED.name_en, EXCLUDED.name_ar, EXCLUDED.category, EXCLUDED.system_slug, EXCLUDED.source_kind)
+                          OR (EXCLUDED.safety_sensitive AND NOT part_groups.safety_sensitive))
                       -- Preserves Phase 1 quarantine governance (active, verification_status, quarantine_reason, source_proof)
                     """,
                     fresh_pg_rows,
@@ -1233,6 +1243,7 @@ def ingest_egypt_filtered_bronze_catalogs(paths: dict[str, Path], gatekeeper_lis
         conn.commit()
 
     res = {
+        **quality,
         "bronze_part_groups": len(fresh_pg_rows),
         "bronze_part_numbers": len(fresh_pn_rows),
         "bronze_fitments": len(fresh_fit_rows),
@@ -1566,13 +1577,19 @@ def check_catalog_snapshot(conn) -> dict[str, int]:
 def carzbot_bronze_to_silver_sync(trigger_kind: str = "scheduled") -> dict[str, Any]:
     fid = str(getattr(flow_run, "id", "") or "")
     run_id, t0 = start_agent_run("nightly-egypt-sync", "bronze_master_families", trigger_kind, fid)
+    summary = {}
     try:
         paths = download_s3_bronze()
         master = load_egypt_master_families(paths)
         bronze = ingest_egypt_filtered_bronze_catalogs(paths, master["gatekeeper"])
+        summary["quality"] = {
+            key: master["stats"][key] + bronze[key]
+            for key in ("received", "accepted", "rejected", "duplicates")
+        }
         ts = sync_typesense_live_index()
         gate = ts["quality_gate"]
         summary = {
+            **summary,
             "completed_at_utc": datetime.now(timezone.utc).isoformat(),
             "master": master["stats"],
             "bronze_egypt_filtered": bronze,
@@ -1583,7 +1600,7 @@ def carzbot_bronze_to_silver_sync(trigger_kind: str = "scheduled") -> dict[str, 
             run_id,
             t0,
             status="succeeded",
-            records_read=master["stats"]["fitments"] + bronze["bronze_fitments"],
+            records_read=summary["quality"]["received"],
             records_written=ts["indexed_docs"],
             records_quarantined=0,
             summary=summary,
@@ -1603,7 +1620,8 @@ def carzbot_bronze_to_silver_sync(trigger_kind: str = "scheduled") -> dict[str, 
             run_id,
             t0,
             status="failed",
-            error_message=str(exc),
+            summary=summary,
+            error_message=f"Nightly sync failed ({type(exc).__name__}). Check the protected flow logs.",
             source_updates=[("bronze_master_families", "failed", 0)],
         )
         raise
