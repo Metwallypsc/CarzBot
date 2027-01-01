@@ -349,5 +349,33 @@
       "https://www.autodoc.co.uk/kyb/14763810",
       "https://spareto.com/products/kyb-shock-absorber/3348039"
     ]
+  },
+  {
+    "vehicle": "changan-gwm:byd-f3",
+    "model": "F3 (3A)",
+    "generation": "F3",
+    "variant": "F3 saloon 3A, BYD473QE only, original BYDF3-1109132",
+    "engine": "BYD473QE 1.5 80 kW",
+    "years": [
+      2012,
+      2026
+    ],
+    "brand": "BYD",
+    "category": "air_filter",
+    "name": "Engine Air Filter · F3 · BYD473QE",
+    "arabic": "فلتر هواء المحرك لبي واي دي F3",
+    "position": "Engine intake",
+    "specs": "Length 287 mm · Width 149 mm · Height 61 mm",
+    "warnings": "لمحرك BYD473QE سعة ١٫٥ فقط. طابق رقم الفلتر الأصلي ومقاس علبة الهواء قبل الشراء. لا يشمل محرك 4G15S.",
+    "oe": "BYDF3-1109132",
+    "supplier": "MANN-FILTER",
+    "mpn": "C 2620",
+    "sources": [
+      "https://www.mann-filter.com/mea-en/catalogue/search-results/product.html/c2620_mann-filter.html",
+      "https://azfilter.jp/catalogue/catalogue/575684",
+      "https://www.highfil.com/Productdetail.aspx?ppid=5931",
+      "https://spareto.com/products/mann-filter-air-filter/c-2620"
+    ],
+    "sharedProduct": "review:toyota-lexus:toyota-corolla-e120:C2620"
   }
 ]

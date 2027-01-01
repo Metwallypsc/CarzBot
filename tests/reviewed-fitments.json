@@ -414,5 +414,37 @@
         ]
       }
     ]
+  },
+  {
+    "query": "فلتر هواء بي واي دي F3",
+    "forbidden": [
+      "C 2964",
+      "17801-0D020"
+    ],
+    "parts": [
+      {
+        "category": "air_filter",
+        "position": "Engine intake",
+        "specs": "Length 287 mm · Width 149 mm · Height 61 mm",
+        "oemNumbers": [
+          "BYDF3-1109132"
+        ],
+        "replacements": [
+          {
+            "brand": "MANN-FILTER",
+            "mpn": "C 2620"
+          }
+        ],
+        "engine": "BYD473QE 1.5 80 kW",
+        "generation": "F3",
+        "years": "2012–2026",
+        "sources": [
+          "https://www.mann-filter.com/mea-en/catalogue/search-results/product.html/c2620_mann-filter.html",
+          "https://azfilter.jp/catalogue/catalogue/575684",
+          "https://www.highfil.com/Productdetail.aspx?ppid=5931",
+          "https://spareto.com/products/mann-filter-air-filter/c-2620"
+        ]
+      }
+    ]
   }
 ]

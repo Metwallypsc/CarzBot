@@ -50,7 +50,7 @@ try {
         ([maker,code,kind,url]) => ({part_group_id:id,brand:maker,mpn:code,mpn_norm:normalize(code),
           kind,confidence_tier:'manufacturer_catalog',brand_rank:98,source_url:url,notes:variant}));
       const fit = {part_group_id:id,vehicle_id:vehicle,brand_en:brand,model_en:model,years_label:start+'–'+end,
-        year_from:start,year_to:end,engine_spec:engine,region:['Peugeot','Skoda'].includes(brand)?'European':'Japanese_Korean',shared_number:oe,
+        year_from:start,year_to:end,engine_spec:engine,region:brand==='BYD'?'Chinese':['Peugeot','Skoda','Fiat'].includes(brand)?'European':'Japanese_Korean',shared_number:oe,
         confidence_tier:'manufacturer_catalog',is_egypt_market:true,fitment_role:'native',egypt_rank_score:98,
         source_url:sources[0],notes:variant};
       const [existing] = await sql`SELECT ${sql(Object.keys(group))} FROM part_groups WHERE id=${id}`;
@@ -61,9 +61,19 @@ try {
             !isDeepStrictEqual([...fits],[fit])) throw Error('Drift '+id);
         continue;
       }
-      const [collision] = await sql`SELECT 1 FROM part_numbers n JOIN part_groups g ON g.id=n.part_group_id
-        WHERE g.active AND g.id<>${base} AND n.mpn_norm IN ${sql(numbers.map(n=>n.mpn_norm))} LIMIT 1`;
-      if (collision) throw Error('Review duplicate '+id);
+      // Sharing a supplier SKU does not transfer OE numbers, applications or evidence.
+      const collisions = await sql`SELECT g.id,g.source_kind,n.brand,n.kind,n.mpn_norm,g.category,g.position,g.specs
+        FROM part_numbers n JOIN part_groups g ON g.id=n.part_group_id
+        WHERE g.active AND g.id<>${base} AND n.mpn_norm IN ${sql(numbers.map(n=>n.mpn_norm))}`;
+      if (collisions.length || item.sharedProduct) {
+        const [other]=collisions;
+        if (collisions.length!==1 || other.id!==item.sharedProduct || other.source_kind!=='ws2_reverified' ||
+            other.brand!==supplier || other.kind!=='aftermarket' || other.mpn_norm!==normalize(mpn) ||
+            other.category!==category || other.position!==position || other.specs!==specs ||
+            !catalog.some(c=>['review',c.vehicle,normalize(c.mpn)].join(':')===other.id &&
+              c.vehicle!==vehicle && c.supplier===supplier && c.oe!==oe && c.engine!==engine &&
+              c.sources[0]!==sources[0] && c.sources[1]!==sources[1])) throw Error('Review duplicate '+id);
+      }
       await sql`INSERT INTO part_groups ${sql(group)}`;
       await sql`INSERT INTO part_numbers ${sql(numbers)}`;
       await sql`INSERT INTO vehicle_fitments ${sql(fit)}`;
