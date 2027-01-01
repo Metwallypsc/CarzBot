@@ -3,6 +3,7 @@ import {isSameOrigin} from "@/lib/guest-session";
 import { NextResponse } from "next/server";
 import { createHash } from "node:crypto";
 import bcrypt from "bcryptjs";
+import { reportLater } from "@/lib/record-event";
 import { z } from "zod";
 import { sqlClient } from "@/db";
 import { reserveRate } from "@/lib/rate-limit";
@@ -19,6 +20,7 @@ export async function POST(req:Request){
   // Token consumption and account creation are one atomic SQL statement. No privilege supplied by client.
   const rows=await sqlClient`WITH consumed AS (DELETE FROM signup_tokens WHERE token_hash=${hash} AND expires_at>now() RETURNING email,name), created AS (INSERT INTO users(email,name,password_hash,role) SELECT email,name,${passwordHash},'viewer' FROM consumed ON CONFLICT(email) DO NOTHING RETURNING id) INSERT INTO account_security(user_id,email_verified) SELECT id,true FROM created RETURNING user_id`;
   if(!rows.length)return NextResponse.json({error:"الرابط انتهى أو الحساب موجود بالفعل."},{status:400,...noStore});
+  reportLater({ kind: 'registration', page: 'register', label: 'credentials' }, String(rows[0].user_id));
   return NextResponse.json({ok:true},noStore);
  }catch{return NextResponse.json({error:"تعذر تأكيد الحساب مؤقتًا."},{status:503,...noStore});}
 }

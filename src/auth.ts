@@ -5,6 +5,7 @@ import Credentials from "next-auth/providers/credentials";
 import { googleConfigured } from "@/lib/auth-config";
 import bcrypt from "bcryptjs";
 import { sqlClient } from "@/db";
+import { reportLater } from "@/lib/record-event";
 import { privateScope,reserveRate } from "@/lib/rate-limit";
 
 const GOOGLE_DISCOVERY_URL = "https://accounts.google.com/.well-known/openid-configuration";
@@ -82,7 +83,10 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         ON CONFLICT (email) DO NOTHING RETURNING id
       ) INSERT INTO google_identities (subject, user_id)
         SELECT ${account.providerAccountId}, id FROM new_user RETURNING user_id`;
-      if(rows.length)return true;
+      if (rows.length) {
+        reportLater({ kind: 'registration', page: 'register', label: 'google' }, String(rows[0].user_id));
+        return true;
+      }
       // A simultaneous callback can have completed registration while we waited.
       return (await sqlClient`SELECT 1 FROM google_identities WHERE subject=${account.providerAccountId}`).length===1;
     },
@@ -105,6 +109,9 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       if (account || user) token.sessionEpoch=epoch;
       if (token.sessionEpoch !== epoch) return null;
       if (!["admin","staff","viewer"].includes(String(current.role))) return null;
+      if (account && current.role === 'viewer') {
+        reportLater({ kind: 'login', page: 'login', label: account.provider }, localId);
+      }
       token.role = current.role as "admin"|"staff"|"viewer";
       return token;
     },

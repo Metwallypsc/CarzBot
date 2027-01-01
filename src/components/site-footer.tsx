@@ -1,5 +1,6 @@
 import {getEnglish} from "@/lib/locale";
 import Link from 'next/link';
+import { Measurement } from './measurement';
 
 export async function SiteFooter(){
   const en=await getEnglish();
@@ -25,6 +26,7 @@ export async function SiteFooter(){
           <Link href="/privacy" className="transition hover:text-teal-900 hover:underline">
             {en ? 'Privacy' : 'الخصوصية'}
           </Link>
+          <Measurement en={en} />
         </nav>
       </div>
     </footer>

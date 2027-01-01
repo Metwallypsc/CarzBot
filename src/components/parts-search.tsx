@@ -32,6 +32,7 @@ import { ResultFeedback, type Vote } from '@/components/result-feedback';
 export type ModelOption = { id: number; label: string };
 
 import { SearchEntry } from './search-entry';
+import { measure } from './measurement';
 
 type CachedSearch = { votes?: Record<string, Vote>; query: string; hits: SearchHit[]; familyParts?: FamilyPart[]; ownerReports?: OwnerReport[]; evMatches?: EvSearchMatch[]; intent: Intent | null; remaining: number | null; externalEvidence: ExternalEvidence[]; community: CommunityGroup[]; eventId: string | null };
 
@@ -720,7 +721,7 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
       const data = await response.json();
       if (typeof data.remaining === 'number') setRemaining(data.remaining);
       if (response.status === 401) { setLocked(true); return; }
-      if (!response.ok) { setError(data.error ?? t("تعذّر البحث حاليًا.")); return; }
+      if (!response.ok) { measure('failure', 'search'); setError(data.error ?? t("تعذّر البحث حاليًا.")); return; }
       const next: CachedSearch = {
         query: text,
         hits: data.hits ?? [],
@@ -746,8 +747,9 @@ export function PartsSearch({ home = false, initialModelId, initialQuery = '', r
         const targetPath = home ? `/?q=${encodeURIComponent(text)}` : `/search?q=${encodeURIComponent(text)}`;
         window.history.replaceState(null, '', targetPath);
       }
-    } catch (e) {
-      console.error('Search request failed', e);
+    } catch {
+      measure('failure', 'search');
+      console.error('Search request failed');
       setError(t("تعذّر الاتصال. حاول مرة أخرى."));
     } finally {
       inFlightRef.current = false;

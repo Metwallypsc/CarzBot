@@ -10,13 +10,16 @@ export default async function Privacy() {
         <header className="space-y-2 border-b border-slate-200 pb-4">
           <h1 className="text-3xl font-bold text-slate-950">Privacy &amp; Data Policy</h1>
           <p className="text-sm text-slate-500">
-            Last updated: December 2026 · CarzBot Egypt Spare Parts Reference
+            Updated January 2027 · CarzBot Egypt Spare Parts Reference
           </p>
         </header>
 
         <p>
           CarzBot is a spare-parts cross-reference search engine tailored for vehicles sold in Egypt. We collect only
-          the minimum data required to operate user accounts, enforce fair usage, and improve verified catalog coverage.
+          the data required to operate accounts, enforce fair usage and improve catalog coverage.
+        </p>
+        <p>
+          Optional analytics are off by default. Use the footer checkbox to allow or stop them. We use random browser and visit cookies, a pseudonymous account code, page categories, actions, catalog choices, referral channel, browser and device family, country and Egyptian region where available. A visit expires after 30 minutes of inactivity. We exclude raw URLs, IPs and form contents from these reports. Events expire after 180 days and are removed in batches on subsequent measured visits. Do Not Track and Global Privacy Control override consent. Essential search history and quota records remain separate.
         </p>
 
         <section className="space-y-2">
@@ -93,13 +96,16 @@ export default async function Privacy() {
       <header className="space-y-2 border-b border-slate-200 pb-4">
         <h1 className="text-3xl font-bold text-slate-950">سياسة الخصوصية والبيانات</h1>
         <p className="text-sm text-slate-500">
-          آخر تحديث: ديسمبر 2026 · CarzBot محرك بحث قطع غيار السيارات في مصر
+          تحديث يناير 2027 · CarzBot محرك بحث قطع غيار السيارات في مصر
         </p>
       </header>
 
       <p>
         CarzBot محرك بحث متخصص في مراجع وبدائل قطع غيار السيارات في السوق المصري. نجمع فقط الحد الأدنى من البيانات
         اللازمة لتشغيل الحسابات، وحماية الخدمة من الاستخدام الآلي، وتحسين دقة وتغطية الكتالوجات الموثّقة.
+      </p>
+      <p>
+        إحصاءات الاستخدام اختيارية ومتوقفة افتراضيًا. يمكنك تفعيلها أو إيقافها أسفل الصفحة. نستخدم معرّفات عشوائية للمتصفح والزيارة ورمزًا مستعارًا للحساب، ونسجل فئات الصفحات والتفاعلات واختيارات الكتالوج ومصدر الزيارة ونوع الجهاز والمتصفح والدولة والمحافظة عند توفرها. تنتهي الزيارة بعد ٣٠ دقيقة من الخمول. لا تتضمن الإحصاءات عنوان الشبكة أو الروابط الكاملة أو نصوص النماذج. تنتهي صلاحية الأحداث بعد ١٨٠ يومًا ونحذفها على دفعات مع الزيارات اللاحقة. نحترم إشارات منع التتبع والتحكم العالمي بالخصوصية. سجل البحث وحصص الاستخدام منفصلان.
       </p>
 
       <section className="space-y-2">
