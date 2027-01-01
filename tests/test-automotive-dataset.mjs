@@ -275,3 +275,14 @@ assert.ok(degraded);
 assert.equal(degraded.source, 'offline_wmi');
 assert.equal(degraded.vehicle.make, 'Toyota');
 console.log('PASS live AutomotiveDataset REST endpoints, EPC figures, external provider, and fail-closed degradation');
+
+for(const status of [401,403,429]){
+  let calls=0;
+  const blocked=createAutomotiveDatasetProvider({env:{...mockEnv},fetchImpl:async()=>{
+    calls++;
+    return new Response(null,{status});
+  }});
+  for(let i=0;i<2;i++)assert.deepEqual(await blocked.search('Toyota Corolla oil filter',baseIntent,new AbortController().signal),[]);
+  assert.equal(calls,1);
+}
+console.log('PASS mocked authorization and quota cooldowns');

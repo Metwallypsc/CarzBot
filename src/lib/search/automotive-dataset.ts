@@ -443,6 +443,9 @@ function unwrapPayload(raw: unknown): Record<string, unknown> | null {
   return nested ?? rec;
 }
 
+// Do not retry an account-level denial on each visitor search. Scope cooldowns to the
+// configured environment and API product so VIN entitlements remain independent.
+const pausedProducts = new WeakMap<object, Map<string, number>>();
 async function fetchDatasetJson(
   path: string,
   options: {
@@ -458,6 +461,10 @@ async function fetchDatasetJson(
   const apiKey = env.AUTOMOTIVE_DATASET_API_KEY?.trim();
   if (!apiKey) return null;
 
+  const product = path.split(/[/?]/)[1];
+  const cooldowns = pausedProducts.get(env) ?? new Map<string, number>();
+  pausedProducts.set(env,cooldowns);
+  if ((cooldowns.get(product) ?? 0) > Date.now()) return null;
   const baseUrl = resolveBaseUrl(env);
   const url = `${baseUrl}${path.startsWith('/') ? path : '/' + path}`;
   const controller = new AbortController();
@@ -488,6 +495,9 @@ async function fetchDatasetJson(
       signal: controller.signal,
     });
     if (!res.ok) {
+      if (res.status===401 || res.status===403 || res.status===429) {
+        cooldowns.set(product,Date.now()+(res.status===429?60:900)*1000);
+      }
       await res.body?.cancel();
       return null;
     }
