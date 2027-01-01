@@ -11,11 +11,38 @@ On incident, freeze affected writes with operator approval. Repoint Vercel to th
 1. Review the diff from 842d3c4 on dev/launch-readiness-20270101. The first two green catalog review commits are themselves ahead of master. Require green application checks and separate evidence approval. GitHub currently reports no branch protection. The production alias is on an older master revision. Do not push to master as a test.
 2. Install using npm ci with Node 22.15 or later. Run npm run test:analytics, npm run test:collection, npm run test:search, npm run test:research and npm run check. The research suite uses the existing Python bridge dependencies. CI runs the deterministic analytics and collection checks plus existing web tests. CI does not release anything.
 3. Check out the approved web and worker sources separately. For staging, verify the connected Neon branch in the console, not only its local name. Keep MAIN_DATABASE_URL off hosted previews. Confirm the bridge and index belong to the correct environment or omit both and test the SQL path. Keep the public media CDN for image checks.
-4. Staging already has db/sql/post/0015_product_events.sql and infra/oracle-vps/sql/005_collection_history.sql. Applied together on Jan 1 after a custom dump and isolated test. Existing link timestamps stay null. Production has neither. After a separate production approval and fresh backup, use the reviewed app patch alone with npm run db:sql:post -- 0015 against the selected app DB. Apply the engine script via psql with ON_ERROR_STOP=1 against the verified catalog connection. Never run full setup on an existing installation. If the app is rolled back, keep the additive schema until retention and compatibility have been reviewed.
-5. Use the private PowerShell admin setup on staging with a new owner-controlled mailbox. Verify login and role. Existing viewer promotion and any production admin provisioning need an explicit identity and production authorization. Use an approved interactive Google user for callback verification. Use a verified Resend sender or a local test catcher. Do not log confirmation links.
-6. Run npm run check:runtime, npm run check:operations and npm run test:catalog. Failures block promotion. Start an isolated production build on 127.0.0.1 port 3000. Run npm run test:smoke, npm run test:launch and npm run test:demo. For staff coverage provide CARZBOT_QA_EMAIL and CARZBOT_QA_PASSWORD through the local process environment only. Both browser suites create test activity. Run the full release audit with the staging settings in README. Require 100 independently reviewed cases and no catalog violations.
+4. Staging has db/sql/post/0015_product_events.sql and infra/oracle-vps/sql/005_collection_history.sql, 006_evidence_review.sql and 007_product_references.sql. Main has none of these. After separate release approval, a fresh dump and successful isolated rehearsal, apply only the approved app patch with npm run db:sql:post -- 0015 against the confirmed app DB. Apply engine scripts in numeric order via psql with ON_ERROR_STOP=1 against the verified catalog connection. Existing link timestamps stay null. Review 007's two product-only seed records before applying. Never run full setup on an existing installation.
+5. Use [private staging setup](OWNER_REVIEW.md) on an unused owner-controlled address or explicitly confirm an already verified, linked Google viewer. Verify login and role. Production provisioning needs separate authorization. Use an approved interactive Google user for callback verification. Use a verified Resend sender or a local test catcher. Do not log confirmation links.
+6. Run npm run check:runtime, npm run check:operations and npm run test:catalog. Failures block promotion. Use the staging launcher below and run npm run test:smoke, npm run test:owner, npm run test:e2e and npm run test:demo. The owner suite supplies ephemeral credentials to its launch subprocess. Do not provide a personal password to tests. Both browser suites create test activity. Run the full release audit with the staging settings in README. Require 100 independently reviewed cases and no catalog violations.
 7. Before worker rollout, verify the host checkout against the selected revision including worker/collection_quality.py. Archive the previous source directory privately and record image digests and volume names. Use CARZBOT_WORKER_TAG set to an immutable release tag. Validate Compose with docker compose config -q. Check that S3 inputs and engine settings point to the intended environment. The host mounts ./worker over /app. Coordinate the swap outside scheduled jobs. Preserve the live Typesense alias until the gate passes. The new worker will refuse publication against today's data.
 8. After an individually approved deployment, record the Vercel revision, worker revision, prior alias, applied patches and backup location in the private change record. Use npm run check:operations -- --live and verify the selected SHA, OAuth callbacks, non-mutating probes, HTTPS, logs and next successful scheduled backup. Keep the main domain purchase deferred.
+
+## Current private staging
+
+Use **CarzBot Staging.cmd** or run `npm.cmd run staging:build` followed by `npm.cmd run staging` in the project directory with the local listener stopped. This requires the existing private configuration and installed dependencies. Open [health](http://localhost:3000/api/health) and require environment staging. Use [owner instructions](OWNER_REVIEW.md). Never use the ordinary production start command against mixed local configuration. The local launcher does not provision a hosted site.
+
+With staging running, run the following in a separate PowerShell window from the project. Test traffic is recorded. The owner suite creates and cleans up temporary staging credentials and a tagged pending submission. The audit intentionally exits nonzero for unmet gates.
+
+```powershell
+npm.cmd run test:owner
+npm.cmd run test:e2e
+npm.cmd run test:evidence
+node --env-file=.env.local tests/staging-evidence.mjs
+npm.cmd run evidence:inventory
+npm.cmd run check:operations
+npm.cmd run test:catalog
+$env:CARZBOT_AUDIT_BASE = 'http://127.0.0.1:3000'
+$env:CARZBOT_AUDIT_TARGET = 'staging'
+$env:CARZBOT_AUDIT_OUT = 'test-results/review-staging.json'
+python -X utf8 scripts/release-gate-audit.py
+```
+
+## Coordinated promotion and rollback
+
+1. Resolve the failures in [staging sign-off](STAGING_REPORT.md). Establish a protected preview using scoped variables only. Check the actual client callback, local and hosted mail rules, database branch, worker target and network latency. Keep production variables out of preview and never reuse the production bridge.
+2. With explicit release approval, record the previous alias and approved immutable web and worker builds, reconcile bind mounts and take a verified backup. Rehearse schema changes on a fresh restore. Compare distinct counts and application evidence. Reconcile main quarantine and reviewed data by individually reviewed changes. Do not copy a staging database, users or analytics to main. The staging-only importer must stay pinned to staging.
+3. Apply the additive schema in step 4 above before dependent code. Validate the main catalog with read-only checks before allowing any publication. Stage the reconciled worker outside the schedule window, keep writers paused during the controlled cutover, build a candidate index and check it independently. Keep the old index and alias. Promote the tested web build, switch only the approved index, verify role protections, HTTPS, media, OAuth, reporting and read-only probes, then resume the agreed schedules and observe the next backup.
+4. On regression, stop the affected cutover, revert the web alias, index alias, mounted source and worker image together to the recorded compatible versions. Leave additive schema in place. Recheck operations, sessions, jobs, event recording and inventory. Reconcile writes in an isolated restore before any separately approved data recovery. No live rollback was performed.
 
 ## Portable restore
 

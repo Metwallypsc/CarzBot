@@ -8,6 +8,21 @@ Three unpaused Prefect schedules completed on Jan 1 at 01:00, 02:30 and 06:00 UT
 
 AWS us-east-1 provides the versioned bronze and separate media buckets. The scoped identity and inventory profile resolve to the same account. A 30-day expiry rule exists on bronze. Media has no observed versioning or lifecycle. December account-wide unblended cost was about USD 5.80. One stopped instance, one volume and one address need owner attribution before any savings decision. No project tag identified on the instance. Regional queries found zero RDS instances, Lambda functions, ECS clusters, ELBv2, NAT gateways, CodePipeline pipelines, log groups or metric alarms. No new services are needed.
 
+## Version comparison at owner review
+
+| Component | Observed source | Runtime and differences |
+|---|---|---|
+| GitHub master | e1cbbe2 | Remote review head 842d3c4 is newer. Branch protection was off |
+| Vercel production | 54edeb5, READY | 15 production-only variable entries at inspection. No equivalent dedicated preview provisioning observed |
+| Oracle worker | Exact SHA unknown | Bind-mounted source, no repository metadata or reliable revision label. Six file digests are consistent with the 54edeb5 tree. This cannot prove the full revision |
+| Local development | dev/launch-readiness-20270101, application code through 1e0724b | All nine original commits through 49509c6 retained. Use git rev-parse --short HEAD for the current documentation head |
+| Local staging | Production build of that application on port 3000 | Both database URLs point to the staging branch, live index and bridge unconfigured, no scheduled jobs, new session secret per start |
+| Main database | Previous schema and catalog | App 0015 and engine 005, 006 and 007 pending. Staging reviewed applications and quarantine history need separate reconciliation |
+
+Short SHA-256 prefixes of observed worker files help identify drift. Ingestion fd8f59f907 matches the deployed web tree. Cache API 368c244cec, backup 17b25b5a89 and the unchanged enrichment file share earlier history with 70246e4. Phase 4 12b774d283 matches 05d992a and telemetry c374f408d6 matches d1a4de3. Record a build revision and a full digest manifest of all mounted files before a future coordinated release.
+
+The existing production schedules run in UTC. Sync starts at 01:00, existing enrichment at 02:30 and backup at 06:00. The staging job page shows imported history only. S3 freshness is a dated snapshot from the authorized workstation. [Growth analysis](STAGING_REPORT.md) explains why a successful sync can have zero new parts.
+
 ## Operational checks
 
 - One worker online, three old worker registrations offline. The authenticated Prefect endpoint and bridge Redis ping passed. The running Caddyfile and worker Dockerfile matched the local originals. Compare Compose, worker bind mounts and the actual deployed image separately. A tag rollback alone cannot restore bind-mounted code.

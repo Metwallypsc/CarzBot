@@ -2,11 +2,15 @@
 
 CarzBot searches vehicle parts in English and Egyptian Arabic. A model name, a manufacturer listing and a customer report have different meanings. The UI preserves those distinctions even when the same identifier occurs in several sources.
 
+## Private owner review
+
+On the configured Windows PC, use [the staging instructions](OWNER_REVIEW.md) and [the latest results](STAGING_REPORT.md). The local staging launcher pins both database clients, isolates job controls and binds to the loopback interface. Check the environment marker before signing in. Do not run database setup on the existing installation.
+
 ## Local setup
 
 Use Node 22.15 or later and npm. Run `npm ci`, copy `.env.example` to `.env.local`, then set a separate staging database and a random, stable `AUTH_SECRET` of at least 32 characters. Use `AUTH_URL=http://localhost:3000`. Keep credentials and source downloads out of Git.
 
-For an empty isolated Neon branch, run `npm run db:setup`. That runs extension setup, Drizzle migrations, then the ordered SQL patches. For an existing branch already through 0012, review and apply `npm run db:sql:post -- 0013`, then `npm run db:sql:post -- 0014`. Skip patches already applied. Each numbered patch runs in one transaction. A web build never migrates or seeds a database. For a new staging administrator, follow [the private setup guide](docs/COMMERCIAL_LAUNCH_CHECKLIST.md). The CLI reads a private email and bcrypt hash and refuses to promote existing accounts by default. New public accounts are viewers.
+For an empty isolated Neon branch, run `npm run db:setup`. That runs extension setup, Drizzle migrations, then the ordered SQL patches. For an existing branch already through 0012, review and apply `npm run db:sql:post -- 0013`, then `npm run db:sql:post -- 0014` and `npm run db:sql:post -- 0015`. Engine patches are separate. See [deployment](DEPLOYMENT.md). Skip patches already applied. Each numbered patch runs in one transaction. A web build never migrates or seeds a database. For a new staging administrator, follow [the private setup guide](OWNER_REVIEW.md). The CLI reads a private email and bcrypt hash and refuses to promote existing accounts by default. New public accounts are viewers.
 
 Run `npm run dev -- --hostname 127.0.0.1` and visit [localhost](http://localhost:3000). Use the exact same origin for login and search.
 
@@ -30,7 +34,7 @@ CarzBot reads the active Egyptian directory and part applications from the carzb
 1. Run `npm run check:runtime` for authentication and catalog prerequisites, then `npm run catalog:coverage` for a report of explicit vehicle links. Free-text fitments require separate review.
 2. Verify a fresh PostgreSQL 18 backup and restore before data changes. Preview `node --env-file=.env.local scripts/quarantine-review.mjs` followed by `node --env-file=.env.local scripts/stage-reviewed.mjs`. Both roll back by default. Review the quarantine first if a replacement conflicts with an existing entry. Only the explicit `--apply-staging` option commits to the pinned staging branch. Recheck after each operation.
 3. Run `npm run test:search`, `npm run test:research`, `npm run check` and `npm run test:catalog`. The catalog test fails for missing evidence or an unmet coverage or safety rule.
-4. Run `npm run start -- --hostname 127.0.0.1`. In a second terminal run `npm run test:smoke` for the guest, admin access and fitment checks.
+4. For the pinned staging database, run `npm run staging:build` then `npm run staging`. In a second terminal run `npm run test:smoke` for the guest, admin access and fitment checks.
 5. Run the integrated audit in PowerShell. Keep both staging settings together. Both audits default to loopback and the database gate defaults to staging. These tests create guest search events.
 
 ```powershell

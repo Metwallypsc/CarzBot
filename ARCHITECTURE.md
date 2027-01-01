@@ -6,6 +6,14 @@ The Neon HTTP client and Drizzle serve public accounts, search events, feedback,
 
 Public search uses a same-origin POST, signed guest identity, rate and quota reservation, deterministic intent parsing, normalization and Arabic aliases. Suggestions and typo handling are independent from authoritative fitments. PostgreSQL is the catalog source, Typesense is a derived index. Request IDs permit idempotent retry. The retired chat route returns 410. Do not infer a chatbot transcript count from searches.
 
+## Owner review and evidence
+
+The local staging launcher allowlists process settings, pins both database clients to the dedicated Neon endpoint and binds only to loopback. Staging has a fresh session secret on every restart, no outbound mail or live job credentials and no remote index writes. The private password bootstrap trusts local database operators to supply an unused, owner-controlled address. An explicitly confirmed Google-linked viewer may be promoted after verified sign-in. Existing sessions become stale on promotion. The staff form rejects viewers and server actions and APIs enforce their own role checks.
+
+Engine patch 006 records first-seen part identities, aggregate input observations and immutable review decisions. The identity ledger keeps one brand and normalized number pair even after removal and re-import. Unknown historical arrival dates stay null. Current inventory totals and dated additions answer different questions. The evidence view fingerprints the group, numbers and applications. Review writes check that revision and the preceding review ID. New source data makes an old decision pending. Verification requires two approved, distinct publishers, a reason and a manual application check. The SQL release gate remains independent. Manual intake creates inactive claims.
+
+Engine patch 007 stores product-only identities. A bare normalized identifier with no eligible group can show a documented product when two publishers, including its maker, match the source policy. No vehicle, interchange, OE number or offer follows from that identity. The reviewed application fixtures keep separate OE and vehicle evidence even for a shared SKU. [Source decisions](STAGING_REPORT.md) cover all seven original gaps.
+
 See [infrastructure](INFRASTRUCTURE.md), [release procedure](DEPLOYMENT.md) and [audit](PROJECT_AUDIT.md).
 
 ## Reporting decisions
@@ -23,6 +31,6 @@ The existing PostgreSQL and Next.js stack provides the reports. Adding Plausible
 
 The existing bronze inputs are downloaded only when remote metadata changes or the local SHA-256 check fails. Temporary downloads are validated and replaced atomically. Normalization projects engine codes, filters market and range anomalies, deduplicates by the corresponding database constraint, skips reviewed groups and upserts changed values. Loader retries are bounded. The existing publication gate checks source coverage before index creation. The database load and index publication are separate transactions. A gate failure must be investigated even if the prior index remains healthy.
 
-Engine migration 005 records arrival times on new number links and fitments. Historical links keep NULL. The daily view counts surviving new links, and the quality view calculates inventory and anomalies. A 100,000-link target is distinct from component identity count. Per-batch accepted counts are validated inputs before lock checks. Rejected and duplicate rows describe normalization, not new writes. Earlier runs without these counters display missing values.
+Engine migration 005 records arrival times on new number links and fitments. Historical links keep NULL. The daily view counts surviving new links, and the quality view calculates inventory and anomalies. Progress toward 100,000 now counts unique manufacturer label and normalized number pairs in the current inventory. Per-batch accepted counts are validated inputs before lock checks. Rejected and duplicate rows describe normalization, not new writes. Earlier runs without these counters display missing values.
 
 The bilingual /brands directory uses active, Egypt-listed vehicles and separates brand, model and variant. It uses the existing deterministic typo matcher for non-numeric terms, includes a year filter and retains a link to technical family data. Text search and fitment eligibility remain with the existing engine. The public catalog uses [local brand assets](docs/brand-marks.md).
