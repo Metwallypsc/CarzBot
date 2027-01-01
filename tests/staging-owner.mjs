@@ -41,8 +41,96 @@ async function create(role) {
     assert.notEqual(setup({}), 0);
     assert.notEqual(setup({ CONFIRM_OWNER_EMAIL: email }, ['--promote-existing']), 0);
   }
-  return { email, password };
+  return { email, password, id: user.id, setup };
 }
+async function exportRows(page, button) {
+  const downloaded = page.waitForEvent('download');
+  await button.click();
+  const file = await downloaded;
+  try {
+    // Only numeric reports with static headers are read here. No raw search phrases or identities.
+    return readFileSync(await file.path(), 'utf8')
+      .replace(/^\uFEFF/, '')
+      .split('\r\n')
+      .map((line) => line.slice(1, -1).split('","'));
+  } finally {
+    await file.delete();
+  }
+}
+
+async function reconcileDashboard(page) {
+  await page.goto('/admin', { waitUntil: 'networkidle' });
+  const ranking = page.getByLabel('نوع التقرير');
+  const choices = await ranking.locator('option').evaluateAll((options) => options.map((o) => o.value));
+  assert.ok(choices.includes('gaps') && choices.includes('questions'));
+  for (const choice of choices) {
+    await ranking.selectOption(choice);
+    assert.equal(await ranking.inputValue(), choice);
+  }
+  await ranking.selectOption('gaps');
+  const search = page.getByLabel('بحث في التقرير');
+  const details = page.locator('section').filter({ has: ranking }).last();
+  const next = details.getByRole('button', { name: 'التالي', exact: true });
+  if (await next.count()) {
+    await next.click();
+    await details.getByText(/^2 \/ /).waitFor();
+    await details.getByRole('button', { name: 'السابق', exact: true }).click();
+  }
+  await search.fill('no-match-' + randomUUID());
+  await details.getByText('لا توجد بيانات مطابقة').waitFor();
+  await search.clear();
+
+  // Two closed UTC weeks avoid races with other QA traffic during this run.
+  const today = await page.locator('input[name=end]').getAttribute('max');
+  const date = (offset) => new Date(Date.parse(today) - offset * 86400000).toISOString().slice(0, 10);
+  await page.locator('input[name=start]').fill(date(7));
+  await page.locator('input[name=end]').fill(date(1));
+  await page.locator('select[name=device]').selectOption('mobile');
+  await page.locator('select[name=source]').selectOption('google');
+  await page.locator('input[name=country]').fill('EG');
+  await page.locator('main form button').first().click();
+  await page.waitForURL((url) => url.searchParams.get('source') === 'google');
+  const bars = page.locator('main button[aria-pressed]');
+  await bars.nth(6).waitFor();
+  assert.equal(await bars.count(), 7);
+  const chart = page.getByLabel('المؤشر اليومي');
+  const daily = await exportRows(page, page.locator('main section').filter({ has: chart }).last()
+    .getByRole('button', { name: /CSV/ }));
+  assert.equal(daily.length, 8);
+  for (const [i, key] of ['searches', 'joins', 'views', 'visitors'].entries()) {
+    await chart.selectOption(key);
+    await bars.nth(i).click();
+    const selected = await page.locator('main output').textContent();
+    assert.equal(selected.trim(), daily[i + 1][0] + ' · ' + daily[i + 1][i + 1]);
+    assert.equal(await bars.nth(i).getAttribute('aria-pressed'), 'true');
+  }
+  const rows = await exportRows(page, page.locator('main header button').first());
+  assert.equal(rows[0][1], date(7) + ' / ' + date(1));
+  const count = (label, period) => Number(rows.find((r) => r[0] === label)[period]);
+  for (const period of [1, 2]) {
+    const from = date(period * 7) + 'T00:00:00Z';
+    const until = date((period - 1) * 7) + 'T00:00:00Z';
+    const [expected] = await db`SELECT
+      (SELECT count(*)::int FROM users WHERE created_at < ${until}) AS accounts,
+      (SELECT count(*)::int FROM users WHERE created_at >= ${from} AND created_at < ${until}) AS registrations,
+      (SELECT count(*)::int FROM product_events WHERE occurred_at >= ${from} AND occurred_at < ${until}
+        AND kind='view' AND device='mobile' AND source='google' AND country='EG') AS views,
+      count(*)::int AS searches, count(*) FILTER(WHERE status='no_results')::int AS missing
+      FROM search_events WHERE created_at >= ${from} AND created_at < ${until}`;
+    assert.equal(count('الحسابات حتى نهاية الفترة', period), expected.accounts);
+    assert.equal(count('تسجيلات جديدة', period), expected.registrations);
+    assert.equal(count('بلا نتائج', period), expected.missing);
+    assert.equal(count('عمليات البحث', period), expected.searches);
+    assert.equal(count('مشاهدات الصفحات', period), expected.views);
+    if (period === 1) {
+      const sum = (index) => daily.slice(1).reduce((n, r) => n + Number(r[index]), 0);
+      assert.equal(sum(1), expected.searches);
+      assert.equal(sum(2), expected.registrations);
+      assert.equal(sum(3), expected.views);
+    }
+  }
+}
+
 async function session(page) {
   const r = await page.request.get('/api/auth/session');
   return (await r.json())?.user?.role;
@@ -129,6 +217,11 @@ try {
     '/evidence',
     '/offers',
     '/search-analytics',
+    '/car-makes',
+    '/car-models',
+    '/suppliers',
+    '/feedback',
+    '/catalogs',
   ]) {
     const r = await page.request.get('/admin' + path, { maxRedirects: 0 });
     assert.equal(r.status(), 307, path);
@@ -145,6 +238,24 @@ try {
       );
   }
   console.log('PASS viewer denied on admin pages and APIs, automatic promotion refused');
+
+  // Only the just-created test viewer is linked. No Google account or real OAuth callback is involved.
+  phase = 'owner confirmation and session invalidation';
+  const subject = 'fixture-' + randomUUID();
+  await db`INSERT INTO public.google_identities(subject,user_id) VALUES(${subject},${viewer.id})`;
+  const grant = (confirmation) =>
+    viewer.setup({ CONFIRM_OWNER_EMAIL: confirmation }, ['--promote-existing']);
+  assert.notEqual(grant('different@example.invalid'), 0);
+  assert.equal(await session(page), 'viewer');
+  assert.equal(grant(viewer.email), 0);
+  assert.equal(await session(page), undefined);
+  assert.equal((await page.request.get('/api/admin/evidence')).status(), 403);
+  const [granted] = await db`SELECT u.role, a.session_epoch FROM public.users u
+    JOIN public.account_security a ON a.user_id=u.id JOIN public.google_identities g ON g.user_id=u.id
+    WHERE u.id=${viewer.id} AND g.subject=${subject} AND u.email=${viewer.email}`;
+  assert.equal(granted.role, 'admin');
+  assert.equal(granted.session_epoch, 1);
+  console.log('PASS test-only linked viewer, exact confirmation and old session invalidation');
   await page.context().clearCookies();
   phase = 'admin login';
   await login(page, admin, 'admin');
@@ -208,6 +319,9 @@ try {
       }
     }
   }
+  phase = 'business report controls and reconciliation';
+  await reconcileDashboard(page);
+  console.log('PASS current and previous totals, daily CSV, all chart and ranking choices and segment filters');
   phase = 'manual review intake';
   const template = JSON.parse(readFileSync('infra/oracle-vps/worker/reviewed-fitments.json', 'utf8')).find(
     (p) => p.vehicle === 'changan-gwm:byd-f3' && p.category === 'air_filter',
