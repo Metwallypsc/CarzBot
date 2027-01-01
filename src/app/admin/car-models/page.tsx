@@ -20,10 +20,11 @@ export default async function CarModelsPage() {
         LIMIT 350
       `;
       initialItems = rows as unknown as V2VehicleRow[];
-    } catch (err) {
-      console.error('Admin car-models v2 load failed', err instanceof Error ? err.message : 'unknown');
+    } catch {
+      return <p role="alert">تعذر تحميل قائمة السيارات.</p>;
     }
   }
 
+  if(!sql) return <p role="alert">اتصال الكتالوج غير متاح.</p>;
   return <V2VehiclesManager initialItems={initialItems} />;
 }

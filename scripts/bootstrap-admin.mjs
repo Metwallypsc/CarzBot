@@ -29,7 +29,12 @@ try {
     if (users.length > 1 || (!users.length && promoteOnly)) throw Error();
     if (users.length) {
       const {id,role} = users[0];
-      if (role === 'admin') return;
+      if (role === 'admin') {
+        if(!promoteOnly) throw Error();
+        const google = await sql`SELECT 1 FROM public.google_identities WHERE user_id=${id}`;
+        if(google.length!==1) throw Error();
+        return;
+      }
       if (!promoteOnly || role !== 'viewer') throw Error();
       const identity = await sql`SELECT 1 FROM public.google_identities WHERE user_id=${id}`;
       if (identity.length !== 1) throw Error();

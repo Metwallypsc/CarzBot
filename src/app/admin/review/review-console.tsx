@@ -100,7 +100,7 @@ export function ReviewConsole({
       if (!res.ok) {
         setNotice("تعذر تنفيذ العملية — تأكد من الصلاحية والاتصال.");
       } else {
-        setNotice(action === "approve_extraction" ? "تم الاعتماد والترقية إلى كتالوج CarzBot 2.0!" : "تم رفض المقترح.");
+        setNotice(action === "approve_extraction" ? "حُفظ المقترح في قائمة المراجعة غير النشطة دون نشر." : "تم رفض المقترح.");
         await refreshAll();
       }
     } finally {
@@ -192,7 +192,7 @@ export function ReviewConsole({
             <RefreshCw size={13} className={syncingSearch ? "animate-spin" : ""} />
             <span>{syncingSearch ? "جاري المزامنة..." : "مزامنة البحث الآن (Typesense)"}</span>
           </button>
-          <a
+          {!staging && <a
             href="https://ops.207-211-186-51.sslip.io"
             target="_blank"
             rel="noopener noreferrer"
@@ -200,7 +200,7 @@ export function ReviewConsole({
           >
             <span>لوحة Prefect 3 للتشغيل والجدولة</span>
             <ExternalLink size={13} />
-          </a>
+          </a>}
         </div>
       </div>
 
@@ -237,10 +237,10 @@ export function ReviewConsole({
           <p className="text-xs font-bold text-amber-900">بانتظار المراجعة</p>
           <p className="mt-1 text-2xl font-black text-amber-950">{stats.pending_extractions ?? 0}</p>
         </div>
-        <div className={`rounded-2xl border p-4 ${typesense.ok ? "border-emerald-200 bg-emerald-50/70" : "border-rose-200 bg-rose-50"}`}>
+        <div className={`rounded-2xl border p-4 ${staging ? "border-slate-200 bg-slate-50" : typesense.ok ? "border-emerald-200 bg-emerald-50/70" : "border-rose-200 bg-rose-50"}`}>
           <p className="text-xs font-bold text-slate-700">محرك Typesense</p>
           <p className="mt-1 text-xl font-black text-emerald-950">
-            {typesense.ok ? `${(typesense.numDocuments ?? 0).toLocaleString()} قطعة` : "غير متصل"}
+            {staging ? "معطّل في هذه البيئة" : typesense.ok ? `${(typesense.numDocuments ?? 0).toLocaleString()} قطعة` : "غير متصل"}
           </p>
         </div>
       </div>
@@ -291,7 +291,7 @@ export function ReviewConsole({
                           className="inline-flex items-center gap-1 rounded-xl bg-emerald-700 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-800 disabled:opacity-50"
                         >
                           <CheckCircle2 size={14} />
-                          اعتماد ونشر
+                          إحالة للتحقق
                         </button>
                         <button
                           type="button"

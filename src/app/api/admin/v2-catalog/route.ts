@@ -2,6 +2,7 @@ import 'server-only';
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { auth } from '@/auth';
+import { sourceOwner } from '@/lib/evidence-policy';
 import { boundedJson } from '@/lib/bounded-json';
 import { isSameOrigin } from '@/lib/guest-session';
 import { getV2Sql } from '@/lib/v2-db';
@@ -11,15 +12,8 @@ import { clearLiveFamilyCache } from '@/lib/search/families/live-catalog';
 export const dynamic = 'force-dynamic';
 
 function hasIndependentCatalogLinks(value: string) {
-  const hosts = new Set<string>();
-  for (const match of value.matchAll(/https:\/\/[^\s]+/gi)) {
-    try {
-      const url = new URL(match[0]);
-      if (url.username || url.password || url.pathname === '/' || !url.hostname.includes('.')) return false;
-      hosts.add(url.hostname.replace(/^www\./, ''));
-    } catch { return false; }
-  }
-  return hosts.size >= 2;
+  const owners=value.split(/\s+/).map(sourceOwner);
+  return owners.every(Boolean) && new Set(owners).size>=2;
 }
 
 const postSchema = z.discriminatedUnion('action', [
@@ -431,7 +425,7 @@ export async function POST(request: Request) {
            specs, safety_sensitive, best_tier, source_kind, active, verification_status, source_proof, updated_at)
           VALUES (${id}, ${d.familySlug}, ${sysSlug}, ${d.category}, ${d.category},
             ${d.nameEn}, ${d.nameAr}, ${d.position}, ${d.specs}, ${sensitive}, 'manufacturer_catalog',
-            'admin_manual', TRUE, 'verified_primary', ${proof}, now())`,
+            'admin_manual', FALSE, 'pending_review', ${proof}, now())`,
         sql`INSERT INTO carzbot_v2.part_numbers
           (part_group_id, brand, mpn, mpn_norm, kind, confidence_tier, brand_rank, notes)
           VALUES (${id}, ${d.vehicleBrand}, ${d.oemNumber}, ${normalized(d.oemNumber)}, 'oem', 'manufacturer_catalog', 96, 'Manual review'),
@@ -440,7 +434,7 @@ export async function POST(request: Request) {
           (part_group_id, brand_en, model_en, years_label, year_from, year_to, engine_spec, shared_number,
            confidence_tier, is_egypt_market, fitment_role, egypt_rank_score, notes)
           VALUES (${id}, ${d.vehicleBrand}, ${d.vehicleModel}, ${d.yearsLabel}, ${first}, ${last}, ${d.engineCode},
-            ${d.aftermarketMpn}, 'manufacturer_catalog', TRUE, 'native', 95, 'Manual review')`,
+            ${d.oemNumber}, 'manufacturer_catalog', TRUE, 'native', 95, 'Manual review')`,
       ]);
       clearV2SearchCaches();
       clearLiveFamilyCache();

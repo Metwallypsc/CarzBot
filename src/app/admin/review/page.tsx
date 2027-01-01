@@ -13,6 +13,7 @@ export default async function AdminReviewPage() {
   }
 
   const sql = getV2Sql();
+  if(!sql) return <p role="alert">اتصال الكتالوج غير متاح.</p>;
   const ts = await typesenseHealth();
 
   let stats: V2Stats = {
@@ -58,7 +59,7 @@ export default async function AdminReviewPage() {
       overrides = oRows as unknown as OverrideRow[];
       demand = dRows as unknown as DemandRow[];
     } catch {
-      // Render empty state gracefully if v2 schema hasn't been initialized yet
+      return <p role="alert">تعذّر تحميل بيانات المراجعة.</p>;
     }
   }
 

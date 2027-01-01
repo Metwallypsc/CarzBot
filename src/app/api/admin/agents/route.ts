@@ -56,15 +56,15 @@ export async function GET() {
           (SELECT count(*)::int FROM carzbot_v2.ingestion_runs) AS total_runs
       `,
       sql`
-        SELECT slug, name, agent_name, source_type, target_uri, schedule_cron,
-               trust_tier, enabled, last_run_at, last_status, last_records_count, notes
+        SELECT slug, name, agent_name, source_type, schedule_cron,
+               trust_tier, enabled, last_run_at, last_status, last_records_count
         FROM carzbot_v2.data_sources
         ORDER BY source_type ASC, slug ASC
       `,
       sql`
         SELECT id, agent_name, source_slug, flow_run_id, trigger_kind, status,
                started_at, finished_at, duration_ms, records_read, records_written,
-               records_quarantined, error_message
+               records_quarantined, coalesce(error_message, '') <> '' AS has_error
         FROM carzbot_v2.ingestion_runs
         ORDER BY started_at DESC
         LIMIT 25
@@ -81,8 +81,8 @@ export async function GET() {
       },
       { headers: { 'Cache-Control': 'no-store' } },
     );
-  } catch (err) {
-    console.error('Admin agents GET failed', err instanceof Error ? err.message : 'unknown');
+  } catch {
+    console.error('Admin job status unavailable');
     return NextResponse.json({ error: 'تعذر تحميل بيانات الوكلاء وقاعدة البيانات الديناميكية' }, { status: 503 });
   }
 }

@@ -99,8 +99,8 @@ export async function GET() {
       },
       { headers: { 'Cache-Control': 'no-store' } },
     );
-  } catch (e) {
-    console.error('Admin review GET failed', e instanceof Error ? e.message : 'unknown');
+  } catch {
+    console.error('Admin review GET failed');
     return NextResponse.json({ error: 'تعذر تحميل بيانات المراجعة' }, { status: 503 });
   }
 }
@@ -185,7 +185,7 @@ export async function POST(request: Request) {
         if (vehMatch[0]?.family_slug) inferredFamily = vehMatch[0].family_slug;
       }
 
-      await sql`
+      const queued=await sql`
         INSERT INTO carzbot_v2.part_groups
           (id, family_slug, system_slug, category, photo_category, name_en, name_ar,
            specs, warnings, safety_sensitive, best_tier, source_kind,
@@ -196,16 +196,19 @@ export async function POST(request: Request) {
            ${`Human-approved from AI extraction #${rec.id} (${rec.source_ref})`},
            ${rec.safety_sensitive ? 'قطعة أمان: يرجى المطابقة مع الفني قبل التركيب.' : ''},
            ${Boolean(rec.safety_sensitive)}, 'shared_oe_cross_ref', 'llm_approved',
-           TRUE, 'admin_verified', ${`admin_review:${rec.id}:${reviewer}`}, now())
+           FALSE, 'pending_review', ${`admin_review:${rec.id}:${reviewer}`}, now())
         ON CONFLICT (id) DO UPDATE SET
           family_slug = EXCLUDED.family_slug,
           system_slug = EXCLUDED.system_slug,
           name_ar = EXCLUDED.name_ar,
-          active = TRUE,
-          verification_status = 'admin_verified',
+          active = FALSE,
+          verification_status = 'pending_review',
           source_proof = EXCLUDED.source_proof,
           updated_at = now()
+        WHERE NOT part_groups.active AND part_groups.verification_status <> 'verified_primary'
+        RETURNING id
       `;
+      if (!queued.length) return NextResponse.json({error:'هذا السجل منشور بالفعل.'},{status:409});
 
       if (partNo) {
         const norm = partNo.toUpperCase().replace(/[^A-Z0-9]/g, '');
@@ -273,8 +276,8 @@ export async function POST(request: Request) {
     }
 
     return NextResponse.json({ error: 'Unknown action' }, { status: 400 });
-  } catch (e) {
-    console.error('Admin review POST failed', e instanceof Error ? e.message : 'unknown');
+  } catch {
+    console.error('Admin review POST failed');
     return NextResponse.json({ error: 'تعذر حفظ التعديل' }, { status: 500 });
   }
 }

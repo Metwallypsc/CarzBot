@@ -34,14 +34,12 @@ type DataSourceRow = {
   name: string;
   agent_name: string;
   source_type: string;
-  target_uri: string;
   schedule_cron: string;
   trust_tier: string;
   enabled: boolean;
   last_run_at: string | null;
   last_status: string;
   last_records_count: number;
-  notes: string;
 };
 
 type RunRow = {
@@ -57,7 +55,7 @@ type RunRow = {
   records_read: number;
   records_written: number;
   records_quarantined: number;
-  error_message: string;
+  has_error: boolean;
 };
 
 type AgentsPayload = {
@@ -71,19 +69,19 @@ const ORACLE_AGENTS = [
   {
     id: 'nightly-egypt-sync',
     title: 'وكيل 1: مزامنة البرونز ← نيون ← تايب سنس',
-    schedule: 'يومياً 3:00 ص القاهرة (0 1 * * *)',
-    desc: 'يسحب بيانات S3 Bronze، يطبّق بوابة السوق المصري، يمر ببوابة الأمان والجودة الصارمة (9/9 فحوصات)، ويبدّل فهرس البحث Typesense بدون توقف.',
+    schedule: '01:00 UTC',
+    desc: 'يسحب بيانات S3 Bronze، يطبّق بوابة السوق المصري، يمر ببوابة الأمان والجودة الصارمة، ويبدّل فهرس البحث Typesense بدون توقف.',
   },
   {
     id: 'daily-flywheel-and-backup',
     title: 'وكيل 2: عجلة الطلبات والنسخ الاحتياطي PG18',
-    schedule: 'يومياً 8:00 ص القاهرة (0 6 * * *)',
+    schedule: '06:00 UTC',
     desc: 'يجمع عمليات البحث الحقيقية بدون نتائج داخل demand_backlog وينشئ نسخة احتياطية مضغوطة PG18 مع بصمة SHA-256 في S3.',
   },
   {
     id: 'ai-enrichment-agent',
     title: 'وكيل 3: الذكاء الاصطناعي للترجمة وإغلاق النواقص الموثّقة',
-    schedule: 'يومياً 4:30 ص القاهرة (30 2 * * *)',
+    schedule: '02:30 UTC',
     desc: 'يملأ أي قطعة ناقصها ترجمة مصرية عبر Bedrock ويخزنها في S3، ويغلق نواقص الموديلات فقط عند تغطيتها بـ 5+ قطع موثّقة أساسية.',
   },
 ] as const;
@@ -159,9 +157,10 @@ export function AgentsConsole() {
     setLoading(true);
     try {
       const res = await fetch('/api/admin/agents', { cache: 'no-store' });
-      if (res.ok) {
-        setData((await res.json()) as AgentsPayload);
-      }
+      if(!res.ok) throw Error();
+      setData((await res.json()) as AgentsPayload);
+    } catch {
+      setData(null);
     } finally {
       setLoading(false);
     }
@@ -174,6 +173,7 @@ export function AgentsConsole() {
       .then((json) => {
         if (active && json) setData(json);
       })
+      .catch(()=>{ if(active) setData(null); })
       .finally(() => {
         if (active) setLoading(false);
       });
@@ -237,10 +237,10 @@ export function AgentsConsole() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-black text-slate-900">
-            قاعدة البيانات الديناميكية (12 جدول) + وكلاء Oracle السحابي
+            قاعدة البيانات ومهام Oracle
           </h1>
           <p className="text-sm text-muted-foreground">
-            إدارة كاملة بدون كود للعائلات والموديلات والقطع والمرادفات والأعطال — مع تشغيل ومراقبة وكلاء الجمع والاستخراج على Oracle VPS وAWS.
+            سجلات العائلات والموديلات والقطع والمرادفات ومواعيد المهام بالتوقيت العالمي.
           </p>
         </div>
         <button
@@ -267,7 +267,7 @@ export function AgentsConsole() {
         </div>
       )}
 
-      {/* 12-Table Live Dynamic DB Telemetry Strip */}
+      {!loading && !data && <p role="alert">تعذر تحميل السجلات. أعد المحاولة من زر التحديث.</p>}
       <div className="rounded-2xl border bg-white p-4 shadow-xs">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 font-bold text-slate-900">
@@ -279,7 +279,7 @@ export function AgentsConsole() {
               data?.typesense?.ok ? 'bg-emerald-100 text-emerald-900' : 'bg-amber-100 text-amber-900'
             }`}
           >
-            Typesense: {data?.typesense?.ok ? `${data.typesense.numDocuments ?? 0} وثيقة حيّة` : 'غير متصل'}
+            Typesense · {staging ? 'معطّل في هذه البيئة' : data?.typesense?.ok ? `${data.typesense.numDocuments ?? 0} وثيقة حيّة` : 'غير متصل'}
           </span>
         </div>
         <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-6">
@@ -299,7 +299,7 @@ export function AgentsConsole() {
           ].map(([label, val]) => (
             <div key={String(label)} className="rounded-xl border bg-slate-50/80 p-3">
               <p className="text-[11px] font-semibold text-slate-500">{label}</p>
-              <p className="mt-1 text-xl font-black text-slate-900">{Number(val ?? 0).toLocaleString('en-US')}</p>
+              <p className="mt-1 text-xl font-black text-slate-900">{val==null ? "—" : Number(val).toLocaleString("en-US")}</p>
             </div>
           ))}
         </div>
@@ -309,7 +309,7 @@ export function AgentsConsole() {
       <div className="space-y-3">
         <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900">
           <Bot className="h-5 w-5 text-teal-700" />
-          وكلاء البيانات النشطين على خادم التشغيل (3 وكلاء — Prefect 3)
+          {staging?'جدول الإنتاج للعرض فقط · المهام معطّلة هنا':'مواعيد مهام Prefect المقرّرة'}
         </h2>
         <div className="grid gap-3 md:grid-cols-3">
           {ORACLE_AGENTS.map((ag) => (
@@ -463,12 +463,12 @@ export function AgentsConsole() {
                 onClick={() =>
                   void submitDynamic(
                     { action: 'create_part', ...partForm },
-                    'تم إضافة القطعة وربطها بالسيارة في Neon! اضغط تشغيل وكيل 1 لتظهر في البحث خلال 15 ثانية.',
+                    'حُفظت القطعة دون نشر. افتح مراجعة الأدلة واختر المجموعات غير النشطة.',
                   )
                 }
                 className="rounded-xl bg-[#103f39] px-5 py-2 text-xs font-bold text-white hover:bg-[#145049]"
               >
-                حفظ القطعة والبديل في `carzbot_v2`
+                حفظ للمراجعة دون نشر
               </button>
             </div>
           </div>
@@ -542,7 +542,7 @@ export function AgentsConsole() {
               <th className="py-2">الجدول الزمني</th>
               <th className="py-2">آخر حالة</th>
               <th className="py-2">عدد السجلات</th>
-              <th className="py-2">المسار / الوجهة</th>
+              <th className="py-2">نوع المصدر</th>
             </tr>
           </thead>
           <tbody className="divide-y">
@@ -565,8 +565,8 @@ export function AgentsConsole() {
                   </span>
                 </td>
                 <td className="py-2.5 font-bold">{Number(s.last_records_count).toLocaleString('en-US')}</td>
-                <td className="py-2.5 max-w-[260px] truncate font-mono text-[11px] text-slate-500" title={s.target_uri}>
-                  {s.target_uri}
+                <td className="py-2.5 max-w-[260px] truncate font-mono text-[11px] text-slate-500">
+                  {s.source_type}
                 </td>
               </tr>
             ))}
@@ -617,7 +617,7 @@ export function AgentsConsole() {
                 </td>
                 <td className="py-2 text-slate-500">
                   {new Date(r.started_at).toLocaleString('ar-EG')}
-                  {r.error_message ? <p className="text-[11px] text-rose-700 truncate max-w-[260px]">{r.error_message}</p> : null}
+                  {r.has_error ? <p className="text-[11px] text-rose-700 truncate max-w-[260px]">راجع سجل التشغيل المحمي</p> : null}
                 </td>
               </tr>
             ))}

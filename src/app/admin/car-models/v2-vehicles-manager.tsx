@@ -119,10 +119,10 @@ export function V2VehiclesManager({ initialItems }: { initialItems: V2VehicleRow
             Egypt-Only Gatekeeper · {families.length} Master Families
           </span>
           <h1 className="mt-1.5 text-2xl font-black text-slate-900">
-            موديلات السوق المصري ({soldCount} نشطة من {items.length})
+            موديلات السوق المصري ({items.filter(v=>v.active&&v.sold_in_egypt).length} نشطة ومباعة في مصر من {items.length})
           </h1>
           <p className="text-sm text-slate-600">
-            تحكم مباشر في بوابة السوق المصري (`sold_in_egypt`) وترتيب الشعبية في مصر (`0–100`) لكل موديلات العائلات الـ {families.length}.
+            تغيير حالة البيع المحلي وترتيب الشعبية من ٠ إلى ١٠٠. حالة البيع لا تفعّل موديلًا متوقفًا.
           </p>
         </div>
         <div className="flex items-center gap-2">
