@@ -1,11 +1,12 @@
 import Link from 'next/link';
+import { Insights } from './insights';
 import { requireStaff } from '@/lib/auth-guard';
 import { sqlClient } from '@/db';
 import { getV2Sql } from '@/lib/v2-db';
 
 export const dynamic = 'force-dynamic';
 
-export default async function AdminDashboard() {
+export default async function AdminDashboard({ searchParams }: {searchParams: Promise<Record<string,string|string[]|undefined>>}) {
   await requireStaff();
 
   const v2 = getV2Sql();
@@ -14,7 +15,7 @@ export default async function AdminDashboard() {
       (SELECT count(*)::int FROM users) AS accounts,
       (SELECT count(*)::int FROM search_events) AS searches,
       (SELECT count(*)::int FROM search_events WHERE status='no_results') AS gaps
-    `,
+    `.catch(() => []),
     v2
       ? v2`SELECT
           (SELECT count(*)::int FROM carzbot_v2.families WHERE active = TRUE) AS families,
@@ -31,25 +32,27 @@ export default async function AdminDashboard() {
   const v2Stats = (v2Rows[0] ?? {}) as Record<string, number>;
 
   const v2Cards = [
-    ['العائلات المصرية النشطة', v2Stats.families ?? 12, '/families'],
-    ['سيارات السوق المصري', v2Stats.egypt_vehicles ?? 0, '/admin/car-models'],
-    ['مجموعات القطع الحية', v2Stats.part_groups ?? 0, '/admin/parts'],
-    ['روابط التوافق المصرية', v2Stats.fitments ?? 0, '/admin/parts'],
-    ['مقترحات AI بانتظار المراجعة', v2Stats.pending_ai ?? 0, '/admin/review'],
-    ['بحث غير مُلبّى (Demand Flywheel)', v2Stats.open_demand ?? 0, '/admin/review'],
+    ['العائلات المصرية النشطة', v2Stats.families , '/families'],
+    ['سيارات السوق المصري', v2Stats.egypt_vehicles, '/admin/car-models'],
+    ['مجموعات القطع الحية', v2Stats.part_groups, '/admin/parts'],
+    ['روابط التوافق المصرية', v2Stats.fitments, '/admin/parts'],
+    ['مقترحات AI بانتظار المراجعة', v2Stats.pending_ai, '/admin/review'],
+    ['بحث غير مُلبّى (Demand Flywheel)', v2Stats.open_demand, '/admin/review'],
   ] as const;
 
   const opsCards = [
-    ['حسابات المستخدمين', legacy.accounts ?? 0],
-    ['إجمالي عمليات البحث', legacy.searches ?? 0],
-    ['عمليات بدون نتائج', legacy.gaps ?? 0],
+    ['حسابات المستخدمين', legacy.accounts],
+    ['إجمالي عمليات البحث', legacy.searches],
+    ['عمليات بدون نتائج', legacy.gaps],
   ] as const;
 
   return (
     <section className="space-y-6">
+      <Insights params={await searchParams}/>
+      {(!legacyRows.length || !v2Rows.length) && <p role="alert">بعض مؤشرات الكتالوج غير متاحة.</p>}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-black">CarzBot 2.0 — لوحة إدارة محرك البحث والبيانات</h1>
+          <h2 className="text-xl font-black">إدارة محرك البحث والبيانات · الإجماليات</h2>
           <p className="text-sm text-muted-foreground">
             متصلة مباشرةً بقاعدة Neon `carzbot_v2` ومحرك البحث السريع Typesense على خادم Oracle.
           </p>
@@ -90,7 +93,7 @@ export default async function AdminDashboard() {
             className="rounded-2xl border bg-white p-4 shadow-xs transition hover:border-teal-600"
           >
             <p className="text-xs font-semibold text-muted-foreground">{label}</p>
-            <p className="mt-2 text-3xl font-black text-slate-900">{Number(n).toLocaleString('ar-EG')}</p>
+            <p className="mt-2 text-3xl font-black text-slate-900">{n == null ? '—' : Number(n).toLocaleString('ar-EG')}</p>
           </Link>
         ))}
       </div>
@@ -99,7 +102,7 @@ export default async function AdminDashboard() {
         {opsCards.map(([label, n]) => (
           <div key={label} className="rounded-2xl border bg-slate-50/70 p-4">
             <p className="text-xs font-semibold text-muted-foreground">{label}</p>
-            <p className="mt-1.5 text-2xl font-bold text-slate-800">{Number(n).toLocaleString('ar-EG')}</p>
+            <p className="mt-1.5 text-2xl font-bold text-slate-800">{n == null ? '—' : Number(n).toLocaleString('ar-EG')}</p>
           </div>
         ))}
       </div>

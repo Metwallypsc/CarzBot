@@ -5,7 +5,8 @@ import { Button } from "@/components/ui/button";
 import { signOutAction } from "@/lib/actions/sign-out";
 
 const NAV_ITEMS = [
-  { href: "/admin", label: "الرئيسية" },
+  { href: "/admin", label: "الأداء والجمهور" },
+  { href: "/admin/data", label: "إدارة البيانات" },
   { href: "/admin/agents", label: "وكلاء Oracle والقاعدة الديناميكية" },
   { href: "/admin/review", label: "مراجعة الذكاء الاصطناعي والترتيب" },
   { href: "/admin/parts", label: "قطع الغيار" },
@@ -34,23 +35,24 @@ export default async function AdminLayout({ children }: { children: React.ReactN
 
   return (
     <div lang="ar" dir="rtl" className="flex min-h-full flex-1 flex-col md:flex-row">
-      <aside className="flex w-full md:w-64 flex-col gap-4 border-e bg-muted/30 p-4">
+      <aside className="flex w-full min-w-0 shrink-0 flex-col gap-3 border-e bg-muted/30 p-3 md:w-56">
         <div className="flex flex-col">
           <span className="text-lg font-bold">CarzBot</span>
           <span className="text-xs text-muted-foreground">لوحة التحكم</span>
         </div>
-        <nav className="flex flex-col gap-1">
+        <nav aria-label="أقسام الإدارة" className="flex gap-1 overflow-x-auto md:flex-col">
           {NAV_ITEMS.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="rounded-md px-3 py-2 text-sm hover:bg-muted"
+              prefetch={false}
+              className="shrink-0 rounded-md px-3 py-2 text-sm hover:bg-muted"
             >
               {item.label}
             </Link>
           ))}
         </nav>
-        <div className="mt-auto flex flex-col gap-2 border-t pt-4">
+        <div className="mt-auto flex items-center justify-between gap-2 md:flex-col border-t pt-4">
           <span className="text-xs text-muted-foreground">{session.user.role === 'admin' ? 'مدير' : 'فريق المراجعة'}</span>
           <form action={signOutAction}>
             <Button type="submit" variant="outline" size="sm" className="w-full">
