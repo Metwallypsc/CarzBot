@@ -2,36 +2,57 @@ import 'server-only';
 import { getV2Sql } from './v2-db';
 import { decisions } from './evidence-policy';
 
-export const states = { verified:'تم التحقق', pending:'بانتظار التحقق', rejected:'مرفوض', conflict:'متعارض' };
-export type Filters = Record<string,string | string[] | undefined>;
-export function queryOptions(params:Filters){
-  const value=(key:string)=>typeof params[key]==='string' ? params[key].trim().slice(0,90) : '';
-  const state=decisions.find(d=>d===value('state')) || (value('state')==='missing'?'missing':'');
-  return {q:value('q'),source:value('source'), state, sort:value('sort')==='recent'?'recent':'id',
-    scope:value('scope')==='inactive'?'inactive':'active', page: Math.min(100000, Math.max(1,parseInt(value('page'),10)||1))};
+export const states = {
+  verified: 'تم التحقق',
+  pending: 'بانتظار التحقق',
+  rejected: 'مرفوض',
+  conflict: 'متعارض',
+};
+export type Filters = Record<string, string | string[] | undefined>;
+export function queryOptions(params: Filters) {
+  const value = (key: string) => (typeof params[key] === 'string' ? params[key].trim().slice(0, 90) : '');
+  const state =
+    decisions.find((d) => d === value('state')) || (value('state') === 'missing' ? 'missing' : '');
+  return {
+    q: value('q'),
+    source: value('source'),
+    state,
+    sort: value('sort') === 'recent' ? 'recent' : 'id',
+    scope: value('scope') === 'inactive' ? 'inactive' : 'active',
+    page: Math.min(100000, Math.max(1, parseInt(value('page'), 10) || 1)),
+  };
 }
 export type Options = ReturnType<typeof queryOptions>;
-export const size=20;
-export async function evidenceList(input:Options,download=false){
-  const sql=getV2Sql();
-  if(!sql) throw Error('Engine unavailable');
-  const fields=download?'id,source_kind,family_slug,category,state,domains,active,codes,vehicles,source_proof,links,reviewed_at,review_refs':
-    '*,count(*) OVER() AS matching';
-  const order=input.sort==='recent'?'reviewed_at DESC NULLS LAST,id':'id';
-  return sql.query(`SELECT ${fields} FROM (
+export const size = 20;
+export async function evidenceList(input: Options, download = false) {
+  const sql = getV2Sql();
+  if (!sql) throw Error('Engine unavailable');
+  const fields = download
+    ? 'id,source_kind,family_slug,category,state,domains,active,codes,vehicles,source_proof,links,reviewed_at,review_refs'
+    : '*,count(*) OVER() AS matching';
+  const order = input.sort === 'recent' ? 'reviewed_at DESC NULLS LAST,id' : 'id';
+  return sql.query(
+    `SELECT ${fields} FROM (
       SELECT q.*,r.refs AS review_refs FROM carzbot_v2.evidence_queue q
       LEFT JOIN carzbot_v2.evidence_reviews r ON r.id=q.last_id
       WHERE q.active=$1 AND ($2='' OR q.source_kind=$2)
       AND ($3='' OR q.state=$3 OR ($3='missing' AND q.domains<2))
       AND ($4='' OR strpos(lower(concat_ws(' ',q.id,q.name_en,q.family_slug,q.category,q.codes,q.vehicles)),lower($4))>0)
-    ) filtered ORDER BY ${order} ${download?'':'LIMIT $5 OFFSET $6'}`,
-    [input.scope==='active',input.source,input.state,input.q,...(download?[]:[size,(input.page-1)*size])]);
+    ) filtered ORDER BY ${order} ${download ? '' : 'LIMIT $5 OFFSET $6'}`,
+    [
+      input.scope === 'active',
+      input.source,
+      input.state,
+      input.q,
+      ...(download ? [] : [size, (input.page - 1) * size]),
+    ],
+  );
 }
 
-export async function reviewSummary(active=true){
-  const sql=getV2Sql();
-  if(!sql) throw Error('Engine unavailable');
-  const [row]=await sql`SELECT count(*)::int AS total,
+export async function reviewSummary(active = true) {
+  const sql = getV2Sql();
+  if (!sql) throw Error('Engine unavailable');
+  const [row] = await sql`SELECT count(*)::int AS total,
     count(*) FILTER(WHERE state='verified')::int AS verified,
     count(*) FILTER(WHERE state='pending')::int AS pending,
     count(*) FILTER(WHERE state='rejected')::int AS rejected,
