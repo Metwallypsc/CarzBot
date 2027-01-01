@@ -377,5 +377,30 @@
       "https://spareto.com/products/mann-filter-air-filter/c-2620"
     ],
     "sharedProduct": "review:toyota-lexus:toyota-corolla-e120:C2620"
+  },
+  {
+    "vehicle": "changan-gwm:byd-f3",
+    "model": "F3 (I) Saloon",
+    "generation": "F3",
+    "variant": "First generation saloon, right front only, 4G15S 1488 cc, OE BYDF3-2905210",
+    "engine": "4G15S 1.5 107 hp",
+    "years": [
+      2010,
+      2012
+    ],
+    "brand": "BYD",
+    "category": "shock_absorber",
+    "name": "Front Right Strut · F3 I · 4G15S",
+    "arabic": "مساعد أمامي يمين لبي واي دي F3 سيدان الجيل الأول",
+    "position": "Front Right",
+    "specs": "Gas twin tube · 340 / 521 mm · Diameter 51 mm · Rod 22 mm · M14x1.5",
+    "warnings": "يمين أمامي فقط لسيدان الجيل الأول بمحرك 4G15S. لا يشمل اليسار أو الهاتشباك أو محرك 473QE. طابق رقم القطعة الأصلية ونقاط التثبيت مع مختص قبل التركيب.",
+    "oe": "BYDF3-2905210",
+    "supplier": "TRIALLI",
+    "mpn": "AG 19351",
+    "sources": [
+      "https://trialli.ru/catalogue/amortizatory-i-opory/amortizatory/amortizator-stoyka-peredniy-pravyy-toyota-corolla-01-ag-19351/",
+      "https://by.alta-karter.com/amortizatory-i-stoyki/byd/f3/1/trialli-AG19351-2317"
+    ]
   }
 ]

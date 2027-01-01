@@ -446,5 +446,36 @@
         ]
       }
     ]
+  },
+  {
+    "query": "مساعدين امامي بي واي دي F3",
+    "forbidden": [
+      "333368",
+      "334817",
+      "334818"
+    ],
+    "parts": [
+      {
+        "category": "shock_absorber",
+        "position": "Front Right",
+        "specs": "Gas twin tube · 340 / 521 mm · Diameter 51 mm · Rod 22 mm · M14x1.5",
+        "oemNumbers": [
+          "BYDF3-2905210"
+        ],
+        "replacements": [
+          {
+            "brand": "TRIALLI",
+            "mpn": "AG 19351"
+          }
+        ],
+        "engine": "4G15S 1.5 107 hp",
+        "generation": "F3",
+        "years": "2010–2012",
+        "sources": [
+          "https://trialli.ru/catalogue/amortizatory-i-opory/amortizatory/amortizator-stoyka-peredniy-pravyy-toyota-corolla-01-ag-19351/",
+          "https://by.alta-karter.com/amortizatory-i-stoyki/byd/f3/1/trialli-AG19351-2317"
+        ]
+      }
+    ]
   }
 ]
