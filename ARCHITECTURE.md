@@ -27,6 +27,10 @@ The existing PostgreSQL and Next.js stack provides the reports. Adding Plausible
 - The evidence export and offline inventory use the same read-only query for fitment and OE coverage. Missing fields are triage signals. A publisher allowlist groups mirrors. Manifest application checks both URL structure and publisher independence and rejects drift. Manual decisions, product identity and independent fitment publication remain separate.
 - Reporting executes aggregate SQL on the server. Charts and table pagination use aggregate results only. CSV export quotes fields and escapes spreadsheet formula prefixes. No user ID or visitor drill-through is exposed.
 
+## Research sources
+
+Staging SQL 008 isolates source_checks and source_observations_review from operational tables. The latest successful state is required for current observations. Identical inputs reuse prior observations. The staff source view compares normalized brand and number pairs against all part links. PDF matches, market-specific context and community counts cannot write to fitments or publish evidence. [Source contracts and controls](SOURCE_REVIEW.md).
+
 ## Collection and discovery
 
 The existing bronze inputs are downloaded only when remote metadata changes or the local SHA-256 check fails. Temporary downloads are validated and replaced atomically. Normalization projects engine codes, filters market and range anomalies, deduplicates by the corresponding database constraint, skips reviewed groups and upserts changed values. Loader retries are bounded. The existing publication gate checks source coverage before index creation. The database load and index publication are separate transactions. A gate failure must be investigated even if the prior index remains healthy.

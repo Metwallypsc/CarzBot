@@ -18,6 +18,8 @@
 
 ## Check the work
 
+- Open [research sources](http://localhost:3000/admin/sources) to compare candidate numbers, page references and connection status. [Refresh and optional Page setup](SOURCE_REVIEW.md).
+
 - Open **نظرة عامة**. Select 7, 14, 28 or 90 days, or enter dates and press **تطبيق**. Change the chart metric, select a report and use **تصدير CSV**. The account and search totals refer to the whole selected period. Device, country and channel affect activity only. The live panel covers 30 minutes. The default view counts actions without tracking individual visitors. **أرشيف الجمهور** shows only earlier opt-in history. Staging includes automated browser searches, clicks and temporary-account activity. Do not use these values as customer KPIs.
 - Under **إدارة البيانات** check the unique identities bar, part-number links, applications, last import and the dated source snapshot. Staging has no production schedulers.
 - From **قطع الغيار**, click **مراجعة الأدلة** beside a part. Alternatively open **التحقق من القطع**, select the part type, filter **أدلة ناقصة**, choose a group and expand vehicle applications. Inspect each publisher and application manually. To verify, supply two approved product URLs, confirm the full fitment comparison, give a reason and save. A decision is retained indefinitely in review history. Use the conflict option for contradictory evidence. The decision never activates a group.

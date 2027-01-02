@@ -11,6 +11,10 @@
 | A34 | P1 | The fan conflicted by generation and two filter groups combined distinct applications | Back up, hold three exact revisions and insert one scoped Aveo fitment | Fixed in staging. Dry run found zero additional writes. Positive and exclusion tests passed |
 | A35 | P1 | Distinct hostnames could represent the same publisher and missing vehicle fields were difficult to see | Require distinct publishers on intake and export group-level diagnostic counts | Fixed for reviewed staging intake. Negative publisher tests and read-only inventory passed. Publication still blocked by A1 |
 
+### A36 · P1 · Source coverage
+
+The live sync skips a research registry, the KYB PDF documents and historical external files. A successful index operation masked zero raw-import growth. Staging now reads the registry and checks the local PDF copies, collects bounded US context and separates aggregate community signals. Two consecutive runs reused all four available snapshots. 3,845 distinct candidate pairs await screening and 622 pending groups have page references. Seven offline tests, a staging rollback test and all 14 staff pages at two widths passed. The Page token and DeAlgo export remain unavailable. [Details](SOURCE_REVIEW.md).
+
 ## Historical audit · 1 January 2027
 
 **Hold public release.** The 1 January [staging verification](STAGING_REPORT.md) supersedes the first-pass counts below. The historical [release review](CarzBot_Release_Candidate_SignOff_Report.md) remains applicable. The production demo responds normally, but readiness requires catalog evidence and operator access. Tests and review traffic are included in historical operational counters.

@@ -1,5 +1,7 @@
 # Delivery sequence
 
+The [source review workflow](SOURCE_REVIEW.md) is operational on staging. Compare item references with independent publisher evidence. Complete the managed Page test only with authorized input and keep it separate from compatibility decisions.
+
 Current status on 2 January is recorded in [the review](JAN2_REVIEW.md). The development branch is published. Continue with independent application evidence and approved fresh datasets. Validate in isolation, rerun all gates and measure latency near Neon before considering any approved production rollout.
 
 1. Inventory permissions, validate two independent environments and test a backup restore.

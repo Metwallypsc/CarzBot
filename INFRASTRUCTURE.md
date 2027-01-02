@@ -25,6 +25,10 @@ The existing production schedules run in UTC. Sync starts at 01:00, existing enr
 
 GitHub integration created two non-production Vercel previews on push. Both returned redirects on anonymous health checks. Neither is treated as verified staging. The previously inspected production alias belongs to a separate Vercel project. Live HTTPS, catalog counts, bridge, sync and recent backup checks passed again on 2 January.
 
+## Source review update · 2 January
+
+Oracle had six running containers, one online worker and three ready deployments on recheck. The 01:00 UTC import reported zero bronze additions, the 02:30 sweep resolved zero backlog entries and the 06:00 backup produced a 1,360,438 byte database dump with a verified checksum. S3 still had 47 raw objects. The new [workstation check](SOURCE_REVIEW.md) uses staging SQL 008. It is absent from production. The Oracle schedule is unchanged.
+
 ## Operational checks
 
 - One worker online, three old worker registrations offline. The authenticated Prefect endpoint and bridge Redis ping passed. The running Caddyfile and worker Dockerfile matched the local originals. Compare Compose, worker bind mounts and the actual deployed image separately. A tag rollback alone cannot restore bind-mounted code.

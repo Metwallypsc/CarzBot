@@ -1,5 +1,10 @@
 # Changes
 
+## Research sources · 2027-01-02
+
+- Added a staging-only source dashboard and CSV exports. Imported registry leads, checked KYB PDFs and connected NHTSA model and recall queries.
+- Added optional permission-scoped Meta Page and local DeAlgo readers. Verified their parsing with offline tests only. [Results and setup](SOURCE_REVIEW.md).
+
 ## Development branch · 2027-01-02
 
 - Published dev/launch-readiness-20270101. The production branch and main database were left unchanged.

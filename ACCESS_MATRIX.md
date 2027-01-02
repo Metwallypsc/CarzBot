@@ -20,6 +20,10 @@ Updated 2 January 2027 UTC. Provider and host inspection dates are in [the inven
 | S3 media and CloudFront | Images | VERIFIED | VERIFIED | Distribution matches configured CDN, sample HEAD 200 | No writes requested | VERIFIED | Retain the CDN during testing |
 | AutomotiveDataset | External catalog | VERIFIED | PARTIAL ACCESS | Documented Toyota catalogs request returned HTTP 403 PLAN_RESTRICTED | Parts Catalogue entitlement unavailable, paid requests untested | BLOCKED | Confirm existing plan or provide a licensed export. No purchase |
 | US NHTSA vPIC | Public VIN fallback | VERIFIED | NOT APPLICABLE | Public makes endpoint 200 | No authenticated scope required | VERIFIED | Keep fallback tests |
+| S3 registry + KYB PDFs | Private parts research | VERIFIED | VERIFIED | Read-only S3 downloads, local extraction, two publisher documents returned 200 | No new publication rights confirmed | VERIFIED | Recheck exact applications per [source guide](SOURCE_REVIEW.md) |
+| NHTSA models and campaigns | US context | VERIFIED | NOT APPLICABLE | Live vPIC and recall sample | No Egypt-specific coverage | VERIFIED | Keep outside compatibility results |
+| Facebook Page | Aggregate topic research | MISSING ACCESS | MISSING ACCESS | Offline tests only | Authorized app, managed Page and Page token | BLOCKED | Follow [Page setup](SOURCE_REVIEW.md#optional-facebook-page-setup) |
+| DeAlgo HTML | Local topic import | PARTIAL ACCESS | NOT APPLICABLE | Source and release tag verified. Synthetic HTML parsed | Authorized numeric Page export missing | BLOCKED | Follow [export steps](SOURCE_REVIEW.md#optional-dealgo-setup) |
 | Local SMTP | Development delivery | BLOCKED | NOT APPLICABLE | Configured loopback transport | No listener on configured port | BLOCKED | Run the approved local mail catcher for delivery tests |
 | VehiclesDB | Local key file | NOT APPLICABLE | NOT APPLICABLE | No active integration or trusted endpoint identified | Credential not transmitted | NOT APPLICABLE | Confirm ownership before enabling any future connector |
 | Apache and Nginx | Reverse proxy | NOT APPLICABLE | NOT APPLICABLE | Caddy serves this host | None | NOT APPLICABLE | None |

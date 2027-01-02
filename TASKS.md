@@ -1,5 +1,8 @@
 # Launch tasks
 
+- [x] A36 · Connect S3 registry, local catalog page verification, NHTSA pilot, staff UI and standalone exports on staging.
+- [ ] A36 · Authorized Page or DeAlgo live trial, independent fitment research and licensed updates. See [operator guide](SOURCE_REVIEW.md).
+
 - [x] Check GitHub, Vercel, VPS, AWS, production and staging databases.
 - [x] Reproduce release gate and restore the daily archive in a disposable instance.
 - [x] A6, A10 · Analytics, privacy and mobile administration
