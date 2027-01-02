@@ -241,6 +241,7 @@ try {
   for (const path of [
     '',
     '/data',
+    '/sources',
     '/parts',
     '/agents',
     '/review',
@@ -268,6 +269,7 @@ try {
       );
   }
   assert.equal((await page.request.get('/api/admin/realtime')).status(), 403);
+  assert.equal((await page.request.get('/api/admin/sources')).status(), 403);
   console.log('PASS viewer denied on admin pages and APIs, automatic promotion refused');
 
   // Only the just-created test viewer is linked. No Google account or real OAuth callback is involved.
@@ -296,6 +298,7 @@ try {
   console.log('PASS admin login, persisted session, worker isolation');
   const urls = await page.locator('aside nav a').evaluateAll((links) => links.map((a) => a.pathname));
   assert.ok(urls.includes('/admin/evidence'));
+  assert.ok(urls.includes('/admin/sources'));
   for (const width of process.argv.includes('--quick') ? [] : [1440, 390]) {
     await page.setViewportSize({ width, height: 930 });
     for (const path of urls) {
@@ -364,6 +367,33 @@ try {
       }
     }
   }
+  phase = 'research sources';
+  await page.goto('/admin/sources', { waitUntil: 'networkidle' });
+  const [{ candidates, total }] =
+    await db`SELECT count(DISTINCT (brand,code)) FILTER(WHERE disposition='candidate')::int candidates,
+    count(*) FILTER(WHERE source='registry' AND disposition='candidate')::int total FROM carzbot_v2.source_review`;
+  assert.ok(candidates > 0 && total > 25);
+  await page
+    .locator('main a')
+    .filter({ hasText: 'أرقام للبحث' })
+    .getByText(candidates.toLocaleString('ar-EG'))
+    .waitFor();
+  await page.locator('main select[name=source]').selectOption('registry');
+  await page.locator('main select[name=group]').selectOption('candidate');
+  await page.locator('main form button').click();
+  await page.waitForURL(/group=candidate/);
+  const exportPath = await page.locator('main a[href^="/api/admin/sources"]').getAttribute('href');
+  const research = await page.request.get(exportPath);
+  assert.equal(research.status(), 200);
+  assert.equal((await research.text()).split('\r\n').length, total + 1);
+  await page.locator('nav[aria-label="صفحات المصادر"] a').last().click();
+  await page.waitForURL(/page=2/);
+  await page.goto('/admin/sources?q=3440062&source=kyb_pdf', { waitUntil: 'networkidle' });
+  const doc = page.locator('main tbody a[href^="https://kyb-europe.com/"]').first();
+  assert.match(await doc.getAttribute('href'), /\.pdf#page=\d+$/);
+  await page.goto('/admin/sources?q=no-such-code-qa', { waitUntil: 'networkidle' });
+  await page.getByText('لا توجد نتائج لهذه الصفحة أو الفلاتر.').waitFor();
+  console.log('PASS research totals, CSV, pagination, PDF references and empty results');
   phase = 'business report controls and reconciliation';
   await reconcileDashboard(page);
   console.log(

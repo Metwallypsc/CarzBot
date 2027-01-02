@@ -38,7 +38,8 @@ export async function evidenceList(input: Options, download = false) {
       LEFT JOIN carzbot_v2.evidence_reviews r ON r.id=q.last_id
       WHERE q.active=$1 AND ($2='' OR q.source_kind=$2)
       AND ($3='' OR q.state=$3 OR ($3='missing' AND q.domains<2))
-      AND ($4='' OR strpos(lower(concat_ws(' ',q.id,q.name_en,q.family_slug,q.category,q.codes,q.vehicles)),lower($4))>0)
+      AND ($4='' OR strpos(lower(concat_ws(' ',q.id,q.name_en,q.family_slug,q.category,q.codes,q.vehicles)),lower($4))>0
+       OR (length($4)>=4 AND EXISTS (SELECT 1 FROM carzbot_v2.part_numbers pn WHERE pn.part_group_id=q.id AND pn.mpn_norm=upper($4))))
       AND ($5='' OR q.category=$5)
     ) filtered ORDER BY ${order} ${download ? '' : 'LIMIT $6 OFFSET $7'}`,
     [

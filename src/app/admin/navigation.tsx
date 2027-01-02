@@ -9,6 +9,7 @@ import {
   CarFront,
   CircleGauge,
   Database,
+  FileSearch,
   FileStack,
   LayoutDashboard,
   ListChecks,
@@ -24,7 +25,7 @@ const sections = [
   { title: 'التقارير', ids: ['admin', 'search-analytics', 'feedback'] },
   { title: 'كتالوج السيارات', ids: ['parts', 'evidence', 'car-models', 'car-makes', 'catalogs'] },
   { title: 'التجارة', ids: ['offers', 'suppliers'] },
-  { title: 'التشغيل', ids: ['data', 'agents', 'review'] },
+  { title: 'التشغيل', ids: ['data', 'sources', 'agents', 'review'] },
 ];
 const icons: Record<string, typeof Search> = {
   admin: LayoutDashboard,
@@ -38,6 +39,7 @@ const icons: Record<string, typeof Search> = {
   offers: ShoppingBag,
   suppliers: Store,
   data: Database,
+  sources: FileSearch,
   agents: CircleGauge,
   review: ListChecks,
 };

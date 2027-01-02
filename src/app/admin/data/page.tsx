@@ -74,6 +74,7 @@ export default async function DataPage() {
       <header className="rounded-3xl bg-teal-950 p-6 text-white">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h1 className="text-2xl font-black">إدارة البيانات</h1>
+          {process.env.CARZBOT_STAGING === '1' && <Link href="/admin/sources" className="rounded-xl border border-teal-600 px-3 py-2 text-sm">مصادر البحث</Link>}
           <Link href="/admin/agents" className="rounded-xl border border-teal-600 px-3 py-2 text-sm">
             متابعة المهام
           </Link>

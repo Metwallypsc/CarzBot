@@ -10,6 +10,7 @@ import { Staging } from './environment';
 const NAV_ITEMS = [
   { href: '/admin', label: 'نظرة عامة' },
   { href: '/admin/data', label: 'إدارة البيانات' },
+  { href: '/admin/sources', label: 'مصادر البحث' },
   { href: '/admin/evidence', label: 'التحقق من القطع' },
   { href: '/admin/agents', label: 'حالة المهام' },
   { href: '/admin/review', label: 'قائمة المراجعة' },
@@ -68,7 +69,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             </div>
             <div className="ms-auto">
               <form action={signOutAction}>
-                <button className="whitespace-nowrap rounded-full border px-2 py-1.5 text-xs">تسجيل الخروج</button>
+                <button className="whitespace-nowrap rounded-full border px-2 py-1.5 text-xs">
+                  تسجيل الخروج
+                </button>
               </form>
             </div>
           </div>
@@ -77,7 +80,11 @@ export default async function AdminLayout({ children }: { children: React.ReactN
               STAGING · اختبار بلا مهام حية
             </p>
           )}
-          <AdminNavigation items={NAV_ITEMS.filter((item) => available(item.href))} />
+          <AdminNavigation
+            items={NAV_ITEMS.filter(
+              (item) => available(item.href) && (staging || item.href !== '/admin/sources'),
+            )}
+          />
           <div className="mt-auto hidden items-center justify-between gap-2 border-t pt-3 md:flex">
             <span className="text-xs text-muted-foreground">
               {session.user.role === 'admin' ? 'مدير' : 'فريق المراجعة'}
