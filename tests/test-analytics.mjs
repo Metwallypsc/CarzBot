@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
-import { allowMeasurement, pageName, channel, platform } from '../src/lib/analytics.ts';
+import { allowAggregate, pageName, channel, platform } from '../src/lib/analytics.ts';
 import { csv, reportRange } from '../src/lib/report-range.ts';
 
-assert.equal(allowMeasurement(), false);
-assert.equal(allowMeasurement('1', '1'), false);
-assert.equal(allowMeasurement('1', null, '1'), false);
-assert.equal(allowMeasurement('1'), true);
+assert.equal(allowAggregate('1'), false);
+assert.equal(allowAggregate(null, '1'), false);
+assert.equal(allowAggregate('1', '1'), false);
+assert.equal(allowAggregate(), true);
 assert.equal(channel('https://example.org/?utm_source=private', ''), 'referral');
 assert.equal(channel('https://example.org/', 'https://www.google.com.eg/q?name=private'), 'google');
 assert.equal(pageName('/parts/private?q=sensitive'), 'parts');
@@ -20,4 +20,4 @@ assert.equal(range.device, '');
 assert.equal(reportRange({ start: '2023-01-01' }, today).days, 90);
 assert.equal(reportRange({ start: '2026-02-30' }, today).days, 14);
 assert.ok(csv([['=SUM(1,2)', 'a"b']]).includes(`"'=SUM(1,2)","a""b"`));
-console.log('PASS opt-in, attribution, date bounds and CSV escaping');
+console.log('PASS aggregate privacy signals, attribution, date bounds and CSV escaping');

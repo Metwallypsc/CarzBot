@@ -26,7 +26,7 @@ export async function SiteFooter(){
           <Link href="/privacy" className="transition hover:text-teal-900 hover:underline">
             {en ? 'Privacy' : 'الخصوصية'}
           </Link>
-          <Measurement en={en} />
+          <Measurement />
         </nav>
       </div>
     </footer>

@@ -29,8 +29,15 @@ try {
     await page.goto('/brands');
     await page.getByRole('button', { name: /Toyota/ }).waitFor();
     await check('brands');
-    assert.equal(activity.length, 0);
-    await page.locator('footer input[type=checkbox]').check();
+    assert.ok(activity.length >= 1);
+    assert.equal(await page.locator('footer input[type=checkbox]').count(), 0);
+    assert.ok(!(await context.cookies()).some((c) => /^cb_(measure|visit|visitor|source)$/.test(c.name)));
+    for (const field of ['visitor', 'visit', 'member', 'query', 'ip', 'url', 'email']) {
+      const response = await context.request.post('/api/activity', {
+        headers: {origin: baseURL}, data: {kind:'view',page:'brands',[field]:'forbidden'},
+      });
+      assert.equal(response.status(),400);
+    }
     const bad = await context.request.post('/api/activity', {
       headers: { origin: baseURL },
       data: { kind: 'login', page: 'login' },
@@ -60,8 +67,12 @@ try {
       activity.every((n) => n === 204),
       'Activity statuses ' + activity.join(','),
     );
-    await page.goto('/privacy');
-    await page.locator('footer input[type=checkbox]').uncheck();
+    await page.goto('/privacy', {waitUntil:'networkidle'});
+    assert.equal(await page.locator('footer input[type=checkbox]').count(), 0);
+    const before = activity.length;
+    await page.addInitScript(() => Object.defineProperty(navigator, 'globalPrivacyControl', { value: true }));
+    await page.goto('/brands', {waitUntil:'networkidle'});
+    assert.equal(activity.length, before);
     assert.equal(
       (await context.cookies()).some((c) => c.name === 'cb_visitor'),
       false,

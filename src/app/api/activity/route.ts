@@ -1,16 +1,15 @@
 import { z } from 'zod';
-import { auth } from '@/auth';
 import { isSameOrigin } from '@/lib/guest-session';
 import { boundedJson } from '@/lib/bounded-json';
 import { privateScope, reserveRate } from '@/lib/rate-limit';
 import { clientIpFromRequest } from '@/lib/privacy';
-import { actions, pages, allowMeasurement } from '@/lib/analytics';
+import { actions, pages, sources, allowAggregate } from '@/lib/analytics';
 import { recordEvent } from '@/lib/record-event';
-import { cookies } from 'next/headers';
 import { loadV2ActiveVehicles } from '@/lib/search/v2-search';
 
 const schema = z.strictObject({
   page: z.enum(pages),
+  source: z.enum(sources).default('direct'),
   kind: z.enum(['view', 'click', 'feature', 'brand', 'model', 'failure']),
   label: z.enum(actions).optional(),
   brand: z.string().max(64).optional(),
@@ -22,15 +21,7 @@ const reply = (status: number) =>
 export async function POST(request: Request) {
   if (!isSameOrigin(request) || !request.headers.get('content-type')?.startsWith('application/json'))
     return reply(403);
-  const jar = await cookies();
-  if (
-    !allowMeasurement(
-      jar.get('cb_measure')?.value,
-      request.headers.get('dnt'),
-      request.headers.get('sec-gpc'),
-    )
-  )
-    return reply(204);
+  if (!allowAggregate(request.headers.get('dnt'), request.headers.get('sec-gpc'))) return reply(204);
   const parsed = schema.safeParse(await boundedJson(request, 768));
   if (!parsed.success) return reply(400);
   const { kind, brand, model } = parsed.data;
@@ -44,7 +35,7 @@ export async function POST(request: Request) {
       )
         return reply(400);
     } else if (brand !== undefined || model !== undefined) return reply(400);
-    await recordEvent(parsed.data, (await auth())?.user.id);
+    await recordEvent(parsed.data);
     return reply(204);
   } catch {
     console.warn('Activity storage unavailable');

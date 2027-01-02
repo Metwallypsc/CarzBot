@@ -100,8 +100,8 @@ export async function POST(request: Request) {
     } else {
       await sqlClient`INSERT INTO search_events(id,user_id,query,model_id,status,result_ids) VALUES (${id},${userId},${safeQueryLog},${modelId},${useful ? "answered" : "no_results"},${JSON.stringify(resultIds)}::jsonb)`;
     }
-    reportLater({ id, kind: 'search', page: 'search', brand: intent.brand, model: intent.model,
-      label: useful ? 'answered' : 'no_results' }, userId);
+    reportLater({ kind: 'search', page: 'search', brand: intent.brand, model: intent.model,
+      label: useful ? 'answered' : 'no_results' });
     // eventId is returned only for a recorded, answered search so feedback can reference it.
     return NextResponse.json({ hits, intent, externalEvidence, community, familyParts, ownerReports, evMatches, remaining, ...(useful ? { eventId: id } : {}) }, { headers: {
       "Cache-Control":"no-store",

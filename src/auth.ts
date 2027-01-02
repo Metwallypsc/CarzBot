@@ -84,7 +84,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       ) INSERT INTO google_identities (subject, user_id)
         SELECT ${account.providerAccountId}, id FROM new_user RETURNING user_id`;
       if (rows.length) {
-        reportLater({ kind: 'registration', page: 'register', label: 'google' }, String(rows[0].user_id));
+        reportLater({ kind: 'registration', page: 'register', label: 'google' });
         return true;
       }
       // A simultaneous callback can have completed registration while we waited.
@@ -110,7 +110,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       if (token.sessionEpoch !== epoch) return null;
       if (!["admin","staff","viewer"].includes(String(current.role))) return null;
       if (account && current.role === 'viewer') {
-        reportLater({ kind: 'login', page: 'login', label: account.provider }, localId);
+        reportLater({ kind: 'login', page: 'login', label: account.provider });
       }
       token.role = current.role as "admin"|"staff"|"viewer";
       return token;

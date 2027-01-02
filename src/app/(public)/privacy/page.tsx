@@ -19,7 +19,7 @@ export default async function Privacy() {
           the data required to operate accounts, enforce fair usage and improve catalog coverage.
         </p>
         <p>
-          Optional analytics are off by default. Use the footer checkbox to allow or stop them. We use random browser and visit cookies, a pseudonymous account code, page categories, actions, catalog choices, referral channel, browser and device family, country and Egyptian region where available. A visit expires after 30 minutes of inactivity. We exclude raw URLs, IPs and form contents from these reports. Events expire after 180 days and are removed in batches on subsequent measured visits. Do Not Track and Global Privacy Control override consent. Essential search history and quota records remain separate.
+          We count page categories, interactions, catalog selections, entry channels, device and browser families and broad location where available. Daily counters contain no browser, session or account identifier, raw URL, IP address or form contents. We set no analytics cookies. Do Not Track and Global Privacy Control suppress these counters. Earlier opt-in records and daily counts expire after 180 days and are removed in batches. Essential account, search, security and quota records remain separate.
         </p>
 
         <section className="space-y-2">
@@ -105,7 +105,7 @@ export default async function Privacy() {
         اللازمة لتشغيل الحسابات، وحماية الخدمة من الاستخدام الآلي، وتحسين دقة وتغطية الكتالوجات الموثّقة.
       </p>
       <p>
-        إحصاءات الاستخدام اختيارية ومتوقفة افتراضيًا. يمكنك تفعيلها أو إيقافها أسفل الصفحة. نستخدم معرّفات عشوائية للمتصفح والزيارة ورمزًا مستعارًا للحساب، ونسجل فئات الصفحات والتفاعلات واختيارات الكتالوج ومصدر الزيارة ونوع الجهاز والمتصفح والدولة والمحافظة عند توفرها. تنتهي الزيارة بعد ٣٠ دقيقة من الخمول. لا تتضمن الإحصاءات عنوان الشبكة أو الروابط الكاملة أو نصوص النماذج. تنتهي صلاحية الأحداث بعد ١٨٠ يومًا ونحذفها على دفعات مع الزيارات اللاحقة. نحترم إشارات منع التتبع والتحكم العالمي بالخصوصية. سجل البحث وحصص الاستخدام منفصلان.
+        نجمع أعدادًا يومية لفئات الصفحات والتفاعلات واختيارات الكتالوج ومصادر الدخول ونوع الجهاز والمتصفح والدولة والمحافظة عند توفرها. لا ننشئ ملفات ارتباط للإحصاءات، ولا تتضمن العدادات معرّفًا للمتصفح أو الجلسة أو الحساب أو عنوان الشبكة أو الروابط الكاملة أو نصوص النماذج. تتوقف العدادات عند منع التتبع أو تفعيل التحكم العالمي بالخصوصية. تُحذف العدادات وسجلات القياس الاختيارية السابقة على دفعات بعد ١٨٠ يومًا. تبقى سجلات الحساب والبحث والأمان وحصص الاستخدام منفصلة.
       </p>
 
       <section className="space-y-2">

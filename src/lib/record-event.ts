@@ -1,10 +1,9 @@
 import 'server-only';
-import { cookies, headers } from 'next/headers';
+import { headers } from 'next/headers';
 import { after } from 'next/server';
-import { createHmac } from 'node:crypto';
-import { z } from 'zod';
 import { sqlClient } from '@/db';
-import { allowMeasurement, platform, sources } from './analytics';
+import { allowAggregate, platform, type sources } from './analytics';
+import { loadV2ActiveVehicles } from './search/v2-search';
 
 type Event = {
   kind: 'view' | 'click' | 'feature' | 'brand' | 'model' | 'search' | 'registration' | 'login' | 'failure';
@@ -12,44 +11,36 @@ type Event = {
   label?: string | null;
   brand?: string | null;
   model?: string | null;
-  id?: string;
+  source?: (typeof sources)[number];
 };
 
-export async function recordEvent(event: Event, userId?: string | number | null) {
-  const [jar, h] = await Promise.all([cookies(), headers()]);
-  if (!allowMeasurement(jar.get('cb_measure')?.value, h.get('dnt'), h.get('sec-gpc'))) return;
-  const visitor = jar.get('cb_visitor')?.value;
-  const visit = jar.get('cb_visit')?.value;
-  if (!z.uuid().safeParse(visitor).success || !z.uuid().safeParse(visit).success) return;
-  const source = sources.find((s) => s === jar.get('cb_source')?.value) ?? 'direct';
+export async function recordEvent(event: Event) {
+  const h = await headers();
+  if (!allowAggregate(h.get('dnt'), h.get('sec-gpc'))) return;
   const ua = h.get('user-agent') ?? '';
   if (/bot\b|spider|crawler/i.test(ua)) return;
   const { browser, device } = platform(ua);
   const code = process.env.VERCEL === '1' ? h.get('x-vercel-ip-country') : null;
-  const country = code && /^[A-Z]{2}$/.test(code) ? code : null;
+  const country = code && /^[A-Z]{2}$/.test(code) ? code : '';
   const area = country === 'EG' ? h.get('x-vercel-ip-country-region') : null;
-  const region = area && /^[A-Z0-9]{1,4}$/.test(area) ? area : null;
-  const member =
-    userId && process.env.AUTH_SECRET
-      ? createHmac('sha256', process.env.AUTH_SECRET)
-          .update('reporting:' + userId)
-          .digest('hex')
-      : null;
-  await sqlClient`INSERT INTO product_events
-    (id,visitor,visit,member,kind,page,label,brand,model,source,country,region,device,browser)
-    VALUES (coalesce(${event.id ?? null}::uuid,gen_random_uuid()),${visitor},${visit},${member},${event.kind},
-      ${event.page},${event.label ?? null},${event.brand ?? null},${event.model ?? null},${source},${country},${region},${device},${browser})
-    ON CONFLICT (id) DO NOTHING`;
-  if (event.kind === 'view') await sqlClient`SELECT expire_product_events()`;
+  const region = area && /^[A-Z0-9]{1,4}$/.test(area) ? area : '';
+  // Use only directory names, even if a parser supplied an unrecognised token.
+  const vehicles = event.brand ? await loadV2ActiveVehicles() : [];
+  const brand = vehicles.find(v => v.brand.toLowerCase() === event.brand?.toLowerCase())?.brand ?? '';
+  const model = vehicles.find(v => v.brand === brand && v.model.toLowerCase() === event.model?.toLowerCase())?.model ?? '';
+  await sqlClient`INSERT INTO public.activity_counts
+    (kind,page,label,brand,model,source,country,region,device,browser)
+    VALUES (${event.kind},${event.page},${event.label ?? ''},${brand},${model},
+      ${event.source ?? 'server'},${country},${region},${device},${browser})
+    ON CONFLICT (day,kind,page,label,brand,model,source,country,region,device,browser)
+    DO UPDATE SET total=activity_counts.total+1`;
+  if (event.kind === 'view') await sqlClient`SELECT expire_product_events(), expire_activity_counts()`;
 }
 
-// Only call from request handlers, never during session revalidation or rendering.
-export function reportLater(event: Event, userId?: string | number | null) {
+// Only after a committed operation. Replayed searches return before scheduling.
+export function reportLater(event: Event) {
   after(async () => {
-    try {
-      await recordEvent(event, userId);
-    } catch {
-      console.warn('Product measurement unavailable', event.kind);
-    }
+    try { await recordEvent(event); }
+    catch { console.warn('Aggregate counter unavailable', event.kind); }
   });
 }

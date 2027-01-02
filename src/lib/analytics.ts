@@ -92,6 +92,6 @@ export function platform(ua: string) {
   return { device, browser };
 }
 
-export function allowMeasurement(consent?: string, dnt?: string | null, gpc?: string | null) {
-  return consent === '1' && dnt !== '1' && gpc !== '1';
+export function allowAggregate(dnt?: string | null, gpc?: string | null) {
+  return dnt !== '1' && gpc !== '1';
 }
