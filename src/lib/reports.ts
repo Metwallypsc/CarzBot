@@ -4,7 +4,14 @@ import type { reportRange } from './report-range';
 
 type Range = ReturnType<typeof reportRange>;
 export type Ranking = { section: string; label: string; total: number };
-export type Point = { day: string; searches: number; joins: number; views?: number; visitors?: number };
+export type Point = {
+  day: string;
+  searches: number;
+  joins: number;
+  missing: number;
+  views?: number;
+  visitors?: number;
+};
 export type Totals = Record<string, number | null>;
 
 export async function businessReport(range: Range) {
@@ -36,8 +43,9 @@ export async function businessReport(range: Range) {
     ), daily AS (
       SELECT to_char(d AT TIME ZONE 'UTC','YYYY-MM-DD') AS day,
         (SELECT count(*) FROM search_events WHERE created_at>=d AND created_at<d+interval '24 hours') AS searches,
-        (SELECT count(*) FROM users WHERE created_at>=d AND created_at<d+interval '24 hours') AS joins
-      FROM generate_series($2::timestamptz,$3::timestamptz-interval '24 hours',interval '24 hours') d
+        (SELECT count(*) FROM users WHERE created_at>=d AND created_at<d+interval '24 hours') AS joins,
+        (SELECT count(*) FROM search_events WHERE created_at>=d AND created_at<d+interval '24 hours' AND status='no_results') AS missing
+      FROM generate_series($1::timestamptz,$3::timestamptz-interval '24 hours',interval '24 hours') d
     )
     SELECT (SELECT jsonb_object_agg(current_period,to_jsonb(p)-'current_period') FROM periods p) AS totals,
       (SELECT jsonb_agg(d ORDER BY day) FROM daily d) AS daily,
@@ -48,7 +56,8 @@ export async function businessReport(range: Range) {
   return {
     current: ops.totals.true as Totals,
     previous: ops.totals.false as Totals,
-    daily: ops.daily as Point[],
+    daily: (ops.daily as Point[]).slice(range.days),
+    prior: (ops.daily as Point[]).slice(0, range.days),
     ranking: (ops.ranking ?? []) as Ranking[],
   };
 }
@@ -94,7 +103,7 @@ export async function audienceReport(range: Range) {
       FROM periods p LEFT JOIN visitors USING(current_period) GROUP BY p.current_period,b
     ), daily AS (
       SELECT to_char(occurred_at AT TIME ZONE 'UTC','YYYY-MM-DD') AS day, count(*) FILTER(WHERE kind='view') AS views,
-        count(DISTINCT visitor) AS visitors FROM events WHERE current_period GROUP BY 1
+        count(DISTINCT visitor) AS visitors FROM events GROUP BY 1
     ), views AS (
       SELECT page, lag(page) OVER(PARTITION BY visit ORDER BY occurred_at,id) AS origin FROM events WHERE current_period AND kind='view'
     ), counts AS (

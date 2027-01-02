@@ -94,14 +94,16 @@ async function reconcileDashboard(page) {
   await bars.nth(6).waitFor();
   assert.equal(await bars.count(), 7);
   const chart = page.getByLabel('المؤشر اليومي');
-  const daily = await exportRows(page, page.locator('main section').filter({ has: chart }).last()
-    .getByRole('button', { name: /CSV/ }));
+  const daily = await exportRows(
+    page,
+    page.locator('main section').filter({ has: chart }).last().getByRole('button', { name: /CSV/ }),
+  );
   assert.equal(daily.length, 8);
-  for (const [i, key] of ['searches', 'joins', 'views', 'visitors'].entries()) {
+  for (const [i, key] of ['searches', 'joins', 'views', 'missing'].entries()) {
     await chart.selectOption(key);
     await bars.nth(i).click();
     const selected = await page.locator('main output').textContent();
-    assert.equal(selected.trim(), daily[i + 1][0] + ' · ' + daily[i + 1][i + 1]);
+    assert.equal(selected.trim(), daily[i + 1][0] + ' · ' + daily[i + 1][key === 'missing' ? 5 : i + 1]);
     assert.equal(await bars.nth(i).getAttribute('aria-pressed'), 'true');
   }
   const rows = await exportRows(page, page.locator('main header button').first());
@@ -113,7 +115,7 @@ async function reconcileDashboard(page) {
     const [expected] = await db`SELECT
       (SELECT count(*)::int FROM users WHERE created_at < ${until}) AS accounts,
       (SELECT count(*)::int FROM users WHERE created_at >= ${from} AND created_at < ${until}) AS registrations,
-      (SELECT count(*)::int FROM product_events WHERE occurred_at >= ${from} AND occurred_at < ${until}
+      (SELECT coalesce(sum(total),0)::int FROM activity_counts WHERE day >= ${from}::timestamptz AT TIME ZONE 'UTC' AND day < ${until}::timestamptz AT TIME ZONE 'UTC'
         AND kind='view' AND device='mobile' AND source='google' AND country='EG') AS views,
       count(*)::int AS searches, count(*) FILTER(WHERE status='no_results')::int AS missing
       FROM search_events WHERE created_at >= ${from} AND created_at < ${until}`;
@@ -127,8 +129,36 @@ async function reconcileDashboard(page) {
       assert.equal(sum(1), expected.searches);
       assert.equal(sum(2), expected.registrations);
       assert.equal(sum(3), expected.views);
+      assert.equal(sum(5), expected.missing);
+    } else {
+      const sum = (index) => daily.slice(1).reduce((n, r) => n + Number(r[index]), 0);
+      assert.equal(sum(7), expected.searches);
+      assert.equal(sum(8), expected.registrations);
+      assert.equal(sum(9), expected.views);
+      assert.equal(sum(11), expected.missing);
     }
   }
+  await page.goto('/admin?archive=1', { waitUntil: 'networkidle' });
+  await chart.selectOption('visitors');
+  await bars.first().click();
+  assert.equal(await bars.first().getAttribute('aria-pressed'), 'true');
+  const archive = await exportRows(page, page.locator('main header button').first());
+  const [old] =
+    await db`SELECT count(distinct visitor)::int AS visitors, count(*) FILTER(WHERE kind='view')::int AS views
+    FROM product_events WHERE occurred_at >= ${date(13) + 'T00:00:00Z'} AND occurred_at < ${date(-1) + 'T00:00:00Z'}`;
+  assert.equal(Number(archive.find((r) => r[0] === 'زوار فريدون')[1]), old.visitors);
+  assert.equal(Number(archive.find((r) => r[0] === 'مشاهدات الصفحات')[1]), old.views);
+  const live = await page.request.get('/api/admin/realtime');
+  assert.equal(live.status(), 200);
+  const latest = await live.json();
+  assert.equal(latest.length, 30);
+  assert.ok(latest.every((p) => p.total >= p.missing && p.missing >= 0));
+  await page.setViewportSize({ width: 1440, height: 930 });
+  await page.goto('/admin?report=source#reports', { waitUntil: 'networkidle' });
+  assert.equal(await ranking.inputValue(), 'source');
+  await page.locator('aside input[aria-label]').fill('التحقق');
+  assert.equal(await page.locator('aside nav a').count(), 1);
+  await page.locator('aside input[aria-label]').clear();
 }
 
 async function session(page) {
@@ -237,14 +267,14 @@ try {
         name,
       );
   }
+  assert.equal((await page.request.get('/api/admin/realtime')).status(), 403);
   console.log('PASS viewer denied on admin pages and APIs, automatic promotion refused');
 
   // Only the just-created test viewer is linked. No Google account or real OAuth callback is involved.
   phase = 'owner confirmation and session invalidation';
   const subject = 'fixture-' + randomUUID();
   await db`INSERT INTO public.google_identities(subject,user_id) VALUES(${subject},${viewer.id})`;
-  const grant = (confirmation) =>
-    viewer.setup({ CONFIRM_OWNER_EMAIL: confirmation }, ['--promote-existing']);
+  const grant = (confirmation) => viewer.setup({ CONFIRM_OWNER_EMAIL: confirmation }, ['--promote-existing']);
   assert.notEqual(grant('different@example.invalid'), 0);
   assert.equal(await session(page), 'viewer');
   assert.equal(grant(viewer.email), 0);
@@ -290,6 +320,13 @@ try {
         await page.locator('main button,main select').count(),
       );
       assert.ok(!overflow && !alerts);
+      if (width===390) {
+        const overlap=await page.locator('aside nav a').evaluateAll(links=>{
+          const boxes=links.map(a=>a.getBoundingClientRect());
+          return boxes.some((a,i)=>boxes.slice(i+1).some(b=>a.left<b.right && b.left<a.right && a.top<b.bottom && b.top<a.bottom));
+        });
+        assert.equal(overlap,false,'Mobile admin links must not overlap');
+      }
       assert.deepEqual(errors, []);
       if (width === 1440 && name === 'parts') {
         const next = page.getByRole('button', { name: 'التالي', exact: true });
@@ -321,7 +358,9 @@ try {
   }
   phase = 'business report controls and reconciliation';
   await reconcileDashboard(page);
-  console.log('PASS current and previous totals, daily CSV, all chart and ranking choices and segment filters');
+  console.log(
+    'PASS current and previous totals, daily CSV, all chart and ranking choices and segment filters',
+  );
   phase = 'manual review intake';
   const template = JSON.parse(readFileSync('infra/oracle-vps/worker/reviewed-fitments.json', 'utf8')).find(
     (p) => p.vehicle === 'changan-gwm:byd-f3' && p.category === 'air_filter',
