@@ -1,6 +1,19 @@
-# Launch audit · 1 January 2027
+# Launch audit · 2 January 2027
 
-**Hold public release.** The latest [staging verification](STAGING_REPORT.md) supersedes the first-pass counts below. The historical [release review](CarzBot_Release_Candidate_SignOff_Report.md) remains applicable. The production demo responds normally, but readiness requires catalog evidence and operator access. Tests and review traffic are included in historical operational counters.
+[Current staging checks](JAN2_REVIEW.md) · [Access matrix](ACCESS_MATRIX.md) · [Owner steps](OWNER_REVIEW.md)
+
+| ID | Severity | Finding and cause | Remediation | Status and evidence |
+|---|---|---|---|---|
+| A1, A20 | P0 | 4,451 active staging groups need independent proof. Four regression searches have no supported result | Keep the gate, collect matching build details and independent sources | Blocked. All flagged IDs inventoried, 16/16 reviewed matches passed |
+| A2, A3 | P1 | Previous review lacked a permanent admin and a published development branch | Verify roles and push only the development branch | One persistent staging administrator. GitHub write and Actions verified. Google callback remains open |
+| A32 | P1 | Prior reporting depended on optional visitor identifiers and could imply that all days were covered | Replace the footer switch and identifier events with daily counters, retain historical reporting separately and show coverage | Fixed on staging. SQL reconciliation, GPC, DNT, header and API checks passed |
+| A33 | P2 | Mobile navigation overlapped and the overview lacked drill-down reports | Group navigation and add accessible metric selection, 30-minute searches and prior-period trends | Fixed. Both desktop and mobile route checks passed |
+| A34 | P1 | The fan conflicted by generation and two filter groups combined distinct applications | Back up, hold three exact revisions and insert one scoped Aveo fitment | Fixed in staging. Dry run found zero additional writes. Positive and exclusion tests passed |
+| A35 | P1 | Distinct hostnames could represent the same publisher and missing vehicle fields were difficult to see | Require distinct publishers on intake and export group-level diagnostic counts | Fixed for reviewed staging intake. Negative publisher tests and read-only inventory passed. Publication still blocked by A1 |
+
+## Historical audit · 1 January 2027
+
+**Hold public release.** The 1 January [staging verification](STAGING_REPORT.md) supersedes the first-pass counts below. The historical [release review](CarzBot_Release_Candidate_SignOff_Report.md) remains applicable. The production demo responds normally, but readiness requires catalog evidence and operator access. Tests and review traffic are included in historical operational counters.
 
 | ID | Severity | Finding and cause | Remediation | Status and evidence |
 |---|---|---|---|---|

@@ -1,5 +1,7 @@
 # CarzBot staging sign-off · 1 January 2027
 
+Historical snapshot. [Read the 2 January review](JAN2_REVIEW.md) for current access, tracking model, inventory and test results.
+
 **Ready for private review on the configured Windows PC. Public release is on hold.** [Open staging](http://localhost:3000) and [follow the owner steps](OWNER_REVIEW.md). [Access matrix](ACCESS_MATRIX.md) · [Deployment order and rollback](DEPLOYMENT.md) · [Outstanding tasks](TASKS.md).
 
 ## What was verified

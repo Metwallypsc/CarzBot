@@ -4,7 +4,7 @@ CarzBot searches vehicle parts in English and Egyptian Arabic. A model name, a m
 
 ## Private owner review
 
-On the configured Windows PC, use [the staging instructions](OWNER_REVIEW.md) and [the latest results](STAGING_REPORT.md). The local staging launcher pins both database clients, isolates job controls and binds to the loopback interface. Check the environment marker before signing in. Do not run database setup on the existing installation.
+On the configured Windows PC, use [the staging instructions](OWNER_REVIEW.md) and [the latest results](JAN2_REVIEW.md). The local staging launcher pins both database clients, isolates job controls and binds to the loopback interface. Check the environment marker before signing in. Do not run database setup on the existing installation.
 
 ## Local setup
 

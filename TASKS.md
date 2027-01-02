@@ -12,9 +12,11 @@
 - [x] A2, A9, A25 · Private owner provisioning, staging isolation, credential login, logout and access tests
 - [x] A24, A26–A28, A31 · Quarantined intake, immutable review history, inventory, labels, navigation and browser checks
 - [x] A20 · Q047, Q063, Q072 resolved with manufacturer identification or independently scoped fitments
-- [ ] A2 · Owner to complete [private setup](OWNER_REVIEW.md). Interactive Google consent remains untested
-- [ ] A20, A29 · 85 further exact reviewed fixtures and search median below 400 ms
+- [x] A2 · One persistent staging admin and tested private login flow. [Open staging](OWNER_REVIEW.md)
+- [x] A32–A35 · Aggregate counters, dashboard comparisons, evidence triage, Aveo application and Yaris hold. Development branch published.
+- [ ] A2 · Owner Google callback and personal review remain unobserved
+- [ ] A20, A29 · 84 further exact reviewed fixtures and search median below 400 ms
 - [ ] A3, A9 · Repository administrator to enable required checks and configure preview separation.
 - [ ] A5, A14, A30 · Verify a mailbox, Parts Catalogue entitlement and supported API contract.
 - [ ] A15, A18, A20 · Approve new source exports, resolve the inactive reversed-year record and document independent fitments for Q039, Q042, Q049 and Q071.
-- [ ] A1, A4 · Resolve 4,454 gaps on staging, reconcile the live worker and main separately and obtain production approval. See [staging sign-off](STAGING_REPORT.md).
+- [ ] A1, A4 · Resolve 4,451 gaps on staging, reconcile the live worker and main separately and obtain production approval. See [latest report](JAN2_REVIEW.md).

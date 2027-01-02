@@ -4,9 +4,10 @@
 
 1. On this computer open [the health check](http://localhost:3000/api/health). Look for the word `staging` in the environment field. Never enter credentials on a different site. The loopback server is intentionally unavailable on other devices.
 2. If the page is offline, open the project folder in Downloads and double-click **CarzBot Staging.cmd**. Keep the window open until you finish. Wait for Next to say Ready. Refresh the health check.
-3. For a new, password-based administrator, double-click **CarzBot Admin Setup.cmd**. Enter an email you control that is unused on staging. Press Enter to submit the address, then Enter again at the choice prompt. Enter a new unique password twice, at least 12 characters and at most 72 UTF-8 bytes. Inputs are hidden. This workflow trusts the operator with local database access. It does not send verification mail.
-4. Wait for **admin role verified**. Open [Admin sign-in](http://localhost:3000/admin/login). Use those credentials. Open [business reporting](http://localhost:3000/admin), [acquisition](http://localhost:3000/admin/data) and [evidence review](http://localhost:3000/admin/evidence).
-5. To leave, use **تسجيل الخروج**. Restarting local staging also invalidates its sessions.
+3. **An administrator already exists on this staging database.** Open [Admin sign-in](http://localhost:3000/admin/login) and enter the credentials you set privately. A server restart requires a fresh sign-in. If you used Google, use the linked account on the public login page. You can skip setup.
+4. Only if you need a separate new, password-based administrator, double-click **CarzBot Admin Setup.cmd**. Enter an email you control that is unused on staging. Press Enter to submit the address, then Enter again at the choice prompt. Enter a new unique password twice, at least 12 characters and at most 72 UTF-8 bytes. Inputs are hidden. This workflow trusts the operator with local database access. It does not send verification mail.
+5. For new setup, wait for **admin role verified**. Open [Admin sign-in](http://localhost:3000/admin/login). Use those credentials. Open [business reporting](http://localhost:3000/admin), [acquisition](http://localhost:3000/admin/data) and [evidence review](http://localhost:3000/admin/evidence).
+6. To leave, use **تسجيل الخروج**. Restarting local staging also invalidates its sessions.
 
 ## If you prefer your verified Google login
 
@@ -17,9 +18,9 @@
 
 ## Check the work
 
-- Use the date and segment controls under **الأداء والجمهور**. The account and search totals refer to the whole selected period. Visitor segments affect consented traffic only. Staging includes automated browser searches, clicks and temporary-account activity. Do not use these values as customer KPIs.
+- Open **نظرة عامة**. Select 7, 14, 28 or 90 days, or enter dates and press **تطبيق**. Change the chart metric, select a report and use **تصدير CSV**. The account and search totals refer to the whole selected period. Device, country and channel affect activity only. The live panel covers 30 minutes. The default view counts actions without tracking individual visitors. **أرشيف الجمهور** shows only earlier opt-in history. Staging includes automated browser searches, clicks and temporary-account activity. Do not use these values as customer KPIs.
 - Under **إدارة البيانات** check the unique identities bar, part-number links, applications, last import and the dated source snapshot. Staging has no production schedulers.
-- Under **مراجعة الأدلة**, filter **أدلة ناقصة**, choose a group and expand vehicle applications. Inspect each publisher and application manually. To verify, supply two approved product URLs, confirm the full fitment comparison, give a reason and save. A decision is retained indefinitely in review history. Use the conflict option for contradictory evidence. The decision never activates a group.
+- From **قطع الغيار**, click **مراجعة الأدلة** beside a part. Alternatively open **التحقق من القطع**, select the part type, filter **أدلة ناقصة**, choose a group and expand vehicle applications. Inspect each publisher and application manually. To verify, supply two approved product URLs, confirm the full fitment comparison, give a reason and save. A decision is retained indefinitely in review history. Use the conflict option for contradictory evidence. The decision never activates a group.
 - Search for `P 83 106`. The result identifies the Brembo product and gives the sources without a vehicle claim. Compare with `فلتر هواء بي واي دي F3` and `مساعدين امامي بي واي دي F3`. Read the years, engine and side before assessing the result.
 
 ## Provider actions only if those services are needed
@@ -45,6 +46,6 @@
 
 **Only if review from another device is required**
 
-The local URL works on this PC. A hosted preview would require separate preview-only settings. Have the project administrator open the existing Vercel project, go to Settings → Environment Variables, and verify that Preview can be scoped independently. Keep production access separate, leave production settings untouched and use branch-specific staging database credentials and a dedicated preview auth secret. Keep live workers and outbound mail off. Register only the exact protected preview callback after its URL is known. The current phase does not require a hosted deployment.
+The local URL works on this PC. The automatic previews are unverified and require separate preview-only settings. Have the project administrator open the existing Vercel project, go to Settings → Environment Variables, and verify that Preview can be scoped independently. Keep production access separate, leave production settings untouched and use branch-specific staging database credentials and a dedicated preview auth secret. Keep live workers and outbound mail off. Register only the exact protected preview callback after its URL is known. The current phase does not require a hosted deployment.
 
 No domain purchase, production releases, paid plan changes or access to personal email are required for local review.

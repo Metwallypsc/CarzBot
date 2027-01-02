@@ -1,5 +1,12 @@
 # Changes
 
+## Development branch · 2027-01-02
+
+- Published dev/launch-readiness-20270101. The production branch and main database were left unchanged.
+- Added an internal analytics overview, previous-period overlays, a 30-minute search view and drill-down reports. Replaced optional visitor tracking with daily aggregate counters, removed the footer switch and retained browser privacy controls. Applied 0016 to staging only.
+- Linked parts to review details. Added category filters, safety and coverage fields, publisher checks, CSV reconciliation and a visible history boundary for aggregate counters.
+- Held two duplicate Aveo claims and a conflicting Yaris fan application. Verified a scoped T250 F15S3 air filter. [See verification and known blockers](JAN2_REVIEW.md).
+
 ## Unreleased · owner review on 2027-01-01
 
 - Start isolated local staging and set up the owner with private Windows prompts. Rejected viewers at staff login and disabled live job triggers in staging.
