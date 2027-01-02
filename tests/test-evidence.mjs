@@ -1,8 +1,12 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { sourceOwner, validReview } from '../src/lib/evidence-policy.ts';
+import { sourceOwner, validReview, independentPublishers } from '../src/lib/evidence-policy.ts';
 import { isolated, stagingUrl } from '../scripts/staging.mjs';
 const manifest = JSON.parse(readFileSync('infra/oracle-vps/worker/reviewed-fitments.json','utf8'));
+const holds = JSON.parse(readFileSync('infra/oracle-vps/worker/fitment-holds.json','utf8'));
+for (const hold of holds) assert.ok(independentPublishers(hold.sources), hold.id);
+assert.ok(!independentPublishers(['https://assets.denso-am.eu/catalog.pdf#page=12','https://denso-am.eu/catalog.pdf']));
+assert.ok(!independentPublishers(['https://www.kybme.com/shocks.pdf','https://kyb-europe.com/shocks.pdf','https://unknown.invalid/faq']));
 for(const item of manifest) {
   const owners=new Set(item.sources.map(sourceOwner).filter(Boolean));
   assert.ok(owners.size>=2, 'Independent publisher evidence required for '+item.vehicle);

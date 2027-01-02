@@ -2,6 +2,9 @@
 import postgres from 'postgres';
 import { readFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
+import { require as loadTypeScript } from 'tsx/cjs/api';
+
+const { independentPublishers } = loadTypeScript('../src/lib/evidence-policy.ts', import.meta.url);
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
 const catalog = JSON.parse(read('../infra/oracle-vps/worker/reviewed-fitments.json'));
@@ -23,10 +26,11 @@ try {
     let inserted = 0, held = 0;
     // A reviewed hold applies to one exact snapshot. Stop if another reviewer has changed it.
     for (const hold of holds) {
+      if (!independentPublishers(hold.sources)) throw Error('Drift '+hold.id);
       const [current] = await sql`SELECT g.active,g.quarantine_reason,q.revision,q.last_id
         FROM part_groups g JOIN evidence_queue q ON q.id=g.id WHERE g.id=${hold.id} FOR UPDATE OF g`;
       if (!current || !current.active) continue;
-      if (current.revision!==hold.revision || Number(current.last_id)!==0 || hold.sources.length<2)
+      if (current.revision!==hold.revision || Number(current.last_id)!==0)
         throw Error('Drift '+hold.id);
       await sql`UPDATE part_groups SET active=false,verification_status='quarantined',
         quarantine_reason=${hold.reason},updated_at=now() WHERE id=${hold.id}`;
@@ -47,7 +51,7 @@ try {
       }));
       const [car] = await sql`SELECT family_slug FROM egypt_vehicles WHERE id=${vehicle}
         AND active AND brand_en=${brand} AND year_from<=${start} AND year_to>=${end}`;
-      if (!car || start>end || hosts.size<2 || !model.includes(generation) || !engine ||
+      if (!car || start>end || hosts.size<2 || !independentPublishers(sources) || !model.includes(generation) || !engine ||
         !specs.includes('mm') || !position || !variant || !warnings || !normalize(oe) || !normalize(mpn)) throw Error(id);
       const proof = [brand, model, variant, start+'-'+end, engine, position, specs, oe, supplier, mpn, ...sources].join(' | ');
       const brake = category==='brake_pad';
@@ -67,6 +71,8 @@ try {
         source_url:sources[0],notes:variant};
       const [existing] = await sql`SELECT ${sql(Object.keys(group))} FROM part_groups WHERE id=${id}`;
       if (existing) {
+        const [review] = await sql`SELECT state FROM evidence_queue WHERE id=${id}`;
+        if (review?.state !== 'verified') throw Error('Drift '+id);
         const found = await sql`SELECT ${sql(Object.keys(numbers[0]))} FROM part_numbers WHERE part_group_id=${id} ORDER BY kind DESC`;
         const fits = await sql`SELECT ${sql(Object.keys(fit))} FROM vehicle_fitments WHERE part_group_id=${id}`;
         if (!isDeepStrictEqual(existing,group) || !isDeepStrictEqual([...found],numbers) ||

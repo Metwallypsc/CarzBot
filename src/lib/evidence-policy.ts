@@ -8,6 +8,7 @@ const publishers: Record<string, string> = {
   'by.alta-karter.com': 'alta-karter',
   'azfilter.jp': 'azumi',
   'denso-am.eu': 'denso',
+  'assets.denso-am.eu': 'denso',
   'vgvmotor.ru': 'vgv',
   'mann-filter.com': 'mann',
   'bremboparts.com': 'brembo',
@@ -41,6 +42,10 @@ export function sourceOwner(value: string) {
   const host = url.hostname.replace(/^www\./, '');
   return Object.hasOwn(publishers, host) ? publishers[host] : undefined;
 }
+// Pages on different domains from the same company are one publisher.
+export function independentPublishers(refs: string[]) {
+  return new Set(refs.map(sourceOwner).filter(Boolean)).size >= 2;
+}
 export function validReview(decision: string, reason: string, refs: string[], checked: boolean) {
   const owners = refs.map(sourceOwner);
   return (
@@ -50,6 +55,6 @@ export function validReview(decision: string, reason: string, refs: string[], ch
     !/[@]|https?:|(?:\d[ .-]*){11}/i.test(reason) &&
     refs.length <= 2 &&
     owners.every(Boolean) &&
-    (decision !== 'verified' || (checked && new Set(owners).size === 2))
+    (decision !== 'verified' || (checked && independentPublishers(refs)))
   );
 }
