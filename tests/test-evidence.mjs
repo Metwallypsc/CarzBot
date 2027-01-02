@@ -1,6 +1,12 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { sourceOwner, validReview } from '../src/lib/evidence-policy.ts';
 import { isolated, stagingUrl } from '../scripts/staging.mjs';
+const manifest = JSON.parse(readFileSync('infra/oracle-vps/worker/reviewed-fitments.json','utf8'));
+for(const item of manifest) {
+  const owners=new Set(item.sources.map(sourceOwner).filter(Boolean));
+  assert.ok(owners.size>=2, 'Independent publisher evidence required for '+item.vehicle);
+}
 const reason = 'Confirmed exact application and number';
 const refs = ['https://kyb-europe.com/catalog.pdf#page=45', 'https://www.autodoc.co.uk/kyb/123'];
 assert.ok(validReview('verified', reason, refs, true));

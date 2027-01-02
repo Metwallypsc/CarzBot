@@ -305,9 +305,10 @@ export function parseIntent(raw:string,vehicles:VehicleName[],extraAliases?:Extr
  const sunnyOldShape=!sunnyExplicitGen&&/(?:^| )(?:sunny|صني)(?: |$)/u.test(original)&&/(?:^| )(?:الشكل القديم|شكل قديم|القديمه|القديمة)(?= |$)/u.test(original);
  const sunnyNewShape=!sunnyExplicitGen&&!sunnyOldShape&&/(?:^| )(?:sunny|صني)(?: |$)/u.test(original)&&/(?:^| )(?:الشكل الجديد|شكل جديد|الجديده|الجديدة)(?= |$)/u.test(original);
  const sunnyGen=sunnyExplicitGen??(sunnyOldShape?'n16':sunnyNewShape?'n17':null);
+ const aveoGen=original.match(/(?:^| )(?:aveo|افيو) (t200|t250|t255|t300)(?= |$)/iu)?.[1]?.toLowerCase()??null;
  const sentraGen=original.match(/(?:^| )(?:sentra|سنترا) (b17|b18)(?= |$)/iu)?.[1]?.toLowerCase()??null;
  const strippedGen=lancerCY&&/(?:^| )cy(?= |$)/u.test(original)?'cy':elantraHD&&/(?:^| )hd(?= |$)/u.test(original)?'hd':original.match(/\b(?:e210|e18|e14|e15|md|ad|5n|ad1|ax1|bd)\b/i)?.[0]??null;
- const generation=lancerCY?'cy':lancerCS?'cs':lancerCK?'ck':elantraHD?'hd':octaviaA4?'a4':octaviaA5?'a5':octaviaA7?'a7':octaviaA8?'a8':elantraCN7?'cn7':accentRBMatch?'rb':accentHCMatch?'hc':accentMCMatch?'mc':accentLCMatch?'lc':sportageGen??tucsonGen??ceratoGen??corollaGen??sunnyGen??sentraGen??strippedGen;
+ const generation=lancerCY?'cy':lancerCS?'cs':lancerCK?'ck':elantraHD?'hd':octaviaA4?'a4':octaviaA5?'a5':octaviaA7?'a7':octaviaA8?'a8':elantraCN7?'cn7':accentRBMatch?'rb':accentHCMatch?'hc':accentMCMatch?'mc':accentLCMatch?'lc':sportageGen??tucsonGen??ceratoGen??corollaGen??sunnyGen??sentraGen??aveoGen??strippedGen;
  const genResidualTokens=[
    elantraHD?'جمل':null,elantraHD?'الجمل':null,
    corollaGamal?'جمل':null,corollaGamal?'الجمل':null,
@@ -316,7 +317,7 @@ export function parseIntent(raw:string,vehicles:VehicleName[],extraAliases?:Extr
    octaviaA7?'a7':null,octaviaA7?'ايه 7':null,octaviaA7?'iii':null,octaviaA7?'5e':null,
    octaviaA8?'a8':null,octaviaA8?'iv':null,octaviaA8?'nx':null,
    elantraCN7?'cn7':null,accentRBMatch?.[1],accentHCMatch?.[1],accentMCMatch?.[1],accentLCMatch?.[1],
-   sportageGen,tucsonGen,ceratoGenRaw,corollaExplicitGen,sunnyExplicitGen,sentraGen,lancerCS?'cs':null,lancerCK?'ck':null,
+   sportageGen,tucsonGen,ceratoGenRaw,corollaExplicitGen,sunnyExplicitGen,sentraGen,aveoGen,lancerCS?'cs':null,lancerCK?'ck':null,
  ].filter((t):t is string=>!!t).map(norm);
  // Only strip standalone generation codes (cy/hd/e210/md/ad...) so phrase aliases like "octavia a7" or "اوكتافيا فانتازيا" remain intact for model matching.
  const text=strippedGen?original.split(' ').filter(word=>word!==strippedGen).join(' '):original;
@@ -385,7 +386,7 @@ export function parseIntent(raw:string,vehicles:VehicleName[],extraAliases?:Extr
  const years=winner||brandMatch||(cat&&text.split(' ').filter(w=>!cat.phrase.split(' ').includes(w)).length===1)?[...new Set(text.split(' ').filter(t=>/^(?:19|20)\d{2}$/.test(t)))]:[];
  const listedCode=winner?options.flatMap(v=>v.engines??[]).filter(c=>c.length>=3&&/[a-z]/i.test(c)&&has(text,norm(c))).sort((a,b)=>b.length-a.length)[0]:undefined;
  const engineCode=listedCode??(winner?text.match(/\b(?:1[zn]r fae|1[zn]r fe|2zr fe|2zr fxe|3zz fe|a25a fks|g4nb b)\b/i)?.[0]?.replace(' ','-').toUpperCase():null)??text.match(/\b(?:sqr[a-z0-9]{4,}|tz180xs(?:62bz|002|007)|wp2h ?q190e61|jl473zq7|hy4c20b|tle4g15d|4j15t|15c4e|10e4e|15s4c|15fcd|15e4e|16s4c|15fde|20a4e|g4fg|g4na|g4nh|g4kd|d4fb|gw4g15|czda|czea|chpb|djva|cgva|f4j16|m8db|m8df|m9db|l3g|lfv)\b/i)?.[0].toUpperCase()
-   ?? (winner ? text.match(/\b(?:g4fc|hr15de|r16a1|r18a[12]|4g18|4a92|k12[mb]|czca|cmba|cjza|cyvb|czpc|dkzc|dnnd|clha|cjsa|cjsb|chha|chhb|dgtd|dgta|crvc|crga|ddya|hxja|hxjb|cntc|cjxe|cpva|cxsa|cpvb)\b/i)?.[0].toUpperCase() : null) ?? null;
+   ?? (winner ? text.match(/\b(?:g4fc|hr15de|f15s3|a15sms|f16d3|r16a1|r18a[12]|4g18|4a92|k12[mb]|czca|cmba|cjza|cyvb|czpc|dkzc|dnnd|clha|cjsa|cjsb|chha|chhb|dgtd|dgta|crvc|crga|ddya|hxja|hxjb|cntc|cjxe|cpva|cxsa|cpvb)\b/i)?.[0].toUpperCase() : null) ?? null;
 
  const brand=brandMatch?.key??(!ambiguous&&!unclearG2?winner?.brand:null)??null;
  const model=!ambiguous&&!unclearG2?winner?.key??null:null;

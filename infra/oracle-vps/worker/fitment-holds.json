@@ -1,0 +1,31 @@
+[
+  {
+    "id": "p4:chevrolet-aveo-t250-air-filter",
+    "revision": "66df2cf67dcde1d0a958bbfed46652da",
+    "reason": "Duplicate Aveo filter without OE or vehicle link. Superseded by scoped F15S3 T250 record.",
+    "sources": [
+      "https://www.mann-filter.com/mea-en/catalogue/search-results/product.html/c2324_mann-filter.html",
+      "https://spareto.com/products/mann-filter-air-filter/c-2324",
+      "https://www.autodoc.co.uk/car-parts/air-filter-10360/chevrolet/aveo/aveo-saloon-t250-t255/22627-1-5"
+    ]
+  },
+  {
+    "id": "ws3:chevrolet-aveo-air-filter-c2324",
+    "revision": "78f3f47c854f7be4fc3f09e6819e6630",
+    "reason": "Combined 1.4 and 1.5 applications. Only the independently documented F15S3 saloon is admitted.",
+    "sources": [
+      "https://www.mann-filter.com/mea-en/catalogue/search-results/product.html/c2324_mann-filter.html",
+      "https://spareto.com/products/mann-filter-air-filter/c-2324",
+      "https://www.autodoc.co.uk/car-parts/air-filter-10360/chevrolet/aveo/aveo-saloon-t250-t255/22627-1-5"
+    ]
+  },
+  {
+    "id": "toyota-lexus:denso-cooling_fan-der50001",
+    "revision": "968dac5becc4410c07d37b31bfa0e402",
+    "reason": "Generation conflict. DENSO lists these engines with DER50001 on Yaris P1 in 1999–2005. XP90 2006–2013 unproven.",
+    "sources": [
+      "https://assets.denso-am.eu/production/attachments/Engine-Cooling-Catalogue-Multilingual.pdf#page=798",
+      "https://www.autodoc.co.uk/car-parts/radiator-fan-10437/toyota/yaris/yaris-scp1-nlp1-ncp1/14287-1-3-ncp10-scp12"
+    ]
+  }
+]

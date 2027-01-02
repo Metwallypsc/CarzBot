@@ -316,6 +316,12 @@ type GenDef = {
 };
 
 const MODEL_LINE_GENS: Readonly<Record<string, readonly GenDef[]>> = {
+  aveo: [
+    { id: 't200', re: /(?:^| )t200(?= |$)/i },
+    { id: 't250', re: /(?:^| )t250(?= |$)/i },
+    { id: 't255', re: /(?:^| )t255(?= |$)/i },
+    { id: 't300', re: /(?:^| )t300(?= |$)/i },
+  ],
   octavia: [
     { id: 'a4', re: /(?:^| )(?:octavia i|a4|1u|1u2|1u5)(?= |$)/i, minYear: 1996, maxYear: 2010 },
     { id: 'a5', re: /(?:^| )(?:octavia ii|a5|1z|1z3|1z5|fantasia|فانتازيا)(?= |$)/i, minYear: 2004, maxYear: 2013 },
@@ -411,6 +417,8 @@ export function generationCompatible(
   if (fitGens.length > 0) {
     return fitGens.some(fg => reqIds.has(fg.id));
   }
+
+  if (line === 'aveo') return false; // An overlapping year alone cannot identify a T-series body.
 
   // Rule B: If fitment omits a generation code (e.g. generic "Octavia" or "Lancer") but carries years,
   // ensure its year window actually overlaps the requested generation's production span.

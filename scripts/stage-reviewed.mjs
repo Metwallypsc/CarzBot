@@ -1,10 +1,11 @@
-// Insert-only. Run after restoring a fresh production backup and reviewing the diff.
+// Atomic, staging-only. Preserve superseded applications and their original links for audit.
 import postgres from 'postgres';
 import { readFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
 const catalog = JSON.parse(read('../infra/oracle-vps/worker/reviewed-fitments.json'));
+const holds = JSON.parse(read('../infra/oracle-vps/worker/fitment-holds.json'));
 const gate = read('../infra/oracle-vps/worker/catalog_gate.sql');
 const target = new URL(process.env.DATABASE_URL);
 if (process.env.NEON_BRANCH !== 'carzbot-staging' ||
@@ -19,7 +20,18 @@ try {
   await db.begin('isolation level serializable', async sql => {
     await sql.unsafe('SET LOCAL search_path = carzbot_v2, pg_catalog');
     const [before] = await sql.unsafe(gate);
-    let inserted = 0;
+    let inserted = 0, held = 0;
+    // A reviewed hold applies to one exact snapshot. Stop if another reviewer has changed it.
+    for (const hold of holds) {
+      const [current] = await sql`SELECT g.active,g.quarantine_reason,q.revision,q.last_id
+        FROM part_groups g JOIN evidence_queue q ON q.id=g.id WHERE g.id=${hold.id} FOR UPDATE OF g`;
+      if (!current || !current.active) continue;
+      if (current.revision!==hold.revision || Number(current.last_id)!==0 || hold.sources.length<2)
+        throw Error('Drift '+hold.id);
+      await sql`UPDATE part_groups SET active=false,verification_status='quarantined',
+        quarantine_reason=${hold.reason},updated_at=now() WHERE id=${hold.id}`;
+      held++;
+    }
     for (const item of catalog) {
       const {vehicle, model, generation, variant, engine, years:[start,end], category,
         brand, name, arabic, position, specs, warnings, oe, supplier, mpn, sources} = item;
@@ -86,11 +98,11 @@ try {
         WHERE slug='mitsubishi-suzuki' AND NOT active`;
     }
     const [after] = await sql.unsafe(gate);
-    if (after.hollow_families || after.active_part_groups !== before.active_part_groups + inserted ||
+    if (after.hollow_families || after.active_part_groups !== before.active_part_groups + inserted - held ||
         Object.keys(before).some(k=>!k.startsWith('active_') && Number(after[k])>Number(before[k]))) {
       throw Error('Gate regression');
     }
-    console.log(JSON.stringify({apply,inserted,after}));
+    console.log(JSON.stringify({apply,inserted,held,after}));
     if (!apply) throw preview;
   });
 } catch (err) {

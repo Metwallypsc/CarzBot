@@ -402,5 +402,32 @@
       "https://trialli.ru/catalogue/amortizatory-i-opory/amortizatory/amortizator-stoyka-peredniy-pravyy-toyota-corolla-01-ag-19351/",
       "https://by.alta-karter.com/amortizatory-i-stoyki/byd/f3/1/trialli-AG19351-2317"
     ]
+  },
+  {
+    "vehicle": "chevrolet:chevrolet-aveo",
+    "model": "Aveo (T250) Saloon",
+    "generation": "T250",
+    "variant": "T250 saloon, F15S3 1498 cc 62 kW, original 96536696 only",
+    "engine": "F15S3 1.5 62 kW",
+    "years": [
+      2006,
+      2020
+    ],
+    "brand": "Chevrolet",
+    "category": "air_filter",
+    "name": "Engine Air Filter · Aveo T250 · F15S3",
+    "arabic": "فلتر هواء محرك شيفروليه أفيو T250 سيدان",
+    "position": "Engine intake",
+    "specs": "Length 224 mm · Width 188 mm · Height 46 mm",
+    "warnings": "لسيدان T250 بمحرك F15S3 بقدرة 62 كيلوواط فقط. طابق رقم 96536696 وأبعاد علبة الفلتر قبل الشراء. لا يشمل T300 أو محرك A15SMS.",
+    "oe": "96536696",
+    "supplier": "MANN-FILTER",
+    "mpn": "C 2324",
+    "sources": [
+      "https://www.mann-filter.com/mea-en/catalogue/search-results/product.html/c2324_mann-filter.html",
+      "https://spareto.com/products/mann-filter-air-filter/c-2324",
+      "https://www.autodoc.co.uk/car-parts/air-filter-10360/chevrolet/aveo/aveo-saloon-t250-t255/22627-1-5",
+      "https://www.dawaasa.com/products/onnuri-air-filter-96536696-for-chevrolet-aveo"
+    ]
   }
 ]

@@ -35,6 +35,25 @@ test('Referenced products only match bare identifiers', async ({ request }) => {
     }
   }
 });
+test('Aveo generation and engine must agree and the conflicting Yaris fan stays quarantined', async ({ request }) => {
+  const origin='http://localhost:3000';
+  await request.post('/api/guest-session',{headers:{origin}});
+  for(const [q,expected] of [
+    ['Chevrolet Aveo T250 air filter 2012 F15S3',true],
+    ['فلتر هواء شيفروليه افيو T250 2012',true],
+    ['Chevrolet Aveo T300 air filter 2012',false],
+    ['Chevrolet Aveo T250 A15SMS air filter',false],
+    ['Chevrolet Aveo T250 air filter 2022',false],
+    ['DER50001',false]
+  ]) {
+    const res=await request.post('/api/search',{headers:{origin},data:{q}});
+    expect(res.status()).toBe(200);
+    const {familyParts}=await res.json();
+    const codes=familyParts.flatMap(p=>p.replacements.map(m=>m.mpn));
+    expect(codes.includes('C 2324'), q).toBe(expected);
+    expect(codes).not.toContain('DER50001');
+  }
+});
 test('BYD results cannot migrate across year or side', async ({ request }) => {
   const origin = 'http://localhost:3000';
   await request.post('/api/guest-session', { headers: { origin } });

@@ -477,5 +477,38 @@
         ]
       }
     ]
+  },
+  {
+    "query": "Chevrolet Aveo T250 air filter 2012 F15S3",
+    "forbidden": [
+      "C 2620",
+      "C 2964",
+      "24546794"
+    ],
+    "parts": [
+      {
+        "category": "air_filter",
+        "position": "Engine intake",
+        "specs": "Length 224 mm · Width 188 mm · Height 46 mm",
+        "oemNumbers": [
+          "96536696"
+        ],
+        "replacements": [
+          {
+            "brand": "MANN-FILTER",
+            "mpn": "C 2324"
+          }
+        ],
+        "engine": "F15S3 1.5 62 kW",
+        "generation": "T250",
+        "years": "2006–2020",
+        "sources": [
+          "https://www.mann-filter.com/mea-en/catalogue/search-results/product.html/c2324_mann-filter.html",
+          "https://spareto.com/products/mann-filter-air-filter/c-2324",
+          "https://www.autodoc.co.uk/car-parts/air-filter-10360/chevrolet/aveo/aveo-saloon-t250-t255/22627-1-5",
+          "https://www.dawaasa.com/products/onnuri-air-filter-96536696-for-chevrolet-aveo"
+        ]
+      }
+    ]
   }
 ]
