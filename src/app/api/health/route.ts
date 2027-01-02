@@ -28,7 +28,8 @@ export async function GET() {
       sqlClient`SELECT
         (SELECT count(*) FROM users WHERE false),
         (SELECT count(*) FROM search_events WHERE false),
-        to_regclass('public.product_events') IS NOT NULL AS analytics_ready,
+        to_regclass('public.product_events') IS NOT NULL AND
+        to_regclass('public.activity_counts') IS NOT NULL AS analytics_ready,
         (SELECT count(*) FROM search_result_feedback WHERE false),
         (SELECT count(*) FROM carzbot_supplier_offers WHERE false)`,
       typesenseHealth(),

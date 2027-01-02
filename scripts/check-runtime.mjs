@@ -20,7 +20,7 @@ try{
     EXISTS(SELECT FROM users WHERE role='admin') admin`;
   check('PostgreSQL account tables',status);
   check('Administrator account',status.admin);
-  const [events] = await sql`SELECT to_regclass('public.product_events') IS NOT NULL present`;
+  const [events] = await sql`SELECT to_regclass('public.product_events') IS NOT NULL AND to_regclass('public.activity_counts') IS NOT NULL present`;
   check('Analytics schema',events.present);
   const catalog=neon(process.env.V2_DATABASE_URL?.trim() || process.env.DATABASE_URL);
   const [coverage]=await catalog`SELECT
