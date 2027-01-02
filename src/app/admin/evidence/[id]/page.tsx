@@ -43,11 +43,18 @@ export default async function Detail({
   const sql = getV2Sql();
   if (!sql) return <p role="alert">لا تتوفر قاعدة البيانات</p>;
   const [[item], history, cars] = await Promise.all([
-    sql`SELECT * FROM carzbot_v2.evidence_queue WHERE id=${id}`,
+    sql`SELECT q.*,g.specs,g.position,g.safety_sensitive,g.quarantine_reason
+        FROM carzbot_v2.evidence_queue q JOIN carzbot_v2.part_groups g ON g.id=q.id WHERE q.id=${id}`,
     sql`SELECT id,revision,decision,reason,refs,created_at,reviewer FROM carzbot_v2.evidence_reviews WHERE group_id=${id} ORDER BY id DESC`,
     sql`SELECT brand_en,model_en,years_label,engine_spec,shared_number FROM carzbot_v2.vehicle_fitments WHERE part_group_id=${id} ORDER BY brand_en,model_en`,
   ]);
   if (!item) notFound();
+  const proof = String(item.source_proof ?? '').split(' | ');
+  const sources = [...new Set(proof.filter((s) => sourceOwner(s)))];
+  const notes = proof
+    .filter((s) => !sourceOwner(s))
+    .map((s) => s.split(/[?#]/)[0])
+    .join(' · ');
   return (
     <section className="max-w-4xl space-y-4 break-words">
       <Link href="/admin/evidence" className="text-teal-700 underline">
@@ -67,6 +74,20 @@ export default async function Detail({
           {item.id} · {item.source_kind}
         </p>
         <p dir="ltr">{item.codes}</p>
+        <p>
+          الموضع · <bdi>{item.position || 'غير محدد'}</bdi>
+        </p>
+        <p>
+          المواصفات · <bdi>{item.specs || 'غير متوفرة'}</bdi>
+        </p>
+        {item.safety_sensitive && (
+          <p className="font-semibold text-amber-800">قطعة مرتبطة بالسلامة · تأكد من جميع تفاصيل التركيب</p>
+        )}
+        {!item.active && item.quarantine_reason && (
+          <p>
+            سبب الإيقاف · <bdi>{item.quarantine_reason}</bdi>
+          </p>
+        )}
         <details>
           <summary>تطبيقات السيارات ({cars.length})</summary>
           {cars.map((c, i) => (
@@ -79,8 +100,11 @@ export default async function Detail({
         </details>
         <h2 className="font-bold">الإثبات الحالي · {item.domains} نطاقات</h2>
         <p dir="ltr" className="break-all">
-          {item.source_proof || '—'}
+          {notes || '—'}
         </p>
+        {sources.map((u) => (
+          <Reference key={u} url={u} />
+        ))}
         <h2 className="font-bold">مراجع الأرقام والتطبيقات · روابط الكتالوج العامة لا تثبت التوافق</h2>
         {item.links.map((u: string) => (
           <Reference key={u} url={u} />

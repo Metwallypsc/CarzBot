@@ -15,6 +15,7 @@ export function queryOptions(params: Filters) {
     decisions.find((d) => d === value('state')) || (value('state') === 'missing' ? 'missing' : '');
   return {
     q: value('q'),
+    category: value('category'),
     source: value('source'),
     state,
     sort: value('sort') === 'recent' ? 'recent' : 'id',
@@ -38,12 +39,14 @@ export async function evidenceList(input: Options, download = false) {
       WHERE q.active=$1 AND ($2='' OR q.source_kind=$2)
       AND ($3='' OR q.state=$3 OR ($3='missing' AND q.domains<2))
       AND ($4='' OR strpos(lower(concat_ws(' ',q.id,q.name_en,q.family_slug,q.category,q.codes,q.vehicles)),lower($4))>0)
-    ) filtered ORDER BY ${order} ${download ? '' : 'LIMIT $5 OFFSET $6'}`,
+      AND ($5='' OR q.category=$5)
+    ) filtered ORDER BY ${order} ${download ? '' : 'LIMIT $6 OFFSET $7'}`,
     [
       input.scope === 'active',
       input.source,
       input.state,
       input.q,
+      input.category,
       ...(download ? [] : [size, (input.page - 1) * size]),
     ],
   );
@@ -58,6 +61,7 @@ export async function reviewSummary(active = true) {
     count(*) FILTER(WHERE state='rejected')::int AS rejected,
     count(*) FILTER(WHERE state='conflict')::int AS conflict,
     count(*) FILTER(WHERE domains<2)::int AS missing,
+    array_agg(DISTINCT category ORDER BY category) AS categories,
     array_agg(DISTINCT source_kind ORDER BY source_kind) AS sources
     FROM carzbot_v2.evidence_queue WHERE active=${active}`;
   return row;

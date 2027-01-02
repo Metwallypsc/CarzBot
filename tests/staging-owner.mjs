@@ -320,12 +320,16 @@ try {
         await page.locator('main button,main select').count(),
       );
       assert.ok(!overflow && !alerts);
-      if (width===390) {
-        const overlap=await page.locator('aside nav a').evaluateAll(links=>{
-          const boxes=links.map(a=>a.getBoundingClientRect());
-          return boxes.some((a,i)=>boxes.slice(i+1).some(b=>a.left<b.right && b.left<a.right && a.top<b.bottom && b.top<a.bottom));
+      if (width === 390) {
+        const overlap = await page.locator('aside nav a').evaluateAll((links) => {
+          const boxes = links.map((a) => a.getBoundingClientRect());
+          return boxes.some((a, i) =>
+            boxes
+              .slice(i + 1)
+              .some((b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom),
+          );
         });
-        assert.equal(overlap,false,'Mobile admin links must not overlap');
+        assert.equal(overlap, false, 'Mobile admin links must not overlap');
       }
       assert.deepEqual(errors, []);
       if (width === 1440 && name === 'parts') {
@@ -343,6 +347,10 @@ try {
           .first()
           .waitFor();
         assert.equal(await page.locator('main tbody tr').count(), 1);
+        assert.match(
+          await page.locator('main tbody a[href^="/admin/evidence/"]').getAttribute('href'),
+          /AG19351$/,
+        );
       }
       if (width === 1440 && name === 'car-models') {
         await page.locator('main select').first().selectOption('toyota-lexus');
@@ -421,6 +429,19 @@ try {
   await page.getByText('لا توجد مجموعات', { exact: false }).waitFor();
   phase = 'detail';
   await page.goto('/admin/evidence?state=verified&sort=recent', { waitUntil: 'networkidle' });
+  await page.locator('select[name=category]').selectOption('air_filter');
+  await page.locator('main form button').click();
+  await page.waitForURL(/category=air_filter/);
+  const expected =
+    await db`SELECT id FROM carzbot_v2.evidence_queue WHERE active AND state='verified' AND category='air_filter'`;
+  assert.ok(expected.length > 0);
+  const download = await page.locator('main a[href^="/api/admin/evidence"]').getAttribute('href');
+  assert.match(download, /category=air_filter/);
+  const response = await page.request.get(download);
+  assert.equal(response.status(), 200);
+  const file = await response.text();
+  assert.equal(file.split('\r\n').length, expected.length + 1);
+  for (const row of expected) assert.ok(file.includes(row.id));
   const link = page.locator('main tbody a').first();
   const href = await link.getAttribute('href');
   await link.click();

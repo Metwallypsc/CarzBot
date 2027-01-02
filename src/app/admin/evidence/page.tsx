@@ -27,14 +27,18 @@ export default async function Evidence({ searchParams }: { searchParams: Promise
             className={
               'rounded-xl border p-4 ' + (key === f.state ? 'border-teal-600 bg-teal-50 text-teal-950' : '')
             }
-            href={'?scope=' + f.scope + '&state=' + key}
+            prefetch={false}
+            href={'?' + new URLSearchParams({ ...f, state: key === f.state ? '' : key, page: '1' })}
           >
             <span className="text-sm">{label}</span>
             <strong className="block text-2xl">{stats[key].toLocaleString('ar-EG')}</strong>
           </Link>
         ))}
       </div>
-      <form className="flex flex-wrap gap-2 text-sm [&>select]:max-w-full [&>select]:rounded-lg [&>select]:border [&>select]:p-2">
+      <form
+        key={link(1)}
+        className="flex flex-wrap gap-2 text-sm [&>select]:max-w-full [&>select]:rounded-lg [&>select]:border [&>select]:p-2"
+      >
         <input
           aria-label="البحث"
           placeholder="رقم القطعة أو العلامة أو السيارة"
@@ -59,6 +63,14 @@ export default async function Evidence({ searchParams }: { searchParams: Promise
           <option value="">كل المصادر</option>
           {(stats.sources ?? []).map((s: string) => (
             <option key={s}>{s}</option>
+          ))}
+        </select>
+        <select name="category" aria-label="نوع القطعة" defaultValue={f.category}>
+          <option value="">كل أنواع القطع</option>
+          {(stats.categories ?? []).filter(Boolean).map((s: string) => (
+            <option key={s} value={s}>
+              {s.replaceAll('_', ' ')}
+            </option>
           ))}
         </select>
         <select name="sort" aria-label="الترتيب" defaultValue={f.sort}>

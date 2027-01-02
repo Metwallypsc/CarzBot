@@ -324,6 +324,11 @@ export function FamilyPartCard({
       id={'family-' + part.id}
       className="cb-card cb-fade-up min-w-0 overflow-hidden rounded-3xl border border-slate-200/90 bg-white p-5 shadow-xs sm:p-6"
     >
+      <p className="mb-3 rounded-xl bg-amber-50 px-3 py-2 text-sm leading-6 text-amber-950">
+        {en
+          ? 'Check the OE number, engine, model year and fitting position before ordering or installing.'
+          : 'طابق رقم القطعة الأصلي والمحرك وسنة الصنع وموضع التركيب قبل الشراء أو التركيب.'}
+      </p>
       {/* 1. CAR PHOTO HERO (shown on direct part sheets or when explicitly passed) */}
       {carPhoto && (
         <div className="mb-5 flex flex-col items-center gap-4 rounded-2xl border border-slate-100 bg-slate-50/80 p-4 sm:flex-row">
@@ -652,8 +657,8 @@ export function FamilyPartCard({
             <div>
               <h4 className="mb-2 text-xs font-extrabold text-slate-800">
                 {en
-                  ? `Verified Replacement Brands & Numbers (${sortedReps.length})`
-                  : `أرقام البدائل المعتمدة بالمصادر (${sortedReps.length})`}
+                  ? `Replacement Brands & Numbers (${sortedReps.length})`
+                  : `أرقام البدائل للمقارنة (${sortedReps.length})`}
               </h4>
               <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
                 {sortedReps.map((rep, idx) => (

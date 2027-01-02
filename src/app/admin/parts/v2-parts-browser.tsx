@@ -198,11 +198,13 @@ export function V2PartsBrowser({
         <div>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-800">
             <Sparkles size={13} />
-            CarzBot 2.0 Live · Neon carzbot_v2
+            المجموعات النشطة · يشمل العدد قطعًا قيد التحقق
           </span>
-          <h1 className="mt-1.5 text-2xl font-black text-slate-900">إدارة قطع الغيار الحية ({total.toLocaleString('ar-EG')})</h1>
+          <h1 className="mt-1.5 text-2xl font-black text-slate-900">إدارة قطع الغيار ({total.toLocaleString('ar-EG')})</h1>
           <p className="text-sm text-slate-600">
-            ابحث في المجموعات النشطة وعدّل الاسم أو ترتيب النتائج. راجع الأدلة للتحقق من توافق القطع قبل النشر.
+            <Link className="text-blue-700 underline" href="/admin/evidence?state=missing">مراجعة الأدلة الناقصة</Link>
+            {' · '}
+            <Link className="text-blue-700 underline" href="/admin/evidence?state=verified">المجموعات الموثّقة</Link>
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -335,6 +337,7 @@ export function V2PartsBrowser({
                         )}
                       </div>
                     )}
+                    <Link prefetch={false} className="block w-fit py-1 text-xs text-blue-700 underline" href={'/admin/evidence/' + encodeURIComponent(row.id)}>مراجعة الأدلة</Link>
                     <p className="mt-0.5 text-xs text-slate-500" dir="ltr">
                       {row.name_en} · <span className="font-mono text-[11px]">{row.id}</span>
                     </p>
