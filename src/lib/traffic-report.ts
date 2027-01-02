@@ -36,13 +36,15 @@ export async function trafficReport(range: ReturnType<typeof reportRange>) {
         ('feature',CASE WHEN kind IN ('click','feature','failure') THEN page||' · '||kind||' · '||label END)
       ) t(section,dimension) WHERE recent AND dimension IS NOT NULL AND dimension<>'' GROUP BY 1,2
     )
-    SELECT (SELECT jsonb_object_agg(flag,to_jsonb(p)-'flag') FROM periods p) AS totals,
+    SELECT (SELECT min(day)::text FROM activity_counts WHERE kind='view') AS first_view,
+      (SELECT jsonb_object_agg(flag,to_jsonb(p)-'flag') FROM periods p) AS totals,
       (SELECT jsonb_agg(d ORDER BY day) FROM daily d) AS daily,
       (SELECT jsonb_agg(r ORDER BY total DESC,label) FROM ranked r) AS ranking
     `,
     [range.previous, range.start, range.until, range.device, range.country, range.source],
   );
   return {
+    firstView: row.first_view as string | null,
     current: row.totals.true as Totals,
     previous: row.totals.false as Totals,
     daily: (row.daily ?? []) as { day: string; views: number; visitors?: number }[],

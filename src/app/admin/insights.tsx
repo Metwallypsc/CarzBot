@@ -153,6 +153,7 @@ export async function Insights({ params }: { params: Record<string, string | str
     recentSearches().catch(() => null),
     reviewSummary().catch(() => null),
   ]);
+  const firstView = traffic && 'firstView' in traffic ? traffic.firstView : null;
   const views = new Map(traffic?.daily.map((d) => [d.day, d]));
   const combined = (p: Point) =>
     traffic
@@ -319,6 +320,11 @@ export async function Insights({ params }: { params: Record<string, string | str
           {archive
             ? 'إحصاءات الزيارات السابقة بموافقة أصحابها فقط. توقف تسجيل معرّفات الزوار.'
             : 'نعدّ المشاهدات والتفاعلات دون معرّفات للزوار. القناة تخص صفحة الدخول في المتصفح. لا يُنسب بحث الخادم إلى قناة.'}{' '}
+          {firstView && firstView > range.previous && (
+            <>
+              أول مشاهدة في العدادات الحالية يوم <bdi>{firstView}</bdi>. لا تتوفر تغطية للأيام السابقة.{' '}
+            </>
+          )}
           فلاتر الجمهور لا تغيّر إجمالي البحث أو الحسابات.{' '}
           {end === range.today ? 'أرقام اليوم غير مكتملة.' : ''}
         </p>

@@ -1,4 +1,5 @@
 import 'server-only';
+import { evidenceColumns, evidenceExportSql } from './evidence-export';
 import { getV2Sql } from './v2-db';
 import { decisions } from './evidence-policy';
 
@@ -28,13 +29,12 @@ export const size = 20;
 export async function evidenceList(input: Options, download = false) {
   const sql = getV2Sql();
   if (!sql) throw Error('Engine unavailable');
-  const fields = download
-    ? 'id,source_kind,family_slug,category,state,domains,active,codes,vehicles,source_proof,links,reviewed_at,review_refs'
-    : '*,count(*) OVER() AS matching';
+  const fields = download ? evidenceColumns.join(',') : '*,count(*) OVER() AS matching';
+  const queue = download ? '(' + evidenceExportSql + ')' : 'carzbot_v2.evidence_queue';
   const order = input.sort === 'recent' ? 'reviewed_at DESC NULLS LAST,id' : 'id';
   return sql.query(
     `SELECT ${fields} FROM (
-      SELECT q.*,r.refs AS review_refs FROM carzbot_v2.evidence_queue q
+      SELECT q.*,r.refs AS review_refs FROM ${queue} q
       LEFT JOIN carzbot_v2.evidence_reviews r ON r.id=q.last_id
       WHERE q.active=$1 AND ($2='' OR q.source_kind=$2)
       AND ($3='' OR q.state=$3 OR ($3='missing' AND q.domains<2))

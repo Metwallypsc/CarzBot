@@ -4,6 +4,7 @@ import { stagingUrl } from './staging.mjs';
 import { csv } from '../src/lib/report-range.ts';
 import { sourceOwner } from '../src/lib/evidence-policy.ts';
 import postgres from 'postgres';
+import { evidenceExportSql } from '../src/lib/evidence-export.ts';
 
 const dir = 'test-results/evidence';
 mkdirSync(dir, { recursive: true });
@@ -20,9 +21,9 @@ const save = (file, rows) => {
 try {
   await db.begin('isolation level repeatable read read only', async (sql) => {
     await sql.unsafe('SET LOCAL search_path = carzbot_v2,pg_catalog');
-    const rows =
-      await sql`SELECT id,family_slug,category,source_kind,source_proof,domains,codes,vehicles,links
-      FROM evidence_queue WHERE active AND domains<2 ORDER BY id`;
+    const rows = await sql.unsafe(
+      `SELECT id,family_slug,category,source_kind,source_proof,domains,codes,vehicles,links,position,specs,safety_sensitive,oe_numbers,fitments,missing_vehicle_links,unresolved_years,missing_engines,revision,state FROM (${evidenceExportSql}) gaps WHERE active AND domains<2 ORDER BY id`,
+    );
     const counts = {};
     for (const row of rows) {
       const owners = new Set(row.links.map(sourceOwner).filter(Boolean));
@@ -33,6 +34,19 @@ try {
           : owners.size === 1
             ? 'one_publisher'
             : 'check_independence';
+      row.candidate_publishers = [...owners].sort().join(', ');
+      row.gaps = [
+        'independent evidence',
+        !row.oe_numbers && 'OE number',
+        !row.fitments && 'application',
+        row.missing_vehicle_links && 'vehicle link',
+        row.unresolved_years && 'year range',
+        row.missing_engines && 'engine',
+        !row.specs?.trim() && 'specifications',
+        !row.position?.trim() && 'position if applicable',
+      ]
+        .filter(Boolean)
+        .join(', ');
       row.required =
         'Check exact number, OE, application, years, engine, variant and side. Record primary and independent item URLs.';
       const id = row.source_kind + ' / ' + row.triage;

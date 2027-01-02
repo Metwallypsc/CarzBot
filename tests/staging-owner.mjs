@@ -421,7 +421,18 @@ try {
   const [{ n }] = await db`SELECT count(*)::int n FROM carzbot_v2.evidence_queue WHERE active AND domains<2`;
   const csv = await page.request.get('/api/admin/evidence?state=missing');
   assert.equal(csv.status(), 200);
-  assert.equal((await csv.text()).split('\r\n').length, n + 1);
+  const exported = (await csv.text()).split('\r\n');
+  assert.equal(exported.length, n + 1);
+  for (const field of [
+    'specs',
+    'safety_sensitive',
+    'missing_vehicle_links',
+    'unresolved_years',
+    'missing_engines',
+    'revision',
+  ]) {
+    assert.ok(exported[0].includes('"' + field + '"'));
+  }
   await page.locator('nav[aria-label="صفحات المراجعة"] a').last().click();
   await page.waitForURL(/page=2/);
   await page.locator('input[name=q]').fill('no-such-record-qa');
